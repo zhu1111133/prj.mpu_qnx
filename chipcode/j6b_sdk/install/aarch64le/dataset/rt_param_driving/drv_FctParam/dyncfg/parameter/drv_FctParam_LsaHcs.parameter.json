@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_LsaHcs Configuration values",
+  "description": "Configuration values for drv_FctParam_LsaHcs",
+  "package": "drv_FctParam_LsaHcs",
+  "required": [
+    "hcsFeatureCoded",
+    "minVelocityToSwitchToHighBeamHcs",
+    "minVelocityToStayInHighBeamHcs"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "hcsFeatureCoded": {
+      "type": "boolean",
+      "description": "@Class(A) Feature Coding for HCS #P_HCSfeatureCoded"
+    },
+    "minVelocityToSwitchToHighBeamHcs": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Minimum required velocity to be able to switch from low to high beam #P_MinVelocityToSwitchToHighBeamHcs"
+    },
+    "minVelocityToStayInHighBeamHcs": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Minimum required velocity to stay in high beam, switch to low beam if below this threshold #P_MinVelocityToStayInHighBeamHcs"
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values motion control path velocity limitation",
+  "description": "Configuration values for motion control path velocity limitation",
+  "package": "rbp_mot_path_velocity_limitation",
+  "required": [
+    "vehicleAverageExpectedDeceleration",
+    "vehicleAverageExpectedAcceleration",
+    "maxLateralAcceleration",
+    "sPosAnalysisStepSize",
+    "minDistBetweenSegmentsWithSameVelocity",
+    "sPosLookaheadDistanceBuffer",
+    "maxVelocity",
+    "roundingStep",
+    "additionalVelocityForCriticalityCalculation",
+    "estimatedVehicleAccelerationDeadTime",
+    "enablePathChangeInformationInPathVelocityLimitation",
+    "scalingFactorToAvoidOvershootFromStandstill",
+    "vMaxModificationStrategy",
+    "enableVMaxReductionMoveEnd",
+    "targetVelocityAtMoveEnd",
+    "enableReactionOnPathVelocityLimits"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "vehicleAverageExpectedDeceleration": {
+      "description": "Average expected deceleration of the vehicle (can be changed to TRP parameter later). Used e.g. to determine the necessary lookahead distance and to check if velocity limits are relevant / critical.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": -0.01,
+      "unit": "metre_per_square_second"
+    },
+    "vehicleAverageExpectedAcceleration": {
+      "description": "Average expected acceleration of the vehicle (can be changed to TRP parameter later)",
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second"
+    },
+    "maxLateralAcceleration": {
+      "description": "Average expected acceleration of the vehicle (can be changed to TRP parameter later)",
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second"
+    },
+    "sPosAnalysisStepSize": {
+      "description": "Step size used for the determination of velocity limits along the path (sampling interval in spatial coordinate)",
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.5,
+      "unit": "metre"
+    },
+    "minDistBetweenSegmentsWithSameVelocity": {
+      "description": "Minimum distance between segments with the same velocity. If two segments are found with the same velocity, which are closer to each other than this parametre, they will be merged into one",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "sPosLookaheadDistanceBuffer": {
+      "description": "Additional lookahead distance, independent of the current velocity",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "maxVelocity": {
+      "description": "Maximum allowed velocity; used as 'infinite velocity'. It should not be increased higher than 10 kph, in order to be compliant with UNECE R79 regulation.",
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "roundingStep": {
+      "description": "Rounding step for the velocity limit output (floored to the next lower multiple of roundingStep)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "kilometre_per_hour"
+    },
+    "additionalVelocityForCriticalityCalculation": {
+      "description": "Additional velocity (buffer) for criticality calculation (i.e. to determine if a velocity limits is 'critical' and therefore it shall be active on the output)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "estimatedVehicleAccelerationDeadTime": {
+      "description": "Estimated vehicle acceleration dead time, used as additional velocity buffer (multiplied with the current vehicle acceleration) for the criticality calculation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "enablePathChangeInformationInPathVelocityLimitation": {
+      "description": "Enable or disable the reaction on a majorReplanningId in PathVelocityLimitation",
+      "type": "boolean"
+    },
+    "scalingFactorToAvoidOvershootFromStandstill": {
+      "description": "Scaling factor to avoid overshoot from standstill - the value of minDistBetweenSegmentsWithSameVelocity is multiplied with this value when determining if a faster velocity limit is already relevant",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "vMaxModificationStrategy": {
+      "description": "Function switch (temporary) to select the modification (ramping, filtering) of vMax values",
+      "enum": [
+        "step",
+        "ramp",
+        "pt2filter"
+      ]
+    },
+    "enableVMaxReductionMoveEnd": {
+      "description": "Function switch (temporary) to enable the reduction of vMax at the move end",
+      "type": "boolean"
+    },
+    "targetVelocityAtMoveEnd": {
+      "description": "Target velocity at the move end (Note: only relevant if enableVMaxReductionMoveEnd is true)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "enableReactionOnPathVelocityLimits": {
+      "description": "Function switch to include the velocity limits that are transmitted via the path sequence itself (to enable predictive deceleration)",
+      "type": "boolean"
+    }
+  }
+}

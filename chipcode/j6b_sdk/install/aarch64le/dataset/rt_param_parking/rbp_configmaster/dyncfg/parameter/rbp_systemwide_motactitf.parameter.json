@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Project setting values for the motion actuator interfaces to be used in the vehicle",
+  "package": "rbp_systemwide_motactitf",
+  "required": [
+    "motActItf",
+    "motSteeringItf"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "motActItf": {
+      "enum": [
+        "SX",
+        "AX",
+        "FX",
+        "TRAJ"
+      ]
+    },
+    "motSteeringItf": {
+      "enum": [
+        "2WS",
+        "4WS"
+      ]
+    }
+  }
+}

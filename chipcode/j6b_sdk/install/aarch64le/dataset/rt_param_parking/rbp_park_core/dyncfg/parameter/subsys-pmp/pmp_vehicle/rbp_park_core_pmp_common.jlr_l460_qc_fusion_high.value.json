@@ -1,0 +1,6 @@
+{
+  "baseSafetyDistancesFront": 0.3,
+  "baseSafetyDistancesRear": 0.2,
+  "baseSafetyDistancesLeft": 0.2,
+  "baseSafetyDistancesRight": 0.2
+}

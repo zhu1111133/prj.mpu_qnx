@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_nfm_static_height_common",
+  "required": [
+    "postHcUseClassifier",
+    "hcModelType",
+    "rspSearchRadius",
+    "rspHeightToHeightConfidencePartition",
+    "rspHeightToHeightConfidenceData",
+    "maximumVideoHeightLowObject",
+    "ussSearchRadius",
+    "ussInnerSearchRadius",
+    "ussDdBinningDistancesCentral",
+    "ussDdBinningDistancesSide",
+    "ussClutterLowThreshold",
+    "ussCorrelationHighThreshold",
+    "ussInterruptedTraceMaxDetections",
+    "radarSearchRadius",
+    "radarDefaultHeight"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "postHcUseClassifier": {
+      "type": "boolean"
+    },
+    "hcModelType": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "Switch to choose HC ML model (0=XGBoost, 1=RNN)"
+    },
+    "rspSearchRadius": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "metre"
+    },
+    "rspHeightToHeightConfidencePartition": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "rspHeightToHeightConfidenceData": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "maximumVideoHeightLowObject": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "ussSearchRadius": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "metre"
+    },
+    "ussInnerSearchRadius": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "metre"
+    },
+    "ussDdBinningDistancesCentral": {
+      "type": "array",
+      "description": "The upper bounds of the binning containers for the central model, with the last bin ending at 0.",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 15.0,
+        "unit": "metre"
+      }
+    },
+    "ussDdBinningDistancesSide": {
+      "type": "array",
+      "description": "The upper bounds of the binning containers for the side model, with the last bin ending at 0.",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 15.0,
+        "unit": "metre"
+      }
+    },
+    "ussClutterLowThreshold": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "ussCorrelationHighThreshold": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "ussInterruptedTraceMaxDetections": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "radarSearchRadius": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "radarDefaultHeight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  }
+}

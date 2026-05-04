@@ -1,0 +1,50 @@
+{
+  "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_x": [
+    0.4,
+    2.5
+  ],
+  "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_y": [
+    0.0,
+    0.0
+  ],
+  "vscSteerCharPreSum_Drvr_axis_x": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.595,
+    0.945,
+    1.5,
+    2.382,
+    3.782,
+    6.004
+  ],
+  "vscSteerCharPreSum_Drvr_axis_y": [
+    0.0,
+    2.778,
+    6.944,
+    13.889,
+    22.222,
+    55.556
+  ],
+  "vscSteerCharPreSum_Fctn_axis_x": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.595,
+    0.945,
+    1.5,
+    2.382,
+    3.782,
+    6.004
+  ],
+  "vscSteerCharPreSum_Fctn_axis_y": [
+    0.0,
+    2.778,
+    6.944,
+    13.889,
+    22.222,
+    55.556
+  ]
+}

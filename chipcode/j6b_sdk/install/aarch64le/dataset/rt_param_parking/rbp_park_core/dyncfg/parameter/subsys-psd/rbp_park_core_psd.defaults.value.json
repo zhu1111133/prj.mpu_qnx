@@ -1,0 +1,32 @@
+{
+  "enableVirtualSlotSearch": false,
+  "lengthVirtualSlotBigWidth": 7.0,
+  "lengthVirtualSlotSmallWidth": 2.8,
+  "depthQuadrilateralBigWidth": 2.5,
+  "depthQuadrilateralSmallWidth": 6.0,
+  "enableParkingspaceCandidateSearch": true,
+  "enableEarlyDetection": true,
+  "enableBackwardsDriveParkingspaceCandidateSearch": false,
+  "enableValidConstellationCheck": false,
+  "enableMoeObjectBasedEdgeOrientation": false,
+  "enableStrictObjectBasedFilteringWithVpsdInput": true,
+  "enableUsingMoeVdetOrientation": false,
+  "lengthForEnhancingIntersectingRois": 2.5,
+  "offsetFromRoadDelimeterToPose": 3.5,
+  "offsetFromRoadDelimeterToStraightOutPose": -1.5,
+  "offsetEgoPoseToRoadDelimeter": 1.0,
+  "distanceInStreetDirectionFromStartToPose": 7.0,
+  "distanceFromEgoToStreetWithoutCsi": 5.0,
+  "distanceInStreetDirectionToPoseParallelPoc": 6.0,
+  "distanceFromEgoToPoseDiagonalBackOut": 3.0,
+  "distanceFromEgoToPoseDiagonalFrontOut": 2.0,
+  "validityStatusFilteringMaturationTime": 0,
+  "validityStatusFilteringDematurationTime": 500,
+  "enableFreeSpacePreFilteringByDelimiterObjects ": true,
+  "minDelimitingObjectLengthForValidSpaceSlot": 0.4,
+  "validDelimitingTypesForObjectBasedParkingSpaces": [
+    "all"
+  ],
+  "parkPositionAdjustmentLongitudinalOffset": 2.0,
+  "parkPositionAdjustmentLateralOffset": 2.0
+}

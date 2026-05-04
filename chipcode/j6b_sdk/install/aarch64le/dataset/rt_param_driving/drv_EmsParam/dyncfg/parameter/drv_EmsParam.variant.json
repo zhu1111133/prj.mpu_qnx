@@ -1,0 +1,14 @@
+{
+  "modules": {
+    "ems": {
+      "persistent": false,
+      "options": {
+        "default": {
+          "base": [
+            "drv_EmsParam:default/drv_EmsParam_EmsBase.default.value.json"
+          ]
+        }
+      }
+    }
+  }
+}

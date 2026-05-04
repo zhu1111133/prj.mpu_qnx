@@ -1,0 +1,972 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "uss6mp_adaptthreshlimcurve",
+  "required": [
+    "sens_01_ApplyBinAdderForSideSensors",
+    "sens_01_Codegroup1",
+    "sens_01_Codegroup2",
+    "sens_01_Codegroup3",
+    "sens_02_ApplyBinAdderForSideSensors",
+    "sens_02_Codegroup1",
+    "sens_02_Codegroup2",
+    "sens_02_Codegroup3",
+    "sens_03_ApplyBinAdderForSideSensors",
+    "sens_03_Codegroup1",
+    "sens_03_Codegroup2",
+    "sens_03_Codegroup3",
+    "sens_04_ApplyBinAdderForSideSensors",
+    "sens_04_Codegroup1",
+    "sens_04_Codegroup2",
+    "sens_04_Codegroup3",
+    "sens_05_ApplyBinAdderForSideSensors",
+    "sens_05_Codegroup1",
+    "sens_05_Codegroup2",
+    "sens_05_Codegroup3",
+    "sens_06_ApplyBinAdderForSideSensors",
+    "sens_06_Codegroup1",
+    "sens_06_Codegroup2",
+    "sens_06_Codegroup3",
+    "sens_07_ApplyBinAdderForSideSensors",
+    "sens_07_Codegroup1",
+    "sens_07_Codegroup2",
+    "sens_07_Codegroup3",
+    "sens_08_ApplyBinAdderForSideSensors",
+    "sens_08_Codegroup1",
+    "sens_08_Codegroup2",
+    "sens_08_Codegroup3",
+    "sens_09_ApplyBinAdderForSideSensors",
+    "sens_09_Codegroup1",
+    "sens_09_Codegroup2",
+    "sens_09_Codegroup3",
+    "sens_10_ApplyBinAdderForSideSensors",
+    "sens_10_Codegroup1",
+    "sens_10_Codegroup2",
+    "sens_10_Codegroup3",
+    "sens_11_ApplyBinAdderForSideSensors",
+    "sens_11_Codegroup1",
+    "sens_11_Codegroup2",
+    "sens_11_Codegroup3",
+    "sens_12_ApplyBinAdderForSideSensors",
+    "sens_12_Codegroup1",
+    "sens_12_Codegroup2",
+    "sens_12_Codegroup3",
+    "sens_13_ApplyBinAdderForSideSensors",
+    "sens_13_Codegroup1",
+    "sens_13_Codegroup2",
+    "sens_13_Codegroup3",
+    "sens_14_ApplyBinAdderForSideSensors",
+    "sens_14_Codegroup1",
+    "sens_14_Codegroup2",
+    "sens_14_Codegroup3",
+    "sens_15_ApplyBinAdderForSideSensors",
+    "sens_15_Codegroup1",
+    "sens_15_Codegroup2",
+    "sens_15_Codegroup3",
+    "sens_16_ApplyBinAdderForSideSensors",
+    "sens_16_Codegroup1",
+    "sens_16_Codegroup2",
+    "sens_16_Codegroup3",
+    "sens_17_ApplyBinAdderForSideSensors",
+    "sens_17_Codegroup1",
+    "sens_17_Codegroup2",
+    "sens_17_Codegroup3",
+    "sens_18_ApplyBinAdderForSideSensors",
+    "sens_18_Codegroup1",
+    "sens_18_Codegroup2",
+    "sens_18_Codegroup3",
+    "sens_19_ApplyBinAdderForSideSensors",
+    "sens_19_Codegroup1",
+    "sens_19_Codegroup2",
+    "sens_19_Codegroup3",
+    "sens_20_ApplyBinAdderForSideSensors",
+    "sens_20_Codegroup1",
+    "sens_20_Codegroup2",
+    "sens_20_Codegroup3",
+    "sens_21_ApplyBinAdderForSideSensors",
+    "sens_21_Codegroup1",
+    "sens_21_Codegroup2",
+    "sens_21_Codegroup3",
+    "sens_22_ApplyBinAdderForSideSensors",
+    "sens_22_Codegroup1",
+    "sens_22_Codegroup2",
+    "sens_22_Codegroup3",
+    "sens_23_ApplyBinAdderForSideSensors",
+    "sens_23_Codegroup1",
+    "sens_23_Codegroup2",
+    "sens_23_Codegroup3",
+    "sens_24_ApplyBinAdderForSideSensors",
+    "sens_24_Codegroup1",
+    "sens_24_Codegroup2",
+    "sens_24_Codegroup3"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sens_01_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_01_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_01_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_01_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_02_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_02_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_02_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_02_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_03_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_03_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_03_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_03_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_04_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_04_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_04_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_04_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_05_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_05_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_05_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_05_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_06_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_06_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_06_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_06_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_07_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_07_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_07_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_07_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_08_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_08_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_08_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_08_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_09_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_09_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_09_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_09_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_10_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_10_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_10_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_10_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_11_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_11_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_11_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_11_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_12_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_12_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_12_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_12_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_13_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_13_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_13_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_13_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_14_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_14_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_14_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_14_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_15_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_15_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_15_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_15_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_16_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_16_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_16_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_16_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_17_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_17_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_17_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_17_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_18_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_18_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_18_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_18_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_19_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_19_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_19_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_19_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_20_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_20_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_20_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_20_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_21_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_21_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_21_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_21_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_22_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_22_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_22_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_22_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_23_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_23_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_23_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_23_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_24_ApplyBinAdderForSideSensors": {
+      "type": "boolean"
+    },
+    "sens_24_Codegroup1": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_24_Codegroup2": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    },
+    "sens_24_Codegroup3": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 64,
+        "unit": "ASICAmpBinnedVal"
+      }
+    }
+  }
+}

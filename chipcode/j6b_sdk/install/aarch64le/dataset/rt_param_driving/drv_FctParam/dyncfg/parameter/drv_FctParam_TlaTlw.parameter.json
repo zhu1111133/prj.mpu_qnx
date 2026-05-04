@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_TlaTlw Configuration values",
+  "description": "Configuration values for drv_FctParam_TlaTlw",
+  "package": "drv_FctParam_TlaTlw",
+  "required": [
+    "minEgoVelocityThresholdForWarningActivation",
+    "maxTTBForAcuteWarning",
+    "maxTTBForPreWarning",
+    "minBrakePressureForEgoVehicleBraking",
+    "holdTime",
+    "debounceTime"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "minEgoVelocityThresholdForWarningActivation": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Minimum required ego velocity activation traffic light warning #P_MinEgoVelocityThresholdForWarningActivation"
+    },
+    "maxTTBForAcuteWarning": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Maximum time to brake threshold for acute warning activation #P_MaxTTBForAcuteWarning"
+    },
+    "maxTTBForPreWarning": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Maximum time to brake threshold for pre warning activation #P_MaxTTBForPreWarning"
+    },
+    "minBrakePressureForEgoVehicleBraking": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Minimum pressure to apply braking #P_MinBrakePressureForEgoVehicleBraking"
+    },
+    "holdTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time parameter to hold warning after it was first sent out #P_warningHoldTimeTlw"
+    },
+    "debounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time parameter for TLW debouncing #P_warningDebounceTimeTlw"
+    }
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_McamParam_TrcLatVariantLks Configuration values",
+  "description": "Configuration values for drv_McamParam_TrcLatVariantLks",
+  "package": "drv_McamParam_TrcLatVariantLks",
+  "required": [
+    "trcLatDDGainRelVel_axis_x",
+    "trcLatDDGainRelVel_axis_y",
+    "trcLatDGainRelVel_axis_x",
+    "trcLatDGainRelVel_axis_y",
+    "trcLatIGainRelVel_axis_x",
+    "trcLatIGainRelVel_axis_y",
+    "trcLatInvDynPt2Omega0_axis_x",
+    "trcLatInvDynPt2Omega0_axis_y",
+    "trcLatInvDynPt2Omega0FactorTurnIn",
+    "trcLatInvDynPt2Omega0FactorTurnOut",
+    "trcLatLimitJerkFeedForwardTurnIn",
+    "trcLatLimitJerkFeedForwardTurnOut",
+    "trcLatLimitJerkTotal",
+    "trcLatLimitTargetCurvatureGradient",
+    "trcLatPGainRelVel_axis_x",
+    "trcLatPGainRelVel_axis_y",
+    "trcLatTimeDelay",
+    "trcLatSideSlipAngleGradient",
+    "trcLatFBPreviewDistance_axis_x",
+    "trcLatFBPreviewDistance_axis_y",
+    "trcLatIPartLim_axis_x",
+    "trcLatIPartLim_axis_y"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "trcLatDDGainRelVel_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "@Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trcLatDDGainRelVel_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 20.0,
+        "unit": "scalar"
+      },
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "Unit: none @Axis @Min(0.0) @Max(20.0) @Class(A)"
+    },
+    "trcLatDGainRelVel_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "@Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trcLatDGainRelVel_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 20.0,
+        "unit": "scalar"
+      },
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "Unit: none @Axis @Min(0.0) @Max(20.0) @Class(A)"
+    },
+    "trcLatIGainRelVel_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "@Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trcLatIGainRelVel_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 20.0,
+        "unit": "scalar"
+      },
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "Unit: none @Axis @Min(0.0) @Max(20.0) @Class(A)"
+    },
+    "trcLatInvDynPt2Omega0_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trcLatInvDynPt2Omega0_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 100.0,
+        "unit": "radian_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min(0.1) @Max(100.0) @Class(A)"
+    },
+    "trcLatInvDynPt2Omega0FactorTurnIn": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 2.0,
+      "description": "gain factor on Omega0 parameter for turn-in calibration e.g. curve entry Unit: none @Min(0.5) @Max(2.0) @Class(A)"
+    },
+    "trcLatInvDynPt2Omega0FactorTurnOut": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 2.0,
+      "description": "gain factor on Omega0 parameter for turn-out calibration e.g. curve exit Unit: none @Min(0.5) @Max(2.0) @Class(A)"
+    },
+    "trcLatLimitJerkFeedForwardTurnIn": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Jerk limit for feedforward target lateral acceleration during curve turn-in @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trcLatLimitJerkFeedForwardTurnOut": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Jerk limit for feedforward target lateral acceleration during curve turn-out @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trcLatLimitJerkTotal": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Jerk limit for total target lateral acceleration @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trcLatLimitTargetCurvatureGradient": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "Target curvature (1/m) gradient (per second) limit for calculating total target lateral acceleration Unit: 1/(s*m) @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trcLatPGainRelVel_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "@Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trcLatPGainRelVel_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 20.0,
+        "unit": "scalar"
+      },
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "Unit: none @Axis @Min(0.0) @Max(20.0) @Class(A)"
+    },
+    "trcLatTimeDelay": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "estimate of time delay of transfer function from target yaw rate to actual yaw rate @Min(0.0) @Max(10.0) @Class(A)"
+    },
+    "trcLatSideSlipAngleGradient": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.01,
+      "unit": "scalar",
+      "description": "side slip angle gradient over lateral acceleration @Min(0.0) @Max(0.01) @Class(A)"
+    },
+    "trcLatFBPreviewDistance_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trcLatFBPreviewDistance_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trcLatIPartLim_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trcLatIPartLim_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "scalar"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit: none @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    }
+  }
+}

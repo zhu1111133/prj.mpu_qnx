@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "",
+  "description": "",
+  "package": "oneviper_calibration_drive_parameter",
+  "required": [
+    "min_abs_velocity_iocal_in_kmh",
+    "max_abs_velocity_iocal_in_kmh",
+    "min_abs_velocity_pocal_in_kmh",
+    "max_abs_velocity_pocal_in_kmh",
+    "min_abs_velocity_ocal_in_kmh",
+    "max_abs_velocity_ocal_in_kmh",
+    "min_abs_velocity_fdd_in_kmh",
+    "max_abs_velocity_fdd_in_kmh",
+    "min_long_acc_iocal_in_ms2",
+    "max_long_acc_iocal_in_ms2",
+    "min_long_acc_pocal_in_ms2",
+    "max_long_acc_pocal_in_ms2",
+    "min_long_acc_ocal_in_ms2",
+    "max_long_acc_ocal_in_ms2",
+    "min_long_acc_fdd_in_ms2",
+    "max_long_acc_fdd_in_ms2",
+    "min_steer_angle_iocal_in_degree",
+    "max_steer_angle_iocal_in_degree",
+    "min_steer_angle_pocal_in_degree",
+    "max_steer_angle_pocal_in_degree",
+    "min_steer_angle_ocal_in_degree",
+    "max_steer_angle_ocal_in_degree",
+    "min_steer_angle_fdd_in_degree",
+    "max_steer_angle_fdd_in_degree",
+    "max_calib_time_iocal_in_minutes",
+    "max_calib_time_pocal_in_minutes",
+    "max_calib_time_ocal_in_minutes",
+    "max_calib_time_fdd_in_minutes"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "min_abs_velocity_iocal_in_kmh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0
+    },
+    "max_abs_velocity_iocal_in_kmh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0
+    },
+    "min_abs_velocity_pocal_in_kmh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0
+    },
+    "max_abs_velocity_pocal_in_kmh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0
+    },
+    "min_abs_velocity_ocal_in_kmh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0
+    },
+    "max_abs_velocity_ocal_in_kmh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0
+    },
+    "min_abs_velocity_fdd_in_kmh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0
+    },
+    "max_abs_velocity_fdd_in_kmh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0
+    },
+    "min_long_acc_iocal_in_ms2": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0
+    },
+    "max_long_acc_iocal_in_ms2": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0
+    },
+    "min_long_acc_pocal_in_ms2": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0
+    },
+    "max_long_acc_pocal_in_ms2": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0
+    },
+    "min_long_acc_ocal_in_ms2": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0
+    },
+    "max_long_acc_ocal_in_ms2": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0
+    },
+    "min_long_acc_fdd_in_ms2": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0
+    },
+    "max_long_acc_fdd_in_ms2": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0
+    },
+    "min_steer_angle_iocal_in_degree": {
+      "type": "number",
+      "minimum": -45.0,
+      "maximum": 45.0
+    },
+    "max_steer_angle_iocal_in_degree": {
+      "type": "number",
+      "minimum": -45.0,
+      "maximum": 45.0
+    },
+    "min_steer_angle_pocal_in_degree": {
+      "type": "number",
+      "minimum": -45.0,
+      "maximum": 45.0
+    },
+    "max_steer_angle_pocal_in_degree": {
+      "type": "number",
+      "minimum": -45.0,
+      "maximum": 45.0
+    },
+    "min_steer_angle_ocal_in_degree": {
+      "type": "number",
+      "minimum": -45.0,
+      "maximum": 45.0
+    },
+    "max_steer_angle_ocal_in_degree": {
+      "type": "number",
+      "minimum": -45.0,
+      "maximum": 45.0
+    },
+    "min_steer_angle_fdd_in_degree": {
+      "type": "number",
+      "minimum": -45.0,
+      "maximum": 45.0
+    },
+    "max_steer_angle_fdd_in_degree": {
+      "type": "number",
+      "minimum": -45.0,
+      "maximum": 45.0
+    },
+    "max_calib_time_iocal_in_minutes": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0
+    },
+    "max_calib_time_pocal_in_minutes": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0
+    },
+    "max_calib_time_ocal_in_minutes": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0
+    },
+    "max_calib_time_fdd_in_minutes": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "paramAccelerationLateralBelowThdCust": -1.5,
+  "gradientSteeringWheelAboveThresholdCust": 1.75,
+  "SteeringWheelAboveThresholdCust": 1.57,
+  "velocityReductionLimitFullBrake": 19.44,
+  "velocityReductionLimitHapticWarning": 1.39,
+  "timeActivationMaxFullBrake": 5000,
+  "timeActivationMaxBrakeAssist": 5000,
+  "timeMaxFailureSuppress": 150,
+  "countMaxFullbrakeSuppress": 3
+}

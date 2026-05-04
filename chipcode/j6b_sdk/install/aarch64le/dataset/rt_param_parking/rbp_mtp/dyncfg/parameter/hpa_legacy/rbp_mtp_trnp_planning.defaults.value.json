@@ -1,0 +1,16 @@
+{
+  "orientationToleranceTargetArea": 5.0,
+  "stitchingPointDistanceOffset": 2.0,
+  "minDistanceToTrajectoryToStartPlanning": 0.2,
+  "maxDistanceFromTrainedPath": 2.0,
+  "stepSizeForGenericPlanner": 0.1,
+  "lateralToleranceTargetArea": 0.07,
+  "longitudinalToleranceTargetArea": 0.07,
+  "minDistToTrainedTrajectoryEnd": 0.5,
+  "posePredictionRunTimeCompensation": 0.25,
+  "stitchingPointDistanceFactor": 4.0,
+  "landingPathPlannerDirectionChangeCost": 10000.0,
+  "landingPathSmoothingIterations": 2,
+  "minimumMotMoveLengthTolerance": 0.4,
+  "frontSteeringAngleLimitUtilizationFactor": 100
+}

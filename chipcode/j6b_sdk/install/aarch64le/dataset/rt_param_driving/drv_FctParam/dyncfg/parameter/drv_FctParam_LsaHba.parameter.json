@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_LsaHba Configuration values",
+  "description": "Configuration values for drv_FctParam_LsaHba",
+  "package": "drv_FctParam_LsaHba",
+  "required": [
+    "hbaFeatureCoded",
+    "minHbOnDuration",
+    "minHbOffDuration",
+    "minVelocityToSwitchToHighBeamHba",
+    "minVelocityToStayInHighBeamHba",
+    "debTimeExitFog",
+    "maxLatAcc",
+    "maxYawRate"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "hbaFeatureCoded": {
+      "type": "boolean",
+      "description": "@Class(A) Feature Coding for HBA #P_HBAfeatureCoded"
+    },
+    "minHbOnDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum duration of HbOn State #P_MinHbOnDuration"
+    },
+    "minHbOffDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum duration of HbOff State #P_MinHbOffDuration"
+    },
+    "minVelocityToSwitchToHighBeamHba": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Minimum required velocity to be able to switch from low to high beam #P_MinVelocityToSwitchToHighBeamHba"
+    },
+    "minVelocityToStayInHighBeamHba": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Minimum required velocity to stay in high beam, switch to low beam if below this threshold #P_MinVelocityToStayInHighBeamHba"
+    },
+    "debTimeExitFog": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce timer to exit the fog condition #P_DebTimeExitFog"
+    },
+    "maxLatAcc": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Curvature detector Lateral acceleration threshold below which switching to high beam is allowed #P_MaxLateralAccelaration"
+    },
+    "maxYawRate": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "radian_per_second",
+      "description": "@Class(A) Curvature detector Yaw rate threshold below which switching to high beam is allowed #P_MaxYawRate"
+    }
+  }
+}

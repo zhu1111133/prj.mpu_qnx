@@ -1,0 +1,10 @@
+{
+  "modules": {
+    "mcam": {
+      "options": "drv_McamParam:default"
+    },
+    "vehicle": {
+      "options": "drv_McamParam:default"
+    }
+  }
+}

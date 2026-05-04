@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_uss7mpb_premiumandcomfort_sct_measrange",
+  "required": [
+    "lengthFarRange",
+    "lengthNearRange",
+    "startMinRange"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "lengthFarRange": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "lengthNearRange": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "startMinRange": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    }
+  }
+}

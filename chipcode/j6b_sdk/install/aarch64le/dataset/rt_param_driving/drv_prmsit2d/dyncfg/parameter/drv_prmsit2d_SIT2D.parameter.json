@@ -1,0 +1,1190 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_prmsit2d_SIT2D Configuration values",
+  "description": "Configuration values for drv_prmsit2d_SIT2D",
+  "package": "drv_prmsit2d_SIT2D",
+  "required": [
+    "aDtminimum",
+    "maxDecelerationAeb",
+    "maxDecelerationPartialBrake",
+    "maxDecelerationBrakeAssist",
+    "brakeLatency",
+    "minimumAbsoluteVelocityOverGroundToCalculateObjectYawAngle",
+    "frontbumper_overlap_frac_necessary",
+    "frontbumper_overlap_frac_necessary_for_cyclist",
+    "maxVelocityReductionAEB",
+    "maxVelocityReductionEBA",
+    "maxVelocityReductionCIUOncomingAEB",
+    "dxSecureCyclistRelativeVelocity",
+    "dxSecureLongitudinalCyclistDistance",
+    "dxSecureLateralCyclistDistance",
+    "dxSecurePedestrianRelativeVelocity",
+    "dxSecureLongitudinalPedestrianDistance",
+    "dxSecureLateralPedestrianDistance",
+    "dxSecureVehiclesRelativeVelocity",
+    "dxSecureVehiclesDistance",
+    "ttbOffset_EFTA_Time_0",
+    "ttbOffset_EFTA_Time_1",
+    "ttbOffset_EFTA_Time_2",
+    "ttbOffset_EFTA_Time_3",
+    "ttbOffset_EFTA_Time_4",
+    "ttbOffset_EFTA_Velocity_0",
+    "ttbOffset_EFTA_Velocity_1",
+    "ttbOffset_EFTA_Velocity_2",
+    "ttbOffset_EFTA_Velocity_3",
+    "ttbOffset_EFTA_Velocity_4",
+    "minVelocityForObjectToBeClassifiedAsOncomingCyclistEFTA",
+    "minVelocityForObjectToBeClassifiedAsOncomingEFTA",
+    "maxVelocityForObjectToBeClassifiedAsOncomingEFTA",
+    "minVelocityForObjectToBeClassifiedAsOncomingCIU",
+    "minVelocityForObjectToBeClassifiedAsOncomingVRU",
+    "minLongitudinalVelocityForObjectToBeClassifiedAsOncomingVRU",
+    "maxVelocityForObjectToBeConsideredForCIUOncomingBehavior",
+    "maxAdditionalFrontBumperWidth",
+    "maxWheelAngleFront",
+    "handOfTrafficThreshold",
+    "scalingFactorForDxSecureBasedOnEgoDeceleration",
+    "egoDecelerationValuesForDxSecure",
+    "eba2dAxvThreshold",
+    "minBrakePressureForFCWLate",
+    "aebAdjustWarningStgOffsetValueEarly",
+    "aebAdjustWarningStgOffsetValueNormal",
+    "aebAdjustWarningStgOffsetValueLate",
+    "timeOffsetForPreFillExecution",
+    "egoVelocityInMetresPerSecondForVruWarningBehaviorsTimeOffsets",
+    "timeOffsetRelativeToFrontbumperTtcForVruFcwExecution",
+    "timeOffsetRelativeToTtbForVruBrakeJerkExecution",
+    "egoVelocityInMetresPerSecondForCiuWarningBehaviorsTimeOffsets",
+    "timeOffsetToAebInSecondsForCiuBrakeJerkBehavior",
+    "timeOffsetToAebInSecondsForCiuFcwBehavior",
+    "yawRateThresholdInRadPerSecToUseConstYawRateModel",
+    "yawRateChangeThresholdInRadPerSquareSecToUseConstYawRateChangeModel",
+    "relAccelerationThresholdToUseConstAModel",
+    "maxLatMovingProbabilityForStandingObject",
+    "maxLongMovingProbabilityForStandingObject",
+    "maxOvergroundVelocityForStandingObject",
+    "maxOvergroundVelocityForOncomingObjectFCTA",
+    "safetyDistanceBetweenEgoAndTarget",
+    "maxMovLaterallyHistoryForLongitudinalObject",
+    "maxVelocityForInternalObjectTypeToBeClassifiedAsPedestrian",
+    "maxVelocityForInternalObjectTypeToBeClassifiedAsCyclist",
+    "minLateralProbabilityForCrossingVru",
+    "maxLongitudinalProbabilityForCrossingVru",
+    "aeb2DCiuNecessity_stage_1",
+    "aeb2DCiuNecessity_stage_2",
+    "aebFcwCiuExistenceProbabilityStages",
+    "aebCiuOncomingSpecificNecessityStages",
+    "aebCiuOncomingSpecificNecessityStagesDynamic",
+    "fcw2DCiuNecessity_stage_1",
+    "fcw2DCiuNecessity_stage_2",
+    "fcw2DCiuNecessity_stage_1_highVelocity",
+    "fcw2DCiuNecessity_stage_2_highVelocity",
+    "velocityThresholdForCiuWarningNecessityStages",
+    "aeb2DCiuNecessityDynamic_stage_1",
+    "aeb2DCiuNecessityDynamic_stage_2",
+    "fcw2DCiuNecessityDynamic_stage_1",
+    "fcw2DCiuNecessityDynamic_stage_2",
+    "fcw2DCiuNecessityDynamic_stage_1_highVelocity",
+    "fcw2DCiuNecessityDynamic_stage_2_highVelocity",
+    "ciuSpecificNecessityCascadeTurnOnEgoVelocityInKph",
+    "aeb2DCiuNecessityThresholdForAbortion",
+    "eba2DCiuNecessityThresholdForAbortion",
+    "aeb2DVruNecessity_stage_1",
+    "aeb2DVruNecessity_stage_2",
+    "fcw2DVruNecessity_stage_1",
+    "egoVelocityInMetresPerSecondForVruWarning",
+    "fcw2DVruNecessityThresholds_stage_2",
+    "relativeVelocityInMetresPerSecondForVruSpecificNecessityCascade",
+    "numberOfStagesForVruSpecificNecessityCascade",
+    "fcw2DVruNecessityThresholdsDynamic_stage_2",
+    "aeb2DVruNecessityDynamic_stage_1",
+    "aeb2DVruNecessityDynamic_stage_2",
+    "fcw2DVruNecessityDynamic_stage_1",
+    "vruSpecificNecessityCascadeTurnOffEgoVelocityInKph",
+    "maximumAngleBetweenTargetAndEgoVelocityVectors",
+    "minimalVelocityInKphToConsiderVruObjectAsMoving",
+    "minWidthHeightRatioOfCrossingCyclist",
+    "minLateralMovingProbCyclistCrossing",
+    "aeb2DVruNecessityThresholdForAbortion",
+    "aeb2DEftaNecessity_stage_1",
+    "aeb2DEftaNecessity_stage_2",
+    "aeb2DEftaNecessity_stage_3",
+    "aeb2DFctaNecessity_stage_1",
+    "aeb2DFctaNecessity_stage_2",
+    "fcw2DFctaNecessity_stage_1",
+    "fcw2DFctaNecessity_stage_2",
+    "tte_cascade_stage_1",
+    "tte_cascade_stage_2",
+    "tteCascadeStagesVruSpecific",
+    "crossingObjComfortableStopSafetyDistance",
+    "crossingObjComfortableDeceleration",
+    "crossingObjComfortableDecelerationForDynamicBraking",
+    "crossingObjComfortableDecelerationForTwoWheeler",
+    "crossingObjComfortableDecelerationForTwoWheelerDynamicBraking",
+    "crossingObjDecelerationThreshold4DynamicBraking",
+    "comfortableEgoYawRateThreshold",
+    "comfortableSafetyDistanceTurning",
+    "isDegradationToReducedFeatureScopeActivated",
+    "isMotorcyclistFilterNeeded",
+    "isControlledBrakeEnabled",
+    "minLatVelocityToBeTangentialTurningObject",
+    "minLatObjectVelocityToBeConsideredDuringTurn",
+    "minYawRateToBeTurningEgo",
+    "minConfidenceToAcceptClassifiedViewEstimation",
+    "necessityThresholdToActivateTTCConsistencyCheck",
+    "maxTtc2dToBeChecked",
+    "maxTtc3dToBeChecked",
+    "isSideCollisionZoneCalculationForFCTAEnabled",
+    "signalNoiseRatioThresholdForNormVxCyclists",
+    "signalNoiseRatioThresholdForNormVxPedestrians",
+    "signalNoiseRatioThresholdForNormVxPoweredTwoWheelers",
+    "sit2dRecommendedExecutionTimeThresholdForConfirmingAebReaction",
+    "maxEgoYawRateToConsiderStraightEgoDriving",
+    "maxEgoVelocityToBeClassifiedAsLowSpeedEgoTurn"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "aDtminimum": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metrepersecondcubic",
+      "description": "MANDATORY_VEHICLE_PROPERTY The minimum rate of change of acceleration, jerk #P_aDtminimum"
+    },
+    "maxDecelerationAeb": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "MANDATORY_VEHICLE_PROPERTY The maximum rate of deceleration #P_maxDecelerationAeb"
+    },
+    "maxDecelerationPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "MANDATORY_VEHICLE_PROPERTY The maximum rate of deceleration #P_maxDecelerationPartialBrake"
+    },
+    "maxDecelerationBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "MANDATORY_VEHICLE_PROPERTY The maximum rate of deceleration #P_maxDecelerationBrakeAssist"
+    },
+    "brakeLatency": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "MANDATORY_VEHICLE_PROPERTY The configurable parameter for brake latency #P_brakeLatency"
+    },
+    "minimumAbsoluteVelocityOverGroundToCalculateObjectYawAngle": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Lower threshold for absolute object overground velocity below which no yaw angle and yaw rate calculation shall be performed"
+    },
+    "frontbumper_overlap_frac_necessary": {
+      "type": "number",
+      "minimum": -50.0,
+      "maximum": 50.0,
+      "unit": "na",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ The configuration parameter for front bumper overlap #P_frontbumperOverlapFracNecessary"
+    },
+    "frontbumper_overlap_frac_necessary_for_cyclist": {
+      "type": "number",
+      "minimum": -50.0,
+      "maximum": 50.0,
+      "unit": "na",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ The configuration parameter for front bumper overlap for cyclist #P_frontbumperOverlapFracNecessaryForCyclist"
+    },
+    "maxVelocityReductionAEB": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 99.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ The configuration parameter for the maximum velocity reduction during a full emergency brake. #P_maxVelocityReductionAEB"
+    },
+    "maxVelocityReductionEBA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 99.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ The configuration parameter for the maximum velocity reduction during an emergency brake assist. #P_maxVelocityReductionEBA"
+    },
+    "maxVelocityReductionCIUOncomingAEB": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 99.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ The configuration parameter for the maximum velocity reduction during a CIU oncoming emergency brake. #P_maxVelocityReductionCIUOncomingAEB"
+    },
+    "dxSecureCyclistRelativeVelocity": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 30.0,
+        "unit": "metrepersecond"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "MANDATORY_VEHICLE_PROPERTY Parameters to tune the cyclist dx secure velocity, points on characteristic curve #P_dxSecureCyclistRelativeVelocity"
+    },
+    "dxSecureLongitudinalCyclistDistance": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "MANDATORY_VEHICLE_PROPERTY Parameters to tune the longitudinal cyclist dx secure distance, points on characteristic curve #P_dxSecureLongitudinalCyclistDistance"
+    },
+    "dxSecureLateralCyclistDistance": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "MANDATORY_VEHICLE_PROPERTY Parameters to tune the lateral cyclist dx secure distance, points on characteristic curve #P_dxSecureLateralCyclistDistance"
+    },
+    "dxSecurePedestrianRelativeVelocity": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 30.0,
+        "unit": "metrepersecond"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "MANDATORY_VEHICLE_PROPERTY Parameters to tune the pedestrian dx secure velocity, points on characteristic curve #P_dxSecurePedestrianRelativeVelocity"
+    },
+    "dxSecureLongitudinalPedestrianDistance": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "MANDATORY_VEHICLE_PROPERTY Parameters to tune the longitudinal pedestrian dx secure distance, points on characteristic curve #P_dxSecureLongitudinalPedestrianDistance"
+    },
+    "dxSecureLateralPedestrianDistance": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "MANDATORY_VEHICLE_PROPERTY Parameters to tune the lateral pedestrian dx secure distance, points on characteristic curve #P_dxSecureLateralPedestrianDistance"
+    },
+    "dxSecureVehiclesRelativeVelocity": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 30.0,
+        "unit": "metrepersecond"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "MANDATORY_VEHICLE_PROPERTY Parameters to tune the vehicle dx secure velocity, points on characteristic curve #P_dxSecureVehiclesRelativeVelocity"
+    },
+    "dxSecureVehiclesDistance": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "MANDATORY_VEHICLE_PROPERTY Parameters to tune the vehicle dx secure distance, points on characteristic curve #P_dxSecureVehiclesDistance"
+    },
+    "ttbOffset_EFTA_Time_0": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "second",
+      "description": "MANDATORY_VEHICLE_PROPERTY This parameter configures a time offset for the brake execution based on the TTB. The brake will be recommended if TTB - offset <= 0s (applies only to EFTA scenarios, first point on characteristic curve)"
+    },
+    "ttbOffset_EFTA_Time_1": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "second",
+      "description": "MANDATORY_VEHICLE_PROPERTY This parameter configures a time offset for the brake execution based on the TTB. The brake will be recommended if TTB - offset <= 0s (applies only to EFTA scenarios, second point on characteristic curve)"
+    },
+    "ttbOffset_EFTA_Time_2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "second",
+      "description": "MANDATORY_VEHICLE_PROPERTY This parameter configures a time offset for the brake execution based on the TTB. The brake will be recommended if TTB - offset <= 0s (applies only to EFTA scenarios, third point on characteristic curve)"
+    },
+    "ttbOffset_EFTA_Time_3": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "second",
+      "description": "MANDATORY_VEHICLE_PROPERTY This parameter configures a time offset for the brake execution based on the TTB. The brake will be recommended if TTB - offset <= 0s (applies only to EFTA scenarios, fourth point on characteristic curve)"
+    },
+    "ttbOffset_EFTA_Time_4": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "second",
+      "description": "MANDATORY_VEHICLE_PROPERTY This parameter configures a time offset for the brake execution based on the TTB. The brake will be recommended if TTB - offset <= 0s (applies only to EFTA scenarios, fifth point on characteristic curve)"
+    },
+    "ttbOffset_EFTA_Velocity_0": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metrepersecond",
+      "description": "MANDATORY_VEHICLE_PROPERTY This parameter configures the corresponding velocity for the time offset for the brake execution based on the TTB. The brake will be recommended if TTB - offset <= 0s (applies only to EFTA scenarios, first point on characteristic curve)"
+    },
+    "ttbOffset_EFTA_Velocity_1": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metrepersecond",
+      "description": "MANDATORY_VEHICLE_PROPERTY This parameter configures the corresponding velocity for the time offset for the brake execution based on the TTB. The brake will be recommended if TTB - offset <= 0s (applies only to EFTA scenarios, second point on characteristic curve)"
+    },
+    "ttbOffset_EFTA_Velocity_2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metrepersecond",
+      "description": "MANDATORY_VEHICLE_PROPERTY This parameter configures the corresponding velocity for the time offset for the brake execution based on the TTB. The brake will be recommended if TTB - offset <= 0s (applies only to EFTA scenarios, third point on characteristic curve)"
+    },
+    "ttbOffset_EFTA_Velocity_3": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metrepersecond",
+      "description": "MANDATORY_VEHICLE_PROPERTY This parameter configures the corresponding velocity for the time offset for the brake execution based on the TTB. The brake will be recommended if TTB - offset <= 0s (applies only to EFTA scenarios, fourth point on characteristic curve)"
+    },
+    "ttbOffset_EFTA_Velocity_4": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metrepersecond",
+      "description": "MANDATORY_VEHICLE_PROPERTY This parameter configures the corresponding velocity for the time offset for the brake execution based on the TTB. The brake will be recommended if TTB - offset <= 0s (applies only to EFTA scenarios, fifth point on characteristic curve)"
+    },
+    "minVelocityForObjectToBeClassifiedAsOncomingCyclistEFTA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter configures the minimum absolute velocity for the object to be classified as oncoming cyclist for EFTA feature. #P_minVelocityForObjectToBeClassifiedAsOncomingCyclistEFTA"
+    },
+    "minVelocityForObjectToBeClassifiedAsOncomingEFTA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter configures the minimum velocity for the object to be classified as oncoming for EFTA feature. #P_minVelocityForObjectToBeClassifiedAsOncomingEFTA"
+    },
+    "maxVelocityForObjectToBeClassifiedAsOncomingEFTA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 99.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter configures the maximum velocity for the object to be classified as oncoming for EFTA feature. #P_maxVelocityForObjectToBeClassifiedAsOncomingEFTA"
+    },
+    "minVelocityForObjectToBeClassifiedAsOncomingCIU": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter configures the minimum velocity for the object to be classified as oncoming for CIU and CIU oncoming feature. #P_minVelocityForObjectToBeClassifiedAsOncomingCIU"
+    },
+    "minVelocityForObjectToBeClassifiedAsOncomingVRU": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter configures the minimum absolute velocity for the object to be classified as oncoming for VRU feature. #P_minVelocityForObjectToBeClassifiedAsOncomingVRU"
+    },
+    "minLongitudinalVelocityForObjectToBeClassifiedAsOncomingVRU": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 0.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter configures the minimum longitudinal velocity for the object to be classified as oncoming for VRU feature. #P_minLongitudinalVelocityForObjectToBeClassifiedAsOncomingVRU"
+    },
+    "maxVelocityForObjectToBeConsideredForCIUOncomingBehavior": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 99.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter configures the maximum velocity for the object to be classified as oncoming for CIU oncoming feature. #P_maxVelocityForObjectToBeConsideredForCIUOncomingBehavior"
+    },
+    "maxAdditionalFrontBumperWidth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter configures the maximal additional front bumper width used in LTA (RTA for left-handed traffic) scenarios #P_maxAdditionalFrontBumperWidth"
+    },
+    "maxWheelAngleFront": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "radian",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter configures the absolute value of the angle of the front wheels at which the maximal additional front bumper width is reached #P_maxWheelAngleFront"
+    },
+    "handOfTrafficThreshold": {
+      "type": "integer",
+      "minimum": -128,
+      "maximum": 127,
+      "unit": "na",
+      "description": "NOT_IN_USE This parameters configures a threshold for determining the hand of traffic. If the value of the latter is below this threshold then we assume left-hand traffic, otherwise right-hand traffic #P_handOfTrafficThreshold"
+    },
+    "scalingFactorForDxSecureBasedOnEgoDeceleration": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "scalar"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter array configures scaling factors which are used as multiplier to dxSecure for pedestrians based on the ego deceleration. #P_scalingFactorForDxSecureBasedOnEgoDeceleration"
+    },
+    "egoDecelerationValuesForDxSecure": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter array configures ego deceleration in m/sqr(s) values (in absolute numbers) that are used to determine the scaling factors (array above). #P_egoDecelerationValuesForDxSecure"
+    },
+    "eba2dAxvThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metrepersecondsquared",
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ EBA 2D Axv threshold #P_eba2dAxvThreshold"
+    },
+    "minBrakePressureForFCWLate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0,
+      "unit": "bar",
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter configures the minimum brake pressure needed such that the FCW behavior will be recommended #P_minBrakePressureForFCWLate"
+    },
+    "aebAdjustWarningStgOffsetValueEarly": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter value is use to adjust the Aeb warning stage early by adding to the ttw #P_aebAdjustWarningStgOffsetValueEarly"
+    },
+    "aebAdjustWarningStgOffsetValueNormal": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter value is use to adjust the Aeb warning stage normal #P_aebAdjustWarningStgOffsetValueNormal"
+    },
+    "aebAdjustWarningStgOffsetValueLate": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter value is use to adjust the Aeb warning stage late by adding to ttw #P_aebAdjustWarningStgOffsetValueLate"
+    },
+    "timeOffsetForPreFillExecution": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter is used to control the execution time of pre fill behaviors prior to an AEB-intervention #P_timeOffsetForPreFillExecution"
+    },
+    "egoVelocityInMetresPerSecondForVruWarningBehaviorsTimeOffsets": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 30.0,
+        "unit": "metrepersecond"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter set is used to control for which ego velocities (in metres per second) which time offsets for VRU warning behaviors are used #P_egoVelocityInMetresPerSecondForVruWarningBehaviorsTimeOffsets"
+    },
+    "timeOffsetRelativeToFrontbumperTtcForVruFcwExecution": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter set is used to control the execution time of VRU FCW behavior prior to an AEB-intervention relative to the frontbumper TTC #P_timeOffsetRelativeToFrontbumperTtcForVruFcwExecution"
+    },
+    "timeOffsetRelativeToTtbForVruBrakeJerkExecution": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter set is used to control the execution time of the VRU BrakeJerk behavior prior to an AEB-intervention #P_timeOffsetRelativeToTtbForVruBrakeJerkExecution"
+    },
+    "egoVelocityInMetresPerSecondForCiuWarningBehaviorsTimeOffsets": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 30.0,
+        "unit": "metrepersecond"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter set is used to control for which ego velocities (in metres per second) which time offsets for CIU warning behaviors are used #P_egoVelocityInMetresPerSecondForCiuWarningBehaviorsTimeOffsets"
+    },
+    "timeOffsetToAebInSecondsForCiuBrakeJerkBehavior": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "second"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter set is used to control the execution time of the CIU brake jerk behavior prior to an AEB-intervention #P_timeOffsetToAebInSecondsForCiuBrakeJerkBehavior"
+    },
+    "timeOffsetToAebInSecondsForCiuFcwBehavior": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "second"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ This parameter set is used to control the execution time of the CIU FCW behavior prior to an AEB-intervention #P_timeOffsetToAebInSecondsForCiuFcwBehavior"
+    },
+    "yawRateThresholdInRadPerSecToUseConstYawRateModel": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "na",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter is used by the TTC-calculator to decide if the ego travels straight or is in a curve #P_yawRateThresholdInRadPerSecToUseConstYawRateModel"
+    },
+    "yawRateChangeThresholdInRadPerSquareSecToUseConstYawRateChangeModel": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "na",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter is used by the TTC-calculator to decide if the ego travels on a constant curve or with changing radius and changing yaw rate #P_yawRateChangeThresholdInRadPerSquareSecToUseConstYawRateChangeModel"
+    },
+    "relAccelerationThresholdToUseConstAModel": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metrepersecondsquared",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter is used by the TTC-calculator to decide if a const-acceleration or const-velocity model is used #P_relAccelerationThresholdToUseConstAModel"
+    },
+    "maxLatMovingProbabilityForStandingObject": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "na",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter is used by the Comfort Swingout to decide if an object is moving based Probability of absolute lateral movement #P_maxLatMovingProbabilityForStandingObject"
+    },
+    "maxLongMovingProbabilityForStandingObject": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "na",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter is used by the Comfort Swingout to decide if an object is moving based on Probability of absolute longitudinal movement #P_maxLongMovingProbabilityForStandingObject"
+    },
+    "maxOvergroundVelocityForStandingObject": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter is used to decide if an object is moving based on object overground velocity #P_maxOvergroundVelocityForStandingObject"
+    },
+    "maxOvergroundVelocityForOncomingObjectFCTA": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter is used to decide if an object is oncoming based on object overground velocity #P_maxOvergroundVelocityForOncomingObject"
+    },
+    "safetyDistanceBetweenEgoAndTarget": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "na",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter is used by the Comfort Swingout to decide target and ego overlap #P_safetyDistanceBetweenEgoAndTarget"
+    },
+    "maxMovLaterallyHistoryForLongitudinalObject": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "na",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter is used to determine the overall moving direction of an object #P_maxMovLaterallyHistoryForLongitudinalObject"
+    },
+    "maxVelocityForInternalObjectTypeToBeClassifiedAsPedestrian": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter configures the maximum absolute velocity for the object to be classified as pedestrian for internal object type. #P_maxVelocityForInternalObjectTypeToBeClassifiedAsPedestrian"
+    },
+    "maxVelocityForInternalObjectTypeToBeClassifiedAsCyclist": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metrepersecond",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ This parameter configures the maximum absolute velocity for the object to be classified as cyclist for internal object type. #P_maxVelocityForInternalObjectTypeToBeClassifiedAsCyclist"
+    },
+    "minLateralProbabilityForCrossingVru": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ AEB Minimal lateral moving probability for crossing VRU object #P_minLateralProbabilityForCrossingVru"
+    },
+    "maxLongitudinalProbabilityForCrossingVru": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ AEB Maximal longitudinal moving probability for crossing VRU object #P_maxLongitudinalProbabilityForCrossingVru"
+    },
+    "aeb2DCiuNecessity_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D CIU necessity threshold (stage 1)"
+    },
+    "aeb2DCiuNecessity_stage_2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D CIU necessity threshold (stage 2)"
+    },
+    "aebFcwCiuExistenceProbabilityStages": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "scalar"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "#P_videoExistenceProbabilityStages"
+    },
+    "aebCiuOncomingSpecificNecessityStages": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "scalar"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "#P_ciuOncomingSpecificNecessityStages"
+    },
+    "aebCiuOncomingSpecificNecessityStagesDynamic": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "scalar"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "#P_ciuOncomingSpecificNecessityStagesDynamic"
+    },
+    "fcw2DCiuNecessity_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Acoustic and optic FCW 2D CIU necessity threshold (stage 1)"
+    },
+    "fcw2DCiuNecessity_stage_2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Acoustic and optic FCW 2D CIU necessity threshold (stage 2)"
+    },
+    "fcw2DCiuNecessity_stage_1_highVelocity": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Acoustic and optic FCW 2D CIU necessity threshold at high velocities (stage 1)"
+    },
+    "fcw2DCiuNecessity_stage_2_highVelocity": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Acoustic and optic FCW 2D CIU necessity threshold at high velocities (stage 2)"
+    },
+    "velocityThresholdForCiuWarningNecessityStages": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Velocity threshold above which the Ciu Fcw necessity thresholds are decreased #P_velocityThresholdForCiuWarningNecessityStages"
+    },
+    "aeb2DCiuNecessityDynamic_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ AEB 2D CIU necessity threshold in dynamic mode (stage 1)"
+    },
+    "aeb2DCiuNecessityDynamic_stage_2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ AEB 2D CIU necessity threshold in dynamic mode (stage 2)"
+    },
+    "fcw2DCiuNecessityDynamic_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ Acoustic and optic FCW 2D CIU necessity threshold in dynamic mode (stage 1)"
+    },
+    "fcw2DCiuNecessityDynamic_stage_2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ Acoustic and optic FCW 2D CIU necessity threshold in dynamic mode (stage 2)"
+    },
+    "fcw2DCiuNecessityDynamic_stage_1_highVelocity": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ Acoustic and optic FCW 2D CIU necessity threshold in dynamic mode at high velocities (stage 1)"
+    },
+    "fcw2DCiuNecessityDynamic_stage_2_highVelocity": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ Acoustic and optic FCW 2D CIU necessity threshold in dynamic mode at high velocities (stage 2)"
+    },
+    "ciuSpecificNecessityCascadeTurnOnEgoVelocityInKph": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ Lower ego velocity threshold in kph for turning off the CIU-specific necessity cascade #P_ciuSpecificNecessityCascadeTurnOnEgoVelocityInKph"
+    },
+    "aeb2DCiuNecessityThresholdForAbortion": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D CIU necessity threshold for abortion #P_aeb2DCiuNecessityThresholdForAbortion"
+    },
+    "eba2DCiuNecessityThresholdForAbortion": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ EBA 2D CIU necessity threshold for abortion #P_eba2DCiuNecessityThresholdForAbortion"
+    },
+    "aeb2DVruNecessity_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D VRU necessity threshold (stage 1)"
+    },
+    "aeb2DVruNecessity_stage_2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D VRU necessity threshold (stage 2)"
+    },
+    "fcw2DVruNecessity_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Acoustic and optic FCW 2D VRU necessity threshold (stage 1) #P_fcw2DVruNecessityStage"
+    },
+    "egoVelocityInMetresPerSecondForVruWarning": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre_per_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Ego velocity in metre per second to calculate necessity thresholds of stage 2 for acoustic and optic VRU FCW (for both dynamic and non-dynamic mode) #P_egoVelocityInMetresPerSecondForVruWarning"
+    },
+    "fcw2DVruNecessityThresholds_stage_2": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Acoustic and optic FCW 2D VRU necessity thresholds (stage 2), depending on ego-velocity #P_fcw2DVruNecessityThresholdsStage"
+    },
+    "relativeVelocityInMetresPerSecondForVruSpecificNecessityCascade": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre_per_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Ego velocity in metre per second to calculate the number of stages of the VRU-specific necessity cascade #P_relativeVelocityInMetresPerSecondForVruSpecificNecessityCascade"
+    },
+    "numberOfStagesForVruSpecificNecessityCascade": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Ego velocity in metre per second to calculate the number of stages of the VRU-specific necessity cascade Note: The data type intentionally is chosen as float_32 in order to ensure compatibility with interpolation methods #P_numberOfStagesForVruSpecificNecessityCascade"
+    },
+    "fcw2DVruNecessityThresholdsDynamic_stage_2": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Acoustic and optic FCW 2D VRU necessity thresholds (stage 2) in dynamic mode, depending on ego-velocity #P_fcw2DVruNecessityThresholdsDynamicStage2"
+    },
+    "aeb2DVruNecessityDynamic_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D VRU necessity threshold in dynamic mode (stage 1)"
+    },
+    "aeb2DVruNecessityDynamic_stage_2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D VRU necessity threshold in dynamic mode (stage 2)"
+    },
+    "fcw2DVruNecessityDynamic_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Acoustic and optic FCW 2D VRU necessity threshold in dynamic mode (stage 1) #P_fcw2DVruNecessityDynamicStage"
+    },
+    "vruSpecificNecessityCascadeTurnOffEgoVelocityInKph": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ Upper ego velocity threshold in kph for turning off the VRU-specific necessity cascade #P_vruSpecificNecessityCascadeTurnOffEgoVelocityInKph"
+    },
+    "maximumAngleBetweenTargetAndEgoVelocityVectors": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "radian",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ AEB upper threshold for angle in radians between target and ego velocity vectors for target movement to be sufficiently parallel to ego #P_maximumAngleBetweenTargetAndEgoVelocityVectors"
+    },
+    "minimalVelocityInKphToConsiderVruObjectAsMoving": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ Upper threshold for the absolute target velocity in kph below which a VRU object will be considered as stationary #P_minimalVelocityInKphToConsiderVruObjectAsMoving"
+    },
+    "minWidthHeightRatioOfCrossingCyclist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ AEB minimal ratio of width-height-ratio of the tofu bounding box for a cyclist to be considered crossing #P_minWidthHeightRatioOfCrossingCyclist"
+    },
+    "minLateralMovingProbCyclistCrossing": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ AEB Minimal lateral moving probability for a cyclist to be considered as crossing #P_minLateralMovingProbCyclistCrossing"
+    },
+    "aeb2DVruNecessityThresholdForAbortion": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D VRU necessity threshold for abortion #P_aeb2DVruNecessityThresholdForAbortion"
+    },
+    "aeb2DEftaNecessity_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D EFTA necessity threshold (stage 1)"
+    },
+    "aeb2DEftaNecessity_stage_2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D EFTA necessity threshold (stage 2)"
+    },
+    "aeb2DEftaNecessity_stage_3": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D EFTA necessity threshold (stage 3)"
+    },
+    "aeb2DFctaNecessity_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D FCTA necessity threshold (stage 1)"
+    },
+    "aeb2DFctaNecessity_stage_2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ AEB 2D FCTA necessity threshold (stage 2)"
+    },
+    "fcw2DFctaNecessity_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Acoustic and optic FCW 2D FCTA necessity threshold (stage 1)"
+    },
+    "fcw2DFctaNecessity_stage_2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ Acoustic and optic FCW 2D FCTA necessity threshold (stage 2)"
+    },
+    "tte_cascade_stage_1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ Stage 1 threshold for the TTE (time to execution) cascade (in s). This threshold must be greater than 2 * cycle time of sit2d (in s)."
+    },
+    "tte_cascade_stage_2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ Stage 2 threshold for the TTE (time to execution) cascade (in s). This threshold must be greater than 1 * cycle time of sit2d (in s)."
+    },
+    "tteCascadeStagesVruSpecific": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "OPTIONAL_PARAMETER_IN_CUS_PRJ VRU-specific Stage thresholds for the TTE (time to execution) cascade (in s). The lower thresholds still need to be larger than the cycle time of sit2d (in s)."
+    },
+    "crossingObjComfortableStopSafetyDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "Safety distance used for determining whether an crossing object can comfortably stop, if the object can stop with #P_crossingObjComfortableDeceleration from ego plus the safety distance we filter the object out. #P_crossingObjComfortableStopSafetyDistance"
+    },
+    "crossingObjComfortableDeceleration": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "Deceleration that is assumed to be comfortable for a object, If the object can stop with this deceleration from ego plus #P_crossingObjComfortableStopSafetyDistance we filter the object out. #P_crossingObjComfortableDeceleration"
+    },
+    "crossingObjComfortableDecelerationForDynamicBraking": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "Deceleration that is assumed to be comfortable for an object when it is already braking. // Currently, CV-PER tends to underestimate the deceleration of crossing objects - especially for dynamic // situations. Thus, if we see that PER estimates some negative value, it is quite probable that the // object in reality is/will brake stronger than this and hence we assume a stronger deceleration for the // brake. #P_crossingObjComfortableDecelerationForDynamicBraking"
+    },
+    "crossingObjComfortableDecelerationForTwoWheeler": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "Deceleration that is assumed to be comfortable for a two wheeler object, If the object can stop with this deceleration from ego plus #P_crossingObjComfortableStopSafetyDistance we filter the object out. #P_crossingObjComfortableDeceleration"
+    },
+    "crossingObjComfortableDecelerationForTwoWheelerDynamicBraking": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "Deceleration that is assumed to be comfortable for a two wheeler object when it is already braking. // Currently, CV-PER tends to underestimate the deceleration of crossing objects - especially for dynamic // situations. Thus, if we see that PER estimates some negative value, it is quite probable that the // object in reality is/will brake stronger than this and hence we assume a stronger deceleration for the // brake. #P_crossingObjComfortableDecelerationForDynamicBraking"
+    },
+    "crossingObjDecelerationThreshold4DynamicBraking": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "Lateral Deceleration threshold below which a target object is in a high-dynamic situation. For a target object whose lateral relative deceleration is below this threshold means that it is already braking and we assume a different comfortable deceleration. #P_crossingObjDecelerationThreshold4DynamicBraking"
+    },
+    "comfortableEgoYawRateThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "radian_per_second",
+      "description": "Yaw rate threshold below which ego is considered to be driving straight. #P_comfortableEgoYawRateThreshold"
+    },
+    "comfortableSafetyDistanceTurning": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "Safety distance used in case Ego is turning. #P_comfortableSafetyDistanceTurning"
+    },
+    "isDegradationToReducedFeatureScopeActivated": {
+      "type": "boolean",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ #P_isDegradationToReducedFeatureScopeActivated If this parameter is set to true, SIT-2D will only be compliant with the GSR II (2024) scope. No sufficient TP performance is expected for NCAP protocols. This parameter is not covered by any SWRS, it will be covered in the OD-OD-124356."
+    },
+    "isMotorcyclistFilterNeeded": {
+      "type": "boolean",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ #P_isMotorcyclistFilterNeeded If this parameter is set to true, SIT-2D will apply one more filter when object type is motorcyclist to be compliant with the GSR II (2024) scope. This parameter is not covered by any SWRS, it will be covered in the OD-OD-124356."
+    },
+    "isControlledBrakeEnabled": {
+      "type": "boolean",
+      "description": "DO_NOT_ADAPT_IN_CUS_PRJ #P_isControlledBrakeEnabled If this parameter is set to true, SIT-2D will request controlled braking acting dynamically on target."
+    },
+    "minLatVelocityToBeTangentialTurningObject": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "Minimal lateral velocity of the target object to be considered as tangential turning in an EFTA scenario if ego is NOT turning. #P_minLatVelocityToBeTangentialTurningObject"
+    },
+    "minLatObjectVelocityToBeConsideredDuringTurn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "Minimal lateral velocity of the target object to be considered for tangential turn detection in an EFTA scenario if ego is turning. #P_minLatObjectVelocityToBeConsideredDuringTurn"
+    },
+    "minYawRateToBeTurningEgo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "radian_per_second",
+      "description": "Minimal yawRate to be considered as active turning in an EFTA scenario. #P_minYawRateToBeTurningEgo"
+    },
+    "minConfidenceToAcceptClassifiedViewEstimation": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "Threshold for the confidence of the estimated classified view for an object to be accepted. If confidence is lower, notClassifed will be applied. #P_minConfidenceToAcceptClassifiedViewEstimation"
+    },
+    "necessityThresholdToActivateTTCConsistencyCheck": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "TTC consistency check will only be evaluated for behavior evaluations with necessity values above this threshold. #P_necessityThresholdToActivateTTCConsistencyCheck"
+    },
+    "maxTtc2dToBeChecked": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "Max time to image plane crossing based on 3d signals. #P_maxTtc2dToBeChecked"
+    },
+    "maxTtc3dToBeChecked": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "Max time to image plane crossing based on 3d signals. #P_maxTtc3dToBeChecked"
+    },
+    "isSideCollisionZoneCalculationForFCTAEnabled": {
+      "type": "boolean",
+      "description": "if #P_isSideCollisionZoneCalculationForFCTAEnabled is set to true, for FCTA behavior, SIT2D will calculate the SideCollisionZone."
+    },
+    "signalNoiseRatioThresholdForNormVxCyclists": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "Upper threshold for the signal-to-noise ratio (SNR) of the normVx signal for cyclists. A SNR below this threshold indicates a poor signal quality."
+    },
+    "signalNoiseRatioThresholdForNormVxPedestrians": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "Upper threshold for the signal-to-noise ratio (SNR) of the normVx signal for pedestrians. A SNR below this threshold indicates a poor signal quality."
+    },
+    "signalNoiseRatioThresholdForNormVxPoweredTwoWheelers": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "Upper threshold for the signal-to-noise ratio (SNR) of the normVx signal for powered two-wheelers. A SNR below this threshold indicates a poor signal quality."
+    },
+    "sit2dRecommendedExecutionTimeThresholdForConfirmingAebReaction": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "Threshold on the sit2d recommended time-to-execution (tte) for confirming an AEB behavior evaluation of a different SIT path. If the Sit2d tte is below this threshold, no AEB shall be allowed. #P_sit2dRecommendedExecutionTimeThresholdForConfirmingAebReaction"
+    },
+    "maxEgoYawRateToConsiderStraightEgoDriving": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "radian_per_second",
+      "description": "The maximum yaw rate of the ego vehicle to consider it as driving straight for a check on the recommended execution time for confirming an AEB. Note that there might be different thresholds applied for such classification across sit2d. #P_maxEgoYawRateToConsiderStraightEgoDriving"
+    },
+    "maxEgoVelocityToBeClassifiedAsLowSpeedEgoTurn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "The maximal velocity the ego vehicle can go to consider a turn maneuver a low-speed turn. Note that there might be different thresholds applied for such classification across sit2d. #P_maxEgoVelocityToBeClassifiedAsLowSpeedEgoTurn"
+    }
+  }
+}

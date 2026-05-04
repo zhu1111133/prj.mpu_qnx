@@ -1,0 +1,8 @@
+{
+  "maxAllowedGuidanceDeviation": 0.4,
+  "maxLocInaccuracy": 0.2,
+  "locSmoothingAlpha": 0.15,
+  "velocityThresholdForStandstill": 0.03,
+  "maxGuidanceVelocity": 8.0,
+  "motClosestPointInPathSequenceSearchWindowSize": 25
+}

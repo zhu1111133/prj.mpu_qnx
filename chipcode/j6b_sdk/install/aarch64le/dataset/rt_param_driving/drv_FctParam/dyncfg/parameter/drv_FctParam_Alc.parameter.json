@@ -1,0 +1,412 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_Alc Configuration values",
+  "description": "Configuration values for drv_FctParam_Alc",
+  "package": "drv_FctParam_Alc",
+  "required": [
+    "deactivateRedLineMarkings",
+    "alcFitted",
+    "displaySpeedConditionBypass",
+    "displaySpeedStartDebounce",
+    "displaySpeedEndDebounce",
+    "higherSpeedLimitActivation",
+    "higherSpeedLimitDeactivation",
+    "lowerSpeedLimitActivation",
+    "lowerSpeedLimitDeactivation",
+    "takeOverRequestMinDuration",
+    "bypassTorRequest",
+    "maximumDurationDriverIgnoresTor",
+    "bypassConditionDriverIgnoresTor",
+    "bypassArbitrationCondition",
+    "featureEnabledProcessorSource",
+    "enableHandsFreeAlc",
+    "enableResetConditionCommon",
+    "minAbortDuration",
+    "minOverrideDuration",
+    "use1StepHmiToInitiateLcmUneceR79",
+    "alcRegulationMode",
+    "driveModeLateral",
+    "suppressSpeedOutOfRangeDisplayText",
+    "bypassTimbaSelectionStrategy",
+    "timbaSelectionStrategyDebounceToValid",
+    "timbaSelectionStrategyDebounceToInvalid",
+    "lateralButtonEnabledConditionBypass",
+    "kpiEvaluatorSwitch",
+    "bypassDriverNotAttentive",
+    "enableAgsAlc",
+    "deltaUpperAgsSetspeed",
+    "deltaLowerAgsSetspeed",
+    "tipIndicatorLogicEnable",
+    "tipIndicatorFallingEdgeDebounceTime",
+    "durationAudioNotification",
+    "gazeLaneChangeLogicEnable",
+    "laneChangeForGazingDebounceTime",
+    "tipIndicatorLampRequestDebounceTime",
+    "roadTypePermittedWaitTime",
+    "enableHmiFeasibility",
+    "tcsEspOffButtonPressedConditionBypass",
+    "alcSwitchOverSyncDuration",
+    "bypassIndicatorCancelsLaneChange",
+    "bypassAccInactive",
+    "leaMode",
+    "leaLcmStartLeadTime",
+    "rollingTimeForEcalatedRequests",
+    "timeToInsufficientEngagement",
+    "timeToEorEscalatedWarning",
+    "timeToEorDirectControlAlert",
+    "enableDelayOfHandsOnWarning",
+    "delayOfHandsOnWarninginMs",
+    "timeToInitialHandsOffWarning",
+    "maxTimeToInitialHandsOffWarning",
+    "timeToEscalatedHandsOffWarning"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "deactivateRedLineMarkings": {
+      "type": "boolean",
+      "description": "@Class(A) Used to select Red Line Markings, to avoid confusion for driver in regards to LKS"
+    },
+    "alcFitted": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ALC fitted (0: not fitted, 1: fitted, 255: configuration based)"
+    },
+    "displaySpeedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of display speed out of range condition for Alc 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "displaySpeedStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce starting suppression time for displayed speed out of range condition,"
+    },
+    "displaySpeedEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce ending suppression time for displayed speed out of range condition,"
+    },
+    "higherSpeedLimitActivation": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Higher speed limit activation of display speed out of range suppression,"
+    },
+    "higherSpeedLimitDeactivation": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Higher speed limit Deactivation of display speed out of range suppression,"
+    },
+    "lowerSpeedLimitActivation": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Lower Speed limit Activation of display speed out of range suppression,"
+    },
+    "lowerSpeedLimitDeactivation": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Lower Speed limit Deactivation of display speed out of range suppression,"
+    },
+    "takeOverRequestMinDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The maximum duration, in milliseconds, of an ALC take over request"
+    },
+    "bypassTorRequest": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for TOR request"
+    },
+    "maximumDurationDriverIgnoresTor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) maximum duration for driver ignoring TOR before ALC switches to Fadeout"
+    },
+    "bypassConditionDriverIgnoresTor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for driver ignoring TOR for too long"
+    },
+    "bypassArbitrationCondition": {
+      "type": "boolean",
+      "description": "@Class(A) bypass parameter for alc arbitration"
+    },
+    "featureEnabledProcessorSource": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Feature enabled processor input source. 0: Own, 1: Common"
+    },
+    "enableHandsFreeAlc": {
+      "type": "boolean",
+      "description": "@Class(A) Allow ALC without hands-on detection"
+    },
+    "enableResetConditionCommon": {
+      "type": "boolean",
+      "description": "@Class(A) Enable reset conditions for common feature enabled processor"
+    },
+    "minAbortDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The minimum duration, in milliseconds, to show the abort message."
+    },
+    "minOverrideDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The minimum override duration, in milliseconds."
+    },
+    "use1StepHmiToInitiateLcmUneceR79": {
+      "type": "boolean",
+      "description": "@Class(A) Use 1 Step HMI to initiate lane change manoeuvre, from UNECE R79."
+    },
+    "alcRegulationMode": {
+      "enum": [
+        "noRegulation",
+        "r79",
+        "dcas"
+      ],
+      "description": "@Class(A) #AlcRegulation This is a Calibration Parameter to configure the vehicle as UNECE R79 compliant for the permitted road type usage. When not R79 compliant, the calculation of roadTypePermitted should be determined in the customer calculator. (0: No Regulation, 1: UNECE R79 compliant, 2: DCAS compliant)"
+    },
+    "driveModeLateral": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Set VMC Lateral Profiles. 0: Normal, 1: Eco and 2: Sport"
+    },
+    "suppressSpeedOutOfRangeDisplayText": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass parameter to suppress the Speed out of range HMI display text 0 : Do not suppress, 1 : suppress"
+    },
+    "bypassTimbaSelectionStrategy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for Timba Selection Strategy 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "timbaSelectionStrategyDebounceToValid": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The minimum duration, in milliseconds,For Timba Selection Strategy debounce is Valid."
+    },
+    "timbaSelectionStrategyDebounceToInvalid": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The minimum duration, in milliseconds, For Timba Selection Strategy debounce is Invalid."
+    },
+    "lateralButtonEnabledConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of lateral button pressed condition for ALC 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "kpiEvaluatorSwitch": {
+      "type": "integer",
+      "minimum": -128,
+      "maximum": 127,
+      "description": "@Class(A) KPI Evaluator switch -1: reset, 0: pause, 1: runCalculation"
+    },
+    "bypassDriverNotAttentive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) DriverNotAttentive (0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated)"
+    },
+    "enableAgsAlc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0 : Ags Alc is disabled , 1 : Ags Alc is enabled"
+    },
+    "deltaUpperAgsSetspeed": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Delta Upper Ags set speed"
+    },
+    "deltaLowerAgsSetspeed": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Delta lower Ags set speed"
+    },
+    "tipIndicatorLogicEnable": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or Disable tip indicator feature false: disable, true:enable"
+    },
+    "tipIndicatorFallingEdgeDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Tip indicator detection debounce time"
+    },
+    "durationAudioNotification": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Audio notification timer in milliseconds"
+    },
+    "gazeLaneChangeLogicEnable": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or Disable DMS driver Gaze lane change feature false: disable, true: enable"
+    },
+    "laneChangeForGazingDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change For Gazing Debounce Time"
+    },
+    "tipIndicatorLampRequestDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Tip indicator indicator lamp request debounce time. Lamp requested after this debounce time"
+    },
+    "roadTypePermittedWaitTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Road type permitted wait time. To wait until regular lane of travel is reached"
+    },
+    "enableHmiFeasibility": {
+      "type": "boolean",
+      "description": "@Class(A) Selects whether an feasibility status on HMI enabled."
+    },
+    "tcsEspOffButtonPressedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for Tcs Esp Off Button Pressed Condition ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true"
+    },
+    "alcSwitchOverSyncDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Alc function switch over synchronization time"
+    },
+    "bypassIndicatorCancelsLaneChange": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) IndicatorCancelsLaneChange (0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated)"
+    },
+    "bypassAccInactive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of ACC is not in active states or Cruise mode is not in ACC mode relevant for ALC ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "leaMode": {
+      "enum": [
+        "disabled",
+        "enabled",
+        "enabledExclusively"
+      ],
+      "description": "@Class(A) #LeaMode This is a Calibration Parameter to configure the vehicle as UNECE R79 compliance, LEA with R79 compliance and LEA without R79 compliance (0: disabled, 1: enabled, 2: enabledExclusively)"
+    },
+    "leaLcmStartLeadTime": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) When the time to LCM start is below this threshold, LEA may activate"
+    },
+    "rollingTimeForEcalatedRequests": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Rolling time window for checking for the number of escalated hands off and eyes off warnings issued by the system"
+    },
+    "timeToInsufficientEngagement": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The time the system must be disabled if the driver is deemed to be insufficiently engaged"
+    },
+    "timeToEorEscalatedWarning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The time after the initial eyes off warning until the escalated warning is given"
+    },
+    "timeToEorDirectControlAlert": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The time after the escalated eyes off warning until the direct control alert is given"
+    },
+    "enableDelayOfHandsOnWarning": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or Disable delay of hands on warning false: disable, true: enable"
+    },
+    "delayOfHandsOnWarninginMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The amount of time the hands off warning can be delayed when the system determines the driver is visually engaged"
+    },
+    "timeToInitialHandsOffWarning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The time to initial eyes off warning is issued"
+    },
+    "maxTimeToInitialHandsOffWarning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The time max to initial eyes off warning is issued"
+    },
+    "timeToEscalatedHandsOffWarning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The time to escalated hands off warning is issued after initial warning is issued"
+    }
+  }
+}

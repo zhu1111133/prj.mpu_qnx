@@ -1,0 +1,10 @@
+{
+  "modules": {
+    "vehicle": {
+      "options": "rbp_vme:default"
+    },
+    "vme": {
+      "options": "rbp_vme:default"
+    }
+  }
+}

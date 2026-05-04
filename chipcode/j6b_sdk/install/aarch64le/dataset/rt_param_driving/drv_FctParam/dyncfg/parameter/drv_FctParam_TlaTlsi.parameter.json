@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_TlaTlsi Configuration values",
+  "description": "Configuration values for drv_FctParam_TlaTlsi",
+  "package": "drv_FctParam_TlaTlsi",
+  "required": [
+    "waitingTimerDuration",
+    "remindingTimerDuration",
+    "exitTimerDuration"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "waitingTimerDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Duration of the waiting timer #P_WaitingTimerDuration"
+    },
+    "remindingTimerDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Duration of the reminding timer #P_RemindingTimerDuration"
+    },
+    "exitTimerDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Duration of the exit timer #P_ExitTimerDuration"
+    }
+  }
+}

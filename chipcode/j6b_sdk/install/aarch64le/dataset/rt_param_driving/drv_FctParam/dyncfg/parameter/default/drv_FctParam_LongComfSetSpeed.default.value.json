@@ -1,0 +1,14 @@
+{
+  "vSetSpeedMinKmhAcc": 20.0,
+  "vSetSpeedMinMphAcc": 12.0,
+  "vSetSpeedMaxKmhAcc": 210.0,
+  "vSetSpeedMaxMphAcc": 130.0,
+  "setSpeedBaseResolutionKmhAcc": 1.0,
+  "setSpeedBaseResolutionMphAcc": 1.0,
+  "setSpeedSmallStepSizeKphACC": 1.0,
+  "setSpeedSmallStepSizeMphACC": 1.0,
+  "setSpeedLargeStepSizeKphACC": 10.0,
+  "setSpeedLargeStepSizeMphACC": 5.0,
+  "vSetBelowVSetMinRequested_b": false,
+  "setSpeedRoundingStrategy": "roundingNearest"
+}

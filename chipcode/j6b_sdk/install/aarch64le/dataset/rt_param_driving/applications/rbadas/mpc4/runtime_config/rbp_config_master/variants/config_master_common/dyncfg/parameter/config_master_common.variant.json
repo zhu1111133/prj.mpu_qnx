@@ -1,0 +1,290 @@
+{
+  "modules": {
+    "acf": {
+      "options": {}
+    },
+    "acf_drive_mode": {
+      "options": {
+        "comfort_cn": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:acf_drivemode_comfort_cn/drv_EmgParam_acf_variant.acf_drivemode_comfort_cn.value.json"
+          ]
+        },
+        "comfort_eu": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:acf_drivemode_comfort_eu/drv_EmgParam_acf_variant.acf_drivemode_comfort_eu.value.json"
+          ]
+        },
+        "default": {
+          "base": "&drv_EmgParam:default"
+        },
+        "dynamic_cn": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:acf_drivemode_dynamic_cn/drv_EmgParam_acf_variant.acf_drivemode_dynamic_cn.value.json"
+          ]
+        },
+        "dynamic_eu": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:acf_drivemode_dynamic_eu/drv_EmgParam_acf_variant.acf_drivemode_dynamic_eu.value.json"
+          ]
+        },
+        "eco_cn": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:acf_drivemode_eco_cn/drv_EmgParam_acf_variant.acf_drivemode_eco_cn.value.json"
+          ]
+        },
+        "eco_eu": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:acf_drivemode_eco_eu/drv_EmgParam_acf_variant.acf_drivemode_eco_eu.value.json"
+          ]
+        },
+        "normal_cn": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:acf_drivemode_normal_cn/drv_EmgParam_acf_variant.acf_drivemode_normal_cn.value.json"
+          ]
+        }
+      },
+      "persistent": true
+    },
+    "application_param": {
+      "options": {}
+    },
+    "ems": {
+      "options": {}
+    },
+    "fct_aex": {
+      "options": {}
+    },
+    "fct_aeb_cust": {
+      "options": {}
+    },
+    "fct_alc": {
+      "options": {}
+    },
+    "fct_common": {
+      "options": {}
+    },
+    "fct_est": {
+      "options": {}
+    },
+    "fct_hf": {
+      "options": {}
+    },
+    "fct_lks": {
+      "options": {}
+    },
+    "fct_longcomf": {
+      "options": {}
+    },
+    "fct_lsa": {
+      "options": {}
+    },
+    "fct_lss": {
+      "options": {}
+    },
+    "fct_rsf": {
+      "options": {}
+    },
+    "fct_tla": {
+      "options": {}
+    },
+    "long_target": {
+      "options": {}
+    },
+    "mcam": {
+      "options": {}
+    },
+    "per": {
+      "options": {}
+    },
+    "sit": {
+      "options": {}
+    },
+    "sit_post": {
+      "options": {}
+    },
+    "sit2d": {
+      "options": {}
+    },
+    "trp_lat": {
+      "options": {}
+    },
+    "vehicle": {
+      "options": {
+        "ca": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:ca/drv_EmgParam_acf_brakeDistanceControl.ca.value.json",
+            "config_master_common:ca/drv_EmgParam_acf_followControl.ca.value.json",
+            "config_master_common:ca/drv_EmgParam_TrpLat.ca.value.json",
+            "config_master_common:ca/drv_EmgParam_TrpLatVariantLks.ca.value.json",
+            "config_master_common:ca/drv_McamParam_longCommon.ca.value.json",
+            "config_master_common:ca/drv_McamParam_SteeringAngle.ca.value.json",
+            "config_master_common:ca/drv_McamParam_SteeringAngleVariantAes.ca.value.json",
+            "config_master_common:ca/drv_McamParam_SteeringAngleVariantAlc.ca.value.json",
+            "config_master_common:ca/drv_McamParam_SteeringAngleVariant.ca.value.json",
+            "config_master_common:ca/drv_McamParam_SteeringAngleVariantEss.ca.value.json",
+            "config_master_common:ca/drv_McamParam_SteeringAngleVariantLks.ca.value.json",
+            "config_master_common:ca/drv_McamParam_SteeringAngleVariantLssComfort.ca.value.json",
+            "config_master_common:ca/drv_McamParam_SteeringAngleVariantLssEmergency.ca.value.json",
+            "config_master_common:ca/drv_McamParam_TrcLatVariantLks.ca.value.json",
+            "config_master_common:ca/drv_PerParam_HostVehicleParameters.ca.value.json",
+            "config_master_common:ca/drv_SppParam_SppTofuObjParam.ca.value.json"
+          ]
+        },
+        "chery_e0y": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:chery_e0y/drv_FctParam_Lks.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_EmgParam_acf_brakeDistanceControl.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_EmgParam_acf_followControl.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_EmgParam_TrpLat.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_EmgParam_TrpLatVariantAlc.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_EmgParam_TrpLatVariantLks.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_EmgParam_TrpLatVariantLssComfort.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_longCommon.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringAngle.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringAngleVariantAes.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringAngleVariantAlc.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringAngleVariant.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringAngleVariantEss.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringAngleVariantLks.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringAngleVariantLssComfort.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringAngleVariantLssEmergency.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringTorque.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringTorqueVariantAes.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringTorqueVariantAlc.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringTorqueVariant.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringTorqueVariantEss.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringTorqueVariantLks.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_SteeringTorqueVariantLssEmergency.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_TrajCtrlReqSel.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_McamParam_TrcLatVariantLks.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_PerParam_HostVehicleParameters.chery_e0y.value.json",
+            "config_master_common:chery_e0y/drv_SppParam_SppTofuObjParam.chery_e0y.value.json"
+          ]
+        },
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_Lks.default.value.json",
+            "drv_FctParam:default/drv_FctParam_Rsf.default.value.json",
+            "drv_FctParam:default/drv_FctParam_Est.default.value.json",
+            "drv_FctParam:default/drv_FctParam_Alc.default.value.json",
+            "drv_McamParam:default/drv_McamParam_MotionLongProc.default.value.json",
+            "drv_McamParam:default/drv_McamParam_MotionLongProcCust.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariant.default.value.json",
+            "drv_ApplicationParam:default/drv_ApplicationParam_FunctionCoding.default.value.json",
+            "drv_PerParam:default/drv_PerParam_HostVehicleParameters.default.value.json",
+            "drv_SppParam:default/drv_SppParam_SppTofuObjParam.default.value.json",
+            "drv_SppParam:default/drv_SppParam_SppVMopsObjParam.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLat.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantAes.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantAlc.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantEss.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantLks.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantLssComfort.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantLssEmergency.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_brakeDistanceControl.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_followControl.default.value.json",
+            "drv_McamParam:default/drv_McamParam_longCommon.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrajCtrlReqSel.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngle.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariant.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantAes.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantAlc.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantEss.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantLks.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantLssComfort.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantLssEmergency.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorque.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariant.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantAes.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantAlc.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantEss.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantLks.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantLssComfort.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantLssEmergency.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantAes.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantAlc.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantEss.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantLks.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantLssComfort.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantLssEmergency.default.value.json"
+          ]
+        },
+        "defender": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:defender/drv_McamParam_SteeringAngle.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringAngleVariantAes.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringAngleVariantAlc.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringAngleVariant.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringAngleVariantEss.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringAngleVariantLks.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringAngleVariantLssComfort.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringAngleVariantLssEmergency.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringTorque.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringTorqueVariantAes.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringTorqueVariantAlc.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringTorqueVariant.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringTorqueVariantEss.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringTorqueVariantLks.defender.value.json",
+            "config_master_common:defender/drv_McamParam_SteeringTorqueVariantLssEmergency.defender.value.json",
+            "config_master_common:defender/drv_PerParam_HostVehicleParameters.defender.value.json"
+          ]
+        },
+        "gac": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:gac/drv_EmgParam_acf_brakeDistanceControl.gac.value.json",
+            "config_master_common:gac/drv_EmgParam_acf_followControl.gac.value.json",
+            "config_master_common:gac/drv_SppParam_SppTofuObjParam.gac.value.json"
+          ]
+        },
+        "golf": {
+          "base": "&config_master_common:default",
+          "patches": [
+            "config_master_common:golf/drv_EmgParam_TrpLat.golf.value.json",
+            "config_master_common:golf/drv_EmgParam_TrpLatVariantAes.golf.value.json",
+            "config_master_common:golf/drv_EmgParam_TrpLatVariantAlc.golf.value.json",
+            "config_master_common:golf/drv_EmgParam_TrpLatVariantEss.golf.value.json",
+            "config_master_common:golf/drv_EmgParam_TrpLatVariantLks.golf.value.json",
+            "config_master_common:golf/drv_EmgParam_TrpLatVariantLssComfort.golf.value.json",
+            "config_master_common:golf/drv_EmgParam_TrpLatVariantLssEmergency.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringAngle.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringAngleVariantAes.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringAngleVariantAlc.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringAngleVariantEss.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringAngleVariant.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringAngleVariantLks.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringAngleVariantLssComfort.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringAngleVariantLssEmergency.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringTorque.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringTorqueVariantAes.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringTorqueVariantAlc.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringTorqueVariantEss.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringTorqueVariant.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringTorqueVariantLks.golf.value.json",
+            "config_master_common:golf/drv_McamParam_SteeringTorqueVariantLssEmergency.golf.value.json",
+            "config_master_common:golf/drv_McamParam_TrcLatVariantAes.golf.value.json",
+            "config_master_common:golf/drv_McamParam_TrcLatVariantAlc.golf.value.json",
+            "config_master_common:golf/drv_McamParam_TrcLatVariantEss.golf.value.json",
+            "config_master_common:golf/drv_McamParam_TrcLatVariantLks.golf.value.json",
+            "config_master_common:golf/drv_McamParam_TrcLatVariantLssComfort.golf.value.json",
+            "config_master_common:golf/drv_McamParam_TrcLatVariantLssEmergency.golf.value.json",
+            "config_master_common:golf/drv_PerParam_HostVehicleParameters.golf.value.json",
+            "config_master_common:golf/drv_SppParam_SppTofuObjParam.golf.value.json"
+          ]
+        }
+      },
+      "persistent": true
+    }
+  }
+}

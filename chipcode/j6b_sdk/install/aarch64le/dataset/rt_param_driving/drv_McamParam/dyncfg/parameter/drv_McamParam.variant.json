@@ -1,0 +1,51 @@
+{
+  "modules": {
+    "mcam": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_McamParam:default/drv_McamParam_longMiddleware.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLat.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "vehicle": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_McamParam:default/drv_McamParam_MotionLongProc.default.value.json",
+            "drv_McamParam:default/drv_McamParam_MotionLongProcCust.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariant.default.value.json",
+            "drv_McamParam:default/drv_McamParam_longCommon.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrajCtrlReqSel.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngle.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariant.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantAes.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantAlc.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantEss.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantLks.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantLssComfort.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringAngleVariantLssEmergency.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorque.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariant.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantAes.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantAlc.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantEss.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantLks.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantLssComfort.default.value.json",
+            "drv_McamParam:default/drv_McamParam_SteeringTorqueVariantLssEmergency.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantAes.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantAlc.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantEss.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantLks.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantLssComfort.default.value.json",
+            "drv_McamParam:default/drv_McamParam_TrcLatVariantLssEmergency.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    }
+  }
+}

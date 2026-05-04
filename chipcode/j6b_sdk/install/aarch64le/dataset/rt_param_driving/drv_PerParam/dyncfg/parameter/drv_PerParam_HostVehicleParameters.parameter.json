@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_PerParam_HostVehicleParameters Configuration values",
+  "description": "Configuration values for drv_PerParam_HostVehicleParameters",
+  "package": "drv_PerParam_HostVehicleParameters",
+  "required": [
+    "dxvMountPosAxSensor",
+    "dyvMountPosAxSensor",
+    "dVehicleWidthMin_sw",
+    "dVehicleWidthMax_sw",
+    "dxvFrontBumper_sw",
+    "dxvRearBumper_sw",
+    "fak1uBetaCorrSideSlipAngle_uw",
+    "lWheelBase_sw",
+    "lWheelTrack_sw",
+    "vCh_sw",
+    "tLatencyWheelVelocity",
+    "tLatencyPsiDt",
+    "tLatencyVxvSensor",
+    "roadWheelAngleGainHvm",
+    "curbVehMass",
+    "grossVehMass",
+    "maxTowableMass",
+    "driveTrainConfig"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "dxvMountPosAxSensor": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "@Class(C) dxvMountPosAxSensor Longitudinal mounting position of the longitudinal acceleration sensor in vehicle coordinate system with origin middle of the rear axis shall be provided. Note: For definition of coordinate system and origin, see item PJ-OneDriving_L4_SuSy_EMS_157. Phys Unit: m @Min(-2.0) @Max(5.0)"
+    },
+    "dyvMountPosAxSensor": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 2.0,
+      "unit": "metre",
+      "description": "@Class(C) dyvMountPosAxSensor Lateral mounting position of the longitudinal acceleration sensor in vehicle coordinate system with origin middle of the rear axis shall be provided. Note: For definition of coordinate system and origin, see item PJ-OneDriving_L4_SuSy_EMS_157. Phys Unit: m @Min(-2.0) @Max(2.0)"
+    },
+    "dVehicleWidthMin_sw": {
+      "type": "number",
+      "minimum": 1.5,
+      "maximum": 2.5,
+      "description": "@Class(C) dVehicleWidthMin_sw The minimum width of the ego vehicle shall be provided. Note: minimum in this context means without the mirrors. Norm factor: [Norm_dSW_ub] Phys Unit: m @Min(1.5) @Max(2.5)"
+    },
+    "dVehicleWidthMax_sw": {
+      "type": "number",
+      "minimum": 1.5,
+      "maximum": 3,
+      "description": "@Class(C) dVehicleWidthMax_sw The maximum width of the ego vehicle shall be provided. Note: maximum in this context means including the mirrors. Norm factor: [Norm_dSW_ub] Phys Unit: m @Min(1.5) @Max(3)"
+    },
+    "dxvFrontBumper_sw": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "@Class(C) dxvFrontBumper_sw The longitudinal position of the front bumper in the ego vehicle coordinate system with orientation according to DIN 70000 and origin in the center of the rear axle shall be provided. Norm factor: [Norm_dSW_ub] Phys Unit: m @Min(0.0) @Max(5.0)"
+    },
+    "dxvRearBumper_sw": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 0.0,
+      "description": "@Class(C) dxvRearBumper_sw The longitudinal position of the rear bumper in the ego vehicle coordinate system with orientation according to DIN 70000 and origin in the centre of the rear axle shall be provided. Norm factor: [Norm_dSW_ub] Phys Unit: m @Min(-2.0) @Max(0.0)"
+    },
+    "fak1uBetaCorrSideSlipAngle_uw": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.008,
+      "description": "@Class(C) fak1uBetaCorrSideSlipAngle_uw The averaged gradient of the side slip angle referring to the rear axle of the ego vehicle shall be provided. Norm factor: [Norm_fak1uw_ul] Phys Unit: rad*s^2/m @Min(0.0) @Max(0.008)"
+    },
+    "lWheelBase_sw": {
+      "type": "number",
+      "minimum": 1.5,
+      "maximum": 3.5,
+      "description": "@Class(C) lWheelBase_sw The distance between the front axle and the rear axle of the ego vehicle shall be provided. Note: The exact length of the wheel base which actually describes the geometry of the ego vehicle shall be used. Norm factor: [Norm_lSW_uw] Phys Unit: m @Min(1.5) @Max(3.5)"
+    },
+    "lWheelTrack_sw": {
+      "type": "number",
+      "minimum": 1.2,
+      "maximum": 2.4,
+      "description": "@Class(C) lWheelTrack_sw The mean of the distances between the center of the left and right wheel of any axle shall be provided. Note: The exact length of the wheel track which actually describes the geometry of the ego vehicle shall be used. Norm factor: [Norm_lSW_uw] Phys Unit: m @Min(1.2) @Max(2.4)"
+    },
+    "vCh_sw": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 50.0,
+      "description": "@Class(C) vCh_sw The characteristic velocity (Charakteristische Geschwindigkeit) of the ego vehicle shall be delivered. Note: The characteristic velocity is defined as the velocity at which the steering sensitivity of the ego vehicle attains its maximum. Norm factor: [Norm_vSW_uw] Phys Unit: m/s @Min(10.0) @Max(50.0)"
+    },
+    "tLatencyWheelVelocity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.2,
+      "description": "@Class(C) tLatencyWheelVelocity Latency time between the measurement and reception time of wheel velocity signals shall be delivered. Norm factor: [Norm_tAbsUL_ul] Phys Unit: s @Min(0.0) @Max(0.2)"
+    },
+    "tLatencyPsiDt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.2,
+      "description": "@Class(C) tLatencyPsiDt Latency time between the measurement and reception time of yaw rate signal shall be delivered. Norm factor: [Norm_tAbsUL_ul] Phys Unit: s @Min(0.0) @Max(0.2)"
+    },
+    "tLatencyVxvSensor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.2,
+      "description": "@Class(C) tLatencyVxvSensor Latency time between the measurement and reception time of longitudinal velocity signal vxvSensor shall be delivered. Norm factor: [Norm_tAbsUL_ul] Phys Unit: s @Min(0.0) @Max(0.2)"
+    },
+    "roadWheelAngleGainHvm": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.2,
+      "description": "@Class(A) A gain on the actual road wheel angle output signal for AlpWheelAngN Phys Unit: none @Min(0.8) @Max(1.2)"
+    },
+    "curbVehMass": {
+      "type": "number",
+      "minimum": 300.0,
+      "maximum": 80000.0,
+      "unit": "kilo_gram",
+      "description": "@Class(C) curbVehMass Total mass of ego vehicle with standard equipment and all necessary operating consumables Phys Unit: kg @Min(300.0) @Max(80000.0)"
+    },
+    "grossVehMass": {
+      "type": "number",
+      "minimum": 300.0,
+      "maximum": 80000.0,
+      "unit": "kilo_gram",
+      "description": "@Class(C) grossVehMass Technically permissible maximum mass without trailer. Phys Unit: kg @Min(300.0) @Max(80000.0)"
+    },
+    "maxTowableMass": {
+      "type": "number",
+      "minimum": 300.0,
+      "maximum": 80000.0,
+      "unit": "kilo_gram",
+      "description": "@Class(C) maxTowableMass Technically permissible maximum towable mass. Phys Unit: kg @Min(300.0) @Max(80000.0)"
+    },
+    "driveTrainConfig": {
+      "enum": [
+        "fwd",
+        "rwd",
+        "awd"
+      ],
+      "description": "@Class(N) Drive train configuration"
+    }
+  }
+}

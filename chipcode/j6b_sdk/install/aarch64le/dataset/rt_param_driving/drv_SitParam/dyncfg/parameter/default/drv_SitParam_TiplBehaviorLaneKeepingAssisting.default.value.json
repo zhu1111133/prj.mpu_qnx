@@ -1,0 +1,66 @@
+{
+  "comfortOffsetTruck": 0.3,
+  "comfortOffsetGuardrail": 0.2,
+  "velocityEgoVehicleLowerThreshold": 60.0,
+  "velocityEgoVehicleUpperThreshold": 130.0,
+  "lookAheadDistance": 0.7,
+  "startOffsetDrivingDebounceTime": 0.3,
+  "maximumLaneWidth": 4.0,
+  "vehicleDetectedProbabilityThreshold": 0.7,
+  "minimumDistanceRoadEdgeToEgoLine": 1.0,
+  "cancelMinimumDistanceRoadEdgeToEgoLine": 1.5,
+  "vehicleLaneWidthRatioLimit": 1.0,
+  "truckDetectedProbabilityThreshold": 0.6,
+  "truckAbsoluteVelocityThreshold": 30.0,
+  "truckMinRelativeVelocity": -10.0,
+  "truckMaxRelativeVelocity": -60.0,
+  "truckDetectedDebounceTime": 0.5,
+  "truckNextLongitudinalDistanceLower": 50.0,
+  "truckNextLongitudinalDistanceUpper": 100.0,
+  "truckRelativeVelocityThresholds": [
+    10.0,
+    30.0,
+    45.0,
+    60.0
+  ],
+  "truckLongitudinalDistanceThresholds": [
+    35.0,
+    55.0,
+    65.0,
+    80.0
+  ],
+  "truckRelativeVelocityForPositionalError": [
+    10.0,
+    30.0,
+    45.0,
+    60.0
+  ],
+  "truckPositionalErrorLowRange": [
+    0.4,
+    0.4,
+    0.4,
+    0.4
+  ],
+  "truckPositionalErrorMidRange": [
+    0.4,
+    0.4,
+    0.4,
+    0.4
+  ],
+  "truckPositionalErrorHighRange": [
+    0.4,
+    0.4,
+    0.4,
+    0.4
+  ],
+  "guardrailLookAheadDistance": 10.0,
+  "guardrailCurvatureThresholdLow": 0.0,
+  "guardrailCurvatureThresholdHigh": 0.02,
+  "guardrailDistanceToRoadEdgeThresholdLow": 2.0,
+  "guardrailDistanceToRoadEdgeThresholdHigh": 3.0,
+  "distanceLowerThresholdRoadEdgeOnBothSides": 5.0,
+  "parametersOffsetDriving_parking_maxLateralSpaceForParkingObjectRatio": 0.15,
+  "selfAssessorLateralLaneDriving_laneModelStabilityDebounceTime": 5.0,
+  "selfAssessorLateralLaneDriving_laneModelInstabilityDebounceTime": 0.5,
+  "stationaryObjectSelectionEgoMoving_vxEgoMax": 22.22
+}

@@ -1,0 +1,7 @@
+{
+  "otaSitAvailabilityCheckDuration": 2000,
+  "otaMaxExecutionDuration": 15000,
+  "otaEnabled": true,
+  "otaVelocityThreshold": 60.0,
+  "speedLimitControlDuration": 5000
+}

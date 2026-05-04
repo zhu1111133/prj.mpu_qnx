@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SppParam_SppVMopsObjParam Configuration values",
+  "description": "Configuration values for drv_SppParam_SppVMopsObjParam",
+  "package": "drv_SppParam_SppVMopsObjParam",
+  "required": [
+    "m_cam_dx",
+    "m_cam_dy",
+    "m_cam_dz"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "m_cam_dx": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "camera mounting position dx"
+    },
+    "m_cam_dy": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "camera mounting position dy"
+    },
+    "m_cam_dz": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "camera mounting position dz"
+    }
+  }
+}

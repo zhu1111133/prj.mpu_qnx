@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SitParam_TiplBehLKCoDriverLatRtlPedBehaviorSpecificParams Configuration values",
+  "description": "Configuration values for drv_SitParam_TiplBehLKCoDriverLatRtlPedBehaviorSpecificParams",
+  "package": "drv_SitParam_TiplBehLKCoDriverLatRtlPedBehaviorSpecificParams",
+  "required": [
+    "targetCorridorParameters_isLaneCenteringRequired",
+    "targetCorridorParameters_offsetCorridorValues",
+    "targetCorridorParameters_offsetCorridorLaneWidthValues",
+    "targetCorridorParameters_dySafetyDistanceToActivationSide",
+    "targetCorridorParameters_dySafetyDistanceToNonActivationSide",
+    "targetCorridorParameters_xMinimumLineEnd",
+    "stabilizationParameters_stabilizationScaleFactorForMaximumDistanceToleranceRelativeToVehicleWidth",
+    "stabilizationParameters_maxLateralVelocityTowardsBorder",
+    "stabilizationParameters_maxLateralVelocityTowardsOppositeBorder",
+    "stabilizationParameters_stabilizationMinimumTimeForOrientation"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "targetCorridorParameters_isLaneCenteringRequired": {
+      "type": "boolean",
+      "description": "@Class(A) Target Corridor - Lane Centering Toggling. true: valid lane marking is existing, false: invalid lane marking If valid lane marking is existing the system will return to the lane center when leaving the lane."
+    },
+    "targetCorridorParameters_offsetCorridorValues": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 0.75,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) Target Corridor - Offset Corridor. These values are used to interpolate Stabilization distance for the given remaining space. The higher the value the more the ego vehicle will be pushed back. @Min(0.0) @Max(0.75)"
+    },
+    "targetCorridorParameters_offsetCorridorLaneWidthValues": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) Target Corridor - Offset Corridor Lane Width. The used laneWidth does not include the laneSplit logic. In case of lane split the internal lane width is doubled. These values are used to interpolate stabilization distance @Min(0.0) @Max(10.0)"
+    },
+    "targetCorridorParameters_dySafetyDistanceToActivationSide": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Target Corridor - Safety Distance Activation Side. Safety distance relative to the lane marking of the activation side. The absolute distance is measured from corresponding lane marking to ego vehicle side. @Min(0.0) @Max(1.0)"
+    },
+    "targetCorridorParameters_dySafetyDistanceToNonActivationSide": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Target Corridor - Safety Distance Non-Activation Side. Safety distance relative to the opposite lane marking of the activation side. The absolute distance is measured from corresponding lane marking to ego vehicle side. @Min(0.0) @Max(1.0)"
+    },
+    "targetCorridorParameters_xMinimumLineEnd": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "unit": "metre",
+      "description": "@Class(A) Target Corridor - Minimum Line End. Returns the minimum line length which is needed for Emg for the motion control. @Min(0.0) @Max(500.0)"
+    },
+    "stabilizationParameters_stabilizationScaleFactorForMaximumDistanceToleranceRelativeToVehicleWidth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "slope",
+      "description": "@Class(A) Stabilization condition - Distance tolerance from lane center Represents the maximum allowed tolerance value in lateral displacement in proportion to the actual lane width. @Min(0.0) @Max(1.0)"
+    },
+    "stabilizationParameters_maxLateralVelocityTowardsBorder": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Stabilization condition - Max lateral velocity towards border. Max lateral velocity towards the activation side before activation. @Min(0.0) @Max(10.0)"
+    },
+    "stabilizationParameters_maxLateralVelocityTowardsOppositeBorder": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Stabilization condition - Max lateral velocity towards opposite. Max lateral velocity towards opposite border(heading towards lane center) before deactivating. @Min(0.0) @Max(10.0)"
+    },
+    "stabilizationParameters_stabilizationMinimumTimeForOrientation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "@Class(A) Stabilization condition - Time threshold. Represents the time threshold the orientation shall be stable within given orientation tolerance. @Min(0.0) @Max(5.0)"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "variant_name": "yokohama",
+  "semantic_activateGnss": false,
+  "semantic_activateCornerVpsd": false,
+  "particlefilter_lowNoise_resampling_reduceParticles": false,
+  "particlefilter_lowNoise_centerSemantic_useSemanticHeading": true,
+  "particlefilter_highNoise_resampling_reduceParticles": false,
+  "particlefilter_highNoise_centerSemantic_useSemanticHeading": true,
+  "fpfilter_minimumExistenceProbability": 0.49,
+  "fpfilter_confidenceThreshold": 0.0001,
+  "fpfilter_minNumParkingSpaces": 2,
+  "fpfilter_allowNewStatusCheck": false,
+  "fpfilter_allowPredictedOccludedStatusCheck": false,
+  "fpfilter_allowPartlyMeasuredStatusCheck": false,
+  "floorestimation_isActive": false,
+  "trafosmoothing_isActive": true,
+  "trafosmoothing_alphaSES": 0.02
+}

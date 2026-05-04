@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_abd Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_abd",
+  "package": "drv_EmgParam_acf_abd",
+  "required": [
+    "ABDaDtLowerLimitAxvCv",
+    "ABDaDtLowerLimitBrakeOnly",
+    "ABDaDtUpperLimitAxvCv",
+    "ABDaDtUpperLimitAxvCvVLow",
+    "ABDaDtUpperLimitConst",
+    "ABDALowerComfBandMinForAcceleration",
+    "ABDaMinPropulsion",
+    "ABDaUpLimMinValuePayload",
+    "ABDaUpLimMinValueSlope",
+    "ABDaUpperLimitAxvCvBrakeOnly",
+    "ABDfak1uMaxUtilizationProp",
+    "ABDtDecRelADtUpperLimit",
+    "ABDtMaxADtUpperLimitVLow",
+    "ABDvADtLimitDriveOffActive",
+    "ABDvADtLimitDriveOffInactive",
+    "ABDvMaxNoAReductionSlope",
+    "ABDvMinFullAReductionSlope",
+    "ABDvTMaxADtLimitActive",
+    "ABDvTMaxADtLimitInactive",
+    "ABDaLowerLimitAxvCvLowSpeed",
+    "ABDaLowerLimitAxvCvHighSpeed",
+    "ABDfak1uAUpperLimitTrailer",
+    "ABDvALowerLimitAxvCvHigh",
+    "ABDvALowerLimitAxvCvLow",
+    "ABDmReductionPayloadXAxis",
+    "ABDfak2uReductionPayloadYAxis",
+    "ABDaxvReductionSlopeXAxis",
+    "ABDfak2uReductionSlopeYAxis",
+    "ABDtReleaseDecelerationTo0XAxis",
+    "ABDtReleaseDecelerationTo0YAxis"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ABDaDtLowerLimitAxvCv": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": -3.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximum negative jerk. Overall NVH parameter: determines brake noise versus dynamic. @Min(-5.0) @Max(-3.0)"
+    },
+    "ABDaDtLowerLimitBrakeOnly": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": -1.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Lower jerk limit in case of BrakeOnly state. @Min(-4.0) @Max(-1.0)"
+    },
+    "ABDaDtUpperLimitAxvCv": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 3.5,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximum positive jerk allowed. Higher values result in a quicker rising of the acceleration @Min(0.05) @Max(3.5)"
+    },
+    "ABDaDtUpperLimitAxvCvVLow": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximum positive jerk allowed at low speeds. Higher values result in a quicker rising of the acceleration at low speeds @Min(0.05) @Max(10.0)"
+    },
+    "ABDaDtUpperLimitConst": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre_per_cubic_second",
+      "description": "After cut out situations a constant positive jerk is used to reach command acceleration. @Min(0.0) @Max(2.0)"
+    },
+    "ABDALowerComfBandMinForAcceleration": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": 0.3,
+      "unit": "metre_per_square_second",
+      "description": "Minimum value for lower comfort band to allow acceleration. This is used, if the lower comfort band provided by the mixer is positive but becomes negative after the limitation of axvCvAim in ABD when trying to keep the difference between the mixer's axvCvAim and the lower comfort band. @Min(-4.0) @Max(0.3)"
+    },
+    "ABDaMinPropulsion": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.4,
+      "unit": "metre_per_square_second",
+      "description": "Assumption: propulsion can at least lead to an acceleration of ABDaMinPropulsion. Why: always keep just a little reserve. Should be kept very small! @Min(0.0) @Max(0.40)"
+    },
+    "ABDaUpLimMinValuePayload": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_square_second",
+      "description": "The reduction of the upper acceleration limit due to the vehicle payload mass has to stay above this value. Lager values result in less effect of the vehicle payload mass. @Min(0.0) @Max(3.0)"
+    },
+    "ABDaUpLimMinValueSlope": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_square_second",
+      "description": "The reduction of the upper acceleration limit due to the road slope has to stay above this value. Lager values result in less effect of the road slope. @Min(0.0) @Max(3.0)"
+    },
+    "ABDaUpperLimitAxvCvBrakeOnly": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second",
+      "description": "Maximum of command acceleration in brake only state. Smaller values result in enforced stronger deceleration in brake only state. @Min(-2.0) @Max(10.0)"
+    },
+    "ABDfak1uMaxUtilizationProp": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "Maximum acceleration based on propulsion: only this fraction of current maximum capability may be used. Why: if we use 100% of current propulsion capability, higher rotational speed is likely due to possible shift down. This is not comfortable. Better: keep a little reserve @Min(0.4) @Max(1.0)"
+    },
+    "ABDtDecRelADtUpperLimit": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 3.0,
+      "unit": "second",
+      "description": "The jerk should be adapted to enable an ending of any negative acceleration in this time. Lager values result in stronger allowed Jerks. @Min(0.1) @Max(3.0)"
+    },
+    "ABDtMaxADtUpperLimitVLow": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 3.0,
+      "unit": "second",
+      "description": "If the speed is vTMaxADtLimitActiv or lower the allowed jerk has to be at least large enough to allow the jerk limited command acceleration to rise to the unlimited command acceleration in this time. Smaller values result in stronger allowed Jerks. At speeds above vTMaxADtLimitInactiv this parameter has no influence. Between vTMaxADtLimitActiv and vTMaxADtLimitInactiv the jerk is slowly raised to the jerk required by this parameter. @Min(0.1) @Max(3.0)"
+    },
+    "ABDvADtLimitDriveOffActive": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "unit": "metre_per_second",
+      "description": "Vehicle speeds below this value force ABD to use ABDaDtUpperLimitAxvCvDriveOff @Min(0.0) @Max(8.0)"
+    },
+    "ABDvADtLimitDriveOffInactive": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 12.0,
+      "unit": "metre_per_second",
+      "description": "Vehicle speeds above this value force ABD to disregard ABDaDtUpperLimitAxvCvDriveOff. Between *active and *inactive jerk will be faded out. @Min(0.0) @Max(12.0)"
+    },
+    "ABDvMaxNoAReductionSlope": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre_per_second",
+      "description": "This value has to be smaller than ABDvMinFullReductionSlope. Below this velocity the reduction of the acceleration due to the road slope is deactivated. Higher values cause a deactivation of the reduction up to higher speeds. @Min(0.0) @Max(100.0)"
+    },
+    "ABDvMinFullAReductionSlope": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre_per_second",
+      "description": "This value has to be lager than ABDvMaxNoReductionSlope. Velocity above which the full possible reduction of the upper acceleration limitation due to the slope of the road is allowed. Even in full reaction it is always ensured, that the acceleration limit does not fall a positive acceleration of P_ABDaUpLimLowLimSlope. Lower values cause an activation of the reduction at lower speeds. @Min(0.0) @Max(100.0)"
+    },
+    "ABDvTMaxADtLimitActive": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre_per_second",
+      "description": "Below this speed the upper and lower jerk limitation has to end in a time of ABDtMaxADtUpperLimit seconds. This value has to be smaller than ABDvTMaxADtLimitInactive. @Min(0.0) @Max(30.0)"
+    },
+    "ABDvTMaxADtLimitInactive": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre_per_second",
+      "description": "Above this speed the parameter ABDtMaxADtUpperLimit has no influence on the jerk limitation. This value has to be lager than ABDvTMaxADtLimitActive. @Min(0.0) @Max(30.0)"
+    },
+    "ABDaLowerLimitAxvCvLowSpeed": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Lower border of the command acceleration at low speed. This Border will apply for vehicle speeds below ABDvALowerLimitAxvCvLow. Be aware, that the combination of the parameters ABDaLowerLimitAxvCvLowSpeed, ABDaLowerLimitAxvCvHighSpeed, ABDvALowerLimitAxvCvHigh, ABDvALowerLimitAxvCvLow might violate the ISO Limits. It is your responsibility to ensure a legally permitted violation of these restrictions. @Min(-5.0) @Max(0.0)"
+    },
+    "ABDaLowerLimitAxvCvHighSpeed": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Lower border of the command acceleration at high speed. This Border will apply for vehicle speeds above P_ABDvALowerLimitAxvCvHigh. Be aware, that the combination of the parameters ABDaLowerLimitAxvCvLowSpeed, ABDaLowerLimitAxvCvHighSpeed, ABDvALowerLimitAxvCvHigh, ABDvALowerLimitAxvCvLow might violate the ISO Limits. It is your responsibility to ensure a legally permitted violation of these restrictions. @Min(-5.0) @Max(0.0)"
+    },
+    "ABDfak1uAUpperLimitTrailer": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.999984,
+      "unit": "scalar",
+      "description": "The upper acceleration limitation is reduced to P_ABDfak1uAUpperLimitTrailer times its original value if the acc vehicle is equipped with a trailer. Higher values result in less reduction if a trailer is detected. @Min(0.2) @Max(0.999984)"
+    },
+    "ABDvALowerLimitAxvCvHigh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre_per_second",
+      "description": "At vehicle speeds above this value the lower border of the command acceleration limitation will be P_ABDaLowerLimitAxvCvHighSpeed. ATTENTION : Due to a constraint in the TOR module, the value of this parameter should never be set to a value of more than 30m/s. Use this formula to follow ISO-transition: vALowerLimit = 55 + (aLowerLimit * 10) Be aware, that the combination of the parameters ABDaLowerLimitAxvCvLowSpeed, ABDaLowerLimitAxvCvHighSpeed, ABDvALowerLimitAxvCvHigh, ABDvALowerLimitAxvCvLow might violate the ISO Limits. It is your responsibility to ensure a legally permitted violation of these restrictions. @Min(0.0) @Max(30.0)"
+    },
+    "ABDvALowerLimitAxvCvLow": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre_per_second",
+      "description": "At vehicle speeds below this value the lower border of the command acceleration limitation will be P_ABDaLowerLimitAxvCvLowSpeed. ATTENTION : Due to a constraint in the TOR module, the value of this parameter should never be set to a value of more than 30m/s. Use this formula to follow ISO-transition: vALowerLimit = 55 + (aLowerLimit * 10) Be aware, that the combination of the parameters ABDaLowerLimitAxvCvLowSpeed, ABDaLowerLimitAxvCvHighSpeed, ABDvALowerLimitAxvCvHigh, ABDvALowerLimitAxvCvLow might violate the ISO Limits. It is your responsibility to ensure a legally permitted violation of these restrictions. @Min(0.0) @Max(30.0)"
+    },
+    "ABDmReductionPayloadXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 400,
+        "maximum": 3000,
+        "unit": "kilo_gram"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "vehicle payload mass point of Characteristic curve for determining the reduction factor for upper limit of desired acceleration based on the vehicle payload mass. @Min(400) @Max(3000) @Axis"
+    },
+    "ABDfak2uReductionPayloadYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.2,
+        "maximum": 1.0,
+        "unit": "scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "factor point of Characteristic curve for determining the reduction factor for upper limit of desired acceleration based on the vehicle payload mass. @Min(0.2) @Max(1.0) @Axis"
+    },
+    "ABDaxvReductionSlopeXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -2,
+        "maximum": 2,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "description": "X-Axis: Gravitational acceleration due to the slope @Min(-2) @Max(2) @Axis"
+    },
+    "ABDfak2uReductionSlopeYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "description": "Y-Axis - reduction factor to scale down the maximum longitudinal acceleration to compensate for the gravitational acceleration in slopes @Min(0) @Max(1) @Axis"
+    },
+    "ABDtReleaseDecelerationTo0XAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 30,
+        "unit": "metre_per_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "X-Axis values (velocity) for ABDtReleaseDecelerationTo0 characteristic curve @Min(0) @Max(30) @Axis"
+    },
+    "ABDtReleaseDecelerationTo0YAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 30,
+        "unit": "second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Y-Axis values (time) for ABDtReleaseDecelerationTo0 characteristic curve @Min(0) @Max(30) @Axis"
+    }
+  }
+}

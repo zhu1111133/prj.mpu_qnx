@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_ref_pfc_pdc",
+  "required": [
+    "activationSpeedThreshold",
+    "activationSpeedHysteresis"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "activationSpeedThreshold": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 50.0,
+      "unit": "kilometre_per_hour"
+    },
+    "activationSpeedHysteresis": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    }
+  }
+}

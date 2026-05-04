@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem ccp",
+  "package": "rbp_ccp_ocp",
+  "required": [
+    "ocpCriticalObjectSelectionLevel"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ocpCriticalObjectSelectionLevel": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    }
+  }
+}

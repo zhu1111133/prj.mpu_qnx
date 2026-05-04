@@ -1,0 +1,7 @@
+{
+  "modules": {
+    "application_param": {
+      "options": "drv_ApplicationParam:default"
+    }
+  }
+}

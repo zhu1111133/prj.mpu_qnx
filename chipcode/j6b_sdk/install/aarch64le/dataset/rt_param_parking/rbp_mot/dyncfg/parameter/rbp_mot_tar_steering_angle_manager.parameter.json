@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values motion control tar steering angle manager",
+  "description": "Configuration values for motion control tar steering angle manager",
+  "package": "rbp_mot_tar_steering_angle_manager",
+  "required": [
+    "activationInProgressTimeOutThreshold",
+    "activationDebouncementDuration"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "activationInProgressTimeOutThreshold": {
+      "description": "Timeout duration of the lateral actuator activation",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second"
+    },
+    "activationDebouncementDuration": {
+      "description": "Duration for the debouncement from transition to status \"active\"",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second"
+    }
+  }
+}

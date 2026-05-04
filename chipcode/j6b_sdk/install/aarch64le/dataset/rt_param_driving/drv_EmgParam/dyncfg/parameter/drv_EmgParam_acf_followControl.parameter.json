@@ -1,0 +1,3098 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_followControl Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_followControl",
+  "package": "drv_EmgParam_acf_followControl",
+  "required": [
+    "BDCStandingObjectEnable",
+    "FOCCutInObjectReactionEnable",
+    "EnableWsosClosest",
+    "EnableWsosSecondClosest",
+    "FOC_SO_Enable",
+    "dImmComfortDriverOverrideEnable",
+    "speedUpAbortionDistFadeOutEnabled",
+    "speedUpEsaAtLaneChangeSlowEnabled",
+    "FOCRSOSDeactAlwaysByClosePO0",
+    "FOCRSOSJerkIntpolOutInactState",
+    "enableRestrictionHandling",
+    "weightManhattanAgainstEuclideanDistance",
+    "weightDyForPoDistance",
+    "weightPsiDtForPoVRel",
+    "weightVyForPoVRel",
+    "weightCentripetalTermForPoAxAbs",
+    "weightPoAyForAAbs",
+    "vxMinForUsingPODirection",
+    "vxMaxForUsingEgoDirection",
+    "timeGapImmerseForEsaNlaObj",
+    "distanceMinForEsaNlaObj",
+    "timeGapDesiredForTargetLaneReaction",
+    "FOCcutInImmerse_tPredVRel",
+    "FOCcutInImmerse_Enable",
+    "FOCcutInImmerse_vMinRelPred",
+    "FOCcutInImmerse_vMinRel",
+    "FOCcutInImmerse_fak2uDact2Dset",
+    "FOCADeltaAbsAxvCvLowerBandMin",
+    "FOCRSOSaxvCvArbitratedMaxInterpol",
+    "FOC_SO_axvCvTargetForPartialReaction",
+    "FOCaLowerLimitPartialReactionTLR",
+    "FOCaLowerLimitPartialReactionSSR",
+    "FOC_SO_aDtLowerLimitForPartialReaction",
+    "FOCaDtLowerLimitTLR",
+    "FOCaDtLowerLimitSSR",
+    "FOCaDtUpperLimitTLR",
+    "FOCaDtUpperLimitSSR",
+    "FOC_SO_dxvStoppingDistance",
+    "FOC_SO_tPredict4vxvRefPredict",
+    "FOCaApproachActivation",
+    "FOCaApproachEnsured",
+    "FOCaDeltaComfortBandLostTar",
+    "FOCaDtAccVLo",
+    "FOCaDtFadeIntCatchUp",
+    "FOCaDtFastIntCatchUp",
+    "FOCaDtHardJerk",
+    "FOCaDtIntCatchUp",
+    "FOCaDtIntPlusAdapt",
+    "FOCaDtIntPlusFade",
+    "FOCaDtIntPlusFall",
+    "FOCaDtIntPlusRise",
+    "FOCaDtIntegralFall",
+    "FOCaDtIntegralFallComfort",
+    "FOCaDtIntegralRise",
+    "FOCaDtLowLimDynVHi",
+    "FOCaDtLowLimDynVLo",
+    "FOCaDtLowLimMaut",
+    "FOCaDtLowLimMaxVHi",
+    "FOCaDtLowLimMinVLo",
+    "FOCaDtLowLimUpLimPO2",
+    "FOCaDtLowerLimitAxvCvLostTar",
+    "FOCaDtLowerLimitLowerLimit",
+    "aDtLowerLimitLowerLimitNotOwnLaneObj",
+    "FOCaDtRSOSLowerJerkIntpolStart",
+    "FOCaDtRSOSLowerJerkLimit",
+    "aDtLowerJerkLimitDeltaSpeed",
+    "aDtLowerJerkLimitNarrowingCorridor",
+    "FOCaDtRSOSUpperJerkInpolStart",
+    "FOCaDtRSOSUpperJerkLimit",
+    "FOCaDtSensObjMaut",
+    "FOCaDtSoftJerk",
+    "FOCaDtStartUp",
+    "FOCaDtUpperLimitAxvCvLostTar",
+    "FOCaDtUpperLimitLowerLimit",
+    "FOCaDtLowerLimitUpperLimit",
+    "FOCaDtUpperLimitUpperLimit",
+    "FOCaDtsqrAccVLo",
+    "FOCaLowerLimitAxvCvLostTarget",
+    "FOCaLowerLimitFollow",
+    "FOCaLowerLimitPO2vHigh",
+    "FOCaLowerLimitPO2vLow",
+    "FOCaLowerLimitPO1DuringPO0CutOutvHigh",
+    "FOCaLowerLimitPO1DuringPO0CutOutvLow",
+    "FOCaRefMaut",
+    "FOCaSensObjMaut",
+    "FOCaSensObjMautHi",
+    "FOCaSensObjMautLo",
+    "FOCaUpperLimitAxvCvLostTarget",
+    "FOCaWidthComfortBandPO",
+    "FOCaxvAccVLo",
+    "FOCaxvCvChangeForCIOMin",
+    "FOCaxvCvStartUp",
+    "FOCaxvDelIntPlus",
+    "FOCaxvDeltaFadeLCA",
+    "FOCaxvDeltaFadeMinLCA",
+    "FOCaxvDeltaTargetLCA",
+    "axvDeltaTargetEsaSlow",
+    "FOCaxvFadeMinLCA",
+    "FOCaxvFastIntPlus",
+    "FOCaxvHardDec",
+    "FOCaxvIntInitValue",
+    "FOCaxvIntLowerLimit",
+    "FOCaxvIntUpperLimit",
+    "FOCaxvLowerLimitRSOS",
+    "FOCaxvLowerLimitCutInObj",
+    "axvLowerLimitDeltaSpeed",
+    "axvLowerLimitNarrowingCorridor",
+    "FOCaxvMaxIntCatchUp",
+    "FOCaxvMaxIntCatchUpJam",
+    "FOCaxvNegIntCatchUp",
+    "FOCaxvNegIntPlus",
+    "FOCaxvPosIntPlus",
+    "FOCaxvReleaseIntPlus",
+    "FOCaxvSoftDec",
+    "FOCdDelIntCatchUp",
+    "FOCdDelIntegralLowSpeed",
+    "FOCdDesRSOS",
+    "FOCdDesiredLowerLimit",
+    "dDesiredOffsetForDeltaSpeedControl",
+    "dImmerseOffsetForDeltaSpeedControl",
+    "dSlowDownMinForDeltaSpeed",
+    "facVRelReductionForDeltaSpeedApproach",
+    "tPredictDactForDeltaSpeedFollow",
+    "FOCdFilDyn",
+    "FOCdImmerseCritMax",
+    "FOCdImmerseCritMin",
+    "FOCdIntegralInitOffset",
+    "FOCdMaxPOSuppressRSOS",
+    "FOCdMaxRSOS",
+    "FOCdMinStartUp",
+    "FOCdThresClosestToSecondClosestObjectDriveOff",
+    "FOCAxvCvDriveoffExtendedThreshold",
+    "FOCdNoPosAcceleration",
+    "FOCdOffNoJamGreen",
+    "FOCdPOMinStartUpCond",
+    "FOCdPOMinStartUpCondWithPo1",
+    "FOCdPONoRollStartUpCond",
+    "FOCdSDCalcLimit",
+    "FOCdSensObjMautHi",
+    "FOCdSensObjMautLo",
+    "FOCdSensObjMautMax",
+    "FOCdTolMaxGreen",
+    "FOCfak16uTauVGap",
+    "FOCfak1UWDDesiredCharARegardMax",
+    "FOCfak1UWDDesiredCharARegardMin",
+    "FOCfak1sAxvIntFullInitValue",
+    "FOCfak1sDDesiredIntegral",
+    "FOCfak1uDImmerseComfort",
+    "FOCfak1uDImmerseGreen",
+    "FOCfak1uMOpenTauGapFactor",
+    "FOCfak2sDDesIntCatchUp",
+    "FOCfak2uTolMin",
+    "FOCfak4uApproachControlGain",
+    "FOCfak4uAxvIntDyn",
+    "FOCfak4uAxvIntPlusvMax",
+    "FOCfak4uAxvIntPlusvMin",
+    "FOCfak4uMOpenMin",
+    "FOCfak4uNegDeltaVSmoothZone",
+    "FOCfak4uPosDeltaVSmoothZone",
+    "FOCfak4uRSOSDisblDistTO",
+    "FOCtADtLowerLimit",
+    "tADtLowerLimitNotOwnLaneObj",
+    "FOCtADtLowerLimitPO2",
+    "FOCtAxPOReactFull",
+    "FOCtAxPOReactNone",
+    "FOCtBuildUpFak2uDact2Dset",
+    "FOCtFadeLCA",
+    "FOCtIntCatchUp",
+    "FOCtIntpolRSOSJerkLim",
+    "FOCtJamReset",
+    "FOCtMaxADtLowerLimit",
+    "FOCtMaxDeactRSOSByPO0IfAct",
+    "FOCtMaxIntPlus",
+    "FOCtMinRedReactForFOCT",
+    "FOCtRSOSPredictOvertake",
+    "FOCtRSOSSuspend",
+    "FOCtReleaseFak2uDact2Dset",
+    "FOCtReleaseFak2uDact2DsetCloseRange",
+    "FOCtTOlostReactionImplausibleLimit",
+    "FOCtTauMin4aFilt",
+    "FOCtTauMin4aFiltMax",
+    "FOCtTauMin4aFiltUp",
+    "FOCtVVehPredict",
+    "FOCtauBandMin",
+    "FOCtauCrit",
+    "FOCtauDynVHi",
+    "FOCtauDynVLo",
+    "FOCtauGapCloseRange",
+    "FOCtauImmerseCrit",
+    "FOCtauMaxVHi",
+    "FOCtauMinVLo",
+    "FOCtauPOReactFullvHi",
+    "FOCtauPOReactFullvLo",
+    "FOCtauPOReactNonevHi",
+    "FOCtauPOReactNonevLo",
+    "FOCtauTolGreen",
+    "FOCtauVAccMin",
+    "FOCtauVDecMax",
+    "FOCtauVMaxOffset",
+    "FOCtauVDecMin",
+    "FOCvHighvOpen",
+    "FOCtauVVRelPosRSOSMin",
+    "FOCtauVVRelPosDeltaSpeed",
+    "FOCvDiffNegDeltaVSmoothZone",
+    "FOCvDiffPosDeltaVSmoothZone",
+    "FOCvHiPOReact",
+    "FOCvHighADtLowLim",
+    "FOCvHighALowerLimitPO2",
+    "FOCvHighTauV",
+    "FOCvHystFollowToPassRSOS",
+    "FOCvJamDelta",
+    "FOCvJamIntPlus",
+    "FOCvJamMin",
+    "FOCvLimiterThreshold",
+    "FOCvLoPOReact",
+    "FOCvLowADtLowLim",
+    "FOCvLowALowerLimitPO2",
+    "FOCvLowMClose",
+    "FOCvHighMClose",
+    "FOCvLowTauV",
+    "FOCvLowvOpen",
+    "FOCvMaxIntDyn",
+    "FOCvMaxIntPlus",
+    "FOCvMaxIntegralInit",
+    "FOCvMaxStartUp",
+    "FOCvMaxVrApp",
+    "FOCvMinIntPlus",
+    "FOCvMinIntegral",
+    "FOCvMinIntegralInit",
+    "FOCvMinRSOS",
+    "FOCvMinVrApp",
+    "FOCvObjMaxVClose",
+    "FOCvObjMinVClose",
+    "FOCvRefMinCalcTauV",
+    "FOCvRelMinStartUpCond",
+    "FOCvRelMinStartUpCondWithPo1",
+    "FOCvRelRSOSPredAct",
+    "FOCvSensObjMaut",
+    "FOCvrIntCatchUp",
+    "FOCvrIntPlus",
+    "FOCvrJamIntPlus",
+    "FOCvrMaxIntInit",
+    "FOCvrMaxIntegral",
+    "FOCvxvPOGreenFullTolerance",
+    "FOCvxvPOGreenNoTolerance",
+    "FOCvxvStartUp",
+    "FOCaDtIntCatchUpTauMin",
+    "FOCaDtIntCrit",
+    "FOCaDtIntPlusDyn",
+    "FOCaDtIntRise",
+    "FOCaDtIntegralFallSlow",
+    "FOCaDtIntegralRiseFast",
+    "FOCaDtIntegralRiseSlow",
+    "FOCaRefNegJam",
+    "FOCaRefPosJam",
+    "FOCaxvBandGreen",
+    "FOCaxvCvBandMax",
+    "FOCaxvCvBandMin",
+    "FOCaxvCvEarlyInt",
+    "FOCaxvCvInt",
+    "FOCaxvCvInt0",
+    "FOCaxvCvIntegral",
+    "FOCaxvCvMinEarlyInt",
+    "FOCaxvDeltaFiltDyn",
+    "FOCaxvDeltaFiltHys",
+    "FOCaxvDeltaFiltMax",
+    "FOCaxvFiltHold",
+    "FOCaxvFiltSensDyn",
+    "FOCaxvFiltSensZero",
+    "FOCaxvIntFast",
+    "FOCaxvIntRise",
+    "FOCaxvMaxIntGreen",
+    "FOCaxvMaxIntJam",
+    "FOCaxvMaxIntLowSpeedJam",
+    "FOCaxvPosIntDyn",
+    "FOCaxvTOInt",
+    "FOCaxvTolaFiltMax",
+    "FOCaxvTolaFiltZero",
+    "FOCdDelIntFast",
+    "FOCdTauVAcc",
+    "FOCdTolAddGreen",
+    "FOCdTolJamGreen",
+    "FOCdTolOffGreen",
+    "FOCfak1sDDesIntSlow",
+    "FOCfak1uVrApp",
+    "FOCfak2sIntFast",
+    "FOCfak2uFilt",
+    "FOCfak2uIntCrit",
+    "FOCfak2uIntegral",
+    "FOCfak4uAxvIntGreen",
+    "FOCtFilDyn",
+    "FOCtFilHold",
+    "FOCtFilNorm",
+    "FOCtJamAdapt",
+    "FOCtTauMin4aFiltApp",
+    "FOCtTol",
+    "FOCtauBandLo",
+    "FOCtauBandZero",
+    "FOCtauGapGreen",
+    "FOCtauGapGreenAppr",
+    "FOCtauGapGreenGain",
+    "FOCtauMaxVrApp",
+    "FOCtauMinCatchUp",
+    "FOCtauMinVrApp",
+    "FOCtauVGreenVHi",
+    "FOCtauVGreenVLo",
+    "FOCtauVAccMinGreen",
+    "FOCvBandLo",
+    "FOCvImmerseComfort",
+    "FOCvLowSpeedJam",
+    "FOCvMaxIntGrad",
+    "FOCvMinCalcTTC",
+    "FOCvMinFilApp",
+    "FOCvMinFilDyn",
+    "FOCvMinImmerseComfort",
+    "FOCvTMaxADtLimitActive",
+    "FOCvTMaxADtLimitInactive",
+    "FOCvTolJamNeg",
+    "FOCvTolJamPos",
+    "FOCvTolMaxJam",
+    "FOCvTolResJam",
+    "FOCvrFiltApp",
+    "FOCvrIntCrit",
+    "FOCvrIntDyn",
+    "FOCvrIntRise",
+    "FOCvrIntegral",
+    "FOCvrMaxSlowInt",
+    "FOCvrMaxVrApp",
+    "FOCvrMinVrApp",
+    "FOCvrTol",
+    "FOCvrTolAdd",
+    "FOCtGapSetDDesXAxis",
+    "FOCvxvRefDDesYAxis",
+    "FOCdDesiredZAxis",
+    "FOCdSetSmoothGradientPos",
+    "FOCdSetSmoothGradientNeg",
+    "FOCtGapSetDImmXAxis",
+    "FOCvxvRefYDImmYAxis",
+    "FOCdImmerseZAxis",
+    "FOCvEgoXAxis",
+    "FOCdImmerseMinYAxis",
+    "FOCDiffDImmActDImmCritXAxis",
+    "FOCdCalcMinYAxis",
+    "FOCFOCvAxisForFadeLCAXAxis",
+    "FOCFOCdxAxisFadeLCAYAxis",
+    "FOCFOCvAxisForFadeMinLCAXAxis",
+    "FOCFOCdxAxisFadeMinLCAYAxis",
+    "FOCvAbsNeighborObjectXAxis",
+    "FOCvRelRSOSYAxis",
+    "BDCaxvProfileArr",
+    "FOCaxvFadeThresholdOvertake",
+    "FOCaxvDeltaTargetSpeedUpOvertake",
+    "FOCaxvTargetMaxSpeedUpOvertake",
+    "FOCtMaxSpeedUpOvertake",
+    "tTauGapForSpeedUpAxvApproachFadeOut",
+    "tauGapForDImmerseComfortSpeedUpReinit",
+    "FOCaxvFadeThresholdLca",
+    "FOCaxvDeltaTargetSpeedUpLca",
+    "FOCaxvTargetMaxSpeedUpLca",
+    "FOCtMaxSpeedUpLca",
+    "FOCaxvFadeThresholdCutOut",
+    "FOCaxvDeltaTargetSpeedUpCutOut",
+    "FOCaxvTargetMaxSpeedUpCutOut",
+    "FOCtMaxSpeedUpCutOut",
+    "FOCswitchAxFilterStrategy_vAccAx",
+    "FOCtauPt1Slow_vAccAx",
+    "FOCredLightDistanceAddOn",
+    "FOCdImmerseOffsetForTLRSSR",
+    "dSlowDownMinTLRSSR",
+    "FOCdStandstill",
+    "deadTime",
+    "FOCFarRangePartialBrake_Enable",
+    "FOCAxLowerLimitBasedVxForPartialReaction",
+    "FOCAxLowerLimitBasedDxForPartialReaction",
+    "FOCAxLowerLimitFRBPartialReaction",
+    "FOCJerkLowerLimitBasedDxForPartialReactionXAxis",
+    "FOCJerkLowerLimitBasedDxForPartialReactionYAxis"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "BDCStandingObjectEnable": {
+      "type": "boolean",
+      "description": "Main switch for reaction to standing objects."
+    },
+    "FOCCutInObjectReactionEnable": {
+      "type": "boolean",
+      "description": "Enables reduction the staged controller reaction to cut in objects."
+    },
+    "EnableWsosClosest": {
+      "type": "boolean",
+      "description": "Main switch to enable the reaction to the second closest wrong side overtake suppression object."
+    },
+    "EnableWsosSecondClosest": {
+      "type": "boolean",
+      "description": "Main switch to enable the reaction to the second closest wrong side overtake suppression object."
+    },
+    "FOC_SO_Enable": {
+      "type": "boolean",
+      "description": "Parameter enables acf reaction towards standing objects (SO)"
+    },
+    "dImmComfortDriverOverrideEnable": {
+      "type": "boolean",
+      "description": "Actives dImmerse comfort distance when a cycle before FOC was not controlling the vehicle. e.g. after driver override or acc was not active"
+    },
+    "speedUpAbortionDistFadeOutEnabled": {
+      "type": "boolean",
+      "description": "Switch for activating the reinitialization of dImmerse and dDesired to smooth the acceleration request if overtakeAid or esa speedUp is aborted."
+    },
+    "speedUpEsaAtLaneChangeSlowEnabled": {
+      "type": "boolean",
+      "description": "Switch to activate the SpeedUp during ESA lane change slow, i.e. freeze the acceleration request for the closest object on own lane"
+    },
+    "FOCRSOSDeactAlwaysByClosePO0": {
+      "type": "boolean",
+      "description": "Shall RSOS always be deactivated due to a close PO0 (dDesired *FOCfak4uRSOSDisblDistTO) or only if the PO0 is closer than RSOS object or RSOS was not active before?"
+    },
+    "FOCRSOSJerkIntpolOutInactState": {
+      "type": "boolean",
+      "description": "Shall RSOS jerk be interpolated also if RSOS was not active before this activation (t_RSOSStateK1_ub is inactive)"
+    },
+    "enableRestrictionHandling": {
+      "type": "boolean",
+      "description": "Enables the usage of Restrictions inside ACF"
+    },
+    "weightManhattanAgainstEuclideanDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "Weighting factor between Manhattan and Euclidean distance for calculation of the arc length. @Min(0.0) @Max(1.0)"
+    },
+    "weightDyForPoDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "Weighting factor to consider the lateral distance to calculate the arc length. @Min(0.0) @Max(1.0)"
+    },
+    "weightPsiDtForPoVRel": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "Weighting factor to consider the yaw rate for calculating vRel to PO. @Min(0.0) @Max(1.0)"
+    },
+    "weightVyForPoVRel": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "Weighting factor to consider the vy for calculating vRel to PO. @Min(0.0) @Max(1.0)"
+    },
+    "weightCentripetalTermForPoAxAbs": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "Weighting factor to consider the centripetal term for the acceleration of PO. @Min(0.0) @Max(1.0)"
+    },
+    "weightPoAyForAAbs": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "Weighting factor to map the Po acceleration to its driving direction. @Min(0.0) @Max(1.0)"
+    },
+    "vxMinForUsingPODirection": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre_per_second",
+      "description": "Velocity threshold above which the PO-driving direction is taken as vxAbs. @Min(0.0) @Max(5.0)"
+    },
+    "vxMaxForUsingEgoDirection": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre_per_second",
+      "description": "Velocity threshold below which the ego-velocity direction is taken as vxAbs. @Min(0.0) @Max(2.0)"
+    },
+    "timeGapImmerseForEsaNlaObj": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "Time gap for the approach controller at ESA neighbour lane objects @Min(0.4) @Max(2.0)"
+    },
+    "distanceMinForEsaNlaObj": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 255.0,
+      "unit": "metre",
+      "description": "Minimum Distance for approach controller at ESA neighbour lane objects @Min(2.0) @Max(255.0)"
+    },
+    "timeGapDesiredForTargetLaneReaction": {
+      "type": "number",
+      "minimum": -0.1,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "Time gap for the stationary controller for target lane objects. This is used when the subfeature egoSpeedAdaptionLeft /- right or overtakeAidLeft /- Right is requested and the value is more than 0s. @Min(-0.1) @Max(2.0)"
+    },
+    "FOCcutInImmerse_tPredVRel": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 3.0,
+      "unit": "second",
+      "description": "@Class(A) Prediction time for calculation of predicted relative velocity @Min(1.0) @Max(3.0)"
+    },
+    "FOCcutInImmerse_Enable": {
+      "type": "boolean",
+      "description": "@Class(A) Parameter to enable cut in behavior"
+    },
+    "FOCcutInImmerse_vMinRelPred": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 100.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) The minimum predicted relative velocity of a target object to activate cut-in immerse reaction. For prediction time FOC_X_CutInImmerse_tPredVRel is used. @Min(-5.0) @Max(100.0)"
+    },
+    "FOCcutInImmerse_vMinRel": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 100.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) The minimum relative velocity of a target object to activate cut-in immerse reaction @Min(-5.0) @Max(100.0)"
+    },
+    "FOCcutInImmerse_fak2uDact2Dset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) Initial factor for the relation of actual distance to set distance in the calculation of the desired distance for cut-in immersion. If 1.0 is set the actual distance is used and ramped over to desired distance after a cut-in If 0.0 is set the cut-in immersion has no effect on the desired distance @Min(0.0) @Max(1.0)"
+    },
+    "FOCADeltaAbsAxvCvLowerBandMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum absolute value the lower border of the comfort band has to lie below the command acceleration in default situations. @Min(0.0) @Max(1.0)"
+    },
+    "FOCRSOSaxvCvArbitratedMaxInterpol": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 2.5,
+      "unit": "metre_per_square_second",
+      "description": "If axvCvArbitrated is smaller than or equal this parameter, then the usual jerk interpolation for new RSOS objects is used. If axvCvArbitrated is greater than this parameter, there will be no jerk interpolation and the minimal (maximal absolute) RSOS jerk is taken right from the beginning. @Min(-0.5) @Max(2.5)"
+    },
+    "FOC_SO_axvCvTargetForPartialReaction": {
+      "type": "number",
+      "minimum": -1.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Target acceleration for partial reaction on standing object (SO). @Min(-1.5) @Max(0.0)"
+    },
+    "FOCaLowerLimitPartialReactionTLR": {
+      "type": "number",
+      "minimum": -3.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Lower target acceleration limit for partial traffic light reaction (TLR). @Min(-3.5) @Max(0.0)"
+    },
+    "FOCaLowerLimitPartialReactionSSR": {
+      "type": "number",
+      "minimum": -3.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Lower target acceleration limit for partial stop sign reaction (SSR). @Min(-3.5) @Max(0.0)"
+    },
+    "FOC_SO_aDtLowerLimitForPartialReaction": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Negative jerk for partial reaction on standing object (SO). @Min(-5.0) @Max(0.0)"
+    },
+    "FOCaDtLowerLimitTLR": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Lower jerk limit for traffic light reaction (TLR). @Min(-5.0) @Max(0.0)"
+    },
+    "FOCaDtLowerLimitSSR": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Lower jerk limit for stop sign reaction (SSR). @Min(-5.0) @Max(0.0)"
+    },
+    "FOCaDtUpperLimitTLR": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Upper jerk limit for traffic light reaction (TLR). @Min(0.0) @Max(5.0)"
+    },
+    "FOCaDtUpperLimitSSR": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Upper jerk limit for stop sign reaction (SSR). @Min(0.0) @Max(5.0)"
+    },
+    "FOC_SO_dxvStoppingDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "Planned distance at stop. Used for the estimation of the stopping profile. @Min(0.0) @Max(10.0)"
+    },
+    "FOC_SO_tPredict4vxvRefPredict": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "second",
+      "description": "Prediction time for the calculation of a predicted ego velocity (based on constant acceleration) @Min(0.0) @Max(3.0)"
+    },
+    "FOCaApproachActivation": {
+      "type": "number",
+      "minimum": -1.5,
+      "maximum": -0.2,
+      "unit": "metre_per_square_second",
+      "description": "Activation threshold for approach controller. Larger values lead to an earlier activation of the approach controller. Value has to be lager than FOCaApproachEnsured @Min(-1.5) @Max(-0.2)"
+    },
+    "FOCaApproachEnsured": {
+      "type": "number",
+      "minimum": -1.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimal acceleration of approach controller where stationary controller can have influence. Value has to be smaller than PF_FOCaApproachActivation. @Min(-1.5) @Max(0.0)"
+    },
+    "FOCaDeltaComfortBandLostTar": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "metre_per_square_second",
+      "description": "Half width of comfort band in lost target situations. Band values will lie P_FOCaDeltaComfortBandLostTar above/bleow the lost target command value. Smaller values make a switching in actuators in a lost target case more likely. @Min(0) @Max(1)"
+    },
+    "FOCaDtAccVLo": {
+      "type": "number",
+      "minimum": -5,
+      "maximum": -3.5,
+      "unit": "metre_per_cubic_second",
+      "description": "minimum negative jerk at low speed acceleration. @Min(-5) @Max(-3.5)"
+    },
+    "FOCaDtFadeIntCatchUp": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "catch up controller, rate of integral value for slow fade out in case of start/catch up not completely finished yet @Min(-1.0) @Max(0.0)"
+    },
+    "FOCaDtFastIntCatchUp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_cubic_second",
+      "description": "catch up controller, rate of integral value for fast catch up @Min(0.0) @Max(1.0)"
+    },
+    "FOCaDtHardJerk": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": -1.2,
+      "unit": "metre_per_cubic_second",
+      "description": "negative jerk at command decelerations stronger than FOCaxvHardDec. @Min(-3.0) @Max(-1.2)"
+    },
+    "FOCaDtIntCatchUp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_cubic_second",
+      "description": "catch up controller, rate of integral value for slow catch up @Min(0.0) @Max(1.0)"
+    },
+    "FOCaDtIntPlusAdapt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_cubic_second",
+      "description": "start up controller, rate of integral value in case of plus integral not sufficient @Min(0.0) @Max(1.0)"
+    },
+    "FOCaDtIntPlusFade": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "start up controller, rate of integral value for normal fade out @Min(-1.0) @Max(0.0)"
+    },
+    "FOCaDtIntPlusFall": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "start up controller, rate of integral value for fast fade out @Min(-1.0) @Max(0.0)"
+    },
+    "FOCaDtIntPlusRise": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_cubic_second",
+      "description": "rate of integral value for fast positive fade out @Min(0.0) @Max(1.0)"
+    },
+    "FOCaDtIntegralFall": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "rate of integral value for dynamic negative gradient @Min(-0.5) @Max(0.0)"
+    },
+    "FOCaDtIntegralFallComfort": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "comfort rate of integral value for comfortable negative gradient @Min(-0.5) @Max(0.0)"
+    },
+    "FOCaDtIntegralRise": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "unit": "metre_per_cubic_second",
+      "description": "minimum rate of integral value for fade out @Min(0.0) @Max(0.5)"
+    },
+    "FOCaDtLowLimDynVHi": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": -1.2,
+      "unit": "metre_per_cubic_second",
+      "description": "dynamic negative jerk at high speed. this value is applied in case of taugap smaller than FOCtauDynVHi @Min(-3.0) @Max(-1.2)"
+    },
+    "FOCaDtLowLimDynVLo": {
+      "type": "number",
+      "minimum": -4,
+      "maximum": -1.2,
+      "unit": "metre_per_cubic_second",
+      "description": "dynamic negative jerk at low speed. this value is applied in case of taugap smaller than FOCtauDynVLo @Min(-4) @Max(-1.2)"
+    },
+    "FOCaDtLowLimMaut": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": -1.0,
+      "unit": "metre_per_cubic_second",
+      "description": "maximal negative jerk at maut brake object detect @Min(-5.0) @Max(-1.0)"
+    },
+    "FOCaDtLowLimMaxVHi": {
+      "type": "number",
+      "minimum": -2.5,
+      "maximum": -0.6,
+      "unit": "metre_per_cubic_second",
+      "description": "maximum negative jerk at high speed (maximum comfort at large tauGap). this value is applied in case of taugap larger than FOCtauMaxVHi @Min(-2.5) @Max(-0.6)"
+    },
+    "FOCaDtLowLimMinVLo": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": -2.5,
+      "unit": "metre_per_cubic_second",
+      "description": "minimum negative jerk at low speed (maximum dynamic at small tauGap). this value is applied in case of taugap smaller than tauMinVLo @Min(-4.0) @Max(-2.5)"
+    },
+    "FOCaDtLowLimUpLimPO2": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": -0.6,
+      "unit": "metre_per_cubic_second",
+      "description": "negative jerk limitation if a PO was newly detected. @Min(-2.0) @Max(-0.6)"
+    },
+    "FOCaDtLowerLimitAxvCvLostTar": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": -0.5,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimal jerk allowed when lost target is detected @Min(-2.0) @Max(-0.5)"
+    },
+    "FOCaDtLowerLimitLowerLimit": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": -3.0,
+      "unit": "metre_per_cubic_second",
+      "description": "minimum negative jerk limitation. @Min(-5.0) @Max(-3.0)"
+    },
+    "aDtLowerLimitLowerLimitNotOwnLaneObj": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": -0.9,
+      "unit": "metre_per_cubic_second",
+      "description": "minimum negative jerk limitation for not own lane objects and default for restrictions @Min(-5.0) @Max(-0.9)"
+    },
+    "FOCaDtRSOSLowerJerkIntpolStart": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": -0.05,
+      "unit": "metre_per_cubic_second",
+      "description": "Start value for lower jerk interpolation for an RSOS object @Min(-1.0) @Max(-0.05)"
+    },
+    "FOCaDtRSOSLowerJerkLimit": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": -0.2,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimum negative jerk for following/passing a RSOS object @Min(-1.0) @Max(-0.2)"
+    },
+    "aDtLowerJerkLimitDeltaSpeed": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": -0.2,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimum negative jerk for following or passing a deltaSpeed restriction @Min(-3.0) @Max(-0.2)"
+    },
+    "aDtLowerJerkLimitNarrowingCorridor": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": -0.2,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimum negative jerk for following or passing a narrowingCorridor restriction @Min(-3.0) @Max(-0.2)"
+    },
+    "FOCaDtRSOSUpperJerkInpolStart": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Start value for upper jerk interpolation for an RSOS object @Min(0.05) @Max(1.0)"
+    },
+    "FOCaDtRSOSUpperJerkLimit": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximum positive jerk for following/passing a RSOS object @Min(0.2) @Max(1.0)"
+    },
+    "FOCaDtSensObjMaut": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": -3.0,
+      "unit": "metre_per_cubic_second",
+      "description": "maut braking target acceleration jerk with an integral reset at FOCaSensObjMaut @Min(-10.0) @Max(-3.0)"
+    },
+    "FOCaDtSoftJerk": {
+      "type": "number",
+      "minimum": -1.2,
+      "maximum": -0.2,
+      "unit": "metre_per_cubic_second",
+      "description": "negative jerk at command decelerations weaker than FOCaxvSoftDec. @Min(-1.2) @Max(-0.2)"
+    },
+    "FOCaDtStartUp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_cubic_second",
+      "description": "start up jerk up to vMaxStartUp @Min(0.0) @Max(3.0)"
+    },
+    "FOCaDtUpperLimitAxvCvLostTar": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 5.0,
+      "unit": "metre_per_cubic_second",
+      "description": "positive jerk allowed when lost target is detected. Larger values result in a quicker ending of the deceleration in case of a target loss. @Min(0.5) @Max(5.0)"
+    },
+    "FOCaDtUpperLimitLowerLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Lower limit of the positive jerk limitation. @Min(0.0) @Max(10.0)"
+    },
+    "FOCaDtLowerLimitUpperLimit": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Upper limit of the negative jerk limitation. @Min(-10.0) @Max(0.0)"
+    },
+    "FOCaDtUpperLimitUpperLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Upper limit of the positive jerk limitation. @Min(0.0) @Max(10.0)"
+    },
+    "FOCaDtsqrAccVLo": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": -5.0,
+      "unit": "metre_per_cubic_second",
+      "description": "minimum negative jerk rate at low speed acceleration. @Min(-5.0) @Max(-5.0)"
+    },
+    "FOCaLowerLimitAxvCvLostTarget": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": 0.5,
+      "unit": "metre_per_square_second",
+      "description": "Minimal command acceleration at target loss or target curve situation. @Min(-4.0) @Max(0.5)"
+    },
+    "FOCaLowerLimitFollow": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Lower Limit of the Follow Controller command acceleration (axvCvFollow). @Min(-3.0) @Max(0.0)"
+    },
+    "FOCaLowerLimitPO2vHigh": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second",
+      "description": "The command acceleration due to an object further away than the object in the own lane may not fall below this values at ego vehicle speeds of more than FOCvHighALowerLimitPO2. Lager (smaller absolute Value) values result in a weaker reaction to objects further away than the closest object in the own lane at high ego velocity. If high positive values are applied the reaction to far away objects can be suppressed completely. @Min(-10.0) @Max(10.0)"
+    },
+    "FOCaLowerLimitPO2vLow": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second",
+      "description": "The command acceleration due to an object further away than the object in the own lane may not fall below this values at ego vehicle speeds of less than FOCvLowALowerLimitPO2. Lager (smaller absolute Value) values result in a weaker reaction to objects further away than the closest object in the own lane at low ego velocity. If high positive values are applied the reaction to far away objects can be suppressed completely. @Min(-10.0) @Max(10.0)"
+    },
+    "FOCaLowerLimitPO1DuringPO0CutOutvHigh": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second",
+      "description": "PO1 due to PO0 Cutout : The command acceleration due to an object further away than the object in the own lane may not fall below this values at ego vehicle speeds of more than FOCvHighALowerLimitPO2. Lager (smaller absolute Value) values result in a weaker reaction to objects further away than the closest object in the own lane at high ego velocity. If high positive values are applied the reaction to far away objects can be suppressed completely. @Min(-10.0) @Max(10.0)"
+    },
+    "FOCaLowerLimitPO1DuringPO0CutOutvLow": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second",
+      "description": "PO1 due to PO0 Cutout : The command acceleration due to an object further away than the object in the own lane may not fall below this values at ego vehicle speeds of less than FOCvLowALowerLimitPO2. Lager (smaller absolute Value) values result in a weaker reaction to objects further away than the closest object in the own lane at low ego velocity. If high positive values are applied the reaction to far away objects can be suppressed completely. @Min(-10.0) @Max(10.0)"
+    },
+    "FOCaRefMaut": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "minimum vehicle acceleration to reset drive off integral at maut braking @Min(0.0) @Max(1.0)"
+    },
+    "FOCaSensObjMaut": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "target acceleration to reset drive off integral at maut braking with jerk FOCaDtSensObjMaut @Min(-1.0) @Max(0.0)"
+    },
+    "FOCaSensObjMautHi": {
+      "type": "number",
+      "minimum": -1.5,
+      "maximum": -0.5,
+      "unit": "metre_per_square_second",
+      "description": "target acceleration to reset drive off integral at maut braking with distance FOCdSensObjMautHi @Min(-1.5) @Max(-0.5)"
+    },
+    "FOCaSensObjMautLo": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "target acceleration to reset drive off integral at maut braking with distance FOCdSensObjMautLo @Min(-0.5) @Max(0.0)"
+    },
+    "FOCaUpperLimitAxvCvLostTarget": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre_per_square_second",
+      "description": "Maximal command acceleration at target loss or target curve situation. @Min(0.0) @Max(2.0)"
+    },
+    "FOCaWidthComfortBandPO": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "metre_per_square_second",
+      "description": "Width of comfort band in follow control mode. Larger values result in a lager allowed distance deviation in case a actuator switching is necessary to minimize it. @Min(0) @Max(1)"
+    },
+    "FOCaxvAccVLo": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.3,
+      "unit": "metre_per_square_second",
+      "description": "minimum low speed acceleration to use dynamic jerk rate FOCaDtsqrAccVLo. @Min(0.3) @Max(0.3)"
+    },
+    "FOCaxvCvChangeForCIOMin": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "The command acceleration of a cut in object may at least be this amount lager (this means smaller since this value is negative) than the lowest command acceleration of any target object. @Min(-2.0) @Max(0.0)"
+    },
+    "FOCaxvCvStartUp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.3,
+      "unit": "metre_per_square_second",
+      "description": "Below velocity of P_FOCvxvStartUp the command acceleration is raised to this value (to guarantee a positive acceleration at startup) @Min(0.0) @Max(0.3)"
+    },
+    "FOCaxvDelIntPlus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "unit": "metre_per_square_second",
+      "description": "TO acceleration, activate start up integral controller at high speed @Min(0.0) @Max(1.5)"
+    },
+    "FOCaxvDeltaFadeLCA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_square_second",
+      "description": "Maximum fade out delta acceleration of speed up assistance @Min(0.0) @Max(3.0)"
+    },
+    "FOCaxvDeltaFadeMinLCA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum fade out delta acceleration of speed up assistance @Min(0.0) @Max(1.0)"
+    },
+    "FOCaxvDeltaTargetLCA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre_per_square_second",
+      "description": "Maximum additional speed up delta acceleration to keep target value constant @Min(0.0) @Max(2.0)"
+    },
+    "axvDeltaTargetEsaSlow": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 16.0,
+      "unit": "metre_per_square_second",
+      "description": "Maximum additional speed up delta acceleration to keep target value constant for esa lane change slow @Min(0.0) @Max(16.0)"
+    },
+    "FOCaxvFadeMinLCA": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum fade out acceleration of speed up assistance @Min(-4.0) @Max(0.0)"
+    },
+    "FOCaxvFastIntPlus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "unit": "metre_per_square_second",
+      "description": "Minimum TO acceleration to use fast catch up integral rate @Min(0.0) @Max(1.5)"
+    },
+    "FOCaxvHardDec": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": -2.0,
+      "unit": "metre_per_square_second",
+      "description": "acceleration of minimum negative jerk characteristic curve. @Min(-2.0) @Max(-2.0)"
+    },
+    "FOCaxvIntInitValue": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "In case of a small absolute distance to a new PO the integral controller is initialized with this value. @Min(-0.5) @Max(0.0)"
+    },
+    "FOCaxvIntLowerLimit": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "minimum integral acceleration value @Min(-1.0) @Max(0.0)"
+    },
+    "FOCaxvIntUpperLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "unit": "metre_per_square_second",
+      "description": "Maximum additional command acceleration of start up integral controller @Min(0.0) @Max(1.5)"
+    },
+    "FOCaxvLowerLimitRSOS": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum follow control acceleration if the regarded object is an RSOS relevant object. @Min(-3.0) @Max(0.0)"
+    },
+    "FOCaxvLowerLimitCutInObj": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum of the command acceleration that might be caused by a cut in Object (in case of constant follow behind target object). Smaller values (lager absolute value) result in a stronger reaction to cut in objects. @Min(-3.0) @Max(10.0)"
+    },
+    "axvLowerLimitDeltaSpeed": {
+      "type": "number",
+      "minimum": -3.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum of the command acceleration that might be caused by a deltaSpeed restriction. Smaller values (lager absolute value) result in a stronger reaction to cut in objects. @Min(-3.5) @Max(0.0)"
+    },
+    "axvLowerLimitNarrowingCorridor": {
+      "type": "number",
+      "minimum": -3.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum of the command acceleration that might be caused by a narrowingCorridor restriction. Smaller values (lager absolute value) result in a stronger reaction to cut in objects. @Min(-3.5) @Max(0.0)"
+    },
+    "FOCaxvMaxIntCatchUp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "unit": "metre_per_square_second",
+      "description": "Maximum additional command acceleration of catch up integral controller @Min(0.0) @Max(1.5)"
+    },
+    "FOCaxvMaxIntCatchUpJam": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "unit": "metre_per_square_second",
+      "description": "Maximum additional low speed command acceleration of catch up integral controller @Min(0.0) @Max(1.5)"
+    },
+    "FOCaxvNegIntCatchUp": {
+      "type": "number",
+      "minimum": -1.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "TO acceleration, deactivate catch up integral controller @Min(-1.5) @Max(0.0)"
+    },
+    "FOCaxvNegIntPlus": {
+      "type": "number",
+      "minimum": -1.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "TO acceleration, deactivate start up integral controller @Min(-1.5) @Max(0.0)"
+    },
+    "FOCaxvPosIntPlus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "unit": "metre_per_square_second",
+      "description": "TO acceleration, activate start up integral controller at low speed @Min(0.0) @Max(1.5)"
+    },
+    "FOCaxvReleaseIntPlus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "unit": "metre_per_square_second",
+      "description": "reactivation of start up integral controller enabled at this minimum integral @Min(0.0) @Max(1.5)"
+    },
+    "FOCaxvSoftDec": {
+      "type": "number",
+      "minimum": -1.2,
+      "maximum": 0,
+      "unit": "metre_per_square_second",
+      "description": "acceleration of minimum negative jerk characteristic curve. @Min(-1.2) @Max(0)"
+    },
+    "FOCdDelIntCatchUp": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 6.0,
+      "unit": "metre",
+      "description": "Minimum distance deviation to activate catch up integral control @Min(3.0) @Max(6.0)"
+    },
+    "FOCdDelIntegralLowSpeed": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre",
+      "description": "Minimum distance deviation to use reduced integral gradient at low speed @Min(-10.0) @Max(0.0)"
+    },
+    "FOCdDesRSOS": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 70.0,
+      "unit": "metre",
+      "description": "Desired distance for following an RSOS object. Must not be bigger than FOCdMaxRSOS. @Min(5.0) @Max(70.0)"
+    },
+    "FOCdDesiredLowerLimit": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 2.0,
+      "unit": "metre",
+      "description": "Lowest value the desired distance might take (to ensure that no division by zero occurs) @Min(2.0) @Max(2.0)"
+    },
+    "dDesiredOffsetForDeltaSpeedControl": {
+      "type": "number",
+      "minimum": -60.0,
+      "maximum": 60.0,
+      "unit": "metre",
+      "description": "Additional dDesired offset for delta speed control strategy @Min(-60.0) @Max(+60.0)"
+    },
+    "dImmerseOffsetForDeltaSpeedControl": {
+      "type": "number",
+      "minimum": -60.0,
+      "maximum": 60.0,
+      "unit": "metre",
+      "description": "Additional dImmerse offset for delta speed control strategy @Min(-60.0) @Max(+60.0)"
+    },
+    "dSlowDownMinForDeltaSpeed": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 40.0,
+      "unit": "metre",
+      "description": "Lower limit of the difference between dAct and dImmerse for deltaSpeed approach controller @Min(1.0) @Max(40.0)"
+    },
+    "facVRelReductionForDeltaSpeedApproach": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.2,
+      "unit": "scalar",
+      "description": "Factor to calculate the vPass dependent vRel reduction value for deltaSpeed approach controller @Min(0.0) @Max(0.2)"
+    },
+    "tPredictDactForDeltaSpeedFollow": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "Prediction time constant for the vPass dependent dAct adaptation for deltaSpeed follow controller @Min(0.0) @Max(10.0)"
+    },
+    "FOCdFilDyn": {
+      "type": "number",
+      "minimum": 6.0,
+      "maximum": 6.0,
+      "unit": "metre",
+      "description": "maximum distance of dynamic target acceleration filter at low speed. @Min(6.0) @Max(6.0)"
+    },
+    "FOCdImmerseCritMax": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 50,
+      "unit": "metre",
+      "description": "Critical dImmerse (maximum value) @Min(3) @Max(50)"
+    },
+    "FOCdImmerseCritMin": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "Critical dImmerse (minimum value) @Min(3) @Max(10)"
+    },
+    "FOCdIntegralInitOffset": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 2.0,
+      "unit": "metre",
+      "description": "Distance offset of actual distance for softer reaction used in re-initialization of integral part. @Min(2.0) @Max(2.0)"
+    },
+    "FOCdMaxPOSuppressRSOS": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "unit": "metre",
+      "description": "Suppress right side overtake suppression, if PO0 is nearer than this value. Caution: this value should be greater than FOCdDesRSOS, otherwise near PO0 maybe can't deactivate RSOS because the follow distance for PO0 is tauSet dependent and RSOS follow distance is defined by FOCdDesRSOS. @Min(0.0) @Max(60.0)"
+    },
+    "FOCdMaxRSOS": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 150.0,
+      "unit": "metre",
+      "description": "Maximal distance of neighbor lane object to allow right side overtake suppression @Min(50.0) @Max(150.0)"
+    },
+    "FOCdMinStartUp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre",
+      "description": "Minimum distance to target object to allow automatic/confirmed drive off conditions to be set @Min(0.0) @Max(3.0)"
+    },
+    "FOCdThresClosestToSecondClosestObjectDriveOff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "Minimum distance between Po0 and Po1 objects to allow automatic/confirmed drive off conditions to be set when a standing Po1 is available @Min(0.0) @Max(10.0)"
+    },
+    "FOCAxvCvDriveoffExtendedThreshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum threshold for axvcv target values to be extended when AutomaticDriveOffConditionsFulfilled is false @Min(-1.0) @Max(1.0)"
+    },
+    "FOCdNoPosAcceleration": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "Only negative accelerations are allowed below this distance @Min(-1000) @Max(5.0)"
+    },
+    "FOCdOffNoJamGreen": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "Minimum limitation of minimum distance tolerance in jam recognition @Min(-4.0) @Max(10.0)"
+    },
+    "FOCdPOMinStartUpCond": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "metre",
+      "description": "min distance to closest follow object to allow drive-off @Min(0.00) @Max(15.0)"
+    },
+    "FOCdPOMinStartUpCondWithPo1": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "metre",
+      "description": "min distance to closest follow object to allow drive-off in case moving Po1 is present @Min(0.0) @Max(15.0)"
+    },
+    "FOCdPONoRollStartUpCond": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "minimum additional distance to PO in case of NoRoll mode to fulfill start up conditions. @Min(0.00) @Max(20.0)"
+    },
+    "FOCdSDCalcLimit": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1,
+      "unit": "metre",
+      "description": "Lower Limit for dslowDown to prevent calculation instabilities @Min(0.5) @Max(1)"
+    },
+    "FOCdSensObjMautHi": {
+      "type": "number",
+      "minimum": 8.0,
+      "maximum": 12.0,
+      "unit": "metre",
+      "description": "distance to target object with an integral reset at FOCaSensObjMautHi @Min(8.0) @Max(12.0)"
+    },
+    "FOCdSensObjMautLo": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 7.0,
+      "unit": "metre",
+      "description": "distance to target object with an integral reset at FOCaSensObjMautLo @Min(5.0) @Max(7.0)"
+    },
+    "FOCdSensObjMautMax": {
+      "type": "number",
+      "minimum": 25.0,
+      "maximum": 40.0,
+      "unit": "metre",
+      "description": "maximum distance to target object with an integral reset @Min(25.0) @Max(40.0)"
+    },
+    "FOCdTolMaxGreen": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 255.0,
+      "unit": "metre",
+      "description": "Maximum limitation (distance) of GreenACC tolerance zone. @Min(10.0) @Max(255.0)"
+    },
+    "FOCfak16uTauVGap": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 4.0,
+      "unit": "scalar",
+      "description": "Factor for calculation of control time constant of the follow controller. A larger value results in a larger control time constant and thus in a smaller controller gain. @Min(1.0) @Max(4.0)"
+    },
+    "FOCfak1UWDDesiredCharARegardMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.99,
+      "unit": "scalar",
+      "description": "Below this fraction of the characteristic desired distance the acceleration of the preceding vehicle is partially regarded for the follow controller controller. @Min(0.0) @Max(0.99)"
+    },
+    "FOCfak1UWDDesiredCharARegardMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.99,
+      "unit": "scalar",
+      "description": "Below this fraction of the characteristic desired distance the acceleration of the preceding vehicle is completely regarded for the follow controller controller. @Min(0.0) @Max(0.99)"
+    },
+    "FOCfak1sAxvIntFullInitValue": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "At distances below this factor times the desired distance the integral part of the follow controller is in case of a new PO preset with a full initial value. @Min(0.0) @Max(1.0)"
+    },
+    "FOCfak1sDDesiredIntegral": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "At distances below this factor times the desired distance the integral part of the follow controller is build up. @Min(0.0) @Max(1.0)"
+    },
+    "FOCfak1uDImmerseComfort": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.99,
+      "unit": "scalar",
+      "description": "This fraction of the current distance is used as comfort slow down distance. @Min(0.2) @Max(0.99)"
+    },
+    "FOCfak1uDImmerseGreen": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.99,
+      "unit": "scalar",
+      "description": "This fraction of the current distance is used as comfort slow down distance in case of only GreenACC @Min(0.5) @Max(0.99)"
+    },
+    "FOCfak1uMOpenTauGapFactor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.25,
+      "unit": "scalar",
+      "description": "mOpen may be raised by FOCfak1uMOpenTauGapFactor/tauGap --> set 0 to disable @Min(0.0) @Max(0.25)"
+    },
+    "FOCfak2sDDesIntCatchUp": {
+      "type": "number",
+      "minimum": 1.1,
+      "maximum": 1.3,
+      "unit": "scalar",
+      "description": "catch up integral factor of desired distance @Min(1.1) @Max(1.3)"
+    },
+    "FOCfak2uTolMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.9,
+      "unit": "scalar",
+      "description": "GreenACC minimum width of tolerance zone (factor of FOCtauTolGreen) @Min(0.0) @Max(1.9)"
+    },
+    "FOCfak4uApproachControlGain": {
+      "type": "number",
+      "minimum": 0.95,
+      "maximum": 1.2,
+      "unit": "scalar",
+      "description": "Gain of Approach control @Min(0.95) @Max(1.2)"
+    },
+    "FOCfak4uAxvIntDyn": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "unit": "scalar",
+      "description": "additional start up integral factor at low speed @Min(0.0) @Max(0.5)"
+    },
+    "FOCfak4uAxvIntPlusvMax": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.6,
+      "unit": "scalar",
+      "description": "start up integral factor of TO-acceleration at vMaxIntPlus. @Min(0) @Max(0.6)"
+    },
+    "FOCfak4uAxvIntPlusvMin": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.6,
+      "unit": "scalar",
+      "description": "start up integral factor of TO-acceleration at vMinIntPlus. @Min(0) @Max(0.6)"
+    },
+    "FOCfak4uMOpenMin": {
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.3,
+      "unit": "per_second",
+      "description": "Lower limit of the gradient of the liniar part of the follow controller characteristic curve at negative distance deviations. Higher values result in the ensurance of a minimum distance feedback even at large desiered distances. Different norming than mClose, because mOpen might be larger. @Min(0.03) @Max(0.3)"
+    },
+    "FOCfak4uNegDeltaVSmoothZone": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.9,
+      "unit": "scalar",
+      "description": "Reduction factor at small deviations of the deltaV controller. (regarding negative values of deltaV) @Min(0.0) @Max(3.9)"
+    },
+    "FOCfak4uPosDeltaVSmoothZone": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.9,
+      "unit": "scalar",
+      "description": "Reduction factor at small deviations of the deltaV controller. (regarding positive values of deltaV) The smaller the factor, the smaller the command value at small control deviations. @Min(0.0) @Max(3.9)"
+    },
+    "FOCfak4uRSOSDisblDistTO": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "scalar",
+      "description": "Factor which is multiplied with desired distance to TO. When the distance to TO is smaller than the result the RSOS function gets deactivated. @Min(0.0) @Max(2.0)"
+    },
+    "FOCtADtLowerLimit": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "If the speed is vTMaxADtLimitActiv or lower the allowed jerk has to be at least large enough to allow the jerk limited command acceleration to fall to the unlimited command acceleration in this time. Smaller values result in stronger jerks. @Min(0.1) @Max(5.0)"
+    },
+    "tADtLowerLimitNotOwnLaneObj": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "The allowed jerk for not own lane objects and default for restrictions has to be at least large enough to allow the jerk limited command acceleration to fall to the unlimited command acceleration in this time. Smaller values result in stronger jerks. @Min(0.1) @Max(5.0)"
+    },
+    "FOCtADtLowerLimitPO2": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "If the speed is vTMaxADtLimitActiv or lower the allowed jerk has to be at least large enough to allow the jerk limited command acceleration to fall to the unlimited command acceleration in this time. Smaller values result in stronger jerks. @Min(0.1) @Max(5.0)"
+    },
+    "FOCtAxPOReactFull": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 6,
+      "unit": "second",
+      "description": "assumed braking time of target object at full reaction characteristic @Min(2.0) @Max(6)"
+    },
+    "FOCtAxPOReactNone": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "assumed braking time of target object at none reaction characteristic @Min(0.0) @Max(1)"
+    },
+    "FOCtBuildUpFak2uDact2Dset": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "If FOC changes to FOPerformanceReqState smooth the desired distance is adapted to the actual distance in this time. With values smaller than the cycle time the addaption will take place in one cycle and the desired distance virtually jump to the actual distance. @Min(0.05) @Max(10.0)"
+    },
+    "FOCtFadeLCA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "unit": "second",
+      "description": "fade out time of speed up assistance @Min(0.0) @Max(4.0)"
+    },
+    "FOCtIntCatchUp": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "time to calculate maximum catch up speed @Min(1.0) @Max(10.0)"
+    },
+    "FOCtIntpolRSOSJerkLim": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 12.0,
+      "unit": "second",
+      "description": "Inteprolation time for upper jerk limitation when switching from one RSOS object to another or changing from follow to pass and vice versa @Min(0.0) @Max(12.0)"
+    },
+    "FOCtJamReset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "The ego vehicle has to be at least for the duration FOCtJamReset below the velocity FOCvJamMin in order to set StartUpRelease to True. @Min(0.0) @Max(10.0)"
+    },
+    "FOCtMaxADtLowerLimit": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 3.0,
+      "unit": "second",
+      "description": "If the speed is vTMaxADtLimitActiv or lower the allowed jerk has to be at least large enough to allow the jerk limited command acceleration to fall to the unlimited command acceleration in this time. Lager values result in stronger allowed Jerks. At speeds above vTMaxADtLimitInactiv this parameter has no influence. Between vTMaxADtLimitActiv and vTMaxADtLimitInactiv the jerk is slowly raised to the jerk required by this parameter. @Min(0.1) @Max(3.0)"
+    },
+    "FOCtMaxDeactRSOSByPO0IfAct": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "second",
+      "description": "When RSOS is active and a PO0 is measured in relevant RSOS distance (dDesired * FOCfak4uRSOSDisblDistTO) RSOS shall only be deactivated if it is not longer active than this time. Reason: Prevent RSOS from keeping active because of a shortly lost PO0 but keep it active if driver seems to accept it (no suspend by driver) @Min(0.0) @Max(3.0)"
+    },
+    "FOCtMaxIntPlus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Maximum start up integral additional time @Min(0.0) @Max(5.0)"
+    },
+    "FOCtMinRedReactForFOCT": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Minimum time having reduced reaction on cutin objects before setting full object control type @Min(0.0) @Max(5.0)"
+    },
+    "FOCtRSOSPredictOvertake": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Prediction time to detect if overtake of neighborlane object is probable @Min(0.0) @Max(5.0)"
+    },
+    "FOCtRSOSSuspend": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "If driver suspends right side overtake suppression, it will be suspended as long as time gap between having a neighbour object is smaller than this parameter @Min(0.0) @Max(10.0)"
+    },
+    "FOCtReleaseFak2uDact2Dset": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 30.0,
+      "unit": "second",
+      "description": "If FOC changes to FOPerformanceReqState normal the desired distance is released form the actual distance to the set distance in this time. @Min(0.05) @Max(30.0)"
+    },
+    "FOCtReleaseFak2uDact2DsetCloseRange": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 30.0,
+      "unit": "second",
+      "description": "If FOC changes to FOPerformanceReqState normal the desired distance is released form the actual distance to the set distance in this time. This parameter applies for close range situations on own lane. With values smaller than the cycle time the relaxation will take place in one cycle and the desired distance virtually jump to the set distance. @Min(0.05) @Max(30.0)"
+    },
+    "FOCtTOlostReactionImplausibleLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Max duration of target lost reaction due to Implausible target loss. @Min(0.0) @Max(5.0)"
+    },
+    "FOCtTauMin4aFilt": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 0.6,
+      "unit": "second",
+      "description": "minimum target acceleration filter time. @Min(0.6) @Max(0.6)"
+    },
+    "FOCtTauMin4aFiltMax": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 1.2,
+      "unit": "second",
+      "description": "target acceleration filter time at stopping speed and within oszillation range. @Min(0.6) @Max(1.2)"
+    },
+    "FOCtTauMin4aFiltUp": {
+      "type": "number",
+      "minimum": 0.9,
+      "maximum": 0.9,
+      "unit": "second",
+      "description": "target acceleration filter time at deceleration decrease. @Min(0.9) @Max(0.9)"
+    },
+    "FOCtVVehPredict": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "second",
+      "description": "For the determination of the closing behavior (approaching to dDesired) the speed of the preceding vehicle is predicted this time in the future. Lager values result in a longer and therefore more uncertaion prediction. @Min(0.0) @Max(20.0)"
+    },
+    "FOCtauBandMin": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 15.0,
+      "unit": "second",
+      "description": "Time gap between sensor object and ACC vehicle with minimum additional upper band width @Min(0.8) @Max(15.0)"
+    },
+    "FOCtauCrit": {
+      "type": "number",
+      "minimum": 0.9,
+      "maximum": 1.3,
+      "unit": "second",
+      "description": "time gap t calculate current time gap is critical or not. critical time gap if below this value @Min(0.9) @Max(1.3)"
+    },
+    "FOCtauDynVHi": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.6,
+      "unit": "second",
+      "description": "time gap with dynamic negative jerk at high speed. above this time gap high speed comfort is continuously increased by negative jerk limitation. @Min(1.0) @Max(1.6)"
+    },
+    "FOCtauDynVLo": {
+      "type": "number",
+      "minimum": 1.2,
+      "maximum": 2.6,
+      "unit": "second",
+      "description": "time gap with dynamic negative jerk at low speed. below this time gap urban dynamic is continuously increased by reduced negative jerk limitation. @Min(1.2) @Max(2.6)"
+    },
+    "FOCtauGapCloseRange": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "Below this time gap, the distance is considered as close range (applies only for objects on ownlane) @Min(0.3) @Max(1.0)"
+    },
+    "FOCtauImmerseCrit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.8,
+      "unit": "second",
+      "description": "Critical tauImmerse @Min(0.0) @Max(0.8)"
+    },
+    "FOCtauMaxVHi": {
+      "type": "number",
+      "minimum": 1.9,
+      "maximum": 1.9,
+      "unit": "second",
+      "description": "time gap with maximum negative jerk (maximum comfort at high speed). @Min(1.9) @Max(1.9)"
+    },
+    "FOCtauMinVLo": {
+      "type": "number",
+      "minimum": 0.9,
+      "maximum": 1.6,
+      "unit": "second",
+      "description": "time gap with minimum negative jerk (maximum dynamic at low speed). @Min(0.9) @Max(1.6)"
+    },
+    "FOCtauPOReactFullvHi": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Time gap between target object and ACC vehicle with full braking reaction at highway speed. value has to be smaller than time gap FOCtauPOReactNonevHi (none reaction at highway speed) @Min(0.0) @Max(5.0)"
+    },
+    "FOCtauPOReactFullvLo": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Time gap between target object and ACC vehicle with full braking reaction at urban speed. value has to be smaller than time gap FOCtauPOReactNonevLo (none reaction at urban speed) @Min(0.0) @Max(5.0)"
+    },
+    "FOCtauPOReactNonevHi": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Time gap between target object and ACC vehicle with none braking reaction at highway speed. value has to be larger than time gap FOCtauPOReactFullvHi (full reaction at highway speed) @Min(0.0) @Max(5.0)"
+    },
+    "FOCtauPOReactNonevLo": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Time gap between target object and ACC vehicle with none braking reaction at urban speed. value has to be larger than time gap FOCtauPOReactFullvLo (full reaction at urban speed) @Min(0.0) @Max(5.0)"
+    },
+    "FOCtauTolGreen": {
+      "type": "number",
+      "minimum": 0.7,
+      "maximum": 1.5,
+      "unit": "second",
+      "description": "GreenACC tolerance time gap @Min(0.7) @Max(1.5)"
+    },
+    "FOCtauVAccMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Minimum time constant for gain of follow controller at acceleration demand. Larger values result in a smaller control gain. Minimum value is used to avoid overshoot of follow controller start up acceleration. @Min(0.0) @Max(10)"
+    },
+    "FOCtauVDecMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Maximum time constant for gain of follow controller at deceleration demand. Larger values result in a smaller control gain. Maximum value is used to avoid immersion of follow controller approach. @Min(0.0) @Max(10)"
+    },
+    "FOCtauVMaxOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "unit": "second",
+      "description": "Offset of upper limit of control time constant of follow controller. control time constant = FOCtauVMaxOffset + tauGapSet. A larger value results in a larger possible control time constant and thus in a smaller possible controller gain. @Min(0.0) @Max(8.0)"
+    },
+    "FOCtauVDecMin": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 3.0,
+      "unit": "second",
+      "description": "Lower limit of control time constant of follow controller for negative vDelta case (deceleration). A smaller value results in a smaller possible control time constant and thus in a larger possible controller gain. @Min(0.8) @Max(3.0)"
+    },
+    "FOCvHighvOpen": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre_per_second",
+      "description": "Upper velocity limit for interpolation of FOC_vOpen. @Min(0.0) @Max(30.0)"
+    },
+    "FOCtauVVRelPosRSOSMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "Minimum RSOS follow controller gain for an RSOS object which has positive vDeltaRaw (statinary controller control deviation). Calibration of 0s means that standard follow controller gain is taken (same gain as e.g. RSOS object would be PO0). Use it e.g. if in a drive program which sets small time constants for gain (e.g. sport mode => dynamic controller behaviour), to reduce dynamic (for acceleration not deceration!) on a RSOS object. Example situation: ego is following a PO0 with high set time gap and then ego cuts out to right lane. As RSOS has a fix follow distance, independent from set time gap RSOS controller, RSOS controller wants to reduce distance to the neighbour lane object. This can feel uncomfortable in case of low controller gain time constants. RSOS time constant is MAX(FOCtauVVRelPosRSOSMin, standard time constant). @Min(0.0) @Max(10.0)"
+    },
+    "FOCtauVVRelPosDeltaSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "Minium follow controller gain when passing delta speed restriction which has positve vDeltaRaw (statinary controller control deviation). @Min(0.0) @Max(10.0)"
+    },
+    "FOCvDiffNegDeltaVSmoothZone": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_second",
+      "description": "Reduction zone of the deltaV controller: width of smooth zone regarding negative values of deltaV. THIS VALUE SHALL BE NEGATIVE. The larger the value the larger the are in which large control deviations lead only to reduced command values. @Min(-10.0) @Max(0.0)"
+    },
+    "FOCvDiffPosDeltaVSmoothZone": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "Reduction zone of the deltaV controller: width of smooth zone regarding positive values of deltaV. The larger the value the larger the are in which large control deviations lead only to reduced command values. @Min(0.0) @Max(10.0)"
+    },
+    "FOCvHiPOReact": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 35,
+      "unit": "metre_per_second",
+      "description": "velocity with highway speed braking reaction characteristic. @Min(20.0) @Max(35)"
+    },
+    "FOCvHighADtLowLim": {
+      "type": "number",
+      "minimum": 25.0,
+      "maximum": 30.0,
+      "unit": "metre_per_second",
+      "description": "velocity of the negative jerk characteristic curve. @Min(25.0) @Max(30.0)"
+    },
+    "FOCvHighALowerLimitPO2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre_per_second",
+      "description": "Above this velocity the minimum acceleration due to any object further away than the closest object in the own lane is limited to a minimum value of P_FOCaLowerLimitPO2vHigh. @Min(0.0) @Max(100.0)"
+    },
+    "FOCvHighTauV": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre_per_second",
+      "description": "Velocity above which the time constant of the follow controller is at least P_FOCtauVVHigh_uw. Lower values cause a lower control gain down to lower speeds. @Min(0.0) @Max(100.0)"
+    },
+    "FOCvHystFollowToPassRSOS": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": -0.1,
+      "unit": "metre_per_second",
+      "description": "Threshold for vRelRSOS where to switch from follow control to pass control @Min(-5.0) @Max(-0.1)"
+    },
+    "FOCvJamDelta": {
+      "type": "number",
+      "minimum": 1.2,
+      "maximum": 1.2,
+      "unit": "metre_per_second",
+      "description": "Reduction offset of jam velocity to recognize jam situation @Min(1.2) @Max(1.2)"
+    },
+    "FOCvJamIntPlus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "Maximum speed of traffic jam detection @Min(0.0) @Max(50.0)"
+    },
+    "FOCvJamMin": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.4,
+      "unit": "metre_per_second",
+      "description": "The ego vehicle has to be at least for the duration FOCtJamReset below this value in order to set StartUpRelease to True. @Min(0.4) @Max(0.4)"
+    },
+    "FOCvLimiterThreshold": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.0,
+      "unit": "metre_per_second",
+      "description": "When this velocity threshold for the relative speed with respect to the target object is reached during an approach a less conservative branch in the approach_controller calculation is used to reduce the requested deceleration earlier. @Min(-0.5) @Max(0.0)"
+    },
+    "FOCvLoPOReact": {
+      "type": "number",
+      "minimum": 12.0,
+      "maximum": 16.0,
+      "unit": "metre_per_second",
+      "description": "velocity with urban speed braking reaction characteristic. @Min(12.0) @Max(16.0)"
+    },
+    "FOCvLowADtLowLim": {
+      "type": "number",
+      "minimum": 14.0,
+      "maximum": 20.0,
+      "unit": "metre_per_second",
+      "description": "velocity of the negative jerk characteristic curve. @Min(14.0) @Max(20.0)"
+    },
+    "FOCvLowALowerLimitPO2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre_per_second",
+      "description": "Below this velocity the minimum acceleration due to any object further away than the closest object in the own lane is limited to a minimum value of P_FOCaLowerLimitPO2vLow. @Min(0.0) @Max(100.0)"
+    },
+    "FOCvLowMClose": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "Lower velocity limit for interpolation of FOCfak1uMClose @Min(0.0) @Max(10.0)"
+    },
+    "FOCvHighMClose": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 20.0,
+      "unit": "metre_per_second",
+      "description": "Upper velocity limit for interpolation of FOCfak1uMClose @Min(2.0) @Max(20.0)"
+    },
+    "FOCvLowTauV": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre_per_second",
+      "description": "Velocity below which the time constant of the follow controller is definitely not influenced by P_FOCtauVVHigh_uw. @Min(0.0) @Max(100.0)"
+    },
+    "FOCvLowvOpen": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre_per_second",
+      "description": "Lower velocity limit for interpolation of FOC_vOpen @Min(0.0) @Max(20.0)"
+    },
+    "FOCvMaxIntDyn": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "maximum speed of dynamic start up integral. @Min(1.0) @Max(50.0)"
+    },
+    "FOCvMaxIntPlus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "Maximum speed of start up integral factor function @Min(0.0) @Max(50.0)"
+    },
+    "FOCvMaxIntegralInit": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 20.0,
+      "unit": "metre_per_second",
+      "description": "Maximum ego velocity to re-initialize the integral after a TO change. @Min(20.0) @Max(20.0)"
+    },
+    "FOCvMaxStartUp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "Maximum speed of start up jerk @Min(0.0) @Max(10.0)"
+    },
+    "FOCvMaxVrApp": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "vehicle speed with no modification of approach controller relative speed. value has to be larger than FOCvMinVrApp @Min(4.0) @Max(10.0)"
+    },
+    "FOCvMinIntPlus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "Minimum speed of start up integral factor function @Min(0.0) @Max(50.0)"
+    },
+    "FOCvMinIntegral": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "unit": "metre_per_second",
+      "description": "Maxmum speed to fade out negative integral. @Min(1.0) @Max(1.0)"
+    },
+    "FOCvMinIntegralInit": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 5.0,
+      "unit": "metre_per_second",
+      "description": "Minimum ego velocity to re-initialize the integral after a TO change. @Min(5.0) @Max(5.0)"
+    },
+    "FOCvMinRSOS": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "Minimum velocity for right side overtake suppression @Min(0.0) @Max(50.0)"
+    },
+    "FOCvMinVrApp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6.0,
+      "unit": "metre_per_second",
+      "description": "vehicle speed with full modification of approach controller relative speed. value has to be smaller than FOCvMaxVrApp @Min(0.0) @Max(6.0)"
+    },
+    "FOCvObjMaxVClose": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "metre_per_second",
+      "description": "If the predicted speed of the preceding car is more than this value, the value of vClose will be set to P_vCloseVObjMax. Value has to be larger than FOCvObjMinVClose @Min(0) @Max(100)"
+    },
+    "FOCvObjMinVClose": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "metre_per_second",
+      "description": "If the predicted speed of the preceding car is less than this value, the value of vClose will be set to P_vCloseVObjMin. Value has to be smaller than FOCvObjMaxVClose @Min(0) @Max(100)"
+    },
+    "FOCvRefMinCalcTauV": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 4.0,
+      "unit": "metre_per_second",
+      "description": "Minimum velocity for calculation of tauV. Below this parameter the ego velocity will be freezed to this parameter. @Min(1.0) @Max(4.0)"
+    },
+    "FOCvRelMinStartUpCond": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "unit": "metre_per_second",
+      "description": "If the preceding vehicle reaches this relative speed, the ACC vehicle is allowed to leave the standstill. Lager values result in a later possible driveoff in standstill. @Min(0.0) @Max(4.0)"
+    },
+    "FOCvRelMinStartUpCondWithPo1": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "unit": "metre_per_second",
+      "description": "If the preceding vehicle reaches this relative speed when Po1 is present, the ACC vehicle is allowed to leave the standstill. Lager values result in a later possible driveoff in standstill. @Min(0.0) @Max(4.0)"
+    },
+    "FOCvRelRSOSPredAct": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_second",
+      "description": "If predicted (after FOCtRSOSPredictOvertake) relative velocity to a potential RSOS object will be lower or equal to this value RSOS will be activated. @Min(-5.0) @Max(0.0)"
+    },
+    "FOCvSensObjMaut": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre_per_second",
+      "description": "maximum target speed to reset drive off integral at maut braking @Min(0.0) @Max(30.0)"
+    },
+    "FOCvrIntCatchUp": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre_per_second",
+      "description": "Relative speed of catch up integral control @Min(-1.0) @Max(1.0)"
+    },
+    "FOCvrIntPlus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre_per_second",
+      "description": "relative TO speed, deactivate start up integral controller @Min(0.0) @Max(5.0)"
+    },
+    "FOCvrJamIntPlus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "Relative speed of start up integral control activation at traffic jam @Min(0.0) @Max(50.0)"
+    },
+    "FOCvrMaxIntInit": {
+      "type": "number",
+      "minimum": -0.2,
+      "maximum": -0.2,
+      "unit": "metre_per_second",
+      "description": "Maximum relative speed to re-initialize the integral at a TO change. @Min(-0.2) @Max(-0.2)"
+    },
+    "FOCvrMaxIntegral": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre_per_second",
+      "description": "relative speed which stops integral controller @Min(0.0) @Max(2.0)"
+    },
+    "FOCvxvPOGreenFullTolerance": {
+      "type": "number",
+      "minimum": -4,
+      "maximum": 0,
+      "unit": "metre_per_second",
+      "description": "Higher relative velocity will lead to full tolerance @Min(-4) @Max(0)"
+    },
+    "FOCvxvPOGreenNoTolerance": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": -5,
+      "unit": "metre_per_second",
+      "description": "lower relative velocity will lead to no tolerance (on approach) @Min(-10) @Max(-5)"
+    },
+    "FOCvxvStartUp": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "unit": "metre_per_second",
+      "description": "Below this velocity the command acceleration shall be raised to P_FOCaxvCvStartUp (to garantuee a positive acceleration at startup) @Min(0.1) @Max(1.0)"
+    },
+    "FOCaDtIntCatchUpTauMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.05,
+      "unit": "metre_per_cubic_second",
+      "description": "catch up controller, rate of integral value at small time gap @Min(0.0) @Max(0.05)"
+    },
+    "FOCaDtIntCrit": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "rate of integral value at critical time gap @Min(-0.5) @Max(0.0)"
+    },
+    "FOCaDtIntPlusDyn": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2.0,
+      "unit": "metre_per_cubic_second",
+      "description": "rate of integral value at dynamic start up @Min(1.0) @Max(2.0)"
+    },
+    "FOCaDtIntRise": {
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.03,
+      "unit": "metre_per_cubic_second",
+      "description": "maximum rate of integral value for slow fade out in case of GreenACC. @Min(0.03) @Max(0.03)"
+    },
+    "FOCaDtIntegralFallSlow": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "rate of early integral value. @Min(-0.5) @Max(0.0)"
+    },
+    "FOCaDtIntegralRiseFast": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_cubic_second",
+      "description": "maximum rate of integral value for fade out. @Min(0.0) @Max(1.0)"
+    },
+    "FOCaDtIntegralRiseSlow": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "unit": "metre_per_cubic_second",
+      "description": "fade out rate of integral value. @Min(0.0) @Max(0.5)"
+    },
+    "FOCaRefNegJam": {
+      "type": "number",
+      "minimum": -1.3,
+      "maximum": -1.3,
+      "unit": "metre_per_square_second",
+      "description": "Maximum deceleration to enable traffic jam tolerance @Min(-1.3) @Max(-1.3)"
+    },
+    "FOCaRefPosJam": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.5,
+      "unit": "metre_per_square_second",
+      "description": "Minimum acceleration to enable traffic jam tolerance @Min(0.5) @Max(0.5)"
+    },
+    "FOCaxvBandGreen": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.6,
+      "unit": "metre_per_square_second",
+      "description": "GreenACC maximum width of additional upper comfort band @Min(0.3) @Max(0.6)"
+    },
+    "FOCaxvCvBandMax": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": -1.0,
+      "unit": "metre_per_square_second",
+      "description": "GreenACC maximum target deceleration with full additional upper comfort band. @Min(-1.0) @Max(-1.0)"
+    },
+    "FOCaxvCvBandMin": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": -2.0,
+      "unit": "metre_per_square_second",
+      "description": "GreenACC maximum target deceleration with no additional upper comfort band. @Min(-2.0) @Max(-2.0)"
+    },
+    "FOCaxvCvEarlyInt": {
+      "type": "number",
+      "minimum": -0.2,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Additional command acceleration of early integral control. @Min(-0.2) @Max(0.0)"
+    },
+    "FOCaxvCvInt": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": -0.2,
+      "unit": "metre_per_square_second",
+      "description": "Maximum deceleration limitation in case of GreenACC active and distance to TO and TO acceleration is below than 0. @Min(-0.5) @Max(-0.2)"
+    },
+    "FOCaxvCvInt0": {
+      "type": "number",
+      "minimum": -0.2,
+      "maximum": -0.2,
+      "unit": "metre_per_square_second",
+      "description": "Maximum deceleration limitation in case of GreenACC active and distance to TO and TO acceleration is larger than 0. @Min(-0.2) @Max(-0.2)"
+    },
+    "FOCaxvCvIntegral": {
+      "type": "number",
+      "minimum": -2.5,
+      "maximum": -1.5,
+      "unit": "metre_per_square_second",
+      "description": "below this command value integral is stopped @Min(-2.5) @Max(-1.5)"
+    },
+    "FOCaxvCvMinEarlyInt": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 2.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimal acceleration for integral control. @Min(-2.0) @Max(2.0)"
+    },
+    "FOCaxvDeltaFiltDyn": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": -1.0,
+      "unit": "metre_per_square_second",
+      "description": "FOCtFilDyn is used as tauFilt if delat acceleration between ego and TO is below than this value for calculation of filtered TO acceleration. @Min(-1.0) @Max(-1.0)"
+    },
+    "FOCaxvDeltaFiltHys": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.4,
+      "unit": "metre_per_square_second",
+      "description": "hysteresis of calculated filtered maximum delta of TO acceleration compared to previous cycle for calculation of filtered TO acceleration. @Min(0.4) @Max(0.4)"
+    },
+    "FOCaxvDeltaFiltMax": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": -0.5,
+      "unit": "metre_per_square_second",
+      "description": "maximum limitation of filtered delta of TO acceleration for calculation of filtered TO acceleration. @Min(-0.5) @Max(-0.5)"
+    },
+    "FOCaxvFiltHold": {
+      "type": "number",
+      "minimum": -0.9,
+      "maximum": -0.9,
+      "unit": "metre_per_square_second",
+      "description": "maximum limitation of TO acceleration at previous cycle to holt filter for calculation of filtered TO acceleration. @Min(-0.9) @Max(-0.9)"
+    },
+    "FOCaxvFiltSensDyn": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.5,
+      "unit": "metre_per_square_second",
+      "description": "FOCfak4uAxvIntDyn is used as additional reduction factor of integral part at low speed means below than FOCvMaxIntDyn if TO acceleration is below than this value. @Min(0.5) @Max(0.5)"
+    },
+    "FOCaxvFiltSensZero": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 4.0,
+      "unit": "metre_per_square_second",
+      "description": "no additional reduction factor of integral part at low speed means below than FOCvMaxIntDyn if TO acceleration is larger than this value. @Min(4.0) @Max(4.0)"
+    },
+    "FOCaxvIntFast": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "minimum target acceleration to enable dynamic follow integral control. @Min(0.2) @Max(1.0)"
+    },
+    "FOCaxvIntRise": {
+      "type": "number",
+      "minimum": -0.1,
+      "maximum": -0.1,
+      "unit": "metre_per_square_second",
+      "description": "integral acceleration to deactivate start up integral controller. @Min(-0.1) @Max(-0.1)"
+    },
+    "FOCaxvMaxIntGreen": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.5,
+      "unit": "metre_per_square_second",
+      "description": "Limitation for the value of the sufficient positive integral when there is no jam and GreenACC is active. @Min(0.5) @Max(0.5)"
+    },
+    "FOCaxvMaxIntJam": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.3,
+      "unit": "metre_per_square_second",
+      "description": "Limitation for the value of the sufficient positive integral when there is normal jam and GreenACC is active. @Min(0) @Max(0.3)"
+    },
+    "FOCaxvMaxIntLowSpeedJam": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.1,
+      "unit": "metre_per_square_second",
+      "description": "Limitation for the value of the sufficient positive integral when there is low speed jam and GreenACC is active. @Min(0.1) @Max(0.1)"
+    },
+    "FOCaxvPosIntDyn": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 1.5,
+      "unit": "metre_per_square_second",
+      "description": "TO acceleration, activate start up integral controller at low speed @Min(-0.5) @Max(1.5)"
+    },
+    "FOCaxvTOInt": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.2,
+      "unit": "metre_per_square_second",
+      "description": "Maximum limitation of TO acceleration in case of GreenACC active to reduce deceleration limitation of integral part. @Min(0.2) @Max(0.2)"
+    },
+    "FOCaxvTolaFiltMax": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.2,
+      "unit": "metre_per_square_second",
+      "description": "a point to calculate tauFilt lower limitation of calculation of filtered TO acceleration. lower limitation is tTauMin4aFiltMax when delta of TO acceleration is below than this value. @Min(0.2) @Max(0.2)"
+    },
+    "FOCaxvTolaFiltZero": {
+      "type": "number",
+      "minimum": 0.7,
+      "maximum": 0.7,
+      "unit": "metre_per_square_second",
+      "description": "a point to calculate tauFilt lower limitation of calculation of filtered TO acceleration. lower limitation is 0 when delta of TO acceleration is larger than this value. @Min(0.7) @Max(0.7)"
+    },
+    "FOCdDelIntFast": {
+      "type": "number",
+      "minimum": 1.5,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "Minimum distance deviation to enable dynamic follow integral control. @Min(1.5) @Max(5.0)"
+    },
+    "FOCdTauVAcc": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 3.0,
+      "unit": "metre",
+      "description": "a point of characteristic curve to calculate minimum limitation of tauV in case of GreenACC active @Min(3.0) @Max(3.0)"
+    },
+    "FOCdTolAddGreen": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "distance valur to enlarge GreenACC tolerance @Min(1.0) @Max(1.0)"
+    },
+    "FOCdTolJamGreen": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 12.0,
+      "unit": "metre",
+      "description": "GreenACC distance tolerance zone in traffic jam @Min(3.0) @Max(12.0)"
+    },
+    "FOCdTolOffGreen": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.2,
+      "unit": "metre",
+      "description": "offset of delta distance in case of GreenACC active @Min(0.2) @Max(0.2)"
+    },
+    "FOCfak1sDDesIntSlow": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "At distances below this factor times the desired distance the integral part is build up with maximum dynamic. @Min(0.0) @Max(1.0)"
+    },
+    "FOCfak1uVrApp": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.8,
+      "unit": "scalar",
+      "description": "This fraction of the current relative speed is reduced for approach controller @Min(0.1) @Max(0.8)"
+    },
+    "FOCfak2sIntFast": {
+      "type": "number",
+      "minimum": 1.1,
+      "maximum": 1.3,
+      "unit": "scalar",
+      "description": "factor of desired distance to enable dynamic follow integral control. @Min(1.1) @Max(1.3)"
+    },
+    "FOCfak2uFilt": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.2,
+      "unit": "scalar",
+      "description": "factor of TO acceleration to calculate maximum delta of filtered TO acceleration. @Min(0.2) @Max(0.2)"
+    },
+    "FOCfak2uIntCrit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "unit": "scalar",
+      "description": "integral fade out factor at critical time gap @Min(0.0) @Max(0.5)"
+    },
+    "FOCfak2uIntegral": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "unit": "scalar",
+      "description": "integral fade out factor at no critical time gap @Min(0.0) @Max(0.5)"
+    },
+    "FOCfak4uAxvIntGreen": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.3,
+      "unit": "scalar",
+      "description": "Start up integral factor of TO-acceleration at vMinIntPlus when GreenACC is active. @Min(0.3) @Max(0.3)"
+    },
+    "FOCtFilDyn": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.3,
+      "unit": "second",
+      "description": "target acceleration dynamic filter time. @Min(0.3) @Max(0.3)"
+    },
+    "FOCtFilHold": {
+      "type": "number",
+      "minimum": 1.5,
+      "maximum": 1.5,
+      "unit": "second",
+      "description": "target acceleration hold filter time. @Min(1.5) @Max(1.5)"
+    },
+    "FOCtFilNorm": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 0.6,
+      "unit": "second",
+      "description": "target acceleration standard filter time. @Min(0.6) @Max(0.6)"
+    },
+    "FOCtJamAdapt": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "time to recognize jam traffic @Min(1.0) @Max(1.0)"
+    },
+    "FOCtTauMin4aFiltApp": {
+      "type": "number",
+      "minimum": 1.8,
+      "maximum": 1.8,
+      "unit": "second",
+      "description": "target acceleration filter time at approach with deceleration decrease. @Min(1.8) @Max(1.8)"
+    },
+    "FOCtTol": {
+      "type": "number",
+      "minimum": 30,
+      "maximum": 40.0,
+      "unit": "second",
+      "description": "Double time to reach middle of desired tolerance range (GREEN ACC). Middle will be reached in FOCtTol / 2 @Min(30) @Max(40.0)"
+    },
+    "FOCtauBandLo": {
+      "type": "number",
+      "minimum": 0.7,
+      "maximum": 2.5,
+      "unit": "second",
+      "description": "GreenACC minimal time gap with full additional upper comfort band. @Min(0.7) @Max(2.5)"
+    },
+    "FOCtauBandZero": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.8,
+      "unit": "second",
+      "description": "GreenACC minimal time gap with additional upper comfort band. @Min(0.4) @Max(1.8)"
+    },
+    "FOCtauGapGreen": {
+      "type": "number",
+      "minimum": 0.9,
+      "maximum": 2.5,
+      "unit": "second",
+      "description": "GreenACC minimum time gap of distance tolerance zone @Min(0.9) @Max(2.5)"
+    },
+    "FOCtauGapGreenAppr": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "GreenACC time gap for determining immerse distance in the approach controller. @Min(0.8) @Max(1.0)"
+    },
+    "FOCtauGapGreenGain": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Green ACC upper limit of control time constant of follow controller. A smaller value results in a smaller possible control time constant and thus in a larger possible controller gain. @Min(3.0) @Max(5.0)"
+    },
+    "FOCtauMaxVrApp": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2.5,
+      "unit": "second",
+      "description": "time gap between sensor object and ACC vehicle with full modification of relative speed @Min(1.0) @Max(2.5)"
+    },
+    "FOCtauMinCatchUp": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.5,
+      "unit": "second",
+      "description": "Time gap between sensor object and ACC vehicle with full integral control gradient @Min(1.0) @Max(1.5)"
+    },
+    "FOCtauMinVrApp": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "time gap between sensor object and ACC vehicle with no modification of relative speed. value has to be smaller than FOCtauMaxVrApp @Min(0.5) @Max(2.0)"
+    },
+    "FOCtauVGreenVHi": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 8.0,
+      "unit": "second",
+      "description": "Green ACC controller time constant inside tolerance zone at high velocity (above FOCvHighTauV) @Min(5.0) @Max(8.0)"
+    },
+    "FOCtauVGreenVLo": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Green ACC controller time constant inside tolerance zone at low velocities. @Min(3.0) @Max(5.0)"
+    },
+    "FOCtauVAccMinGreen": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Green ACC Lower limit of control time constant of follow controller outside tolerance zone for positive vDelta case (acceleration). A smaller value results in a smaller possible control time constant and thus in a larger possible controller gain. @Min(3.0) @Max(5.0)"
+    },
+    "FOCvBandLo": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 20.0,
+      "unit": "metre_per_second",
+      "description": "GreenACC minimal ego velocity with full additional upper comfort band. @Min(20.0) @Max(20.0)"
+    },
+    "FOCvImmerseComfort": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.5,
+      "unit": "metre_per_second",
+      "description": "adaption speed of comfort immerse distance @Min(0.5) @Max(1.5)"
+    },
+    "FOCvLowSpeedJam": {
+      "type": "number",
+      "minimum": 7.0,
+      "maximum": 7.0,
+      "unit": "metre_per_second",
+      "description": "maximum velocity to enable low speed jam @Min(7.0) @Max(7.0)"
+    },
+    "FOCvMaxIntGrad": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "unit": "metre_per_second",
+      "description": "maximum speed of dynamic start up integral rate. @Min(1.0) @Max(1.0)"
+    },
+    "FOCvMinCalcTTC": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.1,
+      "unit": "metre_per_second",
+      "description": "Minimum velocity for TTC calculation @Min(0.1) @Max(0.1)"
+    },
+    "FOCvMinFilApp": {
+      "type": "number",
+      "minimum": 8.0,
+      "maximum": 8.0,
+      "unit": "metre_per_second",
+      "description": "minimum speed of approach target acceleration filter. @Min(8.0) @Max(8.0)"
+    },
+    "FOCvMinFilDyn": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 5.0,
+      "unit": "metre_per_second",
+      "description": "minimum speed of dynamic target acceleration filter. @Min(5.0) @Max(5.0)"
+    },
+    "FOCvMinImmerseComfort": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 15.0,
+      "unit": "metre_per_second",
+      "description": "Minimum vehicle speed of comfort immerse function @Min(5.0) @Max(15.0)"
+    },
+    "FOCvTMaxADtLimitActive": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre_per_second",
+      "description": "Below this speed the upper and lower jerk limitation has to end in a time of FOCtMaxADtUpperLimit seconds. This value has to be smaller than FOCvTMaxADtLimitInactive. @Min(0.0) @Max(30.0)"
+    },
+    "FOCvTMaxADtLimitInactive": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre_per_second",
+      "description": "Above this speed the parameter FOCtMaxADtUpperLimit has no influence on the jerk limitation. This value has to be lager than FOCvTMaxADtLimitActive. @Min(0.0) @Max(30.0)"
+    },
+    "FOCvTolJamNeg": {
+      "type": "number",
+      "minimum": 0.04,
+      "maximum": 0.04,
+      "unit": "metre_per_second",
+      "description": "slow reduction of jam tolerance offset @Min(0.04) @Max(0.04)"
+    },
+    "FOCvTolJamPos": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.1,
+      "unit": "metre_per_second",
+      "description": "fast reduction of jam tolerance offset @Min(0.1) @Max(0.1)"
+    },
+    "FOCvTolMaxJam": {
+      "type": "number",
+      "minimum": 12.0,
+      "maximum": 12.0,
+      "unit": "metre_per_second",
+      "description": "maximum speed to use jam tolerance. jam tolerance reduce if ego velocity is larger than this value @Min(12.0) @Max(12.0)"
+    },
+    "FOCvTolResJam": {
+      "type": "number",
+      "minimum": 17.0,
+      "maximum": 17.0,
+      "unit": "metre_per_second",
+      "description": "Threshold of ego velocity to reset jam tolerance @Min(17.0) @Max(17.0)"
+    },
+    "FOCvrFiltApp": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": -5.0,
+      "unit": "metre_per_second",
+      "description": "Relative velocity to use target acceleration approach filter. below this relative speed (at larger absolute values!) the approach filter parameter is used @Min(-5.0) @Max(-5.0)"
+    },
+    "FOCvrIntCrit": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_second",
+      "description": "Relative velocity to enable critical integral rate @Min(-10.0) @Max(0.0)"
+    },
+    "FOCvrIntDyn": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 5.0,
+      "unit": "metre_per_second",
+      "description": "relative TO speed, deactivate start up integral controller @Min(-0.5) @Max(5.0)"
+    },
+    "FOCvrIntRise": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 0.8,
+      "unit": "metre_per_second",
+      "description": "Relative TO speed to deactivate start up integral controller. @Min(0.8) @Max(0.8)"
+    },
+    "FOCvrIntegral": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 0.0,
+      "unit": "metre_per_second",
+      "description": "Relative velocity to enable early integral control @Min(-2.0) @Max(0.0)"
+    },
+    "FOCvrMaxSlowInt": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.0,
+      "unit": "metre_per_second",
+      "description": "Maximum relative velocity to enable early integral control @Min(-0.5) @Max(0.0)"
+    },
+    "FOCvrMaxVrApp": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.2,
+      "unit": "metre_per_second",
+      "description": "maxmum (negative!) relative speed to be modified for approach controller. value has to be larger than FOCvrMinVrApp but negative! @Min(-1.0) @Max(0.2)"
+    },
+    "FOCvrMinVrApp": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": -1.0,
+      "unit": "metre_per_second",
+      "description": "minimum (negative!) relative speed to be modified for approach controller @Min(-3.0) @Max(-1.0)"
+    },
+    "FOCvrTol": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.2,
+      "unit": "metre_per_second",
+      "description": "Higher relative velocity will lead to increasing GreenACC tolerance zone. @Min(0.2) @Max(0.2)"
+    },
+    "FOCvrTolAdd": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.5,
+      "unit": "metre_per_second",
+      "description": "offset to increase tolerance speed when relative velocity is larger than FOCvrTol. @Min(0.5) @Max(0.5)"
+    },
+    "FOCtGapSetDDesXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 4.0,
+        "unit": "second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "time gap axis of Map for the desired distance with respect to the set time gap and the current velocity. @Min(0.0) @Max(4.0) @Axis"
+    },
+    "FOCvxvRefDDesYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "velocity axis of Map for the desired distance with respect to the set time gap and the current velocity. @Min(0.0) @Max(100.0) @Axis"
+    },
+    "FOCdDesiredZAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 255.99,
+        "unit": "metre"
+      },
+      "minItems": 12,
+      "maxItems": 12,
+      "description": "desired distance axis of Map for the desired distance with respect to the set time gap and the current velocity. @Min(0.0) @Max(255.99) @Axis"
+    },
+    "FOCdSetSmoothGradientPos": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 100.0,
+      "unit": "metre_per_second",
+      "description": "Positive gradient for a dSet smoothing filter (increasing tauGapSet, corresponds to a push-away velocity). Hint: to be enabled via FOCtauGapSetSmoothingEnable @Min(2.0) @Max(100.0)"
+    },
+    "FOCdSetSmoothGradientNeg": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": -2.0,
+      "unit": "metre_per_second",
+      "description": "Negative gradient for a dSet smoothing filter (decreasing tauGapSet, corresponds to an approaching velocity). Hint: to be enabled via FOCtauGapSetSmoothingEnable @Min(-100.0) @Max(-2.0)"
+    },
+    "FOCtGapSetDImmXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 3.6,
+        "unit": "second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "time gap axis of Map for the immerse distance with respect to the set time gap and the predicted TO velocity. @Min(0.0) @Max(3.6) @Axis"
+    },
+    "FOCvxvRefYDImmYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "velocity axis of Map for the immerse distance with respect to the set time gap and the predicted TO velocity. @Min(0.0) @Max(100.0) @Axis"
+    },
+    "FOCdImmerseZAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 255.99,
+        "unit": "metre"
+      },
+      "minItems": 12,
+      "maxItems": 12,
+      "description": "Immerse distance axis of Map for the immerse distance with respect to the set time gap and the predicted TO velocity. @Min(0.0) @Max(255.99) @Axis"
+    },
+    "FOCvEgoXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 60.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "velocity axis of Map for The minimum dImmerse based on ego velocity @Min(0.0) @Max(60.0) @Axis"
+    },
+    "FOCdImmerseMinYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "Immerse distance axis of Map for The minimum dImmerse based on ego velocity @Min(0.0) @Max(100.0) @Axis"
+    },
+    "FOCDiffDImmActDImmCritXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 30,
+        "unit": "metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "x-axis: diff of actual dImmerse and critical dImmerse @Min(0.0) @Max(30) @Axis"
+    },
+    "FOCdCalcMinYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 10,
+        "unit": "metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "dSlowDownCalcMin is used to prevent div-by-zero @Min(1) @Max(10) @Axis"
+    },
+    "FOCFOCvAxisForFadeLCAXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 70.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "below this distance overtake aid starts fading out @Min(0.0) @Max(70.0) @Axis"
+    },
+    "FOCFOCdxAxisFadeLCAYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 3,
+        "maximum": 70,
+        "unit": "metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "maximal lateral acceleration based on ego vehicle speed @Min(3) @Max(70) @Axis"
+    },
+    "FOCFOCvAxisForFadeMinLCAXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 70.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "below this distance overtake aid is completely faded out @Min(0.0) @Max(70.0) @Axis"
+    },
+    "FOCFOCdxAxisFadeMinLCAYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 3,
+        "maximum": 70,
+        "unit": "metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "maximal lateral acceleration based on ego vehicle speed @Min(3) @Max(70) @Axis"
+    },
+    "FOCvAbsNeighborObjectXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 30.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Relative speed during overtaking an object. vAbs is regarding absolute speed of object on neighbor lane @Min(0.0) @Max(30.0) @Axis"
+    },
+    "FOCvRelRSOSYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -20.0,
+        "maximum": 0.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "FOCvRelRSOSYAxis @Min(-20.0) @Max(0.0) @Axis"
+    },
+    "BDCaxvProfileArr": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": -5.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "BDC profile limit with continuous profile recalculation @Min(-10.0) @Max(-5.0)"
+    },
+    "FOCaxvFadeThresholdOvertake": {
+      "type": "number",
+      "minimum": -3.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Acceleration's fade threshold in case of a Overtake reaction @Min(-3.5) @Max(0.0)"
+    },
+    "FOCaxvDeltaTargetSpeedUpOvertake": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": 4.0,
+      "unit": "metre_per_square_second",
+      "description": "Additional acceleration to be added to the aim acceleration in case of Overtake speed-up request @Min(-4.0) @Max(4.0)"
+    },
+    "FOCaxvTargetMaxSpeedUpOvertake": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": 4.0,
+      "unit": "metre_per_square_second",
+      "description": "Maximal allowed acceleration in case of Overtake speed-up request @Min(-4.0) @Max(4.0)"
+    },
+    "FOCtMaxSpeedUpOvertake": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "unit": "second",
+      "description": "Maximum time after which an acceleration fade-down at Overtake request has to start @Min(0.0) @Max(60.0)"
+    },
+    "tTauGapForSpeedUpAxvApproachFadeOut": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 4.0,
+      "unit": "second",
+      "description": "Time gap for approach controller used to fade out the speed up. When negativen then the origin approach controller is used. @Min(-1.0) @Max(4.0)"
+    },
+    "tauGapForDImmerseComfortSpeedUpReinit": {
+      "type": "number",
+      "minimum": 0.7,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "Time gap for approach controller used to reinitialze dImmerseComfort after speedUp abort. Is only used when speedUpAbortionDistFadeOutEnabled is true. @Min(0.7) @Max(2.0)"
+    },
+    "FOCaxvFadeThresholdLca": {
+      "type": "number",
+      "minimum": -3.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Acceleration's fade threshold in case of a Lca reaction @Min(-3.5) @Max(0.0)"
+    },
+    "FOCaxvDeltaTargetSpeedUpLca": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": 4.0,
+      "unit": "metre_per_square_second",
+      "description": "Additional acceleration to be added to the aim acceleration in case of Lca speed-up request @Min(-4.0) @Max(4.0)"
+    },
+    "FOCaxvTargetMaxSpeedUpLca": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": 4.0,
+      "unit": "metre_per_square_second",
+      "description": "Maximal allowed acceleration in case of Lca speed-up request @Min(-4.0) @Max(4.0)"
+    },
+    "FOCtMaxSpeedUpLca": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "second",
+      "description": "Maximum time after which an acceleration fade-down at Lca request has to start @Min(0.0) @Max(15.0)"
+    },
+    "FOCaxvFadeThresholdCutOut": {
+      "type": "number",
+      "minimum": -3.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Acceleration's fade threshold in case of a cut out reaction @Min(-3.5) @Max(0.0)"
+    },
+    "FOCaxvDeltaTargetSpeedUpCutOut": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": 4.0,
+      "unit": "metre_per_square_second",
+      "description": "Additional acceleration to be added to the aim acceleration in case of cut out speed-up request @Min(-4.0) @Max(4.0)"
+    },
+    "FOCaxvTargetMaxSpeedUpCutOut": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": 4.0,
+      "unit": "metre_per_square_second",
+      "description": "Maximal allowed acceleration in case of cut out speed-up request @Min(-4.0) @Max(4.0)"
+    },
+    "FOCtMaxSpeedUpCutOut": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "second",
+      "description": "Maximum time after which an acceleration fade-down at cut out request has to start @Min(0.0) @Max(15.0)"
+    },
+    "FOCswitchAxFilterStrategy_vAccAx": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "@Min(0) @Max(1) @Class(A) Options: 0: standard OD mainstream filter (obj.ax - based), extra logic inactive 1: dVx based on PT1 filter (first-order low pass) Filter constant switched via implausibleMeasuredAx flag. Combined with dx-dependent factor (adapting between obj.ax and dVx)"
+    },
+    "FOCtauPt1Slow_vAccAx": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "Time constant (slow version) of Ax-PT1 filter for PO0 @Min(0.0) @Max(2.0)"
+    },
+    "FOCredLightDistanceAddOn": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) @Min(-10.0) @Max(10.0) This parameter increases the distance to the redlight stopping-point. Negative value = standstill position closer to the traffic light, positive value = standstill position further away from traffic light."
+    },
+    "FOCdImmerseOffsetForTLRSSR": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "Additional dImmerse offset for target operating point of ApproachCtrl to BDC rolling phase during TLR/SSR @Min(-5.0) @Max(+5.0)"
+    },
+    "dSlowDownMinTLRSSR": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "Lower limit of the difference between dAct and dImmerse for TLR/SSR approach controller @Min(1.0) @Max(10.0)"
+    },
+    "FOCdStandstill": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 4,
+      "unit": "metre",
+      "description": "Minimum stopping distance. @Min(3) @Max(4)"
+    },
+    "deadTime": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "Minimum stopping distance. @Min(0.2) @Max(1.0)"
+    },
+    "FOCFarRangePartialBrake_Enable": {
+      "type": "boolean",
+      "description": "Parameter enables acf reaction for far range uncertain object"
+    },
+    "FOCAxLowerLimitBasedVxForPartialReaction": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 200.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Axis @Min(0.0) @Max(200.0) @Class(A)"
+    },
+    "FOCAxLowerLimitBasedDxForPartialReaction": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 50.0,
+        "maximum": 200.0,
+        "unit": "metre"
+      },
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "@Axis @Min(50.0) @Max(200.0) @Class(A)"
+    },
+    "FOCAxLowerLimitFRBPartialReaction": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -5.0,
+        "maximum": 1.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 48,
+      "maxItems": 48,
+      "description": "@Axis @Min(-5.0) @Max(1.0) @Class(A)"
+    },
+    "FOCJerkLowerLimitBasedDxForPartialReactionXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 50.0,
+        "maximum": 200.0,
+        "unit": "metre"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "distance point for partial reaction @Min(50.0) @Max(200.0) @Axis"
+    },
+    "FOCJerkLowerLimitBasedDxForPartialReactionYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -5.0,
+        "maximum": 1.0,
+        "unit": "metre_per_cubic_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "Lower Jerk Limit for partial reaction depending on the distance @Min(-5.0) @Max(1.0) @Axis"
+    }
+  }
+}

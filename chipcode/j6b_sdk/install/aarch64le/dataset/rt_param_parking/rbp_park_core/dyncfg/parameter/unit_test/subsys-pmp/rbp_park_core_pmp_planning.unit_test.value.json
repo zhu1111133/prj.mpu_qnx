@@ -1,0 +1,22 @@
+{
+  "pathDiscretizationStepSize": 0.05,
+  "frontSteeringAngleLimitUtilizationFactor": 66,
+  "frontSteeringAngularVelocityUtilizationFactor": 52,
+  "enablePlannerTargetVariation": true,
+  "plannerTargetVariationLongitudinalIncrement": 0.02,
+  "plannerTargetVariationLateralIncrement": 0.02,
+  "plannerTargetVariationNumVariations": 10,
+  "enablePreviewPathGeneration": false,
+  "previewPathTargetUpdateThreshold": 0.5,
+  "previewPathDiscardToleranceTargetPoseLat": 0.3,
+  "previewPathDiscardToleranceTargetPoseLong": 0.3,
+  "previewPathDiscardToleranceTargetPoseOri": 0.04,
+  "previewPathDiscardDistanceFromEgoToPath": 0.5,
+  "previewPathCuttingThreshold": 0.8,
+  "maxReplanCountForOutdatedInput": 5,
+  "filterHighConfidenceObjects": false,
+  "enableSceneBasedStartDirection": false,
+  "lateStartPoseThreshold": 5.0,
+  "lateStartPoseOffset": 1.0,
+  "postSmoothingVariant": "optimisationBasedPostSmoothing"
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_LongComfDriverInputProvider Configuration values",
+  "description": "Configuration values for drv_FctParam_LongComfDriverInputProvider",
+  "package": "drv_FctParam_LongComfDriverInputProvider",
+  "required": [
+    "minusButtonLongTipInitialRecognitionAcc",
+    "minusButtonLongTipSequentialRecognitionAcc",
+    "plusButtonLongTipInitialRecognitionAcc",
+    "plusButtonLongTipSequentialRecognitionAcc",
+    "timeGapPlusButtonLongTipInitialRecognitionAcc",
+    "timeGapPlusButtonLongTipSequentialRecognitionAcc",
+    "timeGapMinusButtonLongTipInitialRecognitionAcc",
+    "timeGapMinusButtonLongTipSequentialRecognitionAcc",
+    "setButtonLongTipInitialRecognitionAcc",
+    "setButtonLongTipSequentialRecognitionAcc",
+    "resumeButtonLongTipInitialRecognitionAcc",
+    "resumeButtonLongTipSequentialRecognitionAcc",
+    "cancelButtonLongTipInitialRecognitionAcc",
+    "cancelButtonLongTipSequentialRecognitionAcc",
+    "captureSetSpeedByResumeButtonEnabled"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "minusButtonLongTipInitialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_minusButtonLongTipInitialRecognitionAcc Initial duration of Minus-Button long press event"
+    },
+    "minusButtonLongTipSequentialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_minusButtonLongTipSequentialRecognitionAcc Sequential duration of Minus-Button long press event"
+    },
+    "plusButtonLongTipInitialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_plusButtonLongTipInitialRecognitionAcc Initial duration of Plus-Button long press event"
+    },
+    "plusButtonLongTipSequentialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_plusButtonLongTipSequentialRecognitionAcc Sequential duration of Plus-Button long press event"
+    },
+    "timeGapPlusButtonLongTipInitialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeGapPlusButtonLongTipInitialRecognitionAcc Initial duration of TimeGapPlus-Button long press event"
+    },
+    "timeGapPlusButtonLongTipSequentialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeGapPlusButtonLongTipSequentialRecognitionAcc Sequential duration of TimeGapPlus-Button long press event"
+    },
+    "timeGapMinusButtonLongTipInitialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeGapMinusButtonLongTipInitialRecognitionAcc Initial duration of TimeGapMinus-Button long press event"
+    },
+    "timeGapMinusButtonLongTipSequentialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeGapMinusButtonLongTipSequentialRecognitionAcc Sequential duration of TimeGapMinus-Button long press event"
+    },
+    "setButtonLongTipInitialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_setButtonLongTipInitialRecognitionAcc Initial duration of SetButton long press event"
+    },
+    "setButtonLongTipSequentialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_setButtonLongTipSequentialRecognitionAcc Sequential duration of SetButton long press event"
+    },
+    "resumeButtonLongTipInitialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_resumeButtonLongTipInitialRecognitionAcc Initial duration of ResumeButton long press event"
+    },
+    "resumeButtonLongTipSequentialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_resumeButtonLongTipSequentialRecognitionAcc Sequential duration of ResumeButton long press event"
+    },
+    "cancelButtonLongTipInitialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_cancelButtonLongTipInitialRecognitionAcc Initial duration of CancelButton long press event"
+    },
+    "cancelButtonLongTipSequentialRecognitionAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_cancelButtonLongTipSequentialRecognitionAcc Sequential duration of CancelButton long press event"
+    },
+    "captureSetSpeedByResumeButtonEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_captureSpeedByResumeButtonEnabled Enable capturing SetSpeed by pressing the RESUME button when SetSpeed invalid"
+    }
+  }
+}

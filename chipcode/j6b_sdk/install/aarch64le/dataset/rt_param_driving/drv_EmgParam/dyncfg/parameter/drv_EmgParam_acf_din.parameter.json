@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_din Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_din",
+  "package": "drv_EmgParam_acf_din",
+  "required": [
+    "DINvDiffEndComfortFlags",
+    "DINvDiffMaxNoActuatorDiscomfort"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "DINvDiffEndComfortFlags": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.5,
+      "unit": "metre_per_second",
+      "description": "If vSet < vDis + P_DINvDeltaVSetEndDelayFlags the Resume and the Suspend delay flags are deactivated. @Min(0.1) @Max(0.5)"
+    },
+    "DINvDiffMaxNoActuatorDiscomfort": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "Threshold for negative acceleration limitation to drag torque. @Min(0.0) @Max(10.0)"
+    }
+  }
+}

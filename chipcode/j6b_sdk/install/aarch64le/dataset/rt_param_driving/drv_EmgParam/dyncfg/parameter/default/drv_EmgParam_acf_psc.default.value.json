@@ -1,0 +1,39 @@
+{
+  "PscTGainDecreaseCorr": 1.0,
+  "PscAHoldLowerLim": -3.0,
+  "PscSEndDevMaxForActivation": 1.0,
+  "PscSEndDevTolerance": 0.1,
+  "PscTimeTolerance": 0.3,
+  "PscDeadTime": 0.4,
+  "SdpJBrakeDecreaseToHold": 3.0,
+  "PscAMinFaktorAHoldActivation": 3.0,
+  "PscAMin": -2.2,
+  "PscJBrakeDecreaseAHolds": [
+    -4.0,
+    -0.2
+  ],
+  "PscJBrakeDecreaseJerks": [
+    3.0,
+    0.25
+  ],
+  "PscJBrakeIncreaseAHolds": [
+    -3.0,
+    -0.4
+  ],
+  "PscJBrakeIncreaseJerks": [
+    -3.0,
+    -0.2
+  ],
+  "PscAHoldDeactivation": -0.1,
+  "PscAPrebraking": -0.3,
+  "PscADtPrebraking": -0.4,
+  "PscPrebrakingDeltaVelocityPercentage": 15.0,
+  "PscVActivationTolerance": 0.8,
+  "PscDistanceTriggerRounaboutLogic": 10.0,
+  "PscUseAMinFaktorAHoldActivation": true,
+  "PscActive": true,
+  "PscUseJerkLimitedOutput": false,
+  "PscUseJerkLimitedForComparison": true,
+  "PscReevaluatePrebrakingWhenOtherControllerInCommand": true,
+  "PscRoundaboutSmoothTransitionEnabled": true
+}

@@ -1,0 +1,6 @@
+{
+  "spiDevPath": "/dev/spi0",
+  "isDmaExchangeAllowed": false,
+  "spiDeviceId": 2147483648,
+  "spiMode": "spiMode1"
+}

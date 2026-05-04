@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values motion control tar sx ax manager",
+  "description": "Configuration values for motion control tar sx ax manager",
+  "package": "rbp_mot_tar_sx_ax_manager",
+  "required": [
+    "activationInProgressTimeOutThreshold",
+    "axLimitProfile1",
+    "axLimitProfile2",
+    "axLimitProfile3",
+    "axLimitProfile4",
+    "axLimitProfile5"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "activationInProgressTimeOutThreshold": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second"
+    },
+    "axLimitProfile1": {
+      "description": "Acceleration limit if profile 1 is selected (as acceleration limit profile)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second"
+    },
+    "axLimitProfile2": {
+      "description": "Acceleration limit if profile 2 is selected (as acceleration limit profile)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second"
+    },
+    "axLimitProfile3": {
+      "description": "Acceleration limit if profile 3 is selected (as acceleration limit profile)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second"
+    },
+    "axLimitProfile4": {
+      "description": "Acceleration limit if profile 4 is selected (as acceleration limit profile)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second"
+    },
+    "axLimitProfile5": {
+      "description": "Acceleration limit if profile 5 is selected (as acceleration limit profile)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second"
+    }
+  }
+}

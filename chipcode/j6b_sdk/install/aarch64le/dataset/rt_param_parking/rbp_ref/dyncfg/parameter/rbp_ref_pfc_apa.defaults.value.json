@@ -1,0 +1,11 @@
+{
+  "activationSpeed": 40.0,
+  "pocActivationDistanceThreshold": 2.0,
+  "seamlessActivationHandsOffCycleTimer": 3,
+  "cycleTime": 100,
+  "pausedTimeOutLimit": 2000,
+  "apaCtlApaNoFunctionReasonConfiguration": 0,
+  "apaCtlControlHoldRequestReasonConfiguration": 0,
+  "apaCtlCancelRequestReasonConfiguration": 0,
+  "controlHoldTimeOutLimitForObstacleOnPath": 3000
+}

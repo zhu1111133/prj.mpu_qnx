@@ -1,0 +1,21 @@
+{
+  "pathIndexCounterSteeringInStandstillDebounceTime": 100,
+  "pathIndexCounterStandstillDebouncementDuration": 1,
+  "oneMoveParkingEnabled": false,
+  "oneMoveParkingStoppingDistanceToleranceD2R": 0.5,
+  "oneMoveParkingStoppingDistanceToleranceR2D": 0.8,
+  "oneMoveParkingTriggerVelocityUpperThreshold": 5.0,
+  "oneMoveParkingTriggerVelocityLowerThreshold": 1.0,
+  "oneMoveParkingStrategy": "nextPathOnPowertrainDirectionChange",
+  "oneMoveParkingSPosEndTolerance": 0.1,
+  "oneMoveParkingStandstillTimeout": 1000,
+  "oneMoveParkingTriggerVelocityLowerThresholdByStopDistXValue": [
+    0.0,
+    1.0
+  ],
+  "oneMoveParkingTriggerVelocityLowerThresholdByStopDistYValue": [
+    1.0,
+    2.0
+  ],
+  "oneMoveParkingTriggerStopDistLowerThreshold": 0.35
+}

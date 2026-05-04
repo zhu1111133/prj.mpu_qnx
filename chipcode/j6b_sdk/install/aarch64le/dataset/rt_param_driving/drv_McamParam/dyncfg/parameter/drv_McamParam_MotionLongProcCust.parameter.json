@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_McamParam_MotionLongProcCust Configuration values",
+  "description": "Configuration values for drv_McamParam_MotionLongProcCust",
+  "package": "drv_McamParam_MotionLongProcCust",
+  "required": [
+    "powerPlantType",
+    "transmissionType",
+    "finalGearRatio",
+    "transmissionRatio",
+    "torqueConverterRatio_axis_x",
+    "torqueConverterRatio_axis_y",
+    "cpValueCombined"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "powerPlantType": {
+      "enum": [
+        "none",
+        "std_1_9L",
+        "std_2_2L",
+        "std_3_0L",
+        "high_1_9L",
+        "high_2_2L"
+      ],
+      "description": "Power plant type, 0: none , 1: 1.9L-Std, 2: 2.2L-Std, 3: 3.0L, 4: 1.9L-Hi, 5: 2.2L-Hi @Class(C)"
+    },
+    "transmissionType": {
+      "enum": [
+        "none",
+        "AT6",
+        "AT8",
+        "MT6"
+      ],
+      "description": "Power plant type, 0: none , 1: 6AT, 2: 8AT, 3: 6MT @Class(C)"
+    },
+    "finalGearRatio": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "description": "final gear ratio unit: scalar @Min( 1.0 ) @Max( 10.0 ) @Class(C)"
+    },
+    "transmissionRatio": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(C)"
+    },
+    "torqueConverterRatio_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "minItems": 11,
+      "maxItems": 11,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 1.0 ) @Class(C)"
+    },
+    "torqueConverterRatio_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 11,
+      "maxItems": 11,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(C)"
+    },
+    "cpValueCombined": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "description": "Combined CP value without axle differentiation - for brake pressure actuator interface unit: scalar @Min( 0.0 ) @Max( 500.0 ) @Class(C)"
+    }
+  }
+}

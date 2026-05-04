@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem mca",
+  "package": "rbp_mca_maa",
+  "required": [
+    "maxMaaTriggerDtc",
+    "pedalPosDiffThreshold",
+    "pedalPosEndPositionThreshold",
+    "pedalPosHoldingThreshold",
+    "pedalPressSpeedThreshold",
+    "pedalLongPressThreshold",
+    "enablePreActivation",
+    "enablePedalPosCusThreshold",
+    "pedalPosCusThreshold",
+    "maaRoiOffsetFrontRear",
+    "maaRoiOffsetSide"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "maxMaaTriggerDtc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "pedalPosDiffThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent"
+    },
+    "pedalPosEndPositionThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent"
+    },
+    "pedalPosHoldingThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent"
+    },
+    "pedalPressSpeedThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0
+    },
+    "pedalLongPressThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second"
+    },
+    "enablePreActivation": {
+      "type": "boolean"
+    },
+    "enablePedalPosCusThreshold": {
+      "type": "boolean"
+    },
+    "pedalPosCusThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent"
+    },
+    "maaRoiOffsetFrontRear": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "maaRoiOffsetSide": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    }
+  }
+}

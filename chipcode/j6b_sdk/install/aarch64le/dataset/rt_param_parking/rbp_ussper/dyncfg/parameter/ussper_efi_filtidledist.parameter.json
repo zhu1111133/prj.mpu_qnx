@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "ussper_efi_filtidledist",
+  "required": [
+    "filtidledist_ce_01_02_mp_d_Idle_CE",
+    "filtidledist_ce_01_02_mp_d_Idle_Offset_CE",
+    "filtidledist_ce_01_02_mp_IdleTime_PaddingDummy",
+    "filtidledist_ce_01_02_Subvariant_IdleDummy",
+    "filtidledist_ce_01_03_mp_d_Idle_CE",
+    "filtidledist_ce_01_03_mp_d_Idle_Offset_CE",
+    "filtidledist_ce_01_03_mp_IdleTime_PaddingDummy",
+    "filtidledist_ce_01_03_Subvariant_IdleDummy",
+    "filtidledist_ce_02_03_mp_d_Idle_CE",
+    "filtidledist_ce_02_03_mp_d_Idle_Offset_CE",
+    "filtidledist_ce_02_03_mp_IdleTime_PaddingDummy",
+    "filtidledist_ce_02_03_Subvariant_IdleDummy",
+    "filtidledist_ce_02_04_mp_d_Idle_CE",
+    "filtidledist_ce_02_04_mp_d_Idle_Offset_CE",
+    "filtidledist_ce_02_04_mp_IdleTime_PaddingDummy",
+    "filtidledist_ce_02_04_Subvariant_IdleDummy",
+    "filtidledist_ce_03_04_mp_d_Idle_CE",
+    "filtidledist_ce_03_04_mp_d_Idle_Offset_CE",
+    "filtidledist_ce_03_04_mp_IdleTime_PaddingDummy",
+    "filtidledist_ce_03_04_Subvariant_IdleDummy",
+    "filtidledist_ce_07_08_mp_d_Idle_CE",
+    "filtidledist_ce_07_08_mp_d_Idle_Offset_CE",
+    "filtidledist_ce_07_08_mp_IdleTime_PaddingDummy",
+    "filtidledist_ce_07_08_Subvariant_IdleDummy",
+    "filtidledist_ce_07_09_mp_d_Idle_CE",
+    "filtidledist_ce_07_09_mp_d_Idle_Offset_CE",
+    "filtidledist_ce_07_09_mp_IdleTime_PaddingDummy",
+    "filtidledist_ce_07_09_Subvariant_IdleDummy",
+    "filtidledist_ce_08_09_mp_d_Idle_CE",
+    "filtidledist_ce_08_09_mp_d_Idle_Offset_CE",
+    "filtidledist_ce_08_09_mp_IdleTime_PaddingDummy",
+    "filtidledist_ce_08_09_Subvariant_IdleDummy",
+    "filtidledist_ce_08_10_mp_d_Idle_CE",
+    "filtidledist_ce_08_10_mp_d_Idle_Offset_CE",
+    "filtidledist_ce_08_10_mp_IdleTime_PaddingDummy",
+    "filtidledist_ce_08_10_Subvariant_IdleDummy",
+    "filtidledist_ce_09_10_mp_d_Idle_CE",
+    "filtidledist_ce_09_10_mp_d_Idle_Offset_CE",
+    "filtidledist_ce_09_10_mp_IdleTime_PaddingDummy",
+    "filtidledist_ce_09_10_Subvariant_IdleDummy"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "filtidledist_ce_01_02_mp_d_Idle_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_01_02_mp_d_Idle_Offset_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_01_02_mp_IdleTime_PaddingDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "filtidledist_ce_01_02_Subvariant_IdleDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": null
+    },
+    "filtidledist_ce_01_03_mp_d_Idle_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_01_03_mp_d_Idle_Offset_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_01_03_mp_IdleTime_PaddingDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "filtidledist_ce_01_03_Subvariant_IdleDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": null
+    },
+    "filtidledist_ce_02_03_mp_d_Idle_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_02_03_mp_d_Idle_Offset_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_02_03_mp_IdleTime_PaddingDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "filtidledist_ce_02_03_Subvariant_IdleDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": null
+    },
+    "filtidledist_ce_02_04_mp_d_Idle_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_02_04_mp_d_Idle_Offset_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_02_04_mp_IdleTime_PaddingDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "filtidledist_ce_02_04_Subvariant_IdleDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": null
+    },
+    "filtidledist_ce_03_04_mp_d_Idle_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_03_04_mp_d_Idle_Offset_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_03_04_mp_IdleTime_PaddingDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "filtidledist_ce_03_04_Subvariant_IdleDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": null
+    },
+    "filtidledist_ce_07_08_mp_d_Idle_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_07_08_mp_d_Idle_Offset_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_07_08_mp_IdleTime_PaddingDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "filtidledist_ce_07_08_Subvariant_IdleDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": null
+    },
+    "filtidledist_ce_07_09_mp_d_Idle_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_07_09_mp_d_Idle_Offset_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_07_09_mp_IdleTime_PaddingDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "filtidledist_ce_07_09_Subvariant_IdleDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": null
+    },
+    "filtidledist_ce_08_09_mp_d_Idle_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_08_09_mp_d_Idle_Offset_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_08_09_mp_IdleTime_PaddingDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "filtidledist_ce_08_09_Subvariant_IdleDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": null
+    },
+    "filtidledist_ce_08_10_mp_d_Idle_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_08_10_mp_d_Idle_Offset_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_08_10_mp_IdleTime_PaddingDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "filtidledist_ce_08_10_Subvariant_IdleDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": null
+    },
+    "filtidledist_ce_09_10_mp_d_Idle_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_09_10_mp_d_Idle_Offset_CE": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6000.0,
+      "unit": "mm"
+    },
+    "filtidledist_ce_09_10_mp_IdleTime_PaddingDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "filtidledist_ce_09_10_Subvariant_IdleDummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": null
+    }
+  }
+}

@@ -1,0 +1,975 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "PMP guidance configuration values",
+  "description": "Configuration values for PMP subsystem used for guidance",
+  "package": "rbp_park_core_pmp_guidance",
+  "required": [
+    "comfortBrakeReplanDistanceToStopPoint",
+    "comfortBrakeReplanDistanceShortenedMove",
+    "comfortBrakeReplanPositionDelay",
+    "replanDistanceToMoveEnd",
+    "replanDistanceToMoveEndParallel",
+    "minGuidanceVelocity",
+    "maxGuidanceVelocityForCloseObstacleForward",
+    "maxGuidanceVelocityForCloseObstacleBackward",
+    "distanceThresholdForCloseObstacleForward",
+    "distanceThresholdForCloseObstacleBackward",
+    "maxGuidanceVelocityTolerance",
+    "targetFreezeStrategy",
+    "targetFreezeDistanceToTarget",
+    "targetFreezeStopPointOriThreshold",
+    "targetFreezeStopPointDistanceThreshold",
+    "maxNumberOfMoves",
+    "pathBlockedCounterThreshold",
+    "seamlessActivationDeceleration",
+    "seamlessMinDrivingDistOnCurrentCourse",
+    "seamlessDelayForMotActivation",
+    "parkablePlanningAreaLimit",
+    "continuousReplanEnabled",
+    "continuousReplanEnabledForCrossNonLastMoves",
+    "continuousReplanningAvoidPlanningDistanceMoveEnd",
+    "continuousReplanningAvoidPlanningDistanceMoveStart",
+    "continuousReplanningUponTargetUpdate",
+    "continuousReplanPositionDelay",
+    "continuousReplanActiveTargetVsPlannedPathThreshold",
+    "discardDeviatedPlanningResultThreshold",
+    "enablePsStabilization",
+    "psOrientationPT1FilterTimeConstant",
+    "psOrientationHysteresis",
+    "targetPT1FilterTimeConstant",
+    "usePositionDependentTimeConstant",
+    "pt1FilterTimeConstantsOutsidePs",
+    "pt1FilterTimeConstantsInsidePs",
+    "pt1FilterDistThresholdsOutsidePs",
+    "pt1FilterDistThresholdsInsidePs",
+    "targetHysteresisLong",
+    "targetHysteresisLat",
+    "targetHysteresisYaw",
+    "targetPT1FilterTimeConstantParallelParking",
+    "usePositionDependentTimeConstantParallelParking",
+    "pt1FilterTimeConstantsOutsidePsParallelParking",
+    "pt1FilterTimeConstantsInsidePsParallelParking",
+    "pt1FilterDistThresholdsOutsidePsParallelParking",
+    "pt1FilterDistThresholdsInsidePsParallelParking",
+    "targetHysteresisLongParallelParking",
+    "targetHysteresisLatParallelParking",
+    "targetHysteresisYawParallelParking",
+    "targetPT1FilterTimeConstantMechanicalParking",
+    "usePositionDependentTimeConstantMechanicalParking",
+    "pt1FilterTimeConstantsOutsidePsMechanicalParking",
+    "pt1FilterTimeConstantsInsidePsMechanicalParking",
+    "pt1FilterDistThresholdsOutsidePsMechanicalParking",
+    "pt1FilterDistThresholdsInsidePsMechanicalParking",
+    "targetHysteresisLongMechanicalParking",
+    "targetHysteresisLatMechanicalParking",
+    "targetHysteresisYawMechanicalParking",
+    "ignoreTpvPostureIfOrientationJumps",
+    "maxTargetOrientationJump",
+    "enableFixingLogicParallel",
+    "enableFixingLogicCross",
+    "enableFixingLogicGeneral",
+    "enableSpecialFixingLogicCrossFreespace",
+    "fixingLogicImmersionDepthThreshold",
+    "fixingLogicDistanceToParkingSpaceThreshold",
+    "fixingLogicLateralDistanceThreshold",
+    "fixingLogicLateralDistanceThresholdOffset",
+    "deltaOrientationThresholdClassification",
+    "virtualObjectEnabled",
+    "virtualObjectWidth",
+    "virtualObjectDistanceFront",
+    "virtualObjectDistanceRear",
+    "virtualObjectLengthForParallelSlot",
+    "virtualObjectPerpendicularLengthForParallelSlot",
+    "objectSideOffsetDistanceForPerpendicularGpaSlot",
+    "virtualObjectSideOffsetDistanceForParallelSlot",
+    "virtualObjectLengthParkOutSlot",
+    "virtualObjectSideOffsetDistanceForParallelParkOutSlot",
+    "virtualObjectSideOffsetDistanceForPerpendicularParkOutSlot",
+    "maxLatDevForStraight",
+    "maxOriDevForStraight",
+    "desiredOriDevForFrontIn",
+    "maxOriDevForFrontIn",
+    "minLatDevForFrontIn",
+    "minTurnRadiusRelaxationFactorForFrontIn",
+    "maxYawDevAngledTargetReachable",
+    "maxLateralDevForAngledTargetReachable",
+    "maxLongDevForAngledTargetReachable",
+    "comfortBrakeAdditionalStopDistReduction",
+    "intermediateTargetLongShiftFactorAngledBackInObjectBased",
+    "intermediateTargetLongShiftFactorAngledBackInFreeSpace",
+    "intermediateTargetEnabledAngledBackIn",
+    "intermediateTargetEnabledCrossFrontIn",
+    "intermediateTargetEnabledParallelNextTo",
+    "intermediateTargetLongShiftFactorParallelNextTo",
+    "intermediateTargetLongShiftFactorAngledFrontIn",
+    "intermediateTargetEnabledParkOutInsidePsFrontOut",
+    "intermediateTargetLongShiftFactorParkOutInsidePsFrontOut",
+    "intermediateTargetEnabledParkOutInsidePsBackOut",
+    "intermediateTargetLongShiftFactorParkOutInsidePsBackOut",
+    "intermediateTargetLongShiftFactorMechanicalBackIn",
+    "intermediateTargetMaxLatDevForStraightMechanical",
+    "intermediateTargetMaxOriDevForStraightMechanical",
+    "intermediateTargetEnabledMechanicalBackIn",
+    "enableBlockingObject",
+    "blockingObjectDistance",
+    "blockingObjectLength",
+    "blockingObjectWidth",
+    "useCsiStreetOrientationForPolicyZoneGeneration",
+    "enableFinalSteering",
+    "finalSteeringTargetCurvature",
+    "planningResultReceivedDelayTime",
+    "cycleTime",
+    "replanMoveEndLateralDevThreshold",
+    "replanMoveEndOrientationDevThreshold",
+    "enableStartDirection",
+    "lateStartPoseThreshold",
+    "vehicleRelativePositionDebouncementTime",
+    "moveEndRelativePositionDebouncementTime",
+    "enableNewMoveEndReplanningLogic",
+    "enablePathPlannerRestrictionForPOCFromPallet",
+    "enableAwpSnipping"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "comfortBrakeReplanDistanceToStopPoint": {
+      "description": "Defines the remaining distance to current move's endpoint (sPosition based) at which comfort brake replanning shall be triggered.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "comfortBrakeReplanDistanceShortenedMove": {
+      "description": "Defines the distance the current move is shortened due to an object leading to a comfort brake replanning.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "comfortBrakeReplanPositionDelay": {
+      "description": "Defines the time used to extrapolate the current position for the continuous replanning ",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "replanDistanceToMoveEnd": {
+      "description": "Defines the remaining distance to current move's endpoint (sPosition based) at which move-end replanning shall be triggered.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "replanDistanceToMoveEndParallel": {
+      "description": "In parallel scenes, defines the remaining distance to current move's endpoint (sPosition based) at which move-end replanning shall be triggered.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "minGuidanceVelocity": {
+      "description": "Defines the minimum allowed velocity during guidance internally within pmp subsystem. This value will be compared with global defined minVelocity from rbp_systemwide_guidance. The maximum of these two shall be used finally.",
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxGuidanceVelocityForCloseObstacleForward": {
+      "description": "Defines the maximum allowed velocity when driving close to an obstacle on the side of the vehicle for forward moves",
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 15.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxGuidanceVelocityForCloseObstacleBackward": {
+      "description": "Defines the maximum allowed velocity when driving close to an obstacle on the side of the vehicle for backward moves",
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 15.0,
+      "unit": "kilometre_per_hour"
+    },
+    "distanceThresholdForCloseObstacleForward": {
+      "description": "Defines the distance to an obstacle on the side of the vehicle below which the reduced maximum velocity is used for forward moves",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "distanceThresholdForCloseObstacleBackward": {
+      "description": "Defines the distance to an obstacle on the side of the vehicle below which the reduced maximum velocity is used for backward moves",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "maxGuidanceVelocityTolerance": {
+      "description": "If the current move velocity is higher than the maxGuidanceVelocity by more than the here defined maximum tolerance, the guidance will be aborted",
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 15.0,
+      "unit": "kilometre_per_hour"
+    },
+    "targetFreezeStrategy": {
+      "description": "Defines the strategy to be used when target shall be frozen ('closeToTarget' for parallel scenes means that the current move and the current posture are inside the parking space. And for other scenes it means that the vehicle is close to the target (within distance targetFreezeRemainingDistance))",
+      "type": "string",
+      "enum": [
+        "none",
+        "lastMove",
+        "closeToTarget"
+      ]
+    },
+    "targetFreezeDistanceToTarget": {
+      "description": "Defines the remaining distance on the last move when targets should be frozen",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "targetFreezeStopPointOriThreshold": {
+      "description": "Defines the orientation diff between target and stop point below which stop point shall be used for freezing.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "targetFreezeStopPointDistanceThreshold": {
+      "description": "Defines the distance between target and stop point below which stop point shall be used for freezing.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "maxNumberOfMoves": {
+      "description": "If the current move number is higher than the here defined maximum number, the guidance will be aborted",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "unit": "counter"
+    },
+    "pathBlockedCounterThreshold": {
+      "description": "Defines the maximum allowed cycle of pmp main activity for which the planned path is blocked in driving direction by an object",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 300,
+      "unit": "cycles"
+    },
+    "seamlessActivationDeceleration": {
+      "description": "For the seamless activation feature, defines the deceleration to be used for estimating the distance until the vehicle can do a move change",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "unit": "metre_per_square_second"
+    },
+    "seamlessMinDrivingDistOnCurrentCourse": {
+      "description": "For the seamless activation feature, defines the minimum distance to be driven on the current vehicle course until the path planner is allowed to do a move change or a curvature change",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "unit": "metre"
+    },
+    "seamlessDelayForMotActivation": {
+      "description": "For the seamless activation feature, defines the time that the system would need to activate APA including MOT. This is used to estimate the vehicle sPos at the time of activation, and to check whether this estimated sPos is within the range of the preview path.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second"
+    },
+    "parkablePlanningAreaLimit": {
+      "description": "If the target position is beyond this distance with respect to ego vehicle, it is set to not parkable",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre"
+    },
+    "continuousReplanEnabled": {
+      "description": "Defines if continuous replanning shall be enabled",
+      "type": "boolean"
+    },
+    "continuousReplanEnabledForCrossNonLastMoves": {
+      "description": "Defines if continuous replanning shall be enabled in cross scene for non last moves",
+      "type": "boolean"
+    },
+    "continuousReplanningAvoidPlanningDistanceMoveEnd": {
+      "description": "Defines the distance to the end of the last move where replanning is avoided.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.5,
+      "unit": "metre"
+    },
+    "continuousReplanningAvoidPlanningDistanceMoveStart": {
+      "description": "Defines the distance from the start of the last move where replanning is avoided.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.5,
+      "unit": "metre"
+    },
+    "continuousReplanningUponTargetUpdate": {
+      "description": "Defines if replanning for last move shall be triggered only upon target update.",
+      "type": "boolean"
+    },
+    "continuousReplanPositionDelay": {
+      "description": "Defines the time used to extrapolate the current position for the continuous replanning ",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "continuousReplanActiveTargetVsPlannedPathThreshold": {
+      "description": "Defines the distance between the active target and the end of the planned path",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "discardDeviatedPlanningResultThreshold": {
+      "description": "Defines the absolute distance threshold for the difference between the current vehicle position and the first point of the planning result. If the absolute difference is higher, then the planning result is discarded.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.5,
+      "unit": "metre"
+    },
+    "enablePsStabilization": {
+      "description": "Defines if parking space provided by psd is stabilized.",
+      "type": "boolean"
+    },
+    "psOrientationPT1FilterTimeConstant": {
+      "description": "Defines the time constant used in the PT1 filter to smoothen the parking space orientation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "psOrientationHysteresis": {
+      "description": "Defines the threshold for the difference of yaw, comparing the current (PT1 filtered) and previous ps orientation.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "targetPT1FilterTimeConstant": {
+      "description": "Defines the time constant used in the PT1 filter to smoothen the target during guidance",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "usePositionDependentTimeConstant": {
+      "description": "Defines if the position dependent time constant for the PT1 filter shall be used. If set to false, the value defined in targetPT1FilterTimeConstant is used.",
+      "type": "boolean"
+    },
+    "pt1FilterTimeConstantsOutsidePs": {
+      "description": "Position dependent time constants for the PT1 filter if the vehicle is outside the parking space",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "pt1FilterTimeConstantsInsidePs": {
+      "description": "Position dependent time constants for the PT1 filter if the vehicle is inside the parking space",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "pt1FilterDistThresholdsOutsidePs": {
+      "description": "Thresholds for the position dependent time constants for the PT1 filter if the vehicle is outside the parking space",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      }
+    },
+    "pt1FilterDistThresholdsInsidePs": {
+      "description": "Thresholds for the position dependent time constants for the PT1 filter if the vehicle is inside the parking space",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      }
+    },
+    "targetHysteresisLong": {
+      "description": "Defines the threshold for the difference in longitudinal direction, comparing the current and previous target. If the absolute difference is higher, then a posture update is required (leading to a replanning). Hint: If either longitudinal,lateral or yaw diff is above the threshold the entire target is updated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetHysteresisLat": {
+      "description": "Defines the threshold for the difference in lateral direction comparing the current and previous target. If the absolute difference is higher, then a posture update is required (leading to a replanning). Hint: If either longitudinal,lateral or yaw diff is above the threshold the entire target is updated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetHysteresisYaw": {
+      "description": "Defines the threshold for the difference of yaw, comparing the current and previous target. If the absolute difference is higher, then a posture update is required (leading to a replanning). Hint: If either X,Y or yaw diff is above the threshold the entire target is updated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "targetPT1FilterTimeConstantParallelParking": {
+      "description": "Defines the time constant used in the PT1 filter to smoothen the target during guidance for parallel parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "usePositionDependentTimeConstantParallelParking": {
+      "description": "Defines if the position dependent time constant for the PT1 filter shall be used for parallel parking. If set to false, the value defined in targetPT1FilterTimeConstantParallelParking is used.",
+      "type": "boolean"
+    },
+    "pt1FilterTimeConstantsOutsidePsParallelParking": {
+      "description": "Position dependent time constants for the PT1 filter if the vehicle is outside the parking space for parallel parking",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "pt1FilterTimeConstantsInsidePsParallelParking": {
+      "description": "Position dependent time constants for the PT1 filter if the vehicle is inside the parking space for parallel parking",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "pt1FilterDistThresholdsOutsidePsParallelParking": {
+      "description": "Thresholds for the position dependent time constants for the PT1 filter if the vehicle is outside the parking space for parallel parking",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      }
+    },
+    "pt1FilterDistThresholdsInsidePsParallelParking": {
+      "description": "Thresholds for the position dependent time constants for the PT1 filter if the vehicle is inside the parking space for parallel parking",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      }
+    },
+    "targetHysteresisLongParallelParking": {
+      "description": "Defines the threshold for the difference in longitudinal direction for parallel parking, comparing the current and previous target. If the absolute difference is higher, then a posture update is required (leading to a replanning). Hint: If either longitudinal,lateral or yaw diff is above the threshold the entire target is updated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetHysteresisLatParallelParking": {
+      "description": "Defines the threshold for the difference in lateral direction for parallel parking, comparing the current and previous target. If the absolute difference is higher, then a posture update is required (leading to a replanning). Hint: If either longitudinal,lateral or yaw diff is above the threshold the entire target is updated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetHysteresisYawParallelParking": {
+      "description": "Defines the threshold for the difference of yaw for parallel parking, comparing the current and previous target. If the absolute difference is higher, then a posture update is required (leading to a replanning). Hint: If either X,Y or yaw diff is above the threshold the entire target is updated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "targetPT1FilterTimeConstantMechanicalParking": {
+      "description": "Defines the time constant used in the PT1 filter to smoothen the target during guidance for mechanical parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "usePositionDependentTimeConstantMechanicalParking": {
+      "description": "Defines if the position dependent time constant for the PT1 filter shall be used for mechanical parking. If set to false, the value defined in targetPT1FilterTimeConstantMechanicalParking is used.",
+      "type": "boolean"
+    },
+    "pt1FilterTimeConstantsOutsidePsMechanicalParking": {
+      "description": "Position dependent time constants for the PT1 filter if the vehicle is outside the parking space for mechanical parking",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "pt1FilterTimeConstantsInsidePsMechanicalParking": {
+      "description": "Position dependent time constants for the PT1 filter if the vehicle is inside the parking space for mechanical parking",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "pt1FilterDistThresholdsOutsidePsMechanicalParking": {
+      "description": "Thresholds for the position dependent time constants for the PT1 filter if the vehicle is outside the parking space for mechanical parking",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      }
+    },
+    "pt1FilterDistThresholdsInsidePsMechanicalParking": {
+      "description": "Thresholds for the position dependent time constants for the PT1 filter if the vehicle is inside the parking space for mechanical parking",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      }
+    },
+    "targetHysteresisLongMechanicalParking": {
+      "description": "Defines the threshold for the difference in longitudinal direction, comparing the current and previous target. If the absolute difference is higher, then a posture update is required (leading to a replanning). Hint: If either longitudinal,lateral or yaw diff is above the threshold the entire target is updated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetHysteresisLatMechanicalParking": {
+      "description": "Defines the threshold for the difference in lateral direction comparing the current and previous target. If the absolute difference is higher, then a posture update is required (leading to a replanning). Hint: If either longitudinal,lateral or yaw diff is above the threshold the entire target is updated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetHysteresisYawMechanicalParking": {
+      "description": "Defines the threshold for the difference of yaw, comparing the current and previous target. If the absolute difference is higher, then a posture update is required (leading to a replanning). Hint: If either X,Y or yaw diff is above the threshold the entire target is updated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "ignoreTpvPostureIfOrientationJumps": {
+      "description": "Defines if the TPV posture is ignored when the orientation difference between current and previous target exceeds the threshold defined by parameter maxTargetOrientationJump",
+      "type": "boolean"
+    },
+    "maxTargetOrientationJump": {
+      "description": "Defines the threshold for the difference of yaw, comparing the current and previous target. If the absolute difference is higher, then this TPV posture is ignored because we assume that it is not realistic that the target orientation changes this much when in stabilizing state.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "enableFixingLogicParallel": {
+      "description": "Defines if the target posture fixing logic for parallel parking is enabled",
+      "type": "boolean"
+    },
+    "enableFixingLogicCross": {
+      "description": "Defines if the target posture fixing logic for cross/diagonal parking is enabled",
+      "type": "boolean"
+    },
+    "enableFixingLogicGeneral": {
+      "description": "Defines if the general target posture fixing logic is enabled",
+      "type": "boolean"
+    },
+    "enableSpecialFixingLogicCrossFreespace": {
+      "description": "Defines if the special fixing logic for cross back-in freespace is enabled",
+      "type": "boolean"
+    },
+    "fixingLogicImmersionDepthThreshold": {
+      "description": "Defines the threshold for the immersion depth of the vehicle in cross/diagonal parking scenarios above which lateral and longitudinal part of the target posture is fixed",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fixingLogicDistanceToParkingSpaceThreshold": {
+      "description": "Defines the threshold for the distance between vehicle and parking space above which the target posture is fixed",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fixingLogicLateralDistanceThreshold": {
+      "description": "Defines the threshold for the lateral distance between target posture and current vehicle position (from target posture point of view) above which the lateral position and orientation of the target posture is fixed.",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "fixingLogicLateralDistanceThresholdOffset": {
+      "description": "Defines the threshold offset for the lateral distance between target posture and current vehicle position (from target posture point of view) below which the lateral position and orientation of the target posture is fixed.",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "deltaOrientationThresholdClassification": {
+      "description": "Defines the thershold for the delta between the ideal orientation of the target in the parking space and the real one to still be considered a cross or parallel parking space",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "virtualObjectEnabled": {
+      "description": "Defines if virtual object are generated",
+      "type": "boolean"
+    },
+    "virtualObjectWidth": {
+      "description": "Defines the width of the virtual object for cross and parallel slots",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "virtualObjectDistanceFront": {
+      "description": "Defines the distance between the virtual object and the vehicle contour in front (used only for cross parking)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "virtualObjectDistanceRear": {
+      "description": "Defines the length of the virtual object and the vehicle contour in rear (used only for cross parking)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "virtualObjectLengthForParallelSlot": {
+      "description": "Defines the length of the virtual object for parallel slots",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "virtualObjectPerpendicularLengthForParallelSlot": {
+      "description": "Defines the perpendicular length of the virtual object placed on either sides of the parallel virtual object for parallel slots",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "objectSideOffsetDistanceForPerpendicularGpaSlot": {
+      "description": "Defines the offset to the side of the vehicle contour + safety distance where the virtual object is placed for gpa",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "virtualObjectSideOffsetDistanceForParallelSlot": {
+      "description": "Defines the offset distance to the side of the target posture where the blocked zone is placed",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "virtualObjectLengthParkOutSlot": {
+      "description": "Defines the length of the virtual object for (left/right) park out slots",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "virtualObjectSideOffsetDistanceForParallelParkOutSlot": {
+      "description": "Defines the offset distance to the side of the target posture for parallel park out where the blocked zone is placed",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "virtualObjectSideOffsetDistanceForPerpendicularParkOutSlot": {
+      "description": "Defines the offset distance to the side of the target posture for perpendicular park out where the blocked zone is placed",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "maxLatDevForStraight": {
+      "description": "Defines the maximum lateral deviation between the current start and the target leading to the straight scenario specific costs for AWP and to the last moves scenario for angled scenes",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "maxOriDevForStraight": {
+      "description": "Defines the maximum yaw deviation between the current start and the target leading to the straight scenario specific costs for AWP and to the last moves scenario for angled scenes",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "desiredOriDevForFrontIn": {
+      "description": "Defines the desired orientation deviation between the current start and the target leading to the one move front in scenario specific costs",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "maxOriDevForFrontIn": {
+      "description": "Defines the maximum orientation deviation between the current start and the target leading to the one move front in scenario specific costs",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "minLatDevForFrontIn": {
+      "description": "Defines the minimum lateral deviation between the current start and the target leading to the one move front in scenario specific costs",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "minTurnRadiusRelaxationFactorForFrontIn": {
+      "description": "Defines the relaxation factor which is multiplied with the minimum turn radius. That radius has be given between start and target to receive one move front in scenario specific costs",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "slope"
+    },
+    "maxYawDevAngledTargetReachable": {
+      "description": "Defines the maximum yaw deviation between the current start and the target leading to the last moves angled scenario specific costs",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "maxLateralDevForAngledTargetReachable": {
+      "description": "Defines the maximum lateral deviation between the current start and the target leading to the last moves angled scenario specific costs",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "maxLongDevForAngledTargetReachable": {
+      "description": "Defines the maximum longitudinal deviation between the current start and the target leading to the last moves angled scenario specific costs",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre"
+    },
+    "comfortBrakeAdditionalStopDistReduction": {
+      "description": "Defines the additional stopDist reduction (i.e. earlier stopping) in case of a comfort brake, to avoid colliding paths for the next move",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "unit": "metre"
+    },
+    "intermediateTargetLongShiftFactorAngledBackInObjectBased": {
+      "description": "Longitudinal shift of intermediate target is calculated by multiplying this factor with the vehicle front length for cross and diagonal parking",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "scalar"
+    },
+    "intermediateTargetLongShiftFactorAngledBackInFreeSpace": {
+      "description": "Longitudinal shift of intermediate target is calculated by multiplying this factor with the vehicle front length for cross and diagonal parking",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "scalar"
+    },
+    "intermediateTargetEnabledAngledBackIn": {
+      "description": "Defines if intermediate target is enabled for APA",
+      "type": "boolean"
+    },
+    "intermediateTargetEnabledCrossFrontIn": {
+      "description": "Defines if intermediate target is enabled for Front In APA",
+      "type": "boolean"
+    },
+    "intermediateTargetEnabledParallelNextTo": {
+      "description": "Defines if intermediate target is enabled for Parallel back In APA",
+      "type": "boolean"
+    },
+    "intermediateTargetLongShiftFactorParallelNextTo": {
+      "description": "Longitudinal shift of intermediate target is calculated by multiplying this factor with the vehicle front length for parallel back-in",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "scalar"
+    },
+    "intermediateTargetLongShiftFactorAngledFrontIn": {
+      "description": "Longitudinal shift of intermediate target is calculated by multiplying this factor with the vehicle rear length for cross front-in",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "scalar"
+    },
+    "intermediateTargetEnabledParkOutInsidePsFrontOut": {
+      "description": "Defines if an inside parking space intermediate target is enabled for park out left/right front out",
+      "type": "boolean"
+    },
+    "intermediateTargetLongShiftFactorParkOutInsidePsFrontOut": {
+      "description": "Longitudinal shift of intermediate target is calculated by multiplying this factor with the vehicle front length for park front out left/right",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "intermediateTargetEnabledParkOutInsidePsBackOut": {
+      "description": "Defines if an inside parking space intermediate target is enabled for park out left/right back out",
+      "type": "boolean"
+    },
+    "intermediateTargetLongShiftFactorParkOutInsidePsBackOut": {
+      "description": "Longitudinal shift of intermediate target is calculated by multiplying this factor with the vehicle rear length for park back out left/right",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "intermediateTargetLongShiftFactorMechanicalBackIn": {
+      "description": "Defines the longitudinal shift of the target position in mechanical parking ",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "intermediateTargetEnabledMechanicalBackIn": {
+      "description": "Defines if mechanical back in intermediate target is enabled for park out left/right back out",
+      "type": "boolean"
+    },
+    "intermediateTargetMaxLatDevForStraightMechanical": {
+      "description": "Defines the maximum lateral deviation between the current start and the target leading to add an intermediate target for mechanical parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "intermediateTargetMaxOriDevForStraightMechanical": {
+      "description": "Defines the maximum yaw deviation between the current start and the target leading to add an intermediate target for mechanical parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "enableBlockingObject": {
+      "description": "Defines if opposite side blockade is enabled",
+      "type": "boolean"
+    },
+    "blockingObjectDistance": {
+      "description": "Distance between the blocking object and the entry edge of the parking space",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": "metre"
+    },
+    "blockingObjectLength": {
+      "description": "Length of the blocking object (in street direction)",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": "metre"
+    },
+    "blockingObjectWidth": {
+      "description": "Width of the blocking object (normal to street direction)",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": "metre"
+    },
+    "useCsiStreetOrientationForPolicyZoneGeneration": {
+      "description": "Use csi road orientation for policy zone generation (instead of entry edge based)",
+      "type": "boolean"
+    },
+    "enableFinalSteering": {
+      "description": "Defines if final steering is performed at maneuver end.",
+      "type": "boolean"
+    },
+    "finalSteeringTargetCurvature": {
+      "description": "Defines the target curvature for final steering.",
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.5
+    },
+    "planningResultReceivedDelayTime": {
+      "description": "Defines the time for which the planning result received flag is delayed (used only for plan reason 'mot replan request')",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second"
+    },
+    "cycleTime": {
+      "description": "Defines the time which is assumed to pass between two executions of the pmp runnable)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second"
+    },
+    "replanMoveEndLateralDevThreshold": {
+      "description": "Defines the threshold for the lateral deviation between the planned stop posture and the current posture. If the deviation is above the threshold, a replan will be done from predicted stop posture instead of the move end posture of the current path.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "replanMoveEndOrientationDevThreshold": {
+      "description": "Defines the threshold for the orientation deviation between the planned stop posture and the current posture. If the deviation is above the threshold, a replan will be done from predicted stop posture instead of the move end posture of the current path.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "enableStartDirection": {
+      "description": "If set to true, the start direction for park-in maneuvers is calculated based on the current projected distance between target position and current vehicle posture (using param lateStartPoseThreshold). If set to false, the direction will be set to 'auto'.",
+      "type": "boolean"
+    },
+    "lateStartPoseThreshold": {
+      "description": "Threshold for the projected distance between target position and current vehicle posture above which the start direction is set to forward/backward for park-in maneuvers (if parameter enableStartDirection is set to true).",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "vehicleRelativePositionDebouncementTime": {
+      "description": "Defines the debouncement time for considering the vehicle relative position has shifted from insidePS to outsidePS",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second"
+    },
+    "moveEndRelativePositionDebouncementTime": {
+      "description": "Defines the debouncement time for considering the move end relative position has shifted from insidePS to outsidePS",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second"
+    },
+    "enableNewMoveEndReplanningLogic": {
+      "description": "Defines if new move end replanning logic can be enabled",
+      "type": "boolean"
+    },
+    "enablePathPlannerRestrictionForPOCFromPallet": {
+      "description": "Defines if path planner restriction based virtual object is enabled for POC from Mechanical Parking Slot",
+      "type": "boolean"
+    },
+    "enableAwpSnipping": {
+      "description": "Defines if Anywhere Parking(AWP) snipping shall be enabled. AWP Snipping/ Magnetic Snipping is a feature that adapts the initial user input AWP target based on environment map data before guidance.",
+      "type": "boolean"
+    }
+  }
+}

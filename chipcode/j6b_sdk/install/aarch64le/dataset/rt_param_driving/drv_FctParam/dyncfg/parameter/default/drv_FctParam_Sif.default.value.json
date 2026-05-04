@@ -1,0 +1,11 @@
+{
+  "timeToDriveOffSif": 2000,
+  "driveOffSifMaximumDuration": 3000,
+  "driveOffSifMinimumDuration": 2000,
+  "targetObjectMinimalDriveOffDistanceForSIFFast": 3.0,
+  "targetObjectMinimalDriveOffDistanceForSIFStandard": 5.0,
+  "targetObjectMinimalDriveOffDistanceForSIFSlow": 7.0,
+  "targetVelocityStoppedThreshold": 0.3,
+  "targetObjectTooFarLimit": 4.0,
+  "minimumVehicleSpeedForSifReactivation": 10.0
+}

@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "PMP common configuration values",
+  "description": "Configuration values for PMP subsystem used accross the whole subsystem",
+  "package": "rbp_park_core_pmp_common",
+  "required": [
+    "cycleTime",
+    "baseSafetyDistancesFront",
+    "baseSafetyDistancesRear",
+    "baseSafetyDistancesLeft",
+    "baseSafetyDistancesRight",
+    "optimalTargetPoseLatTolerance",
+    "optimalTargetPoseLongTolerance",
+    "optimalTargetPoseOriTolerance",
+    "toleranceReductionFactorForPlanning",
+    "subOptimalTargetPoseLatTolerance",
+    "subOptimalTargetPoseLongTolerance",
+    "subOptimalTargetPoseOriTolerance",
+    "awpTargetPoseLatTolerance",
+    "awpTargetPoseLongTolerance",
+    "awpTargetPoseOriTolerance",
+    "pocUSOTargetPoseLatTolerance",
+    "pocUSOTargetPoseLongTolerance",
+    "pocUSOTargetPoseOriTolerance",
+    "gpaTargetPoseLatTolerance",
+    "gpaTargetPoseLongTolerance",
+    "gpaTargetPoseOriTolerance",
+    "baseSafetyDistancesInsidePalletFront",
+    "baseSafetyDistancesInsidePalletRear",
+    "baseSafetyDistancesInsidePalletLeft",
+    "baseSafetyDistancesInsidePalletRight"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "cycleTime": {
+      "description": "Cycle Time",
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 20,
+      "unit": "milli_second"
+    },
+    "baseSafetyDistancesFront": {
+      "description": "Defines the safety distance to keep in Path Planning and Maneuvering in front of the vehicle",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "baseSafetyDistancesRear": {
+      "description": "Defines the safety distance to keep in Path Planning and Maneuvering on the rear side of the vehicle",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "baseSafetyDistancesLeft": {
+      "description": "Defines the safety distance to keep in Path Planning and Maneuvering on the left side of the vehicle",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "baseSafetyDistancesRight": {
+      "description": "Defines the safety distance to keep in Path Planning and Maneuvering on the right side of the vehicle",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "optimalTargetPoseLatTolerance": {
+      "description": "Defines the maximum lateral tolerance allowed to the target position",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "toleranceReductionFactorForPlanning": {
+      "description": "Factor to reduce the (optimal) target pose tolerances when planning the path to the target",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar"
+    },
+    "optimalTargetPoseLongTolerance": {
+      "description": "Defines the maximum longitudinal tolerance allowed to the target position",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "optimalTargetPoseOriTolerance": {
+      "description": "Defines the maximum orientation tolerance allowed to the target position",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "subOptimalTargetPoseLatTolerance": {
+      "description": "Defines the maximum lateral tolerance allowed to the subOptimal target position",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "subOptimalTargetPoseLongTolerance": {
+      "description": "Defines the maximum longitudinal tolerance allowed to the subOptimal target position",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "subOptimalTargetPoseOriTolerance": {
+      "description": "Defines the maximum orientation tolerance allowed to the subOptimal target position",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "awpTargetPoseLatTolerance": {
+      "description": "Defines the maximum lateral tolerance allowed to the target position for Anywhere Parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "awpTargetPoseLongTolerance": {
+      "description": "Defines the maximum longitudinal tolerance allowed to the target position for Anywhere Parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "awpTargetPoseOriTolerance": {
+      "description": "Defines the maximum orientation tolerance allowed to the target position for Anywhere Parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "pocUSOTargetPoseLatTolerance": {
+      "description": "Defines the maximum lateral tolerance allowed to the target position for Pull Out Control Until Street Orientation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "pocUSOTargetPoseLongTolerance": {
+      "description": "Defines the maximum longitudinal tolerance allowed to the target position for Pull Out Control Until Street Orientation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "pocUSOTargetPoseOriTolerance": {
+      "description": "Defines the maximum orientation tolerance allowed to the target position for Pull Out Control Until Street Orientation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "gpaTargetPoseLatTolerance": {
+      "description": "Defines the maximum lateral tolerance allowed to the target position for Garage Parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "gpaTargetPoseLongTolerance": {
+      "description": "Defines the maximum longitudinal tolerance allowed to the target position for Garage Parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "gpaTargetPoseOriTolerance": {
+      "description": "Defines the maximum orientation tolerance allowed to the target position for Garage Parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "baseSafetyDistancesInsidePalletFront": {
+      "description": "Defines the safety distance to keep in Maneuvering in front of the vehicle when inside Pallet",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "baseSafetyDistancesInsidePalletRear": {
+      "description": "Defines the safety distance to keep in Maneuvering on the rear side of the vehicle when inside Pallet",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "baseSafetyDistancesInsidePalletLeft": {
+      "description": "Defines the safety distance to keep in Maneuvering on the left side of the vehicle when inside Pallet",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "baseSafetyDistancesInsidePalletRight": {
+      "description": "Defines the safety distance to keep in Maneuvering on the right side of the vehicle when inside Pallet",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    }
+  }
+}

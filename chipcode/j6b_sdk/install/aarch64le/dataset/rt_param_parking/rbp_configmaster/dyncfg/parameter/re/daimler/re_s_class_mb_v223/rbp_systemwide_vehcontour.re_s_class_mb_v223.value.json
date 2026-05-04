@@ -1,0 +1,75 @@
+{
+  "vehContourFrontX": [
+    3.378,
+    3.647,
+    3.871,
+    4.015,
+    4.081,
+    4.09
+  ],
+  "vehContourFrontY": [
+    0.956,
+    0.938,
+    0.838,
+    0.59,
+    0.292,
+    0.0
+  ],
+  "vehContourRearX": [
+    -0.375,
+    -0.857,
+    -1.005,
+    -1.121,
+    -1.173,
+    -1.195
+  ],
+  "vehContourRearY": [
+    0.953,
+    0.886,
+    0.834,
+    0.708,
+    0.5,
+    0.148
+  ],
+  "vehContourSideX": [
+    3.381,
+    1.635,
+    -0.375,
+    0.0,
+    0.0
+  ],
+  "vehContourSideY": [
+    0.957,
+    0.955,
+    0.953,
+    0.0,
+    0.0
+  ],
+  "mirrorContourFoldedOutX": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mirrorContourFoldedOutY": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mirrorContourFoldedInX": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mirrorContourFoldedInY": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "numberContourPntsFront": 6,
+  "numberContourPntsRear": 6,
+  "numberContourPntsSide": 3
+}

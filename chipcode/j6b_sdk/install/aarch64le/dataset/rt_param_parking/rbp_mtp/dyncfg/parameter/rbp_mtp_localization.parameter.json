@@ -1,0 +1,804 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "MTP localization configuration values",
+  "description": "Configuration values for MTP subsystem related to localization",
+  "package": "rbp_mtp_localization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "variant_name",
+    "semantic_activateGnss",
+    "semantic_activatePillar",
+    "semantic_activateCornerVpsd",
+    "semantic_activateCenterVpsd",
+    "semantic_activateNfmMoe",
+    "particlefilter_common_prediction_useVmeData",
+    "particlefilter_lowNoise_initialization_noiseModelType",
+    "particlefilter_lowNoise_initialization_noiseModelForwardDirection",
+    "particlefilter_lowNoise_initialization_noiseModelLateralDirection",
+    "particlefilter_lowNoise_initialization_noiseModelHeading",
+    "particlefilter_lowNoise_prediction_noiseStdDevForward",
+    "particlefilter_lowNoise_prediction_noiseStdDevLateral",
+    "particlefilter_lowNoise_prediction_noiseStdDevHeading",
+    "particlefilter_lowNoise_gnssCorrection_noiseStdSpatial",
+    "particlefilter_lowNoise_gnssCorrection_noiseStdHeading",
+    "particlefilter_lowNoise_cornerSemantic_minDistanceForFalsePositive",
+    "particlefilter_lowNoise_cornerSemantic_maxDistanceForFalsePositive",
+    "particlefilter_lowNoise_cornerSemantic_falsePositiveRate",
+    "particlefilter_lowNoise_cornerSemantic_cornerNoiseStd",
+    "particlefilter_lowNoise_cornerSemantic_perceptionRangeAroundVehicle",
+    "particlefilter_lowNoise_centerSemantic_minDistanceForFalsePositive",
+    "particlefilter_lowNoise_centerSemantic_maxDistanceForFalsePositive",
+    "particlefilter_lowNoise_centerSemantic_falsePositiveRate",
+    "particlefilter_lowNoise_centerSemantic_noiseStdNormalCenterDistance",
+    "particlefilter_lowNoise_centerSemantic_noiseStdNormalMajorOrientation",
+    "particlefilter_lowNoise_centerSemantic_noiseStdStudentDistance",
+    "particlefilter_lowNoise_centerSemantic_perceptionRangeAroundVehicle",
+    "particlefilter_lowNoise_centerSemantic_useSemanticHeading",
+    "particlefilter_lowNoise_centerSemantic_enableStudentTDistributionForDistanceLikelihood",
+    "particlefilter_lowNoise_pillarSemantic_rangeNoiseStd",
+    "particlefilter_lowNoise_pillarSemantic_bearingNoiseStd",
+    "particlefilter_lowNoise_pillarSemantic_numOfNeighborsToSearch",
+    "particlefilter_lowNoise_pillarSemantic_frontPerceptionPillarsRange",
+    "particlefilter_lowNoise_resampling_minAliveParticles",
+    "particlefilter_lowNoise_resampling_minSurvivalProportion",
+    "particlefilter_lowNoise_resampling_reduceParticles",
+    "particlefilter_lowNoise_particlesMutator_numParticlesToMutate",
+    "particlefilter_lowNoise_particlesMutator_noiseModelType",
+    "particlefilter_lowNoise_particlesMutator_forwardDirectionNoise",
+    "particlefilter_lowNoise_particlesMutator_lateralDirectionNoise",
+    "particlefilter_lowNoise_particlesMutator_headingNoise",
+    "particlefilter_highNoise_initialization_noiseModelType",
+    "particlefilter_highNoise_initialization_noiseModelForwardDirection",
+    "particlefilter_highNoise_initialization_noiseModelLateralDirection",
+    "particlefilter_highNoise_initialization_noiseModelHeading",
+    "particlefilter_highNoise_prediction_noiseStdDevForward",
+    "particlefilter_highNoise_prediction_noiseStdDevLateral",
+    "particlefilter_highNoise_prediction_noiseStdDevHeading",
+    "particlefilter_highNoise_gnssCorrection_noiseStdSpatial",
+    "particlefilter_highNoise_gnssCorrection_noiseStdHeading",
+    "particlefilter_highNoise_cornerSemantic_minDistanceForFalsePositive",
+    "particlefilter_highNoise_cornerSemantic_maxDistanceForFalsePositive",
+    "particlefilter_highNoise_cornerSemantic_falsePositiveRate",
+    "particlefilter_highNoise_cornerSemantic_cornerNoiseStd",
+    "particlefilter_highNoise_cornerSemantic_perceptionRangeAroundVehicle",
+    "particlefilter_highNoise_centerSemantic_minDistanceForFalsePositive",
+    "particlefilter_highNoise_centerSemantic_maxDistanceForFalsePositive",
+    "particlefilter_highNoise_centerSemantic_falsePositiveRate",
+    "particlefilter_highNoise_centerSemantic_noiseStdNormalCenterDistance",
+    "particlefilter_highNoise_centerSemantic_noiseStdNormalMajorOrientation",
+    "particlefilter_highNoise_centerSemantic_noiseStdStudentDistance",
+    "particlefilter_highNoise_centerSemantic_perceptionRangeAroundVehicle",
+    "particlefilter_highNoise_centerSemantic_useSemanticHeading",
+    "particlefilter_highNoise_centerSemantic_enableStudentTDistributionForDistanceLikelihood",
+    "particlefilter_highNoise_pillarSemantic_rangeNoiseStd",
+    "particlefilter_highNoise_pillarSemantic_bearingNoiseStd",
+    "particlefilter_highNoise_pillarSemantic_numOfNeighborsToSearch",
+    "particlefilter_highNoise_pillarSemantic_frontPerceptionPillarsRange",
+    "particlefilter_highNoise_resampling_minAliveParticles",
+    "particlefilter_highNoise_resampling_minSurvivalProportion",
+    "particlefilter_highNoise_resampling_reduceParticles",
+    "particlefilter_highNoise_particlesMutator_numParticlesToMutate",
+    "particlefilter_highNoise_particlesMutator_noiseModelType",
+    "particlefilter_highNoise_particlesMutator_forwardDirectionNoise",
+    "particlefilter_highNoise_particlesMutator_lateralDirectionNoise",
+    "particlefilter_highNoise_particlesMutator_headingNoise",
+    "correctionfilter_filterAngleSlopeThresholdEnabled",
+    "correctionfilter_filterAngleSlopeThreshold",
+    "correctionfilter_filterAngleThresholdEnabled",
+    "correctionfilter_filterAngleThreshold",
+    "fpfilter_isActive",
+    "fpfilter_usePerceptionHints",
+    "fpfilter_minAgeThreshold",
+    "fpfilter_maxAgeThreshold",
+    "fpfilter_minimumExistenceProbability",
+    "fpfilter_confidenceThreshold",
+    "fpfilter_minNumParkingSpaces",
+    "fpfilter_allowMeasurementStatusCheck",
+    "fpfilter_allowNewStatusCheck",
+    "fpfilter_allowPredictedStatusCheck",
+    "fpfilter_allowPredictedOccludedStatusCheck",
+    "fpfilter_allowPartlyMeasuredStatusCheck",
+    "fpfilter_allowInvalidStatusCheck",
+    "fpfilter_minPsAlwaysAllowed",
+    "fpfilter_maxAllowedDistance",
+    "floorestimation_isActive",
+    "floorestimation_lastFloorBeforeShutdownInsideMap",
+    "floorestimation_maxAbsPitchAngleDrivingHorizontally",
+    "floorestimation_minAbsPitchAngleDrivingOnRamp",
+    "floorestimation_relativeVerticalChangeToTransitionStart",
+    "floorestimation_relativeVerticalChangeToFloorChange",
+    "floorestimation_relativeVerticalChangeToTransitionEnd",
+    "parkingspace_minAxisLength",
+    "parkingspace_minMajorToMinorAxisLengthRatio",
+    "parkingspace_cornerDuplicationDistanceThreshold",
+    "trafosmoothing_isActive",
+    "trafosmoothing_alphaSES"
+  ],
+  "properties": {
+    "variant_name": {
+      "maxLength": 50,
+      "minLength": 1,
+      "type": "string"
+    },
+    "semantic_activateGnss": {
+      "description": "Enable GNSS semantic.",
+      "type": "boolean"
+    },
+    "semantic_activatePillar": {
+      "description": "Enable pillar semantic.",
+      "type": "boolean"
+    },
+    "semantic_activateCenterVpsd": {
+      "description": "Enable center VPSD semantic.",
+      "type": "boolean"
+    },
+    "semantic_activateCornerVpsd": {
+      "description": "Enable corner VPSD semantic.",
+      "type": "boolean"
+    },
+    "semantic_activateNfmMoe": {
+      "description": "Enable Nfm Moe semantic.",
+      "type": "boolean"
+    },
+    "correctionfilter_filterAngleSlopeThreshold": {
+      "description": "Threshold for the angle slope (applied to roll and pitch combined). A correction step only takes place if this threshold is undercut. If no value is given for this threshold, the correction step will always take place.",
+      "type": "number",
+      "unit": "degree_per_second",
+      "minimum": 0.0,
+      "maximum": 180.0
+    },
+    "correctionfilter_filterAngleSlopeThresholdEnabled": {
+      "description": "Enable filtering based on angle slope threshold.",
+      "type": "boolean"
+    },
+    "correctionfilter_filterAngleThreshold": {
+      "description": "A correction step only takes place if this absolute threshold is undercut. If no value is given for this threshold or if the current map only contains one floor, the correction step will always take place.",
+      "type": "number",
+      "unit": "degree",
+      "minimum": 0.0,
+      "maximum": 90.0
+    },
+    "correctionfilter_filterAngleThresholdEnabled": {
+      "description": "Enable filtering based on angle threshold.",
+      "type": "boolean"
+    },
+    "floorestimation_isActive": {
+      "description": "Enable garage floor estimation.",
+      "type": "boolean"
+    },
+    "floorestimation_lastFloorBeforeShutdownInsideMap": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 1,
+      "items": {
+        "type": "integer"
+      },
+      "description": "Last floor before shutdown inside the map. The value is optional; an empty array indicates that no value is set, otherwise the first array element represents the value."
+    },
+    "floorestimation_maxAbsPitchAngleDrivingHorizontally": {
+      "description": "Maximum absolute pitch angle when driving horizontally.",
+      "type": "number",
+      "unit": "degree",
+      "minimum": 0.0,
+      "maximum": 90.0
+    },
+    "floorestimation_minAbsPitchAngleDrivingOnRamp": {
+      "description": "Minimum absolute pitch angle when driving on ramp.",
+      "type": "number",
+      "unit": "degree",
+      "minimum": 0.0,
+      "maximum": 90.0
+    },
+    "floorestimation_relativeVerticalChangeToFloorChange": {
+      "description": "Relative vertical change to floor change.",
+      "type": "number",
+      "unit": "scalar",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "floorestimation_relativeVerticalChangeToTransitionEnd": {
+      "description": "Relative vertical change to transition end.",
+      "type": "number",
+      "unit": "scalar",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "floorestimation_relativeVerticalChangeToTransitionStart": {
+      "description": "Relative vertical change to transition start.",
+      "type": "number",
+      "unit": "scalar",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "fpfilter_allowInvalidStatusCheck": {
+      "description": "Allow invalid status check.",
+      "type": "boolean"
+    },
+    "fpfilter_allowMeasurementStatusCheck": {
+      "description": "Allow measurement status check.",
+      "type": "boolean"
+    },
+    "fpfilter_allowNewStatusCheck": {
+      "description": "Allow new status check.",
+      "type": "boolean"
+    },
+    "fpfilter_allowPartlyMeasuredStatusCheck": {
+      "description": "Allow partly measured status check.",
+      "type": "boolean"
+    },
+    "fpfilter_allowPredictedOccludedStatusCheck": {
+      "description": "Allow predicted occluded status check.",
+      "type": "boolean"
+    },
+    "fpfilter_allowPredictedStatusCheck": {
+      "description": "Allow predicted status check.",
+      "type": "boolean"
+    },
+    "fpfilter_confidenceThreshold": {
+      "description": "Confidence threshold for objects.",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "type": "number",
+      "unit": "scalar"
+    },
+    "fpfilter_isActive": {
+      "description": "Enable or disable the false positive filter.",
+      "type": "boolean"
+    },
+    "fpfilter_maxAgeThreshold": {
+      "description": "Maximum age threshold for objects.",
+      "minimum": 0,
+      "maximum": 10000,
+      "type": "integer",
+      "unit": "scalar"
+    },
+    "fpfilter_maxAllowedDistance": {
+      "description": "In case less than minPsAlwaysAllowed are perceived: Maximum allowed distance in meters (m) between a perceived parking spot and the nearest map parking spot for the perceived parking spots to be considered valid.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "fpfilter_minAgeThreshold": {
+      "description": "Minimum age threshold for objects.",
+      "minimum": 0,
+      "maximum": 10000,
+      "type": "integer",
+      "unit": "scalar"
+    },
+    "fpfilter_minNumParkingSpaces": {
+      "description": "Minimum number of parking spaces.",
+      "minimum": 0,
+      "maximum": 1000,
+      "type": "integer",
+      "unit": "scalar"
+    },
+    "fpfilter_minPsAlwaysAllowed": {
+      "description": "Minimum number of parking spaces that are initially always allowed, regardless of their distance to the nearest map parking spots.",
+      "minimum": 0,
+      "maximum": 1000,
+      "type": "integer",
+      "unit": "scalar"
+    },
+    "fpfilter_minimumExistenceProbability": {
+      "description": "Minimum existence probability threshold provided by perception.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "type": "number",
+      "unit": "scalar"
+    },
+    "fpfilter_usePerceptionHints": {
+      "description": "Use perception hints in the false positive filter.",
+      "type": "boolean"
+    },
+    "parkingspace_cornerDuplicationDistanceThreshold": {
+      "description": "Sets the threshold for filtering duplicated parking space corners in the perception. Given in m.",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "parkingspace_minAxisLength": {
+      "description": "Minimum axis length for parking space shape analysis.",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "parkingspace_minMajorToMinorAxisLengthRatio": {
+      "description": "Minimum major to minor axis length ratio for parking space shape analysis.",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "type": "number",
+      "unit": "scalar"
+    },
+    "particlefilter_common_prediction_useVmeData": {
+      "description": "Use VME data for prediction.",
+      "type": "boolean"
+    },
+    "particlefilter_highNoise_gnssCorrection_noiseStdHeading": {
+      "description": "GNSS correction heading std for high noise patch.",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "type": "number",
+      "unit": "degree"
+    },
+    "particlefilter_highNoise_gnssCorrection_noiseStdSpatial": {
+      "description": "GNSS correction spatial std for high noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_highNoise_initialization_noiseModelForwardDirection": {
+      "description": "Forward direction noise for high noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_highNoise_initialization_noiseModelHeading": {
+      "description": "Heading noise for high noise patch.",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "type": "number",
+      "unit": "degree"
+    },
+    "particlefilter_highNoise_initialization_noiseModelLateralDirection": {
+      "description": "Lateral direction noise for high noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_highNoise_initialization_noiseModelType": {
+      "description": "Initialization noise model type for high noise patch.",
+      "enum": [
+        "uniformPlusMinus",
+        "zeroMeanGaussian"
+      ]
+    },
+    "particlefilter_highNoise_cornerSemantic_minDistanceForFalsePositive": {
+      "description": "Minimum distance for false positive parking corner semantic.",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_highNoise_cornerSemantic_maxDistanceForFalsePositive": {
+      "description": "Maximum distance for false positive parking corner semantic.",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_highNoise_cornerSemantic_falsePositiveRate": {
+      "description": "False positive rate for parking corner semantic.",
+      "type": "number",
+      "unit": "scalar",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "particlefilter_highNoise_cornerSemantic_cornerNoiseStd": {
+      "description": "Corner noise standard deviation for parking corner semantic.",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_highNoise_cornerSemantic_perceptionRangeAroundVehicle": {
+      "description": "Perception range around vehicle for parking corner semantic.",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_highNoise_centerSemantic_minDistanceForFalsePositive": {
+      "description": "Minimum distance for false positive (highNoise)",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_highNoise_centerSemantic_maxDistanceForFalsePositive": {
+      "description": "Maximum distance for false positive (highNoise)",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_highNoise_centerSemantic_falsePositiveRate": {
+      "description": "Expected false positive rate (highNoise)",
+      "type": "number",
+      "unit": "scalar",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "particlefilter_highNoise_centerSemantic_perceptionRangeAroundVehicle": {
+      "description": "Perception range around the vehicle (highNoise)",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_highNoise_centerSemantic_useSemanticHeading": {
+      "description": "Use heading angle in likelihood computation for center point representation (highNoise)",
+      "type": "boolean"
+    },
+    "particlefilter_highNoise_centerSemantic_noiseStdNormalCenterDistance": {
+      "description": "Normal center distance noise std (high noise).",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_highNoise_centerSemantic_noiseStdNormalMajorOrientation": {
+      "description": "Normal major orientation noise std (high noise).",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "type": "number",
+      "unit": "degree"
+    },
+    "particlefilter_highNoise_centerSemantic_enableStudentTDistributionForDistanceLikelihood": {
+      "description": "Enable Student-T distribution for distance likelihood (high noise).",
+      "type": "boolean"
+    },
+    "particlefilter_highNoise_prediction_noiseStdDevForward": {
+      "description": "Prediction noise std dev forward movement per meter of driven distancefor high noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_highNoise_prediction_noiseStdDevHeading": {
+      "description": "Prediction noise std dev heading per meter for high noise patch.",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "type": "number",
+      "unit": "degree"
+    },
+    "particlefilter_highNoise_prediction_noiseStdDevLateral": {
+      "description": "Prediction noise std dev lateral movement per meter of driven distance for high noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_highNoise_resampling_minAliveParticles": {
+      "description": "Minimum number of alive particles, if it is lower than the resampling is triggered.",
+      "minimum": 0,
+      "maximum": 10000,
+      "type": "integer",
+      "unit": "scalar"
+    },
+    "particlefilter_highNoise_resampling_minSurvivalProportion": {
+      "description": "Minimum proportion of particles, if it is lower than the resampling is triggered.",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "type": "number",
+      "unit": "scalar"
+    },
+    "particlefilter_highNoise_resampling_reduceParticles": {
+      "description": "Allows a dynamic reduction of the particle number based on the spread of the probability distribution modelled in the particle filter.",
+      "type": "boolean"
+    },
+    "particlefilter_highNoise_centerSemantic_noiseStdStudentDistance": {
+      "description": "Student center distance noise std for high noise patch..",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_highNoise_pillarSemantic_rangeNoiseStd": {
+      "description": "Standard deviation of range noise for pillars (high noise).",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_highNoise_pillarSemantic_bearingNoiseStd": {
+      "description": "Standard deviation of bearing noise for pillars (high noise).",
+      "type": "number",
+      "unit": "degree",
+      "minimum": 0.0,
+      "maximum": 90.0
+    },
+    "particlefilter_highNoise_pillarSemantic_numOfNeighborsToSearch": {
+      "description": "Number of neighbors to search for pillars (high noise).",
+      "type": "integer",
+      "unit": "scalar",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "particlefilter_highNoise_pillarSemantic_frontPerceptionPillarsRange": {
+      "description": "Front perception range for pillars (high noise).",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 200.0
+    },
+    "particlefilter_highNoise_particlesMutator_numParticlesToMutate": {
+      "description": "Number of particles to mutate for high noise patch.",
+      "minimum": 0,
+      "maximum": 10000,
+      "type": "integer",
+      "unit": "scalar"
+    },
+    "particlefilter_highNoise_particlesMutator_noiseModelType": {
+      "description": "Mutatot noise model type for high noise patch.",
+      "enum": [
+        "uniformPlusMinus",
+        "zeroMeanGaussian"
+      ]
+    },
+    "particlefilter_highNoise_particlesMutator_forwardDirectionNoise": {
+      "description": "Forward direction noise for high noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_highNoise_particlesMutator_lateralDirectionNoise": {
+      "description": "Lateral direction noise for high noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_highNoise_particlesMutator_headingNoise": {
+      "description": "Heading noise for high noise patch.",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "type": "number",
+      "unit": "degree"
+    },
+    "particlefilter_lowNoise_gnssCorrection_noiseStdHeading": {
+      "description": "GNSS correction heading std for low noise patch.",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "type": "number",
+      "unit": "degree"
+    },
+    "particlefilter_lowNoise_gnssCorrection_noiseStdSpatial": {
+      "description": "GNSS correction spatial std for low noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_lowNoise_initialization_noiseModelForwardDirection": {
+      "description": "Forward direction noise for low noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_lowNoise_initialization_noiseModelHeading": {
+      "description": "Heading noise for low noise patch.",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "type": "number",
+      "unit": "degree"
+    },
+    "particlefilter_lowNoise_initialization_noiseModelLateralDirection": {
+      "description": "Lateral direction noise for low noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_lowNoise_initialization_noiseModelType": {
+      "description": "Initialization noise model type for low noise patch.",
+      "enum": [
+        "uniformPlusMinus",
+        "zeroMeanGaussian"
+      ]
+    },
+    "particlefilter_lowNoise_cornerSemantic_minDistanceForFalsePositive": {
+      "description": "Minimum distance for false positive parking corner semantic.",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_lowNoise_cornerSemantic_maxDistanceForFalsePositive": {
+      "description": "Maximum distance for false positive parking corner semantic.",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_lowNoise_cornerSemantic_falsePositiveRate": {
+      "description": "False positive rate for parking corner semantic.",
+      "type": "number",
+      "unit": "scalar",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "particlefilter_lowNoise_cornerSemantic_cornerNoiseStd": {
+      "description": "Corner noise standard deviation for parking corner semantic.",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_lowNoise_cornerSemantic_perceptionRangeAroundVehicle": {
+      "description": "Perception range around vehicle for parking corner semantic.",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_lowNoise_centerSemantic_minDistanceForFalsePositive": {
+      "description": "Minimum distance for false positive (lowNoise)",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_lowNoise_centerSemantic_maxDistanceForFalsePositive": {
+      "description": "Maximum distance for false positive (lowNoise)",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_lowNoise_centerSemantic_falsePositiveRate": {
+      "description": "Expected false positive rate (lowNoise)",
+      "type": "number",
+      "unit": "scalar",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "particlefilter_lowNoise_centerSemantic_perceptionRangeAroundVehicle": {
+      "description": "Perception range around the vehicle (lowNoise)",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_lowNoise_centerSemantic_useSemanticHeading": {
+      "description": "Use heading angle in likelihood computation for center point representation (lowNoise)",
+      "type": "boolean"
+    },
+    "particlefilter_lowNoise_centerSemantic_noiseStdNormalCenterDistance": {
+      "description": "Normal center distance noise std (low noise).",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_lowNoise_centerSemantic_noiseStdNormalMajorOrientation": {
+      "description": "Normal major orientation noise std (low noise).",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "type": "number",
+      "unit": "degree"
+    },
+    "particlefilter_lowNoise_centerSemantic_enableStudentTDistributionForDistanceLikelihood": {
+      "description": "Enable Student-T distribution for distance likelihood (low noise).",
+      "type": "boolean"
+    },
+    "particlefilter_lowNoise_prediction_noiseStdDevForward": {
+      "description": "Prediction noise std dev forward movement per meter of driven distance for low noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_lowNoise_prediction_noiseStdDevHeading": {
+      "description": "Prediction noise std dev heading angle per meter of driven distance for low noise patch.",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "type": "number",
+      "unit": "degree"
+    },
+    "particlefilter_lowNoise_prediction_noiseStdDevLateral": {
+      "description": "Prediction noise std dev lateral movement per meter of driven distance for low noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_lowNoise_centerSemantic_noiseStdStudentDistance": {
+      "description": "Student center distance noise std (low noise).",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_lowNoise_pillarSemantic_rangeNoiseStd": {
+      "description": "Standard deviation of range noise for pillars (low noise).",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "particlefilter_lowNoise_pillarSemantic_bearingNoiseStd": {
+      "description": "Standard deviation of bearing noise for pillars (low noise).",
+      "type": "number",
+      "unit": "degree",
+      "minimum": 0.0,
+      "maximum": 90.0
+    },
+    "particlefilter_lowNoise_pillarSemantic_numOfNeighborsToSearch": {
+      "description": "Number of neighbors to search for pillars (low noise).",
+      "type": "integer",
+      "unit": "scalar",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "particlefilter_lowNoise_pillarSemantic_frontPerceptionPillarsRange": {
+      "description": "Front perception range for pillars (low noise).",
+      "type": "number",
+      "unit": "metre",
+      "minimum": 0.0,
+      "maximum": 200.0
+    },
+    "particlefilter_lowNoise_resampling_minAliveParticles": {
+      "description": "Minimum number of alive particles, if it is lower than the resampling is triggered.",
+      "minimum": 0,
+      "maximum": 10000,
+      "type": "integer",
+      "unit": "scalar"
+    },
+    "particlefilter_lowNoise_resampling_minSurvivalProportion": {
+      "description": "Minimum proportion of particles, if it is lower than the resampling is triggered.",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "type": "number",
+      "unit": "scalar"
+    },
+    "particlefilter_lowNoise_resampling_reduceParticles": {
+      "description": "Allows a dynamic reduction of the particle number based on the spread of the probability distribution modelled in the particle filter.",
+      "type": "boolean"
+    },
+    "particlefilter_lowNoise_particlesMutator_numParticlesToMutate": {
+      "description": "Number of particles to mutate for low noise patch.",
+      "minimum": 0,
+      "maximum": 10000,
+      "type": "integer",
+      "unit": "scalar"
+    },
+    "particlefilter_lowNoise_particlesMutator_noiseModelType": {
+      "description": "Mutatot noise model type for low noise patch.",
+      "enum": [
+        "uniformPlusMinus",
+        "zeroMeanGaussian"
+      ]
+    },
+    "particlefilter_lowNoise_particlesMutator_forwardDirectionNoise": {
+      "description": "Forward direction noise for low noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_lowNoise_particlesMutator_lateralDirectionNoise": {
+      "description": "Lateral direction noise for low noise patch.",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "type": "number",
+      "unit": "metre"
+    },
+    "particlefilter_lowNoise_particlesMutator_headingNoise": {
+      "description": "Heading noise for low noise patch.",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "type": "number",
+      "unit": "degree"
+    },
+    "trafosmoothing_alphaSES": {
+      "description": "Defines a alpha factor for the LOC smoothing algo.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "type": "number",
+      "unit": "scalar"
+    },
+    "trafosmoothing_isActive": {
+      "description": "Enables the LOC trafo smoothing.",
+      "type": "boolean"
+    }
+  }
+}

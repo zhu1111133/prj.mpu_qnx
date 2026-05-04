@@ -1,0 +1,17 @@
+{
+  "Dummy": 0,
+  "efiNearFieldBox3_Amp": 19,
+  "efiNearFieldBox3_End": 616,
+  "efiNearFieldBox3_Start": 178,
+  "efiNearFieldBox4_Amp": 18,
+  "efiNearFieldBox4_End": 490,
+  "efiNearFieldBox4_Start": 197,
+  "efiNearFieldSteeringLim_RimMax_1": 500.0,
+  "efiNearFieldSteeringLim_RimMax_2": -485.0,
+  "efiNearFieldSteeringLim_RimMin_1": 10.0,
+  "efiNearFieldSteeringLim_RimMin_2": -250.0,
+  "efiNearFieldSteeringLim_TireMax_1": 540.0,
+  "efiNearFieldSteeringLim_TireMax_2": 540.0,
+  "efiNearFieldSteeringLim_TireMin_1": -10.0,
+  "efiNearFieldSteeringLim_TireMin_2": -10.0
+}

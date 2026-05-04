@@ -1,0 +1,49 @@
+{
+    "$ACTIVE_VARIANT": "default",
+    "$ACTIVE_VARIANT_CONTENTS": {
+        "modules": {
+            "drv_sitPostParam": {
+                "options": "drv_sitPostParam:default"
+            }
+        }
+    },
+    "drv_sitPostParam_SitPost": {
+        "$CLUSTER_OWNER": "drv_sitPostParam",
+        "aebCiuOncomingMaxTgtOverGroundLateralVelocity": 1.5,
+        "aebSit2dCiuBrakeJerkNecessityThreshold": 0.8,
+        "aebSit2dCiuEmergencyBrakeAssistNecessityThreshold": 0.8,
+        "aebSit2dCiuEmergencyBrakeNecessityThreshold": 0.8,
+        "aebSit2dCiuOncomingEmergencyBrakeNecessityThreshold": 0.6,
+        "aebSit2dCiuOncomingWarningNecessityThreshold": 0.5,
+        "aebSit2dCiuPrefillNecessityThreshold": 0.8,
+        "aebSit2dCiuWarningNecessityThreshold": 0.5,
+        "aebSit2dEftaEmergencyBrakeLeftTurnNecessityThreshold": 0.8,
+        "aebSit2dEftaEmergencyBrakeRightTurnNecessityThreshold": 0.8,
+        "aebSit2dFctaEmergencyBrakeAssistNecessityThreshold": 0.8,
+        "aebSit2dFctaEmergencyBrakeNecessityThreshold": 0.8,
+        "aebSit2dFctaWarningNecessityThreshold": 0.5,
+        "aebSit2dVruBrakeJerkNecessityThreshold": 0.8,
+        "aebSit2dVruEmergencyBrakeNecessityThreshold": 0.8,
+        "aebSit2dVruPrefillNecessityThreshold": 0.8,
+        "aebSit2dVruWarningNecessityThreshold": 0.7,
+        "aebSit3dCfmEmergencyBrakeAssistNecessityThreshold": 0.4,
+        "aebSit3dCfmEmergencyBrakeNecessityThreshold": 0.4,
+        "aebSit3dCfmForwardCollisionWarningNecessityThreshold": 0.3,
+        "aebSit3dTiplEmergencyBrakeAssistNecessityThreshold": 0.6,
+        "aebSit3dTiplEmergencyBrakeNecessityThreshold": 0.6,
+        "aebSit3dTiplForwardCollisionWarningNecessityThreshold": 0.4,
+        "aebSit3dTiplHapticWarningNecessityThreshold": 0.6,
+        "aebSit3dTiplTurnLeftEmergencyBrakeNecessityThreshold": 0.6,
+        "aebSit3dTiplTurnRightEmergencyBrakeNecessityThreshold": 0.6,
+        "aebSit3dTixlEmergencyBrakeNecessityThreshold": 0.6,
+        "aebSit3dTixlForwardCollisionWarningNecessityThreshold": 0.4,
+        "behaviorConfirmationTwoDImageBasedPrimary": 0,
+        "isSit3dConfirmationRequiredForEftaVideoOnly": 1,
+        "isTruncatedViewFilterActive": 0,
+        "necessityThresholdStage1": 0.5,
+        "necessityThresholdStage2": 0.7,
+        "sit2dRecommendedExecutionTimestampThresholdForSuccessfulBehaviorConfirmation": 0.2,
+        "tteThresholdStage1": 0.5,
+        "tteThresholdStage2": 0.4
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "minusButtonLongTipInitialRecognitionAcc": 600,
+  "minusButtonLongTipSequentialRecognitionAcc": 500,
+  "plusButtonLongTipInitialRecognitionAcc": 600,
+  "plusButtonLongTipSequentialRecognitionAcc": 500,
+  "timeGapPlusButtonLongTipInitialRecognitionAcc": 600,
+  "timeGapPlusButtonLongTipSequentialRecognitionAcc": 500,
+  "timeGapMinusButtonLongTipInitialRecognitionAcc": 600,
+  "timeGapMinusButtonLongTipSequentialRecognitionAcc": 500,
+  "setButtonLongTipInitialRecognitionAcc": 600,
+  "setButtonLongTipSequentialRecognitionAcc": 500,
+  "resumeButtonLongTipInitialRecognitionAcc": 600,
+  "resumeButtonLongTipSequentialRecognitionAcc": 500,
+  "cancelButtonLongTipInitialRecognitionAcc": 600,
+  "cancelButtonLongTipSequentialRecognitionAcc": 500,
+  "captureSetSpeedByResumeButtonEnabled": false
+}

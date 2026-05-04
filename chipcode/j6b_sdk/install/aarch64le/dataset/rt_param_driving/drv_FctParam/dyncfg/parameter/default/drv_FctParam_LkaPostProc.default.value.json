@@ -1,0 +1,4 @@
+{
+  "longActivationAcousticWarningTimeThreshold": 10000,
+  "minimumActivationHmiDisplayTime": 1000
+}

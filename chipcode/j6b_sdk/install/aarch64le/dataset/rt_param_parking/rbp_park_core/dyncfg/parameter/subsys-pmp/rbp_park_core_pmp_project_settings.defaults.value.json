@@ -1,0 +1,4 @@
+{
+  "plannerTypeProjectSetting": "stateLatticePlanner",
+  "targetPoseCalculatorSetting": "midTermTpv"
+}

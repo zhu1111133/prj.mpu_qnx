@@ -1,0 +1,97 @@
+{
+  "modules": {
+    "vehicle": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_guidance.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_vehpara.defaults.value.json"
+          ]
+        },
+        "re_peugeot_508_redlion": {
+          "base": "&rbp_ref:default",
+          "patches": [
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_guidance.re_peugeot_508_redlion.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_vehpara.re_peugeot_508_redlion.value.json"
+          ]
+        },
+        "re_peugeot_508_whitelion": {
+          "base": "&rbp_ref:re_peugeot_508_redlion"
+        }
+      }
+    },
+    "aci": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_ref:rbp_ref_aci.defaults.value.json"
+          ]
+        }
+      }
+    },
+    "motactitf": {
+      "options": {}
+    },
+    "pfc": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_ref:rbp_ref_pfc_apa.defaults.value.json",
+            "rbp_ref:rbp_ref_pfc_meb.defaults.value.json",
+            "rbp_ref:rbp_ref_pfc_pdc.defaults.value.json",
+            "rbp_ref:rbp_ref_pfc_rpa.defaults.value.json"
+          ]
+        },
+        "uss7_meb_test": {
+          "base": "&rbp_ref:default",
+          "patches": [
+            "rbp_ref:pfc/meb/rbp_ref_pfc_meb.uss7_meb_test.value.json"
+          ]
+        }
+      }
+    },
+    "pgd": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_ref:rbp_ref_pgd.defaults.value.json"
+          ]
+        }
+      }
+    },
+    "pmphmi": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_ref:rbp_ref_pmphmi.defaults.value.json"
+          ]
+        }
+      }
+    },
+    "ref_vehicle": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_ref:rbp_ref_pfc_mot.defaults.value.json"
+          ]
+        },
+        "dai_s213_braunbaer": {
+          "base": "&rbp_ref:default",
+          "patches": [
+            "rbp_ref:ref_vehicle/rbp_ref_pfc_mot.dai_s213_braunbaer.value.json"
+          ]
+        },
+        "jlr_l460_qc_fusion_high": {
+          "base": "&rbp_ref:default",
+          "patches": [
+            "rbp_ref:ref_vehicle/rbp_ref_pfc_mot.jlr_l460_qc_fusion_high.value.json"
+          ]
+        }
+      }
+    },
+    "steeringwheelside": {
+      "options": {}
+    }
+  }
+}

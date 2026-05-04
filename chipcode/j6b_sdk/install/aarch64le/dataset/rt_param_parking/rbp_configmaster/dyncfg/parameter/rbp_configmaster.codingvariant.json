@@ -1,0 +1,221 @@
+{
+  "modules": {
+    "front": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_vehcontour.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_senspos.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_camposfront.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_camposright.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_camposleft.defaults.value.json"
+          ]
+        },
+        "standard": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/front.rbp_systemwide_vehcontour.standard.value.json",
+            "rbp_configmaster:coding/front.rbp_systemwide_senspos.standard.value.json",
+            "rbp_configmaster:coding/rbp_systemwide_camposfront.standard.value.json",
+            "rbp_configmaster:coding/rbp_systemwide_camposright.standard.value.json",
+            "rbp_configmaster:coding/rbp_systemwide_camposleft.standard.value.json"
+          ]
+        }
+      }
+    },
+    "rear": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_vehcontour.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_senspos.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_camposrear.defaults.value.json"
+          ]
+        },
+        "compact_h1": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/rear.rbp_systemwide_senspos.compact_h1.value.json",
+            "rbp_configmaster:coding/rbp_systemwide_camposrear.compact_h1.value.json"
+          ]
+        },
+        "compact_h2": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/rear.rbp_systemwide_senspos.compact_h2.value.json",
+            "rbp_configmaster:coding/rbp_systemwide_camposrear.compact_h2.value.json"
+          ]
+        },
+        "step": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/rear.rbp_systemwide_senspos.step.value.json",
+            "rbp_configmaster:coding/rbp_systemwide_camposrear.step.value.json"
+          ]
+        },
+        "ccab": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/rear.rbp_systemwide_senspos.ccab.value.json",
+            "rbp_configmaster:coding/rbp_systemwide_camposrear.ccab.value.json"
+          ]
+        },
+        "none": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/rear.rbp_systemwide_senspos.none.value.json",
+            "rbp_configmaster:coding/rbp_systemwide_camposrear.none.value.json"
+          ]
+        }
+      }
+    },
+    "overhangFront": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_vehpara.defaults.value.json"
+          ]
+        },
+        "standard": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/overhangfront.rbp_systemwide_vehpara.standard.value.json"
+          ]
+        }
+      }
+    },
+    "overhangRear": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_vehpara.defaults.value.json"
+          ]
+        },
+        "l2_l3_comp": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/overhangrear.rbp_systemwide_vehpara.l2_l3_comp.value.json"
+          ]
+        },
+        "l2_l3_step": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/overhangrear.rbp_systemwide_vehpara.l2_l3_step.value.json"
+          ]
+        },
+        "l4_comp": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/overhangrear.rbp_systemwide_vehpara.l4_comp.value.json"
+          ]
+        },
+        "l4_step": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/overhangrear.rbp_systemwide_vehpara.l4_step.value.json"
+          ]
+        }
+      }
+    },
+    "wheelbase": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_vehpara.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_steering.defaults.value.json"
+          ]
+        },
+        "l2": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/wheelbase.rbp_systemwide_vehpara.l2.value.json",
+            "rbp_configmaster:coding/rbp_systemwide_steering.l2.value.json"
+          ]
+        },
+        "l3": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/wheelbase.rbp_systemwide_vehpara.l3.value.json",
+            "rbp_configmaster:coding/rbp_systemwide_steering.l3.value.json"
+          ]
+        },
+        "l4": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:coding/wheelbase.rbp_systemwide_vehpara.l4.value.json",
+            "rbp_configmaster:coding/rbp_systemwide_steering.l4.value.json"
+          ]
+        }
+      }
+    },
+    "cabin": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_camposchmsl.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_guidance.defaults.value.json"
+          ]
+        }
+      }
+    },
+    "motactitf": {
+      "persistent": false,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_motactitf.defaults.value.json"
+          ]
+        },
+        "sx": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:motactitf/rbp_systemwide_motactitf.sx.value.json"
+          ]
+        },
+        "ax": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:motactitf/rbp_systemwide_motactitf.ax.value.json"
+          ]
+        },
+        "fx": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:motactitf/rbp_systemwide_motactitf.fx.value.json"
+          ]
+        },
+        "traj": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:motactitf/rbp_systemwide_motactitf.traj.value.json"
+          ]
+        }
+      }
+    },
+    "steeringwheelside": {
+      "persistent": false,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_steeringwheelside.defaults.value.json"
+          ]
+        },
+        "left": {
+          "base": "&rbp_configmaster:default"
+        },
+        "right": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_configmaster:steeringwheelside/rbp_systemwide_steeringwheelside.right.value.json"
+          ]
+        }
+      }
+    }
+  }
+}

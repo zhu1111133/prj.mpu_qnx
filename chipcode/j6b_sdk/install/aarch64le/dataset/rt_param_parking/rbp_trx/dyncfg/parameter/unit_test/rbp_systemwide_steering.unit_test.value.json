@@ -1,0 +1,6 @@
+{
+  "frontSteeringAngleLimit": 34.4,
+  "rearSteeringAngleLimit": 1.0,
+  "frontSteeringAngularVelocityLimit": 45.8,
+  "rearSteeringAngularVelocityLimit": 1.0
+}

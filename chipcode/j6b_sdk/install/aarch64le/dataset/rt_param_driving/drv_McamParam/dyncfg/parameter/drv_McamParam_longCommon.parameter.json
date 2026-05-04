@@ -1,0 +1,1766 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_McamParam_longCommon Configuration values",
+  "description": "Configuration values for drv_McamParam_longCommon",
+  "package": "drv_McamParam_longCommon",
+  "required": [
+    "lscMaximumShutdownTime",
+    "lscMinBrakeForceGradientAmplitudePerVehicleMassForActuatorConstraintsNotAllowedWithFadeOut",
+    "lscMinTimeThrExpectedVehicleStop",
+    "lscMinAxThrExpectedVehicleStop",
+    "lscVelocitySsmRelease",
+    "lscVelocitySsmReleaseSafetyBoundary",
+    "lscTimeSsmReleaseSafetyBoundary",
+    "lscFxActualPowertrainDeadzonePerVehicleMass",
+    "lscAxAimShapedJerkInternalAbsoluteLimitationEmergency",
+    "lscAxAimShapedJerkInternalAbsoluteLimitationComfort",
+    "lscAxAimShapedFirstDerivativeK1FactorAfterInitializationComfort",
+    "lscFxActualPowertrainFilteredPT1FilterTimeConstant",
+    "lscFxActualPowertrainAxmAxPhaseCompensationPT1FilterTimeConstant",
+    "lscFxActualPowertrainAxmAsymmetricUpperFilterPT1TimeConstant",
+    "lscFxActualPowertrainAxmAsymmetricLowerFilterPT1TimeConstant",
+    "lscFxActualBrakeFilteredPT1FilterTimeConstant",
+    "lscFxActualBrakeFilterFirstDerivativeForSecondDerivativePT1TimeConstant",
+    "lscFxActualBrakeAxmAxPhaseCompensationPT1FilterTimeConstant",
+    "lscFxActualBrakeAxmAsymmetricUpperFilterPT1TimeConstant",
+    "lscFxActualBrakeAxmAsymmetricLowerFilterPT1TimeConstant",
+    "lscFxActualPowertrainAxmFxCompPT1MinAbsGradientPerVehicleMass",
+    "lscFxActualPowertrainAxmFxCompDeactivationOffsetPerVehicleMass",
+    "lscAxAimShapedAxActOffsetPull",
+    "lscAxAimShapedAxActuatorChangeOffsetPull",
+    "lscAxAimShapedAxActPullMaxPt",
+    "lscAxAimShapedAxActOffsetBeforeActuatorChange",
+    "lscAxAimShapedSecondDerivativeWeightFactor",
+    "lscAxAimShapedSecondDerivativePT1TimeConstant",
+    "lscFxPtMinPT1FilterTimeConstant",
+    "lscFxActualPowertrainAxmFxCompPT1FilterTimeConstant",
+    "lscFxActualPowertrainAxmFxCompPtFxMinPT1SlowFilterTimeConstant",
+    "lscUpperComfortBandDuringActiveUpperComfortBandForControlInBrake",
+    "lscLowerComfortBandDuringActiveUpperComfortBandForControlInBrake",
+    "axmAxCtrlDiffFFPortionGainBrakeComfortTimeConstant",
+    "axmAxCtrlDiffFFPortionGainBrakeEmergencyTimeConstant",
+    "axmAxCtrlDiffFFPortionGainPowertrainComfortTimeConstant",
+    "axmAxCtrlDiffFFPortionGainPowertrainEmergencyTimeConstant",
+    "axmAxCtrlDiffFFPortionPt2TimeConstantBrakeComfortTimeConstant",
+    "axmAxCtrlDiffFFPortionPt2TimeConstantBrakeEmergencyTimeConstant",
+    "axmAxCtrlDiffFFPortionPt2TimeConstantPowertrainComfortTimeConstant",
+    "axmAxCtrlDiffFFPortionPt2TimeConstantPowertrainEmergencyTimeConstant",
+    "axmAxCtrlDiffFFPortionRatioForPt2BrakeComfort",
+    "axmAxCtrlDiffFFPortionRatioForPt2BrakeEmergency",
+    "axmAxCtrlDiffFFPortionRatioForPt2PowertrainComfort",
+    "axmAxCtrlDiffFFPortionRatioForPt2PowertrainEmergency",
+    "axmAxCtrlIntPortionBaseGainBrakeComfortTimeConstant",
+    "axmAxCtrlIntPortionBaseGainBrakeEmergencyTimeConstant",
+    "axmAxCtrlIntPortionBaseGainPowertrainComfortTimeConstant",
+    "axmAxCtrlIntPortionBaseGainPowertrainEmergencyTimeConstant",
+    "axmStaticPropulsionDownhillForcePT1FilterFrequency",
+    "axmAddFxBrakeRequestOnFxPowertrainRequestEnable",
+    "axmEmergencyFxBrakeBuildUpAxDeviation",
+    "axmEmergencyFxBrakeBuildUpFxDeviationPerVehicleMass",
+    "axmActrSelectionEmgyToBrakeAxAimBelowAxActrChangeOffset",
+    "axmControlModeSelectionDelayAxControlEnable",
+    "axmControlModeSelectionDelayAxControlPhaseCompensationPT1FilterTimeConstant",
+    "axmControlModeSelectionDelayAxControlFxThresholdActivationPerVehicleMass",
+    "axmControlModeSelectionDelayAxControlFxThresholdDeactivationPerVehicleMass",
+    "axmControlModeSelectionDelayAxControlMaxTime",
+    "axmAxComfortBandTurnOffThresholdDelayActuatorChangeForControlModeSelection",
+    "axmAxAimTurnOffThresholdDelayActuatorChangeForControlModeSelection",
+    "axmDeltaForceControlFxOffsetMaximumRampOutTime",
+    "axmAntiWindupFxBiasPerVehicleMass",
+    "axmAntiWindupAxDevRelatedCoeffComfort",
+    "axmAntiWindupAxDevRelatedCoeffEmergency",
+    "axmAntiWindupAxAimGradientRelatedCoef",
+    "axmMonotonyOffsetFxGradientPerMass",
+    "axmMonotonyFractionStaticPart",
+    "axmDeltaForceFxRampOutGradientPerMass",
+    "axmFxRampOutGradientPowertrainPerMass",
+    "axmFxRampOutGradientBrakePerMass",
+    "axmFxRampOutTimePowertrain",
+    "axmFxRampOutTimeBrake",
+    "axmGoodDisturbanceDeadZoneDimensionFxGradientPerMass",
+    "axmDisturbanceByStaticPropulsionFactor",
+    "axmGoodDisturbanceWithoutMonotonyChangeFactor",
+    "axmGoodDisturbanceWithMonotonyChangeFactor",
+    "axmBadDisturbanceDeadZoneDimensionFxGradientPerMass",
+    "axmBadDisturbanceFactor",
+    "axmDisturbanceForceMaxGradientPerVehicleMass",
+    "axmComfortBandDeactivationForChangingPtFxMinTimeHorizon",
+    "axmAxCtrlPropPortionAxDevDeadzone",
+    "axmAxCtrlIntPortionAxDevDeadzone",
+    "axmAxCtrlFFPortionBaseGainBrakeComfort",
+    "axmAxCtrlFFPortionBaseGainBrakeEmergency",
+    "axmAxCtrlFFPortionBaseGainPowertrainComfort",
+    "axmAxCtrlFFPortionBaseGainPowertrainEmergency",
+    "axmAxCtrlPropPortionBaseGainBrakeComfort",
+    "axmAxCtrlPropPortionBaseGainBrakeEmergency",
+    "axmAxCtrlPropPortionBaseGainPowertrainComfort",
+    "axmAxCtrlPropPortionBaseGainPowertrainEmergency",
+    "axmAxCtrlRebalancePropPortionMaxFractionOfIntegratedDynLoss",
+    "axmAxCtrlPropDynLossIntegratedDecreaseTimeConstant",
+    "axmAxCtrlFxPerMassPropDynLossIntegratedAbsLimit",
+    "axmTargetIsFxPowertrainRequestSetWhenInactive",
+    "axmStaticPropulsionEnable",
+    "axmStaticPropulsionSlowestExpectedPowertrainRampUpFxGradientPerMass",
+    "axmStaticPropulsionFxRequestBuildUpGradientPerMass",
+    "axmStaticPropulsionDownhillForceCompensationFactor",
+    "axmStaticPropulsionFxSafetyLimitPerMass",
+    "axmStaticPropulsionDownhillForceDeadzonePerMass",
+    "axmStaticPropulsionAxSlopeActivationThreshold",
+    "axmStaticPropulsionShutdownFxGradientPerMass",
+    "ssmAxRoadSlopeLimit",
+    "ssmFxPowertrainActualMaxUpperDeviationPerVehicleMass",
+    "ssmDriveOffFxBrakeBufferUphillRoadSlopeOffset",
+    "ssmDriveOffFxBrakeBufferUphillEstimatedVehicleMassCoeffOffset",
+    "ssmDriveOffAxAimThreshold",
+    "ssmDriveOffToHoldAxAimThreshold",
+    "ssmHoldfxBrakeGradientShapedStartUpperLimitPerVehicleMass",
+    "ssmHoldFxBrakeFadeInVehicleMassCurbGrossRatio",
+    "ssmHoldAxRoadSlopeOffsetBufferHighConfidence",
+    "ssmHoldAxRoadSlopeOffsetBufferLowConfidence",
+    "ssmHoldFxBrakeFadeInBufferFxPerVehicleMassGross",
+    "ssmHoldFxBrakeFadeInPowertrainFxActualBufferCoefficient",
+    "ssmHoldFxBrakeFadeInPowertrainCreepFxPerVehicleMass",
+    "ssmHoldFxBrakeRequiredUpperLimit",
+    "ssmHoldTimeToReachFxBrakeRequired",
+    "ssmHoldFxBrakeSecondDerivativeShapedEndCoefficient",
+    "ssmHoldFxBrakeGradientUntilVehStopPerVehicleMass",
+    "ssmHoldTimeToBuildupFxBrakeBuffer",
+    "ssmHoldFxBrakeFadeInLowSpeedFxBrakeOffsetPerVehicleMass",
+    "ssmHoldFxBrakeFadeInBypassByFxBrakeActuatedLowerBandPerVehicleMassGross",
+    "ssmHoldFxBrakeFadeInBypassByCoefficientOfDriverBrakingMoreThanFxBrakeRequired",
+    "ssmHoldFxBrakeActiveWaitTimeMinimumAcceleration",
+    "ssmHoldFxBrakeActiveTransitionToWorkingPointLowPassTimeConstant",
+    "ssmDriveOffFxBrakeLowPassFilterTimeConstantStandard",
+    "ssmDriveOffFxBrakeLowPassFilterTimeConstantFast",
+    "ssmDriveOffPowertrainTransitionToWorkingPointLowPassRapidTimeConstant",
+    "ssmDriveOffPowertrainTransitionToWorkingPointLowPassFastTimeConstant",
+    "ssmDriveOffPowertrainTransitionToWorkingPointLowPassStandardTimeConstant",
+    "ssmDriveOffLimiterLowPassRapidPerTimeConstant",
+    "ssmSecureFxBrakeTransitionToWorkingPointLowPassTimeConstant",
+    "ssmHoldFxTimeConstantPowertrainActivePhase",
+    "ssmHoldFxBrakeActiveWaitTimeOffsetForStandstillDetection",
+    "ssmHoldFxBrakeActiveWaitTimerMaximumThresholdForStandstillDetection",
+    "ssmHoldFxBrakeActiveStandstillTimerMaximumThreshold",
+    "ssmHoldFxBrakeActiveDeltaVelocityToDetectVelocityIncrease",
+    "ssmHoldFxBrakeActiveFxBrakeRequestTooHighThresholdOffsetPerVehicleMass",
+    "ssmHoldFxBrakeActiveMinimumGradientForReductionPerVehicleMass",
+    "ssmHoldFxBrakeActivePowertrainCreepForceToCompensatePerVehicleMass",
+    "ssmHoldFxBrakeActiveOffsetForceToCompensateForSensorAndActuatorUncertaintiesPerVehicleMass",
+    "ssmHoldFxBrakeActiveStopVehicleRollingOffsetPerVehicleMass",
+    "ssmHoldFxBrakeStopVehicleRollingGradientForBrakeForceBuildUpPerVehicleMass",
+    "ssmHoldFxBrakeStopVehicleRollingBrakeForceBuildUpAboveMaximumThresholdEnable",
+    "ssmDriveOffFxBrakeGradientMinimalAmplitudePerVehicleMass",
+    "ssmDriveOffFxGravityOffsetOptimizedEnforcedFxGradientPerVehicleMass",
+    "ssmDriveOffFxPowertrainActiveNoBrakeActuationTimerThreshold",
+    "ssmDriveOffFxPowertrainAllowedDeviationPerVehicleMass",
+    "ssmDriveOffFxPowertrainProportionalAllowedDeviation",
+    "ssmDriveOffFxPowertrainIncrementAxAimMaximum",
+    "ssmDriveOffFxPowertrainIncrementAxAimProportionalGain",
+    "ssmDriveOffFxGradientPowertrainFadeOutPerVehicleMass",
+    "ssmDriveOffFxGradientPowertrainInterruptedPerVehicleMass",
+    "ssmDriveOffFxGradientPowertrainMinimumActivePhasePerVehicleMass",
+    "ssmDriveOffLimiterMinimumForceGradientPerVehicleMass",
+    "ssmSecureFxBrakeStoppingThresholdToHoldFxPerVehicleMass",
+    "ssmSecureFxBrakeStoppingVehicleStopFxPerVehicleMass",
+    "ssmSecureFxBrakeStoppingVehicleStopFxGradientPerVehicleMass",
+    "ssmSecureFxBrakeMinimumGradientForReductionPerVehicleMass",
+    "ssmSecureFxBrakeStopVehicleRollFxBuildupToHoldDuration",
+    "ssmSecureFxGradientPowertrainFadeOutPerVehicleMass",
+    "ssmHoldFxPowertrainBufferPerVehicleMass",
+    "ssmHoldFxGradientPowertrainFadeOutPerVehicleMass",
+    "ssmHoldFxMinimumGradientPowertrainActivePhasePerVehicleMass",
+    "ssmHoldFxPowertrainFxBrakeFadeInDurationMax",
+    "sdmMinBrakeForceGradientAmplitudePerVehicleMassForShutdownFast",
+    "sdmTimeForBrakeShutdownFast",
+    "sdmMinBrakeForceGradientAmplitudePerVehicleMassForShutdownSoft",
+    "sdmTimeForBrakeShutdownSoft",
+    "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForTargetShutdownFast",
+    "sdmTimeForPowertrainForceTargetShutdownFast",
+    "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForTargetShutdownSoft",
+    "sdmTimeForPowertrainForceTargetShutdownSoft",
+    "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForLimitShutdownFast",
+    "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForLimitShutdownSoft",
+    "sdmTimeForBrakeForceShutdownStandstillVehicleStartRoll",
+    "sdmTimeForBrakeForceShutdownStandstillPassive",
+    "axmAntiWindupScalingFactorDuringDecStabIntervention",
+    "axmMaxTimeExternalBrakeControlRampout",
+    "axmAxCtrlPropPortionScalingByAxDev_axis_x",
+    "axmAxCtrlPropPortionScalingByAxDev_axis_y",
+    "axmAxCtrlIntPortionScalingByAxDevBrakeComfort_axis_x",
+    "axmAxCtrlIntPortionScalingByAxDevBrakeComfort_axis_y",
+    "axmAxCtrlIntPortionScalingByAxDevBrakeEmergency_axis_x",
+    "axmAxCtrlIntPortionScalingByAxDevBrakeEmergency_axis_y",
+    "axmAxCtrlIntPortionScalingByAxDevPowertrain_axis_x",
+    "axmAxCtrlIntPortionScalingByAxDevPowertrain_axis_y",
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeComfort_axis_x",
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeComfort_axis_y",
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeEmergency_axis_x",
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeEmergency_axis_y",
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeComfort_axis_x",
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeComfort_axis_y",
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeEmergency_axis_x",
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeEmergency_axis_y",
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivPowertrain_axis_x",
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivPowertrain_axis_y",
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingPowertrain_axis_x",
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingPowertrain_axis_y",
+    "ssmHoldFxBrakeActiveFxBrakeTargetTooHighThresholdReductionDelayTimerMaximum_axis_x",
+    "ssmHoldFxBrakeActiveFxBrakeTargetTooHighThresholdReductionDelayTimerMaximum_axis_y",
+    "ssmHoldFxBrakeStopVehicleRollingExtendedFxBrakeGradientPerVehicleMass_axis_x",
+    "ssmHoldFxBrakeStopVehicleRollingExtendedFxBrakeGradientPerVehicleMass_axis_y",
+    "ssmDriveOffFxBrakeEnforceMovementOffset_axis_x",
+    "ssmDriveOffFxBrakeEnforceMovementOffset_axis_y",
+    "ssmDriveOffFxBrakeGradientUpperBoundPerVehicleMass_axis_x",
+    "ssmDriveOffFxBrakeGradientUpperBoundPerVehicleMass_axis_y",
+    "ssmDriveOffFxBrakeWrongVehicleMovingDirectionGradientCoefficient_axis_x",
+    "ssmDriveOffFxBrakeWrongVehicleMovingDirectionGradientCoefficient_axis_y",
+    "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeControlledAcceleration_axis_x",
+    "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeControlledAcceleration_axis_y",
+    "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeAvoidRollback_axis_x",
+    "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeAvoidRollback_axis_y",
+    "ssmDriveOffFxPowertrainIncrementBasedOnMassDeviationProportionalGain_axis_x",
+    "ssmDriveOffFxPowertrainIncrementBasedOnMassDeviationProportionalGain_axis_y",
+    "ssmDriveOffFxPowertrainWrongVehicleMovingDirectionBasedOnMassDeviationProportionalGain_axis_x",
+    "ssmDriveOffFxPowertrainWrongVehicleMovingDirectionBasedOnMassDeviationProportionalGain_axis_y",
+    "ssmDriveOffLimiterFxBrakeAndPowertrainEnforceMovementOffsetBasedOnMassDeviationProportionalGain_axis_x",
+    "ssmDriveOffLimiterFxBrakeAndPowertrainEnforceMovementOffsetBasedOnMassDeviationProportionalGain_axis_y",
+    "ssmSecureFxBrakeVehicleStopFxGradientPerVehicleMassBasedOnTimer_axis_x",
+    "ssmSecureFxBrakeVehicleStopFxGradientPerVehicleMassBasedOnTimer_axis_y"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "lscMaximumShutdownTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Maximum shutdown time within which the actuators force should be ramp to neutral force unit: milli_second @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "lscMinBrakeForceGradientAmplitudePerVehicleMassForActuatorConstraintsNotAllowedWithFadeOut": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "description": "Minimum powertrain force gradient when the actuatorConstraint is set to notAllowedWithFadeOut (e.g. due to driver interaction). unit: newton_per_kilo_gram_second @Min( 1.0 ) @Max( 500.0 ) @Class(A)"
+    },
+    "lscMinTimeThrExpectedVehicleStop": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "time threshold for the expected vehicle stop logic to switch to Ssm unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscMinAxThrExpectedVehicleStop": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": -0.01,
+      "description": "acceleration threshold for the expected vehicle stop logic to switch to Ssm unit: metre_per_square_second @Min( -1.0 ) @Max( -0.01 ) @Class(A)"
+    },
+    "lscVelocitySsmRelease": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Release of Ssm below this velocity threshold unit: metre_per_second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "lscVelocitySsmReleaseSafetyBoundary": {
+      "type": "number",
+      "minimum": 2.778,
+      "maximum": 2.778,
+      "description": "Release of Ssm if velocity is below this velocity threshold for timeSsmReleaseSafetyBoundary unit: metre_per_second @Min( 2.778 ) @Max( 2.778 ) @Class(C)"
+    },
+    "lscTimeSsmReleaseSafetyBoundary": {
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 200,
+      "description": "Release of Ssm if vehicle velocity is below velocity threshold velocitySsmReleaseSafetyBoundary for this time unit: milli_second @Min( 200 ) @Max( 200 ) @Class(C)"
+    },
+    "lscFxActualPowertrainDeadzonePerVehicleMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Deadzone of PowertrainFxActual (normalized by vehicle dry mass). The filtered FxActualPowertrain signal is determined by a deadzone and a PT1 filter. The deadzone is defined via this parameter (normalized by vehicle dry mass). The filtered FxActualPowertrain signal is used to determine e.g. the derivative of the actual force, which is then used e.g. for disturbance compensation inside AXM during brake control. This deadzone therefore makes sure that the derivative can be calculated correctly without having unnecessary noise. A larger deadzone will result in less powertrain force to be compensated and smaller derivative values. But it also results in a less noisy brake force request when the derivation is used for disturbance compensation. Choose the deadzone such that it just filters away the expected noise but not much more than that to achieve maximum performance during brake control. unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscAxAimShapedJerkInternalAbsoluteLimitationEmergency": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "description": "This is the internal limitation value for the jerk during emergency mode to calculate axAimShaped (absolute value). unit: metre_per_cubic_second @Min( 1.0 ) @Max( 500.0 ) @Class(A)"
+    },
+    "lscAxAimShapedJerkInternalAbsoluteLimitationComfort": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 200.0,
+      "description": "This is the internal limitation value for the jerk during comfort mode to calculate axAimShaped (absolute value). unit: metre_per_cubic_second @Min( 0.5 ) @Max( 200.0 ) @Class(A)"
+    },
+    "lscAxAimShapedFirstDerivativeK1FactorAfterInitializationComfort": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "This is the factor to set the axAimShaped first derivation K1 value after initialization of axm in comfort mode so that the second derivative can be calculated. unit: scalar @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscFxActualPowertrainFilteredPT1FilterTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "PT1 filter time constant for the filtering of the FxActualPowertrain signal. This signal is later used to determine the first and second derivative of the FxActual signal. unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscFxActualPowertrainAxmAxPhaseCompensationPT1FilterTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "PT1 filter time constant for the AXM specific FxActualPowertrain signal to align the phase of FxActual with the phase of the AxRef signal. unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscFxActualPowertrainAxmAsymmetricUpperFilterPT1TimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "PT1 time constant to filter the FxActual powertrain asymmetrically to an upper bound. This means that the signal is PT1 filtered as long as the signal is above the actual (filtered) FxActual force. When the force is below the (filtered) FxActual force, then no PT1 filter is applied. unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscFxActualPowertrainAxmAsymmetricLowerFilterPT1TimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "PT1 time constant to filter the FxActual powertrain asymmetrically to a lower bound. This means that the signal is PT1 filtered as long as the signal is below the actual (filtered) FxActual force. When the force is above the (filtered) FxActual force, then no PT1 filter is applied. unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscFxActualBrakeFilteredPT1FilterTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "PT1 filter time constant for the filtering of the FxActualBrake signal. This signal is later used to determine the first and second derivative of the FxActual signal. unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscFxActualBrakeFilterFirstDerivativeForSecondDerivativePT1TimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "PT1 time constant to filter the first derivative of the FxActual signal as preparation for the determination of the second derivative of the FxActual signal. unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscFxActualBrakeAxmAxPhaseCompensationPT1FilterTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Get the PT1 filter time constant for the AXM specific FxActualBrake signal to align the phase of FxActual with the phase of the AxRef signal unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscFxActualBrakeAxmAsymmetricUpperFilterPT1TimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "PT1 time constant to filter the FxActual brake asymmetrically to an upper bound. This means that the signal is PT1 filtered as long as the signal is above the actual (filtered) FxActual force. When the force is below the (filtered) FxActual force, then no PT1 filter is applied. unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscFxActualBrakeAxmAsymmetricLowerFilterPT1TimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "PT1 time constant to filter the FxActual brake asymmetrically to a lower bound. This means that the signal is PT1 filtered as long as the signal is below the actual (filtered) FxActual force. When the force is above the (filtered) FxActual force, then no PT1 filter is applied. unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscFxActualPowertrainAxmFxCompPT1MinAbsGradientPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 100.0,
+      "description": "For the Axm powertrain compensation during brake ax control, a powertrain disturbance force signal is needed. Any powertrain force not resulting from the ax control is a disturbance which can be considered by the brake control. To estimate the disturbance signal, first a fx target realized is estimated by considering PtFxMin, PtFxTar and PtFxLim such that the powertrain part of the ax control is not considered. The estimated fx target realized is then filtered with a PT1 filter and gradient limitation. The purpose of the PT1 filter is to estimate the dynamics of the powertrain, the purpose of the gradient is to distribute the effect of the signal over time. This parameter here defines the maximum absolute gradient. unit: newton_per_kilo_gram_second @Min( 0.2 ) @Max( 100.0 ) @Class(A)"
+    },
+    "lscFxActualPowertrainAxmFxCompDeactivationOffsetPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "For PtComp during brake, the FxComp signal is only used if PtFxAct is between PtFxMin and PtFxMinSlowFiltered. To prevent toggling, the deactivation only happens if PtFxAct is outside of that band with an offset. The offset is defined here. unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "lscAxAimShapedAxActOffsetPull": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Offset on AxAct that is used to follow AxAct with the AxAimShaping during driver override. unit: metre_per_square_second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "lscAxAimShapedAxActuatorChangeOffsetPull": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Offset on AxActuatorChange that is used to follow AxActuatorChange with the AxAimShaping during driver override. unit: metre_per_square_second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "lscAxAimShapedAxActPullMaxPt": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "description": "This is the maximum value that AxAct will be followed to with the AxAimShaping if the driver overrides via powertrain. unit: metre_per_square_second @Min( -10.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "lscAxAimShapedAxActOffsetBeforeActuatorChange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "AxAct plus or minus this absolute offset is used to set axAimShaping before an actuator change with diverged axAct and axAimShaped. unit: metre_per_square_second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "lscAxAimShapedSecondDerivativeWeightFactor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Weight factor for the second derivative calculation of the AxAimShaped signal. The weight factor can be continuously between 0 an 1, where 0 means that that K2 value of the first derivative is used for the derivative calculation and a weight factor of 1 means that the K1 value of the first derivative is used for the calculation. unit: scalar @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscAxAimShapedSecondDerivativePT1TimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Time constant to PT1 filter the second derivative of the AxAimShaped signal. This is also used for the PT2 filtering of the second derivative of the AxAimShaped signal, where the first PT1 filtered signal is simply filtered again with the same filter. unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscFxPtMinPT1FilterTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "lscFxActualPowertrainAxmFxCompPT1FilterTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "lscFxActualPowertrainAxmFxCompPtFxMinPT1SlowFilterTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "lscUpperComfortBandDuringActiveUpperComfortBandForControlInBrake": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "A calibratable parameter which returns the upper comfort band for the case that axAimShaping is set to the external upper comfort band (isUpperComfortBandForControlInBrakeActive) unit: metre_per_square_second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "lscLowerComfortBandDuringActiveUpperComfortBandForControlInBrake": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "A calibratable parameter which returns the lower comfort band for the case that axAimShaping is set to the external upper comfort band (isUpperComfortBandForControlInBrakeActive) unit: metre_per_square_second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionGainBrakeComfortTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionGainBrakeEmergencyTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionGainPowertrainComfortTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionGainPowertrainEmergencyTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionPt2TimeConstantBrakeComfortTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionPt2TimeConstantBrakeEmergencyTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionPt2TimeConstantPowertrainComfortTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionPt2TimeConstantPowertrainEmergencyTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionRatioForPt2BrakeComfort": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Ratio to calculate Differential FeedForward Pt2 portion for Brake Comfort unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionRatioForPt2BrakeEmergency": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Ratio to calculate Differential FeedForward Pt2 portion for Brake Emergency unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionRatioForPt2PowertrainComfort": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Ratio to calculate Differential FeedForward Pt2 portion for Powertrain Comfort unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlDiffFFPortionRatioForPt2PowertrainEmergency": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Ratio to calculate Differential FeedForward Pt2 portion for Powertrain Emergency unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionBaseGainBrakeComfortTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionBaseGainBrakeEmergencyTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionBaseGainPowertrainComfortTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionBaseGainPowertrainEmergencyTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmStaticPropulsionDownhillForcePT1FilterFrequency": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "description": "Frequency unit: hertz @Min( 0.1 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAddFxBrakeRequestOnFxPowertrainRequestEnable": {
+      "type": "boolean",
+      "description": "For the powertrain actuation it may be useful to know about the brake request actuation, e.g. to decide on switching to a lower gear. The parameter here enables requesting to the powertrain values below fxPtMin. These values below fxPtMin shall not be actuated by the powertrain. unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "axmEmergencyFxBrakeBuildUpAxDeviation": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 0.0,
+      "description": "To enable emergency Fx brake build up, axDeviation raw must be below this threshold. unit: metre_per_square_second @Min( -20.0 ) @Max( 0.0 ) @Class(A)"
+    },
+    "axmEmergencyFxBrakeBuildUpFxDeviationPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "To initialize Fx to the driver brake request during active emergency Fx brake build up, the last Fx brake request minus the driver brake request per mass must be higher than this threshold. unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmActrSelectionEmgyToBrakeAxAimBelowAxActrChangeOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "One condition to directly jump from powertrain to brake during an emergency is: AxTar < (AxActuatorChange - ThisParameterHere). unit: metre_per_square_second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "axmControlModeSelectionDelayAxControlEnable": {
+      "type": "boolean",
+      "description": "In the control mode selection of Axm, the AxControl mode is delayed for a certain time after its start, if the actual force of the selected actuator does not match the requested force at all. This corresponds to the old 'AfterSuspend' logic. Its purpose is to avoid a large wind up of the integral part of AxControl if AxControl gets active in a very dynamic situation, for example after driver throttle release. During the time where AxControl is suspended, DeltaForceControl is active. The parameter here enables the logic. unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "axmControlModeSelectionDelayAxControlPhaseCompensationPT1FilterTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Additional PT1 filter time constant for the filtering of the AxmActuatorRequest for phase compensation compared to FxActual. unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmControlModeSelectionDelayAxControlFxThresholdActivationPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "In the control mode selection of Axm, the AxControl mode is delayed for a certain time after its start, if the actual force of the selected actuator does not match the requested force at all. This corresponds to the old 'AfterSuspend' logic. Its purpose is to avoid a large wind up of the integral part of AxControl if AxControl gets active in a very dynamic situation, for example after driver throttle release. During the time where AxControl is suspended, DeltaForceControl is active. The parameter here defines the delta between actual and requested actuator force, normalized by vehicle mass. If the delta is larger than this parameter, then the situation is considered to be too dynamic for the integral part of AxControl, leading to the activation of DeltaForceControl. unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmControlModeSelectionDelayAxControlFxThresholdDeactivationPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "The parameter here defines the delta between actual and requested actuator force, normalized by vehicle mass. If the delta is smaller than this parameter, then the situation is considered to be not dynamic anymore, leading to the deactivation of DeltaForceControl. unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmControlModeSelectionDelayAxControlMaxTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Maximum time of AxControl delay. If AxControl is desired for a longer period than this parameter, then AxControl is chosen even if the situation is still considered to be too dynamic for AxControl. unit: second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "axmAxComfortBandTurnOffThresholdDelayActuatorChangeForControlModeSelection": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "A calibratable parameter which returns the threshold for the comfort band to deactivate the actuator delay in the control mode selection. unit: metre_per_square_second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxAimTurnOffThresholdDelayActuatorChangeForControlModeSelection": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "A calibratable parameter which returns the threshold for the ax aim condition to deactivate the actuator delay in the control mode selection. unit: metre_per_square_second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmDeltaForceControlFxOffsetMaximumRampOutTime": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "description": "Delta Force Control maximum ramp out time, Delta force control maximum Ramp Time for ramping out the initial delta force during delta force control. unit: second @Min( 0.1 ) @Max( 5.0 ) @Class(A)"
+    },
+    "axmAntiWindupFxBiasPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Offset force per mass that allow controller to consider small disturbance (controller shall react for this small change in force). unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmAntiWindupAxDevRelatedCoeffComfort": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 5.0,
+      "description": "anti wind up offset based on ax deviation for comfort unit: scalar @Min( 1.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "axmAntiWindupAxDevRelatedCoeffEmergency": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 5.0,
+      "description": "anti wind up offset based on ax deviation for comfort unit: scalar @Min( 1.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "axmAntiWindupAxAimGradientRelatedCoef": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "anti wind up offset based on ax aim shaped gradient unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmMonotonyOffsetFxGradientPerMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Extended monotony criteria: Offset for recognition of static parts. unit: newton_per_kilo_gram_second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmMonotonyFractionStaticPart": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Fraction of static dFx parts for extended monotony criteria, positive dFx. unit: scalar @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmDeltaForceFxRampOutGradientPerMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "description": "Fx ramp out gradient during delta force ramp out (formerly smoother) normal speed used to ramp out fx during transition into delta force control in normal situation. unit: newton_per_kilo_gram_second @Min( 0.0 ) @Max( 20.0 ) @Class(A)"
+    },
+    "axmFxRampOutGradientPowertrainPerMass": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "description": "Minimal fx ramp out gradient when actuatorConstraint powertrain is notAllowedWithFadeOut (e.g. when Mcam is not prioritized in the loop). unit: newton_per_kilo_gram_second @Min( 1.0 ) @Max( 500.0 ) @Class(A)"
+    },
+    "axmFxRampOutGradientBrakePerMass": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "description": "Minimal fx ramp out gradient when actuatorConstraint brake is notAllowedWithFadeOut (e.g. when Mcam is not prioritized in the loop). unit: newton_per_kilo_gram_second @Min( 1.0 ) @Max( 500.0 ) @Class(A)"
+    },
+    "axmFxRampOutTimePowertrain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "Max time for ramp out when actuatorConstraint powertrain is notAllowedWithFadeOut (e.g. when Mcam is not prioritized in the loop). unit: second @Min( 0.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "axmFxRampOutTimeBrake": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "Max time for ramp out when actuatorConstraint brake is notAllowedWithFadeOut (e.g. when Mcam is not prioritized in the loop). unit: second @Min( 0.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "axmGoodDisturbanceDeadZoneDimensionFxGradientPerMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Fx gradient per mass dead zone dimension for good disturbance compensation with monotony change. unit: newton_per_kilo_gram_second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmDisturbanceByStaticPropulsionFactor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Factor for disturbance compensation during StaticPropulsion. 1.0 for full compensation, 0.0 for no compensation unit: scalar @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmGoodDisturbanceWithoutMonotonyChangeFactor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Factor for good disturbance compensation without monotony change. 1.0 for full compensation, 0.0 for no compensation unit: scalar @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmGoodDisturbanceWithMonotonyChangeFactor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Factor for good disturbance compensation with monotony change. 1.0 for full compensation, 0.0 for no compensation unit: scalar @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmBadDisturbanceDeadZoneDimensionFxGradientPerMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Fx gradient per mass dead zone dimension for bad disturbance compensation. unit: newton_per_kilo_gram_second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmBadDisturbanceFactor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Factor for bad disturbance compensation. 1.0 for full compensation, 0.0 for no compensation unit: scalar @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmDisturbanceForceMaxGradientPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Max gradient of the disturbance force. unit: newton_per_kilo_gram_second @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmComfortBandDeactivationForChangingPtFxMinTimeHorizon": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Time horizon for deactivating comfort band due to changing PtFxMin. unit: second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "axmAxCtrlPropPortionAxDevDeadzone": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 14.0,
+      "description": "Ax deviation Deadzone dimension for Proportional portion. unit: metre_per_square_second @Min( 0.0 ) @Max( 14.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionAxDevDeadzone": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 14.0,
+      "description": "Ax deviation Deadzone dimension for Integral portion. unit: metre_per_square_second @Min( 0.0 ) @Max( 14.0 ) @Class(A)"
+    },
+    "axmAxCtrlFFPortionBaseGainBrakeComfort": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Controller gain to calculate Feedforward portion for Brake Comfort. unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlFFPortionBaseGainBrakeEmergency": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Controller gain to calculate Feedforward portion for Brake Emergency. unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlFFPortionBaseGainPowertrainComfort": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Controller gain to calculate Feedforward portion for Powertrain Comfort. unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlFFPortionBaseGainPowertrainEmergency": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Controller gain to calculate Feedforward portion for Powertrain Emergency. unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlPropPortionBaseGainBrakeComfort": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Base controller gain to calculate Proportional portion for Brake Comfort. unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlPropPortionBaseGainBrakeEmergency": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Base controller gain to calculate Proportional portion for Brake Emergency. unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlPropPortionBaseGainPowertrainComfort": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Base controller gain to calculate Proportional portion for Powertrain Comfort. unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlPropPortionBaseGainPowertrainEmergency": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "Base controller gain to calculate Proportional portion for Powertrain Emergency. unit: scalar @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlRebalancePropPortionMaxFractionOfIntegratedDynLoss": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "maximum fraction of stored proportional dynamics loss within DynLoss Integral which may be used for proportional damping compensation. 0.0: no rebalancing; 1.0: DynLoss Integral is completely used till zero, then prop gradient will jump to its raw value. unit: scalar @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmAxCtrlPropDynLossIntegratedDecreaseTimeConstant": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 60.0,
+      "description": "decrease time constant for proportional dynamics loss integral unit: second @Min( 0.01 ) @Max( 60.0 ) @Class(A)"
+    },
+    "axmAxCtrlFxPerMassPropDynLossIntegratedAbsLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "absolute value for symmetrical min / max limit of proportional dynamics loss integral unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmTargetIsFxPowertrainRequestSetWhenInactive": {
+      "type": "boolean",
+      "description": "Set active Powertrain request during brake actuator control unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "axmStaticPropulsionEnable": {
+      "type": "boolean",
+      "description": "Enable static propulsion. The static propulsion functionality requests the powertrain when coming to a standstill on uphill slopes shortly before reaching standstill. This ensures that the standstill management can prevent the rollback of the vehicle. This parameter should be typically turned on, since otherwise the brakes do need to be ramped up really fast shortly before standstill to make sure that the vehicle does not roll back. unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "axmStaticPropulsionSlowestExpectedPowertrainRampUpFxGradientPerMass": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 7.0,
+      "description": "Slowest expected powertrain ramp up Fx gradient per mass for static propulsion. This assumption is used in the static propulsion logic such that the powertrain is requested early enough such that a ramping up to the downhill force (highest possible amplitude) before standstill is reached. unit: newton_per_kilo_gram_second @Min( 0.1 ) @Max( 7.0 ) @Class(A)"
+    },
+    "axmStaticPropulsionFxRequestBuildUpGradientPerMass": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 10.0,
+      "description": "Fx request build up gradient per mass for static propulsion. This parameter must be higher or equal to the axmStaticPropulsionSlowestExpectedPowertrainRampUpFxGradientPerVehicleMass parameter, otherwise the powertrain request would be built up too slowly. Typically, a value 50% larger than axmStaticPropulsionSlowestExpectedPowertrainRampUpFxGradientPerVehicleMass is a good first approach. the axmStaticPropulsionSlowestExpectedPowertrainRampUpFxGradientPerMass parameter should be calibrated, then this one should be set to 150% of that value. Only adapt this parameter to a different value if really needed. unit: newton_per_kilo_gram_second @Min( 0.2 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmStaticPropulsionDownhillForceCompensationFactor": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "description": "Downhill force compensation factor for static propulsion. This parameter defines two features of the static propulsion logic: it ramps up the powertrain request to the downhill force multiplied by this factor and increases it further until either the brake request reaches the same value or the powertrain request meets the total downhill force, effectively determining the tension between the powertrain and brake; a starting point of 0.5 is often recommended, as it allows both systems to compensate equally for half the downhill force, but a smaller value may be chosen if less tension is needed, ensuring the vehicle can still hold on steep hills without rolling back, even when target acceleration approaches slope acceleration. unit: scalar @Min( 0.1 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmStaticPropulsionFxSafetyLimitPerMass": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 5.0,
+      "description": "Fx safety limit per mass for static propulsion. For static propulsion. This is the safety limit, that means static propulsion will never request any powertrain force larger than this value. This parameter is normalized by the vehicle mass. unit: newton_per_kilo_gram @Min( 2.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "axmStaticPropulsionDownhillForceDeadzonePerMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Downhill force deadzone per mass for static propulsion. For static propulsion, this parameter defines the deadzone in which the input signal (the raw downhill force calculation based on axSlope) can vary without updating the calculated downhill, preventing unnecessary adaptations of the powertrain force during static propulsion by allowing the powertrain force request to remain at half or the full downhill force in certain situations. unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmStaticPropulsionAxSlopeActivationThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Ax slope activation threshold for static propulsion. For static propulsion. One activation criterion is that the road slope is large enough. This parameter defines the activation threshold for the road slope criterion. unit: metre_per_square_second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "axmStaticPropulsionShutdownFxGradientPerMass": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "description": "Shutdown Fx gradient per mass for static propulsion. This defines the ramp out force gradient of the powertrain request, normalized by vehicle mass, when static propulsion is turned off. unit: newton_per_kilo_gram_second @Min( 0.1 ) @Max( 100.0 ) @Class(A)"
+    },
+    "ssmAxRoadSlopeLimit": {
+      "type": "number",
+      "minimum": 2.38,
+      "maximum": 4.39,
+      "description": "Ax road slope limit for Ssm. SSM: maximal ax road slope amplitude that will be taken into account in SSM - 40% slope <-> 3.64m/s2 unit: metre_per_square_second @Min( 2.38 ) @Max( 4.39 ) @Class(A)"
+    },
+    "ssmFxPowertrainActualMaxUpperDeviationPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Fx powertrain actual max upper deviation per vehicle mass for Ssm. SSM defines the maximal upper deviation allowed in the optimized fx powertrain actual monotony logic, where a decrease in fxPowertrainActual will not be followed until the parameter deviation is reached, with a value of 0 indicating that the monotony logic is turned off. unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeBufferUphillRoadSlopeOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "description": "Fx brake buffer uphill road slope offset for Ssm drive off. Ax road slope buffer considered in drive off uphill scenario to reduce rollback risk unit: metre_per_square_second @Min( 0.0 ) @Max( 0.5 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeBufferUphillEstimatedVehicleMassCoeffOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.3,
+      "description": "Fx brake buffer uphill estimated vehicle mass coefficient offset for Ssm drive off. Estimated vehicle mass coefficient buffer considered in drive off uphill scenario to reduce rollback risk unit: scalar @Min( 0.0 ) @Max( 0.3 ) @Class(A)"
+    },
+    "ssmDriveOffAxAimThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "description": "Ax aim threshold for Ssm drive off. unit: metre_per_square_second @Min( 0.0 ) @Max( 0.5 ) @Class(A)"
+    },
+    "ssmDriveOffToHoldAxAimThreshold": {
+      "type": "number",
+      "minimum": -0.2,
+      "maximum": 0.0,
+      "description": "Ax aim threshold for Ssm drive off to hold. AxAim threshold leading to switch into hold mode, once drive off was active unit: metre_per_square_second @Min( -0.2 ) @Max( 0.0 ) @Class(A)"
+    },
+    "ssmHoldfxBrakeGradientShapedStartUpperLimitPerVehicleMass": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "description": "Brake gradient shaped start upper limit per vehicle mass for Ssm hold. unit: newton_per_kilo_gram_second @Min( -5.0 ) @Max( 0.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeFadeInVehicleMassCurbGrossRatio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Brake fade-in vehicle mass curb gross ratio for Ssm hold. value 1.0 consider vehicle mass gross, value 0.0 consider vehicle mass curb. value 0.5 is mean of dry and gross mass unit: scalar @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmHoldAxRoadSlopeOffsetBufferHighConfidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.98,
+      "description": "Ax road slope offset buffer high confidence for Ssm hold. offset buffer for high confidence, AxRoadSlope offset buffer if vehicle is in standstill. Max. 10% slope offset (10% = 0.98 m/s2) unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 0.98 ) @Class(A)"
+    },
+    "ssmHoldAxRoadSlopeOffsetBufferLowConfidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.98,
+      "description": "Ax road slope offset buffer low confidence for Ssm hold. offset buffer for low confidence, AxRoadSlope offset buffer if vehicle is not in standstill. Max. 10% slope offset (10% = 0.98 m/s2) unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 0.98 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeFadeInBufferFxPerVehicleMassGross": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3.0,
+      "description": "Brake fade-in buffer Fx per vehicle mass gross for Ssm hold. Value to specify a Fx brake required buffer per vehicle mass gross to compensate sensor and actuator uncertainties unit: newton_per_kilo_gram @Min( 0.5 ) @Max( 3.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeFadeInPowertrainFxActualBufferCoefficient": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.5,
+      "description": "Brake fade-in powertrain Fx actual buffer coefficient for Ssm hold. security factor value for consideration of vehicle propulsive torque unit: scalar @Min( 1.0 ) @Max( 1.5 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeFadeInPowertrainCreepFxPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Brake fade-in powertrain creep Fx per vehicle mass for Ssm hold. Value to specify the maximal powertrain creep Fx per vehicle mass which is expected unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeRequiredUpperLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "description": "Brake required upper limit for Ssm hold. unit: newton @Min( 0.0 ) @Max( 0.0 ) @Class(C)"
+    },
+    "ssmHoldTimeToReachFxBrakeRequired": {
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 1000,
+      "description": "Time to reach brake required for Ssm hold. unit: milli_second @Min( 200 ) @Max( 1000 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeSecondDerivativeShapedEndCoefficient": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 10.0,
+      "description": "Brake second derivative shaped end coefficient for Ssm hold. brake force second derivative (gradient of gradient) that is to be achieved at the end of brake force increase shaping logic. It defines the curvature of the polynomial function unit: scalar @Min( 4.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeGradientUntilVehStopPerVehicleMass": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": -0.1,
+      "description": "Brake gradient until vehicle stop per vehicle mass for Ssm hold. Brake force gradient when vehicle is not yet stopped and hold brake force is already requested unit: newton_per_kilo_gram_second @Min( -10.0 ) @Max( -0.1 ) @Class(A)"
+    },
+    "ssmHoldTimeToBuildupFxBrakeBuffer": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "description": "Time to build up brake buffer for Ssm hold. maximal time for 2. part of hold brake force fade in (brake force buffer build up) unit: second @Min( 0.1 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeFadeInLowSpeedFxBrakeOffsetPerVehicleMass": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": -0.5,
+      "description": "Brake fade-in low speed Fx brake offset per vehicle mass for Ssm hold. Additional brake force that may be build up in case vehicle is not yet stopped but already below a given speed unit: newton_per_kilo_gram @Min( -2.0 ) @Max( -0.5 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeFadeInBypassByFxBrakeActuatedLowerBandPerVehicleMassGross": {
+      "type": "number",
+      "minimum": -12.0,
+      "maximum": -6.43,
+      "description": "Brake fade-in bypass by Fx brake actuated lower band per vehicle mass gross for Ssm hold. Threshold to stop brake force build up independent of kinematic conditions (low speed or standstill) unit: newton_per_kilo_gram @Min( -12.0 ) @Max( -6.43 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeFadeInBypassByCoefficientOfDriverBrakingMoreThanFxBrakeRequired": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.5,
+      "description": "Brake fade-in bypass by coefficient of driver braking more than Fx brake required for Ssm hold. Coefficient threshold to stop brake force build up in case of driver braking unit: scalar @Min( 0.5 ) @Max( 1.5 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveWaitTimeMinimumAcceleration": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 10.0,
+      "description": "Minimum acceleration wait time for Ssm hold Fx brake active. Minimum deceleration amplitude when reaching standstill to estimate the time to vehicle stop. unit: metre_per_square_second @Min( 0.2 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveTransitionToWorkingPointLowPassTimeConstant": {
+      "type": "number",
+      "minimum": 0.12,
+      "maximum": 0.5,
+      "description": "brake actuation low pass filter time constant to reach set point / working point during hold phase, when coming from too high values unit: second @Min( 0.12 ) @Max( 0.5 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeLowPassFilterTimeConstantStandard": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "description": "brake actuation low pass filter time constant to reach set point / working point, for standard situation. unit: second @Min( 0.0 ) @Max( 0.5 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeLowPassFilterTimeConstantFast": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "description": "brake actuation low pass filter time constant to reach set point / working point, for fast situation, vehicle moving in wrong direction or following driver unit: second @Min( 0.0 ) @Max( 0.5 ) @Class(A)"
+    },
+    "ssmDriveOffPowertrainTransitionToWorkingPointLowPassRapidTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Time constant unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmDriveOffPowertrainTransitionToWorkingPointLowPassFastTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "description": "powertrain actuation low pass filter time constant to reach the target during drive off with fast response unit: second @Min( 0.0 ) @Max( 0.5 ) @Class(A)"
+    },
+    "ssmDriveOffPowertrainTransitionToWorkingPointLowPassStandardTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.7,
+      "description": "powertrain actuation low pass filter time constant to reach the target during drive off with slow- standard response unit: second @Min( 0.0 ) @Max( 0.7 ) @Class(A)"
+    },
+    "ssmDriveOffLimiterLowPassRapidPerTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "description": "brake and powertrain actuation low pass filter time constant to reach the target during drive off unit: second @Min( 0.0 ) @Max( 0.5 ) @Class(A)"
+    },
+    "ssmSecureFxBrakeTransitionToWorkingPointLowPassTimeConstant": {
+      "type": "number",
+      "minimum": 0.12,
+      "maximum": 0.5,
+      "description": "brake actuation low pass filter time constant to reach set point / working point during hold phase, when coming from too high values unit: second @Min( 0.12 ) @Max( 0.5 ) @Class(A)"
+    },
+    "ssmHoldFxTimeConstantPowertrainActivePhase": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "description": "low pass filter time constant for powertrain actuation during active hold phase unit: second @Min( 0.0 ) @Max( 0.5 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveWaitTimeOffsetForStandstillDetection": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 2.0,
+      "description": "Wait time offset for standstill detection for Ssm hold Fx brake active. Time after standstill to recognize standstill unit: second @Min( 0.6 ) @Max( 2.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveWaitTimerMaximumThresholdForStandstillDetection": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 10.0,
+      "description": "Maximum threshold for standstill detection wait timer for Ssm hold Fx brake active. maximum threshold for the wait timer to detect vehicle is at standstill during active hold state state unit: second @Min( 4.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveStandstillTimerMaximumThreshold": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 2000,
+      "description": "Maximum threshold for standstill timer for Ssm hold Fx brake active. maximum threshold for the standstill timer leading to enforce stop vehicle logic activation unit: milli_second @Min( 1000 ) @Max( 2000 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveDeltaVelocityToDetectVelocityIncrease": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1.0,
+      "description": "Delta velocity to detect velocity increase for Ssm hold Fx brake active. maximum velocity increase threshold leading to enforce stop vehicle logic activation unit: metre_per_second @Min( 0.2 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveFxBrakeRequestTooHighThresholdOffsetPerVehicleMass": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "description": "Fx brake request too high threshold offset per vehicle mass for Ssm hold Fx brake active. The brake force offset per vehicle mass for the Too High brake request threshold indicates that any hold brake force amplitude exceeding this offset, relative to the worst-case boundary condition brake hold force, will be reduced during the hold phase. unit: newton_per_kilo_gram @Min( -10.0 ) @Max( 0.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveMinimumGradientForReductionPerVehicleMass": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 10.0,
+      "description": "Minimum gradient for reduction per vehicle mass for Ssm hold Fx brake active. minimal brake force gradient per vehicle mass during brake force reduction to working point unit: newton_per_kilo_gram_second @Min( 3.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActivePowertrainCreepForceToCompensatePerVehicleMass": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": -0.1,
+      "description": "Powertrain creep force to compensate per vehicle mass for Ssm hold Fx brake active. powertrain creep force per vehicle mass to be compensated by brake force to stop vehicle from rolling unit: newton_per_kilo_gram @Min( -2.0 ) @Max( -0.1 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveOffsetForceToCompensateForSensorAndActuatorUncertaintiesPerVehicleMass": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": -0.2,
+      "description": "Offset force to compensate for sensor and actuator uncertainties per vehicle mass for Ssm hold Fx brake active. sensor and actuator offset force per vehicle mass to be compensated by brake force to stop vehicle from rolling unit: newton_per_kilo_gram @Min( -2.0 ) @Max( -0.2 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveStopVehicleRollingOffsetPerVehicleMass": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": -0.5,
+      "description": "Stop vehicle rolling offset per vehicle mass for Ssm hold Fx brake active. offset force per vehicle mass for brake build up to stop vehicle from rolling unit: newton_per_kilo_gram @Min( -3.0 ) @Max( -0.5 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeStopVehicleRollingGradientForBrakeForceBuildUpPerVehicleMass": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": -0.5,
+      "description": "Gradient for brake force build up per vehicle mass for Ssm hold Fx brake stop vehicle rolling. brake gradient per vehicle mass for the brake force build to stop vehicle from rolling unit: newton_per_kilo_gram_second @Min( -10.0 ) @Max( -0.5 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeStopVehicleRollingBrakeForceBuildUpAboveMaximumThresholdEnable": {
+      "type": "boolean",
+      "description": "Enable brake force build up above maximum threshold for Ssm hold Fx brake stop vehicle rolling. function switch to enable the brake force buildup above the maximum force until the vehicle is at standstill. unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeGradientMinimalAmplitudePerVehicleMass": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 2.0,
+      "description": "Fx brake gradient minimal amplitude per vehicle mass for Ssm drive off. unit: newton_per_kilo_gram_second @Min( 0.05 ) @Max( 2.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxGravityOffsetOptimizedEnforcedFxGradientPerVehicleMass": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 20.0,
+      "description": "Fx gravity offset optimized enforced Fx gradient per vehicle mass for Ssm drive off. force gradient in N/kg/s for enforced build up of fx gravity buffer considered in uphill scenario to reduce rollback risk unit: newton_per_kilo_gram_second @Min( 1.0 ) @Max( 20.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxPowertrainActiveNoBrakeActuationTimerThreshold": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "description": "Fx powertrain active no brake actuation timer threshold for Ssm drive off. robustness countermeasure to start a powertrain actuation after a given time without brake actuation and vehicle kinematic is not as expected unit: milli_second @Min( 0 ) @Max( 5000 ) @Class(A)"
+    },
+    "ssmDriveOffFxPowertrainAllowedDeviationPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Fx powertrain allowed deviation per vehicle mass for Ssm drive off. powertrain force allowed deviation per vehicle mass during drive off required for anti windup measure unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxPowertrainProportionalAllowedDeviation": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 15.0,
+      "description": "Fx powertrain proportional allowed deviation for Ssm drive off. powertrain force allowed deviation proportional to fx powertrain request during drive off required for anti windup measure unit: scalar @Min( 0.1 ) @Max( 15.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxPowertrainIncrementAxAimMaximum": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "Fx powertrain increment Ax aim maximum for Ssm drive off. maximal axAim value to be considered in the drive off incrementation logic unit: metre_per_square_second @Min( 0.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxPowertrainIncrementAxAimProportionalGain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Fx powertrain increment Ax aim proportional gain for Ssm drive off. powertrain force increment offset based on estimated vehicle mass * axAim * this parameter unit: scalar @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxGradientPowertrainFadeOutPerVehicleMass": {
+      "type": "number",
+      "minimum": -15.0,
+      "maximum": -5.0,
+      "description": "Fx gradient powertrain fade out per vehicle mass for Ssm drive off. gradient at which the powertrain request is fadeOut to minimal force unit: newton_per_kilo_gram_second @Min( -15.0 ) @Max( -5.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxGradientPowertrainInterruptedPerVehicleMass": {
+      "type": "number",
+      "minimum": -50.0,
+      "maximum": -12.7,
+      "description": "Fx gradient powertrain interrupted per vehicle mass for Ssm drive off. unit: newton_per_kilo_gram_second @Min( -50.0 ) @Max( -12.7 ) @Class(A)"
+    },
+    "ssmDriveOffFxGradientPowertrainMinimumActivePhasePerVehicleMass": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 50.0,
+      "description": "Fx gradient powertrain minimum active phase per vehicle mass for Ssm drive off. unit: newton_per_kilo_gram_second @Min( 0.1 ) @Max( 50.0 ) @Class(A)"
+    },
+    "ssmDriveOffLimiterMinimumForceGradientPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "description": "Minimum force gradient per vehicle mass for Ssm drive off limiter. minimum actuator force gradient amplitude applied to the low pass filter behaviour to achieve the required value unit: newton_per_kilo_gram_second @Min( 0.1 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmSecureFxBrakeStoppingThresholdToHoldFxPerVehicleMass": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": -0.1,
+      "description": "Fx brake stopping threshold to hold Fx per vehicle mass for Ssm secure. unit: newton_per_kilo_gram @Min( -10.0 ) @Max( -0.1 ) @Class(A)"
+    },
+    "ssmSecureFxBrakeStoppingVehicleStopFxPerVehicleMass": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": -0.1,
+      "description": "Fx brake stopping vehicle stop Fx per vehicle mass for Ssm secure. unit: newton_per_kilo_gram @Min( -10.0 ) @Max( -0.1 ) @Class(A)"
+    },
+    "ssmSecureFxBrakeStoppingVehicleStopFxGradientPerVehicleMass": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": -0.1,
+      "description": "Fx brake stopping vehicle stop Fx gradient per vehicle mass for Ssm secure. unit: newton_per_kilo_gram_second @Min( -10.0 ) @Max( -0.1 ) @Class(A)"
+    },
+    "ssmSecureFxBrakeMinimumGradientForReductionPerVehicleMass": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 10.0,
+      "description": "Minimum gradient for reduction per vehicle mass for Ssm secure Fx brake. unit: newton_per_kilo_gram_second @Min( 3.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmSecureFxBrakeStopVehicleRollFxBuildupToHoldDuration": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "description": "Fx brake stop vehicle roll Fx buildup to hold duration for Ssm secure. brake force buildup duration to reach the hold force during vehicle roll to working point unit: second @Min( 0.1 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmSecureFxGradientPowertrainFadeOutPerVehicleMass": {
+      "type": "number",
+      "minimum": -15.0,
+      "maximum": -5.0,
+      "description": "Fx gradient powertrain fade out per vehicle mass for Ssm secure. unit: newton_per_kilo_gram_second @Min( -15.0 ) @Max( -5.0 ) @Class(A)"
+    },
+    "ssmHoldFxPowertrainBufferPerVehicleMass": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Fx powertrain buffer per vehicle mass for Ssm hold. standardized powertrain force buffer to be taken into account while checking if brake force already balances gravity force or not unit: newton_per_kilo_gram @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmHoldFxGradientPowertrainFadeOutPerVehicleMass": {
+      "type": "number",
+      "minimum": -15.0,
+      "maximum": -5.0,
+      "description": "Fx gradient powertrain fade out per vehicle mass for Ssm hold. unit: newton_per_kilo_gram_second @Min( -15.0 ) @Max( -5.0 ) @Class(A)"
+    },
+    "ssmHoldFxMinimumGradientPowertrainActivePhasePerVehicleMass": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "description": "Minimum gradient powertrain active phase per vehicle mass for Ssm hold. unit: newton_per_kilo_gram_second @Min( 0.01 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmHoldFxPowertrainFxBrakeFadeInDurationMax": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "description": "Fx brake fade in duration max for Ssm hold Fx powertrain. Maximum duration assumed for a brake actuation hold fade in phase, in the variant non mcam brake actuation unit: milli_second @Min( 0 ) @Max( 5000 ) @Class(A)"
+    },
+    "sdmMinBrakeForceGradientAmplitudePerVehicleMassForShutdownFast": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 7.0,
+      "description": "Minimum brake force gradient amplitude per vehicle mass for fast shutdown. unit: newton_per_kilo_gram_second @Min( 0.0 ) @Max( 7.0 ) @Class(A)"
+    },
+    "sdmTimeForBrakeShutdownFast": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Expected shutdown time for the brake actuator when a fast shutdown is requested unit: second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "sdmMinBrakeForceGradientAmplitudePerVehicleMassForShutdownSoft": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "description": "Minimum brake force gradient amplitude per vehicle mass for soft shutdown. unit: newton_per_kilo_gram_second @Min( 0.0 ) @Max( 4.0 ) @Class(A)"
+    },
+    "sdmTimeForBrakeShutdownSoft": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "description": "Expected shutdown time for the brake actuator when a soft shutdown is requested unit: second @Min( 0.0 ) @Max( 3.0 ) @Class(A)"
+    },
+    "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForTargetShutdownFast": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "Minimum powertrain force gradient amplitude per vehicle mass for fast target shutdown. unit: newton_per_kilo_gram_second @Min( 0.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "sdmTimeForPowertrainForceTargetShutdownFast": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Expected shutdown time for the target powertrain actuator when a fast shutdown is requested unit: second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForTargetShutdownSoft": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Minimum powertrain force gradient amplitude per vehicle mass for soft target shutdown. unit: newton_per_kilo_gram_second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "sdmTimeForPowertrainForceTargetShutdownSoft": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "description": "Expected shutdown time for the target powertrain actuator when a soft shutdown is requested unit: second @Min( 0.0 ) @Max( 3.0 ) @Class(A)"
+    },
+    "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForLimitShutdownFast": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "Minimum powertrain force gradient amplitude per vehicle mass for fast limit shutdown. unit: newton_per_kilo_gram_second @Min( 0.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForLimitShutdownSoft": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "Minimum powertrain force gradient amplitude per vehicle mass for soft limit shutdown. unit: newton_per_kilo_gram_second @Min( 0.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "sdmTimeForBrakeForceShutdownStandstillVehicleStartRoll": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Time for brake force shutdown when vehicle starts to roll from standstill. unit: second @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "sdmTimeForBrakeForceShutdownStandstillPassive": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "description": "Time for passive brake force shutdown when vehicle is at standstill. unit: second @Min( 0.0 ) @Max( 2.0 ) @Class(A)"
+    },
+    "axmAntiWindupScalingFactorDuringDecStabIntervention": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 3.0,
+      "description": "FxLimitMinimum will be decreased by this factor during deceleration stabilization intervention (e.g. ABS). I.e. more deviation between actual and target force is allowed (anti windup logic) unit: scalar @Min( 1.0 ) @Max( 3.0 ) @Class(A)"
+    },
+    "axmMaxTimeExternalBrakeControlRampout": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Maximum ramp out time for external brake control in powertrain variant if external brake control is not deactivated by isExternalBrakeControl = false. unit: milli_second @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "axmAxCtrlPropPortionScalingByAxDev_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.0,
+        "maximum": 32.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "unit: metre_per_square_second @Axis @Min( -32.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "axmAxCtrlPropPortionScalingByAxDev_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 1.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevBrakeComfort_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.0,
+        "maximum": 32.0
+      },
+      "minItems": 9,
+      "maxItems": 9,
+      "description": "unit: metre_per_square_second @Axis @Min( -32.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevBrakeComfort_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 9,
+      "maxItems": 9,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevBrakeEmergency_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.0,
+        "maximum": 32.0
+      },
+      "minItems": 9,
+      "maxItems": 9,
+      "description": "unit: metre_per_square_second @Axis @Min( -32.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevBrakeEmergency_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 9,
+      "maxItems": 9,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevPowertrain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.0,
+        "maximum": 32.0
+      },
+      "minItems": 9,
+      "maxItems": 9,
+      "description": "unit: metre_per_square_second @Axis @Min( -32.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevPowertrain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 9,
+      "maxItems": 9,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeComfort_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.0,
+        "maximum": 32.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: metre_per_square_second @Axis @Min( -32.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeComfort_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeEmergency_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.0,
+        "maximum": 32.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: metre_per_square_second @Axis @Min( -32.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeEmergency_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeComfort_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.0,
+        "maximum": 32.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "unit: metre_per_cubic_second @Axis @Min( -32.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeComfort_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeEmergency_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.0,
+        "maximum": 32.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "unit: metre_per_cubic_second @Axis @Min( -32.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeEmergency_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivPowertrain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.0,
+        "maximum": 32.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "unit: metre_per_cubic_second @Axis @Min( -32.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionScalingByAxDevFirstDerivPowertrain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingPowertrain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.0,
+        "maximum": 32.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: metre_per_square_second @Axis @Min( -32.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingPowertrain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveFxBrakeTargetTooHighThresholdReductionDelayTimerMaximum_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -16.0,
+        "maximum": 0.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "unit: newton_per_kilo_gram @Axis @Min( -16.0 ) @Max( 0.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeActiveFxBrakeTargetTooHighThresholdReductionDelayTimerMaximum_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 5.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "unit: second @Axis @Min( 0.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeStopVehicleRollingExtendedFxBrakeGradientPerVehicleMass_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "unit: milli_second @Axis @Min( 0.0 ) @Max( 10000.0 ) @Class(A)"
+    },
+    "ssmHoldFxBrakeStopVehicleRollingExtendedFxBrakeGradientPerVehicleMass_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 0.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "unit: newton_per_kilo_gram_second @Axis @Min( -10.0 ) @Max( 0.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeEnforceMovementOffset_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "unit: second @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeEnforceMovementOffset_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "unit: newton_per_kilo_gram @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeGradientUpperBoundPerVehicleMass_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -5.0,
+        "maximum": 5.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: newton_per_kilo_gram @Axis @Min( -5.0 ) @Max( 5.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeGradientUpperBoundPerVehicleMass_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 50.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: newton_per_kilo_gram_second @Axis @Min( 1.0 ) @Max( 50.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeWrongVehicleMovingDirectionGradientCoefficient_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "unit: second @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeWrongVehicleMovingDirectionGradientCoefficient_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeControlledAcceleration_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.5,
+        "maximum": 1.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "unit: scalar @Axis @Min( -1.5 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeControlledAcceleration_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 10.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "unit: scalar @Axis @Min( 0.01 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeAvoidRollback_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.5,
+        "maximum": 1.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "unit: scalar @Axis @Min( -1.5 ) @Max( 1.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeAvoidRollback_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 10.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "unit: scalar @Axis @Min( 0.01 ) @Max( 10.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxPowertrainIncrementBasedOnMassDeviationProportionalGain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "unit: second @Axis @Min( 0.0 ) @Max( 4.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxPowertrainIncrementBasedOnMassDeviationProportionalGain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 32.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxPowertrainWrongVehicleMovingDirectionBasedOnMassDeviationProportionalGain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: second @Axis @Min( 0.0 ) @Max( 4.0 ) @Class(A)"
+    },
+    "ssmDriveOffFxPowertrainWrongVehicleMovingDirectionBasedOnMassDeviationProportionalGain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 32.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "ssmDriveOffLimiterFxBrakeAndPowertrainEnforceMovementOffsetBasedOnMassDeviationProportionalGain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: second @Axis @Min( 0.0 ) @Max( 4.0 ) @Class(A)"
+    },
+    "ssmDriveOffLimiterFxBrakeAndPowertrainEnforceMovementOffsetBasedOnMassDeviationProportionalGain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 32.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "unit: scalar @Axis @Min( 0.0 ) @Max( 32.0 ) @Class(A)"
+    },
+    "ssmSecureFxBrakeVehicleStopFxGradientPerVehicleMassBasedOnTimer_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "unit: second @Axis @Min( 0.0 ) @Max( 4.0 ) @Class(A)"
+    },
+    "ssmSecureFxBrakeVehicleStopFxGradientPerVehicleMassBasedOnTimer_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": -0.1
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "unit: newton_per_kilo_gram_second @Axis @Min( -10.0 ) @Max( -0.1 ) @Class(A)"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "statInputEnableVideoStaticDetectionsFront": true,
+  "statInputEnableVideoStaticDetectionsLeft": true,
+  "statInputEnableVideoStaticDetectionsRear": true,
+  "statInputEnableVideoStaticDetectionsRight": true,
+  "statInputEnableVideoFreespaceDetectionsFront": true,
+  "statInputEnableVideoFreespaceDetectionsLeft": true,
+  "statInputEnableVideoFreespaceDetectionsRear": true,
+  "statInputEnableVideoFreespaceDetectionsRight": true
+}

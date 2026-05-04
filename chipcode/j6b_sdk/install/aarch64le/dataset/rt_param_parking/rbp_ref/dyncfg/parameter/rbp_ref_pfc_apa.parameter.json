@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_ref_pfc_apa",
+  "required": [
+    "activationSpeed",
+    "pocActivationDistanceThreshold",
+    "seamlessActivationHandsOffCycleTimer",
+    "cycleTime",
+    "pausedTimeOutLimit",
+    "apaCtlApaNoFunctionReasonConfiguration",
+    "apaCtlControlHoldRequestReasonConfiguration",
+    "apaCtlCancelRequestReasonConfiguration",
+    "controlHoldTimeOutLimitForObstacleOnPath"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "activationSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "kilometre_per_hour"
+    },
+    "pocActivationDistanceThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "seamlessActivationHandsOffCycleTimer": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 255.0
+    },
+    "cycleTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200,
+      "unit": "milli_second"
+    },
+    "pausedTimeOutLimit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "unit": "milli_second"
+    },
+    "apaCtlApaNoFunctionReasonConfiguration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 32768
+    },
+    "apaCtlControlHoldRequestReasonConfiguration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 32768
+    },
+    "apaCtlCancelRequestReasonConfiguration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 32768
+    },
+    "controlHoldTimeOutLimitForObstacleOnPath": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second"
+    }
+  }
+}

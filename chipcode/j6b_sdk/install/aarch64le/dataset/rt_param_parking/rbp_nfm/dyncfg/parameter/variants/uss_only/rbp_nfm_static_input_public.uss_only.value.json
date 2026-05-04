@@ -1,0 +1,10 @@
+{
+  "statInputEnableRadarStaticDetectionsFrontLeft": false,
+  "statInputEnableRadarStaticDetectionsFrontRight": false,
+  "statInputEnableRadarStaticDetectionsRearLeft": false,
+  "statInputEnableRadarStaticDetectionsRearRight": false,
+  "statInputEnableVideoRspFront": false,
+  "statInputEnableVideoRspLeft": false,
+  "statInputEnableVideoRspRear": false,
+  "statInputEnableVideoRspRight": false
+}

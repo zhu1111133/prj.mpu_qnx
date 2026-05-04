@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_Common Configuration values",
+  "description": "Configuration values for drv_FctParam_Common",
+  "package": "drv_FctParam_Common",
+  "required": [
+    "absActiveConditionBypass",
+    "asrActiveConditionBypass",
+    "egoTowedConditionBypass",
+    "espActiveConditionBypass",
+    "capacitiveSensorDebounceOffToOn",
+    "capacitiveSensorDebounceOnToOff",
+    "driverHandsOffDetectionMethod",
+    "capacitiveSensorDebounceOffToOnSafety",
+    "capacitiveSensorDebounceOnToOffSafety",
+    "driverHandsOffDetectionMethodSafety",
+    "brakePedalPressedConditionBypass",
+    "forwardGearAppliedConditionBypass",
+    "gearSelectionConditionBypass",
+    "engineRunningConditionBypass",
+    "trailerConnectedConditionBypass",
+    "hazardLightsOnConditionBypass",
+    "requestedByRegulationAndNCAP",
+    "acceleratorPedalMinThreshold",
+    "acceleratorPedalMaxThreshold",
+    "acceleratorPedalPositionStartDebounce",
+    "acceleratorPedalPositionEndDebounce",
+    "acceleratorPedalPositionConditionBypass",
+    "snowDetectionLaneWidthStdDevThresholdUpper",
+    "snowDetectionLaneWidthStdDevThresholdLower",
+    "snowDetectionInvalidWidthResetTime",
+    "snowDetectionHealDebounceTime",
+    "pt1FilterRateSteeringTorqueVelocity",
+    "hmiInfoMinimumUpperVelocityForDisplayUpdate",
+    "hmiInfoMinimumLowerVelocityForDisplayUpdate",
+    "hmiInfoMaxLengthOfLine",
+    "lineProcessingEgoLaneWidthFilterRate",
+    "lineProcessingDyFilterRate",
+    "lineProcessingDxEndFilterRate",
+    "lineProcessingHeadingAngleFilterRate",
+    "lineProcessingCurvatureFilterRate",
+    "lineProcessingCurvatureChangeFilterRate",
+    "lcsEnabled"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "absActiveConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "asrActiveConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "egoTowedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "espActiveConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "capacitiveSensorDebounceOffToOn": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce for capacitive sensor when going from hands off to on for comfort features"
+    },
+    "capacitiveSensorDebounceOnToOff": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce for capacitive sensor when going from hands on to off for comfort features"
+    },
+    "driverHandsOffDetectionMethod": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Driver hands off detection method for comfort features: 0: Use both (Capacitive sensor weighted), 1: Use both (equally weighted), 2: capacitive sensor only, 3: torque sensor only"
+    },
+    "capacitiveSensorDebounceOffToOnSafety": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce for capacitive sensor when going from hands off to on for safety features"
+    },
+    "capacitiveSensorDebounceOnToOffSafety": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce for capacitive sensor when going from hands on to off for safety features"
+    },
+    "driverHandsOffDetectionMethodSafety": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Driver hands off detection method for safety features: 0: Use both (Capacitive sensor weighted), 1: Use both (equally weighted), 2: capacitive sensor only, 3: torque sensor only"
+    },
+    "brakePedalPressedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "forwardGearAppliedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for ForwardGearApplied Condition ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "gearSelectionConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of gear selection condition 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "engineRunningConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for engineRunning Condition ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "trailerConnectedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for trailer connection ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "hazardLightsOnConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for hazardLightsOn Condition ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "requestedByRegulationAndNCAP": {
+      "type": "boolean",
+      "description": "@Class(A) The parameter enable certain logics, which are requested by regulation and NCAP and might potentially be disabled by mistake."
+    },
+    "acceleratorPedalMinThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent",
+      "description": "@Class(A) accelerator pedal position minimum pedal threshold"
+    },
+    "acceleratorPedalMaxThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent",
+      "description": "@Class(A) accelerator pedal position maximum pedal threshold"
+    },
+    "acceleratorPedalPositionStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) accelerator pedal position start debounce time"
+    },
+    "acceleratorPedalPositionEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) accelerator pedal position end debounce time"
+    },
+    "acceleratorPedalPositionConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "snowDetectionLaneWidthStdDevThresholdUpper": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) upper threshold for standard deviation of lane width to trigger suppression"
+    },
+    "snowDetectionLaneWidthStdDevThresholdLower": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lower threshold for standard deviation of lane width to cancel suppression"
+    },
+    "snowDetectionInvalidWidthResetTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) the time threshold to reset the stdDev calculation, if lane width not available for this time"
+    },
+    "snowDetectionHealDebounceTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) debounce time to heal from suppression"
+    },
+    "pt1FilterRateSteeringTorqueVelocity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Filter rate for steering torque velocity."
+    },
+    "hmiInfoMinimumUpperVelocityForDisplayUpdate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Longitudinal velocity below which the Hmi output should not be updated."
+    },
+    "hmiInfoMinimumLowerVelocityForDisplayUpdate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Longitudinal velocity above which the Hmi output should be updated."
+    },
+    "hmiInfoMaxLengthOfLine": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum length of line"
+    },
+    "lineProcessingEgoLaneWidthFilterRate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Low pass filter rate for filtering EgoLaneWidth"
+    },
+    "lineProcessingDyFilterRate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Low pass filter rate for filtering dy"
+    },
+    "lineProcessingDxEndFilterRate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Low pass filter rate for filtering dxEnd"
+    },
+    "lineProcessingHeadingAngleFilterRate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Low pass filter rate for filtering dxEnd"
+    },
+    "lineProcessingCurvatureFilterRate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Low pass filter rate for filtering Curvature"
+    },
+    "lineProcessingCurvatureChangeFilterRate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Low pass filter rate for filtering CurvatureChange"
+    },
+    "lcsEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_lcsEnabled Enable or disable the LCS , false: LCS disabled , true: LCS enabled."
+    }
+  }
+}

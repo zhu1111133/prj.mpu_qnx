@@ -1,0 +1,14 @@
+{
+  "modules": {
+    "sit_post": {
+      "persistent": false,
+      "options": {
+        "default": {
+          "base": [
+            "drv_sitPostParam:default/drv_sitPostParam_SitPost.default.value.json"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem - vehicle specific parameters",
+  "package": "rbp_nfm_static_height_specific",
+  "required": [
+    "ussMaximumDrivenDistDiffAmplitudeModel",
+    "ussTangentSideModel",
+    "ussAmplitudeModelDistanceBinsFront",
+    "ussAmplitudeModelDistanceBinsRear",
+    "ussAmplitudeModelCriticalAmplitudesFront",
+    "ussAmplitudeModelCriticalAmplitudesRear",
+    "ussAmplitudeModelBlurring",
+    "ussAmplitudeModelCriticalHeight"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ussMaximumDrivenDistDiffAmplitudeModel": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "ussTangentSideModel": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.4028234663852886e+38
+    },
+    "ussAmplitudeModelDistanceBinsFront": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 15.0,
+        "unit": "metre"
+      },
+      "maxItems": 6
+    },
+    "ussAmplitudeModelDistanceBinsRear": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 15.0,
+        "unit": "metre"
+      },
+      "maxItems": 6
+    },
+    "ussAmplitudeModelCriticalAmplitudesFront": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 255.0
+      },
+      "maxItems": 6
+    },
+    "ussAmplitudeModelCriticalAmplitudesRear": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 255.0
+      },
+      "maxItems": 6
+    },
+    "ussAmplitudeModelBlurring": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "ussAmplitudeModelCriticalHeight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    }
+  }
+}

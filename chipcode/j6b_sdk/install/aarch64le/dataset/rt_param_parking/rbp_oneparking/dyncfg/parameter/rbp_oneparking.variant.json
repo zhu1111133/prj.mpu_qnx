@@ -1,0 +1,927 @@
+{
+  "modules": {
+    "vehicle": {
+      "perception_relevant": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_vehpara.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_senspos.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_vehcontour.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_steering.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_guidance.defaults.value.json",
+            "rbp_uss6mp:uss6mp_adaptthreshlimcurve.defaults.value.json",
+            "rbp_ussper:ussper_efi_filtergroup.defaults.value.json",
+            "rbp_ussper:ussper_efi_filtidledist.defaults.value.json",
+            "rbp_ussper:ussper_efi_filtnf_swa.defaults.value.json",
+            "rbp_ussper:ussper_efi_filtnf.defaults.value.json",
+            "rbp_ussper:rbp_ussper_aod.defaults.value.json",
+            "rbp_vme:rbp_vme_vehicle.defaults.value.json",
+            "rbp_nfm:rbp_nfm_static_height_specific.onefitsall.value.json",
+            "rbp_nfm:rbp_nfm_static_height_ussxgbmodel_frontbrake.onefitsall.value.json",
+            "rbp_nfm:rbp_nfm_static_height_ussxgbmodel_frontdisplay.onefitsall.value.json",
+            "rbp_nfm:rbp_nfm_static_height_ussxgbmodel_rearbrake.onefitsall.value.json",
+            "rbp_nfm:rbp_nfm_static_height_ussxgbmodel_reardisplay.onefitsall.value.json",
+            "rbp_nfm:rbp_nfm_static_height_ussxgbmodel_side.onefitsall.value.json",
+            "rbp_nfm:rbp_nfm_static_height_ussrnnmodel_frontbrake.onefitsall.value.json",
+            "rbp_nfm:rbp_nfm_static_height_ussrnnmodel_frontdisplay.onefitsall.value.json",
+            "rbp_nfm:rbp_nfm_static_height_ussrnnmodel_rearbrake.onefitsall.value.json",
+            "rbp_nfm:rbp_nfm_static_height_ussrnnmodel_reardisplay.onefitsall.value.json",
+            "rbp_nfm:rbp_nfm_static_height_ussrnnmodel_side.onefitsall.value.json"
+          ]
+        },
+        "re_audi_au370": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_audi_au370/rbp_systemwide_vehpara.re_audi_au370.value.json",
+            "rbp_configmaster:re/audi/re_audi_au370/rbp_systemwide_senspos.re_audi_au370.value.json",
+            "rbp_configmaster:re/audi/re_audi_au370/rbp_systemwide_vehcontour.re_audi_au370.value.json",
+            "rbp_configmaster:re/audi/re_audi_au370/rbp_systemwide_steering.re_audi_au370.value.json",
+            "rbp_uss6mp:re/audi/re_audi_au370/uss6mp_adaptthreshlimcurve.re_audi_au370.value.json",
+            "rbp_ussper:re/audi/re_audi_au370/ussper_efi_filtergroup.re_audi_au370.value.json",
+            "rbp_ussper:re/audi/re_audi_au370/ussper_efi_filtidledist.re_audi_au370.value.json",
+            "rbp_ussper:re/audi/re_audi_au370/ussper_efi_filtnf_swa.re_audi_au370.value.json",
+            "rbp_ussper:re/audi/re_audi_au370/ussper_efi_filtnf.re_audi_au370.value.json",
+            "rbp_ussper:re/audi/re_audi_au370/rbp_ussper_aod.re_audi_au370.value.json",
+            "rbp_vme:re/audi/re_audi_au370/rbp_vme_vehicle.re_audi_au370.value.json"
+          ]
+        },
+        "re_audi_au416_2_eu_basis": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_audi_au416_2_eu_basis/rbp_systemwide_vehpara.re_audi_au416_2_eu_basis.value.json",
+            "rbp_configmaster:re/audi/re_audi_au416_2_eu_basis/rbp_systemwide_senspos.re_audi_au416_2_eu_basis.value.json",
+            "rbp_configmaster:re/audi/re_audi_au416_2_eu_basis/rbp_systemwide_vehcontour.re_audi_au416_2_eu_basis.value.json",
+            "rbp_configmaster:re/audi/re_audi_au416_2_eu_basis/rbp_systemwide_steering.re_audi_au416_2_eu_basis.value.json",
+            "rbp_uss6mp:re/audi/re_audi_au416_2_eu_basis/uss6mp_adaptthreshlimcurve.re_audi_au416_2_eu_basis.value.json",
+            "rbp_ussper:re/audi/re_audi_au416_2_eu_basis/ussper_efi_filtergroup.re_audi_au416_2_eu_basis.value.json",
+            "rbp_ussper:re/audi/re_audi_au416_2_eu_basis/ussper_efi_filtidledist.re_audi_au416_2_eu_basis.value.json",
+            "rbp_ussper:re/audi/re_audi_au416_2_eu_basis/ussper_efi_filtnf_swa.re_audi_au416_2_eu_basis.value.json",
+            "rbp_ussper:re/audi/re_audi_au416_2_eu_basis/ussper_efi_filtnf.re_audi_au416_2_eu_basis.value.json",
+            "rbp_ussper:re/audi/re_audi_au416_2_eu_basis/rbp_ussper_aod.re_audi_au416_2_eu_basis.value.json",
+            "rbp_vme:re/audi/re_audi_au416_2_eu_basis/rbp_vme_vehicle.re_audi_au416_2_eu_basis.value.json"
+          ]
+        },
+        "re_dai_br246mopf": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_br246mopf/rbp_systemwide_vehpara.re_dai_br246mopf.value.json",
+            "rbp_configmaster:re/daimler/re_dai_br246mopf/rbp_systemwide_senspos.re_dai_br246mopf.value.json",
+            "rbp_configmaster:re/daimler/re_dai_br246mopf/rbp_systemwide_vehcontour.re_dai_br246mopf.value.json",
+            "rbp_configmaster:re/daimler/re_dai_br246mopf/rbp_systemwide_steering.re_dai_br246mopf.value.json",
+            "rbp_uss6mp:re/daimler/re_dai_br246mopf/uss6mp_adaptthreshlimcurve.re_dai_br246mopf.value.json",
+            "rbp_ussper:re/daimler/re_dai_br246mopf/ussper_efi_filtergroup.re_dai_br246mopf.value.json",
+            "rbp_ussper:re/daimler/re_dai_br246mopf/ussper_efi_filtidledist.re_dai_br246mopf.value.json",
+            "rbp_ussper:re/daimler/re_dai_br246mopf/ussper_efi_filtnf_swa.re_dai_br246mopf.value.json",
+            "rbp_ussper:re/daimler/re_dai_br246mopf/ussper_efi_filtnf.re_dai_br246mopf.value.json",
+            "rbp_ussper:re/daimler/re_dai_br246mopf/rbp_ussper_aod.re_dai_br246mopf.value.json",
+            "rbp_vme:re/daimler/re_dai_br246mopf/rbp_vme_vehicle.re_dai_br246mopf.value.json"
+          ]
+        },
+        "re_e_class_mb_s213": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_e_class_mb_s213/rbp_systemwide_vehpara.re_e_class_mb_s213.value.json",
+            "rbp_configmaster:re/daimler/re_e_class_mb_s213/rbp_systemwide_senspos.re_e_class_mb_s213.value.json",
+            "rbp_configmaster:re/daimler/re_e_class_mb_s213/rbp_systemwide_vehcontour.re_e_class_mb_s213.value.json",
+            "rbp_configmaster:re/daimler/re_e_class_mb_s213/rbp_systemwide_steering.re_e_class_mb_s213.value.json",
+            "rbp_uss6mp:re/daimler/re_e_class_mb_s213/uss6mp_adaptthreshlimcurve.re_e_class_mb_s213.value.json",
+            "rbp_ussper:re/daimler/re_e_class_mb_s213/ussper_efi_filtergroup.re_e_class_mb_s213.value.json",
+            "rbp_ussper:re/daimler/re_e_class_mb_s213/ussper_efi_filtidledist.re_e_class_mb_s213.value.json",
+            "rbp_ussper:re/daimler/re_e_class_mb_s213/ussper_efi_filtnf_swa.re_e_class_mb_s213.value.json",
+            "rbp_ussper:re/daimler/re_e_class_mb_s213/ussper_efi_filtnf.re_e_class_mb_s213.value.json",
+            "rbp_ussper:re/daimler/re_e_class_mb_s213/rbp_ussper_aod.re_e_class_mb_s213.value.json",
+            "rbp_vme:re/daimler/re_e_class_mb_s213/rbp_vme_vehicle.re_e_class_mb_s213.value.json"
+          ]
+        },
+        "re_ford_cx482_corsair": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_cx482_corsair/rbp_systemwide_vehpara.re_ford_cx482_corsair.value.json",
+            "rbp_configmaster:re/ford/re_ford_cx482_corsair/rbp_systemwide_senspos.re_ford_cx482_corsair.value.json",
+            "rbp_configmaster:re/ford/re_ford_cx482_corsair/rbp_systemwide_steering.re_ford_cx482_corsair.value.json",
+            "rbp_uss6mp:re/ford/re_ford_cx482_corsair/uss6mp_adaptthreshlimcurve.re_ford_cx482_corsair.value.json",
+            "rbp_ussper:re/ford/re_ford_cx482_corsair/ussper_efi_filtergroup.re_ford_cx482_corsair.value.json",
+            "rbp_ussper:re/ford/re_ford_cx482_corsair/ussper_efi_filtidledist.re_ford_cx482_corsair.value.json",
+            "rbp_ussper:re/ford/re_ford_cx482_corsair/ussper_efi_filtnf_swa.re_ford_cx482_corsair.value.json",
+            "rbp_ussper:re/ford/re_ford_cx482_corsair/ussper_efi_filtnf.re_ford_cx482_corsair.value.json",
+            "rbp_ussper:re/ford/re_ford_cx482_corsair/rbp_ussper_aod.re_ford_cx482_corsair.value.json",
+            "rbp_vme:re/ford/re_ford_cx482_corsair/rbp_vme_vehicle.re_ford_cx482_corsair.value.json"
+          ]
+        },
+        "re_ford_cx483_corsair": {
+          "base": "&rbp_oneparking:re_ford_cx482_corsair"
+        },
+        "re_ford_cx727_mache": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_cx727_mache/rbp_systemwide_vehpara.re_ford_cx727_mache.value.json",
+            "rbp_configmaster:re/ford/re_ford_cx727_mache/rbp_systemwide_senspos.re_ford_cx727_mache.value.json",
+            "rbp_configmaster:re/ford/re_ford_cx727_mache/rbp_systemwide_steering.re_ford_cx727_mache.value.json",
+            "rbp_uss6mp:re/ford/re_ford_cx727_mache/uss6mp_adaptthreshlimcurve.re_ford_cx727_mache.value.json",
+            "rbp_ussper:re/ford/re_ford_cx727_mache/ussper_efi_filtergroup.re_ford_cx727_mache.value.json",
+            "rbp_ussper:re/ford/re_ford_cx727_mache/ussper_efi_filtidledist.re_ford_cx727_mache.value.json",
+            "rbp_ussper:re/ford/re_ford_cx727_mache/ussper_efi_filtnf_swa.re_ford_cx727_mache.value.json",
+            "rbp_ussper:re/ford/re_ford_cx727_mache/ussper_efi_filtnf.re_ford_cx727_mache.value.json",
+            "rbp_ussper:re/ford/re_ford_cx727_mache/rbp_ussper_aod.re_ford_cx727_mache.value.json",
+            "rbp_vme:re/ford/re_ford_cx727_mache/rbp_vme_vehicle.re_ford_cx727_mache.value.json",
+            "rbp_nfm:re/ford/re_ford_cx727_mache/rbp_nfm_static_height_specific.re_ford_cx727_mache.value.json",
+            "rbp_nfm:re/ford/re_ford_cx727_mache/rbp_nfm_static_height_ussxgbmodel_frontbrake.re_ford_cx727_mache.value.json",
+            "rbp_nfm:re/ford/re_ford_cx727_mache/rbp_nfm_static_height_ussxgbmodel_frontdisplay.re_ford_cx727_mache.value.json",
+            "rbp_nfm:re/ford/re_ford_cx727_mache/rbp_nfm_static_height_ussxgbmodel_rearbrake.re_ford_cx727_mache.value.json",
+            "rbp_nfm:re/ford/re_ford_cx727_mache/rbp_nfm_static_height_ussxgbmodel_reardisplay.re_ford_cx727_mache.value.json",
+            "rbp_nfm:re/ford/re_ford_cx727_mache/rbp_nfm_static_height_ussxgbmodel_side.re_ford_cx727_mache.value.json"
+          ]
+        },
+        "re_ford_my21_f_150_limited": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_my21_f_150_limited/rbp_systemwide_vehpara.re_ford_my21_f_150_limited.value.json",
+            "rbp_configmaster:re/ford/re_ford_my21_f_150_limited/rbp_systemwide_senspos.re_ford_my21_f_150_limited.value.json",
+            "rbp_configmaster:re/ford/re_ford_my21_f_150_limited/rbp_systemwide_vehcontour.re_ford_my21_f_150_limited.value.json",
+            "rbp_configmaster:re/ford/re_ford_my21_f_150_limited/rbp_systemwide_steering.re_ford_my21_f_150_limited.value.json",
+            "rbp_uss6mp:re/ford/re_ford_my21_f_150_limited/uss6mp_adaptthreshlimcurve.re_ford_my21_f_150_limited.value.json",
+            "rbp_ussper:re/ford/re_ford_my21_f_150_limited/ussper_efi_filtergroup.re_ford_my21_f_150_limited.value.json",
+            "rbp_ussper:re/ford/re_ford_my21_f_150_limited/ussper_efi_filtidledist.re_ford_my21_f_150_limited.value.json",
+            "rbp_ussper:re/ford/re_ford_my21_f_150_limited/ussper_efi_filtnf_swa.re_ford_my21_f_150_limited.value.json",
+            "rbp_ussper:re/ford/re_ford_my21_f_150_limited/ussper_efi_filtnf.re_ford_my21_f_150_limited.value.json",
+            "rbp_ussper:re/ford/re_ford_my21_f_150_limited/rbp_ussper_aod.re_ford_my21_f_150_limited.value.json",
+            "rbp_vme:re/ford/re_ford_my21_f_150_limited/rbp_vme_vehicle.re_ford_my21_f_150_limited.value.json"
+          ]
+        },
+        "re_ford_p702_f150_bev": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_p702_f150_bev/rbp_systemwide_vehpara.re_ford_p702_f150_bev.value.json",
+            "rbp_configmaster:re/ford/re_ford_p702_f150_bev/rbp_systemwide_senspos.re_ford_p702_f150_bev.value.json",
+            "rbp_configmaster:re/ford/re_ford_p702_f150_bev/rbp_systemwide_steering.re_ford_p702_f150_bev.value.json",
+            "rbp_uss6mp:re/ford/re_ford_p702_f150_bev/uss6mp_adaptthreshlimcurve.re_ford_p702_f150_bev.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_bev/ussper_efi_filtergroup.re_ford_p702_f150_bev.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_bev/ussper_efi_filtidledist.re_ford_p702_f150_bev.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_bev/ussper_efi_filtnf_swa.re_ford_p702_f150_bev.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_bev/ussper_efi_filtnf.re_ford_p702_f150_bev.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_bev/rbp_ussper_aod.re_ford_p702_f150_bev.value.json",
+            "rbp_vme:re/ford/re_ford_p702_f150_bev/rbp_vme_vehicle.re_ford_p702_f150_bev.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_specific.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_frontbrake.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_frontdisplay.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_rearbrake.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_reardisplay.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_side.re_ford_pxxx_f150_xxx.value.json"
+          ]
+        },
+        "re_ford_p702_f150_lwb": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_p702_f150_lwb/rbp_systemwide_vehpara.re_ford_p702_f150_lwb.value.json",
+            "rbp_configmaster:re/ford/re_ford_p702_f150_lwb/rbp_systemwide_senspos.re_ford_p702_f150_lwb.value.json",
+            "rbp_configmaster:re/ford/re_ford_p702_f150_lwb/rbp_systemwide_steering.re_ford_p702_f150_lwb.value.json",
+            "rbp_uss6mp:re/ford/re_ford_p702_f150_lwb/uss6mp_adaptthreshlimcurve.re_ford_p702_f150_lwb.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_lwb/ussper_efi_filtergroup.re_ford_p702_f150_lwb.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_lwb/ussper_efi_filtidledist.re_ford_p702_f150_lwb.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_lwb/ussper_efi_filtnf_swa.re_ford_p702_f150_lwb.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_lwb/ussper_efi_filtnf.re_ford_p702_f150_lwb.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_lwb/rbp_ussper_aod.re_ford_p702_f150_lwb.value.json",
+            "rbp_vme:re/ford/re_ford_p702_f150_lwb/rbp_vme_vehicle.re_ford_p702_f150_lwb.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_specific.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_frontbrake.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_frontdisplay.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_rearbrake.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_reardisplay.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_side.re_ford_pxxx_f150_xxx.value.json"
+          ]
+        },
+        "re_ford_p702_f150_swb": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_p702_f150_swb/rbp_systemwide_vehpara.re_ford_p702_f150_swb.value.json",
+            "rbp_configmaster:re/ford/re_ford_p702_f150_swb/rbp_systemwide_senspos.re_ford_p702_f150_swb.value.json",
+            "rbp_configmaster:re/ford/re_ford_p702_f150_swb/rbp_systemwide_steering.re_ford_p702_f150_swb.value.json",
+            "rbp_uss6mp:re/ford/re_ford_p702_f150_swb/uss6mp_adaptthreshlimcurve.re_ford_p702_f150_swb.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_swb/ussper_efi_filtergroup.re_ford_p702_f150_swb.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_swb/ussper_efi_filtidledist.re_ford_p702_f150_swb.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_swb/ussper_efi_filtnf_swa.re_ford_p702_f150_swb.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_swb/ussper_efi_filtnf.re_ford_p702_f150_swb.value.json",
+            "rbp_ussper:re/ford/re_ford_p702_f150_swb/rbp_ussper_aod.re_ford_p702_f150_swb.value.json",
+            "rbp_vme:re/ford/re_ford_p702_f150_swb/rbp_vme_vehicle.re_ford_p702_f150_swb.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_specific.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_frontbrake.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_frontdisplay.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_rearbrake.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_reardisplay.re_ford_pxxx_f150_xxx.value.json",
+            "rbp_nfm:re/ford/rbp_nfm_static_height_ussxgbmodel_side.re_ford_pxxx_f150_xxx.value.json"
+          ]
+        },
+        "re_ford_v363_transit_h3l4": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_v363_transit_h3l4/rbp_systemwide_vehpara.re_ford_v363_transit_h3l4.value.json",
+            "rbp_configmaster:re/ford/re_ford_v363_transit_h3l4/rbp_systemwide_senspos.re_ford_v363_transit_h3l4.value.json",
+            "rbp_configmaster:re/ford/re_ford_v363_transit_h3l4/rbp_systemwide_steering.re_ford_v363_transit_h3l4.value.json",
+            "rbp_uss6mp:re/ford/re_ford_v363_transit_h3l4/uss6mp_adaptthreshlimcurve.re_ford_v363_transit_h3l4.value.json",
+            "rbp_ussper:re/ford/re_ford_v363_transit_h3l4/ussper_efi_filtergroup.re_ford_v363_transit_h3l4.value.json",
+            "rbp_ussper:re/ford/re_ford_v363_transit_h3l4/ussper_efi_filtidledist.re_ford_v363_transit_h3l4.value.json",
+            "rbp_ussper:re/ford/re_ford_v363_transit_h3l4/ussper_efi_filtnf_swa.re_ford_v363_transit_h3l4.value.json",
+            "rbp_ussper:re/ford/re_ford_v363_transit_h3l4/ussper_efi_filtnf.re_ford_v363_transit_h3l4.value.json",
+            "rbp_ussper:re/ford/re_ford_v363_transit_h3l4/rbp_ussper_aod.re_ford_v363_transit_h3l4.value.json",
+            "rbp_vme:re/ford/re_ford_v363_transit_h3l4/rbp_vme_vehicle.re_ford_v363_transit_h3l4.value.json"
+          ]
+        },
+        "re_ford_v710_transitcustom_lwb": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_v710_transitcustom_lwb/rbp_systemwide_vehpara.re_ford_v710_transitcustom_lwb.value.json",
+            "rbp_configmaster:re/ford/re_ford_v710_transitcustom_lwb/rbp_systemwide_senspos.re_ford_v710_transitcustom_lwb.value.json",
+            "rbp_configmaster:re/ford/re_ford_v710_transitcustom_lwb/rbp_systemwide_steering.re_ford_v710_transitcustom_lwb.value.json",
+            "rbp_uss6mp:re/ford/re_ford_v710_transitcustom_lwb/uss6mp_adaptthreshlimcurve.re_ford_v710_transitcustom_lwb.value.json",
+            "rbp_ussper:re/ford/re_ford_v710_transitcustom_lwb/ussper_efi_filtergroup.re_ford_v710_transitcustom_lwb.value.json",
+            "rbp_ussper:re/ford/re_ford_v710_transitcustom_lwb/ussper_efi_filtidledist.re_ford_v710_transitcustom_lwb.value.json",
+            "rbp_ussper:re/ford/re_ford_v710_transitcustom_lwb/ussper_efi_filtnf_swa.re_ford_v710_transitcustom_lwb.value.json",
+            "rbp_ussper:re/ford/re_ford_v710_transitcustom_lwb/ussper_efi_filtnf.re_ford_v710_transitcustom_lwb.value.json",
+            "rbp_ussper:re/ford/re_ford_v710_transitcustom_lwb/rbp_ussper_aod.re_ford_v710_transitcustom_lwb.value.json",
+            "rbp_vme:re/ford/re_ford_v710_transitcustom_lwb/rbp_vme_vehicle.re_ford_v710_transitcustom_lwb.value.json"
+          ]
+        },
+        "re_ford_v710_transitcustom_swb": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_v710_transitcustom_swb/rbp_systemwide_vehpara.re_ford_v710_transitcustom_swb.value.json",
+            "rbp_configmaster:re/ford/re_ford_v710_transitcustom_swb/rbp_systemwide_senspos.re_ford_v710_transitcustom_swb.value.json",
+            "rbp_configmaster:re/ford/re_ford_v710_transitcustom_swb/rbp_systemwide_steering.re_ford_v710_transitcustom_swb.value.json",
+            "rbp_uss6mp:re/ford/re_ford_v710_transitcustom_swb/uss6mp_adaptthreshlimcurve.re_ford_v710_transitcustom_swb.value.json",
+            "rbp_ussper:re/ford/re_ford_v710_transitcustom_swb/ussper_efi_filtergroup.re_ford_v710_transitcustom_swb.value.json",
+            "rbp_ussper:re/ford/re_ford_v710_transitcustom_swb/ussper_efi_filtidledist.re_ford_v710_transitcustom_swb.value.json",
+            "rbp_ussper:re/ford/re_ford_v710_transitcustom_swb/ussper_efi_filtnf_swa.re_ford_v710_transitcustom_swb.value.json",
+            "rbp_ussper:re/ford/re_ford_v710_transitcustom_swb/ussper_efi_filtnf.re_ford_v710_transitcustom_swb.value.json",
+            "rbp_ussper:re/ford/re_ford_v710_transitcustom_swb/rbp_ussper_aod.re_ford_v710_transitcustom_swb.value.json",
+            "rbp_vme:re/ford/re_ford_v710_transitcustom_swb/rbp_vme_vehicle.re_ford_v710_transitcustom_swb.value.json"
+          ]
+        },
+        "re_gen6_dai_s213": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_gen6_dai_s213/rbp_systemwide_vehpara.re_gen6_dai_s213.value.json",
+            "rbp_configmaster:re/daimler/re_gen6_dai_s213/rbp_systemwide_senspos.re_gen6_dai_s213.value.json",
+            "rbp_configmaster:re/daimler/re_gen6_dai_s213/rbp_systemwide_vehcontour.re_gen6_dai_s213.value.json",
+            "rbp_configmaster:re/daimler/re_gen6_dai_s213/rbp_systemwide_steering.re_gen6_dai_s213.value.json",
+            "rbp_uss6mp:re/daimler/re_gen6_dai_s213/uss6mp_adaptthreshlimcurve.re_gen6_dai_s213.value.json",
+            "rbp_ussper:re/daimler/re_gen6_dai_s213/ussper_efi_filtergroup.re_gen6_dai_s213.value.json",
+            "rbp_ussper:re/daimler/re_gen6_dai_s213/ussper_efi_filtidledist.re_gen6_dai_s213.value.json",
+            "rbp_ussper:re/daimler/re_gen6_dai_s213/ussper_efi_filtnf_swa.re_gen6_dai_s213.value.json",
+            "rbp_ussper:re/daimler/re_gen6_dai_s213/ussper_efi_filtnf.re_gen6_dai_s213.value.json",
+            "rbp_ussper:re/daimler/re_gen6_dai_s213/rbp_ussper_aod.re_gen6_dai_s213.value.json",
+            "rbp_vme:re/daimler/re_gen6_dai_s213/rbp_vme_vehicle.re_gen6_dai_s213.value.json"
+          ]
+        },
+        "re_jlr_l460_qc_fusion_high": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/jlr/re_jlr_l460_qc_fusion_high/rbp_systemwide_vehpara.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l460_qc_fusion_high/rbp_systemwide_senspos.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l460_qc_fusion_high/rbp_systemwide_vehcontour.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l460_qc_fusion_high/rbp_systemwide_steering.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_uss6mp:re/jlr/re_jlr_l460_qc_fusion_high/uss6mp_adaptthreshlimcurve.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l460_qc_fusion_high/ussper_efi_filtergroup.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l460_qc_fusion_high/ussper_efi_filtidledist.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l460_qc_fusion_high/ussper_efi_filtnf.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l460_qc_fusion_high/ussper_efi_filtnf_swa.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l460_qc_fusion_high/rbp_ussper_aod.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_vme:re/jlr/re_jlr_l460_qc_fusion_high/rbp_vme_vehicle.re_jlr_l460_qc_fusion_high.value.json"
+          ]
+        },
+        "re_jlr_l663_110": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/jlr/re_jlr_l663_110/rbp_systemwide_vehpara.re_jlr_l663_110.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l663_110/rbp_systemwide_senspos.re_jlr_l663_110.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l663_110/rbp_systemwide_vehcontour.re_jlr_l663_110.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l663_110/rbp_systemwide_steering.re_jlr_l663_110.value.json",
+            "rbp_uss6mp:re/jlr/re_jlr_l663_110/uss6mp_adaptthreshlimcurve.re_jlr_l663_110.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l663_110/ussper_efi_filtergroup.re_jlr_l663_110.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l663_110/ussper_efi_filtidledist.re_jlr_l663_110.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l663_110/ussper_efi_filtnf.re_jlr_l663_110.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l663_110/ussper_efi_filtnf_swa.re_jlr_l663_110.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l663_110/rbp_ussper_aod.re_jlr_l663_110.value.json",
+            "rbp_vme:re/jlr/re_jlr_l663_110/rbp_vme_vehicle.re_jlr_l663_110.value.json"
+          ]
+        },
+        "re_mb_dai_w213": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_mb_dai_w213/rbp_systemwide_vehpara.re_mb_dai_w213.value.json",
+            "rbp_configmaster:re/daimler/re_mb_dai_w213/rbp_systemwide_senspos.re_mb_dai_w213.value.json",
+            "rbp_configmaster:re/daimler/re_mb_dai_w213/rbp_systemwide_vehcontour.re_mb_dai_w213.value.json",
+            "rbp_configmaster:re/daimler/re_mb_dai_w213/rbp_systemwide_steering.re_mb_dai_w213.value.json",
+            "rbp_uss6mp:re/daimler/re_mb_dai_w213/uss6mp_adaptthreshlimcurve.re_mb_dai_w213.value.json",
+            "rbp_ussper:re/daimler/re_mb_dai_w213/ussper_efi_filtergroup.re_mb_dai_w213.value.json",
+            "rbp_ussper:re/daimler/re_mb_dai_w213/ussper_efi_filtidledist.re_mb_dai_w213.value.json",
+            "rbp_ussper:re/daimler/re_mb_dai_w213/ussper_efi_filtnf_swa.re_mb_dai_w213.value.json",
+            "rbp_ussper:re/daimler/re_mb_dai_w213/ussper_efi_filtnf.re_mb_dai_w213.value.json",
+            "rbp_ussper:re/daimler/re_mb_dai_w213/rbp_ussper_aod.re_mb_dai_w213.value.json",
+            "rbp_vme:re/daimler/re_mb_dai_w213/rbp_vme_vehicle.re_mb_dai_w213.value.json"
+          ]
+        },
+        "re_mustang_mach_e": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_mustang_mach_e/rbp_systemwide_vehpara.re_mustang_mach_e.value.json",
+            "rbp_configmaster:re/ford/re_mustang_mach_e/rbp_systemwide_senspos.re_mustang_mach_e.value.json",
+            "rbp_configmaster:re/ford/re_mustang_mach_e/rbp_systemwide_vehcontour.re_mustang_mach_e.value.json",
+            "rbp_configmaster:re/ford/re_mustang_mach_e/rbp_systemwide_steering.re_mustang_mach_e.value.json",
+            "rbp_uss6mp:re/ford/re_mustang_mach_e/uss6mp_adaptthreshlimcurve.re_mustang_mach_e.value.json",
+            "rbp_ussper:re/ford/re_mustang_mach_e/ussper_efi_filtergroup.re_mustang_mach_e.value.json",
+            "rbp_ussper:re/ford/re_mustang_mach_e/ussper_efi_filtidledist.re_mustang_mach_e.value.json",
+            "rbp_ussper:re/ford/re_mustang_mach_e/ussper_efi_filtnf_swa.re_mustang_mach_e.value.json",
+            "rbp_ussper:re/ford/re_mustang_mach_e/ussper_efi_filtnf.re_mustang_mach_e.value.json",
+            "rbp_ussper:re/ford/re_mustang_mach_e/rbp_ussper_aod.re_mustang_mach_e.value.json",
+            "rbp_vme:re/ford/re_mustang_mach_e/rbp_vme_vehicle.re_mustang_mach_e.value.json"
+          ]
+        },
+        "re_peugeot_508_nessy2_ussonly": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/peugeot/re_peugeot_508_nessy2_ussonly/rbp_systemwide_vehpara.re_peugeot_508_nessy2_ussonly.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_nessy2_ussonly/rbp_systemwide_senspos.re_peugeot_508_nessy2_ussonly.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_nessy2_ussonly/rbp_systemwide_vehcontour.re_peugeot_508_nessy2_ussonly.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_nessy2_ussonly/rbp_systemwide_steering.re_peugeot_508_nessy2_ussonly.value.json",
+            "rbp_uss6mp:re/peugeot/re_peugeot_508_nessy2_ussonly/uss6mp_adaptthreshlimcurve.re_peugeot_508_nessy2_ussonly.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_nessy2_ussonly/ussper_efi_filtergroup.re_peugeot_508_nessy2_ussonly.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_nessy2_ussonly/ussper_efi_filtidledist.re_peugeot_508_nessy2_ussonly.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_nessy2_ussonly/ussper_efi_filtnf_swa.re_peugeot_508_nessy2_ussonly.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_nessy2_ussonly/ussper_efi_filtnf.re_peugeot_508_nessy2_ussonly.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_nessy2_ussonly/rbp_ussper_aod.re_peugeot_508_nessy2_ussonly.value.json",
+            "rbp_vme:re/peugeot/re_peugeot_508_nessy2_ussonly/rbp_vme_vehicle.re_peugeot_508_nessy2_ussonly.value.json"
+          ]
+        },
+        "re_peugeot_508_redlion": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_vehpara.re_peugeot_508_redlion.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_senspos.re_peugeot_508_redlion.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_vehcontour.re_peugeot_508_redlion.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_steering.re_peugeot_508_redlion.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_guidance.re_peugeot_508_redlion.value.json",
+            "rbp_uss6mp:re/peugeot/re_peugeot_508_redlion/uss6mp_adaptthreshlimcurve.re_peugeot_508_redlion.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_redlion/ussper_efi_filtergroup.re_peugeot_508_redlion.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_redlion/ussper_efi_filtidledist.re_peugeot_508_redlion.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_redlion/ussper_efi_filtnf_swa.re_peugeot_508_redlion.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_redlion/ussper_efi_filtnf.re_peugeot_508_redlion.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_redlion/rbp_ussper_aod.re_peugeot_508_redlion.value.json",
+            "rbp_vme:re/peugeot/re_peugeot_508_redlion/rbp_vme_vehicle.re_peugeot_508_redlion.value.json"
+          ]
+        },
+        "re_peugeot_508_blacklion": {
+          "base": "&rbp_oneparking:re_peugeot_508_redlion"
+        },
+        "re_s_class_mb_v223": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_s_class_mb_v223/rbp_systemwide_vehpara.re_s_class_mb_v223.value.json",
+            "rbp_configmaster:re/daimler/re_s_class_mb_v223/rbp_systemwide_senspos.re_s_class_mb_v223.value.json",
+            "rbp_configmaster:re/daimler/re_s_class_mb_v223/rbp_systemwide_vehcontour.re_s_class_mb_v223.value.json",
+            "rbp_configmaster:re/daimler/re_s_class_mb_v223/rbp_systemwide_steering.re_s_class_mb_v223.value.json",
+            "rbp_uss6mp:re/daimler/re_s_class_mb_v223/uss6mp_adaptthreshlimcurve.re_s_class_mb_v223.value.json",
+            "rbp_ussper:re/daimler/re_s_class_mb_v223/ussper_efi_filtergroup.re_s_class_mb_v223.value.json",
+            "rbp_ussper:re/daimler/re_s_class_mb_v223/ussper_efi_filtidledist.re_s_class_mb_v223.value.json",
+            "rbp_ussper:re/daimler/re_s_class_mb_v223/ussper_efi_filtnf_swa.re_s_class_mb_v223.value.json",
+            "rbp_ussper:re/daimler/re_s_class_mb_v223/ussper_efi_filtnf.re_s_class_mb_v223.value.json",
+            "rbp_ussper:re/daimler/re_s_class_mb_v223/rbp_ussper_aod.re_s_class_mb_v223.value.json",
+            "rbp_vme:re/daimler/re_s_class_mb_v223/rbp_vme_vehicle.re_s_class_mb_v223.value.json"
+          ]
+        },
+        "re_vw_vw310_eu_high": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/vw/re_vw_vw310_eu_high/rbp_systemwide_vehpara.re_vw_vw310_eu_high.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw310_eu_high/rbp_systemwide_senspos.re_vw_vw310_eu_high.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw310_eu_high/rbp_systemwide_vehcontour.re_vw_vw310_eu_high.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw310_eu_high/rbp_systemwide_steering.re_vw_vw310_eu_high.value.json",
+            "rbp_uss6mp:re/vw/re_vw_vw310_eu_high/uss6mp_adaptthreshlimcurve.re_vw_vw310_eu_high.value.json",
+            "rbp_ussper:re/vw/re_vw_vw310_eu_high/ussper_efi_filtergroup.re_vw_vw310_eu_high.value.json",
+            "rbp_ussper:re/vw/re_vw_vw310_eu_high/ussper_efi_filtidledist.re_vw_vw310_eu_high.value.json",
+            "rbp_ussper:re/vw/re_vw_vw310_eu_high/ussper_efi_filtnf_swa.re_vw_vw310_eu_high.value.json",
+            "rbp_ussper:re/vw/re_vw_vw310_eu_high/ussper_efi_filtnf.re_vw_vw310_eu_high.value.json",
+            "rbp_ussper:re/vw/re_vw_vw310_eu_high/rbp_ussper_aod.re_vw_vw310_eu_high.value.json",
+            "rbp_vme:re/vw/re_vw_vw310_eu_high/rbp_vme_vehicle.re_vw_vw310_eu_high.value.json"
+          ]
+        },
+        "re_vw_vw380_basis": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/vw/re_vw_vw380_basis/rbp_systemwide_vehpara.re_vw_vw380_basis.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw380_basis/rbp_systemwide_senspos.re_vw_vw380_basis.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw380_basis/rbp_systemwide_vehcontour.re_vw_vw380_basis.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw380_basis/rbp_systemwide_steering.re_vw_vw380_basis.value.json",
+            "rbp_uss6mp:re/vw/re_vw_vw380_basis/uss6mp_adaptthreshlimcurve.re_vw_vw380_basis.value.json",
+            "rbp_ussper:re/vw/re_vw_vw380_basis/ussper_efi_filtergroup.re_vw_vw380_basis.value.json",
+            "rbp_ussper:re/vw/re_vw_vw380_basis/ussper_efi_filtidledist.re_vw_vw380_basis.value.json",
+            "rbp_ussper:re/vw/re_vw_vw380_basis/ussper_efi_filtnf_swa.re_vw_vw380_basis.value.json",
+            "rbp_ussper:re/vw/re_vw_vw380_basis/ussper_efi_filtnf.re_vw_vw380_basis.value.json",
+            "rbp_ussper:re/vw/re_vw_vw380_basis/rbp_ussper_aod.re_vw_vw380_basis.value.json",
+            "rbp_vme:re/vw/re_vw_vw380_basis/rbp_vme_vehicle.re_vw_vw380_basis.value.json",
+            "rbp_nfm:rbp_nfm_static_height_specific.onefitsall.value.json"
+          ]
+        },
+        "re_vw_vw380_phev": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/vw/re_vw_vw380_phev/rbp_systemwide_vehpara.re_vw_vw380_phev.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw380_phev/rbp_systemwide_senspos.re_vw_vw380_phev.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw380_phev/rbp_systemwide_vehcontour.re_vw_vw380_phev.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw380_phev/rbp_systemwide_steering.re_vw_vw380_phev.value.json",
+            "rbp_uss6mp:re/vw/re_vw_vw380_phev/uss6mp_adaptthreshlimcurve.re_vw_vw380_phev.value.json",
+            "rbp_ussper:re/vw/re_vw_vw380_phev/ussper_efi_filtergroup.re_vw_vw380_phev.value.json",
+            "rbp_ussper:re/vw/re_vw_vw380_phev/ussper_efi_filtidledist.re_vw_vw380_phev.value.json",
+            "rbp_ussper:re/vw/re_vw_vw380_phev/ussper_efi_filtnf_swa.re_vw_vw380_phev.value.json",
+            "rbp_ussper:re/vw/re_vw_vw380_phev/ussper_efi_filtnf.re_vw_vw380_phev.value.json",
+            "rbp_ussper:re/vw/re_vw_vw380_phev/rbp_ussper_aod.re_vw_vw380_phev.value.json",
+            "rbp_vme:re/vw/re_vw_vw380_phev/rbp_vme_vehicle.re_vw_vw380_phev.value.json"
+          ]
+        },
+        "re_au_au401_0_eu_basis": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_basis/rbp_systemwide_vehpara.re_au_au401_0_eu_basis.value.json",
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_basis/rbp_systemwide_senspos.re_au_au401_0_eu_basis.value.json",
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_basis/rbp_systemwide_vehcontour.re_au_au401_0_eu_basis.value.json",
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_basis/rbp_systemwide_steering.re_au_au401_0_eu_basis.value.json",
+            "rbp_uss6mp:re/audi/re_au_au401_0_eu_basis/uss6mp_adaptthreshlimcurve.re_au_au401_0_eu_basis.value.json",
+            "rbp_ussper:re/audi/re_au_au401_0_eu_basis/ussper_efi_filtergroup.re_au_au401_0_eu_basis.value.json",
+            "rbp_ussper:re/audi/re_au_au401_0_eu_basis/ussper_efi_filtidledist.re_au_au401_0_eu_basis.value.json",
+            "rbp_ussper:re/audi/re_au_au401_0_eu_basis/ussper_efi_filtnf_swa.re_au_au401_0_eu_basis.value.json",
+            "rbp_ussper:re/audi/re_au_au401_0_eu_basis/ussper_efi_filtnf.re_au_au401_0_eu_basis.value.json",
+            "rbp_ussper:re/audi/re_au_au401_0_eu_basis/rbp_ussper_aod.re_au_au401_0_eu_basis.value.json",
+            "rbp_vme:re/audi/re_au_au401_0_eu_basis/rbp_vme_vehicle.re_au_au401_0_eu_basis.value.json"
+          ]
+        },
+        "re_au_au401_0_eu_sline": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_sline/rbp_systemwide_vehpara.re_au_au401_0_eu_sline.value.json",
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_sline/rbp_systemwide_senspos.re_au_au401_0_eu_sline.value.json",
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_sline/rbp_systemwide_vehcontour.re_au_au401_0_eu_sline.value.json",
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_sline/rbp_systemwide_steering.re_au_au401_0_eu_sline.value.json",
+            "rbp_uss6mp:re/audi/re_au_au401_0_eu_sline/uss6mp_adaptthreshlimcurve.re_au_au401_0_eu_sline.value.json",
+            "rbp_ussper:re/audi/re_au_au401_0_eu_sline/ussper_efi_filtergroup.re_au_au401_0_eu_sline.value.json",
+            "rbp_ussper:re/audi/re_au_au401_0_eu_sline/ussper_efi_filtidledist.re_au_au401_0_eu_sline.value.json",
+            "rbp_ussper:re/audi/re_au_au401_0_eu_sline/ussper_efi_filtnf_swa.re_au_au401_0_eu_sline.value.json",
+            "rbp_ussper:re/audi/re_au_au401_0_eu_sline/ussper_efi_filtnf.re_au_au401_0_eu_sline.value.json",
+            "rbp_ussper:re/audi/re_au_au401_0_eu_sline/rbp_ussper_aod.re_au_au401_0_eu_sline.value.json",
+            "rbp_vme:re/audi/re_au_au401_0_eu_sline/rbp_vme_vehicle.re_au_au401_0_eu_sline.value.json"
+          ]
+        },
+        "re_au_au436_0_eu_sline": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_au_au436_0_eu_sline/rbp_systemwide_vehpara.re_au_au436_0_eu_sline.value.json",
+            "rbp_configmaster:re/audi/re_au_au436_0_eu_sline/rbp_systemwide_senspos.re_au_au436_0_eu_sline.value.json",
+            "rbp_configmaster:re/audi/re_au_au436_0_eu_sline/rbp_systemwide_vehcontour.re_au_au436_0_eu_sline.value.json",
+            "rbp_configmaster:re/audi/re_au_au436_0_eu_sline/rbp_systemwide_steering.re_au_au436_0_eu_sline.value.json",
+            "rbp_uss6mp:re/audi/re_au_au436_0_eu_sline/uss6mp_adaptthreshlimcurve.re_au_au436_0_eu_sline.value.json",
+            "rbp_ussper:re/audi/re_au_au436_0_eu_sline/ussper_efi_filtergroup.re_au_au436_0_eu_sline.value.json",
+            "rbp_ussper:re/audi/re_au_au436_0_eu_sline/ussper_efi_filtidledist.re_au_au436_0_eu_sline.value.json",
+            "rbp_ussper:re/audi/re_au_au436_0_eu_sline/ussper_efi_filtnf_swa.re_au_au436_0_eu_sline.value.json",
+            "rbp_ussper:re/audi/re_au_au436_0_eu_sline/ussper_efi_filtnf.re_au_au436_0_eu_sline.value.json",
+            "rbp_ussper:re/audi/re_au_au436_0_eu_sline/rbp_ussper_aod.re_au_au436_0_eu_sline.value.json",
+            "rbp_vme:re/audi/re_au_au436_0_eu_sline/rbp_vme_vehicle.re_au_au436_0_eu_sline.value.json"
+          ]
+        },
+        "re_po_po426_basis": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/porsche/re_po_po426_basis/rbp_systemwide_vehpara.re_po_po426_basis.value.json",
+            "rbp_configmaster:re/porsche/re_po_po426_basis/rbp_systemwide_senspos.re_po_po426_basis.value.json",
+            "rbp_configmaster:re/porsche/re_po_po426_basis/rbp_systemwide_vehcontour.re_po_po426_basis.value.json",
+            "rbp_configmaster:re/porsche/re_po_po426_basis/rbp_systemwide_steering.re_po_po426_basis.value.json",
+            "rbp_uss6mp:re/porsche/re_po_po426_basis/uss6mp_adaptthreshlimcurve.re_po_po426_basis.value.json",
+            "rbp_ussper:re/porsche/re_po_po426_basis/ussper_efi_filtergroup.re_po_po426_basis.value.json",
+            "rbp_ussper:re/porsche/re_po_po426_basis/ussper_efi_filtidledist.re_po_po426_basis.value.json",
+            "rbp_ussper:re/porsche/re_po_po426_basis/ussper_efi_filtnf_swa.re_po_po426_basis.value.json",
+            "rbp_ussper:re/porsche/re_po_po426_basis/ussper_efi_filtnf.re_po_po426_basis.value.json",
+            "rbp_ussper:re/porsche/re_po_po426_basis/rbp_ussper_aod.re_po_po426_basis.value.json",
+            "rbp_vme:re/porsche/re_po_po426_basis/rbp_vme_vehicle.re_po_po426_basis.value.json"
+          ]
+        },
+        "re_po_po426_top": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/porsche/re_po_po426_top/rbp_systemwide_vehpara.re_po_po426_top.value.json",
+            "rbp_configmaster:re/porsche/re_po_po426_top/rbp_systemwide_senspos.re_po_po426_top.value.json",
+            "rbp_configmaster:re/porsche/re_po_po426_top/rbp_systemwide_vehcontour.re_po_po426_top.value.json",
+            "rbp_configmaster:re/porsche/re_po_po426_top/rbp_systemwide_steering.re_po_po426_top.value.json",
+            "rbp_uss6mp:re/porsche/re_po_po426_top/uss6mp_adaptthreshlimcurve.re_po_po426_top.value.json",
+            "rbp_ussper:re/porsche/re_po_po426_top/ussper_efi_filtergroup.re_po_po426_top.value.json",
+            "rbp_ussper:re/porsche/re_po_po426_top/ussper_efi_filtidledist.re_po_po426_top.value.json",
+            "rbp_ussper:re/porsche/re_po_po426_top/ussper_efi_filtnf_swa.re_po_po426_top.value.json",
+            "rbp_ussper:re/porsche/re_po_po426_top/ussper_efi_filtnf.re_po_po426_top.value.json",
+            "rbp_ussper:re/porsche/re_po_po426_top/rbp_ussper_aod.re_po_po426_top.value.json",
+            "rbp_vme:re/porsche/re_po_po426_top/rbp_vme_vehicle.re_po_po426_top.value.json"
+          ]
+        },
+        "re_po_po983_turbo": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/porsche/re_po_po983_turbo/rbp_systemwide_vehpara.re_po_po983_turbo.value.json",
+            "rbp_configmaster:re/porsche/re_po_po983_turbo/rbp_systemwide_senspos.re_po_po983_turbo.value.json",
+            "rbp_configmaster:re/porsche/re_po_po983_turbo/rbp_systemwide_vehcontour.re_po_po983_turbo.value.json",
+            "rbp_configmaster:re/porsche/re_po_po983_turbo/rbp_systemwide_steering.re_po_po983_turbo.value.json",
+            "rbp_uss6mp:re/porsche/re_po_po983_turbo/uss6mp_adaptthreshlimcurve.re_po_po983_turbo.value.json",
+            "rbp_ussper:re/porsche/re_po_po983_turbo/ussper_efi_filtergroup.re_po_po983_turbo.value.json",
+            "rbp_ussper:re/porsche/re_po_po983_turbo/ussper_efi_filtidledist.re_po_po983_turbo.value.json",
+            "rbp_ussper:re/porsche/re_po_po983_turbo/ussper_efi_filtnf_swa.re_po_po983_turbo.value.json",
+            "rbp_ussper:re/porsche/re_po_po983_turbo/ussper_efi_filtnf.re_po_po983_turbo.value.json",
+            "rbp_ussper:re/porsche/re_po_po983_turbo/rbp_ussper_aod.re_po_po983_turbo.value.json",
+            "rbp_vme:re/porsche/re_po_po983_turbo/rbp_vme_vehicle.re_po_po983_turbo.value.json"
+          ]
+        },
+        "re_nio_force_12ch": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/nio/re_nio_force_12ch/rbp_systemwide_vehpara.re_nio_force_12ch.value.json",
+            "rbp_configmaster:re/nio/re_nio_force_12ch/rbp_systemwide_senspos.re_nio_force_12ch.value.json",
+            "rbp_configmaster:re/nio/re_nio_force_12ch/rbp_systemwide_vehcontour.re_nio_force_12ch.value.json",
+            "rbp_configmaster:re/nio/re_nio_force_12ch/rbp_systemwide_steering.re_nio_force_12ch.value.json",
+            "rbp_uss6mp:re/nio/re_nio_force_12ch/uss6mp_adaptthreshlimcurve.re_nio_force_12ch.value.json",
+            "rbp_ussper:re/nio/re_nio_force_12ch/ussper_efi_filtergroup.re_nio_force_12ch.value.json",
+            "rbp_ussper:re/nio/re_nio_force_12ch/ussper_efi_filtidledist.re_nio_force_12ch.value.json",
+            "rbp_ussper:re/nio/re_nio_force_12ch/ussper_efi_filtnf_swa.re_nio_force_12ch.value.json",
+            "rbp_ussper:re/nio/re_nio_force_12ch/ussper_efi_filtnf.re_nio_force_12ch.value.json",
+            "rbp_ussper:re/nio/re_nio_force_12ch/rbp_ussper_aod.re_nio_force_12ch.value.json",
+            "rbp_vme:re/nio/re_nio_force_12ch/rbp_vme_vehicle.re_nio_force_12ch.value.json"
+          ]
+        },
+        "re_dai_w213_60_61": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_w213_60_61/rbp_systemwide_vehpara.re_dai_w213_60_61.value.json",
+            "rbp_configmaster:re/daimler/re_dai_w213_60_61/rbp_systemwide_senspos.re_dai_w213_60_61.value.json",
+            "rbp_configmaster:re/daimler/re_dai_w213_60_61/rbp_systemwide_vehcontour.re_dai_w213_60_61.value.json",
+            "rbp_configmaster:re/daimler/re_dai_w213_60_61/rbp_systemwide_steering.re_dai_w213_60_61.value.json",
+            "rbp_uss6mp:re/daimler/re_dai_w213_60_61/uss6mp_adaptthreshlimcurve.re_dai_w213_60_61.value.json",
+            "rbp_ussper:re/daimler/re_dai_w213_60_61/ussper_efi_filtergroup.re_dai_w213_60_61.value.json",
+            "rbp_ussper:re/daimler/re_dai_w213_60_61/ussper_efi_filtidledist.re_dai_w213_60_61.value.json",
+            "rbp_ussper:re/daimler/re_dai_w213_60_61/ussper_efi_filtnf_swa.re_dai_w213_60_61.value.json",
+            "rbp_ussper:re/daimler/re_dai_w213_60_61/ussper_efi_filtnf.re_dai_w213_60_61.value.json",
+            "rbp_ussper:re/daimler/re_dai_w213_60_61/rbp_ussper_aod.re_dai_w213_60_61.value.json",
+            "rbp_vme:re/daimler/re_dai_w213_60_61/rbp_vme_vehicle.re_dai_w213_60_61.value.json"
+          ]
+        },
+        "re_gm_malibu": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/gm/re_gm_malibu/rbp_systemwide_vehpara.re_gm_malibu.value.json",
+            "rbp_configmaster:re/gm/re_gm_malibu/rbp_systemwide_senspos.re_gm_malibu.value.json",
+            "rbp_configmaster:re/gm/re_gm_malibu/rbp_systemwide_vehcontour.re_gm_malibu.value.json",
+            "rbp_configmaster:re/gm/re_gm_malibu/rbp_systemwide_steering.re_gm_malibu.value.json",
+            "rbp_uss6mp:re/gm/re_gm_malibu/uss6mp_adaptthreshlimcurve.re_gm_malibu.value.json",
+            "rbp_ussper:re/gm/re_gm_malibu/ussper_efi_filtergroup.re_gm_malibu.value.json",
+            "rbp_ussper:re/gm/re_gm_malibu/ussper_efi_filtidledist.re_gm_malibu.value.json",
+            "rbp_ussper:re/gm/re_gm_malibu/ussper_efi_filtnf_swa.re_gm_malibu.value.json",
+            "rbp_ussper:re/gm/re_gm_malibu/ussper_efi_filtnf.re_gm_malibu.value.json",
+            "rbp_ussper:re/gm/re_gm_malibu/rbp_ussper_aod.re_gm_malibu.value.json",
+            "rbp_vme:re/gm/re_gm_malibu/rbp_vme_vehicle.re_gm_malibu.value.json"
+          ]
+        },
+        "re_gm_malibu_upper_row": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/gm/re_gm_malibu_upper_row/rbp_systemwide_vehpara.re_gm_malibu_upper_row.value.json",
+            "rbp_configmaster:re/gm/re_gm_malibu_upper_row/rbp_systemwide_senspos.re_gm_malibu_upper_row.value.json",
+            "rbp_configmaster:re/gm/re_gm_malibu_upper_row/rbp_systemwide_vehcontour.re_gm_malibu_upper_row.value.json",
+            "rbp_configmaster:re/gm/re_gm_malibu_upper_row/rbp_systemwide_steering.re_gm_malibu_upper_row.value.json",
+            "rbp_uss6mp:re/gm/re_gm_malibu_upper_row/uss6mp_adaptthreshlimcurve.re_gm_malibu_upper_row.value.json",
+            "rbp_ussper:re/gm/re_gm_malibu_upper_row/ussper_efi_filtergroup.re_gm_malibu_upper_row.value.json",
+            "rbp_ussper:re/gm/re_gm_malibu_upper_row/ussper_efi_filtidledist.re_gm_malibu_upper_row.value.json",
+            "rbp_ussper:re/gm/re_gm_malibu_upper_row/ussper_efi_filtnf_swa.re_gm_malibu_upper_row.value.json",
+            "rbp_ussper:re/gm/re_gm_malibu_upper_row/ussper_efi_filtnf.re_gm_malibu_upper_row.value.json",
+            "rbp_ussper:re/gm/re_gm_malibu_upper_row/rbp_ussper_aod.re_gm_malibu_upper_row.value.json",
+            "rbp_vme:re/gm/re_gm_malibu_upper_row/rbp_vme_vehicle.re_gm_malibu_upper_row.value.json"
+          ]
+        },
+        "re_jetour_e0y": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/jetour/re_jetour_e0y/rbp_systemwide_vehpara.re_jetour_e0y.value.json",
+            "rbp_configmaster:re/jetour/re_jetour_e0y/rbp_systemwide_senspos.re_jetour_e0y.value.json",
+            "rbp_configmaster:re/jetour/re_jetour_e0y/rbp_systemwide_vehcontour.re_jetour_e0y.value.json",
+            "rbp_configmaster:re/jetour/re_jetour_e0y/rbp_systemwide_steering.re_jetour_e0y.value.json",
+            "rbp_uss6mp:re/jetour/re_jetour_e0y/uss6mp_adaptthreshlimcurve.re_jetour_e0y.value.json",
+            "rbp_ussper:re/jetour/re_jetour_e0y/ussper_efi_filtergroup.re_jetour_e0y.value.json",
+            "rbp_ussper:re/jetour/re_jetour_e0y/ussper_efi_filtidledist.re_jetour_e0y.value.json",
+            "rbp_ussper:re/jetour/re_jetour_e0y/ussper_efi_filtnf_swa.re_jetour_e0y.value.json",
+            "rbp_ussper:re/jetour/re_jetour_e0y/ussper_efi_filtnf.re_jetour_e0y.value.json",
+            "rbp_ussper:re/jetour/re_jetour_e0y/rbp_ussper_aod.re_jetour_e0y.value.json",
+            "rbp_vme:re/jetour/re_jetour_e0y/rbp_vme_vehicle.re_jetour_e0y.value.json"
+          ]
+        },
+        "re_gwm_b01": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/gwm/re_gwm_b01/rbp_systemwide_vehpara.re_gwm_b01.value.json",
+            "rbp_configmaster:re/gwm/re_gwm_b01/rbp_systemwide_senspos.re_gwm_b01.value.json",
+            "rbp_configmaster:re/gwm/re_gwm_b01/rbp_systemwide_vehcontour.re_gwm_b01.value.json",
+            "rbp_configmaster:re/gwm/re_gwm_b01/rbp_systemwide_steering.re_gwm_b01.value.json",
+            "rbp_uss6mp:re/gwm/re_gwm_b01/uss6mp_adaptthreshlimcurve.re_gwm_b01.value.json",
+            "rbp_ussper:re/gwm/re_gwm_b01/ussper_efi_filtergroup.re_gwm_b01.value.json",
+            "rbp_ussper:re/gwm/re_gwm_b01/ussper_efi_filtidledist.re_gwm_b01.value.json",
+            "rbp_ussper:re/gwm/re_gwm_b01/ussper_efi_filtnf_swa.re_gwm_b01.value.json",
+            "rbp_ussper:re/gwm/re_gwm_b01/ussper_efi_filtnf.re_gwm_b01.value.json",
+            "rbp_ussper:re/gwm/re_gwm_b01/rbp_ussper_aod.re_gwm_b01.value.json",
+            "rbp_vme:re/gwm/re_gwm_b01/rbp_vme_vehicle.re_gwm_b01.value.json"
+          ]
+        },
+        "re_tata_nexon_red_nexon": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/tata/re_tata_nexon_red_nexon/rbp_systemwide_vehpara.re_tata_nexon_red_nexon.value.json",
+            "rbp_configmaster:re/tata/re_tata_nexon_red_nexon/rbp_systemwide_senspos.re_tata_nexon_red_nexon.value.json",
+            "rbp_configmaster:re/tata/re_tata_nexon_red_nexon/rbp_systemwide_vehcontour.re_tata_nexon_red_nexon.value.json",
+            "rbp_configmaster:re/tata/re_tata_nexon_red_nexon/rbp_systemwide_steering.re_tata_nexon_red_nexon.value.json",
+            "rbp_uss6mp:re/tata/re_tata_nexon_red_nexon/uss6mp_adaptthreshlimcurve.re_tata_nexon_red_nexon.value.json",
+            "rbp_ussper:re/tata/re_tata_nexon_red_nexon/ussper_efi_filtergroup.re_tata_nexon_red_nexon.value.json",
+            "rbp_ussper:re/tata/re_tata_nexon_red_nexon/ussper_efi_filtidledist.re_tata_nexon_red_nexon.value.json",
+            "rbp_ussper:re/tata/re_tata_nexon_red_nexon/ussper_efi_filtnf_swa.re_tata_nexon_red_nexon.value.json",
+            "rbp_ussper:re/tata/re_tata_nexon_red_nexon/ussper_efi_filtnf.re_tata_nexon_red_nexon.value.json",
+            "rbp_ussper:re/tata/re_tata_nexon_red_nexon/rbp_ussper_aod.re_tata_nexon_red_nexon.value.json",
+            "rbp_vme:re/tata/re_tata_nexon_red_nexon/rbp_vme_vehicle.re_tata_nexon_red_nexon.value.json"
+          ]
+        },
+        "re_tata_nexon_adas_fusion": {
+          "base": "&rbp_oneparking:re_tata_nexon_red_nexon"
+        },
+        "re_tata_nexon_system_hil": {
+          "base": "&rbp_oneparking:re_tata_nexon_red_nexon"
+        },
+        "re_audi_au592_ell": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_audi_au592_ell/rbp_systemwide_vehpara.re_audi_au592_ell.value.json",
+            "rbp_configmaster:re/audi/re_audi_au592_ell/rbp_systemwide_senspos.re_audi_au592_ell.value.json",
+            "rbp_configmaster:re/audi/re_audi_au592_ell/rbp_systemwide_vehcontour.re_audi_au592_ell.value.json",
+            "rbp_configmaster:re/audi/re_audi_au592_ell/rbp_systemwide_steering.re_audi_au592_ell.value.json",
+            "rbp_configmaster:re/audi/re_audi_au592_ell/rbp_systemwide_guidance.re_audi_au592_ell.value.json",
+            "rbp_uss6mp:re/audi/re_audi_au592_ell/uss6mp_adaptthreshlimcurve.re_audi_au592_ell.value.json",
+            "rbp_ussper:re/audi/re_audi_au592_ell/ussper_efi_filtergroup.re_audi_au592_ell.value.json",
+            "rbp_ussper:re/audi/re_audi_au592_ell/ussper_efi_filtidledist.re_audi_au592_ell.value.json",
+            "rbp_ussper:re/audi/re_audi_au592_ell/ussper_efi_filtnf_swa.re_audi_au592_ell.value.json",
+            "rbp_ussper:re/audi/re_audi_au592_ell/ussper_efi_filtnf.re_audi_au592_ell.value.json",
+            "rbp_ussper:re/audi/re_audi_au592_ell/rbp_ussper_aod.re_audi_au592_ell.value.json",
+            "rbp_vme:re/audi/re_audi_au592_ell/rbp_vme_vehicle.re_audi_au592_ell.value.json"
+          ]
+        },
+        "re_vw_vn41s_0": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/vw/re_vw_vn41s_0/rbp_systemwide_vehpara.re_vw_vn41s_0.value.json",
+            "rbp_configmaster:re/vw/re_vw_vn41s_0/rbp_systemwide_senspos.re_vw_vn41s_0.value.json",
+            "rbp_configmaster:re/vw/re_vw_vn41s_0/rbp_systemwide_vehcontour.re_vw_vn41s_0.value.json",
+            "rbp_configmaster:re/vw/re_vw_vn41s_0/rbp_systemwide_steering.re_vw_vn41s_0.value.json",
+            "rbp_uss6mp:re/vw/re_vw_vn41s_0/uss6mp_adaptthreshlimcurve.re_vw_vn41s_0.value.json",
+            "rbp_ussper:re/vw/re_vw_vn41s_0/ussper_efi_filtergroup.re_vw_vn41s_0.value.json",
+            "rbp_ussper:re/vw/re_vw_vn41s_0/ussper_efi_filtidledist.re_vw_vn41s_0.value.json",
+            "rbp_ussper:re/vw/re_vw_vn41s_0/ussper_efi_filtnf_swa.re_vw_vn41s_0.value.json",
+            "rbp_ussper:re/vw/re_vw_vn41s_0/ussper_efi_filtnf.re_vw_vn41s_0.value.json",
+            "rbp_ussper:re/vw/re_vw_vn41s_0/rbp_ussper_aod.re_vw_vn41s_0.value.json",
+            "rbp_vme:re/vw/re_vw_vn41s_0/rbp_vme_vehicle.re_vw_vn41s_0.value.json"
+          ]
+        },
+        "re_gen6_dai_s213_bp": {
+          "base": "&rbp_oneparking:re_gen6_dai_s213",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_gen6_dai_s213_bp/rbp_systemwide_senspos.re_gen6_dai_s213_bp.value.json",
+            "rbp_ussper:re/daimler/re_gen6_dai_s213_bp/ussper_efi_filtnf_swa.re_gen6_dai_s213_bp.value.json",
+            "rbp_ussper:re/daimler/re_gen6_dai_s213_bp/ussper_efi_filtnf.re_gen6_dai_s213_bp.value.json"
+          ]
+        },
+        "re_gen6_dai_s213_braunbaer": {
+          "base": "&rbp_oneparking:re_gen6_dai_s213",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_gen6_dai_s213_braunbaer/rbp_systemwide_senspos.re_gen6_dai_s213_braunbaer.value.json"
+          ]
+        },
+        "re_jeep_grand_wagoneer": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/jeep/re_jeep_grand_wagoneer/rbp_systemwide_vehpara.re_jeep_grand_wagoneer.value.json",
+            "rbp_configmaster:re/jeep/re_jeep_grand_wagoneer/rbp_systemwide_senspos.re_jeep_grand_wagoneer.value.json",
+            "rbp_configmaster:re/jeep/re_jeep_grand_wagoneer/rbp_systemwide_vehcontour.re_jeep_grand_wagoneer.value.json",
+            "rbp_configmaster:re/jeep/re_jeep_grand_wagoneer/rbp_systemwide_steering.re_jeep_grand_wagoneer.value.json",
+            "rbp_configmaster:re/jeep/re_jeep_grand_wagoneer/rbp_systemwide_guidance.re_jeep_grand_wagoneer.value.json",
+            "rbp_uss6mp:re/jeep/re_jeep_grand_wagoneer/uss6mp_adaptthreshlimcurve.re_jeep_grand_wagoneer.value.json",
+            "rbp_ussper:re/jeep/re_jeep_grand_wagoneer/ussper_efi_filtergroup.re_jeep_grand_wagoneer.value.json",
+            "rbp_ussper:re/jeep/re_jeep_grand_wagoneer/ussper_efi_filtidledist.re_jeep_grand_wagoneer.value.json",
+            "rbp_ussper:re/jeep/re_jeep_grand_wagoneer/ussper_efi_filtnf_swa.re_jeep_grand_wagoneer.value.json",
+            "rbp_ussper:re/jeep/re_jeep_grand_wagoneer/ussper_efi_filtnf.re_jeep_grand_wagoneer.value.json",
+            "rbp_ussper:re/jeep/re_jeep_grand_wagoneer/rbp_ussper_aod.re_jeep_grand_wagoneer.value.json",
+            "rbp_vme:re/jeep/re_jeep_grand_wagoneer/rbp_vme_vehicle.re_jeep_grand_wagoneer.value.json"
+          ]
+        },
+        "re_jeep_grand_cherokee": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/jeep/re_jeep_grand_wagoneer/rbp_systemwide_vehpara.re_jeep_grand_wagoneer.value.json",
+            "rbp_configmaster:re/jeep/re_jeep_grand_wagoneer/rbp_systemwide_senspos.re_jeep_grand_wagoneer.value.json",
+            "rbp_configmaster:re/jeep/re_jeep_grand_wagoneer/rbp_systemwide_vehcontour.re_jeep_grand_wagoneer.value.json",
+            "rbp_configmaster:re/jeep/re_jeep_grand_cherokee/rbp_systemwide_steering.re_jeep_grand_cherokee.value.json",
+            "rbp_uss6mp:re/jeep/re_jeep_grand_wagoneer/uss6mp_adaptthreshlimcurve.re_jeep_grand_wagoneer.value.json",
+            "rbp_ussper:re/jeep/re_jeep_grand_wagoneer/ussper_efi_filtergroup.re_jeep_grand_wagoneer.value.json",
+            "rbp_ussper:re/jeep/re_jeep_grand_wagoneer/ussper_efi_filtidledist.re_jeep_grand_wagoneer.value.json",
+            "rbp_ussper:re/jeep/re_jeep_grand_wagoneer/ussper_efi_filtnf_swa.re_jeep_grand_wagoneer.value.json",
+            "rbp_ussper:re/jeep/re_jeep_grand_wagoneer/ussper_efi_filtnf.re_jeep_grand_wagoneer.value.json",
+            "rbp_ussper:re/jeep/re_jeep_grand_wagoneer/rbp_ussper_aod.re_jeep_grand_wagoneer.value.json",
+            "rbp_vme:re/jeep/re_jeep_grand_wagoneer/rbp_vme_vehicle.re_jeep_grand_wagoneer.value.json"
+          ]
+        },
+        "re_dai_s213_eisbaer": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_s213_eisbaer/rbp_systemwide_vehpara.re_dai_s213_eisbaer.value.json",
+            "rbp_configmaster:re/daimler/re_dai_s213_eisbaer/rbp_systemwide_senspos.re_dai_s213_eisbaer.value.json",
+            "rbp_configmaster:re/daimler/re_dai_s213_eisbaer/rbp_systemwide_vehcontour.re_dai_s213_eisbaer.value.json",
+            "rbp_configmaster:re/daimler/re_dai_s213_eisbaer/rbp_systemwide_steering.re_dai_s213_eisbaer.value.json",
+            "rbp_uss6mp:re/daimler/re_dai_s213_eisbaer/uss6mp_adaptthreshlimcurve.re_dai_s213_eisbaer.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_eisbaer/ussper_efi_filtergroup.re_dai_s213_eisbaer.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_eisbaer/ussper_efi_filtidledist.re_dai_s213_eisbaer.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_eisbaer/ussper_efi_filtnf_swa.re_dai_s213_eisbaer.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_eisbaer/ussper_efi_filtnf.re_dai_s213_eisbaer.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_eisbaer/rbp_ussper_aod.re_dai_s213_eisbaer.value.json",
+            "rbp_vme:re/daimler/re_dai_s213_eisbaer/rbp_vme_vehicle.re_dai_s213_eisbaer.value.json"
+          ]
+        },
+        "re_dai_s213_bp": {
+          "base": "&rbp_oneparking:re_dai_s213_eisbaer",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_s213_bp/rbp_systemwide_senspos.re_dai_s213_bp.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_bp/ussper_efi_filtnf_swa.re_dai_s213_bp.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_bp/ussper_efi_filtnf.re_dai_s213_bp.value.json"
+          ]
+        },
+        "re_dai_s213_braunbaer": {
+          "base": "&rbp_oneparking:re_dai_s213_eisbaer",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_s213_braunbaer/rbp_systemwide_senspos.re_dai_s213_braunbaer.value.json"
+          ]
+        },
+        "re_dai_s213_zeus": {
+          "base": "&rbp_oneparking:re_dai_s213_eisbaer"
+        },
+        "re_peugeot_508_whitelion": {
+          "base": "&rbp_oneparking:re_peugeot_508_redlion",
+          "patches": [
+            "rbp_configmaster:re/peugeot/re_peugeot_508_whitelion/rbp_systemwide_senspos.re_peugeot_508_whitelion.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_whitelion/ussper_efi_filtidledist.re_peugeot_508_whitelion.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_whitelion/ussper_efi_filtnf_swa.re_peugeot_508_whitelion.value.json",
+            "rbp_ussper:re/peugeot/re_peugeot_508_whitelion/ussper_efi_filtnf.re_peugeot_508_whitelion.value.json",
+            "rbp_vme:re/peugeot/re_peugeot_508_whitelion/rbp_vme_vehicle.re_peugeot_508_whitelion.value.json"
+          ]
+        },
+        "re_dai_s213_bp_nfov": {
+          "base": "&rbp_oneparking:re_dai_s213_bp_wfov",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_s213_bp_nfov/rbp_systemwide_senspos.re_dai_s213_bp_nfov.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_bp_nfov/ussper_efi_filtidledist.re_dai_s213_bp_nfov.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_bp_nfov/ussper_efi_filtnf.re_dai_s213_bp_nfov.value.json"
+          ]
+        },
+        "re_dai_s213_bp_wfov": {
+          "base": "&rbp_oneparking:re_dai_s213_eisbaer",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_s213_bp_wfov/rbp_systemwide_senspos.re_dai_s213_bp_wfov.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_bp_wfov/ussper_efi_filtidledist.re_dai_s213_bp_wfov.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_bp_wfov/ussper_efi_filtnf_swa.re_dai_s213_bp_wfov.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_bp_wfov/ussper_efi_filtnf.re_dai_s213_bp_wfov.value.json"
+          ]
+        },
+        "re_opel_bumpers_e2sb_base_marco_pelle": {
+          "base": "&rbp_oneparking:re_dai_s213_eisbaer",
+          "patches": [
+            "rbp_configmaster:re/opel/re_opel_bumpers_e2sb_base_marco_pelle/rbp_systemwide_vehpara.re_opel_bumpers_e2sb_base_marco_pelle.value.json",
+            "rbp_configmaster:re/opel/re_opel_bumpers_e2sb_base_marco_pelle/rbp_systemwide_senspos.re_opel_bumpers_e2sb_base_marco_pelle.value.json",
+            "rbp_configmaster:re/opel/re_opel_bumpers_e2sb_base_marco_pelle/rbp_systemwide_vehcontour.re_opel_bumpers_e2sb_base_marco_pelle.value.json",
+            "rbp_uss6mp:re/opel/re_opel_bumpers_e2sb_base_marco_pelle/uss6mp_adaptthreshlimcurve.re_opel_bumpers_e2sb_base_marco_pelle.value.json",
+            "rbp_ussper:re/opel/re_opel_bumpers_e2sb_base_marco_pelle/ussper_efi_filtergroup.re_opel_bumpers_e2sb_base_marco_pelle.value.json",
+            "rbp_ussper:re/opel/re_opel_bumpers_e2sb_base_marco_pelle/ussper_efi_filtidledist.re_opel_bumpers_e2sb_base_marco_pelle.value.json",
+            "rbp_ussper:re/opel/re_opel_bumpers_e2sb_base_marco_pelle/ussper_efi_filtnf_swa.re_opel_bumpers_e2sb_base_marco_pelle.value.json",
+            "rbp_ussper:re/opel/re_opel_bumpers_e2sb_base_marco_pelle/ussper_efi_filtnf.re_opel_bumpers_e2sb_base_marco_pelle.value.json"
+          ]
+        },
+        "re_dai_s213_baracuda_uss7": {
+          "base": "&rbp_oneparking:re_dai_s213_eisbaer",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_s213_baracuda_uss7/rbp_systemwide_senspos.re_dai_s213_baracuda_uss7.value.json",
+            "rbp_uss6mp:re/daimler/re_dai_s213_baracuda_uss7/uss6mp_adaptthreshlimcurve.re_dai_s213_baracuda_uss7.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_baracuda_uss7/ussper_efi_filtidledist.re_dai_s213_baracuda_uss7.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_baracuda_uss7/ussper_efi_filtnf_swa.re_dai_s213_baracuda_uss7.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_baracuda_uss7/ussper_efi_filtnf.re_dai_s213_baracuda_uss7.value.json"
+          ]
+        },
+        "re_dai_s213_baracuda_dsi3": {
+          "base": "&rbp_oneparking:re_dai_s213_eisbaer",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_s213_baracuda_dsi3/rbp_systemwide_senspos.re_dai_s213_baracuda_dsi3.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_baracuda_dsi3/ussper_efi_filtidledist.re_dai_s213_baracuda_dsi3.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_baracuda_dsi3/ussper_efi_filtnf_swa.re_dai_s213_baracuda_dsi3.value.json",
+            "rbp_ussper:re/daimler/re_dai_s213_baracuda_dsi3/ussper_efi_filtnf.re_dai_s213_baracuda_dsi3.value.json"
+          ]
+        },
+        "re_mb_dai_w213_bison": {
+          "base": "&rbp_oneparking:re_mb_dai_w213",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_mb_dai_w213_bison/rbp_systemwide_senspos.re_mb_dai_w213_bison.value.json"
+          ]
+        },
+        "re_vw_vn41s_0_green_mamba": {
+          "base": "&rbp_oneparking:re_vw_vn41s_0"
+        },
+        "re_vw_arteon": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/vw/re_vw_arteon/rbp_systemwide_vehpara.re_vw_arteon.value.json",
+            "rbp_configmaster:re/vw/re_vw_arteon/rbp_systemwide_senspos.re_vw_arteon.value.json",
+            "rbp_configmaster:re/vw/re_vw_arteon/rbp_systemwide_vehcontour.re_vw_arteon.value.json",
+            "rbp_configmaster:re/vw/re_vw_arteon/rbp_systemwide_steering.re_vw_arteon.value.json",
+            "rbp_uss6mp:re/vw/re_vw_arteon/uss6mp_adaptthreshlimcurve.re_vw_arteon.value.json",
+            "rbp_ussper:re/vw/re_vw_arteon/ussper_efi_filtidledist.re_vw_arteon.value.json",
+            "rbp_ussper:re/vw/re_vw_arteon/ussper_efi_filtnf_swa.re_vw_arteon.value.json",
+            "rbp_ussper:re/vw/re_vw_arteon/ussper_efi_filtnf.re_vw_arteon.value.json",
+            "rbp_vme:re/vw/re_vw_arteon/rbp_vme_vehicle.re_vw_arteon.value.json"
+          ]
+        },
+        "re_mmc_outlander_samurai": {
+          "base": "&rbp_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/mmc/re_mmc_outlander_samurai/rbp_systemwide_vehpara.re_mmc_outlander_samurai.value.json",
+            "rbp_configmaster:re/mmc/re_mmc_outlander_samurai/rbp_systemwide_senspos.re_mmc_outlander_samurai.value.json",
+            "rbp_configmaster:re/mmc/re_mmc_outlander_samurai/rbp_systemwide_vehcontour.re_mmc_outlander_samurai.value.json",
+            "rbp_configmaster:re/mmc/re_mmc_outlander_samurai/rbp_systemwide_steering.re_mmc_outlander_samurai.value.json",
+            "rbp_uss6mp:re/mmc/re_mmc_outlander_samurai/uss6mp_adaptthreshlimcurve.re_mmc_outlander_samurai.value.json",
+            "rbp_ussper:re/mmc/re_mmc_outlander_samurai/ussper_efi_filtidledist.re_mmc_outlander_samurai.value.json",
+            "rbp_ussper:re/mmc/re_mmc_outlander_samurai/ussper_efi_filtnf_swa.re_mmc_outlander_samurai.value.json",
+            "rbp_ussper:re/mmc/re_mmc_outlander_samurai/ussper_efi_filtnf.re_mmc_outlander_samurai.value.json",
+            "rbp_vme:re/mmc/re_mmc_outlander_samurai/rbp_vme_vehicle.re_mmc_outlander_samurai.value.json"
+          ]
+        }
+      }
+    },
+    "ccp": {
+      "options": {}
+    },
+    "mca": {
+      "options": {}
+    },
+    "mot": {
+      "options": {}
+    },
+    "mot_vehicle": {
+      "options": {}
+    },
+    "motactitf": {
+      "options": {}
+    },
+    "mtp": {
+      "options": {}
+    },
+    "nfm": {
+      "options": {}
+    },
+    "parking_style": {
+      "options": {}
+    },
+    "pdc": {
+      "options": {}
+    },
+    "pfc": {
+      "options": {}
+    },
+    "pgd": {
+      "options": {}
+    },
+    "park_core_pmp": {
+      "options": {}
+    },
+    "pmphmi": {
+      "options": {}
+    },
+    "park_core_psd": {
+      "options": {}
+    },
+    "park_core_vehicle": {
+      "options": {}
+    },
+    "trx": {
+      "options": {}
+    },
+    "uss6mp": {
+      "options": {}
+    },
+    "ussper": {
+      "options": {}
+    },
+    "vme": {
+      "options": {}
+    },
+    "steeringwheelside": {
+      "options": {}
+    }
+  }
+}

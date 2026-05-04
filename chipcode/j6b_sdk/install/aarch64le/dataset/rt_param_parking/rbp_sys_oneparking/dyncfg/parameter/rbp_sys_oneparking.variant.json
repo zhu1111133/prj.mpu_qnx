@@ -1,0 +1,298 @@
+{
+  "modules": {
+    "nfm_height_model_uss": {
+      "persistent": true,
+      "options": {
+        "nfm_height_model_uss_jlr_l460": {
+          "base": "&rbp_nfm:nfm_height_model_uss_without_rdc",
+          "patches": [
+            "rbp_sys_oneparking:rbp_nfm/vehicles/jlr/l460_rhino/rbp_nfm_static_height_ussrnnmodel_frontbrake.jlr_l460_rhino.value.json",
+            "rbp_sys_oneparking:rbp_nfm/vehicles/jlr/l460_rhino/rbp_nfm_static_height_ussrnnmodel_frontdisplay.jlr_l460_rhino.value.json",
+            "rbp_sys_oneparking:rbp_nfm/vehicles/jlr/l460_rhino/rbp_nfm_static_height_ussrnnmodel_rearbrake.jlr_l460_rhino.value.json",
+            "rbp_sys_oneparking:rbp_nfm/vehicles/jlr/l460_rhino/rbp_nfm_static_height_ussrnnmodel_reardisplay.jlr_l460_rhino.value.json"
+          ]
+        },
+        "nfm_height_model_uss_peugeot_508_lions": {
+          "base": "&rbp_nfm:nfm_height_model_uss_without_rdc",
+          "patches": [
+            "rbp_sys_oneparking:rbp_nfm/vehicles/peugeot/508_lions/rbp_nfm_static_height_ussrnnmodel_frontbrake.peugeot_508_lions.value.json",
+            "rbp_sys_oneparking:rbp_nfm/vehicles/peugeot/508_lions/rbp_nfm_static_height_ussrnnmodel_frontdisplay.peugeot_508_lions.value.json",
+            "rbp_sys_oneparking:rbp_nfm/vehicles/peugeot/508_lions/rbp_nfm_static_height_ussrnnmodel_rearbrake.peugeot_508_lions.value.json",
+            "rbp_sys_oneparking:rbp_nfm/vehicles/peugeot/508_lions/rbp_nfm_static_height_ussrnnmodel_reardisplay.peugeot_508_lions.value.json"
+          ]
+        }
+      }
+    },
+    "uss7mpb_ecuasic": {
+      "persistent": true,
+      "options": {}
+    },
+    "uss7mpb_outmod": {
+      "persistent": true,
+      "options": {}
+    },
+    "uss7mpb_sensasic": {
+      "persistent": true,
+      "options": {}
+    },
+    "uss7mpb_system_cfg": {
+      "persistent": true,
+      "options": {
+        "08ch_bison": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_sys_oneparking:rbp_uss7mpb/rbp_uss7mpb_premiumandcomfort_system_config.bison_08ch.value.json"
+          ]
+        },
+        "12ch_baracuda": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_sys_oneparking:rbp_uss7mpb/rbp_uss7mpb_premiumandcomfort_system_config.baracuda.value.json"
+          ]
+        },
+        "12ch_bison": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_sys_oneparking:rbp_uss7mpb/rbp_uss7mpb_premiumandcomfort_system_config.bison_12ch.value.json"
+          ]
+        },
+        "12ch_eagle": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_sys_oneparking:rbp_uss7mpb/rbp_uss7mpb_premiumandcomfort_system_config.eagle.value.json"
+          ]
+        },
+        "12ch_green_mamba": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_sys_oneparking:rbp_uss7mpb/rbp_uss7mpb_premiumandcomfort_system_config.green_mamba.value.json"
+          ]
+        }
+      }
+    },
+    "vehicle": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_camposfront.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_camposleft.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_camposrear.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_camposright.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_guidance.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_senspos.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_steering.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_uss7_adaptlim.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_vehcontour.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_vehpara.defaults.value.json",
+            "rbp_mtp:rbp_mtp_pfp.defaults.value.json",
+            "rbp_nfm:rbp_nfm_static_height_specific.onefitsall.value.json",
+            "rbp_uss6mp:uss6mp_adaptthreshlimcurve.defaults.value.json",
+            "rbp_ussper:rbp_ussper_aod.defaults.value.json",
+            "rbp_ussper:rbp_ussper_sdn_filtergroup.defaults.value.json",
+            "rbp_ussper:rbp_ussper_sdn_filtidledist.defaults.value.json",
+            "rbp_ussper:rbp_ussper_sdn_filtnf.defaults.value.json",
+            "rbp_vme:rbp_vme_vehicle.defaults.value.json"
+          ]
+        },
+        "isuzu_rs00_wide": {
+          "base": "&rbp_sys_oneparking:default",
+          "patches": [
+            "rbp_sys_oneparking:core/isuzu_rs00_wide/rbp_systemwide_guidance.isuzu_rs00_wide.value.json",
+            "rbp_sys_oneparking:core/isuzu_rs00_wide/rbp_systemwide_senspos.isuzu_rs00_wide.value.json",
+            "rbp_sys_oneparking:core/isuzu_rs00_wide/rbp_systemwide_steering.isuzu_rs00_wide.value.json",
+            "rbp_sys_oneparking:core/isuzu_rs00_wide/rbp_systemwide_vehcontour.isuzu_rs00_wide.value.json",
+            "rbp_sys_oneparking:core/isuzu_rs00_wide/rbp_systemwide_vehpara.isuzu_rs00_wide.value.json",
+            "rbp_sys_oneparking:core/isuzu_rs00_wide/uss6mp_adaptthreshlimcurve.isuzu_rs00_wide.value.json",
+            "rbp_sys_oneparking:core/isuzu_rs00_wide/rbp_ussper_sdn_filtergroup.isuzu_rs00_wide.value.json",
+            "rbp_sys_oneparking:core/isuzu_rs00_wide/rbp_ussper_sdn_filtidledist.isuzu_rs00_wide.value.json",
+            "rbp_sys_oneparking:core/isuzu_rs00_wide/rbp_ussper_sdn_filtnf.isuzu_rs00_wide.value.json",
+            "rbp_sys_oneparking:core/isuzu_rs00_wide/rbp_vme_vehicle.isuzu_rs00_wide.value.json"
+          ]
+        },
+        "jlr_l663_110": {
+          "base": "&rbp_sys_oneparking:default",
+          "patches": [
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_senspos.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_steering.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_vehcontour.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_vehpara.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_uss6mp/uss6mp_adaptthreshlimcurve.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_ussper/rbp_ussper_sdn_filtergroup.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_ussper/rbp_ussper_sdn_filtidledist.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_ussper/rbp_ussper_sdn_filtnf.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_vme/rbp_vme_vehicle.jlr_l663_110.value.json"
+          ]
+        },
+        "jlr_l663_110_trim": {
+          "base": "&rbp_sys_oneparking:default",
+          "patches": [
+            "rbp_sys_oneparking:core/jlr_l663_110_trim/rbp_systemwide_senspos.jlr_l663_110_trim.value.json",
+            "rbp_sys_oneparking:core/jlr_l663_110_trim/rbp_systemwide_steering.jlr_l663_110_trim.value.json",
+            "rbp_sys_oneparking:core/jlr_l663_110_trim/rbp_systemwide_vehcontour.jlr_l663_110_trim.value.json",
+            "rbp_sys_oneparking:core/jlr_l663_110_trim/rbp_systemwide_vehpara.jlr_l663_110_trim.value.json",
+            "rbp_sys_oneparking:core/jlr_l663_110_trim/uss6mp_adaptthreshlimcurve.jlr_l663_110_trim.value.json",
+            "rbp_sys_oneparking:core/jlr_l663_110_trim/rbp_ussper_sdn_filtergroup.jlr_l663_110_trim.value.json",
+            "rbp_sys_oneparking:core/jlr_l663_110_trim/rbp_ussper_sdn_filtidledist.jlr_l663_110_trim.value.json",
+            "rbp_sys_oneparking:core/jlr_l663_110_trim/rbp_ussper_sdn_filtnf.jlr_l663_110_trim.value.json",
+            "rbp_sys_oneparking:core/jlr_l663_110_trim/rbp_vme_vehicle.jlr_l663_110_trim.value.json"
+          ]
+        },
+        "re_jlr_l663_110": {
+          "base": "&rbp_sys_oneparking:default",
+          "patches": [
+            "rbp_configmaster:re/jlr/re_jlr_l663_110/rbp_systemwide_senspos.re_jlr_l663_110.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l663_110/rbp_systemwide_steering.re_jlr_l663_110.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l663_110/rbp_systemwide_vehcontour.re_jlr_l663_110.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l663_110/rbp_systemwide_vehpara.re_jlr_l663_110.value.json",
+            "rbp_uss6mp:re/jlr/re_jlr_l663_110/uss6mp_adaptthreshlimcurve.re_jlr_l663_110.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l663_110/rbp_ussper_aod.re_jlr_l663_110.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l663_110/rbp_ussper_sdn_filtergroup.re_jlr_l663_110.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l663_110/rbp_ussper_sdn_filtidledist.re_jlr_l663_110.value.json",
+            "rbp_ussper:re/jlr/re_jlr_l663_110/rbp_ussper_sdn_filtnf.re_jlr_l663_110.value.json",
+            "rbp_vme:re/jlr/re_jlr_l663_110/rbp_vme_vehicle.re_jlr_l663_110.value.json"
+          ]
+        },
+        "jlr_l663_110_stanley": {
+          "base": "&rbp_sys_oneparking:default",
+          "patches": [
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_vehpara.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_vehcontour.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_senspos.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_steering.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_uss6mp/uss6mp_adaptthreshlimcurve.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_ussper/ussper_efi_filtergroup.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_ussper/ussper_efi_filtidledist.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_ussper/ussper_efi_filtnf.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_ussper/ussper_efi_filtnf_swa.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_vme/rbp_vme_vehicle.jlr_l663_110.value.json"
+          ]
+        },
+        "jlr_l663_110_denali": {
+          "base": "&rbp_sys_oneparking:default",
+          "patches": [
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_guidance.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_senspos.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_steering.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_vehcontour.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_systemwide/rbp_systemwide_vehpara.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_uss6mp/uss6mp_adaptthreshlimcurve.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_ussper/rbp_ussper_sdn_filtergroup.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_ussper/rbp_ussper_sdn_filtidledist.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_ussper/rbp_ussper_sdn_filtnf.jlr_l663_110.value.json",
+            "rbp_sys_oneparking:rbp_vme/rbp_vme_vehicle.jlr_l663_110.value.json"
+          ]
+        }
+      }
+    },
+    "ccp": {
+      "options": {}
+    },
+    "mca": {
+      "options": {}
+    },
+    "mot": {
+      "options": {}
+    },
+    "mot_vehicle": {
+      "options": {}
+    },
+    "motactitf": {
+      "options": {}
+    },
+    "mtp": {
+      "options": {}
+    },
+    "mtp_loc": {
+      "options": {}
+    },
+    "nfm": {
+      "options": {
+        "apa_demo": {
+          "base": "&rbp_nfm:default",
+          "patches": [
+            "rbp_sys_oneparking:rbp_nfm/rbp_nfm_static_input_public.apa_demo.value.json",
+            "rbp_sys_oneparking:rbp_nfm/rbp_nfm_static_free_public.apa_demo.value.json"
+          ]
+        },
+        "pga": {
+          "base": "&rbp_sys_oneparking:apa_demo",
+          "patches": [
+            "rbp_sys_oneparking:rbp_nfm/rbp_nfm_static_free_public.pga.value.json"
+          ]
+        },
+        "recording_no_moe": {
+          "base": "&rbp_nfm:default",
+          "patches": [
+            "rbp_sys_oneparking:rbp_nfm/rbp_nfm_static.recording_no_moe.value.json"
+          ]
+        }
+      }
+    },
+    "park_core_pmp": {
+      "options": {}
+    },
+    "park_core_psd": {
+      "options": {}
+    },
+    "park_core_vehicle": {
+      "options": {}
+    },
+    "parking_style": {
+      "options": {}
+    },
+    "pdc": {
+      "options": {
+        "trim" : {
+          "base": "&rbp_pdc:default",
+          "patches" :[
+            "rbp_sys_oneparking:rbp_pdc/rbp_pdc.trim.value.json"
+          ]
+        }
+      }
+    },
+    "pfc": {
+      "options": {
+        "trim" : {
+          "base": "&rbp_ref:default",
+          "patches" :[
+            "rbp_sys_oneparking:rbp_ref/rbp_ref_pfc_meb.trim.value.json"
+          ]
+        }
+      }
+    },
+    "pgd": {
+      "options": {}
+    },
+    "pmphmi": {
+      "options": {}
+    },
+    "ref_vehicle": {
+      "options": {}
+    },
+    "steeringwheelside": {
+      "options": {}
+    },
+    "trx": {
+      "options": {}
+    },
+    "uss3mp": {
+      "options": {}
+    },
+    "uss6mp": {
+      "options": {}
+    },
+    "uss6mp_sensortype": {
+      "options": {}
+    },
+    "uss7mpb": {
+      "options": {}
+    },
+    "ussper": {
+      "options": {}
+    },
+    "vme": {
+      "options": {}
+    }
+  }
+}

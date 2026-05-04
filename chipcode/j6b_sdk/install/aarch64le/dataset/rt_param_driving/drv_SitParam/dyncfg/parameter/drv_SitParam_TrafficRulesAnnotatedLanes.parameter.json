@@ -1,0 +1,753 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SitParam_TrafficRulesAnnotatedLanes Configuration values",
+  "description": "Configuration values for drv_SitParam_TrafficRulesAnnotatedLanes",
+  "package": "drv_SitParam_TrafficRulesAnnotatedLanes",
+  "required": [
+    "tral_vehicleAttributes_width",
+    "tral_vehicleAttributes_height",
+    "tral_vehicleAttributes_weight",
+    "tral_vehicleAttributes_type",
+    "tral_trafficInfoGroupEnablers",
+    "tral_speedLimitDropDistanceArray",
+    "tral_tralMinRuleConfidence",
+    "tral_mapDataDistanceShift",
+    "tral_nvmDataWriteDistanceInterval",
+    "tral_canRuleWithNonInterpretedAddSignSubstitute",
+    "tral_isRoundaboutCancellationEnabled",
+    "tral_isTurnCancellationEnabled",
+    "tral_minConfidenceToAcceptMapRulesAhead",
+    "alm_invalidLaneIndexDebounceDistance",
+    "alm_maxTrackDistanceRefPoints",
+    "alm_maxStdDevLateralDistanceOfReference",
+    "alm_egoLaneWidthExponentialMovingAverageInterval",
+    "alm_minReferenceSignQuality",
+    "rsal_forwardAsUnknownEmbeddedSigns",
+    "rsal_ignoreWholeSignDueToEmbeddedSigns",
+    "rsal_ignoredAreaInTheMiddleOfImage",
+    "rsal_ignoredAdditionalSigns",
+    "rsal_irrelevantSigns",
+    "rsal_sideRoadLeftBorder",
+    "rsal_sideRoadRightBorder",
+    "rsal_duplicateSignMaxXDist",
+    "rsal_duplicateSignMaxYDist",
+    "rsal_duplicateSignMaxZDist",
+    "rsal_inLaneHorizontalDistanceThreshold",
+    "rsal_inLaneVerticalDistanceThreshold",
+    "rsal_minMainSignProbability",
+    "rsal_minGateWidth",
+    "rsal_maxGateWidth",
+    "rsal_maxGateXDeviation",
+    "rsal_minRoadEdgeQualityConfidence",
+    "rsal_minConfidenceOfHandOfTraffic",
+    "rsal_minConfidenceOfLaneAnnotation",
+    "rsal_maxLongitudinalDistForGroupingEmbeddedSigns",
+    "rsal_maxLateralDistForGroupingEmbeddedSigns",
+    "rsal_maxElevationDistForGroupingEmbeddedSigns",
+    "rsal_maxLongitudinalDistForGroupingOverheadSigns",
+    "rsal_maxLateralDistForGroupingOverheadSigns",
+    "rsal_maxElevationDistForGroupingOverheadSigns",
+    "rsal_maxLongitudinalDistForReplacingOldOverheadSigns",
+    "rsal_maxLateralDistForReplacingOldOverheadSigns",
+    "rsal_maxElevationDistForReplacingOldOverheadSigns",
+    "rsal_maxApplicabilityFilteringRangeBeforeJunction",
+    "rsal_maxApplicabilityFilteringRangeAfterJunction",
+    "rsal_signMinLateralMovementToReevaluateSideRoad",
+    "rsal_lateralFilteringCurrentDecisionWeight",
+    "rsal_maxDistanceToUseSignForPositionBasedFilter",
+    "rsal_maxDistanceBetweenTwoSignsForPositionBasedFilter",
+    "rsal_gateDistanceMaxDivider",
+    "rsal_gateDistanceMultiplier",
+    "rsal_maxAssociationProbabilityRoadEdge",
+    "rsal_maxAssociationProbabilitySolidLine",
+    "rsal_maxAssociationProbabilityLaneMid",
+    "rsal_maxAssociationProbabilityRoadSign",
+    "rsal_maxAssociationProbabilityNoRefPoint",
+    "rsal_associationProbabilityChangeRoadEdge",
+    "rsal_associationProbabilityChangeSolidLine",
+    "rsal_associationProbabilityChangeLaneMid",
+    "rsal_associationProbabilityChangeRoadSign",
+    "rsal_associationProbabilityChangeNoRefPoint",
+    "rsal_duplicateSignFilteringShouldAddSignsMatch",
+    "rsal_useSideRoadFilteringForSpeedLimitSigns",
+    "rsal_useSideRoadFilteringForNonSpeedLimitSigns",
+    "rsal_signTrackingEnabled",
+    "rsal_imageXCoordMax",
+    "rsal_imageYCoordMax",
+    "scenarioDetection_exitAreaLengthBeyondSplitPoint",
+    "scenarioDetection_exitAreaLengthInFrontOfSplitPoint",
+    "scenarioDetection_useExternalTurnDetector",
+    "scenarioDetection_turnAngleAccumulationWindowLengthDrivingSide",
+    "scenarioDetection_turnAngleAccumulationWindowLengthOncomingSide",
+    "scenarioDetection_turnAngleStillAccumulateDistance",
+    "scenarioDetection_minTurnAngle",
+    "scenarioDetection_minTurnAngleWithDirectionIndicator",
+    "scenarioDetection_directionIndicatorDebounceTime",
+    "rsalProbableLastVisualLongPositionForSigns",
+    "rsalProbableLastVisualLongPositionForOverheadSigns",
+    "rsal_suppressAddDistanceSigns",
+    "tcal_externalContextChangeWeight",
+    "tcal_externalContextChangeDistance",
+    "tcal_externalContextChangeRepeatEnabled",
+    "tcal_naviWeightInitialDetection",
+    "tcal_naviWeightDistanceIncrease",
+    "tcal_naviNonImplicitSlWeight",
+    "tcal_externalContextWeightInitialDetection",
+    "tcal_externalContextWeightDistanceIncrease",
+    "tcal_maxContextMergeDistance"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tral_vehicleAttributes_width": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Tells the width of the vehicle. Needed, so it's possible set the correct vehicle attributes, so it can properly decided what rules are applicable to the vehicle."
+    },
+    "tral_vehicleAttributes_height": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Tells the height of the vehicle. Needed, so it's possible set the correct vehicle attributes, so it can properly decided what rules are applicable to the vehicle."
+    },
+    "tral_vehicleAttributes_weight": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "ton",
+      "description": "@Class(A) Tells the weight of the vehicle. Needed, so it's possible set the correct vehicle attributes, so it can properly decided what rules are applicable to the vehicle."
+    },
+    "tral_vehicleAttributes_type": {
+      "enum": [
+        "unknown",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "M1",
+        "M2",
+        "M3",
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "description": "@Class(A) Tells the Un type of the vehicle. Needed, so it's possible set the correct vehicle attributes, so it can properly decided what rules are applicable to the vehicle. For possible values see the related enum."
+    },
+    "tral_trafficInfoGroupEnablers": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 12,
+      "maxItems": 12,
+      "description": "@Class(A) Used to enable/disable different traffic info groups. Each value tells whether a specific info group is enabled, and the index tells which group is affected. To know which indexes affects which traffic group see the enum Dc::Sit::BcSee::Tral::TrafficInfoGroupEnablers. Note: - 0 means rule will not be created belonging to that group - 1 means it'll be created"
+    },
+    "tral_speedLimitDropDistanceArray": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre"
+      },
+      "minItems": 16,
+      "maxItems": 16,
+      "description": "@Class(A) Array of drop distances for different speed limit categories. Each index corresponds to a speed limit category (speed/10), and the value represents the drop distance in meters. Index 0: SL0-9, Index 1: SL10-19, etc."
+    },
+    "tral_tralMinRuleConfidence": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) Minimal rule confidence. Below this value, a traffic rule is removed from the output."
+    },
+    "tral_mapDataDistanceShift": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) This parameter will shift the distance (begin, end position) of map rules by the given amount. Positive value means the map data will take effect later on. Disclaimer: this parameter only shifts the distance of the TRAL map traffic rules, so if it's not 0 it'll lead to inconsistencies between the PER and SIT rules."
+    },
+    "tral_nvmDataWriteDistanceInterval": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) NVM save is triggered every time the distance defined in this parameter has elapsed."
+    },
+    "tral_canRuleWithNonInterpretedAddSignSubstitute": {
+      "type": "boolean",
+      "description": "@Class(A) If set to true rules with non interpreted additional sign can substitute other rules that has no non interpreted additional signs"
+    },
+    "tral_isRoundaboutCancellationEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Parameter tells if rule cancellation after passing a roundabout is enabled."
+    },
+    "tral_isTurnCancellationEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Parameter tells if rule cancellation after turning is enabled."
+    },
+    "tral_minConfidenceToAcceptMapRulesAhead": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "description": "@Class(A) Parameter tells minimal map rule confidence for rules ahead of ego vehicle. Below this value, a map traffic rule is filtered out. Current value 62258 represents 95% confidence Type is referencing Dc::Norms::NormalizedUnitless1_u16"
+    },
+    "alm_invalidLaneIndexDebounceDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre",
+      "description": "@Class(A) Defines the driven distance until the previous ALM data is stored if the lane index is invalid @Min(0.0) @Max(100.0)"
+    },
+    "alm_maxTrackDistanceRefPoints": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre",
+      "description": "@Class(A) Reference points (e.g.: road boundaries, closest road sign on the left or right side) will be tracked for this distance after they're no longer visible. After this distance has passed an if no update on the reference points is available, then the affected reference points will become invalid. @Min(0.0) @Max(100.0)"
+    },
+    "alm_maxStdDevLateralDistanceOfReference": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre",
+      "description": "@Class(A) If the standard deviation of lateral distance is higher than this parameter, then the lane border or road edge will not be considered as lateral reference for the road sign filtering by distance. @Min(0.0) @Max(1000.0)"
+    },
+    "alm_egoLaneWidthExponentialMovingAverageInterval": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "@Class(A) The ego lane width is calculated with an exponential moving average. This moving average will be calculated on the last parameter seconds, so this parameter has an effect on the coefficient of the moving average. 0 shouldn't be set for this parameter, it's also advised to use a value higher than the cycle time. @Min(0.001) @Max(10.0)"
+    },
+    "alm_minReferenceSignQuality": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) A sign will only be used as a reference sign if its quality is greater or equal than this value. @Min(0.0) @Max(1.0)"
+    },
+    "rsal_forwardAsUnknownEmbeddedSigns": {
+      "type": "array",
+      "items": {
+        "type": "boolean"
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "description": "@Class(A) In case the corresponding embedded type flag is set then embedded unknown will be set for those type of embedded signs. Note: e.g. m_forwardAsUnknownEmbeddedSigns[0] flag corresponds to the EmbeddedTypes value 0 which is embeddedBorder therefore if m_forwardAsUnknownEmbeddedSigns[0] is set to true then all the embeddedBorder signs will be transformed to Embedded unknown signs."
+    },
+    "rsal_ignoreWholeSignDueToEmbeddedSigns": {
+      "type": "array",
+      "items": {
+        "type": "boolean"
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "description": "@Class(A) In case the corresponding embedded type flag is set to be ignored then unknown sign will be set for those type of embedded signs and the whole sign will be ignored. Note: e.g. m_ignoreWholeSignDueToEmbeddedSigns[0] flag corresponds to the EmbeddedTypes value 0 which is embeddedBorder therefore if m_ignoreWholeSignDueToEmbeddedSigns[0] is set to true then all the embeddedBorder signs will be transformed to unknown signs and be eventually ignored."
+    },
+    "rsal_ignoredAreaInTheMiddleOfImage": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 32767,
+        "unit": "pixel"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Class(A) Defines an area in the middle of the image where new detected road signs will be ignored (boundaries of the area are excluded). Setting the parameter to {{0,0},{0,0}} effectively disables this feature. @Min(0) @Max(32767)"
+    },
+    "rsal_ignoredAdditionalSigns": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) Tells which additional sign shall be ignored when a traffic rule is created from a road sign. The additional sign will be removed from the road sign before the rule creation step."
+    },
+    "rsal_irrelevantSigns": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) This parameter defines a vector, which contains the sign types that are considered as irrelevant. This means that a sign is not processed if it's type is in this vector. Additional signs can also be added to the vector, in this case the main sign's additional sign vector will be checked, and if the same sign type with high quality is found inside it, then the main sign won't be processed."
+    },
+    "rsal_sideRoadLeftBorder": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 32767,
+        "unit": "pixel"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) Road signs annotated lanes: defines a border in the left side of the image. If a road sign is detected first outside of this border line (to the left from this border)(boundaries of the border are excluded) then it is handled as being relevant only on the side road. @Min(0) @Max(32767)"
+    },
+    "rsal_sideRoadRightBorder": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 32767,
+        "unit": "pixel"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) Road signs annotated lanes: defines a border line in the right side of the image. If a road sign is detected first outside of this border line (to the right from this border)(boundaries of the border are excluded) then it is handled as being relevant only on the side road. @Min(0) @Max(32767)"
+    },
+    "rsal_duplicateSignMaxXDist": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 15.0,
+      "unit": "metre",
+      "description": "@Class(A) Defines the maximal longitudinal distance of two road signs to be considered as duplicates Also used to find out if two signs are on the same pole. @Min(0.5) @Max(15.0)"
+    },
+    "rsal_duplicateSignMaxYDist": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 2.0,
+      "unit": "metre",
+      "description": "@Class(A) Defines the maximal lateral distance of two road signs to be considered as duplicates. Also used to find out if two signs are on the same pole. @Min(0.5) @Max(2.0)"
+    },
+    "rsal_duplicateSignMaxZDist": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 2.0,
+      "unit": "metre",
+      "description": "@Class(A) Defines the maximal vertical distance of two road signs to be considered as duplicates. @Min(0.5) @Max(2.0)"
+    },
+    "rsal_inLaneHorizontalDistanceThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "@Class(A) Defines the maximum horizontal distance for road signs, beyond which the signs will be filtered out. @Min(0.0) @Max(5.0)"
+    },
+    "rsal_inLaneVerticalDistanceThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre",
+      "description": "@Class(A) Defines the maximum vertical distance for road signs, beyond which the signs will be filtered out. @Min(0.0) @Max(3.0)"
+    },
+    "rsal_minMainSignProbability": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) If the highest main sign probability is below this value, the road sign is not associated to any lane. @Min(0.0) @Max(1.0)"
+    },
+    "rsal_minGateWidth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre",
+      "description": "@Class(A) If the lateral distance of the signs is below this value, the gate will not be created from those signs. Remark: Setting the value to high might prevent the gate creation. Make sure this value is not bigger than rsal_maxGateWidth. @Min(0.0) @Max(1000.0)"
+    },
+    "rsal_maxGateWidth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre",
+      "description": "@Class(A) If the lateral distance of two signs is above this value, the gate will not be created from those signs. Remark: Setting the value to high value might cause some false positive gate detection. Make sure this value is not smaller than rsal_minGateWidth. @Min(0.0) @Max(1000.0)"
+    },
+    "rsal_maxGateXDeviation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre",
+      "description": "@Class(A) If the difference of the X position of two signs of the gate is above this value, the gate will not be created. Zero value practically means the prevention of gate detection. Setting this value to too high value might cause some false positives. @Min(0.0) @Max(1000.0)"
+    },
+    "rsal_minRoadEdgeQualityConfidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) If the road edge quality is equal to or above this value, a road edge is regarded as usable in the algorithms, e.g. for association of embedded signs. @Min(0.0) @Max(1.0)"
+    },
+    "rsal_minConfidenceOfHandOfTraffic": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) If the confidence of hand of traffic is higher than this parameter, then the driving sense can be accepted. The confidence is here the absolute denormalized driving sense which lies in [0, 1]. So e.g. if the parameter is set to 0.5 and the driving sense is -0.6, left hand traffic would be accepted as a decision for the driving sense as 0.6 >= 0.5. @Min(0.0) @Max(1.0)"
+    },
+    "rsal_minConfidenceOfLaneAnnotation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) If the confidence of lane annotation is higher than this parameter, then the traffic context can be accepted. @Min(0.0) @Max(1.0)"
+    },
+    "rsal_maxLongitudinalDistForGroupingEmbeddedSigns": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 30.0,
+      "unit": "metre",
+      "description": "@Class(A) If the X (longitudinal) distance between two embedded signs is more than this parameter, then the signs will be separately grouped. @Min(0.1) @Max(30.0)"
+    },
+    "rsal_maxLateralDistForGroupingEmbeddedSigns": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "@Class(A) If the Y (lateral) distance between two embedded signs is more than this parameter, the signs will be separately grouped. @Min(0.0) @Max(5.0)"
+    },
+    "rsal_maxElevationDistForGroupingEmbeddedSigns": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) If the Z (elevation) distance between two embedded signs is more than this parameter, the signs will be separately grouped. @Min(0.0) @Max(10.0)"
+    },
+    "rsal_maxLongitudinalDistForGroupingOverheadSigns": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 30.0,
+      "unit": "metre",
+      "description": "@Class(A) If the X (longitudinal) distance between two overhead signs is more than this parameter, then the signs will be separately grouped. @Min(0.1) @Max(30.0)"
+    },
+    "rsal_maxLateralDistForGroupingOverheadSigns": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 50.0,
+      "unit": "metre",
+      "description": "@Class(A) If the Y (lateral) distance between two overhead signs is more than this parameter, the signs will be separately grouped. @Min(0.1) @Max(50.0)"
+    },
+    "rsal_maxElevationDistForGroupingOverheadSigns": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) If the Z (elevation) distance between two overhead signs is more than this parameter, the signs will be separately grouped. @Min(0.1) @Max(10.0)"
+    },
+    "rsal_maxLongitudinalDistForReplacingOldOverheadSigns": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) If the X (longitudinal) distance between two overhead signs is more than this parameter, the new sign replaces the old one. @Min(0.0) @Max(10.0)"
+    },
+    "rsal_maxLateralDistForReplacingOldOverheadSigns": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) If the Y (lateral) distance between the two signs is less than or equal to this parameter, the new sign replaces the old one. @Min(0.0) @Max(10.0)"
+    },
+    "rsal_maxElevationDistForReplacingOldOverheadSigns": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) If the Z (elevation) distance between the two signs is less than or equal to this parameter, the new sign replaces the old one. @Min(0.0) @Max(10.0)"
+    },
+    "rsal_maxApplicabilityFilteringRangeBeforeJunction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre",
+      "description": "@Class(A) If the sign is detected before the defined range, it will not be checked for applicability. Remark: if this parameter is set to zero, that practically means the filtering before the junction is turned off. Also see the description of g_maxApplicabilityFilteringRangeAfterJunction. If both parameter are zero, the applicability filter is practically turned off, as only those signs are checked, which are detected exactly in that position where the junction is found. @Min(0.0) @Max(50.0)"
+    },
+    "rsal_maxApplicabilityFilteringRangeAfterJunction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "@Class(A) If the sign is detected after the defined range , it will not be checked for applicability. Remarks: If this parameter is set to zero , that practically means the filtering after the junction is turned off. If ego turns into the connecting road and this parameter is set to a too high value , the sign on the connected road will be filtered out although it should be accepted. So do not set this parameter to a too high value. Also see the description of g_maxApplicabilityFilteringRangeBeforeJunction. If both parameter are zero , the applicability filter is practically turned off , as only those signs are checked , which are detected exactly in that position where the junction is found. @Min(0.0) @Max(20.0)"
+    },
+    "rsal_signMinLateralMovementToReevaluateSideRoad": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Road signs annotated lanes: Minimal lateral movement of sign to reevaluate side road filtering If the ratio of lateral position change and longitudinal position change is greater than this threshold, then side road filtering will be reevaluated even if the previous decision was nonSideRoad"
+    },
+    "rsal_lateralFilteringCurrentDecisionWeight": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) Road signs annotated lanes: Lateral filter weight parameter for new decisions Defines the weight of new samples against the already stored average"
+    },
+    "rsal_maxDistanceToUseSignForPositionBasedFilter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre",
+      "description": "@Class(A) Road signs annotated lanes: This parameter defines the maximum distance longitudinally inside a sign will be used for the position based filtering @Min(0.0) @Max(100.0)"
+    },
+    "rsal_maxDistanceBetweenTwoSignsForPositionBasedFilter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre",
+      "description": "@Class(A) Road signs annotated lanes: This parameter defines the maximum distance longitudinally inside a sign will8 be used for the position based filtering @Min(0.0) @Max(100.0)"
+    },
+    "rsal_gateDistanceMaxDivider": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 255,
+      "unit": "scalar",
+      "description": "@Class(A) Road signs annotated lanes: gate distance maximum divider Used in the lane assignment probability calculation of gates. Exact calculation: - targetProbability: target probability to be set, in case vehicle is driving through the gate it's 100%, otherwise 0% - oldProbability: the lane assignment probability from the previous cycle - newProbabilityWeight = 1 / (clampBetweenMinMax(1, gateDistance * distanceMultiplier, g_gateDistanceMaxDivider)) - oldProbabilityWeight = 1 - newProbabilityWeight - The set probability for signs: oldProbabilityWeight * oldProbability + newProbabilityWeight * targetProbability When a sign's distance is <=1 this will result in the targetProbability to be taken over instantly. @Min(1) @Max(255)"
+    },
+    "rsal_gateDistanceMultiplier": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 255,
+      "unit": "scalar",
+      "description": "@Class(A) Road signs annotated lanes: gate distance multiplier. Used in the lane assignment probability calculation of gates. See details in the description of parameter rsal_gateDistanceMaxDivider @Min(0.01) @Max(255)"
+    },
+    "rsal_maxAssociationProbabilityRoadEdge": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) Road signs annotated lanes: Max association probabilities Maximal association probabilities which can be assigned for road edge"
+    },
+    "rsal_maxAssociationProbabilitySolidLine": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) Road signs annotated lanes: Max association probabilities Maximal association probabilities which can be assigned for solid edge"
+    },
+    "rsal_maxAssociationProbabilityLaneMid": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) Road signs annotated lanes: Max association probabilities Maximal association probabilities which can be assigned for mid of ego lane"
+    },
+    "rsal_maxAssociationProbabilityRoadSign": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) Road signs annotated lanes: Max association probabilities Maximal association probabilities which can be assigned for road sign"
+    },
+    "rsal_maxAssociationProbabilityNoRefPoint": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) Road signs annotated lanes: Max association probabilities Maximal association probability which can be assigned for no reference point Note: Unknown reference point is not used anymore and it is only kept for safety reasons."
+    },
+    "rsal_associationProbabilityChangeRoadEdge": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "per_metre",
+      "description": "@Class(A) Road signs annotated lanes: Association probability changes Association probability change on distance to road edge reference point. Note: Unknown reference point is not used anymore and it is only kept for safety reasons. The lane association probability is changed depending on the distance to the reference point, with a factor defined by this parameter. If the road sign is exactly at the same distance to the reference point as the threshold, then the lane association probability will be 0.5."
+    },
+    "rsal_associationProbabilityChangeSolidLine": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "per_metre",
+      "description": "@Class(A) Road signs annotated lanes: Association probability changes Association probability change on distance to solid line reference point. Note: Unknown reference point is not used anymore and it is only kept for safety reasons. The lane association probability is changed depending on the distance to the reference point, with a factor defined by this parameter. If the road sign is exactly at the same distance to the reference point as the threshold, then the lane association probability will be 0.5."
+    },
+    "rsal_associationProbabilityChangeLaneMid": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "per_metre",
+      "description": "@Class(A) Road signs annotated lanes: Association probability changes Association probability change on distance to mid of ego lane reference point. Note: Unknown reference point is not used anymore and it is only kept for safety reasons. The lane association probability is changed depending on the distance to the reference point, with a factor defined by this parameter. If the road sign is exactly at the same distance to the reference point as the threshold, then the lane association probability will be 0.5."
+    },
+    "rsal_associationProbabilityChangeRoadSign": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "per_metre",
+      "description": "@Class(A) Road signs annotated lanes: Association probability changes Association probability change on distance to road sign reference point. Note: Unknown reference point is not used anymore and it is only kept for safety reasons. The lane association probability is changed depending on the distance to the reference point, with a factor defined by this parameter. If the road sign is exactly at the same distance to the reference point as the threshold, then the lane association probability will be 0.5."
+    },
+    "rsal_associationProbabilityChangeNoRefPoint": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "per_metre",
+      "description": "@Class(A) Road signs annotated lanes: Association probability changes Association probability change which can be assigned for no reference point Note: Unknown reference point is not used anymore and it is only kept for safety reasons."
+    },
+    "rsal_duplicateSignFilteringShouldAddSignsMatch": {
+      "type": "boolean",
+      "description": "@Class(A) Road signs annotated lanes: Duplicate Sign Filtering - Should AddSigns MatchIf set to true then the additional sign container of two road signs should match to be considered as duplicates."
+    },
+    "rsal_useSideRoadFilteringForSpeedLimitSigns": {
+      "type": "boolean",
+      "description": "@Class(A) Controls whether speed limit signs are filtered on side roads."
+    },
+    "rsal_useSideRoadFilteringForNonSpeedLimitSigns": {
+      "type": "boolean",
+      "description": "@Class(A) Controls whether non-speed limit signs are filtered on side roads."
+    },
+    "rsal_signTrackingEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Road signs annotated lanes: Sign tracking enabled If set to true, tracked road signs will be used for road sign annotation."
+    },
+    "rsal_imageXCoordMax": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32767,
+      "unit": "pixel",
+      "description": "@Class(A) Road signs annotated lanes: defines the maximum X-coordinate in pixels of the camera image. (Same as the height of the image in pixels minus 1) This parameter is needed only for road sign side road filtering functionality. @Min(1) @Max(32767)"
+    },
+    "rsal_imageYCoordMax": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32767,
+      "unit": "pixel",
+      "description": "@Class(A) Road signs annotated lanes: defines the maximum Y-coordinate in pixels of the camera image. (Same as the height of the image in pixels minus 1) This parameter is needed only for road sign side road filtering functionality. @Min(1) @Max(32767)"
+    },
+    "scenarioDetection_exitAreaLengthBeyondSplitPoint": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) This parameter is related to scenarioDetection_exitAreaLengthInFrontOfSplitPoint. See there for more information. @Min(0.0) @Max(10000.0)"
+    },
+    "scenarioDetection_exitAreaLengthInFrontOfSplitPoint": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre",
+      "description": "@Class(A) This parameter is related to m_exitAreaLengthBeyondSplitPoint. The are to be understand as follows: exit area start split point exit area end | | | | | | --X--(g_exitAreaLengthInFrontOfSplitPoint)--X--g_exitAreaLengthBeyondSplitPoint--X----------------> dx To turn off the exit scenario filtering\\, set both parameters to 0.0. @Min(0.0) @Max(1000.0)"
+    },
+    "scenarioDetection_useExternalTurnDetector": {
+      "type": "boolean",
+      "description": "@Class(A) Tells whether the turn detector implemented by TRAL should be overridden by an external turn detector. Note: In case set to true, then the turn detection attributes will also have to be sent to TRAL separately. This cannot be done via parameters, since the attributes can and will change during runtime."
+    },
+    "scenarioDetection_turnAngleAccumulationWindowLengthDrivingSide": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 40.0,
+      "unit": "metre",
+      "description": "@Class(A) Defines the length of the sliding window where the yaw rate is accumulated by the turn detector towards driving side. @Min(10.0) @Max(40.0)"
+    },
+    "scenarioDetection_turnAngleAccumulationWindowLengthOncomingSide": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 40.0,
+      "unit": "metre",
+      "description": "@Class(A) Defines the length of the sliding window where the yaw rate is accumulated by the turn detector towards oncoming side. @Min(10.0) @Max(40.0)"
+    },
+    "scenarioDetection_turnAngleStillAccumulateDistance": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 30.0,
+      "unit": "metre",
+      "description": "@Class(A) The distance until turn detector still accumulates the turn angle after detecting the end of a turn. This is used to reduce the amount of false positive detections in cases where the vehicle turns back shortly after the detected turn scenario. @Min(5.0) @Max(30.0)"
+    },
+    "scenarioDetection_minTurnAngle": {
+      "type": "number",
+      "minimum": 30.0,
+      "maximum": 1800.0,
+      "unit": "degree",
+      "description": "@Class(A) If the accumulated turn angle is greater than the parameter value, then turn detector activates and creates a new turn scenario. High angle value is intentionally permitted as a way to disable the logic where the direction indicator is not used. @Min(30.0) @Max(1800.0)"
+    },
+    "scenarioDetection_minTurnAngleWithDirectionIndicator": {
+      "type": "number",
+      "minimum": 30.0,
+      "maximum": 1800.0,
+      "unit": "degree",
+      "description": "@Class(A) If the accumulated turn angle is greater than the parameter, then turn detector activates and creates a new turn scenario. High angle value is intentionally permitted as a way to disable the logic where the direction indicator is used. Note: This parameter value is intended to be tuned to less or equal to scenarioDetection_minTurnAngle @Min(30.0) @Max(1800.0)"
+    },
+    "scenarioDetection_directionIndicatorDebounceTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "@Class(A) Minimum time to consider the direction indicator active towards the turning direction to use MinTurnAngleWithDirectionIndicator for turn scenario detection instead of MinTurnAngle @Min(0.0) @Max(2.0)"
+    },
+    "rsalProbableLastVisualLongPositionForSigns": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Defines longitudinal foresight parameter for signs in general."
+    },
+    "rsalProbableLastVisualLongPositionForOverheadSigns": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Defines longitudinal foresight parameter for signs over the road."
+    },
+    "rsal_suppressAddDistanceSigns": {
+      "type": "boolean",
+      "description": "@Class(A) Suppress ADDDISTANCE signs."
+    },
+    "tcal_externalContextChangeWeight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) Defines the context change weight for contexts coming from an external source. Value is used as a percentage. The road type change probabilities coming from an external source will be multiplied with this value. @Min(0.0) @Max(1.0)"
+    },
+    "tcal_externalContextChangeDistance": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "unit": "metre",
+      "description": "@Class(A) After a context from external source has changed, this distance has to elapse before generating a tcal context out of it. If tcal_externalContextChangeRepeatEnabled is set to true, this generation will be repeated."
+    },
+    "tcal_externalContextChangeRepeatEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Tells, if context generation from external source should be repeated. If set to false, context will be only generated once for every change in external context decision. In case true, the generation will repeat every tcal_externalContextChangeDistance distance. This is useful, if a gradual change is required in contexts. In this case a smaller change weight should be set in tcal_externalContextChangeWeight as well."
+    },
+    "tcal_naviWeightInitialDetection": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) When a map rule is initially detected it's probability is set to this value. @Min(0.0) @Max(1.0)"
+    },
+    "tcal_naviWeightDistanceIncrease": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "per_metre",
+      "description": "@Class(A) The probability of a map context will be increased each meter with this value after the map context is passed. If a map context is no longer sent on the input then it's probability will decreased with this value as well. Please note, that map contexts will be dropped from the container, in case another context applicable for the same lanes after them reaches g_contextMaxRearSight. This means, if this parameter is set to a small value a single map context in itself may never reach high probability, assuming other kind of contexts are also sent after it. @Min(0.0) @Max(1.0)"
+    },
+    "tcal_naviNonImplicitSlWeight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) The probability increase of non implicit navigation speed limits will be multiplied with this weight. @Min(0.0) @Max(1.0)"
+    },
+    "tcal_externalContextWeightInitialDetection": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) When an external context is initially detected its probability is set to this value. @Min(0.0) @Max(1.0)"
+    },
+    "tcal_externalContextWeightDistanceIncrease": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "per_metre",
+      "description": "@Class(A) The probability of an external context will be increased each meter with this value after the external context is passed. If an external context is no longer sent on the input then it's probability will decreased with this value as well. @Min(0.0) @Max(1.0)"
+    },
+    "tcal_maxContextMergeDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre",
+      "description": "@Class(A) Max. distance for merging contexts. If there are two contexts within this parameter and one of them was created out of a road type end sign and the other was created out of a road type begin sign then the former will be deleted. @Min(0.0) @Max(30.0)"
+    }
+  }
+}

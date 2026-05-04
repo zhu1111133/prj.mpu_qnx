@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_RsfSlwf Configuration values",
+  "description": "Configuration values for drv_FctParam_RsfSlwf",
+  "package": "drv_FctParam_RsfSlwf",
+  "required": [
+    "slwfAccelerationThreshold",
+    "slwfDecelerationThreshold",
+    "slwfMaxAcousticWarningTime",
+    "slwfMaxHapticCascadedWarningTime",
+    "slwfMaxHapticOnlyWarningTime",
+    "slwfMaxHapticOnlyWarningInitTimeInterval",
+    "slwfSpeedLimitChangeIndicationInterval",
+    "slwfTimeThresholdsForConstantSpeeds",
+    "slwfTimeThresholdsWhenAccelerating",
+    "slwfTimeThresholdsWhenDecelerating",
+    "slwfMaxVisualWarningInitTime",
+    "slwfMaxVisualWarningTimeoutInCaseOfHapticOnlyWarning",
+    "slwfIsSuccessiveWarningEnabled",
+    "slwfOverspeedThresholdIncreasingPercentage",
+    "slwfMinimumEgoSpeedToPossiblyTriggerVisualWarning",
+    "slwfMinimumEgoSpeedToPossiblyTriggerAcousticWarning"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "slwfAccelerationThreshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "@Class(A) Threshold used to detect acceleration of the vehicle @Min(0) @Max(5) #P_SlwfAccelerationThreshold"
+    },
+    "slwfDecelerationThreshold": {
+      "type": "number",
+      "minimum": -5,
+      "maximum": 0,
+      "description": "@Class(A) Threshold used to detect deceleration of the vehicle Note: P_SlwfDecelerationThreshold shall be set to lower value than P_SlwfAccelerationThreshold @Min(-5) @Max(0) #P_SlwfDecelerationThreshold"
+    },
+    "slwfMaxAcousticWarningTime": {
+      "type": "integer",
+      "minimum": 3000,
+      "maximum": 5000,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum time for cascaded audio warning to be active, if not terminated earlier for other reasons @Min(3000) @Max(5000) #P_SlwfMaxAcousticWarningTime"
+    },
+    "slwfMaxHapticCascadedWarningTime": {
+      "type": "integer",
+      "minimum": 10000,
+      "maximum": 12000,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum time for cascaded haptic warning to be active, if not terminated earlier for other reasons @Min(10000) @Max(12000) #P_SlwfMaxHapticCascadedWarningTime"
+    },
+    "slwfMaxHapticOnlyWarningTime": {
+      "type": "integer",
+      "minimum": 15000,
+      "maximum": 20000,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum time for haptic only warning to be active, if not terminated earlier for other reasons @Min(15000) @Max(20000) #P_SlwfMaxHapticOnlyWarningTime"
+    },
+    "slwfMaxHapticOnlyWarningInitTimeInterval": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1500,
+      "unit": "milli_second",
+      "description": "@Class(A) Time interval used to delay the start of the haptic only overspeed warning @Min(0) @Max(1500) #P_SlwfMaxHapticOnlyWarningInitTimeInterval"
+    },
+    "slwfSpeedLimitChangeIndicationInterval": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 2000,
+      "unit": "milli_second",
+      "description": "@Class(A) Duration of speed limit change notification @Min(10) @Max(2000) #P_SlwfSpeedLimitChangeIndicationInterval"
+    },
+    "slwfTimeThresholdsForConstantSpeeds": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6000,
+        "unit": "milli_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Class(A) Parameter vector which specifies the time values after the cascaded warning should be active if the ego vehicle is neither decelerating nor accelerating but driver is overspeeding @Min(0) @Max(6000) #P_SlwfTimeThresholdsForConstantSpeeds"
+    },
+    "slwfTimeThresholdsWhenAccelerating": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6000,
+        "unit": "milli_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Class(A) Parameter vector which specifies the time values after the cascaded warning should be active if the ego vehicle is accelerating @Min(0) @Max(6000) #P_SlwfTimeThresholdsWhenAccelerating"
+    },
+    "slwfTimeThresholdsWhenDecelerating": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6000,
+        "unit": "milli_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Class(A) Parameter vector which specifies the time values after the cascaded warning should be active if the ego vehicle is decelerating @Min(0) @Max(6000) #P_SlwfTimeThresholdsWhenDecelerating"
+    },
+    "slwfMaxVisualWarningInitTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1500,
+      "unit": "milli_second",
+      "description": "@Class(A) Time interval used to delay the start of the visual overspeed warning @Min(0) @Max(1500) #P_SlwfMaxVisualWarningInitTime"
+    },
+    "slwfMaxVisualWarningTimeoutInCaseOfHapticOnlyWarning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time interval used to stop the visual warning after the acoustic warning, if the acoustic warning is stopped #P_SlwfMaxVisualWarningTimeoutInCaseOfHapticOnlyWarning"
+    },
+    "slwfIsSuccessiveWarningEnabled": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Enables the issuing of new warning during continuous overspeeding in case of a speed limit change even if the warning has not been terminated #P_SlwfIsSuccessiveWarningEnabled"
+    },
+    "slwfOverspeedThresholdIncreasingPercentage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3,
+      "unit": "percent",
+      "description": "@Class(A) Overspeed threshold offset in percentage. Reason behind is the 3.2.3 paragraph in the following document: https://eur-lex.europa.eu/eli/reg_del/2021/1958/oj @Min(0) @Max(3) #P_SlwfOverspeedThresholdIncreasingPercentage"
+    },
+    "slwfMinimumEgoSpeedToPossiblyTriggerVisualWarning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) This parameter specifies the minimum vehicle speed, from which visual warnings can be triggered. Even if the vehicle is overspeeding, but the ego velocity is lower than this parameter, visual warning will NOT be triggered. This parameter shall always be lesser or equal to slwfMinimumEgoSpeedToPossiblyTriggerAcousticWarning. Reason behind is in 3.5.1 paragraph of https://eur-lex.europa.eu/eli/reg_del/2021/1958/oj @Min(0) @Max(20) #P_SlwfMinimumEgoSpeedToPossiblyTriggerVisualWarning"
+    },
+    "slwfMinimumEgoSpeedToPossiblyTriggerAcousticWarning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) This parameter specifies the minimum vehicle speed, from which acoustic warnings can be triggered. Even if the vehicle is overspeeding, but the ego velocity is lower than this parameter, acoustic warning will NOT be triggered. This parameter shall always be greater or equal to slwfMinimumEgoSpeedToPossiblyTriggerVisualWarning. Reason behind is in 3.5.1 paragraph of https://eur-lex.europa.eu/eli/reg_del/2021/1958/oj @Min(0) @Max(20) #P_SlwfMinimumEgoSpeedToPossiblyTriggerAcousticWarning"
+    }
+  }
+}

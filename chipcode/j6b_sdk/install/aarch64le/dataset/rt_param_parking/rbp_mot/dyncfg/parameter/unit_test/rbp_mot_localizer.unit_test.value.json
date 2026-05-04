@@ -1,0 +1,6 @@
+{
+  "localizerMaxDeviationPerCycle": 0.1,
+  "enablePathChangeInformationInLocalizer": false,
+  "enableResetIfPathOriginChanged": true,
+  "localizerMinAcceptedDeviation": 1e-05
+}

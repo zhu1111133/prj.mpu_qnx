@@ -1,0 +1,12 @@
+{
+  "slwfNonGsrWarningMode": 2,
+  "slwfNonGsrWarningStartOffsetUserSpeed": 5,
+  "slwfNonGsrWarningStartOffsetSpeed": 5,
+  "slwfNonGsrWarningStopOffsetSpeed": 0,
+  "slwfNonGsrWarningResetOffsetSpeed": 5,
+  "slwfNonGsrMaxWarningActiveDuration": 10000,
+  "slwfNonGsrMaxWarningSuspendedDuration": 10000,
+  "slwfNonGsrMinInitialWarningActiveDuration": 2000,
+  "slwfNonGsrMaxUnwarnedContinuousSpeedingDuration": 30000,
+  "slwfNonGsrMaxWarningReactivation": 1
+}

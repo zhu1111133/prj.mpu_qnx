@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_HfExt Configuration values",
+  "description": "Configuration values for drv_FctParam_HfExt",
+  "package": "drv_FctParam_HfExt",
+  "required": [
+    "geofencingCountryCodeEnableCondition",
+    "geofencingRegionCodeEnableCondition",
+    "geofencingFormOfWayEnableCondition",
+    "geofencingIntersectionEnableCondition",
+    "geofencingRoadCurvatureEnableCondition",
+    "geofencingTollBoothEnableCondition",
+    "geofencingTunnelEnableCondition",
+    "geofencingTrafficLightEnableCondition",
+    "geofencingLaneWidthEnableCondition",
+    "geofencingRoadSlopeEnableCondition",
+    "geofencingLaneTransitionEnableCondition",
+    "geofencingLaneTypeEnableCondition",
+    "geofencingBlacklistEnableCondition",
+    "geofencingSideWindEnableCondition",
+    "geofencingMapOutdatedEnableCondition",
+    "geofencingRoadLevelLocMaxAccuracy",
+    "geofencingRoadLevelLocMaxDeviation",
+    "geofencingRoadLevelLocQualityEnableCondition",
+    "geofencingNotWithinHorizonValue",
+    "interventionRequestAccelerationLimit",
+    "interventionRequestJerkMaximum",
+    "interventionRequestJerkMinimum",
+    "timeHmiTextAfterWarningCascade"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "geofencingCountryCodeEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingCountryCodeEnableCondition false: not considered, true: considered"
+    },
+    "geofencingRegionCodeEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingRegionCodeEnableCondition false: not considered, true: considered"
+    },
+    "geofencingFormOfWayEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingFormOfWayEnableCondition false: not considered, true: considered"
+    },
+    "geofencingIntersectionEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingIntersectionEnableCondition false: not considered, true: considered"
+    },
+    "geofencingRoadCurvatureEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingRoadCurvatureEnableCondition false: not considered, true: considered"
+    },
+    "geofencingTollBoothEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingTollBoothEnableCondition false: not considered, true: considered"
+    },
+    "geofencingTunnelEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingTunnelEnableCondition false: not considered, true: considered"
+    },
+    "geofencingTrafficLightEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingTrafficLightEnableCondition false: not considered, true: considered"
+    },
+    "geofencingLaneWidthEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingLaneWidthEnableCondition false: not considered, true: considered"
+    },
+    "geofencingRoadSlopeEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingRoadSlopeEnableCondition false: not considered, true: considered"
+    },
+    "geofencingLaneTransitionEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingLaneTransitionEnableCondition false: not considered, true: considered"
+    },
+    "geofencingLaneTypeEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingLaneTypeEnableCondition false: not considered, true: considered"
+    },
+    "geofencingBlacklistEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingBlacklistEnableCondition false: not considered, true: considered"
+    },
+    "geofencingSideWindEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingSideWindEnableCondition false: not considered, true: considered"
+    },
+    "geofencingMapOutdatedEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingMapOutdatedEnableCondition false: not considered, true: considered"
+    },
+    "geofencingRoadLevelLocMaxAccuracy": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 15,
+      "unit": "metre",
+      "description": "@Class(A) #P_geofencingRoadLevelLocMaxAccuracy @Min(0) @Max(15) Upper limit of the ADASIS v3 Position Accuracy permitted for road-level accuracy."
+    },
+    "geofencingRoadLevelLocMaxDeviation": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 15,
+      "unit": "metre",
+      "description": "@Class(A) #P_geofencingRoadLevelLocMaxDeviation @Min(0) @Max(15) Upper limit of the ADASIS v3 Position Deviation permitted for road-level accuracy."
+    },
+    "geofencingRoadLevelLocQualityEnableCondition": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geofencingRoadLevelLocQualityEnableCondition false: not considered, true: considered"
+    },
+    "geofencingNotWithinHorizonValue": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(C) #P_geofencingNotWithinHorizonValue Value sent by the EHA when a Geofencing element was not found within the upcoming e-horizon."
+    },
+    "interventionRequestAccelerationLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) #P_interventionRequestAccelerationLimit Specifies the maximum longitudinal acceleration request during Hands-on Request or Takeover Request."
+    },
+    "interventionRequestJerkMaximum": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) #P_interventionRequestJerkMaximum Specifies the maximum allowed jerk during the deceleration in the Hands-on Request or Takeover Request."
+    },
+    "interventionRequestJerkMinimum": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) #P_interventionRequestJerkMinimum Specifies the minimum allowed jerk during the deceleration in the Hands-on Request or Takeover Request."
+    },
+    "timeHmiTextAfterWarningCascade": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeHmiTextAfterWarningCascade The time to display Hmi text after warning cascade"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "icBurstPulsesRaw": 37,
+  "calibSamplingFreqRaw": 10066,
+  "advAatg1CnRaw": 3,
+  "advAatg1CwRaw": 3,
+  "advAatg2CnRaw": 3,
+  "advAatg2CwRaw": 3,
+  "travelTimeOffset": -183.0
+}

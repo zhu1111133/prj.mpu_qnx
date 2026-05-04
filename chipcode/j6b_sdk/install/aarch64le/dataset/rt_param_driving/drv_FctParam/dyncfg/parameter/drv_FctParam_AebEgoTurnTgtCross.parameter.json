@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AebEgoTurnTgtCross Configuration values",
+  "description": "Configuration values for drv_FctParam_AebEgoTurnTgtCross",
+  "package": "drv_FctParam_AebEgoTurnTgtCross",
+  "required": [
+    "necessityActivationThdEgoTurnTgtCrossFullBrake",
+    "necessityAbortionThdEgoTurnTgtCrossFullBrake",
+    "collisionProbabilityActivationThdEgoTurnTgtCrossFullBrake",
+    "driverIntentionMatchActivationThdEgoTurnTgtCrossFullBrake",
+    "driverIntentionMatchAbortionThdEgoTurnTgtCrossFullBrake",
+    "selfAssessmentActivationThdEgoTurnTgtCrossFullBrake",
+    "selfAssessmentAbortionThdEgoTurnTgtCrossFullBrake",
+    "timeTtbBasedTriggerEgoTurnTgtCrossFullBrake",
+    "necessityActivationThdEgoTurnTgtCrossPrefill",
+    "necessityAbortionThdEgoTurnTgtCrossPrefill",
+    "collisionProbabilityActivationThdEgoTurnTgtCrossPrefill",
+    "driverIntentionMatchActivationThdEgoTurnTgtCrossPrefill",
+    "driverIntentionMatchAbortionThdEgoTurnTgtCrossPrefill",
+    "selfAssessmentActivationThdEgoTurnTgtCrossPrefill",
+    "selfAssessmentAbortionThdEgoTurnTgtCrossPrefill",
+    "timeTtbBasedTriggerEgoTurnTgtCrossPrefill",
+    "necessityActivationThdEgoTurnTgtCrossWarnAcoustic",
+    "necessityAbortionThdEgoTurnTgtCrossWarnAcoustic",
+    "collisionProbabilityActivationThdEgoTurnTgtCrossWarnAcoustic",
+    "driverIntentionMatchActivationThdEgoTurnTgtCrossWarnAcoustic",
+    "driverIntentionMatchAbortionThdEgoTurnTgtCrossWarnAcoustic",
+    "selfAssessmentActivationThdEgoTurnTgtCrossWarnAcoustic",
+    "selfAssessmentAbortionThdEgoTurnTgtCrossWarnAcoustic",
+    "timeTtbBasedTriggerEgoTurnTgtCrossWarnAcoustic",
+    "velocityEgoAboveThdEgoTurnTgtCrossFullBrake",
+    "velocityEgoBelowThdEgoTurnTgtCrossFullBrake",
+    "velocityEgoAboveThdEgoTurnTgtCrossPrefill",
+    "velocityEgoBelowThdEgoTurnTgtCrossPrefill",
+    "velocityEgoAboveThdEgoTurnTgtCrossWarnAcoustic",
+    "velocityEgoBelowThdEgoTurnTgtCrossWarnAcoustic"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "necessityActivationThdEgoTurnTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for turning full brake function to activate on a crossing target #P_NecessityActivationThdEgoTurnTgtCrossFullBrake"
+    },
+    "necessityAbortionThdEgoTurnTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for turning full brake function to abort on a crossing target #P_NecessityAbortionThdEgoTurnTgtCrossFullBrake"
+    },
+    "collisionProbabilityActivationThdEgoTurnTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for turning full brake function to activate on a crossing target #P_CollisionProbabilityActivationThdEgoTurnTgtCrossFullBrake"
+    },
+    "driverIntentionMatchActivationThdEgoTurnTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for turning full brake function to activate on a crossing target #P_DriverIntentionMatchActivationThdEgoTurnTgtCrossFullBrake"
+    },
+    "driverIntentionMatchAbortionThdEgoTurnTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for turning full brake function to abort on a crossing target #P_DriverIntentionMatchAbortionThdEgoTurnTgtCrossFullBrake"
+    },
+    "selfAssessmentActivationThdEgoTurnTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning full brake function to activate on a crossing target #P_SelfAssessmentActivationThdEgoTurnTgtCrossFullBrake"
+    },
+    "selfAssessmentAbortionThdEgoTurnTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning full brake function to abort on a crossing target #P_SelfAssessmentAbortionThdEgoTurnTgtCrossFullBrake"
+    },
+    "timeTtbBasedTriggerEgoTurnTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for turning full brake function on a crossing target #P_TimeTtbBasedTriggerEgoTurnTgtCrossFullBrake"
+    },
+    "necessityActivationThdEgoTurnTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for turning prefill function to activate on a crossing target #P_NecessityActivationThdEgoTurnTgtCrossPrefill"
+    },
+    "necessityAbortionThdEgoTurnTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for turning prefill function to abort on a crossing target #P_NecessityAbortionThdEgoTurnTgtCrossPrefill"
+    },
+    "collisionProbabilityActivationThdEgoTurnTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for turning prefill function to activate on a crossing target #P_CollisionProbabilityActivationThdEgoTurnTgtCrossPrefill"
+    },
+    "driverIntentionMatchActivationThdEgoTurnTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match threshold for turning prefill function to activate on a crossing target #P_DriverIntentionMatchActivationThdEgoTurnTgtCrossPrefill"
+    },
+    "driverIntentionMatchAbortionThdEgoTurnTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match threshold for turning prefill function to abort on a crossing target #P_DriverIntentionMatchAbortionThdEgoTurnTgtCrossPrefill"
+    },
+    "selfAssessmentActivationThdEgoTurnTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning prefill function to activate on a crossing target #P_SelfAssessmentActivationThdEgoTurnTgtCrossPrefill"
+    },
+    "selfAssessmentAbortionThdEgoTurnTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning prefill function to abort on a crossing target #P_SelfAssessmentAbortionThdEgoTurnTgtCrossPrefill"
+    },
+    "timeTtbBasedTriggerEgoTurnTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for turning prefill function on a crossing target #P_TimeTtbBasedTriggerEgoTurnTgtCrossPrefill"
+    },
+    "necessityActivationThdEgoTurnTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for turning warning acoustic function to activate on a crossing target #P_NecessityActivationThdEgoTurnTgtCrossWarnAcoustic"
+    },
+    "necessityAbortionThdEgoTurnTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for turning warning acoustic function to abort on a crossing target #P_NecessityAbortionThdEgoTurnTgtCrossWarnAcoustic"
+    },
+    "collisionProbabilityActivationThdEgoTurnTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for turning warning acoustic function to activate on a crossing target #P_CollisionProbabilityActivationThdEgoTurnTgtCrossWarnAcoustic"
+    },
+    "driverIntentionMatchActivationThdEgoTurnTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match threshold for turning warning acoustic function to activate on a crossing target #P_DriverIntentionMatchActivationThdEgoTurnTgtCrossWarnAcoustic"
+    },
+    "driverIntentionMatchAbortionThdEgoTurnTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match threshold for turning warning acoustic function to abort on a crossing target #P_DriverIntentionMatchAbortionThdEgoTurnTgtCrossWarnAcoustic"
+    },
+    "selfAssessmentActivationThdEgoTurnTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning warning acoustic function to activate on a crossing target #P_SelfAssessmentActivationThdEgoTurnTgtCrossWarnAcoustic"
+    },
+    "selfAssessmentAbortionThdEgoTurnTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning warning acoustic function to abort activation on a crossing target #P_SelfAssessmentAbortionThdEgoTurnTgtCrossWarnAcoustic"
+    },
+    "timeTtbBasedTriggerEgoTurnTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for turning acoustic warning function on a crossing target #P_TimeTtbBasedTriggerEgoTurnTgtCrossWarnAcoustic"
+    },
+    "velocityEgoAboveThdEgoTurnTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a turning ego braking function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoTurnTgtCrossFullBrake"
+    },
+    "velocityEgoBelowThdEgoTurnTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a turning ego braking function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoTurnTgtCrossFullBrake"
+    },
+    "velocityEgoAboveThdEgoTurnTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a turning ego prefill function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoTurnTgtCrossPrefill"
+    },
+    "velocityEgoBelowThdEgoTurnTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a turning ego prefill function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoTurnTgtCrossPrefill"
+    },
+    "velocityEgoAboveThdEgoTurnTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a turning ego warning acoustic function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoTurnTgtCrossWarnAcoustic"
+    },
+    "velocityEgoBelowThdEgoTurnTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a turning ego warning acoustic function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoTurnTgtCrossWarnAcoustic"
+    }
+  }
+}

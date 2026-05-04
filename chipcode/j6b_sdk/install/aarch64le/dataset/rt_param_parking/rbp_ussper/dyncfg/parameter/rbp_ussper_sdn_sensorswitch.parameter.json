@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_ussper_sdn_sensorswitch",
+  "required": [
+    "deactivatedSensorIDs"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "deactivatedSensorIDs": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 14
+      }
+    }
+  }
+}

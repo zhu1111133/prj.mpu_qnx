@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_nfm_static_height_ussrnnmodel_frontdisplay",
+  "required": [
+    "modelIdentifier",
+    "modelLink",
+    "numBins",
+    "usedFeatures",
+    "featureMeans",
+    "featureStds",
+    "parameters"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "modelIdentifier": {
+      "type": "string"
+    },
+    "modelLink": {
+      "type": "string"
+    },
+    "numBins": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "usedFeatures": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "integer"
+      }
+    },
+    "featureMeans": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 250,
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      }
+    },
+    "featureStds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 250,
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {
+        "type": "integer",
+        "minimum": -2147483648,
+        "maximum": 2147483647
+      }
+    }
+  }
+}

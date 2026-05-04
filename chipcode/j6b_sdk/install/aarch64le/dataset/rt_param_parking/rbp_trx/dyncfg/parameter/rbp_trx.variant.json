@@ -1,0 +1,54 @@
+{
+  "modules": {
+    "vehicle": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_steering.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_vehpara.defaults.value.json"
+          ]
+        },
+        "rbp_trx_unit_test": {
+          "base": "&rbp_trx:default",
+          "patches": [
+            "rbp_trx:unit_test/rbp_systemwide_steering.unit_test.value.json",
+            "rbp_trx:unit_test/rbp_systemwide_vehpara.unit_test.value.json"
+          ]
+        },
+        "re_jlr_l460_qc_fusion_high": {
+          "base": "&rbp_trx:default",
+          "patches": [
+            "rbp_configmaster:re/jlr/re_jlr_l460_qc_fusion_high/rbp_systemwide_steering.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l460_qc_fusion_high/rbp_systemwide_vehpara.re_jlr_l460_qc_fusion_high.value.json"
+          ]
+        },
+        "re_peugeot_508_blacklion": {
+          "base": "&rbp_trx:re_peugeot_508_redlion"
+        },
+        "re_peugeot_508_redlion": {
+          "base": "&rbp_trx:default",
+          "patches": [
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_steering.re_peugeot_508_redlion.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_vehpara.re_peugeot_508_redlion.value.json"
+          ]
+        }
+      }
+    },
+    "trx": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_trx:rbp_trx_strpara.defaults.value.json"
+          ]
+        },
+        "rbp_trx_unit_test": {
+          "base": "&rbp_trx:default",
+          "patches": [
+            "rbp_trx:unit_test/rbp_trx_strpara.unit_test.value.json"
+          ]
+        }
+      }
+    }
+  }
+}

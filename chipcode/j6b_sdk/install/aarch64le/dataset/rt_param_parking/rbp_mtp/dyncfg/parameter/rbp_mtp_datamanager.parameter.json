@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "MTP data manager configuration values",
+  "description": "Configuration values for MTP subsystem related to data manager",
+  "package": "rbp_mtp_datamanager",
+  "required": [
+    "smoothingActive",
+    "alphaSES"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "smoothingActive": {
+      "description": "Defines a flag for enabling/disabling the LOC input smoothing.",
+      "type": "boolean"
+    },
+    "alphaSES": {
+      "description": "Defines a alpha factor for the LOC smoothing algo.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  }
+}

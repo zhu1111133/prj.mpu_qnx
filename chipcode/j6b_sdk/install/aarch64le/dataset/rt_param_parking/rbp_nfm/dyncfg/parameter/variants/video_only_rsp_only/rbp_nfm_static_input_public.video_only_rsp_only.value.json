@@ -1,0 +1,10 @@
+{
+  "statInputEnableUssDegradation": false,
+  "statInputEnableUssFeatures": false,
+  "statInputEnableUssDetections": false,
+  "statInputEnableUssFreespace": false,
+  "statInputEnableRadarStaticDetectionsFrontLeft": false,
+  "statInputEnableRadarStaticDetectionsFrontRight": false,
+  "statInputEnableRadarStaticDetectionsRearLeft": false,
+  "statInputEnableRadarStaticDetectionsRearRight": false
+}

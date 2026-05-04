@@ -1,0 +1,1042 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_McamParam_SteeringAngleVariantAes Configuration values",
+  "description": "Configuration values for drv_McamParam_SteeringAngleVariantAes",
+  "package": "drv_McamParam_SteeringAngleVariantAes",
+  "required": [
+    "fadeOutSteerTqGradient",
+    "fadeInSteerTqGradient",
+    "fadeInSteerTqGradientDueToDrvrTq_axis_x",
+    "fadeInSteerTqGradientDueToDrvrTq_axis_y",
+    "fadeInSteerTqOffsInitial",
+    "fadeInScalingFactorGradient",
+    "fadeInScalingFactorInitial",
+    "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_x",
+    "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_y",
+    "fadeOutJerk",
+    "mdiVehStateScl_PosnDe_axis_x",
+    "mdiVehStateScl_PosnDe_axis_y",
+    "mdiVehStateScl_AccDe_axis_x",
+    "mdiVehStateScl_AccDe_axis_y",
+    "mdiVehStateScl_JerkDe_axis_x",
+    "mdiVehStateScl_JerkDe_axis_y",
+    "mdiVehStateScl_MinDst_axis_x",
+    "mdiVehStateScl_MinDst_axis_y",
+    "mdiVehStateScl_VDe_axis_x",
+    "mdiVehStateScl_VDe_axis_y",
+    "mdiVehState_FilTiConAccDeToRef",
+    "mdiVehState_c0InitThd",
+    "mdiVehState_FilTiConJerkDeToRef",
+    "mdiVehState_WeighConstraintCenterDistanceInDeviationSignum",
+    "mdiVehState_MinDstInitThd",
+    "mdiVehState_FilTiConMinDstToBorder",
+    "mdiVehState_FilTiConPosnDeToRef",
+    "mdiVehState_FilTiConVDeToRef",
+    "mdiVehState_PredictionTimeForPosnDe",
+    "mdiVehState_MaxNumberPosConstr",
+    "mdiCore_VehStateSclGrdtDec",
+    "mdiCore_VehStateSclGrdtInc",
+    "mdiCore_CoSteerTqLgtV_axis_x",
+    "mdiCore_CoSteerTqLgtV_axis_y",
+    "mdiCore_CoSteerTqVehStateScl_axis_x",
+    "mdiCore_CoSteerTqVehStateScl_axis_y",
+    "mdiCore_EnableDistComp",
+    "mdiCore_LatAMod_axis_x",
+    "mdiCore_LatAMod_axis_y",
+    "mdiCore_CoSteerTqCurveInsideOutside_axis_x",
+    "mdiCore_CoSteerTqCurveInsideOutside_axis_y",
+    "mdiCore_SteerTqOffsLgtVLim_axis_x",
+    "mdiCore_SteerTqOffsLgtVLim_axis_y",
+    "mdiCore_SteerTqOffsSatnLim",
+    "mdiCore_LateralDeviationSignum_axis_x",
+    "mdiCore_LateralDeviationSignum_axis_y",
+    "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_x",
+    "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_y",
+    "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x",
+    "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y",
+    "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x",
+    "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y",
+    "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_x",
+    "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_y",
+    "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_x",
+    "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_y",
+    "mdiInputCond_FilTiConSteerTqOfs",
+    "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_x",
+    "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_y",
+    "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_x",
+    "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_y",
+    "mdiCorrGrdtLim_GradientDueToLatA_axis_x",
+    "mdiCorrGrdtLim_GradientDueToLatA_axis_y",
+    "mdiCorrGrdtLim_CorridorDueToLatA_axis_x",
+    "mdiCorrGrdtLim_CorridorDueToLatA_axis_y",
+    "mdiScalingFactor_MaxIncGradient",
+    "mdiScalingFactor_MaxDecGradient",
+    "yrcSteerAgTarMax_axis_x",
+    "yrcSteerAgTarMax_axis_y",
+    "yrcFfGain_axis_x",
+    "yrcFfGain_axis_y",
+    "yrcIntGain_axis_x",
+    "yrcIntGain_axis_y",
+    "yrcPropGain_axis_x",
+    "yrcPropGain_axis_y",
+    "yrcSteerAgTarMaxInt_axis_x",
+    "yrcSteerAgTarMaxInt_axis_y",
+    "yrcSteerAgTarGrdtMax_axis_x",
+    "yrcSteerAgTarGrdtMax_axis_y",
+    "yrcSteerAgTarGrdtMaxTran_axis_x",
+    "yrcSteerAgTarGrdtMaxTran_axis_y",
+    "yrcFilTiConVehCrvt",
+    "yrcArbSteerFac_axis_x",
+    "yrcArbSteerFac_axis_y",
+    "yrcArbSteerFacTime_axis_x",
+    "yrcArbSteerFacTime_axis_y",
+    "yrcArbYawTorqueGainAdditional",
+    "yrcYawTorqueTarMax_axis_x",
+    "yrcYawTorqueTarMax_axis_y",
+    "yrcMdlFitEnableGainEst"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "fadeOutSteerTqGradient": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "#P_GradientTorqueOffsetFadeOut steering torque fadeOut gradient Unit: newton metre per second @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "fadeInSteerTqGradient": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "steering torque base fade in gradient Unit: newton metre per second @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "fadeInSteerTqGradientDueToDrvrTq_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "newton_metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "fadeInSteerTqGradientDueToDrvrTq_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000,
+        "unit": "scalar"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Unit: newton metre per second @Axis @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "fadeInSteerTqOffsInitial": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "newton_metre",
+      "description": "Initial distance of steering torque limits around filtered working point at fadeIn @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "fadeInScalingFactorGradient": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "per_second",
+      "description": "scaling factor fadeIn gradient @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "fadeInScalingFactorInitial": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "scalar",
+      "description": "Initial value of scaling factor at fadeIn @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1000,
+        "maximum": 1000,
+        "unit": "scalar"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit: newton metre per second @Axis @Min( -1000 ) @Max( 1000 ) @Class(A)"
+    },
+    "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000,
+        "unit": "per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "fadeOutJerk": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "metre_per_cubic_second",
+      "description": "ay fadeOut gradient @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "mdiVehStateScl_PosnDe_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10,
+        "maximum": 10,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiVehStateScl_PosnDe_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiVehStateScl_AccDe_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiVehStateScl_AccDe_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiVehStateScl_JerkDe_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_cubic_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "mdiVehStateScl_JerkDe_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiVehStateScl_MinDst_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10,
+        "maximum": 10,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiVehStateScl_MinDst_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiVehStateScl_VDe_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "mdiVehStateScl_VDe_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiVehState_FilTiConAccDeToRef": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "filter time for lateral acceleration to reference line @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiVehState_c0InitThd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "metre",
+      "description": "threshold on c0 step change for filter initialization @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "mdiVehState_FilTiConJerkDeToRef": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "filter time for lateral jerk relative to reference line @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiVehState_WeighConstraintCenterDistanceInDeviationSignum": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "scaling factor for taking the distance to the constraint center into the position signum calculation Unit: none @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiVehState_MinDstInitThd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "threshold on minimum distance to yellow border step change for filter initialization @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiVehState_FilTiConMinDstToBorder": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "filter time for minimum distance to yellow border @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiVehState_FilTiConPosnDeToRef": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "filter time constant for lateral deviation @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiVehState_FilTiConVDeToRef": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "filter time for lateral velocity to reference line @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiVehState_PredictionTimeForPosnDe": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "prediction time for calculating position deviation in front of the vehicle @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiVehState_MaxNumberPosConstr": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "max number of evaluated position constraints to determine minimum distance @Min( 1 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_VehStateSclGrdtDec": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "per_second",
+      "description": "gradient for vehicle state scaling factor decrease @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "mdiCore_VehStateSclGrdtInc": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "per_second",
+      "description": "gradient for vehicle state scaling factor increase @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "mdiCore_CoSteerTqLgtV_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "mdiCore_CoSteerTqLgtV_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "scalar"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_CoSteerTqVehStateScl_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 2,
+        "unit": "scalar"
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 2 ) @Class(A)"
+    },
+    "mdiCore_CoSteerTqVehStateScl_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "newton_metre"
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_EnableDistComp": {
+      "type": "boolean",
+      "description": "switch for enabling disturbance compensation @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiCore_LatAMod_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10,
+        "maximum": 10,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_LatAMod_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10,
+        "maximum": 10,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_CoSteerTqCurveInsideOutside_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10,
+        "maximum": 10,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "description": "@Axis @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_CoSteerTqCurveInsideOutside_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "scalar"
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_SteerTqOffsLgtVLim_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "mdiCore_SteerTqOffsLgtVLim_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000,
+        "unit": "newton_metre"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "mdiCore_SteerTqOffsSatnLim": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "newton_metre",
+      "description": "Absolute minimum value of MDI output steering torque range @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "mdiCore_LateralDeviationSignum_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -100,
+        "maximum": 100,
+        "unit": "metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Axis @Min( -100 ) @Max( 100 ) @Class(A)"
+    },
+    "mdiCore_LateralDeviationSignum_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Unit: none @Axis @Min( -1 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "newton_metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "newton_metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "metre_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "metre_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "newton_metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "newton_metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000,
+        "unit": "scalar"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Unit: newton metre per second @Axis @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "mdiInputCond_FilTiConSteerTqOfs": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Filter time constant for steering torque offset used in gradient limitation @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "newton_metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000,
+        "unit": "scalar"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit: newton metre per second @Axis @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "newton_metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000,
+        "unit": "newton_metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "mdiCorrGrdtLim_GradientDueToLatA_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10,
+        "maximum": 10,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Axis @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCorrGrdtLim_GradientDueToLatA_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000,
+        "unit": "scalar"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "Unit: newton metre per second @Axis @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "mdiCorrGrdtLim_CorridorDueToLatA_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10,
+        "maximum": 10,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Axis @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiCorrGrdtLim_CorridorDueToLatA_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000,
+        "unit": "newton_metre"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Axis @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "mdiScalingFactor_MaxIncGradient": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "per_second",
+      "description": "scalingFactor maximum increasing gradient @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "mdiScalingFactor_MaxDecGradient": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "per_second",
+      "description": "scalingFactor maximum decreasing gradient @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcSteerAgTarMax_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcSteerAgTarMax_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 4,
+        "unit": "radian"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 4 ) @Class(A)"
+    },
+    "yrcFfGain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcFfGain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 16,
+        "unit": "scalar"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "Unit: none @Axis @Min( 0.1 ) @Max( 16 ) @Class(A)"
+    },
+    "yrcIntGain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcIntGain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 16,
+        "unit": "scalar"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 16 ) @Class(A)"
+    },
+    "yrcPropGain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcPropGain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 16,
+        "unit": "scalar"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 16 ) @Class(A)"
+    },
+    "yrcSteerAgTarMaxInt_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcSteerAgTarMaxInt_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "radian"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcSteerAgTarGrdtMax_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcSteerAgTarGrdtMax_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 7,
+        "unit": "radian_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 7 ) @Class(A)"
+    },
+    "yrcSteerAgTarGrdtMaxTran_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcSteerAgTarGrdtMaxTran_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 7,
+        "unit": "radian_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 7 ) @Class(A)"
+    },
+    "yrcFilTiConVehCrvt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "second",
+      "description": "Filter time constant for estimated vehicle curvature @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "yrcArbSteerFac_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "metre_per_cubic_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcArbSteerFac_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcArbSteerFacTime_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcArbSteerFacTime_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcArbYawTorqueGainAdditional": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "scalar",
+      "description": "Gain for additional yaw torque @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcYawTorqueTarMax_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcYawTorqueTarMax_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 15000,
+        "unit": "newton_metre"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 15000 ) @Class(A)"
+    },
+    "yrcMdlFitEnableGainEst": {
+      "type": "boolean",
+      "description": "Enable gain estimation for YRC model fit used for target angle @Min( 0 ) @Max( 1 ) @Class(A)"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "statInputEnableUssDegradation": false,
+  "statInputEnableUssFeatures": false,
+  "statInputEnableUssDetections": false,
+  "statInputEnableUssFreespace": false,
+  "statInputEnableUssRawDataClassifications": false
+}

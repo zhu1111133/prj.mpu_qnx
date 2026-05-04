@@ -1,0 +1,4 @@
+{
+  "SteeringInterfaceType": "Angle",
+  "SteerTqDrvOvrdThreshold": 6.0
+}

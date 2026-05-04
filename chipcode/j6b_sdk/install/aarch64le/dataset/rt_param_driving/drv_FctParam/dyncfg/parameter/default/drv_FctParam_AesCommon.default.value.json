@@ -1,0 +1,68 @@
+{
+  "torqueSteeringWheelRelevantDriverCountersteering": 3.0,
+  "torqueSteeringWheelOverrideDriverCountersteering": 3.0,
+  "torqueSteeringWheelRelevantDriverOversteering": 3.0,
+  "torqueSteeringWheelOverrideDriverOversteering": 3.0,
+  "timeDebounceDriverCountersteering": 0.0,
+  "paramTimeHandsOffDetectionDebounce": 900,
+  "timeOverrideDriverCountersteering_x_torque": [
+    3.0,
+    8.0
+  ],
+  "timeOverrideDriverCountersteering_y_time": [
+    0.5,
+    0.1
+  ],
+  "timeDebounceDriverOversteering": 0.0,
+  "timeOverrideDriverOversteering_x_torque": [
+    3.0,
+    8.0
+  ],
+  "timeOverrideDriverOversteering_y_time": [
+    0.5,
+    0.1
+  ],
+  "velocityEgoDriverEvading_x_velocity": [
+    8.33,
+    13.88,
+    16.66,
+    19.44,
+    30.55
+  ],
+  "gradientSteeringWheelDeltaDriverEvading_y_gradientAngle": [
+    20.0,
+    20.0,
+    20.0,
+    15.0,
+    10.0
+  ],
+  "gradientSteeringWheelDriverEvading_y_gradientAngle": [
+    150.0,
+    120.0,
+    82.5,
+    80.0,
+    40.0
+  ],
+  "angleSteeringWheelDriverEvading_y_angle": [
+    5.0,
+    5.0,
+    4.0,
+    3.0,
+    2.0
+  ],
+  "paramCollisionProbabilityFullBrakeCollisionAvoiding": 0.98,
+  "paramVelocityObjectLongitudinalFullBrakeCollisionAvoiding": -4.17,
+  "paramVelocityRelativeLongitudinalFullBrakeCollisionAvoiding": -18.0,
+  "paramEvasionTrajectoryInfeasibleThd": 1.0,
+  "timeActivationMaxEvasiveSteeringSupport": 5000,
+  "timeActivationMaxAutomaticEvasiveSteering": 5000,
+  "timeBlockingEvasiveSteeringSupport": 10000,
+  "timeBlockingAutomaticEvasiveSteering": 10000,
+  "timeDriverBrakingSignificantly": 1000,
+  "paramYawRateAboveThdEvade": 1.0,
+  "paramCurvatureTrajectoryAboveThdEvade": 0.11,
+  "paramAccelerationLateralAboveThdEvade": 10.0,
+  "driverBrakingRequestAboveThd": 5.0,
+  "paramDisplacementLateralAboveThdUnreliableEnv": 0.75,
+  "paramDisplacementLateralBelowThd": 0.6
+}

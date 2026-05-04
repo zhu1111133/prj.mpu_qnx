@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "ussper_efi_filtergroup",
+  "required": [
+    "objectHeightFront",
+    "objectHeightRear",
+    "smallWallTolMax",
+    "smallWallTolMin"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "objectHeightFront": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "unit": null
+    },
+    "objectHeightRear": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "unit": null
+    },
+    "smallWallTolMax": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "smallWallTolMin": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    }
+  }
+}

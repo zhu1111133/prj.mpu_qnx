@@ -1,0 +1,485 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_McamParam_SteeringTorque Configuration values",
+  "description": "Configuration values for drv_McamParam_SteeringTorque",
+  "package": "drv_McamParam_SteeringTorque",
+  "required": [
+    "steeringTorqueCycleTime",
+    "sacEpsPfArchType",
+    "steeringTorqueCalibrationType",
+    "steeringTorqueCalibrationProfile_axis_x",
+    "steeringTorqueCalibrationProfile_axis_y",
+    "steeringTorqueCalibrationSineAmp",
+    "steeringTorqueCalibrationSineFreq",
+    "sacAssistInvAssistMaxInaccuracy",
+    "sacDbndFfSteerAgSpeed",
+    "sacDbndFricSteerAgSpeed",
+    "sacDbndDampgSteerAgSpeed",
+    "sacFilTiConDPartSteerAgSpeedCtrl",
+    "sacFilTiConDPartSteerAngleCtrl",
+    "sacSteerAgTarGrdtMax",
+    "sacDiffGainSteerAgSpeedCtrl",
+    "sacDiffGainSteerAngleCtrl",
+    "sacFfGainAxle",
+    "sacFfGainFricDrvrActv",
+    "sacFfGainFricDrvrPas",
+    "sacDrvrSteerTqThd",
+    "sacDrvrSteerTqGrdtThd",
+    "sacFilTiConDrvrSteerTqGrdt",
+    "sacFilTiConDampgTq",
+    "sacGainDampgDrvrActv",
+    "sacGainDampgDrvrPas",
+    "sacdebounceTimeDrvrActvThd",
+    "sacdebounceTimeDrvrPasThd",
+    "sacRlsFilTiConSteerTqInput",
+    "sacRlsFilTiConSteerAgA",
+    "sacRlsForgettingFactor",
+    "sacRlsFfGain",
+    "sacRlsMaxInertiaParameter",
+    "sacRlsMaxDampingParameter",
+    "sacRlsMaxStiffnessParameter",
+    "sacRlsMaxSteerTorqueOffsetParameter",
+    "sacRlsActiveDuringDriverInteraction",
+    "sacRlsDefaultSteerTorqueOffset",
+    "sacRlsDefaultStiffness",
+    "sacRlsWeighParamVsEstimr_axis_x",
+    "sacRlsWeighParamVsEstimr_axis_y",
+    "sacEpsMotorGearRatio",
+    "sacFfGainSteerAngleCtrl",
+    "sacIntGainSteerAgSpeedCtrl",
+    "sacPropGainSteerAgSpeedCtrl",
+    "sacPropGainSteerAngleCtrl",
+    "sacSclPreservedISteerAgSpeedCtrl",
+    "sacFfWhlAg2SteerTq_axis_x",
+    "sacFfWhlAg2SteerTq_axis_y",
+    "sacFfWhlAg2SteerTq_axis_z",
+    "sacBiquadGainSteerAgGrdtInput",
+    "sacBiquadA1SteerAgGrdtInput",
+    "sacBiquadA2SteerAgGrdtInput",
+    "sacBiquadB1SteerAgGrdtInput",
+    "sacBiquadB2SteerAgGrdtInput",
+    "sacBiquadGainSteerAgSpeedFfTarget",
+    "sacBiquadA1SteerAgSpeedFfTarget",
+    "sacBiquadA2SteerAgSpeedFfTarget",
+    "sacBiquadB1SteerAgSpeedFfTarget",
+    "sacBiquadB2SteerAgSpeedFfTarget"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "steeringTorqueCycleTime": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Cycle time of SteeringTorque service @Min( 0.005 ) @Max( 1 ) @Class(C)"
+    },
+    "sacEpsPfArchType": {
+      "enum": [
+        "EpsMotorTorqueCoordination",
+        "EpsTbtCoordination",
+        "EpsMotorTorqueCoordinationJlr"
+      ],
+      "description": "EPS torque coordination architecture, 0: Motor torque coordination, 1: TBT level coordination (platform Golf), 2: JLR type TBT coordination (platform Defender) @Class(A)"
+    },
+    "steeringTorqueCalibrationType": {
+      "enum": [
+        "SteeringTorqueCalibrationOff",
+        "SteeringTorqueCalibrationOn"
+      ],
+      "description": "Desired calibration mode, 0: off, 1: steeringTorque @Class(A)"
+    },
+    "steeringTorqueCalibrationProfile_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000,
+        "unit": "second"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Axis @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "steeringTorqueCalibrationProfile_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1000,
+        "maximum": 1000,
+        "unit": "newton_metre"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Axis @Min( -1000 ) @Max( 1000 ) @Class(A)"
+    },
+    "steeringTorqueCalibrationSineAmp": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "newton_metre",
+      "description": "Amplitude of sine stimulus for target steering torque @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "steeringTorqueCalibrationSineFreq": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "hertz",
+      "description": "Frequency of sine stimulus for target steering torque @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "sacAssistInvAssistMaxInaccuracy": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Assist inverse assist maximum inaccuracy (in percentage) in forward-backwards calculation for transformation from TBT to linear and then again from linear to TBT level Unit: none @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "sacDbndFfSteerAgSpeed": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.5,
+      "unit": "radian_per_second",
+      "description": "Deadband put on FF derivative calculation of target steering angle speed (absolute value) in SAC outer cascade @Min( 0 ) @Max( 0.5 ) @Class(A)"
+    },
+    "sacDbndFricSteerAgSpeed": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.5,
+      "unit": "radian_per_second",
+      "description": "Deadband of target steering angle speed from SAC outer cascade for FF friction compensation logic at road wheel level (absolute value) @Min( 0 ) @Max( 0.5 ) @Class(A)"
+    },
+    "sacDbndDampgSteerAgSpeed": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.5,
+      "unit": "radian_per_second",
+      "description": "Deadband of steering angle speed for damping compensation logic at road wheel level (absolute value) @Min( 0 ) @Max( 0.5 ) @Class(A)"
+    },
+    "sacFilTiConDPartSteerAgSpeedCtrl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Filter time value for differential part of steer angle speed control (SAC inner cascade) @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "sacFilTiConDPartSteerAngleCtrl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Filter time value for differential part of steer angle control (SAC outer cascade) @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "sacSteerAgTarGrdtMax": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "radian_per_second",
+      "description": "Max gradient of target steer angle for FF axle return force compensation (absolute value) @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "sacDiffGainSteerAgSpeedCtrl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5000,
+      "description": "Scalar gain for D-part of steer angle speed control loop (SAC inner cascade) Unit: none @Min( 0 ) @Max( 5000 ) @Class(A)"
+    },
+    "sacDiffGainSteerAngleCtrl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5000,
+      "description": "Scalar gain for D-part of steer angle control loop (SAC outer cascade) Unit: none @Min( 0 ) @Max( 5000 ) @Class(A)"
+    },
+    "sacFfGainAxle": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Scalar gain for feed forward axle return compensation part Unit: none @Min( 0 ) @Max( 5 ) @Class(A)"
+    },
+    "sacFfGainFricDrvrActv": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Scalar gain of FF friction compensation logic during the driver interacting with the steering (put value to zero for switching off the FF friction torque during driver hands on) Unit: none @Min( 0 ) @Max( 5 ) @Class(A)"
+    },
+    "sacFfGainFricDrvrPas": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Scalar gain of FF friction compensation logic during the driver not interacting with the steering (put value to zero for switching off the FF friction torque during driver hands off) Unit: none @Min( 0 ) @Max( 5 ) @Class(A)"
+    },
+    "sacDrvrSteerTqThd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "newton_metre",
+      "description": "Driver absolute steer torque threshold to determine whether the driver is interacting with the steering system @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "sacDrvrSteerTqGrdtThd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Driver absolute steer torque gradient threshold to determine whether the driver is interacting with the steering system Unit: newton metre per second @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "sacFilTiConDrvrSteerTqGrdt": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Filter time constant for PT1 filtering of driver steer torque gradient @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "sacFilTiConDampgTq": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Filter time constant for PT1 filtering of damping compensation torque @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "sacGainDampgDrvrActv": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Scalar gain of damping compensation logic during the driver interacting with the steering (put value to zero for switching off the damping compensation torque during driver hands on) Unit: none @Min( 0 ) @Max( 5 ) @Class(A)"
+    },
+    "sacGainDampgDrvrPas": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Scalar gain of damping compensation logic during the driver not interacting with the steering (put value to zero for switching off the damping compensation torque during driver hands off) Unit: none @Min( 0 ) @Max( 5 ) @Class(A)"
+    },
+    "sacdebounceTimeDrvrActvThd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2.56,
+      "unit": "second",
+      "description": "Debounce time threshold to determine whether driver interacting with the steering system @Min( 0 ) @Max( 2.56 ) @Class(A)"
+    },
+    "sacdebounceTimeDrvrPasThd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2.56,
+      "unit": "second",
+      "description": "Debounce time threshold to determine whether driver not interacting with the steering system @Min( 0 ) @Max( 2.56 ) @Class(A)"
+    },
+    "sacRlsFilTiConSteerTqInput": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Filter time constant for PT1 filtering of RLS input torque @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "sacRlsFilTiConSteerAgA": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Filter time constant for PT1 filtering of RLS steer angle acceleration @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "sacRlsForgettingFactor": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Forgetting factor for RLS estimator Unit: none @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "sacRlsFfGain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Gain for the FF RLS estimated stiffness and torque offset based on RLS estimator Unit: none @Min( 0) @Max( 5 ) @Class(A)"
+    },
+    "sacRlsMaxInertiaParameter": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": " Max abs estimated inertia parameter for RLS estimator Unit: newton metre second square per radian @Min( 0) @Max( 10000 ) @Class(A)"
+    },
+    "sacRlsMaxDampingParameter": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": " Max abs estimated damping parameter for RLS estimator Unit: newton metre second per radian  @Min( 0) @Max( 10000 ) @Class(A)"
+    },
+    "sacRlsMaxStiffnessParameter": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": " Max abs estimated stiffness parameter for RLS estimator Unit: newton metre per radian @Min( 0) @Max( 10000 ) @Class(A)"
+    },
+    "sacRlsMaxSteerTorqueOffsetParameter": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "newton_metre",
+      "description": " Max abs estimated torque offset parameter for RLS estimator @Min( 0) @Max( 1000) @Class(A)"
+    },
+    "sacRlsActiveDuringDriverInteraction": {
+      "type": "boolean",
+      "description": "Enables SAC RLS estimator running during driver interaction and function is active @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "sacRlsDefaultSteerTorqueOffset": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000,
+      "unit": "newton_metre",
+      "description": "Default front steering torque offset parameter for SAC RLS FF @Min( -1000 ) @Max( 1000 ) @Class(A)"
+    },
+    "sacRlsDefaultStiffness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Default front steering stiffness parameter for SAC RLS FF Unit: newton metre per radian @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "sacRlsWeighParamVsEstimr_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "sacRlsWeighParamVsEstimr_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "sacEpsMotorGearRatio": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100000,
+      "unit": "per_metre",
+      "description": "Gear ratio from rack force to motor torque for SAC RLS FF @Min( 0.01 ) @Max( 100000 ) @Class(A)"
+    },
+    "sacFfGainSteerAngleCtrl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Scalar gain for FF-part of steer angle control loop (SAC outer cascade) Unit: none @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "sacIntGainSteerAgSpeedCtrl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5000,
+      "description": "Scalar gain for I-part of steer angle speed control loop (SAC inner cascade) Unit: none @Min( 0 ) @Max( 5000 ) @Class(A)"
+    },
+    "sacPropGainSteerAgSpeedCtrl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5000,
+      "description": "Scalar gain for P-part of steer angle speed control loop (SAC inner cascade) Unit: none @Min( 0 ) @Max( 5000 ) @Class(A)"
+    },
+    "sacPropGainSteerAngleCtrl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5000,
+      "description": "Scalar gain for P-part of steer angle control loop (SAC outer cascade) Unit: none @Min( 0 ) @Max( 5000 ) @Class(A)"
+    },
+    "sacSclPreservedISteerAgSpeedCtrl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Scaling factor for preserving previously learned I-part (SAC inner cascade) Unit: none @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "sacFfWhlAg2SteerTq_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1,
+        "unit": "radian"
+      },
+      "minItems": 15,
+      "maxItems": 15,
+      "description": "@Axis @Min( -1 ) @Max( 1 ) @Class(A)"
+    },
+    "sacFfWhlAg2SteerTq_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 128,
+        "unit": "metre_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 128 ) @Class(A)"
+    },
+    "sacFfWhlAg2SteerTq_axis_z": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1000,
+        "maximum": 1000,
+        "unit": "newton_metre"
+      },
+      "minItems": 60,
+      "maxItems": 60,
+      "description": "@Axis @Min( -1000 ) @Max( 1000 ) @Class(A)"
+    },
+    "sacBiquadGainSteerAgGrdtInput": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Steering angle gradient input biquad filter gain @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "sacBiquadA1SteerAgGrdtInput": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Steering angle gradient input biquad filter coeff a1 @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "sacBiquadA2SteerAgGrdtInput": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Steering angle gradient input biquad filter coeff a2 @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "sacBiquadB1SteerAgGrdtInput": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Steering angle gradient input biquad filter coeff b1 @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "sacBiquadB2SteerAgGrdtInput": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Steering angle gradient input biquad filter coeff b2 @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "sacBiquadGainSteerAgSpeedFfTarget": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Target feedforward steering angle speed biquad filter gain @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "sacBiquadA1SteerAgSpeedFfTarget": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Target feedforward steering angle speed biquad filter coeff a1 @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "sacBiquadA2SteerAgSpeedFfTarget": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Target feedforward steering angle speed biquad filter coeff a2 @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "sacBiquadB1SteerAgSpeedFfTarget": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Target feedforward steering angle speed biquad filter coeff b1 @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "sacBiquadB2SteerAgSpeedFfTarget": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Target feedforward steering angle speed biquad filter coeff b2 @Min( -10 ) @Max( 10 ) @Class(A)"
+    }
+  }
+}

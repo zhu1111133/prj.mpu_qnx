@@ -1,0 +1,62 @@
+{
+  "ABDaDtLowerLimitAxvCv": -5.0,
+  "ABDaDtLowerLimitBrakeOnly": -1.5,
+  "ABDaDtUpperLimitAxvCv": 2.0,
+  "ABDaDtUpperLimitAxvCvVLow": 1.5,
+  "ABDaDtUpperLimitConst": 1.5,
+  "ABDALowerComfBandMinForAcceleration": 0.1,
+  "ABDaMinPropulsion": 0.35,
+  "ABDaUpLimMinValuePayload": 0.33,
+  "ABDaUpLimMinValueSlope": 0.15,
+  "ABDaUpperLimitAxvCvBrakeOnly": 0.0,
+  "ABDfak1uMaxUtilizationProp": 0.65,
+  "ABDtDecRelADtUpperLimit": 0.55,
+  "ABDtMaxADtUpperLimitVLow": 1.2,
+  "ABDvADtLimitDriveOffActive": 4.0,
+  "ABDvADtLimitDriveOffInactive": 6.0,
+  "ABDvMaxNoAReductionSlope": 0.0,
+  "ABDvMinFullAReductionSlope": 9.0,
+  "ABDvTMaxADtLimitActive": 20.0,
+  "ABDvTMaxADtLimitInactive": 27.0,
+  "ABDaLowerLimitAxvCvLowSpeed": -5.0,
+  "ABDaLowerLimitAxvCvHighSpeed": -3.5,
+  "ABDfak1uAUpperLimitTrailer": 0.85,
+  "ABDvALowerLimitAxvCvHigh": 20.0,
+  "ABDvALowerLimitAxvCvLow": 10.0,
+  "ABDmReductionPayloadXAxis": [
+    400.0,
+    800.0,
+    3000.0
+  ],
+  "ABDfak2uReductionPayloadYAxis": [
+    1.0,
+    0.75,
+    0.45
+  ],
+  "ABDaxvReductionSlopeXAxis": [
+    -2.0,
+    -0.7,
+    -0.2,
+    0.0,
+    0.2,
+    1.0,
+    2.0
+  ],
+  "ABDfak2uReductionSlopeYAxis": [
+    0.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.7
+  ],
+  "ABDtReleaseDecelerationTo0XAxis": [
+    4.0,
+    6.0
+  ],
+  "ABDtReleaseDecelerationTo0YAxis": [
+    0.55,
+    0.55
+  ]
+}

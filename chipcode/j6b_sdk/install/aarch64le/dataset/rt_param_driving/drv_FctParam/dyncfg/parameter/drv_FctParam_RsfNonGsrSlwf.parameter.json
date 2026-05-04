@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_RsfNonGsrSlwf Configuration values",
+  "description": "Configuration values for drv_FctParam_RsfNonGsrSlwf",
+  "package": "drv_FctParam_RsfNonGsrSlwf",
+  "required": [
+    "slwfNonGsrWarningMode",
+    "slwfNonGsrWarningStartOffsetUserSpeed",
+    "slwfNonGsrWarningStartOffsetSpeed",
+    "slwfNonGsrWarningStopOffsetSpeed",
+    "slwfNonGsrWarningResetOffsetSpeed",
+    "slwfNonGsrMaxWarningActiveDuration",
+    "slwfNonGsrMaxWarningSuspendedDuration",
+    "slwfNonGsrMinInitialWarningActiveDuration",
+    "slwfNonGsrMaxUnwarnedContinuousSpeedingDuration",
+    "slwfNonGsrMaxWarningReactivation"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "slwfNonGsrWarningMode": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) The non GSR SLWF (Speed Limit Warning) Function Mode selected. 0 - Continuous Warning, 1 - Mutable Warning, 2 - Continuous and Mutable Warning #P_SlwfNonGsrWarningMode"
+    },
+    "slwfNonGsrWarningStartOffsetUserSpeed": {
+      "type": "integer",
+      "minimum": -128,
+      "maximum": 10,
+      "description": "@Class(A) The user offset at which the Non GSR SLWF (Speed Limit Warning Function) will start. @Max(10) #P_SlwfNonGsrWarningStartOffsetUserSpeed"
+    },
+    "slwfNonGsrWarningStartOffsetSpeed": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 10,
+      "description": "@Class(A) The offset velocity for the activation of Non GSR SLWF (Speed Limit Warning Function). @Min(5) @Max(10) #P_SlwfNonGsrWarningStartOffsetSpeed"
+    },
+    "slwfNonGsrWarningStopOffsetSpeed": {
+      "type": "integer",
+      "minimum": -128,
+      "maximum": 127,
+      "description": "@Class(A) The offset velocity for the inactivation of Non GSR SLWF (Speed Limit Warning Function). #P_SlwfNonGsrWarningStopOffsetSpeed"
+    },
+    "slwfNonGsrWarningResetOffsetSpeed": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 10,
+      "description": "@Class(A) The offset velocity for resetting an ongoing warning. @Min(5) @Max(10) #P_SlwfNonGsrWarningResetOffsetSpeed"
+    },
+    "slwfNonGsrMaxWarningActiveDuration": {
+      "type": "integer",
+      "minimum": 10000,
+      "maximum": 30000,
+      "unit": "milli_second",
+      "description": "@Class(A) The timeout interval after which the SLWF gets deactivation/timed out for the ongoing warning @Min(10000) @Max(30000) #P_SlwfNonGsrMaxWarningActiveDuration"
+    },
+    "slwfNonGsrMaxWarningSuspendedDuration": {
+      "type": "integer",
+      "minimum": 10000,
+      "maximum": 30000,
+      "unit": "milli_second",
+      "description": "@Class(A) The maximum duration for which the non GSR SLWF can be in the suspended state @Min(10000) @Max(30000) #P_SlwfNonGsrMaxWarningSuspendedDuration"
+    },
+    "slwfNonGsrMinInitialWarningActiveDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum amount of time a warning shall be active upon initialization, regardless of the case, if the conditions of the warning activation are still satisfied or not #P_SlwfNonGsrMinInitialWarningActiveDuration"
+    },
+    "slwfNonGsrMaxUnwarnedContinuousSpeedingDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) The maximum duration, during which the displayed speed continuously exceeds the warning activation limit, while previously issued warning remains expired #P_SlwfNonGsrMaxUnwarnedContinuousSpeedingDuration"
+    },
+    "slwfNonGsrMaxWarningReactivation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "@Class(A) Maximum number of times an expired warning can be reactivated @Min(0) @Max(5) #P_SlwfNonGsrMaxWarningReactivation"
+    }
+  }
+}

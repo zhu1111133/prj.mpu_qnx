@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "uss6mp_mpsensorport",
+  "required": [
+    "mpSensorPortID01",
+    "mpSensorPortID02",
+    "mpSensorPortID03",
+    "mpSensorPortID04",
+    "mpSensorPortID05",
+    "mpSensorPortID06",
+    "mpSensorPortID07",
+    "mpSensorPortID08",
+    "mpSensorPortID09",
+    "mpSensorPortID10",
+    "mpSensorPortID11",
+    "mpSensorPortID12",
+    "mpSensorPortID13",
+    "mpSensorPortID14"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mpSensorPortID01": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID02": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID03": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID04": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID05": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID06": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID07": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID08": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID09": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID10": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID11": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID12": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID13": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    },
+    "mpSensorPortID14": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "unit": null
+    }
+  }
+}

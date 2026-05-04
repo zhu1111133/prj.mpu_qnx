@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SitParam_ReactionPatternParameters Configuration values",
+  "description": "Configuration values for drv_SitParam_ReactionPatternParameters",
+  "package": "drv_SitParam_ReactionPatternParameters",
+  "required": [
+    "emergencyBrakePrediction_isTargetBrake",
+    "emergencyBrakePrediction_dtActuatorLatency",
+    "emergencyBrakePrediction_dtMinActuatorLatency",
+    "emergencyBrakePrediction_jxMinVehicles",
+    "emergencyBrakePrediction_jxMaxVehicles",
+    "emergencyBrakePrediction_axMinVehicles",
+    "emergencyBrakePrediction_axMinControlLimit",
+    "emergencyBrakePrediction_jxMinOncomingVehicles",
+    "emergencyBrakePrediction_jxMaxOncomingVehicles",
+    "emergencyBrakePrediction_axMinOncomingVehicles",
+    "emergencyBrakePrediction_jxMinVru",
+    "emergencyBrakePrediction_jxMaxVru",
+    "emergencyBrakePrediction_axMinVru",
+    "emergencyBrakePrediction_dtHoldForPositiveAxEgo",
+    "emergencyBrakePrediction_dtHoldForNegativeAxEgo",
+    "emergencyBrakeExecution_dtHoldForInitialAxMax",
+    "emergencyBrakeExecution_initialAxMax",
+    "emergencyBrakeExecution_jxMin",
+    "emergencyBrakeExecution_jxMax",
+    "emergencyBrakeAssist_axMax",
+    "emergencyBrakeAssist_axMin",
+    "emergencyBrakeAssist_jxMax",
+    "emergencyBrakeAssist_jxMin",
+    "partialBrake_brakeProfile_acceleration",
+    "partialBrake_brakeProfile_jerk",
+    "immediateBrake_brakeProfile_acceleration",
+    "immediateBrake_brakeProfile_jerk",
+    "pedalErrorPartialBrake_brakeProfile_acceleration",
+    "pedalErrorPartialBrake_brakeProfile_jerk",
+    "eapmAccSupBrake_brakeProfile_acceleration",
+    "eapmAccSupBrake_brakeProfile_jerk",
+    "eapmPartialBrake_brakeProfile_acceleration",
+    "eapmPartialBrake_brakeProfile_jerk",
+    "eapmFullBrake_brakeProfile_acceleration",
+    "eapmFullBrake_brakeProfile_jerk",
+    "rctbFullBrake_brakeProfile_acceleration",
+    "rctbFullBrake_brakeProfile_jerk"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "emergencyBrakePrediction_isTargetBrake": {
+      "type": "boolean",
+      "description": "@Class(A) State if the emergency brake do a target brake or a full brake."
+    },
+    "emergencyBrakePrediction_dtActuatorLatency": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "@Class(A) Latency time of actuators. @Min(0.0) @Max(1.0)"
+    },
+    "emergencyBrakePrediction_dtMinActuatorLatency": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "@Class(A) Minimum latency time of actuators. @Min(0.0) @Max(1.0)"
+    },
+    "emergencyBrakePrediction_jxMinVehicles": {
+      "type": "number",
+      "minimum": -2000.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Minimum jerk for vehicles. @Min(-2000.0) @Max(0.0)"
+    },
+    "emergencyBrakePrediction_jxMaxVehicles": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2000.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Maximum jerk for vehicles. @Min(0.0) @Max(2000.0)"
+    },
+    "emergencyBrakePrediction_axMinVehicles": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": -1.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Minimum acceleration for vehicles. @Min(-20.0) @Max(-1.0)"
+    },
+    "emergencyBrakePrediction_axMinControlLimit": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Acceleration control limit for realization of axMinX during braking. @Min(-20.0) @Max(0.0)"
+    },
+    "emergencyBrakePrediction_jxMinOncomingVehicles": {
+      "type": "number",
+      "minimum": -2000.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Minimum jerk for oncoming vehicles. @Min(-2000.0) @Max(0.0)"
+    },
+    "emergencyBrakePrediction_jxMaxOncomingVehicles": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2000.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Maximum jerk for oncoming vehicles. @Min(0.0) @Max(2000.0)"
+    },
+    "emergencyBrakePrediction_axMinOncomingVehicles": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": -1.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Minimum acceleration for oncoming vehicles. @Min(-30.0) @Max(-1.0)"
+    },
+    "emergencyBrakePrediction_jxMinVru": {
+      "type": "number",
+      "minimum": -2000.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Minimum jerk for vulnerable road users. @Min(-2000.0) @Max(0.0)"
+    },
+    "emergencyBrakePrediction_jxMaxVru": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2000.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Maximum jerk for vulnerable road users. @Min(0.0) @Max(2000.0)"
+    },
+    "emergencyBrakePrediction_axMinVru": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": -1.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Minimum acceleration for vulnerable road users. @Min(-20.0) @Max(-1.0)"
+    },
+    "emergencyBrakePrediction_dtHoldForPositiveAxEgo": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000,
+      "unit": "second",
+      "description": "@Class(A) Estimates how long the ego vehicle will continue its initial acceleration from this moment onward if it applies a positive acceleration. @Min(0.0) @Max(10000)"
+    },
+    "emergencyBrakePrediction_dtHoldForNegativeAxEgo": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000,
+      "unit": "second",
+      "description": "@Class(A) Estimates how long the ego vehicle will continue its initial acceleration from this moment onward if it applies a negative acceleration. @Min(0.0) @Max(10000)"
+    },
+    "emergencyBrakeExecution_dtHoldForInitialAxMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000,
+      "unit": "second",
+      "description": "@Class(A) Initial maximum acceleration duration. @Min(0.0) @Max(10000)"
+    },
+    "emergencyBrakeExecution_initialAxMax": {
+      "type": "number",
+      "minimum": -10000,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Initial maximum acceleration during brake request. @Min(-10000) @Max(0.0)"
+    },
+    "emergencyBrakeExecution_jxMin": {
+      "type": "number",
+      "minimum": -2000.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Minimum jerk for execution. @Min(-2000.0) @Max(0.0)"
+    },
+    "emergencyBrakeExecution_jxMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2000.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Maximum jerk for execution. @Min(0.0) @Max(2000.0)"
+    },
+    "emergencyBrakeAssist_axMax": {
+      "type": "number",
+      "minimum": -16.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) The maximum acceleration which EMG is allowed to use for an EBA. @Min(-16.0) @Max(0.0)"
+    },
+    "emergencyBrakeAssist_axMin": {
+      "type": "number",
+      "minimum": -16.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) The minimum acceleration which EMG is allowed to use for an EBA. @Min(-16.0) @Max(0.0)"
+    },
+    "emergencyBrakeAssist_jxMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Maximum positive jerk which limits the acceleration reaction in longitudinal prediction. @Min(0.0) @Max(10000)"
+    },
+    "emergencyBrakeAssist_jxMin": {
+      "type": "number",
+      "minimum": -10000,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Maximum negative jerk which limits the acceleration reaction in longitudinal prediction. @Min(-10000) @Max(0.0)"
+    },
+    "partialBrake_brakeProfile_acceleration": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) The desired acceleration in the time from the current time step to the next. @Min(-20.0) @Max(0.0)"
+    },
+    "partialBrake_brakeProfile_jerk": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) The desired jerk to ramp up to the target acceleration. @Min(-100.0) @Max(100.0)"
+    },
+    "immediateBrake_brakeProfile_acceleration": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) The desired acceleration in the time from the current time step to the next. @Min(-20.0) @Max(0.0)"
+    },
+    "immediateBrake_brakeProfile_jerk": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) The desired jerk to ramp up to the target acceleration. @Min(-100.0) @Max(100.0)"
+    },
+    "pedalErrorPartialBrake_brakeProfile_acceleration": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) The desired acceleration in the time from the current time step to the next. @Min(-20.0) @Max(0.0)"
+    },
+    "pedalErrorPartialBrake_brakeProfile_jerk": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) The desired jerk to ramp up to the target acceleration. @Min(-100.0) @Max(100.0)"
+    },
+    "eapmAccSupBrake_brakeProfile_acceleration": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) The desired acceleration in the time from the current time step to the next. @Min(-20.0) @Max(0.0)"
+    },
+    "eapmAccSupBrake_brakeProfile_jerk": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) The desired jerk to ramp up to the target acceleration. @Min(-100.0) @Max(100.0)"
+    },
+    "eapmPartialBrake_brakeProfile_acceleration": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) The desired acceleration in the time from the current time step to the next. @Min(-20.0) @Max(0.0)"
+    },
+    "eapmPartialBrake_brakeProfile_jerk": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) The desired jerk to ramp up to the target acceleration. @Min(-100.0) @Max(100.0)"
+    },
+    "eapmFullBrake_brakeProfile_acceleration": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) The desired acceleration in the time from the current time step to the next. @Min(-20.0) @Max(0.0)"
+    },
+    "eapmFullBrake_brakeProfile_jerk": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) The desired jerk to ramp up to the target acceleration. @Min(-100.0) @Max(100.0)"
+    },
+    "rctbFullBrake_brakeProfile_acceleration": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) The desired acceleration in the time from the current time step to the next. @Min(-20.0) @Max(0.0)"
+    },
+    "rctbFullBrake_brakeProfile_jerk": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) The desired jerk to ramp up to the target acceleration. @Min(-100.0) @Max(100.0)"
+    }
+  }
+}

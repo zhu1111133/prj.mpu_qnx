@@ -1,0 +1,757 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_Est Configuration values",
+  "description": "Configuration values for drv_FctParam_Est",
+  "package": "drv_FctParam_Est",
+  "required": [
+    "paramConfigFadeInStrategy",
+    "paramConfigFadeOutStrategy",
+    "paramConfigHazardLightStrategy",
+    "paramCounterAboveThdLssInterventionTriggerEst",
+    "paramDecelerationConstraintModeEst",
+    "paramDecelerationLongitudinalBrakeJerkPhase",
+    "paramDecelerationLongitudinalLaneChangePhase",
+    "paramDecelerationLongitudinalToStandstill",
+    "paramDecelerationLongitudinalToUpperLaneChangeLimit",
+    "paramDisplaySpeedForEstEnhancedSetSpeed",
+    "paramDisplaySpeedForEstNearStandstill",
+    "paramDisplaySpeedMaxForEst",
+    "paramDisplaySpeedMaxForEstLaneChange",
+    "paramDisplaySpeedMinForEst",
+    "paramDisplaySpeedMinForEstEnhanced",
+    "paramDisplaySpeedMinForEstLaneChange",
+    "paramDistanceMinLineLaneBoundary",
+    "paramDistanceMinRoadEdgeLaneBoundary",
+    "paramEnableConditionResetEst",
+    "paramEnableLateralOffsetDriving",
+    "paramAllowHandsOnEstActivationForDmsTrigger",
+    "paramFittedEst",
+    "paramInterventionCounterResetStrategy",
+    "paramJerkLongitudinalDecelerationMax",
+    "paramJerkLongitudinalDecelerationMin",
+    "paramLocationHazardLightStrategyDefault",
+    "paramProbabilityCollisionProbMaxForLaneFeasible",
+    "paramProfileBrakeJerkWarnHapticEst",
+    "paramRatioMinVehicleLaneWidth",
+    "paramTimeActiveSpeedAdaptationMax",
+    "paramTimeBrakeJerkDuration",
+    "paramTimeContinouslyPressedAdasButton",
+    "paramTimeDrivingGearInPark",
+    "paramTimeDrivingGearNotInPark",
+    "paramTimeElectronicParkingBrakeUnsecuring",
+    "paramTimeElectronicParkingBrakeSecure",
+    "paramTimeEngineRunning",
+    "paramTimeExitFadeoutState",
+    "paramTimeExitStandstillState",
+    "paramTimeGapBetweenEstActiveToFirstBrakeJerk",
+    "paramTimeGapBetweenEstBrakeJerk1AndBrakeJerk2",
+    "paramTimeGapBetweenEstBrakeJerk2AndBrakeJerk3",
+    "paramTimeGapBetweenLastBrakeJerkAndBrakingToStandstill",
+    "paramTimeHazardLightsSwitchOff",
+    "paramTimeLaneChangeFeasibleActivationDebounce",
+    "paramTimeLaneChangeFeasibleDeactivationDebounce",
+    "paramTimeOffsetDrivingActivationDebounce",
+    "paramTimeResetTriggerOnPermanentActivationEst",
+    "paramTimeStandstillReached",
+    "paramTimeStandstillReachedSafeguard",
+    "paramAllowBrakePedalFadeoutWhenStopped",
+    "paramAllowBrakePedalFadeoutWithHandsOff",
+    "paramAllowGasPedalFadeoutWithHandsOff",
+    "paramAllowDriverAttentiveFadeoutWithHandsOff",
+    "paramTimeTurnIndicatorMin",
+    "paramDrivingSideInterface",
+    "paramDrivingSideRightUpperThd",
+    "paramDrivingSideRightLowerThd",
+    "paramDrivingSideLeftUpperThd",
+    "paramDrivingSideLeftLowerThd",
+    "paramVelocityMaxForEstOffsetDriving",
+    "paramDriverHoldingSteeringWheelEstActivationDebounce",
+    "paramDriverHoldingSteeringWheelEstDeactivationDebounce",
+    "paramVehicleLateralPositionLowerThreshold",
+    "paramVehicleLateralPositionUpperThreshold",
+    "paramVehicleLateralPositionStartDebounce",
+    "paramVehicleLateralPositionEndDebounce",
+    "bypassOriginLaneCondition",
+    "bypassTargetLaneCondition",
+    "laneChangeFeasibleCondBypass",
+    "laneChangeNotFeasibleCondBypass",
+    "bypassNoReturnLineCond",
+    "bypassConditionLaneMarkingTypeEst",
+    "originLaneRadiusConditionBypass",
+    "OriginLaneWidthConditionBypass",
+    "originLaneMarkingExisProbConditionBypass",
+    "originLaneMarkingDetectionDistanceConditionBypass",
+    "targetLaneRadiusConditionBypass",
+    "targetLaneWidthConditionBypass",
+    "targetLaneMarkingDetectionDistanceConditionBypass",
+    "targetLaneMarkingExisProbConditionBypass",
+    "existProbBtwOriginAndTargetLaneActivationDebounceTime",
+    "existProbBtwOriginAndTargetLaneDeactivationDebounceTime",
+    "debounceLineNearSideActivateEst",
+    "debounceLineFarSideActivateEst",
+    "originLaneWidthActivationDebounceTime",
+    "originLaneWidthDeactivationDebounceTime",
+    "originLaneRadiusActivationDebounceTimeVideo",
+    "targetLaneRadiusActivationDebounceTimeVideo",
+    "existProbOnFarSideOfTargetLaneActivationDebounceTime",
+    "existProbOnFarSideOfTargetLaneDeactivationDebounceTime",
+    "debounceLineFarSideDeactivateEst",
+    "minimumOriginLaneWidthThreshold",
+    "minimumTargetLaneWidthThreshold",
+    "maximumOriginLaneWidthThreshold",
+    "maximumTargetLaneWidthThreshold",
+    "lcmLaneBoundaryReferenceTime",
+    "lcmLaneBoundaryReferenceStartDebounceTime",
+    "lcmLaneBoundaryReferenceEndDebounceTime",
+    "lcmStartDistance",
+    "lcmEndDistance"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "paramConfigFadeInStrategy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) configure of fade in strategy for EST feature 0: none, 1: fast, 2: soft"
+    },
+    "paramConfigFadeOutStrategy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) configure of fade out strategy for EST feature 0: none, 1: fast, 2: soft"
+    },
+    "paramConfigHazardLightStrategy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) configure hazard light strategy for EST feature 0: always fulfill R79, 1: default location if unknown, 2: last known location if unknown, 3: fulfill R79 if unknown"
+    },
+    "paramCounterAboveThdLssInterventionTriggerEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Minimum LSS intervention counter threshold to trigger EST"
+    },
+    "paramDecelerationConstraintModeEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "description": "@Class(A) EstConstraintMode during EST active control 0: NONE, 1: LIMIT_MIN, 2: LIMIT_MAX, 3: CONST"
+    },
+    "paramDecelerationLongitudinalBrakeJerkPhase": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Longitudinal deceleration value during the brake jerk phase"
+    },
+    "paramDecelerationLongitudinalLaneChangePhase": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Longitudinal deceleration value during active speed adaptation phase"
+    },
+    "paramDecelerationLongitudinalToStandstill": {
+      "type": "number",
+      "minimum": -3.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Longitudinal deceleration value to decelerate to standstill"
+    },
+    "paramDecelerationLongitudinalToUpperLaneChangeLimit": {
+      "type": "number",
+      "minimum": -3.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Longitudinal deceleration value to upper lane change limit"
+    },
+    "paramDisplaySpeedForEstEnhancedSetSpeed": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Display speed that is requested as set speed during EST Enhanced"
+    },
+    "paramDisplaySpeedForEstNearStandstill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Display speed below which the vehicle is near standstill"
+    },
+    "paramDisplaySpeedMaxForEst": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Maximum allowed display speed to activate EST"
+    },
+    "paramDisplaySpeedMaxForEstLaneChange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Maximum allowed display speed to perform a lane change in EST Enhanced"
+    },
+    "paramDisplaySpeedMinForEst": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Minimum allowed display speed to activate EST"
+    },
+    "paramDisplaySpeedMinForEstEnhanced": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Minimum allowed display speed to activate EST Enhanced"
+    },
+    "paramDisplaySpeedMinForEstLaneChange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Minimum allowed display speed to perform a lane change in EST Enhanced"
+    },
+    "paramDistanceMinLineLaneBoundary": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Minimum safety distance to be kept from the lane boundary during VLO if it is a line (not road edge)"
+    },
+    "paramDistanceMinRoadEdgeLaneBoundary": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Minimum safety distance to be kept from the lane boundary during VLO if it is a road edge"
+    },
+    "paramEnableConditionResetEst": {
+      "type": "boolean",
+      "description": "@Class(A) Enable reset conditions for common feature enabled processor"
+    },
+    "paramEnableLateralOffsetDriving": {
+      "type": "boolean",
+      "description": "@Class(A) Enable variable lateral offset (VLO) driving"
+    },
+    "paramAllowHandsOnEstActivationForDmsTrigger": {
+      "type": "boolean",
+      "description": "@Class(A) Enable triggering EST via the DMS while the driver has the hands on the steering wheel"
+    },
+    "paramFittedEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) EST fitted (0: not fitted, 1: EST Base, 2: EST Enhanced)"
+    },
+    "paramInterventionCounterResetStrategy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Intervention counter reset strategy (0: Reset only with ignition off, 1: Reset with ignition off or P-gear)"
+    },
+    "paramJerkLongitudinalDecelerationMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Longitudinal deceleration jerk maximum value"
+    },
+    "paramJerkLongitudinalDecelerationMin": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) Longitudinal deceleration jerk minimum value"
+    },
+    "paramLocationHazardLightStrategyDefault": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "description": "@Class(A) Configure the default location for the EST hazard light strategy, if the current location cannot be determined. Values are according to the enum Dc::Per::MapTypes::CountryAndRegion."
+    },
+    "paramProbabilityCollisionProbMaxForLaneFeasible": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) A collision probability less than (<) this threshold is considered safe, and hence the lane is feasible"
+    },
+    "paramProfileBrakeJerkWarnHapticEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "description": "@Class(A) Brake jerk profile that is used for the haptic warning"
+    },
+    "paramRatioMinVehicleLaneWidth": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Minimal lane width/vehicle width ratio, below which an offset driving is not requested"
+    },
+    "paramTimeActiveSpeedAdaptationMax": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration parameter to define the maximum time in activeSpeedAdaptation"
+    },
+    "paramTimeBrakeJerkDuration": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 1000,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration parameter to define the longitudinal brake jerk duration"
+    },
+    "paramTimeContinouslyPressedAdasButton": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration parameter to define the time how long does the ADAS Button has to be pressed to override EST when EST is active (this is currently not in use reserved for future development)"
+    },
+    "paramTimeDrivingGearInPark": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This CAL Parameter is used to debounce the Gear Position information vehicle unsecured (= P-gear) in order to have a stable signal before reacting to it; This avoids too early switching in case of a jitter in transmission."
+    },
+    "paramTimeDrivingGearNotInPark": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This CAL Parameter is used to debounce the Gear Position information vehicle unsecured (!= P-gear) in order to have a stable signal before reacting to it; This avoids too early switching in case of a jitter in transmission."
+    },
+    "paramTimeElectronicParkingBrakeUnsecuring": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration Parameter for debouncing the information that the EPB is disengaged (=vehicle is un-secured) in order to avoid reaction to a short flicker in the EPB signal. Securing and Unsecuring have different parameters in order to be able to have different timing."
+    },
+    "paramTimeElectronicParkingBrakeSecure": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration Parameter for debouncing the information that the EPB is engaged (=vehicle is secured) in order to avoid reaction to a short flicker in the EPB signal. Securing and Unsecuring have different parameters in order to be able to have different timing."
+    },
+    "paramTimeEngineRunning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration Parameter to monitor the engine running status"
+    },
+    "paramTimeExitFadeoutState": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This parameter describes how long we stay in the fadeout state before we transition to disabled."
+    },
+    "paramTimeExitStandstillState": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This parameter describes how long we stay in standstill before we transition to disabled. (0: minimum, 1500: Default, 3000: maximum)"
+    },
+    "paramTimeGapBetweenEstActiveToFirstBrakeJerk": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration parameter to define the time between the active control full state and brake jerk1 where no Brake jerk should be requested"
+    },
+    "paramTimeGapBetweenEstBrakeJerk1AndBrakeJerk2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration parameter to define the time between the brake jerk1 and brake jerk2 where no Brake jerk should be requested"
+    },
+    "paramTimeGapBetweenEstBrakeJerk2AndBrakeJerk3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration parameter to define the time between the brake jerk2 and brake jerk3 where no Brake jerk should be requested"
+    },
+    "paramTimeGapBetweenLastBrakeJerkAndBrakingToStandstill": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration parameter to define the time between the last brake jerk and braking to standstill where no Brake jerk should be requested"
+    },
+    "paramTimeHazardLightsSwitchOff": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration Parameter for debouncing the information that hazard lights switched off; this is used to prevent a too early reaction in case of a signal fault"
+    },
+    "paramTimeLaneChangeFeasibleActivationDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration Parameter for debounce time duration for the lane change feasible condition"
+    },
+    "paramTimeLaneChangeFeasibleDeactivationDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) How many milliseconds the lane must be not feasible before the feasibility condition is not fulfilled"
+    },
+    "paramTimeOffsetDrivingActivationDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration Parameter for debounce time duration for EST VLO offset driving after a successful lane change"
+    },
+    "paramTimeResetTriggerOnPermanentActivationEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration parameter to reset EST When there is an Permanent activation of EST due to Permanent Trigger from Partner features"
+    },
+    "paramTimeStandstillReached": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration Parameter for debounce time duration after vehicle has reached standstill"
+    },
+    "paramTimeStandstillReachedSafeguard": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration Parameter for debounce time duration for the safeguard after vehicle has reached standstill"
+    },
+    "paramAllowBrakePedalFadeoutWhenStopped": {
+      "type": "boolean",
+      "description": "@Class(A) Enable cancelling EST with the brake pedal when the vehicle has stopped already"
+    },
+    "paramAllowBrakePedalFadeoutWithHandsOff": {
+      "type": "boolean",
+      "description": "@Class(A) Enable cancelling EST with the brake pedal while the driver has the hands off the steering wheel"
+    },
+    "paramAllowGasPedalFadeoutWithHandsOff": {
+      "type": "boolean",
+      "description": "@Class(A) Enable cancelling EST with the gas pedal while the driver has the hands off the steering wheel"
+    },
+    "paramAllowDriverAttentiveFadeoutWithHandsOff": {
+      "type": "boolean",
+      "description": "@Class(A) Enable cancelling EST when the DMS detects an attentive driver while the driver has the hands off the steering wheel"
+    },
+    "paramTimeTurnIndicatorMin": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration parameter to define the minimum time that the turn indicator needs to be active before a lane change can be started"
+    },
+    "paramDrivingSideInterface": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Hand of drive identification (0: None, 1: Using Map Interface, 2: Using Sit Interface, 3: Bypass as driving side left, 4: Bypass as driving side right)"
+    },
+    "paramDrivingSideRightUpperThd": {
+      "type": "integer",
+      "minimum": -128,
+      "maximum": 127,
+      "description": "@Class(A) Right hand of drive upper threshold"
+    },
+    "paramDrivingSideRightLowerThd": {
+      "type": "integer",
+      "minimum": -128,
+      "maximum": 127,
+      "description": "@Class(A) Right hand of drive lower threshold"
+    },
+    "paramDrivingSideLeftUpperThd": {
+      "type": "integer",
+      "minimum": -128,
+      "maximum": 127,
+      "description": "@Class(A) Left hand of drive upper threshold"
+    },
+    "paramDrivingSideLeftLowerThd": {
+      "type": "integer",
+      "minimum": -128,
+      "maximum": 127,
+      "description": "@Class(A) Left hand of drive lower threshold"
+    },
+    "paramVelocityMaxForEstOffsetDriving": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Maximum allowed speed for EST VLO (alignment to outer lane edge)"
+    },
+    "paramDriverHoldingSteeringWheelEstActivationDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration parameter to define the minimum time to consider driver holding steering wheel for EST"
+    },
+    "paramDriverHoldingSteeringWheelEstDeactivationDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) This is a Calibration parameter to define the minimum time to consider driver not holding steering wheel for EST"
+    },
+    "paramVehicleLateralPositionLowerThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Lower threshold of lateral distance in meter w.r.t. lane boundary. Negative value: Vehicle position is outside the lane. Positive value: Vehicle position is inside the lane."
+    },
+    "paramVehicleLateralPositionUpperThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Upper threshold of lateral distance in meter w.r.t. lane boundary. Negative value: Vehicle position is outside the lane. Positive value: Vehicle position is inside the lane."
+    },
+    "paramVehicleLateralPositionStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Start debounce for lower lateral vehicle position"
+    },
+    "paramVehicleLateralPositionEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Start debounce for upper lateral vehicle position"
+    },
+    "bypassOriginLaneCondition": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for origin lane 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "bypassTargetLaneCondition": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for target lane 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "laneChangeFeasibleCondBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass lane feasibility check for EST. 0=Never Allow, 1=Always Allow, 255=Dynamically calculated"
+    },
+    "laneChangeNotFeasibleCondBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass lane not-feasible suppression check for EST. 0=Always suppress, 1=Never Suppress, 255=Dynamically calculated"
+    },
+    "bypassNoReturnLineCond": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) no-return-line bypass parameter 0: use no-return-line 1 : bypass no-return-line"
+    },
+    "bypassConditionLaneMarkingTypeEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for LaneMarkingTypeEst"
+    },
+    "originLaneRadiusConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for origin lane radius 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "OriginLaneWidthConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for origin lane width 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "originLaneMarkingExisProbConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for origin lane marking existance probability 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "originLaneMarkingDetectionDistanceConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for origin lane marking detection distance 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "targetLaneRadiusConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for target lane radius 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "targetLaneWidthConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for target lane width 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "targetLaneMarkingDetectionDistanceConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for target lane marking detection distance 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "targetLaneMarkingExisProbConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for target lane marking existance probability 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "existProbBtwOriginAndTargetLaneActivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for lane marking existence prob. between origin and target lane activation condition"
+    },
+    "existProbBtwOriginAndTargetLaneDeactivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for lane marking existence prob. between origin and target lane deactivation condition"
+    },
+    "debounceLineNearSideActivateEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Near side line detection debounce duration for EST activation"
+    },
+    "debounceLineFarSideActivateEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Far side line detection debounce duration for EST activation"
+    },
+    "originLaneWidthActivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for origin lane width activation condition unit=milli sec"
+    },
+    "originLaneWidthDeactivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for origin lane width deactivation condition unit=milli sec"
+    },
+    "originLaneRadiusActivationDebounceTimeVideo": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for origin lane radius activation condition for Video solution"
+    },
+    "targetLaneRadiusActivationDebounceTimeVideo": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for target lane radius activation condition for Video solution"
+    },
+    "existProbOnFarSideOfTargetLaneActivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for lane marking existence prob. on far side of target lane activation condition"
+    },
+    "existProbOnFarSideOfTargetLaneDeactivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for lane marking existence prob. on far side of target lane deactivation condition"
+    },
+    "debounceLineFarSideDeactivateEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Near side line detection debounce duration for EST de-activation"
+    },
+    "minimumOriginLaneWidthThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Threshold for minimum origin lane width for EST unit=m"
+    },
+    "minimumTargetLaneWidthThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Threshold for minimum target lane width for EST unit=m"
+    },
+    "maximumOriginLaneWidthThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Threshold for maximum origin lane width for EST unit=m"
+    },
+    "maximumTargetLaneWidthThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Threshold for maximum target lane width for EST unit=m"
+    },
+    "lcmLaneBoundaryReferenceTime": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Lane Change Manoeuvre based on lateral velocity threshold time to calculate threshold distance"
+    },
+    "lcmLaneBoundaryReferenceStartDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change Manoeuvre based on lateral velocity start debounce time"
+    },
+    "lcmLaneBoundaryReferenceEndDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change Manoeuvre based on lateral velocity end debounce time"
+    },
+    "lcmStartDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Lane Change Manoeuvre start distance"
+    },
+    "lcmEndDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Lane Change Manoeuvre end distance"
+    }
+  }
+}

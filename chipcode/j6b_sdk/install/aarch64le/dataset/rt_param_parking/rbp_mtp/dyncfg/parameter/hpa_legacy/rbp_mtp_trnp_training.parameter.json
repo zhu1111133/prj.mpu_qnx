@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "TRNP training configuration values",
+  "description": "Configuration values for TRNP subsystem related to scene training",
+  "package": "rbp_mtp_trnp_training",
+  "required": [
+    "minDistanceBufferedInSdmBuffer"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "minDistanceBufferedInSdmBuffer": {
+      "description": "Defines a distance threshold (meter) to consider the SDM buffer as filled",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    }
+  }
+}

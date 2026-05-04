@@ -1,0 +1,5 @@
+{
+  "hcsFeatureCoded": true,
+  "minVelocityToSwitchToHighBeamHcs": 40.0,
+  "minVelocityToStayInHighBeamHcs": 28.0
+}

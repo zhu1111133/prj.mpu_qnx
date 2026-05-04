@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_nfm_static",
+  "required": [
+    "enableStaticNfm",
+    "enableMoe"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enableStaticNfm": {
+      "type": "boolean"
+    },
+    "enableMoe": {
+      "type": "boolean"
+    }
+  }
+}

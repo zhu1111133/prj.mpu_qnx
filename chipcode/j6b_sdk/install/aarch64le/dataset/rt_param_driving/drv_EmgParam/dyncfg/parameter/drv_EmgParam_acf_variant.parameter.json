@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_variant Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_variant",
+  "package": "drv_EmgParam_acf_variant",
+  "required": [
+    "ABDvCharFuncAUpperLimitXAxis",
+    "ABDaCharFuncAUpperLimitYAxis",
+    "ABDaDtUpperLimitAxvCvDriveOff",
+    "CSCvCharFuncAxvCvMinValueXAxis",
+    "CSCaCharFuncAxvCvMinValueYAxis",
+    "CSCCSCvAxisForAyMaxXAxis",
+    "CSCCSCayMaxYAxis",
+    "DINselectedDriveMode",
+    "FOCgreenAccEnable",
+    "FOCfak1uMCloseHigh",
+    "FOCfak1uMCloseLow",
+    "FOCvCloseVObjMax",
+    "FOCvCloseVObjMin",
+    "FOCvFactorFak4uMOpen",
+    "FOCvOpenvLow",
+    "FOCvOpenvHigh",
+    "FOCaCloseMin",
+    "FOCtADtUpperLimit",
+    "FOCtauVVHigh",
+    "FOCtauGapSetSmoothingEnable",
+    "PscAHoldActivationDeltaVelocities",
+    "PscAHoldActivationAccelerations",
+    "PscPreBrakingEnabled",
+    "SSCaLowerLimitAxvCv",
+    "SSCADtUpperLimitUpperLimit",
+    "SSCADtUpperLimitUpperLimitVLow",
+    "SSCADtLowerLimitLowerLimit",
+    "SSCTauNegVDiff",
+    "SSCtADtUpperLimit",
+    "SSCTauPosVDiff"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ABDvCharFuncAUpperLimitXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "1st velocity point of the characteristic function aUpperLimit depending on the displayed velocity @Min(0.0) @Max(100.0) @Axis"
+    },
+    "ABDaCharFuncAUpperLimitYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 5,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "1st acceleration point of the characteristic function aUpperLimit depending on the displayed velocity @Min(0) @Max(5) @Axis"
+    },
+    "ABDaDtUpperLimitAxvCvDriveOff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximum positive jerk allowed at drive-off speed (ABDvADtLimitDriveOffActive / ABDvADtLimitDriveOffInactive) @Min(0.0) @Max(4.0)"
+    },
+    "CSCvCharFuncAxvCvMinValueXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 50.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Velocity axis of Characteristic curve for determining the minimum value of desired acceleration based on ego vehicle velocity. @Min(0.0) @Max(50.0) @Axis"
+    },
+    "CSCaCharFuncAxvCvMinValueYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 0.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "minimal acceleration axis of Characteristic curve for determining the minimum value of desired acceleration based on ego vehicle velocity. @Min(-2.0) @Max(0.0) @Axis"
+    },
+    "CSCCSCvAxisForAyMaxXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 70.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "vxvRef axis for ayMax characteristic curve. @Min(0.0) @Max(70.0) @Axis"
+    },
+    "CSCCSCayMaxYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 10.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "maximal lateral acceleration based on ego vehicle speed @Min(1.0) @Max(10.0) @Axis"
+    },
+    "DINselectedDriveMode": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "description": "Selected Drive Mode represented via drive mode dependent parameter. Hint: Mapping is done via DCMs in the apl part. @Min(0) @Max(7)"
+    },
+    "FOCgreenAccEnable": {
+      "type": "boolean",
+      "description": "Enables GreenACC mode. Hint: is adapted automatically via the selected drive mode (e.g. EcoGreen)."
+    },
+    "FOCfak1uMCloseHigh": {
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.8,
+      "unit": "per_second",
+      "description": "Gradient of the linear part of the follow controller characteristic curve at small positive distance deviations. The value realized above FOCvHighMClose velocity. Higher values result in a stronger distance feedback at dAcutual>dDesired and thus in a less smooth system performance. @Min(0.03) @Max(0.8)"
+    },
+    "FOCfak1uMCloseLow": {
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.8,
+      "unit": "per_second",
+      "description": "Gradient of the linear part of the follow controller characteristic curve at small positive distance deviations. The value realized below FOCvLowMClose velocity. Higher values result in a stronger distance feedback at dAcutual>dDesired and thus in a less smooth system performance. @Min(0.03) @Max(0.8)"
+    },
+    "FOCvCloseVObjMax": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_second",
+      "description": "The desired approach velocity at higher distance deviations is determined by a curve with the constant acceleration mClose*vClose. This value applies to predicted speeds of the preceding vehicle of more than P_FOCvObjMaxVClose. Smaller values (higher absolute values) result in a stronger distance feedback and thus a faster approach at high distances. @Min(-5.0) @Max(0.0)"
+    },
+    "FOCvCloseVObjMin": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_second",
+      "description": "The desired approach velocity at higher distance deviations is determined by a curve with the constant acceleration mClose*vClose. This value applies to predicted speeds of the preceding vehicle of less than P_FOCvObjMinVClose. Smaller values (higher absolute values) result in a stronger distance feedback and thus a faster approach at high distances. @Min(-5.0) @Max(0.0)"
+    },
+    "FOCvFactorFak4uMOpen": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "virtual intersection of straight line part of characteristic curve with vr-Axis. (mOpen=P_FOCvFactorFak4uMOpen/dDesired). Higher values result in a quicker drop back at small distance deviations. (Stronger distance feedback). @Min(1.0) @Max(10.0)"
+    },
+    "FOCvOpenvLow": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 8.0,
+      "unit": "metre_per_second",
+      "description": "Relative velocity that is regarded as sufficient drop back velocity at small distances. The value realized below FOCvLowvOpen velocity. Higher values result in a quicker drop back @Min(0.5) @Max(8.0)"
+    },
+    "FOCvOpenvHigh": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 8.0,
+      "unit": "metre_per_second",
+      "description": "Relative velocity that is regarded as sufficient drop back velocity at small distances. The value realized above FOCvHighvOpen velocity. Higher values result in a quicker drop back @Min(0.5) @Max(8.0)"
+    },
+    "FOCaCloseMin": {
+      "type": "number",
+      "minimum": -1.7,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimal desired acceleration (maximal deceleration) of the vehicle at large positive distance deviations (dActual>>dDesired). Smaller values result in a later, but stronger deceleration during a follow (deltaV) controller controlled approach process. @Min(-1.7) @Max(0.0)"
+    },
+    "FOCtADtUpperLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5,
+      "unit": "second",
+      "description": "If the speed is vTMaxADtLimitActiv or lower the allowed jerk has to be at least large enough to allow the jerk limited command acceleration to rise to the unlimited command acceleration in this time. Smaller values result in stronger jerks. @Min(0.0) @Max(5)"
+    },
+    "FOCtauVVHigh": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Time constant for gain of follow controller at high speeds above P_FOCvHighTauV_sw. Larger values result in a smaller control gain at high speeds. @Min(0) @Max(10)"
+    },
+    "FOCtauGapSetSmoothingEnable": {
+      "type": "boolean",
+      "description": "Enables the tauGapSet smoothing filter (see parameters FOCdSetSmoothGradient*). 1 -> enabled, 0 -> disabled"
+    },
+    "PscAHoldActivationDeltaVelocities": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 30,
+        "unit": "metre_per_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Delta Velocity Values for the y-axis PscAHoldActivation. @Min(0) @Max(30) @Axis @Class(A)"
+    },
+    "PscAHoldActivationAccelerations": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -5,
+        "maximum": -0.05,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "aHold values for PscAHoldActivation @Min(-5) @Max(-0.05) @Axis @Class(A)"
+    },
+    "PscPreBrakingEnabled": {
+      "type": "boolean",
+      "description": "True = preBraking possible, false = preBraking disabled @Class(A)"
+    },
+    "SSCaLowerLimitAxvCv": {
+      "type": "number",
+      "minimum": -2.2,
+      "maximum": -0.1,
+      "unit": "metre_per_square_second",
+      "description": "Lower limit of ssc command acceleration. @Min(-2.2) @Max(-0.1)"
+    },
+    "SSCADtUpperLimitUpperLimit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximal positive jerk limitation @Min(0) @Max(5.0)"
+    },
+    "SSCADtUpperLimitUpperLimitVLow": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 6.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximal positive jerk limitation at low speed which means display speed is below than SSCvADtUpperLimit. @Min(0.1) @Max(6.0)"
+    },
+    "SSCADtLowerLimitLowerLimit": {
+      "type": "number",
+      "minimum": -6.0,
+      "maximum": -0.1,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximal negative jerk limitation. @Min(-6.0) @Max(-0.1)"
+    },
+    "SSCTauNegVDiff": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 8.0,
+      "unit": "second",
+      "description": "control time constant for vSet < vDis. @Min(2.0) @Max(8.0)"
+    },
+    "SSCtADtUpperLimit": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 6.0,
+      "unit": "second",
+      "description": "The allowed jerk has to be at least large enough to allow the jerk limited command acceleration to rise to the unlimited command acceleration in this time. @Min(0.1) @Max(6.0)"
+    },
+    "SSCTauPosVDiff": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 8.0,
+      "unit": "second",
+      "description": "control time constant for vSet > vDis. @Min(2.0) @Max(8.0)"
+    }
+  }
+}

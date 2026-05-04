@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_vme_imu_6dof_pos",
+  "required": [
+    "imuAnglePitch",
+    "imuAngleRoll",
+    "imuAngleYaw",
+    "imuPosX",
+    "imuPosY",
+    "imuPosZ",
+    "write6DofResultToVhmAbstItf"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "imuAnglePitch": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "imuAngleRoll": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "imuAngleYaw": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "imuPosX": {
+      "type": "number",
+      "minimum": -40.0,
+      "maximum": 40.0,
+      "unit": "metre"
+    },
+    "imuPosY": {
+      "type": "number",
+      "minimum": -40.0,
+      "maximum": 40.0,
+      "unit": "metre"
+    },
+    "imuPosZ": {
+      "type": "number",
+      "minimum": -40.0,
+      "maximum": 40.0,
+      "unit": "metre"
+    },
+    "write6DofResultToVhmAbstItf": {
+      "type": "boolean"
+    }
+  }
+}

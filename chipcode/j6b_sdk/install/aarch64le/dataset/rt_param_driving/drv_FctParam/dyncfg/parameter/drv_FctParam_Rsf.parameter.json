@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_Rsf Configuration values",
+  "description": "Configuration values for drv_FctParam_Rsf",
+  "package": "drv_FctParam_Rsf",
+  "required": [
+    "rsfMinimumCyclesInitState",
+    "rsfTimeoutHighlightedDisplay",
+    "rsfMiniumSpeedLimit",
+    "rsfMaximumSpeedLimit",
+    "rsfSlwfRegulationType",
+    "rsfSlwfWarningType",
+    "slsFeatureEnabled",
+    "otrFeatureEnabled",
+    "tsiFeatureEnabled",
+    "wdwFeatureEnabled",
+    "speedLimitChangeNotificationEnabled",
+    "rsfTrafficInfoDisplayConfig",
+    "rsfTrafficInfoDisplayLateralFilterSet",
+    "speedLimitAvailableSlsConditionBypass",
+    "warningActiveSlsConditionBypass",
+    "generalFailureConditionBypass",
+    "rsfFeaturesInputEnabler",
+    "countryNotSupportedTsiConditionBypass",
+    "activeTsiConditionBypass",
+    "activeOtrConditionBypass",
+    "activeDisplayWdwConditionBypass",
+    "activeWarningWdwConditionBypass",
+    "failureWdwConditionByPass",
+    "slsCountryNotSupportedConditionBypass",
+    "otrCountryNotSupportedConditionBypass",
+    "wdwCountryNotSupportedConditionBypass",
+    "rsfWdwProactiveWarningDistance",
+    "rsfWdwMinActivationSpeed",
+    "rsfWdwMaxSpeedThreshold"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "rsfMinimumCyclesInitState": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines the minimum cycles in which the function should be in the init state #P_RsfMinimumCyclesInitState"
+    },
+    "rsfTimeoutHighlightedDisplay": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Defines the duration for the timeout of Highlighted Display #P_RsfTimeoutHighlightedDisplay"
+    },
+    "rsfMiniumSpeedLimit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines the minimum speed limit value which shall be handled by RSF. #P_RsfMiniumSpeedLimit"
+    },
+    "rsfMaximumSpeedLimit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines the maximum speed limit value which shall be handled by RSF. #P_RsfMaximumSpeedLimit"
+    },
+    "rsfSlwfRegulationType": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines the type of Speed Limit Warning 0- None, 1- Gsr SLWF, 2- Non Gsr SLWF #P_RsfSpeedLimitWarningRegulationType"
+    },
+    "rsfSlwfWarningType": {
+      "enum": [
+        "none",
+        "visualOnly",
+        "visualAcoustic",
+        "visualHaptic",
+        "visualAcousticHaptic",
+        "hapticOnly"
+      ],
+      "description": "@Class(A) Defines the type of Speed Limit Warning, see enum SlwfWarningType for possible values #P_RsfSlwfWarningType"
+    },
+    "slsFeatureEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Defines whether the Sls feature is enabled. #P_SlsFeatureEnabled"
+    },
+    "otrFeatureEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Defines whether the Otr feature is enabled. #P_OtrFeatureEnabled"
+    },
+    "tsiFeatureEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Defines whether the Tsi feature is enabled. #P_TsiFeatureEnabled"
+    },
+    "wdwFeatureEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Defines whether the Wdw feature is enabled. #P_WdwFeatureEnabled"
+    },
+    "speedLimitChangeNotificationEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Defines whether the speed limit change notification is enabled. #P_SpeedLimitChangeNotificationEnabled"
+    },
+    "rsfTrafficInfoDisplayConfig": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      },
+      "minItems": 90,
+      "maxItems": 90,
+      "description": "@Class(A) Stores info on how the different traffic information should be displayed on the RSF output. Notes: Only keep row of zeros at the end of the parameter array, other way the next rows won't be used Description of the attributes: trafficInfoType - the current row's attributes will be applicable for this traffic info type, for potential values see TrafficInfoType enum in https://sourcecode06.dev.bosch.com/projects/PJDC/repos/pj-dc_int/browse/dc_fw/inc/dc_interfaces/sit/daddy/data/sit_trafficInfoType.hpp. displaySlot - the display slot, where the output shall be written, currently 3 display slots are supported, they can be checked in https://sourcecode06.dev.bosch.com/projects/PJDC/repos/pj-dc_int/browse/fct/core/common/ods_fct_interfaces/inc/fct_interfaces/types/feature_outputs/fct_outputSignals_rsf.hpp. displayStrategy - strategy on how the traffic info should be displayed (e.g.: normal, preWarning, etc.), for possible values see: https://sourcecode06.dev.bosch.com/projects/PJDC/repos/pj-dc_int/browse/fct/core/ods_fct_rsf/inc/fct_rsf/utils/fct_displayStrategy.hpp Note: Currently pre and post warning can only be activated for WDW. minDisplayTime - defines the minimum display time, for this duration the traffic info cannot be overwritten with anything. The time calculation starts from the point when the info got displayed. maxDisplayTime - defines the maximum display time, after this duration the traffic info is removed from the display, even if nothing new can be displayed. maxDisplayDistance - defines the maximum display distance, after this distance the traffic info is removed from the display, even if nothing new can be displayed. preDisplayDistance - if this is set to >0 value, the traffic info will be displayed inside this distance, even while it's still ahead of the vehicle. cancelDisplayTime - defines the display time of the cancellation of the traffic info (e.g.: a speed limit cancel should be displayed for this duration instead of the maxDisplayTime). The calculation of the time starts from the point when the traffic info end point got passed. onlyDisplayInGate - tells if the traffic info should only be displayed if it's in a gate. priority - priority of the traffic info, if multiple traffic info is available on the same slot in the current cycle, then the one with the highest priority (lowest number) will be selected. Please don't set the same priority multiple times on the same display slot, because it could lead to flickering. #P_RsfTrafficInfoDisplayConfig"
+    },
+    "rsfTrafficInfoDisplayLateralFilterSet": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      },
+      "minItems": 12,
+      "maxItems": 12,
+      "description": "@Class(A) Stores info on how the different traffic information should be filtered if the corresponding traffic signs are standalone (not-gated situations). Notes: - This filtering is applicable only for traffic information from road signs. - Only if the traffic info is mentioned in this table, then it will be checked if the sign position is inbetween the two lateral parameters. If yes the display is permitted, if not the display will be prevented. - If a traffic info type is not listed, this filter will be ignored in case of that very type. Description of the attributes: trafficInfoType - the current row's attributes will be applicable for this traffic info type, for potential values see TrafficInfoType enum in https://sourcecode06.dev.bosch.com/projects/PJDC/repos/pj-dc_int/browse/dc_fw/inc/dc_interfaces/sit/daddy/data/sit_trafficInfoType.hpp. lateralDistanceDrivingSide - specifies a distance on driving side, in which distance the traffic information is considered are relevant for displaying (defined in millimeters) lateralDistanceOppositeSide - specifies a distance on opposite (non-driving) side, in which distance the traffic information is considered are relevant for displaying (defined in millimeters) #P_RsfTrafficInfoDisplayLateralFiltering"
+    },
+    "speedLimitAvailableSlsConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the condition that determines if speed limit is available or not ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "warningActiveSlsConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the condition that determines if speed limit warning is active or not ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "generalFailureConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the general failure condition Parameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "rsfFeaturesInputEnabler": {
+      "enum": [
+        "parameterInput",
+        "driverInput"
+      ],
+      "description": "@Class(A) Defines whether the enabling of RSF features should be considered based on parameter input or driver input, RsfFeaturesInputEnablerParameter: 0: Considers only parameter input, 1: Considers only driver input"
+    },
+    "countryNotSupportedTsiConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the TSI country not supported condition Parameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "activeTsiConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the TSI active condition Parameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "activeOtrConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the condition that determines if overtaking restriction warning is active or not ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "activeDisplayWdwConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the condition that determines if WDW is active or not ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "activeWarningWdwConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the condition that determines if WDW warning is active or not ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "failureWdwConditionByPass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the WDW failure condition Parameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "slsCountryNotSupportedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the sls country not supported condition Parameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "otrCountryNotSupportedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the otr country not supported condition Parameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "wdwCountryNotSupportedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Defines parameter to bypass the wdw country not supported condition Parameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "rsfWdwProactiveWarningDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Defines a distance parameter for WDW proactive warning to be issued within this distance value (defined in meters). If this is set to >0 value, the proactive warning will be set for WDW traffic info. #P_RsfWdwProactiveWarningDistance"
+    },
+    "rsfWdwMinActivationSpeed": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Defines a minimum activation speed parameter above which the WDW display or warning will be enabled or issued. #P_WdwMinActivationSpeed"
+    },
+    "rsfWdwMaxSpeedThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Defines a maximum speed parameter threshold for WDW above which the display or warning will not be enabled or issued. #P_WdwMaxSpeedThreshold"
+    }
+  }
+}

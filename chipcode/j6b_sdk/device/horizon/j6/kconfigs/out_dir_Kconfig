@@ -80,6 +80,11 @@ config DEPLOY_CALIB_DIR
 	string "calib output dir" if ADVANCE
 	default "${TARGET_DEPLOY_DIR}/calib"
 
+config DEPLOY_DATASET_DIR
+	string
+	string "dataset output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/dataset"	
+
 config DEPLOY_BSW_DIR
 	string
 	string "bsw output dir" if ADVANCE

@@ -1,0 +1,6 @@
+{
+  "enablePoleAlgo": true,
+  "poleClusterSeedMinWeight": 6.0,
+  "hullAlphaConstant": 0.15,
+  "hullMinPcaWeight": 2.5
+}

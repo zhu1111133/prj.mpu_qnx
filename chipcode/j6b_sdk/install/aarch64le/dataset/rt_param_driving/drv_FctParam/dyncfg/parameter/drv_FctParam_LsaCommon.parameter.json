@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_LsaCommon Configuration values",
+  "description": "Configuration values for drv_FctParam_LsaCommon",
+  "package": "drv_FctParam_LsaCommon",
+  "required": [
+    "debTimeEnterBlindness",
+    "debTimeExitBlindness",
+    "debTimeEnterBrightness",
+    "debTimeEnterHeavyRain",
+    "debTimeExitHeavyRain",
+    "debDistExitRoadLighting",
+    "debEnterGlare",
+    "debExitGlare",
+    "selfGlareThreshold",
+    "selfGlareHystThreshold",
+    "objectClampingThreshold",
+    "objectClampingSafetyWidth"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "debTimeEnterBlindness": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce timer to enter the blindness condition #P_DebTimeEnterBlindness"
+    },
+    "debTimeExitBlindness": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce timer to exit the blindness condition #P_DebTimeExitBlindness"
+    },
+    "debTimeEnterBrightness": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce timer to enter the brightness condition #P_DebTimeEnterBrightness"
+    },
+    "debTimeEnterHeavyRain": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce timer to enter the heavy rain condition #P_DebTimeEnterHeavyRain"
+    },
+    "debTimeExitHeavyRain": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce timer to exit the heavy rain condition #P_DebTimeExitHeavyRain"
+    },
+    "debDistExitRoadLighting": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Debounce distance to exit the road lighting condition #P_DebDistExitRoadLighting"
+    },
+    "debEnterGlare": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Time the self-glare probability has to be above the threshold for glare condition to turn true #P_DebEnterGlare"
+    },
+    "debExitGlare": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Time the self-glare probability has to be below the hysteresis threshold for glare condition to turn false #P_DebExitGlare"
+    },
+    "selfGlareThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Threshold for self glare detection #P_selfGlareThreshold"
+    },
+    "selfGlareHystThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Hysteresis threshold to leave self-glare state #P_selfGlareHystThreshold"
+    },
+    "objectClampingThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree",
+      "description": "@Class(A) Parameter to clamping object at the edge of image"
+    },
+    "objectClampingSafetyWidth": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree",
+      "description": "@Class(A) Parameter to not decrease object width too much"
+    }
+  }
+}

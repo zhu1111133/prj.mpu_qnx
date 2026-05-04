@@ -1,0 +1,13 @@
+{
+  "modules": {
+    "nfm": {
+      "options": "rbp_nfm:default"
+    },
+    "nfm_height_model_uss": {
+      "options": "rbp_nfm:nfm_height_model_uss_without_rdc"
+    },
+    "vehicle": {
+      "options": "rbp_nfm:default"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "steeringAngle_UseYawrateBasedLatA": false,
+  "yrcGainEstimnRngWheelBase": 0.0,
+  "yrcGainEstimnRngChartcV": 0.0,
+  "yrcFfGainYawTorque_axis_x": [
+    0.1,
+    0.5,
+    13.0,
+    20.0,
+    50.0
+  ],
+  "yrcFfGainYawTorque_axis_y": [
+    1.3,
+    1.3,
+    1.3,
+    1.4,
+    1.4
+  ],
+  "vscAdaptThdSteerAg": 1.0,
+  "vscFRackGradient": 600.0,
+  "vscGrdtMax": 800.0,
+  "vscGrdtMin": 400.0,
+  "vscOffsMax": 200.0,
+  "vscOffsMin": -200.0,
+  "mdiInputCond_FilTiConSteerTqDrvrAbsInc": 0.1
+}

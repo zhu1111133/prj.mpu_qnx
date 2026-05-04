@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AebCust Configuration values",
+  "description": "Configuration values for drv_FctParam_AebCust",
+  "package": "drv_FctParam_AebCust",
+  "required": [
+    "paramAccelerationLateralBelowThdCust",
+    "gradientSteeringWheelAboveThresholdCust",
+    "SteeringWheelAboveThresholdCust",
+    "velocityReductionLimitFullBrake",
+    "velocityReductionLimitHapticWarning",
+    "timeActivationMaxFullBrake",
+    "timeActivationMaxBrakeAssist",
+    "timeMaxFailureSuppress",
+    "countMaxFullbrakeSuppress"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "paramAccelerationLateralBelowThdCust": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Lower Threshold for Haptic warning suppress #P_AccelerationLateralBelowThdCust"
+    },
+    "gradientSteeringWheelAboveThresholdCust": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "radian_per_second",
+      "description": "@Class(A) Lower Threshold for steering wheel speed suppress #P_gradientSteeringWheelAboveThresholdCust"
+    },
+    "SteeringWheelAboveThresholdCust": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "radian",
+      "description": "@Class(A) Lower Threshold for steering wheel angle suppress #P_SteeringWheelAboveThresholdCust"
+    },
+    "velocityReductionLimitFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Maximum Velocity Reduction Threshold for full brake #P_VelocityReductionLimitFullBrake"
+    },
+    "velocityReductionLimitHapticWarning": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Maximum Velocity Reduction Threshold for haptic warning #P_VelocityReductionLimitHapticWarning"
+    },
+    "timeActivationMaxFullBrake": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum activation time for full brake. #P_TimeActivationMaxFullBrake"
+    },
+    "timeActivationMaxBrakeAssist": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum activation time for brake assist. #P_TimeActivationMaxBrakeAssist"
+    },
+    "timeMaxFailureSuppress": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum timer to check if failure should suppress active #P_TimeMaxFailureSuppress"
+    },
+    "countMaxFullbrakeSuppress": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Maximum allowed activation count to check if full brake should suppress #P_CountMaxFullbrakeSuppress"
+    }
+  }
+}

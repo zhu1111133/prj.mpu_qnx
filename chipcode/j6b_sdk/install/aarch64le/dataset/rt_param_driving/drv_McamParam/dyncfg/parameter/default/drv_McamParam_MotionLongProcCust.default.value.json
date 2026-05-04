@@ -1,0 +1,42 @@
+{
+  "powerPlantType": "none",
+  "transmissionType": "none",
+  "finalGearRatio": 3.583,
+  "transmissionRatio": [
+    4.903,
+    3.12,
+    2.166,
+    1.597,
+    1.312,
+    1.0,
+    0.776,
+    0.651
+  ],
+  "torqueConverterRatio_axis_x": [
+    0.0,
+    0.2,
+    0.4,
+    0.62,
+    0.7,
+    0.8,
+    0.85,
+    0.9,
+    0.93,
+    0.93,
+    0.93
+  ],
+  "torqueConverterRatio_axis_y": [
+    2.15,
+    1.78,
+    1.48,
+    1.23,
+    1.14,
+    1.04,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "cpValueCombined": 40.0
+}

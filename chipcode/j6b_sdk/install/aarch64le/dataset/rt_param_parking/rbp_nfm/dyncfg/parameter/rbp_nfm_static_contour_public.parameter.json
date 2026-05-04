@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for nfm static contour component",
+  "package": "rbp_nfm_static_contour_public",
+  "required": [
+    "hullMapRefinementCloseDist",
+    "hullSegmentAssociationClose",
+    "hullSegmentAssociationFar",
+    "hullMaxLengthClose",
+    "hullMaxLengthFar"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "hullMapRefinementCloseDist": {
+      "description": "Distance to the car up to where the Close parameters for segment association and Douglas-Peucker are chosen. Further away, the Far parameters are chosen",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "hullSegmentAssociationClose": {
+      "description": "Maximum distance to the segment of a polyline, before alpha shape node gets updated. For points closer to car than hullMapRefinementCloseDist",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "hullSegmentAssociationFar": {
+      "description": "Maximum distance to the segment of a polyline, before alpha shape node gets updated. For points farther to car than hullMapRefinementCloseDist",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "hullMaxLengthClose": {
+      "description": "Maximum segment length for the Douglas-Peucker algorithm. For points closer to car than hullMapRefinementCloseDist",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "hullMaxLengthFar": {
+      "description": "Maximum segment length for the Douglas-Peucker algorithm. For points farther to car than hullMapRefinementCloseDist",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    }
+  }
+}

@@ -1,0 +1,1841 @@
+{
+  "modules": {
+    "nfm_height_model_uss": {
+      "rbp_nfm:nfm_height_model_uss_without_rdc": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "bison",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eagle",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "green_mamba",
+            "jlr_l663_110",
+            "mackinac",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_zeus",
+            "sil_rhino",
+            "8ch",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:nfm_height_model_uss_peugeot_508_lions": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "whitelion",
+            "blacklion",
+            "redlion"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:nfm_height_model_uss_jlr_l460": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "rhino"
+          ]
+        }
+      },
+      "rbp_nfm:nfm_height_model_uss_with_rdc": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "zeus"
+          ]
+        }
+      }
+    },
+    "uss7mpb_ecuasic": {
+      "rbp_uss7mpb:tb193bb": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "blacklion",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "rhino",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "whitelion",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "8ch",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right",
+            "bison",
+            "eagle",
+            "green_mamba",
+            "vw_arteon",
+            "8ch"
+          ]
+        }
+      }
+    },
+    "uss7mpb_outmod": {
+      "rbp_uss7mpb:echo_gen6": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "blacklion",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eagle",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "green_mamba",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "rhino",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "whitelion",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "8ch",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_uss7mpb:tdcr_dqpsk": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "bison",
+            "vw_arteon"
+          ]
+        }
+      }
+    },
+    "uss7mpb_sensasic": {
+      "rbp_uss7mpb:tb293ba": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "blacklion",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eagle",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "green_mamba",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "rhino",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "whitelion",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "8ch",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right",
+            "vw_arteon",
+            "8ch"
+          ]
+        }
+      }
+    },
+    "uss7mpb_system_cfg": {
+      "rbp_uss7mpb:12ch": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "blacklion",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "rhino",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "whitelion",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right",
+            "vw_arteon"
+          ]
+        }
+      },
+      "rbp_uss7mpb:08ch": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "8ch"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:12ch_baracuda": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "baracuda_dsi3",
+            "baracuda_uss7"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:12ch_bison": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "bison"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:12ch_eagle": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "eagle"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:12ch_green_mamba": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "green_mamba"
+          ]
+        }
+      }
+    },
+    "vehicle": {
+      "rbp_sys_oneparking:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "8ch",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right",
+            "apa_demo"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:aion_a18y": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "aion_a18y"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:audi_au592_ell": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "eagle"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:dai_s213": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "dai_s213"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:dai_s213_baracuda_dsi3": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "baracuda_dsi3"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:dai_s213_baracuda_uss7": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "baracuda_uss7"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:dai_s213_zeus": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "zeus"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:peugeot_508_blacklion": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "blacklion"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:peugeot_508_redlion": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "redlion"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:dai_s213_bp": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "albert"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:dai_s213_bp_nfov": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "albert_nfov"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:dai_s213_bp_wfov": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "albert_wfov"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:dai_s213_braunbaer": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "braunbaer"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:dai_s213_eisbaer": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "eisbaer",
+            "uss7_fov"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:mb_dai_w213": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "dai_w213"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:e_class_mb_s213": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "freewilly"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:ford_p702_f150_swb": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "dearborn"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:hil_6sensors_asymmetric": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "uss7_hil_6sensors_asymmetric"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:hil_6sensors_symmetric": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "uss7_hil_6sensors_symmetric"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:jeep_grand_cherokee": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "mackinac"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:jeep_grand_wagoneer": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "grand_rapids"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:jlr_l460_qc_fusion_high": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "rhino"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:jlr_l663_110": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "jlr_l663_110"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:mmc_outlander_samurai": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "samurai"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:opel_bumpers_e2sb_base_marco_pelle": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "opel_bumpers"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:sil_blacklion": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "sil_blacklion"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:sil_eagle": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "sil_eagle"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:sil_redlion": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "sil_redlion"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:sil_rhino": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "sil_rhino"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:sil_zeus": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "sil_zeus"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:tata_nexon_adas_fusion": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "tata_nexon_adas_fusion"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:tata_nexon_red_nexon": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "tata_nexon_red_nexon"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:tata_nexon_system_hil": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "tata_nexon_system_hil"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:vw_vn41s_0": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "baloo"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:mb_dai_w213_bison": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "bison"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:vw_vn41s_0_green_mamba": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "green_mamba"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:vw_arteon": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "vw_arteon"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:peugeot_508_whitelion": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "whitelion"
+          ]
+        }
+      }
+    },
+    "ccp": {
+      "rbp_ccp:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "mca": {
+      "rbp_mca:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "mot": {
+      "rbp_mot:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "mot_vehicle": {
+      "rbp_mot:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "green_mamba",
+            "jlr_l663_110",
+            "mackinac",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "zeus",
+            "sil_zeus",
+            "8ch",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_mot:audi_au592_ell": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "eagle",
+            "sil_eagle"
+          ]
+        }
+      },
+      "rbp_mot:peugeot_508_redlion": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "blacklion",
+            "redlion",
+            "whitelion",
+            "sil_blacklion",
+            "sil_redlion"
+          ]
+        }
+      },
+      "rbp_mot:jlr_l460_qc_fusion_high": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "rhino",
+            "sil_rhino"
+          ]
+        }
+      },
+      "rbp_mot:dai_s213_braunbaer": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "braunbaer"
+          ]
+        }
+      }
+    },
+    "motactitf": {
+      "rbp_configmaster:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "blacklion",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "rhino",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "whitelion",
+            "zeus",
+            "sil_blacklion",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "8ch",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_configmaster:ax": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "vw_arteon",
+            "eagle",
+            "sil_eagle",
+            "green_mamba",
+            "baloo"
+          ]
+        }
+      }
+    },
+    "mtp": {
+      "rbp_mtp:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "mtp_loc": {
+      "rbp_mtp:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "nfm": {
+      "rbp_nfm:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "freewilly",
+            "jlr_l663_110",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "8ch",
+            "one_move_parking",
+            "opel_bumpers",
+            "steeringwheelside_left",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:apa_demo": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "baloo",
+            "blacklion",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eagle",
+            "eisbaer",
+            "grand_rapids",
+            "green_mamba",
+            "mackinac",
+            "redlion",
+            "rhino",
+            "samurai",
+            "apa_demo"
+          ]
+        }
+      },
+      "rbp_sys_oneparking:pga": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "whitelion",
+            "pga"
+          ]
+        }
+      },
+      "rbp_nfm:uss_only_static_only_no_moe": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "nfm_uss_only_static_only_no_moe"
+          ]
+        }
+      },
+      "rbp_nfm:uss_only": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "nfm_uss_only"
+          ]
+        }
+      },
+      "rbp_nfm:video_bring_up": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "nfm_video_bring_up"
+          ]
+        }
+      },
+      "rbp_nfm:video_only_rsp_and_iso": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "nfm_video_only_rsp_and_iso"
+          ]
+        }
+      },
+      "rbp_nfm:video_only_rsp_only": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "nfm_video_only_rsp_only"
+          ]
+        }
+      }
+    },
+    "park_core_pmp": {
+      "rbp_park_core:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "park_core_psd": {
+      "rbp_park_core:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "park_core_vehicle": {
+      "rbp_park_core:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "blacklion",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "green_mamba",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "zeus",
+            "sil_blacklion",
+            "sil_redlion",
+            "sil_zeus",
+            "8ch",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_park_core:audi_au592_ell": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "eagle",
+            "sil_eagle"
+          ]
+        }
+      },
+      "rbp_park_core:jlr_l460_qc_fusion_high": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "rhino",
+            "sil_rhino"
+          ]
+        }
+      },
+      "rbp_park_core:dai_s213_braunbaer": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "braunbaer"
+          ]
+        }
+      },
+      "rbp_park_core:peugeot_508_whitelion": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "whitelion"
+          ]
+        }
+      }
+    },
+    "parking_style": {
+      "rbp_park_core:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "blacklion",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eagle",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "green_mamba",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "rhino",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "whitelion",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "8ch",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_park_core:one_move_parking": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "one_move_parking"
+          ]
+        }
+      }
+    },
+    "pdc": {
+      "rbp_pdc:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "pfc": {
+      "rbp_ref:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "bison",
+            "blacklion",
+            "braunbaer",
+            "eisbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eagle",
+            "green_mamba",
+            "freewilly",
+            "grand_rapids",
+            "redlion",
+            "jlr_l663_110",
+            "mackinac",
+            "rhino",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "whitelion",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "8ch",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "nfm_uss_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right",
+            "apa_demo"
+          ]
+        }
+      },
+      "rbp_ref:uss7_meb_test": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "zeus",
+            "baracuda_uss7"
+          ]
+        }
+      }
+    },
+    "pgd": {
+      "rbp_ref:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "pmphmi": {
+      "rbp_ref:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "ref_vehicle": {
+      "rbp_ref:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "blacklion",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eagle",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "green_mamba",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "whitelion",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_zeus",
+            "8ch",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_ref:dai_s213_braunbaer": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "braunbaer"
+          ]
+        }
+      },
+      "rbp_ref:jlr_l460_qc_fusion_high": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "rhino",
+            "sil_rhino"
+          ]
+        }
+      }
+    },
+    "steeringwheelside": {
+      "rbp_configmaster:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "blacklion",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eagle",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "green_mamba",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "rhino",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "8ch",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga"
+          ]
+        }
+      },
+      "rbp_configmaster:right": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "samurai",
+            "whitelion",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_configmaster:left": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "steeringwheelside_left"
+          ]
+        }
+      }
+    },
+    "trx": {
+      "rbp_trx:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "uss3mp": {
+      "rbp_uss3mp:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "blacklion",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eagle",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "green_mamba",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "rhino",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "whitelion",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "8ch",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_uss3mp:nfov": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "albert_nfov"
+          ]
+        }
+      }
+    },
+    "uss6mp": {
+      "rbp_uss6mp:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "blacklion",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "eagle",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "green_mamba",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "rhino",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "whitelion",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_uss6mp:8ch": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "8ch",
+            "dearborn"
+          ]
+        }
+      }
+    },
+    "uss6mp_sensortype": {
+      "rbp_uss6mp:uss6_5": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "uss7mpb": {
+      "rbp_uss7mpb:two_wire": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "bison",
+            "eagle",
+            "eisbaer",
+            "green_mamba"
+          ]
+        }
+      },
+      "rbp_uss7mpb:three_wire": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "zeus"
+          ]
+        }
+      },
+      "rbp_uss7mpb:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "blacklion",
+            "braunbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "freewilly",
+            "grand_rapids",
+            "jlr_l663_110",
+            "mackinac",
+            "redlion",
+            "rhino",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "whitelion",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right",
+            "8ch"
+          ]
+        }
+      }
+    },
+    "ussper": {
+      "rbp_ussper:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "vme": {
+      "rbp_vme:default": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eisbaer",
+            "freewilly",
+            "grand_rapids",
+            "mackinac",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_zeus",
+            "apa_demo",
+            "nfm_uss_only",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "8ch",
+            "steeringwheelside_left",
+            "steeringwheelside_right"
+          ]
+        }
+      },
+      "rbp_vme:audi_au592_ell_imu_6dof_replace_vme": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "eagle"
+          ]
+        }
+      },
+      "rbp_vme:dai_s213_braunbaer_imu_6dof_replace_vme": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "braunbaer"
+          ]
+        }
+      },
+      "rbp_vme:jlr_l460_qc_fusion_high_imu_6dof_replace_vme": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "rhino"
+          ]
+        }
+      },
+      "rbp_vme:jlr_l460_qc_fusion_high": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "sil_rhino"
+          ]
+        }
+      },
+      "rbp_vme:jlr_l663_110_imu_6dof_replace_vme": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "jlr_l663_110"
+          ]
+        }
+      },
+      "rbp_vme:mmc_outlander_samurai_imu_6dof_replace_vme": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "samurai"
+          ]
+        }
+      },
+      "rbp_vme:peugeot_508_blacklion_imu_6dof_replace_vme": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "blacklion"
+          ]
+        }
+      },
+      "rbp_vme:peugeot_508_redlion_imu_6dof_replace_vme": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "redlion"
+          ]
+        }
+      },
+      "rbp_vme:peugeot_508_redlion": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "sil_redlion"
+          ]
+        }
+      },
+      "rbp_vme:peugeot_508_whitelion_imu_6dof_replace_vme": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "whitelion"
+          ]
+        }
+      },
+      "rbp_vme:vw_vn41s_0_green_mamba_imu_6dof_replace_vme": {
+        "condition": {
+          "input": "/1p_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "green_mamba"
+          ]
+        }
+      }
+    }
+  }
+}

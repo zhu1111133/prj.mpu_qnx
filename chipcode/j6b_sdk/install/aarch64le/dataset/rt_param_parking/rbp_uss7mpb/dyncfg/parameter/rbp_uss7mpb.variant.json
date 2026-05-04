@@ -1,0 +1,169 @@
+{
+  "modules": {
+    "uss7mpb_ecuasic": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_uss7mpb:rbp_uss7mpb_premiumandcomfort_ecuasic.tb193bb.value.json"
+          ]
+        },
+        "tb193bb": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:rbp_uss7mpb_premiumandcomfort_ecuasic.tb193bb.value.json"
+          ]
+        },
+        "unit_test": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:unit_test/rbp_uss7mpb_premiumandcomfort_ecuasic.unit_test.value.json"
+          ]
+        }
+      }
+    },
+    "uss7mpb_outmod": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_uss7mpb:rbp_uss7mpb_premiumandcomfort_sct_outmod.defaults.value.json"
+          ]
+        },
+        "echo_gen6": {
+          "base": "&rbp_uss7mpb:default"
+        },
+        "echo_gen7": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:echo_mode/gen7/rbp_uss7mpb_premiumandcomfort_sct_outmod.echo_gen7.value.json"
+          ]
+        },
+        "tdcr_16qam": {
+          "base": "&rbp_uss7mpb:echo_gen6",
+          "patches": [
+            "rbp_uss7mpb:transducer_mode/qam16/rbp_uss7mpb_premiumandcomfort_sct_outmod.transducer_16qam.value.json"
+          ]
+        },
+        "tdcr_dqpsk": {
+          "base": "&rbp_uss7mpb:echo_gen6",
+          "patches": [
+            "rbp_uss7mpb:transducer_mode/rbp_uss7mpb_premiumandcomfort_sct_outmod.transducer_dqpsk.value.json"
+          ]
+        },
+        "unit_test": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:unit_test/rbp_uss7mpb_premiumandcomfort_sct_outmod.unit_test.value.json"
+          ]
+        }
+      }
+    },
+    "uss7mpb_sensasic": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_uss7mpb:rbp_uss7mpb_premiumandcomfort_sct_sensasic.defaults.value.json"
+          ]
+        },
+        "tb293ba": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:rbp_uss7mpb_premiumandcomfort_sct_sensasic.tb293ba.value.json"
+          ]
+        },
+        "unit_test": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:unit_test/rbp_uss7mpb_premiumandcomfort_sct_sensasic.unit_test.value.json"
+          ]
+        }
+      }
+    },
+    "uss7mpb_system_cfg": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_uss7mpb:system_config/rbp_uss7mpb_premiumandcomfort_system_config.defaults.value.json"
+          ]
+        },
+        "06ch_front": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:system_config/rbp_uss7mpb_premiumandcomfort_system_config.06ch_front.value.json"
+          ]
+        },
+        "06ch_rear": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:system_config/rbp_uss7mpb_premiumandcomfort_system_config.06ch_rear.value.json"
+          ]
+        },
+        "08ch": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:system_config/rbp_uss7mpb_premiumandcomfort_system_config.08ch.value.json"
+          ]
+        },
+        "12ch": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:system_config/rbp_uss7mpb_premiumandcomfort_system_config.12ch.value.json"
+          ]
+        },
+        "unit_test": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:unit_test/rbp_uss7mpb_premiumandcomfort_system_config.unit_test.value.json"
+          ]
+        }
+      }
+    },
+    "vehicle": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_uss7_adaptlim.defaults.value.json"
+          ]
+        },
+        "unit_test": {
+          "base": [
+            "rbp_uss7mpb:unit_test/rbp_systemwide_uss7_adaptlim.unit_test.value.json"
+          ]
+        }
+      }
+    },
+    "uss7mpb": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_uss7mpb:rbp_uss7mpb_premiumandcomfort_ade.two_wire.value.json",
+            "rbp_uss7mpb:rbp_uss7mpb_premiumandcomfort_sct_adaptthresh.defaults.value.json"
+          ]
+        },
+        "three_wire": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:rbp_uss7mpb_premiumandcomfort_ade.three_wire.value.json"
+          ]
+        },
+        "two_wire": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:rbp_uss7mpb_premiumandcomfort_ade.two_wire.value.json"
+          ]
+        },
+        "unit_test": {
+          "base": "&rbp_uss7mpb:default",
+          "patches": [
+            "rbp_uss7mpb:unit_test/rbp_uss7mpb_premiumandcomfort_ade.unit_test.value.json",
+            "rbp_uss7mpb:unit_test/rbp_uss7mpb_premiumandcomfort_sct_adaptthresh.unit_test.value.json"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+    "modules": {
+        "oneviper": {
+            "persistent": false,
+            "options": {
+                "default": {
+                    "base": [
+                        "oneviper:oneviper_calibration_drive_parameter.defaults.value.json",
+                        "oneviper:oneviper_calibration_enabling_parameter.defaults.value.json",
+                        "oneviper:oneviper_calibration_mpc_parameter.defaults.value.json",
+                        "oneviper:oneviper_calibration_tv_front_parameter.defaults.value.json",
+                        "oneviper:oneviper_calibration_tv_left_parameter.defaults.value.json",
+                        "oneviper:oneviper_calibration_tv_rear_parameter.defaults.value.json",
+                        "oneviper:oneviper_calibration_tv_right_parameter.defaults.value.json",
+                        "oneviper:oneviper_camera_mpc_parameter.defaults.value.json",
+                        "oneviper:oneviper_camera_tv_front_parameter.defaults.value.json",
+                        "oneviper:oneviper_camera_tv_left_parameter.defaults.value.json",
+                        "oneviper:oneviper_camera_tv_rear_parameter.defaults.value.json",
+                        "oneviper:oneviper_camera_tv_right_parameter.defaults.value.json",
+                        "oneviper:oneviper_vehicle_parameter.defaults.value.json",
+                        "oneviper:oneviper_view_occlusion_mpc_parameter.defaults.value.json",
+                        "oneviper:oneviper_view_occlusion_tv_front_parameter.defaults.value.json",
+                        "oneviper:oneviper_view_occlusion_tv_left_parameter.defaults.value.json",
+                        "oneviper:oneviper_view_occlusion_tv_rear_parameter.defaults.value.json",
+                        "oneviper:oneviper_view_occlusion_tv_right_parameter.defaults.value.json"
+                    ]
+                }
+            }
+        }
+    }
+}

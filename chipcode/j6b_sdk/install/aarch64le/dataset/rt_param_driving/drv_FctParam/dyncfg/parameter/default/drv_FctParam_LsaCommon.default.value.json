@@ -1,0 +1,14 @@
+{
+  "debTimeEnterBlindness": 5000,
+  "debTimeExitBlindness": 10000,
+  "debTimeEnterBrightness": 60000,
+  "debTimeEnterHeavyRain": 60000,
+  "debTimeExitHeavyRain": 60000,
+  "debDistExitRoadLighting": 50.0,
+  "debEnterGlare": 5000,
+  "debExitGlare": 20000,
+  "selfGlareThreshold": 0.3,
+  "selfGlareHystThreshold": 0.05,
+  "objectClampingThreshold": 32.0,
+  "objectClampingSafetyWidth": 1.0
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "TRNP planning configuration values",
+  "description": "Configuration values for TRNP subsystem related to path planning",
+  "package": "rbp_mtp_trnp_planning",
+  "required": [
+    "orientationToleranceTargetArea",
+    "stitchingPointDistanceOffset",
+    "minDistanceToTrajectoryToStartPlanning",
+    "maxDistanceFromTrainedPath",
+    "stepSizeForGenericPlanner",
+    "lateralToleranceTargetArea",
+    "longitudinalToleranceTargetArea",
+    "minDistToTrainedTrajectoryEnd",
+    "posePredictionRunTimeCompensation",
+    "stitchingPointDistanceFactor",
+    "landingPathPlannerDirectionChangeCost",
+    "landingPathSmoothingIterations",
+    "minimumMotMoveLengthTolerance",
+    "frontSteeringAngleLimitUtilizationFactor"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "orientationToleranceTargetArea": {
+      "description": "Defines the orientation tolerance for the target area of the planner",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "stitchingPointDistanceOffset": {
+      "description": "Defines an offset for the stitching point distance calculation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "minDistanceToTrajectoryToStartPlanning": {
+      "description": "Defines the threshold distance from the vehicle pose to the guidance trajectory to even consider planning instead of just taking the trained Trajectory",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "maxDistanceFromTrainedPath": {
+      "description": "Defines the threshold distance from the vehicle pose to the guidance trajectory for allowing landing-path planning",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre"
+    },
+    "stepSizeForGenericPlanner": {
+      "description": "Defines a a step size in meters to configure the generic planner",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "lateralToleranceTargetArea": {
+      "description": "Defines the lateral tolerance for the target area of the planner",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "longitudinalToleranceTargetArea": {
+      "description": "Defines the longitudinal tolerance for the target area of the planner",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "minDistToTrainedTrajectoryEnd": {
+      "description": "Defines the minimum distance from the vehicle pose to the guidance trajectory end to be allow landing-path planning",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "posePredictionRunTimeCompensation": {
+      "description": "Defines the time needed by the planner to finish planning cycle",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "stitchingPointDistanceFactor": {
+      "description": "Defines a factor for the stitching point distance calculation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "landingPathPlannerDirectionChangeCost": {
+      "description": "Direction change cost is set to a high value to avoid move changes in the landing path.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0
+    },
+    "landingPathSmoothingIterations": {
+      "description": "Defines how often the pmp smoothing on the planned path is applied. Smoothing more often leads to higher inaccuracy but better steering quality",
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "minimumMotMoveLengthTolerance": {
+      "description": "Defines an additional tolerance for MOT minMoveLength to avoid move changes after stitching point if the stitching point is within the end range of the path move",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "frontSteeringAngleLimitUtilizationFactor": {
+      "description": "Defines how many percent of the physically possible front axle steering angle limit should be considered for path planning. This value shall be lower than the resp. value defined by MOT, as they need to be able to follow the planned path.",
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 100,
+      "unit": "percent"
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_pdc",
+  "required": [
+    "roiSpanX",
+    "roiSpanY",
+    "rayNumParamsSideNumRays",
+    "rayNumParamsFrontNumRays",
+    "rayNumParamsRearNumRays",
+    "highObjectThreshold",
+    "lowObjectThreshold",
+    "frontLeftHingePositionXY",
+    "frontLeftEndPositionXY",
+    "RearLeftHingePositionXY",
+    "RearLeftEndPositionXY",
+    "maxOpenAngle",
+    "intervalWarnDistLimit",
+    "continuousWarnDistLimit",
+    "warnDistThreshold",
+    "warnDeactivationTimeThresholdBeforeFadeOut",
+    "warnReactivationDistThresholdAfterFadeOut",
+    "rayNumParamsRearLeftNumRays",
+    "rayNumParamsRearMidNumRays",
+    "rayNumParamsRearRightNumRays",
+    "rayNumParamsSideRightNumRays",
+    "rayNumParamsFrontRightNumRays",
+    "rayNumParamsFrontMidNumRays",
+    "rayNumParamsFrontLeftNumRays",
+    "rayNumParamsSideLeftNumRays",
+    "pdcMapSegmentKeepTime",
+    "drivingTubeSafetyWidthExtension",
+    "obstacleApproachWarnDistLimit",
+    "obstacleApproachWarnDistDiffThreshold",
+    "obstacleApproachWarnCycleCheck"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "roiSpanX": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "roiSpanY": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "rayNumParamsSideNumRays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "rayNumParamsFrontNumRays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "rayNumParamsRearNumRays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "highObjectThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent"
+    },
+    "lowObjectThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent"
+    },
+    "frontLeftHingePositionXY": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "frontLeftEndPositionXY": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "RearLeftHingePositionXY": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "RearLeftEndPositionXY": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "maxOpenAngle": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "unit": "degree"
+    },
+    "intervalWarnDistLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "continuousWarnDistLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "warnDistThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "unit": "metre"
+    },
+    "warnDeactivationTimeThresholdBeforeFadeOut": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60,
+      "unit": "second"
+    },
+    "warnReactivationDistThresholdAfterFadeOut": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.05,
+      "unit": "metre"
+    },
+    "rayNumParamsRearLeftNumRays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "rayNumParamsRearMidNumRays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "rayNumParamsRearRightNumRays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "rayNumParamsSideRightNumRays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "rayNumParamsFrontRightNumRays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "rayNumParamsFrontMidNumRays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "rayNumParamsFrontLeftNumRays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "rayNumParamsSideLeftNumRays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "pdcMapSegmentKeepTime": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "drivingTubeSafetyWidthExtension": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "obstacleApproachWarnDistLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "obstacleApproachWarnDistDiffThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "obstacleApproachWarnCycleCheck": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3000,
+      "unit": "millisecond"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "minMoveLength": 0.1,
+  "minVelocity": 1.0,
+  "maxVelocityForwardApa": 4.0,
+  "maxVelocityBackwardApa": 3.0
+}

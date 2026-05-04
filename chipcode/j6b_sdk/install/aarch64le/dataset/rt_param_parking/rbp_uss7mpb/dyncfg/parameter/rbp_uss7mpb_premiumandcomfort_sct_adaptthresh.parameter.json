@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_uss7mpb_premiumandcomfort_sct_adaptthresh",
+  "required": [
+    "adaptk",
+    "adjustR",
+    "adjustAdaptNear",
+    "adjustAdaptMid",
+    "adjustAdaptFar",
+    "alphaInterWin",
+    "startClut",
+    "tadjustNearMid",
+    "tadjustMidFar",
+    "adaptLimTrans",
+    "cfarWin"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "adaptk": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 15,
+      "unit": null
+    },
+    "adjustR": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 15,
+      "unit": null
+    },
+    "adjustAdaptNear": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "adjustAdaptMid": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "adjustAdaptFar": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "alphaInterWin": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "unit": null
+    },
+    "startClut": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "tadjustNearMid": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "tadjustMidFar": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "adaptLimTrans": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 15,
+      "unit": null
+    },
+    "cfarWin": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "unit": null
+    }
+  }
+}

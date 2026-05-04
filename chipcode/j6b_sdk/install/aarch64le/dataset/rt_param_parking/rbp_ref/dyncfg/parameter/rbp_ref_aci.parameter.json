@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_ref_aci",
+  "required": [
+    "sudo"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sudo": {
+      "type": "boolean"
+    }
+  }
+}

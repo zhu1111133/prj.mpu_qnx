@@ -1,0 +1,13 @@
+{
+  "modules": {
+    "vehicle": {
+      "options": "rbp_configmaster:default"
+    },
+    "motactitf": {
+      "options": "rbp_configmaster:default"
+    },
+    "steeringwheelside": {
+      "options": "rbp_configmaster:default"
+    }
+  }
+}

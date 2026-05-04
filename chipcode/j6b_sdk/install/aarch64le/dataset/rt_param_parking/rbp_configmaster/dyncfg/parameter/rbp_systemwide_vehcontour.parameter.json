@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_systemwide_vehcontour",
+  "required": [
+    "vehContourFrontX",
+    "vehContourFrontY",
+    "vehContourRearX",
+    "vehContourRearY",
+    "vehContourSideX",
+    "vehContourSideY",
+    "mirrorContourFoldedOutX",
+    "mirrorContourFoldedOutY",
+    "mirrorContourFoldedInX",
+    "mirrorContourFoldedInY",
+    "numberContourPntsFront",
+    "numberContourPntsRear",
+    "numberContourPntsSide",
+    "carDoorContourFrontLeftXY",
+    "carDoorContourFrontLeftAngle",
+    "carDoorContourFrontRightXY",
+    "carDoorContourFrontRightAngle",
+    "carDoorContourRearLeftXY",
+    "carDoorContourRearLeftAngle",
+    "carDoorContourRearRightXY",
+    "carDoorContourRearRightAngle",
+    "trunkContourMostOuterOpeningPointXY"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "vehContourFrontX": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "vehContourFrontY": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "vehContourRearX": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "vehContourRearY": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "vehContourSideX": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "vehContourSideY": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "mirrorContourFoldedOutX": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "mirrorContourFoldedOutY": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "mirrorContourFoldedInX": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "mirrorContourFoldedInY": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "numberContourPntsFront": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6
+    },
+    "numberContourPntsRear": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6
+    },
+    "numberContourPntsSide": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "carDoorContourFrontLeftXY": {
+      "description": "door opening warning parameter DIN70K for swing door: [hinge point x,y, closed door end point x,y] for slide door: [closed door starting point x,y, closed door end point x,y, opened door starting point x,y, opened door end point y,x]",
+      "type": "array",
+      "anyOf": [
+        {
+          "minItems": 4,
+          "maxItems": 4
+        },
+        {
+          "minItems": 8,
+          "maxItems": 8
+        }
+      ],
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "carDoorContourFrontLeftAngle": {
+      "description": "door opening warning parameter for swing door: max opening angle in degrees, for slide door set to 0",
+      "type": "number",
+      "minimum": -180.0,
+      "maximum": 180.0,
+      "unit": "degree"
+    },
+    "carDoorContourFrontRightXY": {
+      "description": "door opening warning parameter DIN70K for swing door: [hinge point x,y, closed door end point x,y] for slide door: [closed door starting point x,y, closed door end point x,y, opened door starting point x,y, opened door end point y,x]",
+      "type": "array",
+      "anyOf": [
+        {
+          "minItems": 4,
+          "maxItems": 4
+        },
+        {
+          "minItems": 8,
+          "maxItems": 8
+        }
+      ],
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "carDoorContourFrontRightAngle": {
+      "description": "door opening warning parameter for swing door: max opening angle in degrees, for slide door set to 0",
+      "type": "number",
+      "minimum": -180.0,
+      "maximum": 180.0,
+      "unit": "degree"
+    },
+    "carDoorContourRearLeftXY": {
+      "description": "door opening warning parameter DIN70K for swing door: [hinge point x,y, closed door end point x,y] for slide door: [closed door starting point x,y, closed door end point x,y, opened door starting point x,y, opened door end point y,x]",
+      "type": "array",
+      "anyOf": [
+        {
+          "minItems": 4,
+          "maxItems": 4
+        },
+        {
+          "minItems": 8,
+          "maxItems": 8
+        }
+      ],
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "carDoorContourRearLeftAngle": {
+      "description": "door opening warning parameter for swing door: max opening angle in degrees, for slide door set to 0",
+      "type": "number",
+      "minimum": -180.0,
+      "maximum": 180.0,
+      "unit": "degree"
+    },
+    "carDoorContourRearRightXY": {
+      "description": "door opening warning parameter DIN70K for swing door: [hinge point x,y, closed door end point x,y] for slide door: [closed door starting point x,y, closed door end point x,y, opened door starting point x,y, opened door end point y,x]",
+      "type": "array",
+      "anyOf": [
+        {
+          "minItems": 4,
+          "maxItems": 4
+        },
+        {
+          "minItems": 8,
+          "maxItems": 8
+        }
+      ],
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    },
+    "carDoorContourRearRightAngle": {
+      "description": "door opening warning parameter for swing door: max opening angle in degrees, for slide door set to 0",
+      "type": "number",
+      "minimum": -180.0,
+      "maximum": 180.0,
+      "unit": "degree"
+    },
+    "trunkContourMostOuterOpeningPointXY": {
+      "description": "trunk contour most outer point DIN70K x,y if trunk is opened",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      }
+    }
+  }
+}

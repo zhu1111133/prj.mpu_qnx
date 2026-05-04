@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SitParam_TiplBehaviorLaneChangeAssisting Configuration values",
+  "description": "Configuration values for drv_SitParam_TiplBehaviorLaneChangeAssisting",
+  "package": "drv_SitParam_TiplBehaviorLaneChangeAssisting",
+  "required": [
+    "frontMinTimeGap",
+    "frontMaxTimeGap",
+    "rearMinTimeGap",
+    "rearMaxTimeGap",
+    "frontMinTimeToCollision",
+    "frontMaxTimeToCollision",
+    "rearMinTimeToCollision",
+    "rearMaxTimeToCollision",
+    "frontMinReactionTime",
+    "frontMaxReactionTime",
+    "rearMinReactionTime",
+    "rearMaxReactionTime",
+    "frontMinSafetyDistanceLowerLimit",
+    "frontMaxSafetyDistanceLowerLimit",
+    "rearMinSafetyDistanceLowerLimit",
+    "rearMaxSafetyDistanceLowerLimit",
+    "frontMinSafetyDistanceUpperLimit",
+    "frontMaxSafetyDistanceUpperLimit",
+    "rearMinSafetyDistanceUpperLimit",
+    "rearMaxSafetyDistanceUpperLimit",
+    "accelerationMin",
+    "accelerationMax",
+    "decelerationMin",
+    "decelerationMax",
+    "trafficRuleConformityConditionsToCheck",
+    "predictionTimeApproachingRearObject",
+    "predictionTimeRecedingRearObject",
+    "predictionTimeApproachingFrontObject",
+    "predictionTimeRecedingFrontObject"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "frontMinTimeGap": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Front min time gap on which the lane change feasibility safety distance calculation is based"
+    },
+    "frontMaxTimeGap": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Front max time gap on which the lane change feasibility safety distance calculation is based"
+    },
+    "rearMinTimeGap": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Rear min time gap on which the lane change feasibility safety distance calculation is based"
+    },
+    "rearMaxTimeGap": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Rear max time gap on which the lane change feasibility safety distance calculation is based"
+    },
+    "frontMinTimeToCollision": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) front min time-to-collision on which the lane change feasibility safety distance calculation is based."
+    },
+    "frontMaxTimeToCollision": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) front max time-to-collision on which the lane change feasibility safety distance calculation is based."
+    },
+    "rearMinTimeToCollision": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) rear min time-to-collision on which the lane change feasibility safety distance calculation is based."
+    },
+    "rearMaxTimeToCollision": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) rear max time-to-collision on which the lane change feasibility safety distance calculation is based."
+    },
+    "frontMinReactionTime": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Assumed minimum delay before ego object starts decelerating, after the ego touches the line marking"
+    },
+    "frontMaxReactionTime": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Assumed maximum delay before ego object starts decelerating, after the ego touches the line marking"
+    },
+    "rearMinReactionTime": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Assumed minimum delay before rear object starts decelerating, after the ego touches the line marking"
+    },
+    "rearMaxReactionTime": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Assumed maximum delay before rear object starts decelerating, after the ego touches the line marking"
+    },
+    "frontMinSafetyDistanceLowerLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) front min safety distance lower limit"
+    },
+    "frontMaxSafetyDistanceLowerLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) front max safety distance lower limit"
+    },
+    "rearMinSafetyDistanceLowerLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) rear min safety distance lower limit"
+    },
+    "rearMaxSafetyDistanceLowerLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) rear max safety distance lower limit"
+    },
+    "frontMinSafetyDistanceUpperLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) front min safety distance upper limit"
+    },
+    "frontMaxSafetyDistanceUpperLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) front max safety distance upper limit"
+    },
+    "rearMinSafetyDistanceUpperLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) rear min safety distance upper limit"
+    },
+    "rearMaxSafetyDistanceUpperLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) rear max safety distance upper limit"
+    },
+    "accelerationMin": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Feasibility acceleration min limit"
+    },
+    "accelerationMax": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Feasibility acceleration max limit"
+    },
+    "decelerationMin": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Feasibility deceleration min limit"
+    },
+    "decelerationMax": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Feasibility deceleration max limit"
+    },
+    "trafficRuleConformityConditionsToCheck": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bit field to enable traffic rule conformity checks. See Dc::Sit::TrafficRuleConformityCondition. 1: lineTypeBetweenSourceAndTargetLane 2: trafficDirectionOnTargetLane"
+    },
+    "predictionTimeApproachingRearObject": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Prediction time for an approaching rear object."
+    },
+    "predictionTimeRecedingRearObject": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Prediction time for a receding rear object."
+    },
+    "predictionTimeApproachingFrontObject": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Prediction time for an approaching front object"
+    },
+    "predictionTimeRecedingFrontObject": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Prediction time for a receding front object."
+    }
+  }
+}

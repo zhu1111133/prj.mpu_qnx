@@ -1,0 +1,15 @@
+{
+  "viasBus1TxBaudRate": "80kbps",
+  "viasBus2TxBaudRate": "80kbps",
+  "viasBus1SelectionMode": "two_wire",
+  "viasBus2SelectionMode": "two_wire",
+  "viasBus1SignalSlLimit": 36895,
+  "viasBus2SignalSlLimit": 36895,
+  "viasBus1RxDataRate": "290kbps",
+  "viasBus2RxDataRate": "290kbps",
+  "viasBus1RxModFormat": "dqpsk",
+  "viasBus2RxModFormat": "dqpsk",
+  "viasSignalQualLimit": 17708,
+  "bus1NumberOfNodes": 5,
+  "bus2NumberOfNodes": 5
+}

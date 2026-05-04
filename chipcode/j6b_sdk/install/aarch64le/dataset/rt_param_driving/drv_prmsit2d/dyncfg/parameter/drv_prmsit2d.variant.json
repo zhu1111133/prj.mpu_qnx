@@ -1,0 +1,16 @@
+{
+  "modules": {
+    "sit2d": {
+      "persistent": false,
+      "options": {
+        "default": {
+          "base": [
+            "drv_prmsit2d:default/drv_prmsit2d_AebOcaEval.default.value.json",
+            "drv_prmsit2d:default/drv_prmsit2d_IBEA.default.value.json",
+            "drv_prmsit2d:default/drv_prmsit2d_SIT2D.default.value.json"
+          ]
+        }
+      }
+    }
+  }
+}

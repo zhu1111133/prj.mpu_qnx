@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for Wet Road Detection (WRD) activation parameters",
+  "package": "rbp_ussper_wrd_activation",
+  "required": [
+    "minVelocity"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "minVelocity": {
+      "type": "number",
+      "description": "Minimal ego vehicle velocity for WRD function to start working",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": "metre_per_second"
+    }
+  }
+}

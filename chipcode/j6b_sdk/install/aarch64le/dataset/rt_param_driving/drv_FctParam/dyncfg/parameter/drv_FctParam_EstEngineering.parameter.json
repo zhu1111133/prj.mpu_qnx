@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_EstEngineering Configuration values",
+  "description": "Configuration values for drv_FctParam_EstEngineering",
+  "package": "drv_FctParam_EstEngineering",
+  "required": [
+    "paramBypassLongitudinalControlNotActivatedEst",
+    "paramBypassAlcNotUsableEst",
+    "paramBypassBrakePedalPressed",
+    "paramBypassDriverAttentive",
+    "paramBypassEngineNotNormalEst",
+    "paramBypassFunctionNotTriggeredEst",
+    "paramBypassFunctionDisabledEst",
+    "paramBypassOffsetDrivingHandOfTraffic",
+    "paramBypassLaneKeepingNotUseableEst",
+    "paramBypassLateralControlFaultEst",
+    "paramBypassLongitudinalControlNormal",
+    "paramBypassSlowerLaneLeftAvailable",
+    "paramBypassSlowerLaneRightAvailable",
+    "paramBypassDriverHoldingSteeringWheel",
+    "paramBypassVehicleLateralPositionOutOfRange",
+    "paramConfigEstDmsTriggerByDrowsyDriver",
+    "paramConfigEstDmsTriggerByInattentiveDriver",
+    "paramEnableRequestFollowObjectControl",
+    "paramEnableMultiLaneChange",
+    "paramBypassPreconditionFaultActive",
+    "paramBypassTriggerConditionFaultActive",
+    "paramBypassFadeoutConditionFaultActive",
+    "paramBypassStandstillExitConditionFaultActive",
+    "paramBypassVehicleNoLongerStationaryEst"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "paramBypassLongitudinalControlNotActivatedEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a Calibration Parameter to bypass the condition isLongitudinalControlNotActivatedEst check for EstEnhanced (0: ACC active, 1: ACC InActive, 255: configuration based)"
+    },
+    "paramBypassAlcNotUsableEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a Calibration Parameter to bypass the condition ConditionAlcNotUsableEst (0: Alc useable, 1: Alc not useable, 255: configuration based)"
+    },
+    "paramBypassBrakePedalPressed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a Calibration Parameter to bypass the condition BrakePedalPressed (0: Not pressed, 1: Pressed, 255: calculated)"
+    },
+    "paramBypassDriverAttentive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a Calibration Parameter to bypass the condition ConditionDriverAttentiveEst (0: Never attentive, 1: Always attentive, 255: calculated)"
+    },
+    "paramBypassEngineNotNormalEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a Calibration Parameter to bypass the condition ConditionEngineNotNormalEst (0: Engine running, 1: Engine not running, 255: calculated)"
+    },
+    "paramBypassFunctionNotTriggeredEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition EstTriggerNotTriggered (0: Est triggered, 1: Est not triggered, 255: configuration based)"
+    },
+    "paramBypassFunctionDisabledEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a Calibration Parameter to bypass the condition FeatureDisabledEst (0: Est enabled, 1: Est not enabled, 255: configuration based)"
+    },
+    "paramBypassOffsetDrivingHandOfTraffic": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a Calibration Parameter to bypass hand of traffic during offset driving (0: unknown, 1: leftHand, 2: rightHand, 255: calculated)"
+    },
+    "paramBypassLaneKeepingNotUseableEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition LaneKeepingNotUseable (0: Lane keeping useable, 1: Lane keeping not useable, 255: configuration based)"
+    },
+    "paramBypassLateralControlFaultEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition lateralControlFault (0: lateral control normal, 1: lateral control fault, 255: configuration based)"
+    },
+    "paramBypassLongitudinalControlNormal": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition longitudinalControlNormal (0: longitudinal control fault, 1: longitudinal control normal, 255: configuration based)"
+    },
+    "paramBypassSlowerLaneLeftAvailable": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a Calibration Parameter to bypass the condition ConditionSlowerLaneLeftAvailableEst (0: Slower lane not useable, 1: Slower lane useable, 255: configuration based)"
+    },
+    "paramBypassSlowerLaneRightAvailable": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a Calibration Parameter to bypass the condition ConditionSlowerLaneRightAvailableEst (0: Slower lane not useable, 1: Slower lane useable, 255: configuration based)"
+    },
+    "paramBypassDriverHoldingSteeringWheel": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for DriverHoldingSteeringWheel Condition ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "paramBypassVehicleLateralPositionOutOfRange": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of vehicle lateral position out of range condition for Est 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "paramConfigEstDmsTriggerByDrowsyDriver": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a Calibration Parameter to how Driver Drowsiness info from DMS triggers EST (0: no trigger, 1: trigger on drowsy only, 2: trigger on slightlyDrowsy and drowsy)"
+    },
+    "paramConfigEstDmsTriggerByInattentiveDriver": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a Calibration Parameter to configure how Driver Attentiveness info from DMS triggers EST (0: no trigger, 1: trigger on inattentive only, 2: trigger on slightlyInattentive and inattentive)"
+    },
+    "paramEnableRequestFollowObjectControl": {
+      "type": "boolean",
+      "description": "@Class(A) This is a Calibration Parameter to Enable/Disable filling the ACF interface with the necessary data to enable Follow Object Control when EST is active (false: disable, true: enable)"
+    },
+    "paramEnableMultiLaneChange": {
+      "type": "boolean",
+      "description": "@Class(A) This is a calibration parameter to enable/disable the multi lane change (false: disabled/single lane change, true: enabled/multi lane change)"
+    },
+    "paramBypassPreconditionFaultActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a calibration parameter to enable/disable the precondition failure group ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "paramBypassTriggerConditionFaultActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a calibration parameter to enable/disable the trigger condition failure group ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "paramBypassFadeoutConditionFaultActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a calibration parameter to enable/disable the fadeout condition failure group ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "paramBypassStandstillExitConditionFaultActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a calibration parameter to enable/disable the standstill exit condition failure group ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "paramBypassVehicleNoLongerStationaryEst": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) This is a calibration parameter to enable/disable the vehicle no longer stationary condition ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    }
+  }
+}

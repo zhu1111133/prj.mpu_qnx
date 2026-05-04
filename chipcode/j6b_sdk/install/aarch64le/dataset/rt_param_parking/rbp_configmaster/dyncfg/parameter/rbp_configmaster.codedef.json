@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master coderef file",
+  "description": "possible values for the cus_codes",
+  "required": [
+    "cus_codes"
+  ],
+  "properties": {
+    "additionalProperties": false,
+    "cus_codes": {
+      "type": "object",
+      "description": "selected variant",
+      "required": [
+        "vehicle_nickname",
+        "coding_test_boolean",
+        "coding_test_number",
+        "coding_test_integer",
+        "coding_test_enum"
+      ],
+      "properties": {
+        "additionalProperties": false,
+        "vehicle_nickname": {
+          "type": "string"
+        },
+        "coding_test_boolean": {
+          "type": "boolean"
+        },
+        "coding_test_number": {
+          "type": "number",
+          "minimum": -99.99,
+          "maximum": 99.99
+        },
+        "coding_test_integer": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "coding_test_enum": {
+          "enum": [
+            "TYPE_1",
+            "TYPE_2",
+            "TYPE_3"
+          ]
+        }
+      }
+    }
+  }
+}

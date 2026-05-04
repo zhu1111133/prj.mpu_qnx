@@ -1,0 +1,18 @@
+{
+  "crossAlignment": "frontFlex",
+  "targetDistToLowDepthRefCross": 0.25,
+  "targetDistToHighDepthRefCross": 0.25,
+  "targetDistToFrontDelimCross": 0.1,
+  "targetDistToBackDelimCross": 0.1,
+  "targetDistToLowDepthRefParallel": 0.2,
+  "targetDistToHighDepthRefParallel": 0.3,
+  "targetDistToFrontDelimParallel": 0.1,
+  "targetDistToBackDelimParallel": 0.1,
+  "offsetDepthRefIntoVpsdForOverhang": 0.5,
+  "distRearAxisToWheelStopper": 0.3,
+  "distFrontAxisToWheelStopper": 0.3,
+  "useOverhangIfSpaceTooSmall": true,
+  "absDistOfCurbToDepthGroundDelimForOverhang": 0.5,
+  "safeTargetDistOffsetToHighDepthRefCross": 0.96,
+  "safeTargetDistOffsetToHighDepthRefParallel": 0.86
+}

@@ -1,0 +1,7 @@
+{
+  "modules": {
+    "sit2d": {
+      "options": "drv_prmsit2d:default"
+    }
+  }
+}

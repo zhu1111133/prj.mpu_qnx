@@ -1,0 +1,6 @@
+{
+  "inputEnableVideoDynamicDetectionsFront": true,
+  "inputEnableVideoDynamicDetectionsLeft": true,
+  "inputEnableVideoDynamicDetectionsRear": true,
+  "inputEnableVideoDynamicDetectionsRight": true
+}

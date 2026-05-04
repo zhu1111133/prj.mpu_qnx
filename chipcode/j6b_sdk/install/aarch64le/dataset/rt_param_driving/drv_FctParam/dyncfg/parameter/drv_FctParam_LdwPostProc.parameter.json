@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_LdwPostProc Configuration values",
+  "description": "Configuration values for drv_FctParam_LdwPostProc",
+  "package": "drv_FctParam_LdwPostProc",
+  "required": [
+    "minimumActivationHmiDisplayTime"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "minimumActivationHmiDisplayTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) This parameter specifies the minimum time of HMI display in case of feature activation"
+    }
+  }
+}

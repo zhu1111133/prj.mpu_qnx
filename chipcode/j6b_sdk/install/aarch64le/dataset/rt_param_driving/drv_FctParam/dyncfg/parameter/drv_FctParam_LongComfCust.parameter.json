@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_LongComfCust Configuration values",
+  "description": "Configuration values for drv_FctParam_LongComfCust",
+  "package": "drv_FctParam_LongComfCust",
+  "required": [
+    "ecuHmiResetWarningDuration",
+    "ecuHmiResetWarningEnabled"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ecuHmiResetWarningDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_ecuHmiResetWarningDuration Enable ECU Reset warning duration"
+    },
+    "ecuHmiResetWarningEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_enableEcuResetWarning Enable ECU Reset warning"
+    }
+  }
+}

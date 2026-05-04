@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SitParam_TiplBehLKCoDriverLatRtlElkOtvDtlcDNecessity Configuration values",
+  "description": "Configuration values for drv_SitParam_TiplBehLKCoDriverLatRtlElkOtvDtlcDNecessity",
+  "package": "drv_SitParam_TiplBehLKCoDriverLatRtlElkOtvDtlcDNecessity",
+  "required": [
+    "maxCurvature",
+    "minCurvature",
+    "shiftMaxCurvatureInnerSide",
+    "shiftMinCurvatureInnerSide",
+    "shiftMaxCurvatureOuterSide",
+    "shiftMinCurvatureOuterSide",
+    "maxRemainingSpace",
+    "minRemainingSpace",
+    "shiftMaxRemSpace",
+    "shiftMinRemSpace",
+    "maxLongSpeed",
+    "minLongSpeed",
+    "shiftMaxLongSpeed",
+    "shiftMinLongSpeed",
+    "lateralVelocities",
+    "shiftLateralVelocities",
+    "minShiftAllowed",
+    "maxShiftAllowed"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "maxCurvature": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.1,
+      "unit": "per_metre",
+      "description": "@Class(A) Maximum curvature value on which the m_shiftMaxCurvature(Inner/Outer)Side is applied The reference point with the tightest curve where the maximum shift is applied. This parameter is used to interpolate the DTLC shift with the given curvature. @Min(0.0001) @Max(0.1)"
+    },
+    "minCurvature": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.1,
+      "unit": "per_metre",
+      "description": "@Class(A) Minimum curvature value on which the m_shiftMinCurvature(Inner/Outer)Side is applied The reference point with the straightest curve where the minimum shift is applied. This parameter is used to interpolate the DTLC shift with the given curvature. @Min(0.0001) @Max(0.1)"
+    },
+    "shiftMaxCurvatureInnerSide": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum shift value of the DTLC for the inner side of the curve. The maximum shift which is applied when m_maxCurvature is reached. This parameter is used to interpolate the DTLC shift with the given curvature. A positive shift will result into earlier activation To deactivate this part of the shift set the min and max parameter to 0.0F. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMinCurvatureInnerSide": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Minimum shift value of the DTLC for the inner side of the curve. The minimum shift which is applied when m_minCurvature is reached. This parameter is used to interpolate the DTLC shift with the given curvature. A positive shift will result into earlier activation To deactivate this part of the shift set the min and max parameter to 0.0F. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMaxCurvatureOuterSide": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum shift value of the DTLC for the outer side of the curve. The maximum shift which is applied when m_maxCurvature is reached. This parameter is used to interpolate the DTLC shift with the given curvature. A positive shift will result into earlier activation To deactivate this part of the shift set the min and max parameter to 0.0F.A positive shift will result into earlier activation. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMinCurvatureOuterSide": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Minimum shift value of the DTLC for the outer side of the curve. The minimum shift which is applied when m_minCurvature is reached. This parameter is used to interpolate the DTLC shift with the given curvature. A positive shift will result into earlier activation To deactivate this part of the shift set the min and max parameter to 0.0F. @Min(-1.0) @Max(1.0)"
+    },
+    "maxRemainingSpace": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum remaining space value on which the m_shiftMaxRemSpace is applied The remaining space within the lane is the lane minus vehicle width. On this parameter value the maximum shift is applied. This parameter is used to interpolate the DTLC shift with the given remaining space. @Min(-1.0) @Max(1.0)"
+    },
+    "minRemainingSpace": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Minimum remaining space value on which the m_shiftMinRemSpace is applied The remaining space within the lane is the lane minus vehicle width. On this parameter value the minimum shift is applied. This parameter is used to interpolate the DTLC shift with the given remaining space. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMaxRemSpace": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum shift value of the DTLC The maximum shift which is applied when m_maxRemainingSpace is reached. This parameter is used to interpolate the DTLC shift with the given remaining space. A positive shift will result into earlier activation To deactivate this part of the shift set the min and max parameter to 0.0F. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMinRemSpace": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Minimum shift value of the DTLC The minimum shift which is applied when m_minRemainingSpace is reached. This parameter is used to interpolate the DTLC shift with the given remaining space. A positive shift will result into earlier activation To deactivate this part of the shift set the min and max parameter to 0.0F. @Min(-1.0) @Max(1.0)"
+    },
+    "maxLongSpeed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Maximum longitudinal velocity value on which the m_shiftMaxLongSpeed is applied The reference point with the highest longitudinal velocity where the maximum shift is applied. This parameter is used to interpolate the DTLC shift with the given longitudinal velocity. @Min(-1.0) @Max(50.0)"
+    },
+    "minLongSpeed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Minimum longitudinal velocity value on which the m_shiftMinLongSpeed is applied The reference point with the lowest longitudinal velocity where the minimum shift is applied. This parameter is used to interpolate the DTLC shift with the given longitudinal velocity. @Min(-1.0) @Max(50.0)"
+    },
+    "shiftMaxLongSpeed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum shift value of the DTLC The maximum shift which is applied when m_maxLongSpeed is reached. This parameter is used to interpolate the DTLC shift with the given longitudinal velocity. A positive shift will result into earlier activation To deactivate this part of the shift set the min and max parameter to 0.0F. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMinLongSpeed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Minimum shift value of the DTLC The minimum shift which is applied when m_minLongSpeed is reached. This parameter is used to interpolate the DTLC shift with the given longitudinal velocity. A positive shift will result into earlier activation To deactivate this part of the shift set the min and max parameter to 0.0F. @Min(-1.0) @Max(1.0)"
+    },
+    "lateralVelocities": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Class(A) Lateral velocity values as reference points for the interpolation These values are used to interpolate DTLC shift which is defined by m_shiftLateralVelocities @Min(0.0) @Max(2.0)"
+    },
+    "shiftLateralVelocities": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 1.0,
+        "unit": "metre"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Class(A) DTLC shift values as reference points for the interpolation These values are used to interpolate DTLC shift for the given lateral velocity A positive shift will result into earlier activation To deactivate this part of the shift set the parameter to 0.0F. @Min(-1.0) @Max(1.0)"
+    },
+    "minShiftAllowed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Total minimum DTLC shift value. All the above interpolated DTLC shifts are added together and then clamped finally. This parameter defines the minimum shift. A positive shift will result into earlier activation To deactivate this part of the shift set the min and max parameter to 0.0F. @Min(-1.0) @Max(1.0)"
+    },
+    "maxShiftAllowed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Total maximum DTLC shift value. All the above interpolated DTLC shifts are added together and then clamped finally. This parameter defines the maximum shift. A positive shift will result into earlier activation To deactivate this part of the shift set the min and max parameter to 0.0F. @Min(-1.0) @Max(1.0)"
+    }
+  }
+}

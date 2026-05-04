@@ -1,0 +1,9 @@
+{
+  "doForwardODEmgTargetComfort": true,
+  "doForward1PTarget": true,
+  "doForwardODEmgLimitEmergency": true,
+  "doForwardODEmgComfortLimit": true,
+  "doForward1PLimit": true,
+  "is1PAssistedAccelerationLimiterPowertrainControlDisabled": false,
+  "isDrivingAEBPowertrainControlDisabled": false
+}

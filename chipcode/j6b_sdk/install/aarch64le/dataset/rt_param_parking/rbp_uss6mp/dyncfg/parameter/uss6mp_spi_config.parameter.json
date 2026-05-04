@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "uss6mp_spi_config",
+  "required": [
+    "spiDevPath",
+    "isDmaExchangeAllowed",
+    "spiDeviceId",
+    "spiMode"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "spiDevPath": {
+      "type": "string"
+    },
+    "isDmaExchangeAllowed": {
+      "type": "boolean"
+    },
+    "spiDeviceId": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": null
+    },
+    "spiMode": {
+      "enum": [
+        "spiMode0",
+        "spiMode1",
+        "spiMode2",
+        "spiMode3"
+      ]
+    }
+  }
+}

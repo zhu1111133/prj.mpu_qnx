@@ -1,0 +1,1572 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_Lks Configuration values",
+  "description": "Configuration values for drv_FctParam_Lks",
+  "package": "drv_FctParam_Lks",
+  "required": [
+    "displaySpeedConditionBypass",
+    "displaySpeedStartUpperThreshold",
+    "displaySpeedEndUpperThreshold",
+    "displaySpeedEndLowerThreshold",
+    "displaySpeedStartLowerThreshold",
+    "displaySpeedStartDebounce",
+    "displaySpeedEndDebounce",
+    "directionIndicatorMinSuppressionDuration",
+    "directionIndicatorEndSuppressionDuration",
+    "directionIndicatorConditionBypass",
+    "featureDisabledConditionBypass",
+    "lksFadeInStrategyConfig",
+    "lksFadeOutStrategyConfig",
+    "lksDriverSteeringActivityTooMuchConditionBypass",
+    "driverSteeringTorqueStartUpperThreshold",
+    "driverSteeringTorqueEndUpperThreshold",
+    "driverSteeringTorqueEndLowerThreshold",
+    "driverSteeringTorqueStartLowerThreshold",
+    "driverSteeringTorqueTooMuchStartDebounce",
+    "driverSteeringTorqueTooMuchEndDebounce",
+    "Pt1FilterRateDriverAppliedTorqueAtSteeringWheel",
+    "bda_Mode",
+    "accInactiveBypass",
+    "featureEnabledProcessorSource",
+    "enableResetConditionCommon",
+    "featureEnabledButtonPressedTimeThreshold",
+    "laneRadiusConditionBypass",
+    "laneRadius_x_vEgo",
+    "laneRadiusMinLowerThreshold",
+    "laneRadiusMinUpperThreshold",
+    "laneRadiusTooSmallStartDebounce",
+    "laneRadiusTooSmallEndDebounce",
+    "laneRadiusMonitorSuppression_maxSpeedThreshold",
+    "laneWidthConditionBypass",
+    "laneWidthBufferStartUpperThreshold",
+    "laneWidthBufferEndUpperThreshold",
+    "laneWidthBufferEndLowerThreshold",
+    "laneWidthBufferStartLowerThreshold",
+    "laneWidthOutOfRangeStartDebounce",
+    "laneWidthOutOfRangeEndDebounce",
+    "laneDepartureDetection_enableDetection",
+    "laneDepartureDetection_considerRoadEdge",
+    "laneDepartureDetection_minLateralAcceleration",
+    "lksActiveDebounceTimeForLldwReadiness",
+    "laneDepartureDetection_withinLaneDurationThreshold",
+    "laneDepartureDetection_endThreshold",
+    "laneDepartureDetection_disableThreshold",
+    "laneDepartureDetection_disableAtStandstill",
+    "laneDepartureDetection_useVirtualLaneInformation",
+    "pt1FilterRateLaneRadius",
+    "lookAheadTime",
+    "handsOffDetectionStage0To1_x_vEgo",
+    "handsOffDetectionStage0To1_y_vEgoDuration",
+    "handsOffDetectionStage0To1_x_curveRadius",
+    "handsOffDetectionStage0To1_y_curveRadiusDuration",
+    "handsOffDetectionStage1To2Duration",
+    "handsOffDetectionStage2To3Duration",
+    "handsOffDetectionStage3ToNoneDuration",
+    "handsOffDetectionStageBypass",
+    "lksHandsOffStageConditionBypassParameter",
+    "handsOffDetectionStageCurrentVelocityTooLowThreshold",
+    "audioNotificationDurationForLksActiveStateChange",
+    "audioNotificationIdDuringLaneDepartureWarning",
+    "brakePedalPressureBypass",
+    "brakePedalPressureUpperThreshold",
+    "brakePedalPressureLowerThreshold",
+    "brakePedalPressureStartDebounce",
+    "brakePedalPressureEndDebounce",
+    "decelerationBypass",
+    "axEgoPT1FilterRate",
+    "axEgoStartThreshold_x_vEgo",
+    "axEgoStartThreshold_y_axEgo",
+    "axEgoEndThreshold",
+    "axEgoStartDebounce",
+    "axEgoEndDebounce",
+    "startUpControlDisplayedSpeedThreshold",
+    "startUpControlDistanceThreshold",
+    "startUpControlTimeoutDisplayedSpeedThreshold",
+    "startUpControlTimeoutTimeThreshold",
+    "startUpControlConditionBypass",
+    "roundaboutConditionBypass",
+    "roundaboutSuppressDistance",
+    "roundaboutWarningDistance",
+    "roundaboutBeepTime",
+    "roundaboutReactivationCurveTime",
+    "roundaboutReactivationCurve",
+    "driverSteeringOverrideAngleVelocityConditionBypass",
+    "driverSteeringOverrideAngleVelocityUpperThreshold",
+    "driverSteeringOverrideAngleVelocityTrqUpperThreshold",
+    "driverSteeringOverrideAngleVelocityStartDebounce",
+    "driverSteeringOverrideAngleVelocityEndDebounce",
+    "driverSteeringOverrideTrqVelocityConditionBypass",
+    "driverSteeringOverrideTrqVelocityUpperThreshold",
+    "driverSteeringOverrideTrqVelocityTrqTowardsRelevantSideUpperThreshold",
+    "driverSteeringOverrideTrqVelocityTrqAwayRelevantSideUpperThreshold",
+    "driverSteeringOverrideTrqVelocityStartDebounce",
+    "driverSteeringOverrideTrqVelocityEndDebounce",
+    "driverSteeringOverrideTrqPt1FilterRate",
+    "laneDepartureDetection_LongSpeedThd",
+    "laneDepartureDetection_LatSpeedThd",
+    "laneDepartureDetection_dataAvailable",
+    "laneDepartureDetection_isContinuousDistanceCalculationActive",
+    "laneDepartureDetection_distanceThreshold_current_latLow",
+    "laneDepartureDetection_distanceThreshold_current_latHigh",
+    "laneDepartureDetection_distanceThreshold_predicted_latLow",
+    "laneDepartureDetection_distanceThreshold_predicted_latHigh",
+    "laneDepartureDetection_distanceThreshold_current_verticalRoadEdge_latLow",
+    "laneDepartureDetection_distanceThreshold_current_verticalRoadEdge_latHigh",
+    "laneDepartureDetection_distanceThreshold_predicted_verticalRoadEdge_latLow",
+    "laneDepartureDetection_distanceThreshold_predicted_verticalRoadEdge_latHigh",
+    "laneDepartureDetection_distanceThreshold_current_horizontalRoadEdge_latLow",
+    "laneDepartureDetection_distanceThreshold_current_horizontalRoadEdge_latHigh",
+    "laneDepartureDetection_distanceThreshold_predicted_horizontalRoadEdge_latLow",
+    "laneDepartureDetection_distanceThreshold_predicted_horizontalRoadEdge_latHigh",
+    "laneDepartureDetection_maxDistanceBehindLane",
+    "laneDepartureDetection_distanceThreshold_verticalRoadEdge_Reference",
+    "laneDepartureDetection_distanceThreshold_horizontalRoadEdge_Boundary",
+    "laneDepartureDetection_isDistanceShiftRadiusAdaptActive",
+    "laneDepartureDetection_minDistanceShiftInnerRadiusAdapt",
+    "laneDepartureDetection_maxDistanceShiftInnerRadiusAdapt",
+    "laneDepartureDetection_minDistanceShiftOuterRadiusAdapt",
+    "laneDepartureDetection_maxDistanceShiftOuterRadiusAdapt",
+    "laneDepartureDetection_isOuterCurveShiftAllowed",
+    "laneDepartureDetection_lowSpeedForLookAheadTime",
+    "laneDepartureDetection_highSpeedForLookAheadTime",
+    "laneDepartureDetection_lookAheadTimeAtLowSpeed",
+    "laneDepartureDetection_lookAheadTimeAtHighSpeed",
+    "laneDepartureDetection_minInnerRadiusAdapt",
+    "laneDepartureDetection_minOuterRadiusAdapt",
+    "laneDepartureDetection_maxInnerRadiusAdapt",
+    "laneDepartureDetection_maxOuterRadiusAdapt",
+    "laneDepartureDetection_isDistanceShiftLaneWidthAdaptActive",
+    "laneDepartureDetection_minDistanceShiftLaneWidthAdapt",
+    "laneDepartureDetection_maxDistanceShiftLaneWidthAdapt",
+    "laneDepartureDetection_wideLaneWidthAdapt",
+    "laneDepartureDetection_narrowLaneWidthAdapt",
+    "laneDepartureDetection_defaultLaneWidth",
+    "laneDepartureDetection_isDistanceShiftDriverTrqAdaptActive",
+    "laneDepartureDetection_minDistanceDriverTrqAdapt",
+    "laneDepartureDetection_maxDistanceDriverTrqAdapt",
+    "laneDepartureDetection_lowDriverTrqAdapt",
+    "laneDepartureDetection_highDriverTrqAdapt",
+    "laneDepartureDetection_isPredictedDistanceToLaneBoundaryUsed",
+    "laneDepartureDetection_lookAheadTimeDistanceToBoundary",
+    "laneDepartureDetection_checkPredictedAndCurrentSideAreSame",
+    "laneDepartureDetection_warningFinishLogic",
+    "headingAngle_predictionTimePredictedHeadingAngle",
+    "snowDetectionBypass",
+    "behaviorUnselectedKeepTime",
+    "driveRestrictionModeBypassParameter",
+    "driveRestrictionLookAheadTime",
+    "driveRestrictionMaxLookAheadDistance",
+    "driveRestrictionMaximumInstabilityRestrictiveMode",
+    "driveRestrictionMaximumInstabilityLimitedMode",
+    "driveRestrictionResetTime",
+    "driveRestrictionReferencePathHeadingAngleThreshold",
+    "driveRestrictionYawRateThreshold",
+    "driveRestrictionReferencePathDyThreshold",
+    "driveRestrictionModeVideoBoundary",
+    "driveRestrictionModeVideoHolisticEgoLine",
+    "driveRestrictionModeTrafficParticipantTrajectory",
+    "endOfLaneThreshold",
+    "endOfLaneStartDebounce",
+    "endOfLaneEndDebounce",
+    "endOfLaneConditionBypass",
+    "laneCenterDriveHeadingAngleCutOutInnerSideThreshold",
+    "laneCenterDriveHeadingAngleCutOutOuterSideThreshold",
+    "laneCenterDriveHeadingAngleCutInOuterSideThreshold",
+    "laneCenterDriveHeadingAngleCutInInnerSideThreshold",
+    "laneCenterDriveHeadingAngleInnerSideLateralDeviationRatio",
+    "laneCenterDriveHeadingAngleOuterSideLateralDeviationRatio",
+    "laneCenterDriveLateralDeviationLowerRatio",
+    "laneCenterDriveLateralDeviationUpperRatio",
+    "laneCenterDriveLateralDeviationLowerLongVelocity",
+    "laneCenterDriveLateralDeviationUpperLongVelocity",
+    "laneCenterDriveConditionEndDebounceTime",
+    "laneCenterDriveConditionBypass",
+    "failureDetectedConditionBypass",
+    "odServiceFailureDetectedBypass",
+    "vehicleFailureDetectedBypass",
+    "videoFailureDetectedBypass",
+    "metaStateFailureDetectedBypass",
+    "hazardLightsOnConditionBypass",
+    "espDisabledConditionBypass",
+    "maxWarningDuration",
+    "minWarningPause",
+    "laneExceedanceEndLowerThd",
+    "laneExceedanceStartLowerThd",
+    "laneExceedanceEndingDebounceTimer",
+    "laneExceedanceStartingDebounceTimer",
+    "laneExceedanceConditionBypass"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "displaySpeedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of display speed out of range condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "displaySpeedStartUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) start upper threshold of display speed out of range suppression,"
+    },
+    "displaySpeedEndUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) end upper threshold of display speed out of range suppression,"
+    },
+    "displaySpeedEndLowerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) end lower threshold of display speed out of range suppression,"
+    },
+    "displaySpeedStartLowerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) start lower threshold of display speed out of range suppression,"
+    },
+    "displaySpeedStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce starting suppression time for displayed speed out of range condition,"
+    },
+    "displaySpeedEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce ending suppression time for displayed speed out of range condition,"
+    },
+    "directionIndicatorMinSuppressionDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Once direction indicator condition is fulfilled, it shall remain fulfilled at least for this duration,"
+    },
+    "directionIndicatorEndSuppressionDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Once direction indicator condition is fulfilled, the condition shall remain fulfilled for this duration when both sides of the direction indicator becomes not active"
+    },
+    "directionIndicatorConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of direction indicator condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "featureDisabledConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of feature disabled condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "lksFadeInStrategyConfig": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) configure of fade in strategy for LKS feature 0: none, 1: fast, 2: soft"
+    },
+    "lksFadeOutStrategyConfig": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) configure of fade out strategy for LKS feature 0: none, 1: fast, 2: soft"
+    },
+    "lksDriverSteeringActivityTooMuchConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of driver steering activity too much condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "driverSteeringTorqueStartUpperThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) start upper threshold of driver steering activity too much suppression,"
+    },
+    "driverSteeringTorqueEndUpperThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) end upper threshold of driver steering activity too much suppression,"
+    },
+    "driverSteeringTorqueEndLowerThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) end lower threshold of driver steering activity too much suppression,"
+    },
+    "driverSteeringTorqueStartLowerThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) start lower threshold of driver steering activity too much suppression,"
+    },
+    "driverSteeringTorqueTooMuchStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce starting suppression time for driver steering activity too much condition,"
+    },
+    "driverSteeringTorqueTooMuchEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce ending suppression time for driver steering activity too much condition,"
+    },
+    "Pt1FilterRateDriverAppliedTorqueAtSteeringWheel": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Filter rate for driver applied torque on steering wheel,"
+    },
+    "bda_Mode": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Function Mode, 0: LKS Mode; 1: TJA/ICA Mode; 2: Cruise Mode"
+    },
+    "accInactiveBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass of condition ACC inactive in TJA/ICA or Cruise Mode 0: Condition not fulfilled, 1: Condition fulfilled, 255: Condition dynamically set"
+    },
+    "featureEnabledProcessorSource": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Feature enabled processor input source. 0: Own, 1: Common"
+    },
+    "enableResetConditionCommon": {
+      "type": "boolean",
+      "description": "@Class(A) Enable reset conditions for common feature enabled processor"
+    },
+    "featureEnabledButtonPressedTimeThreshold": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Button pressed time threshold to switch on/off lks function"
+    },
+    "laneRadiusConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass of lane radius within range condition for lks 0: Bypass as not fulfilled, 1: Bypass as fulfilled, 255: Dynamically calculated"
+    },
+    "laneRadius_x_vEgo": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 310.0,
+        "unit": "kilometre_per_hour"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Class(A) X array of Lane radius within range condition: contains the vehicle speed x coordinates in kph"
+    },
+    "laneRadiusMinLowerThreshold": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10000.0,
+        "maximum": 10000.0,
+        "unit": "metre"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Class(A) Lane radius too small suppression will be triggered if lane radius is below this threshold,"
+    },
+    "laneRadiusMinUpperThreshold": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10000.0,
+        "maximum": 10000.0,
+        "unit": "metre"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Class(A) Lane radius suppression will end if lane radius is above this threshold,"
+    },
+    "laneRadiusTooSmallStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce starting suppression time for lane radius too small condition,"
+    },
+    "laneRadiusTooSmallEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce ending suppression time for lane radius too small condition,"
+    },
+    "laneRadiusMonitorSuppression_maxSpeedThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Max threshold of vehicle speed to suppress the lane radius monitor"
+    },
+    "laneWidthConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass of lane width within range condition for lks 0: Bypass as not fulfilled, 1: Bypass as fulfilled, 255: Dynamically calculated"
+    },
+    "laneWidthBufferStartUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane width too big suppression will be triggered if lane width buffer is above this threshold, where buffer is the remaining space in lane after accounting for the vehicle's width."
+    },
+    "laneWidthBufferEndUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane width too big suppression will end if lane width buffer is below this threshold, where buffer is the remaining space in lane after accounting for the vehicle's width."
+    },
+    "laneWidthBufferEndLowerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane width too small suppression will end if lane width buffer is above this threshold, where buffer is the remaining space in lane after accounting for the vehicle's width."
+    },
+    "laneWidthBufferStartLowerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane width too small suppression will be triggered if lane width buffer is below this threshold, where buffer is the remaining space in lane after accounting for the vehicle's width."
+    },
+    "laneWidthOutOfRangeStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce starting suppression time for lane width condition"
+    },
+    "laneWidthOutOfRangeEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce ending suppression time for lane width condition"
+    },
+    "laneDepartureDetection_enableDetection": {
+      "type": "boolean",
+      "description": "@Class(A) Enable lane departure detection"
+    },
+    "laneDepartureDetection_considerRoadEdge": {
+      "type": "boolean",
+      "description": "@Class(A) Consider road edge in lane departure detection"
+    },
+    "laneDepartureDetection_minLateralAcceleration": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Lateral acceleration threshold to activate LLDW"
+    },
+    "lksActiveDebounceTimeForLldwReadiness": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) The LLDW is suppressed for following debounce time in case Lks just gets activated"
+    },
+    "laneDepartureDetection_withinLaneDurationThreshold": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Ego vehicle within lane condition shall be fulfilled when the vehicle is within the lane for this duration."
+    },
+    "laneDepartureDetection_endThreshold": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane departure condition shall be reset when the distance to lane boundary goes above this threshold."
+    },
+    "laneDepartureDetection_disableThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Disable Lane departure detection when ego speed is less than or equal to this threshold"
+    },
+    "laneDepartureDetection_disableAtStandstill": {
+      "type": "boolean",
+      "description": "@Class(A) Disable Lane departure detection when Ego Vehicle is in standstill"
+    },
+    "laneDepartureDetection_useVirtualLaneInformation": {
+      "type": "boolean",
+      "description": "@Class(A) Enable the use of virtual lane information in lane departure detection"
+    },
+    "pt1FilterRateLaneRadius": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Filter rate for lane radius."
+    },
+    "lookAheadTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Time to compensate the complete system delay."
+    },
+    "handsOffDetectionStage0To1_x_vEgo": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 310.0,
+        "unit": "kilometre_per_hour"
+      },
+      "minItems": 18,
+      "maxItems": 18,
+      "description": "@Class(A) X array of hands off detection stage0 to stage1 duration: contains the vehicle speed x coordinates in kph"
+    },
+    "handsOffDetectionStage0To1_y_vEgoDuration": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000.0,
+        "unit": "second"
+      },
+      "minItems": 18,
+      "maxItems": 18,
+      "description": "@Class(A) Y array of hands off detection stage0 to stage1 duration: contains the duration threshold in ms"
+    },
+    "handsOffDetectionStage0To1_x_curveRadius": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000.0,
+        "unit": "metre"
+      },
+      "minItems": 11,
+      "maxItems": 11,
+      "description": "@Class(A) X array of hands off detection stage0 to stage1 duration: contains the curve radius in m"
+    },
+    "handsOffDetectionStage0To1_y_curveRadiusDuration": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000.0,
+        "unit": "second"
+      },
+      "minItems": 11,
+      "maxItems": 11,
+      "description": "@Class(A) Y array of hands off detection stage0 to stage1 duration: contains the duration threshold in ms"
+    },
+    "handsOffDetectionStage1To2Duration": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "second",
+      "description": "@Class(A) hands off detection stage1 to stage2 duration"
+    },
+    "handsOffDetectionStage2To3Duration": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "second",
+      "description": "@Class(A) hands off detection stage2 to stage3 duration"
+    },
+    "handsOffDetectionStage3ToNoneDuration": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "second",
+      "description": "@Class(A) hands off detection stage3 duration"
+    },
+    "handsOffDetectionStageBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) handsoff detection stage bypass parameter, 0: Bypass as stage0, 1: Bypass as stage1, 2: Bypass as stage2, 3: Bypass as stage3, 100: Bypass as stageNone, 255: Dynamically calculated"
+    },
+    "lksHandsOffStageConditionBypassParameter": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) lks handsoff detection stage suppress condition bypass parameter, 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "handsOffDetectionStageCurrentVelocityTooLowThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Current speed too low threshold for handsoff detection stage transition in kph"
+    },
+    "audioNotificationDurationForLksActiveStateChange": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Audio notification duration when lks state switch from inactive to active or from active to inactive, if set to 0, the notification is deactivated"
+    },
+    "audioNotificationIdDuringLaneDepartureWarning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Audio notification ID during lane departure warning for Lks 0: No sound notification, 1: notification, 2: Warning, 3: Minimal risk maneuver safe stop"
+    },
+    "brakePedalPressureBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "brakePedalPressureUpperThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "description": "@Class(A) Upper Threshold of brake pedal pressure hysteresis, above this value in unit Bar the features will be suppressed."
+    },
+    "brakePedalPressureLowerThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "description": "@Class(A) Lower Threshold of brake pedal pressure hysteresis, below this value in unit Bar the features will be available."
+    },
+    "brakePedalPressureStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Brake pedal pressure start debounce duration in milli seconds."
+    },
+    "brakePedalPressureEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Brake pedal pressure end debounce duration in milli seconds."
+    },
+    "decelerationBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "axEgoPT1FilterRate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Low pass filter rate for filtering axEgo"
+    },
+    "axEgoStartThreshold_x_vEgo": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 310.0,
+        "unit": "kilometre_per_hour"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) X array of ax ego start threshold: contains the vehicle speed x coordinates in kph"
+    },
+    "axEgoStartThreshold_y_axEgo": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -100.0,
+        "maximum": 100.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) Y array of ax ego start threshold: contains the speed dependent ax ego threshold"
+    },
+    "axEgoEndThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) AxEgo end Threshold of deceleration hysteresis"
+    },
+    "axEgoStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) AxEgo start debounce duration in milli seconds."
+    },
+    "axEgoEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Deceleration end debounce duration in milli seconds."
+    },
+    "startUpControlDisplayedSpeedThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) LKS startup control inhibit displayed speed threshold"
+    },
+    "startUpControlDistanceThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) LKS startup control inhibit driven distance threshold"
+    },
+    "startUpControlTimeoutDisplayedSpeedThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) LKS startup control timeout speed threshold"
+    },
+    "startUpControlTimeoutTimeThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) LKS startup control timeout time threshold"
+    },
+    "startUpControlConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass of start up control condition for LKS 0: Bypass as not fulfilled, 1: Bypass as fulfilled, 255: Dynamically calculated"
+    },
+    "roundaboutConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass of roundabout condition for lks 0: Bypass as not fulfilled, 1: Bypass as fulfilled, 255: Dynamically calculated"
+    },
+    "roundaboutSuppressDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Roundabout longitudinal distance threshold at which to suppress lks"
+    },
+    "roundaboutWarningDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Roundabout longitudinal distance threshold at which warn driver of approaching roundabout"
+    },
+    "roundaboutBeepTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Roundabout maximum warning beep time"
+    },
+    "roundaboutReactivationCurveTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Roundabout minimum time for curvature to be fulfilled in order to reactivate feature"
+    },
+    "roundaboutReactivationCurve": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Roundabout minimum curvature in order to reactivate feature"
+    },
+    "driverSteeringOverrideAngleVelocityConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "driverSteeringOverrideAngleVelocityUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 250.0,
+      "unit": "degree_per_second",
+      "description": "@Class(A) Threshold of steering angle velocity."
+    },
+    "driverSteeringOverrideAngleVelocityTrqUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) Threshold of driver torque too high (steering override angle velocity)."
+    },
+    "driverSteeringOverrideAngleVelocityStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Driver steering override angle velocity start debounce duration in milli seconds."
+    },
+    "driverSteeringOverrideAngleVelocityEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Driver steering override angle velocity end debounce duration in milli seconds."
+    },
+    "driverSteeringOverrideTrqVelocityConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "driverSteeringOverrideTrqVelocityUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 250.0,
+      "description": "@Class(A) Threshold of steering torque velocity."
+    },
+    "driverSteeringOverrideTrqVelocityTrqTowardsRelevantSideUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) Threshold of driver torque too high when steering towards the side currently relevant for the function (steering override torque velocity)."
+    },
+    "driverSteeringOverrideTrqVelocityTrqAwayRelevantSideUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) Threshold of driver torque too high when steering away from the side currently relevant for the function (steering override torque velocity). This parameter is currently not effective because LKS does not pass a getter for a relevant side."
+    },
+    "driverSteeringOverrideTrqVelocityStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Driver steering override angle velocity start debounce duration in milli seconds."
+    },
+    "driverSteeringOverrideTrqVelocityEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Driver steering override angle velocity end debounce duration in milli seconds."
+    },
+    "driverSteeringOverrideTrqPt1FilterRate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Filter rate driver applied steering wheel torque (steering override)."
+    },
+    "laneDepartureDetection_LongSpeedThd": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 310.0,
+        "unit": "kilometre_per_hour"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) X array of vehicle speed"
+    },
+    "laneDepartureDetection_LatSpeedThd": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 86.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) lat speed upper/lower thresholds"
+    },
+    "laneDepartureDetection_dataAvailable": {
+      "type": "boolean",
+      "description": "@Class(A) Data available lane departure warning"
+    },
+    "laneDepartureDetection_isContinuousDistanceCalculationActive": {
+      "type": "boolean",
+      "description": "@Class(A) flag activating continuous distance calculation used for online calibration"
+    },
+    "laneDepartureDetection_distanceThreshold_current_latLow": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for low lateral speeds data set for current distance to lane boundary"
+    },
+    "laneDepartureDetection_distanceThreshold_current_latHigh": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for high lateral speeds data set for current distance to lane boundary"
+    },
+    "laneDepartureDetection_distanceThreshold_predicted_latLow": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for low lateral speeds data set for predicted distance to lane boundary"
+    },
+    "laneDepartureDetection_distanceThreshold_predicted_latHigh": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for high lateral speeds data set for predicted distance to lane boundary"
+    },
+    "laneDepartureDetection_distanceThreshold_current_verticalRoadEdge_latLow": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for low lateral speeds data set for current distance to vertical road edge"
+    },
+    "laneDepartureDetection_distanceThreshold_current_verticalRoadEdge_latHigh": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for high lateral speeds data set for current distance to vertical road edge"
+    },
+    "laneDepartureDetection_distanceThreshold_predicted_verticalRoadEdge_latLow": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for low lateral speeds data set for predicted distance to vertical road edge"
+    },
+    "laneDepartureDetection_distanceThreshold_predicted_verticalRoadEdge_latHigh": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for high lateral speeds data set for predicted distance to vertical road edge"
+    },
+    "laneDepartureDetection_distanceThreshold_current_horizontalRoadEdge_latLow": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for high lateral speeds data set for current distance to horizontal road edge"
+    },
+    "laneDepartureDetection_distanceThreshold_current_horizontalRoadEdge_latHigh": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for high lateral speeds data set for current distance to horizontal road edge"
+    },
+    "laneDepartureDetection_distanceThreshold_predicted_horizontalRoadEdge_latLow": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for high lateral speeds data set for predicted distance to horizontal road edge"
+    },
+    "laneDepartureDetection_distanceThreshold_predicted_horizontalRoadEdge_latHigh": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Class(A) dynamic distance threshold for high lateral speeds data set for predicted distance to horizontal road edge"
+    },
+    "laneDepartureDetection_maxDistanceBehindLane": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) max allowed distance behind lane"
+    },
+    "laneDepartureDetection_distanceThreshold_verticalRoadEdge_Reference": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) threshold distance from vertical road edge to lane boundary or horizontal road edge"
+    },
+    "laneDepartureDetection_distanceThreshold_horizontalRoadEdge_Boundary": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) threshold distance from horizontal road edge to lane boundary"
+    },
+    "laneDepartureDetection_isDistanceShiftRadiusAdaptActive": {
+      "type": "boolean",
+      "description": "@Class(A) activate to calculate radius based additional distance shift"
+    },
+    "laneDepartureDetection_minDistanceShiftInnerRadiusAdapt": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) min allowed distance shift for radius based distance adaptation on inner side."
+    },
+    "laneDepartureDetection_maxDistanceShiftInnerRadiusAdapt": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) max allowed distance shift for radius based distance adaptation on inner side."
+    },
+    "laneDepartureDetection_minDistanceShiftOuterRadiusAdapt": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) min allowed distance shift for radius based distance adaptation on outer side."
+    },
+    "laneDepartureDetection_maxDistanceShiftOuterRadiusAdapt": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) max allowed distance shift for radius based distance adaptation on outer side."
+    },
+    "laneDepartureDetection_isOuterCurveShiftAllowed": {
+      "type": "boolean",
+      "description": "@Class(A) Switch outer shift allowed"
+    },
+    "laneDepartureDetection_lowSpeedForLookAheadTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Low lateral speed for estimating the lookahead distance of the radius"
+    },
+    "laneDepartureDetection_highSpeedForLookAheadTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) High lateral speed for estimating the lookahead distance of the radius"
+    },
+    "laneDepartureDetection_lookAheadTimeAtLowSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Lookahead time of the radius at low speed for LDW"
+    },
+    "laneDepartureDetection_lookAheadTimeAtHighSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Lookahead time of the radius at high speed for LDW"
+    },
+    "laneDepartureDetection_minInnerRadiusAdapt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) min inner radius thd for radius based distance adaptation"
+    },
+    "laneDepartureDetection_minOuterRadiusAdapt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) min outer radius thd for radius based distance adaptation"
+    },
+    "laneDepartureDetection_maxInnerRadiusAdapt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) max inner radius thd for radius based distance adaptation"
+    },
+    "laneDepartureDetection_maxOuterRadiusAdapt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) max outer radius thd for radius based distance adaptation"
+    },
+    "laneDepartureDetection_isDistanceShiftLaneWidthAdaptActive": {
+      "type": "boolean",
+      "description": "@Class(A) activate to calculate lane width based additional distance shift"
+    },
+    "laneDepartureDetection_minDistanceShiftLaneWidthAdapt": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) min thd for lane width based distance adaptation"
+    },
+    "laneDepartureDetection_maxDistanceShiftLaneWidthAdapt": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) max thd for lane width based distance adaptation"
+    },
+    "laneDepartureDetection_wideLaneWidthAdapt": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) max lane width thd for lane width based distance adaptation"
+    },
+    "laneDepartureDetection_narrowLaneWidthAdapt": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) min lane width thd for lane width based distance adaptation"
+    },
+    "laneDepartureDetection_defaultLaneWidth": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) default lane width thd for lane width based distance adaptation"
+    },
+    "laneDepartureDetection_isDistanceShiftDriverTrqAdaptActive": {
+      "type": "boolean",
+      "description": "@Class(A) activate to calculate lane width based additional distance shift"
+    },
+    "laneDepartureDetection_minDistanceDriverTrqAdapt": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) min thd for driver torque based distance adaptation"
+    },
+    "laneDepartureDetection_maxDistanceDriverTrqAdapt": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) max thd for driver torque based distance adaptation"
+    },
+    "laneDepartureDetection_lowDriverTrqAdapt": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) min torque thd for Lane for width based necessity adaptation"
+    },
+    "laneDepartureDetection_highDriverTrqAdapt": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) max torque thd for Lane for width based necessity adaptation"
+    },
+    "laneDepartureDetection_isPredictedDistanceToLaneBoundaryUsed": {
+      "type": "boolean",
+      "description": "@Class(A) use distance to lane boundary at predicted longitudinal position for lane departure warning"
+    },
+    "laneDepartureDetection_lookAheadTimeDistanceToBoundary": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) look ahead time to calculate predicted longitudinal position"
+    },
+    "laneDepartureDetection_checkPredictedAndCurrentSideAreSame": {
+      "type": "boolean",
+      "description": "@Class(A) activate to check if predicted DLC and current DLC are on the same side"
+    },
+    "laneDepartureDetection_warningFinishLogic": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Logic to finish Lldw 255: dlc > start threshold + end threshold others: dlc > stored dlc at lldw begin + end threshold"
+    },
+    "headingAngle_predictionTimePredictedHeadingAngle": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Prediction time for the predicted heading angle in the ego lane"
+    },
+    "snowDetectionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass suppression flag - 0: not suppressed - 1: suppressed - 255: use system calculation"
+    },
+    "behaviorUnselectedKeepTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) debounce time to keep behavior unselected if statmachine drops from active state."
+    },
+    "driveRestrictionModeBypassParameter": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Drive restriction condition bypass parameter"
+    },
+    "driveRestrictionLookAheadTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Drive restriction lookAhead time for calculating instability"
+    },
+    "driveRestrictionMaxLookAheadDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Drive restriction maximum lookAhead distance for calculating instability"
+    },
+    "driveRestrictionMaximumInstabilityRestrictiveMode": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Drive restriction maximum instability for abort condition in Restrictive mode"
+    },
+    "driveRestrictionMaximumInstabilityLimitedMode": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Drive restriction maximum instability for abort condition in Limited mode"
+    },
+    "driveRestrictionResetTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Drive restriction debounce time for reset if the drive mode is regular again"
+    },
+    "driveRestrictionReferencePathHeadingAngleThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "description": "@Class(A) Drive restriction Threshold for reference path heading angle for reset condition in Limited mode"
+    },
+    "driveRestrictionYawRateThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.36332,
+      "unit": "radian_per_second",
+      "description": "@Class(A) Drive restriction Threshold for Yaw Rate for reset condition in Limited mode"
+    },
+    "driveRestrictionReferencePathDyThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Drive restriction Threshold for distance to reference path from ego vehicle for reset condition in Limited mode"
+    },
+    "driveRestrictionModeVideoBoundary": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Drive restriction mode for video boundary Possible driveRestrictionMode values: regular = 0, limited = 1, restrictive = 2, unavailable = 3"
+    },
+    "driveRestrictionModeVideoHolisticEgoLine": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Drive restriction mode for video holistic ego line Possible driveRestrictionMode values: regular = 0, limited = 1, restrictive = 2, unavailable = 3"
+    },
+    "driveRestrictionModeTrafficParticipantTrajectory": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Drive restriction mode for traffic participation trajectory Possible driveRestrictionMode values: regular = 0, limited = 1, restrictive = 2, unavailable = 3"
+    },
+    "endOfLaneThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Threshold when the end of lane suppression is fulfilled."
+    },
+    "endOfLaneStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce starting suppression time for the end of lane suppression."
+    },
+    "endOfLaneEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce end suppression time for the end of lane suppression."
+    },
+    "endOfLaneConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass of end of lane condition 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "laneCenterDriveHeadingAngleCutOutInnerSideThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 7.0,
+      "unit": "radian",
+      "description": "@Class(A) Max Threshold for Heading Angle condition when vehicle is leaving the Lane"
+    },
+    "laneCenterDriveHeadingAngleCutOutOuterSideThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 7.0,
+      "unit": "radian",
+      "description": "@Class(A) Min Threshold for Heading Angle condition when vehicle is leaving the Lane"
+    },
+    "laneCenterDriveHeadingAngleCutInOuterSideThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 7.0,
+      "unit": "radian",
+      "description": "@Class(A) Max Threshold for Heading Angle condition when vehicle is entering the Lane"
+    },
+    "laneCenterDriveHeadingAngleCutInInnerSideThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 7.0,
+      "unit": "radian",
+      "description": "@Class(A) Min Threshold for Heading Angle condition when vehicle is entering the Lane"
+    },
+    "laneCenterDriveHeadingAngleInnerSideLateralDeviationRatio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "description": "@Class(A) This parameter defines the lateral deviation from which heading angle threshold is interpolated. 1:Heading angle shall be interpolated from Lane center. 0:Heading angle shall be interpolated from lane boundary"
+    },
+    "laneCenterDriveHeadingAngleOuterSideLateralDeviationRatio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "description": "@Class(A) This parameter defines the lateral deviation until which heading angle threshold is interpolated. 1:Heading angle shall be interpolated until Lane center. 0:Heading angle shall be interpolated until lane boundary"
+    },
+    "laneCenterDriveLateralDeviationLowerRatio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "description": "@Class(A) The parameter defines the ratio how the ego vehicle needs to be positioned inside the lane. 1: Ego vehicle needs to be 100% centered; 0: Ego vehicle needs just to be fully inside ego lane"
+    },
+    "laneCenterDriveLateralDeviationUpperRatio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "description": "@Class(A) The parameter defines the ratio how the ego vehicle needs to be positioned inside the lane. 1: Ego vehicle needs to be 100% centered; 0: Ego vehicle needs just to be fully inside ego lane"
+    },
+    "laneCenterDriveLateralDeviationLowerLongVelocity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Lower longitudinal velocity threshold to ensure that Lks is not enabled for rescue allee."
+    },
+    "laneCenterDriveLateralDeviationUpperLongVelocity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Upper longitudinal velocity threshold to ensure a more sensitive ratio parameter when not driving in a rescue allee. That means above this threshold laneCenterDriveLateralDeviationUpperRatio will be used."
+    },
+    "laneCenterDriveConditionEndDebounceTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Debounce time during which lane center driving condition not fulfilled before reset the suppression"
+    },
+    "laneCenterDriveConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of heading angle condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "failureDetectedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of failure detected condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "odServiceFailureDetectedBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of OD services failure detected condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "vehicleFailureDetectedBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of vehicle failure detected condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "videoFailureDetectedBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of video related failure detected condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "metaStateFailureDetectedBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of meta state related failure detected condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "hazardLightsOnConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of hazard lights on condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "espDisabledConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of esp disabled condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "maxWarningDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum continuous warning duration in milli seconds."
+    },
+    "minWarningPause": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum pause between warnings in milli seconds."
+    },
+    "laneExceedanceEndLowerThd": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane Exceedance condition ending distance threshold, if actual dlc is greater/equal this value."
+    },
+    "laneExceedanceStartLowerThd": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane Exceedance condition starting distance threshold, if actual dlc is lower this value."
+    },
+    "laneExceedanceEndingDebounceTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Exceedance condition ending debounce timer."
+    },
+    "laneExceedanceStartingDebounceTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Exceedance condition starting debounce timer."
+    },
+    "laneExceedanceConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass lane exceedance condition 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    }
+  }
+}

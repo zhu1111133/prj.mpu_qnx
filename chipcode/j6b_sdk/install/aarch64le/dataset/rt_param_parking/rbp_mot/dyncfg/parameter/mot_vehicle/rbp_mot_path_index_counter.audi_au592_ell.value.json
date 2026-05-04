@@ -1,0 +1,6 @@
+{
+  "oneMoveParkingEnabled": true,
+  "oneMoveParkingStoppingDistanceToleranceD2R": 0.5,
+  "oneMoveParkingStoppingDistanceToleranceR2D": 0.5,
+  "oneMoveParkingTriggerVelocityLowerThreshold": 0.0
+}

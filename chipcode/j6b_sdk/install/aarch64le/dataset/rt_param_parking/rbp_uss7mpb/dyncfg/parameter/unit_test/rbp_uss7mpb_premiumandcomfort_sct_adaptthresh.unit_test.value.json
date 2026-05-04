@@ -1,0 +1,13 @@
+{
+  "adaptk": 3,
+  "adjustR": 8,
+  "adjustAdaptNear": 50,
+  "adjustAdaptMid": 54,
+  "adjustAdaptFar": 54,
+  "alphaInterWin": 0,
+  "startClut": 9,
+  "tadjustNearMid": 54,
+  "tadjustMidFar": 32,
+  "adaptLimTrans": 7,
+  "cfarWin": 5
+}

@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AccCommonConditions Configuration values",
+  "description": "Configuration values for drv_FctParam_AccCommonConditions",
+  "package": "drv_FctParam_AccCommonConditions",
+  "required": [
+    "enableConditionAbsActive",
+    "enableConditionEscActive",
+    "enableConditionAsrActive",
+    "enableConditionAebaActive",
+    "enableConditionBrakePedalPressedAndNotStandstill",
+    "enableConditionCancelButton",
+    "enableConditionAnyDoorOpen",
+    "enableConditionDriverSeatBeltOpen",
+    "enableConditionGearStateInvalid",
+    "enableConditionSetButton",
+    "enableConditionResumeButton",
+    "enableConditionInit2off",
+    "enableConditionReversibleFailure",
+    "enableConditionExternalDeactivation",
+    "enableConditionIgnitionState",
+    "enableConditionEscTimer",
+    "enableConditionDriverBraking",
+    "enableConditionAcceleratorPedal",
+    "enableConditionFadeoutFinished",
+    "enableConditionAbsTimer",
+    "enableConditionAsrTimer",
+    "enableConditionOverrideActive",
+    "enableConditionMaxBrakeOnlyTimer",
+    "enableConditionMaxStandSecureTimer",
+    "enableConditionElectronicParkBrakeState",
+    "enableConditionGearStateInvalidAndNotStandstill",
+    "enableConditionNotAllDoorsClosedAndNotStandstill",
+    "enableConditionNotAllDoorsClosedAndStandstill",
+    "enableConditionEngineNotRunning",
+    "enableConditionParkingAssistActive",
+    "enableConditionHillDescentControlActive",
+    "enableConditionRoadSlope",
+    "enableConditionAccNotEnabled",
+    "enableConditionBrakeSystemInability"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enableConditionAbsActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionAbsActive 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionEscActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionEscActive 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionAsrActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionAsrActive 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionAebaActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionAebaActive 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionBrakePedalPressedAndNotStandstill": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionBrakePedalPressedAndNotStandstill 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionCancelButton": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionCancelButton 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionAnyDoorOpen": {
+      "type": "boolean",
+      "description": "@Class(A) #P_enableConditionAnyDoorOpen Enable Parameter"
+    },
+    "enableConditionDriverSeatBeltOpen": {
+      "type": "boolean",
+      "description": "@Class(A) #P_enableConditionDriverSeatBeltOpen Enable Parameter"
+    },
+    "enableConditionGearStateInvalid": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionGearStateInvalid 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionSetButton": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionSetButton 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionResumeButton": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionResumeButton 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionInit2off": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionInit2off 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionReversibleFailure": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionReversibleFailure 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionExternalDeactivation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionExternalDeactivation 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionIgnitionState": {
+      "type": "boolean",
+      "description": "@Class(A) #P_enableConditionIgnitionState Enable Parameter"
+    },
+    "enableConditionEscTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionEscTimer 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionDriverBraking": {
+      "type": "boolean",
+      "description": "@Class(A) #P_enableConditionDriverBraking Enable Parameter"
+    },
+    "enableConditionAcceleratorPedal": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionAcceleratorPedal 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionFadeoutFinished": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionFadeoutFinished 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionAbsTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionAbsTimer 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionAsrTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionAsrTimer 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionOverrideActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionOverrideActive 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionMaxBrakeOnlyTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionMaxBrakeOnlyTimer 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionMaxStandSecureTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionMaxStandSecureTimer 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionElectronicParkBrakeState": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_ElectronicParkBrakeState 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionGearStateInvalidAndNotStandstill": {
+      "type": "boolean",
+      "description": "@Class(A) #P_GearStateInvalidAndNotStandstill Enable Parameter"
+    },
+    "enableConditionNotAllDoorsClosedAndNotStandstill": {
+      "type": "boolean",
+      "description": "@Class(A) #P_NotAllDoorsClosedAndNotStandstill Enable Parameter"
+    },
+    "enableConditionNotAllDoorsClosedAndStandstill": {
+      "type": "boolean",
+      "description": "@Class(A) #P_NotAllDoorsClosedAndStandstill Enable Parameter"
+    },
+    "enableConditionEngineNotRunning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_EnableConditionEngineNotRunning 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionParkingAssistActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_EnableConditionParkingAssistActive 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionHillDescentControlActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_EnableConditionHillDescentControlActive 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionRoadSlope": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_EnableConditionRoadSlope 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionAccNotEnabled": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_EnableConditionAccNotEnabled 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionBrakeSystemInability": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_EnableConditionBrakeSystemInability 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    }
+  }
+}

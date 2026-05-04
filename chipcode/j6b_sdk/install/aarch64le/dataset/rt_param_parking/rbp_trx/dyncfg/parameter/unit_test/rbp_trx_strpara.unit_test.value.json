@@ -1,0 +1,119 @@
+{
+  "trajectoryLength": 3.5,
+  "trajectoryMaxLength90Deg": 20.0,
+  "trajectoryMaxIterations90Deg": 100,
+  "rampDegPerMeter": 10.0,
+  "rampStartOffset": 10.0,
+  "trailerLengthOverride": 1.5,
+  "trailerLengthOverrideEnabled": false,
+  "hitchballOverride": [
+    -1.1,
+    0.0,
+    0.4
+  ],
+  "hitchballOverrideEnabled": false,
+  "ttaUserCtrlKTA": [
+    2.0,
+    0.1,
+    0.1
+  ],
+  "ttaStraightReverseKTA": [
+    3.0,
+    0.1,
+    0.1
+  ],
+  "ttaStraightReverseKYAW": [
+    0.5,
+    0.1,
+    0.1
+  ],
+  "ttaStraightReverseKPOS": [
+    7.0,
+    0.15,
+    0.1
+  ],
+  "ttaNinetyDegKTA": [
+    2.0,
+    0.1,
+    0.1
+  ],
+  "ttaNinetyDegKYAW": [
+    0.5,
+    0.1,
+    0.1
+  ],
+  "ttcUserCtrlKTA": [
+    2.0,
+    0.1,
+    0.1
+  ],
+  "ttcStraightReverseKTA": [
+    3.0,
+    0.1,
+    0.1
+  ],
+  "ttcStraightReverseKYAW": [
+    0.5,
+    0.1,
+    0.1
+  ],
+  "ttcStraightReverseKPOS": [
+    7.0,
+    0.15,
+    0.1
+  ],
+  "ttcNinetyDegKTA": [
+    2.0,
+    0.1,
+    0.1
+  ],
+  "ttcNinetyDegKYAW": [
+    0.5,
+    0.1,
+    0.1
+  ],
+  "steadyStateFactorKtaP": 0.5,
+  "straightReverseKinematicKyawP": 0.2,
+  "trailerLengthOffsetJK": 0.5,
+  "trailerLengthFactorFF": 0.2,
+  "ttaSteeringOutputFilterLength": 3,
+  "ttcSteeringOutputFilterLength": 3,
+  "stopDistance": -0.5,
+  "userCtrlVelocityAngleRange": [
+    0.1,
+    15.0,
+    90.0
+  ],
+  "userCtrlVelocityValues": [
+    2.0,
+    2.0,
+    1.5
+  ],
+  "straightReverseVelocityAngleRange": [
+    90.0
+  ],
+  "straightReverseVelocityValues": [
+    2.0
+  ],
+  "ninetyDegVelocityAngleRange": [
+    90.0
+  ],
+  "ninetyDegVelocityValues": [
+    2.0
+  ],
+  "ttaMaxSetTrailerAngleScalar": 1.0,
+  "ttaMaxSetTrailerAngleOffset": 5.0,
+  "ttaCancellationTrailerAngleScalar": 1.0,
+  "ttaCancellationTrailerAngleOffset": 2.0,
+  "ttcMaxSetTrailerAngleScalar": 1.0,
+  "ttcMaxSetTrailerAngleOffset": 5.0,
+  "ttcCancellationTrailerAngleScalar": 1.0,
+  "ttcCancellationTrailerAngleOffset": 2.0,
+  "injectedThgViperDetectionPosition": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "injectedThgViperDetectionOrientation": 0.0,
+  "injectedThgViperDetectionEnabled": false
+}

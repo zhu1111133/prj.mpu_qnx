@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for Elmos Sensor",
+  "package": "rbp_uss3mp_sensor_config",
+  "required": [
+    "icBurstPulsesRaw",
+    "calibSamplingFreqRaw",
+    "advAatg1CnRaw",
+    "advAatg1CwRaw",
+    "advAatg2CnRaw",
+    "advAatg2CwRaw",
+    "travelTimeOffset"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "icBurstPulsesRaw": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "calibSamplingFreqRaw": {
+      "type": "integer",
+      "minimum": 6289,
+      "maximum": 32767,
+      "unit": null
+    },
+    "advAatg1CnRaw": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "unit": null
+    },
+    "advAatg1CwRaw": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "unit": null
+    },
+    "advAatg2CnRaw": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "unit": null
+    },
+    "advAatg2CwRaw": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "unit": null
+    },
+    "travelTimeOffset": {
+      "type": "number",
+      "minimum": -400.0,
+      "maximum": 400.0,
+      "unit": "us"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SitParam_TiplBehLKCoDriverLatRtlLdwDtlcDNecessity Configuration values",
+  "description": "Configuration values for drv_SitParam_TiplBehLKCoDriverLatRtlLdwDtlcDNecessity",
+  "package": "drv_SitParam_TiplBehLKCoDriverLatRtlLdwDtlcDNecessity",
+  "required": [
+    "maxCurvature",
+    "minCurvature",
+    "shiftMaxCurvatureInnerSide",
+    "shiftMinCurvatureInnerSide",
+    "shiftMaxCurvatureOuterSide",
+    "shiftMinCurvatureOuterSide",
+    "maxRemainingSpace",
+    "minRemainingSpace",
+    "shiftMaxRemSpace",
+    "shiftMinRemSpace",
+    "maxLongSpeed",
+    "minLongSpeed",
+    "shiftMaxLongSpeed",
+    "shiftMinLongSpeed",
+    "lateralVelocities",
+    "shiftLateralVelocities",
+    "maxShiftAllowed",
+    "minShiftAllowed"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "maxCurvature": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.1,
+      "unit": "per_metre",
+      "description": "@Class(A) Maximum curvature value on which the shiftMaxCurvature(Inner/Outer)Side is applied @Min(0.0001) @Max(0.1)"
+    },
+    "minCurvature": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.1,
+      "unit": "per_metre",
+      "description": "@Class(A) Maximum curvature value on which the shiftMinCurvature(Inner/Outer)Side is applied @Min(0.0001) @Max(0.1)"
+    },
+    "shiftMaxCurvatureInnerSide": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Minimum shift value of the DTLC for the inner side of the curve. A positive shift will result into earlier activation. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMinCurvatureInnerSide": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum shift value of the DTLC for the inner side of the curve. A positive shift will result into earlier activation. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMaxCurvatureOuterSide": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum shift value of the DTLC for the outer side of the curve. A positive shift will result into earlier activation. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMinCurvatureOuterSide": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Minimum shift value of the DTLC for the outer side of the curve. A positive shift will result into earlier activation. @Min(-1.0) @Max(1.0)"
+    },
+    "maxRemainingSpace": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum remaining space value on which the shiftMaxRemSpace is applied. @Min(-1.0) @Max(1.0)"
+    },
+    "minRemainingSpace": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Minimum remaining space value on which the shiftMaxRemSpace is applied. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMaxRemSpace": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum shift value of the DTLC for wide lane. A positive shift will result into earlier activation. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMinRemSpace": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum shift value of the DTLC for narrow lane. A positive shift will result into earlier activation. @Min(-1.0) @Max(1.0)"
+    },
+    "maxLongSpeed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Maximum longitudinal velocity value on which the shiftMaxRemSpace is applied. @Min(-1.0) @Max(50.0)"
+    },
+    "minLongSpeed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Minimum longitudinal velocity value on which the shiftMaxRemSpace is applied. @Min(-1.0) @Max(50.0)"
+    },
+    "shiftMaxLongSpeed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum shift value of the DTLC for high speed. A positive shift will result into earlier activation. @Min(-1.0) @Max(1.0)"
+    },
+    "shiftMinLongSpeed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum shift value of the DTLC for low speed. A positive shift will result into earlier activation. @Min(-1.0) @Max(1.0)"
+    },
+    "lateralVelocities": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Class(A) Dynamic Trigger lookup-table x-value indicating the perpendicular velocity. @Min(0.0) @Max(2.0)"
+    },
+    "shiftLateralVelocities": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 1.0,
+        "unit": "metre"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Class(A) Dynamic Trigger lookup-table y-value indicating the shift. A positive shift will result into earlier activation. To deactivate this part of the shift set the parameter to zero. @Min(-1.0) @Max(1.0)"
+    },
+    "maxShiftAllowed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Total maximum DTLC shift value. A positive shift will result into earlier activation. @Min(-1.0) @Max(1.0)"
+    },
+    "minShiftAllowed": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Total minimum DTLC shift value. A positive shift will result into earlier activation. @Min(-1.0) @Max(1.0)"
+    }
+  }
+}

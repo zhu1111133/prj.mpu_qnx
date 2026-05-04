@@ -1,0 +1,23 @@
+{
+  "ctrlPGain": 5.5,
+  "ctrlDGain": 9.5,
+  "ctrlGain": 100.0,
+  "wakeUpSensitivityValue": 50.0,
+  "criticalModeTuning": 0.09,
+  "criticalModeMinSens": 50.0,
+  "ctrlActivationThreshold": 60.0,
+  "minSteeringRecommendationSensitivity": 10.0,
+  "maxSteeringRecommendationSensitivity": 80.0,
+  "sensRateActivation": 1.5,
+  "sensRateDeactivation": 2.5,
+  "sensitivity2TorqueFactor": 3.9,
+  "maxKappaOffset": 0.2,
+  "maxKappa": 0.21,
+  "safetyMargin": 0.02,
+  "forwardCriticalModeThresholdBothSides": 0.08,
+  "forwardCriticalModeHysteresisBothSides": 0.09,
+  "backwardCriticalModeThresholdBothSides": 0.075,
+  "backwardCriticalModeHysteresisBothSides": 0.085,
+  "wakeUpSensitivityDuration": 1800,
+  "reg79MaxFrontVelocityWithTolerance": 2.5
+}

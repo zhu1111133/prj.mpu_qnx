@@ -1,0 +1,14 @@
+{
+    "$ACTIVE_VARIANT": "default",
+    "$ACTIVE_VARIANT_CONTENTS": {
+        "modules": {
+            "drv_EmsParam": {
+                "options": "drv_EmsParam:default"
+            }
+        }
+    },
+    "drv_EmsParam_EmsBase": {
+        "$CLUSTER_OWNER": "drv_EmsParam",
+        "referenceVelocityConfig": "radar"
+    }
+}

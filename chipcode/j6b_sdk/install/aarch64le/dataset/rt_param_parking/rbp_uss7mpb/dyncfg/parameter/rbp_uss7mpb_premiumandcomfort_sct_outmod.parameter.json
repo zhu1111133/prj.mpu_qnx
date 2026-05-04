@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_uss7mpb_premiumandcomfort_sct_outmod",
+  "required": [
+    "outputMod"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "outputMod": {
+      "enum": [
+        "INVALID",
+        "ECHO_GEN6",
+        "ECHO_GEN7",
+        "TRANSDUCER_DQPSK",
+        "TRANSDUCER_16QAM",
+        "ENVELOPE"
+      ]
+    }
+  }
+}

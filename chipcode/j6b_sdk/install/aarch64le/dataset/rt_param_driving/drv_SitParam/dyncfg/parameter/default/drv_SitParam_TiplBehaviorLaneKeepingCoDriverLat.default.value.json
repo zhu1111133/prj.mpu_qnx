@@ -1,0 +1,18 @@
+{
+  "tiplReturnToLane_necessity_oncomingDtlcThreshold": 0.1,
+  "tiplReturnToLane_necessity_oncomingDtlcThreshold_hasValue": false,
+  "tiplReturnToLane_necessity_overtakeDtlcThreshold": 0.05,
+  "tiplReturnToLane_necessity_overtakeDtlcThreshold_hasValue": false,
+  "tiplReturnToLane_necessity_laneMarkingsDtlcThreshold": 0.05,
+  "tiplReturnToLane_necessity_laneMarkingsDtlcThreshold_hasValue": false,
+  "tiplReturnToLane_necessity_horizontalEdgeDtlcThreshold": 0.05,
+  "tiplReturnToLane_necessity_horizontalEdgeDtlcThreshold_hasValue": false,
+  "tiplReturnToLane_necessity_verticalEdgeDtlcThreshold": 0.05,
+  "tiplReturnToLane_necessity_verticalEdgeDtlcThreshold_hasValue": false,
+  "tiplReturnToLane_necessity_laneDepartureWarningDtlcThreshold": 0.05,
+  "tiplReturnToLane_necessity_laneDepartureWarningDtlcThreshold_hasValue": false,
+  "tiplReturnToLane_necessity_solidLineDtlcThreshold": 0.05,
+  "tiplReturnToLane_necessity_solidLineDtlcThreshold_hasValue": false,
+  "tiplReturnToLane_necessity_pedestrianDtlcThreshold": 0.05,
+  "tiplReturnToLane_necessity_pedestrianDtlcThreshold_hasValue": false
+}

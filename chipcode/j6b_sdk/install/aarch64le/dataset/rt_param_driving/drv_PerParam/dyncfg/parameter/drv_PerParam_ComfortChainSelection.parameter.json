@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_PerParam_ComfortChainSelection Configuration values",
+  "description": "Configuration values for drv_PerParam_ComfortChainSelection",
+  "package": "drv_PerParam_ComfortChainSelection",
+  "required": [
+    "ComfortChainSelection"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ComfortChainSelection": {
+      "enum": [
+        "MID_TRIM_COMFORT",
+        "OD_COMFORT"
+      ],
+      "description": "Comfort feature selection Selects the comfort feature set for the D2PC APL as being deployed to the rbADAS code"
+    }
+  }
+}

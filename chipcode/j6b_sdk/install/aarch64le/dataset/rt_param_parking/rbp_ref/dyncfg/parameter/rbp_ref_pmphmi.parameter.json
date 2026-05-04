@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_ref_pmphmi",
+  "required": [
+    "defaultSelectionAreaPerpendicularFrontInParamA",
+    "defaultSelectionAreaPerpendicularFrontInParamB",
+    "defaultSelectionAreaPerpendicularFrontInParamC",
+    "defaultSelectionAreaPerpendicularFrontInParamD",
+    "defaultSelectionAreaPerpendicularBackInParamA",
+    "defaultSelectionAreaPerpendicularBackInParamB",
+    "defaultSelectionAreaPerpendicularBackInParamC",
+    "defaultSelectionAreaPerpendicularBackInParamD",
+    "defaultSelectionAreaParallelBackInParamA",
+    "defaultSelectionAreaParallelBackInParamB",
+    "defaultSelectionAreaParallelBackInParamC",
+    "defaultSelectionAreaParallelBackInParamD",
+    "remoteControllerLedBrightness",
+    "remoteControllerLedMaximumBrightness",
+    "isParkingViewEnabled"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "defaultSelectionAreaPerpendicularFrontInParamA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "defaultSelectionAreaPerpendicularFrontInParamB": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "defaultSelectionAreaPerpendicularFrontInParamC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "defaultSelectionAreaPerpendicularFrontInParamD": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "defaultSelectionAreaPerpendicularBackInParamA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "defaultSelectionAreaPerpendicularBackInParamB": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "defaultSelectionAreaPerpendicularBackInParamC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "defaultSelectionAreaPerpendicularBackInParamD": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "defaultSelectionAreaParallelBackInParamA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "defaultSelectionAreaParallelBackInParamB": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "defaultSelectionAreaParallelBackInParamC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "defaultSelectionAreaParallelBackInParamD": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "remoteControllerLedBrightness": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 255.0
+    },
+    "remoteControllerLedMaximumBrightness": {
+      "type": "integer",
+      "minimum": 0.0,
+      "maximum": 255.0
+    },
+    "isParkingViewEnabled": {
+      "type": "boolean"
+    }
+  }
+}

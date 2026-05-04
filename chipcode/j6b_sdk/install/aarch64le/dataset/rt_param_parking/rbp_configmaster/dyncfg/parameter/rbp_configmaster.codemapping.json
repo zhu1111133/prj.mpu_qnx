@@ -1,0 +1,77 @@
+{
+  "modules": {
+    "vehicle": {
+      "rbp_configmaster:default": {
+        "condition": {
+          "input": "cus_codes/vehicle_nickname",
+          "operator": "in",
+          "parameters": [
+            "default"
+          ]
+        }
+      },
+      "rbp_configmaster:re_aion_a18y": {
+        "condition": {
+          "operator": "and",
+          "parameters": [
+            {
+              "input": "cus_codes/vehicle_nickname",
+              "operator": "in",
+              "parameters": [
+                "re_aion_a18y"
+              ]
+            },
+            {
+              "input": "cus_codes/coding_test_boolean",
+              "operator": "in",
+              "parameters": [
+                true
+              ]
+            },
+            {
+              "input": "cus_codes/coding_test_number",
+              "operator": "btwn_excl",
+              "parameters": [
+                [
+                  0.1,
+                  10.6
+                ]
+              ]
+            },
+            {
+              "input": "cus_codes/coding_test_integer",
+              "operator": "in",
+              "parameters": [
+                1,
+                3,
+                28
+              ]
+            },
+            {
+              "input": "cus_codes/coding_test_enum",
+              "operator": "in",
+              "parameters": [
+                "TYPE_1",
+                "TYPE_2"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "motactitf": {
+      "rbp_configmaster:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    },
+    "steeringwheelside": {
+      "rbp_configmaster:default": {
+        "condition": {
+          "operator": "true"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for nfm static input component",
+  "package": "rbp_nfm_static_free_public",
+  "required": [
+    "statFreespaceEnableUssFeatureTypeLayer",
+    "statFreespaceMlLayerBias",
+    "statFreespaceSemiStaticLayerBias",
+    "statFreespacePerspectiveCountLayerBias",
+    "statFreespaceEnableXgboostLayer",
+    "statFreespaceEnablePerspectiveLayer",
+    "statFreespaceEnableSemistaticLayer",
+    "statFreespaceEnableOloBehindInfrontLayer",
+    "statFreespaceEnableTlsLayer",
+    "statFreespaceEnableUssFreespaceLayer",
+    "statFreespaceEnableUssCeilingLayer",
+    "statFreespaceEnableDminTimeLayer",
+    "statFreespaceEnableVideoBehindInfrontLayer",
+    "statFreespaceEnableVideoFovDecayLayer",
+    "statFreespaceEnableVideoLastReceivedLayer",
+    "statFreespaceEnableRadarBehindInfrontLayer",
+    "statFreespaceEnableRadarDynamicSuppressionLayer",
+    "statFreespaceEnableRadarDistanceLayer",
+    "statFreespaceEnablePgaLayer",
+    "statFreespaceSemiStaticMaxTimeDelta"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "statFreespaceEnableUssFeatureTypeLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceMlLayerBias": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.4028234663852886e+38
+    },
+    "statFreespaceSemiStaticLayerBias": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.4028234663852886e+38
+    },
+    "statFreespacePerspectiveCountLayerBias": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.4028234663852886e+38
+    },
+    "statFreespaceEnableXgboostLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnablePerspectiveLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableSemistaticLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableOloBehindInfrontLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableTlsLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableUssFreespaceLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableUssCeilingLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableDminTimeLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableVideoBehindInfrontLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableVideoFovDecayLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableVideoLastReceivedLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableRadarBehindInfrontLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableRadarDynamicSuppressionLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnableRadarDistanceLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceEnablePgaLayer": {
+      "type": "boolean"
+    },
+    "statFreespaceSemiStaticMaxTimeDelta": {
+      "description": "Specifies how much time may pass without any measurements arriving at a given cell before it is considered to be free space",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "second"
+    }
+  }
+}

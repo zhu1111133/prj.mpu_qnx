@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SitParam_Loca Configuration values",
+  "description": "Configuration values for drv_SitParam_Loca",
+  "package": "drv_SitParam_Loca",
+  "required": [
+    "locaAssociationActive",
+    "locaFlexibleMergingActive",
+    "locaClusterizerActive",
+    "locaTrafficSituationActive",
+    "variableClusteringEnabled",
+    "maxNumberOfObjects",
+    "baseLimitForDimAreas",
+    "maxObjectAngle",
+    "objectHoldingTime",
+    "drivePastSlowestEgoVelocity",
+    "drivePastFastestEgoVelocity",
+    "drivePastLongestDebounceTime",
+    "drivePastShortestDebounceTime",
+    "overtakingSlowestEgoVelocity",
+    "overtakingFastestEgoVelocity",
+    "overtakingLongestDebounceTime",
+    "overtakingShortestDebounceTime",
+    "oncomingSlowestEgoVelocity",
+    "oncomingFastestEgoVelocity",
+    "oncomingLongestDebounceTime",
+    "oncomingShortestDebounceTime",
+    "precedingSlowestEgoVelocity",
+    "precedingFastestEgoVelocity",
+    "precedingLongestDebounceTime",
+    "precedingShortestDebounceTime"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "locaAssociationActive": {
+      "type": "boolean",
+      "description": "@Class(A) Enables or disables the association of dynamic fused objects with light objects. If the feature is enabled, LOCA will attempt to associate dynamic fused objects with one (for motorcycles) or two (for cars) light objects to form the final vehicle objects to be processed by the Light algos. The feature is needed for variants where the object association does not happen earlier in the Light chain. If the feature is disabled, LOCA does not run the object association and assumes that the association has already happened on the light objects. true: loca object association will run"
+    },
+    "locaFlexibleMergingActive": {
+      "type": "boolean",
+      "description": "@Class(A) Activates the flexible merging logic: vehicles that appear very close to each other in angle and distance are treated as one cluster and remain merged until they clearly drift apart. Disabled: Classic clustering rules are applied unchanged."
+    },
+    "locaClusterizerActive": {
+      "type": "boolean",
+      "description": "@Class(A) Enables or disables the use of the clustering algorithm. If the feature is enabled, the clustering algorithm is used to cluster glare-free and dim areas together to optimise the output otherwise the objects are sent out as they are detected. true: loca clustering will run"
+    },
+    "locaTrafficSituationActive": {
+      "type": "boolean",
+      "description": "@Class(A) Enables or disables the use of the traffic situation algorithm. If the feature is enabled, the traffic situation algorithm is used to detect traffic situations such as oncoming or preceding vehicles or drive past or overtaking. If the feature is disabled, the traffic situation algorithm is not used and the traffic situations are not detected. true: loca traffic situation analysis will run"
+    },
+    "variableClusteringEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Enables or disables the use of variable number glare-free and dim areas during the clustering algorithm. If the feature is enabled, the maximum output limit for glare-free and dim areas can change during the clustering of the objects to optimise sending out as many glare-fee and dim areas as possible. This is done when there are more glare-free areas detected than their base output limit while there are less dim areas than their output limit, or vice versa. If one of these cases applies, the unused output slots of one object type are reassigned to the other object type to allow outputting more of them than their base limit. Even if the output slots get reassigned, it never will be the case that more glare-free and dim areas combined would be sent out than the maximum total number of LOCA output objects. true: loca clustering will run in dynamic mode"
+    },
+    "maxNumberOfObjects": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "description": "@Class(A) Maximum total number of LOCA output objects, ie summed numbers of glare-free and dim areas. The glare-free areas correspond to areas where vehicle objects have been detected and the high-beam segments of the headlamp should be switched off to avoid glaring the driver. The dim areas correspond to areas where highly reflective traffic infrastructure objects have been detected and the high-beam segments of the headlamp should be dimmed to avoid glaring the driver of the ego vehicle. @Min(0), @Max(16) true: loca traffic situation analysis will run"
+    },
+    "baseLimitForDimAreas": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "description": "@Class(A) The base limit for dim area objects to be sent: By default, LOCA sends at most this number of dim areas to the output. If more highly reflective objects are available, the lowest priority ones based on reflectivity level and age are removed to meet this output number. The glare-free areas that cover all traffic participants are then clustered together to meet the total number of objects. When the variable numbers for glare-free and dim areas are enabled, this limit may increase or decrease to optimise sending out as many glare-free and dim areas combined as possible. @Min(0), @Max(16)"
+    },
+    "maxObjectAngle": {
+      "type": "number",
+      "minimum": 15.0,
+      "maximum": 25.0,
+      "unit": "degree",
+      "description": "@Class(A) The horizontal opening angle of the headlamps defines the parameterizable angular range within which objects, such as oncoming objects, are considered relevant inputs for the system. Any object whose horizontal angular position falls outside this defined range will not be within the detection zone of the headlamps and, therefore, will be excluded from further processing or analysis. @Min(15.0), @Max(25.0)"
+    },
+    "objectHoldingTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second",
+      "description": "@Class(A) Vehicle objects are kept in the storage for tracking for this duration after their last detection. @Min(0), @Max(10000)"
+    },
+    "drivePastSlowestEgoVelocity": {
+      "type": "number",
+      "minimum": -2147483648.0,
+      "maximum": 2147483647.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Lower velocity limit used to calculate the debounce time for the drive-past traffic situation. This parameter defines the minimum speed at which the ego vehicle must be traveling for the drive-past situation debounce logic to be considered. The debounce time is interpolated between this value and the upper velocity limit, allowing the system to adapt the response time based on vehicle speed. @Min(-2147483648.0), @Max(2147483647.0)"
+    },
+    "drivePastFastestEgoVelocity": {
+      "type": "number",
+      "minimum": -2147483648.0,
+      "maximum": 2147483647.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Upper velocity limit used to calculate the debounce time for the drive-past traffic situation. This parameter sets the maximum speed for the ego vehicle in the debounce calculation. The debounce time is interpolated between the lower and upper velocity limit. @Min(-2147483648.0), @Max(2147483647.0)"
+    },
+    "drivePastLongestDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum debounce time (in milliseconds) for the drive-past traffic situation. This parameter defines the longest allowable debounce period, which is used when the ego vehicle is traveling at the lower velocity limit. The debounce time is interpolated between this value and the shortest debounce time. @Min(0), @Max(1000)"
+    },
+    "drivePastShortestDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum debounce time (in milliseconds) for the drive-past traffic situation. This parameter sets the shortest allowable debounce period, which is used when the ego vehicle is traveling at the upper velocity limit. The debounce time is interpolated between this value and the longest debounce time. @Min(0), @Max(1000)"
+    },
+    "overtakingSlowestEgoVelocity": {
+      "type": "number",
+      "minimum": -2147483648.0,
+      "maximum": 2147483647.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Lower velocity limit used to calculate the debounce time for the overtaking traffic situation. This parameter defines the minimum speed for the ego vehicle in overtaking scenarios. The debounce time is interpolated between this and the upper velocity limit. @Min(-2147483648.0), @Max(2147483647.0)"
+    },
+    "overtakingFastestEgoVelocity": {
+      "type": "number",
+      "minimum": -2147483648.0,
+      "maximum": 2147483647.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Upper velocity limit used to calculate the debounce time for the overtaking traffic situation. This parameter sets the maximum speed for the ego vehicle in overtaking scenarios. The debounce time is interpolated between the lower and upper velocity limits. @Min(-2147483648.0), @Max(2147483647.0)"
+    },
+    "overtakingLongestDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum debounce time (in milliseconds) for the overtaking traffic situation. This parameter defines the longest allowable debounce period for overtaking detection, used at the lower velocity limit. @Min(0), @Max(5000)"
+    },
+    "overtakingShortestDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum debounce time (in milliseconds) for the overtaking traffic situation. This parameter sets the shortest allowable debounce period for overtaking detection, used at the upper velocity limit. @Min(0), @Max(5000)"
+    },
+    "oncomingSlowestEgoVelocity": {
+      "type": "number",
+      "minimum": -2147483648.0,
+      "maximum": 2147483647.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Lower velocity limit used to calculate the debounce time for the oncoming traffic situation. This parameter defines the minimum speed for the ego vehicle in oncoming traffic scenarios. The debounce time is interpolated between this and the upper velocity limit, ensuring reliable detection of oncoming vehicles at lower speeds. @Min(-2147483648.0), @Max(2147483647.0)"
+    },
+    "oncomingFastestEgoVelocity": {
+      "type": "number",
+      "minimum": -2147483648,
+      "maximum": 2147483647.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Upper velocity limit used to calculate the debounce time for the oncoming traffic situation. This parameter sets the maximum speed for the ego vehicle in oncoming traffic scenarios. The debounce time is interpolated between the lower and upper velocity limits. @Min(-2147483648).0, @Max(2147483647.0)"
+    },
+    "oncomingLongestDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum debounce time (in milliseconds) for the oncoming traffic situation. This parameter defines the longest allowable debounce period for oncoming vehicle detection, used at the lower velocity limit. @Min(0), @Max(5000)"
+    },
+    "oncomingShortestDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum debounce time (in milliseconds) for the oncoming traffic situation. This parameter sets the shortest allowable debounce period for oncoming vehicle detection, used at the upper velocity limit. @Min(0), @Max(5000)"
+    },
+    "precedingSlowestEgoVelocity": {
+      "type": "number",
+      "minimum": -2147483648.0,
+      "maximum": 2147483647.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Lower velocity limit used to calculate the debounce time for the preceding traffic situation. This parameter defines the minimum speed for the ego vehicle in preceding vehicle scenarios. The debounce time is interpolated between this and the upper velocity limit. @Min(-2147483648.0), @Max(2147483647.0)"
+    },
+    "precedingFastestEgoVelocity": {
+      "type": "number",
+      "minimum": -2147483648,
+      "maximum": 2147483647,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Upper velocity limit used to calculate the debounce time for the preceding traffic situation. This parameter sets the maximum speed for the ego vehicle in preceding vehicle scenarios. The debounce time is interpolated between the lower and upper velocity limit. @Min(-2147483648), @Max(2147483647)"
+    },
+    "precedingLongestDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum debounce time (in milliseconds) for the preceding traffic situation. This parameter defines the longest allowable debounce period for preceding vehicle detection, used at the lower velocity limit. @Min(0), @Max(5000)"
+    },
+    "precedingShortestDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum debounce time (in milliseconds) for the preceding traffic situation. This parameter sets the shortest allowable debounce period for preceding vehicle detection, used at the upper velocity limit. @Min(0), @Max(5000)"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "uss6mp_acs_switches",
+  "required": [
+    "ACS_SCON_VMR_5V0_OV",
+    "ACS_SCON_VMR_5V0_UV",
+    "ACS_SCON_VMR_SPI_OV",
+    "ACS_SCON_VMR_SPI_UV",
+    "GS_ACS_ECUASIC_VERSION",
+    "LS_ACS_DISABLE_WATCHDOG",
+    "LS_ACS_ECU_HSS_CONFIGURATION",
+    "LS_ACS_ENABLE_WD_ANSWER_SKIPPING",
+    "LS_ACS_MONITOR_WATCHDOG_RUNNING"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ACS_SCON_VMR_5V0_OV": {
+      "enum": [
+        "ACS_SET_ONLY_INFO_NO_REACTION_5V0_OV"
+      ]
+    },
+    "ACS_SCON_VMR_5V0_UV": {
+      "enum": [
+        "ACS_TRIGGER_ECU_RESET_5V0_UV",
+        "ACS_SET_ONLY_INFO_NO_REACTION_5V0_UV"
+      ]
+    },
+    "ACS_SCON_VMR_SPI_OV": {
+      "enum": [
+        "ACS_PERFORM_ALL_WD_TESTS_SPI_OV",
+        "ACS_SET_ONLY_INFO_NO_REACTION_SPI_OV"
+      ]
+    },
+    "ACS_SCON_VMR_SPI_UV": {
+      "enum": [
+        "ACS_TRIGGER_ECU_RESET_SPI_UV",
+        "ACS_SET_ONLY_INFO_NO_REACTION_SPI_UV"
+      ]
+    },
+    "GS_ACS_ECUASIC_VERSION": {
+      "enum": [
+        "ASIC_VERSION_TB185DA",
+        "ASIC_VERSION_TB180BD"
+      ]
+    },
+    "LS_ACS_DISABLE_WATCHDOG": {
+      "enum": [
+        "acs_SW_ON",
+        "acs_SW_OFF"
+      ]
+    },
+    "LS_ACS_ECU_HSS_CONFIGURATION": {
+      "enum": [
+        "ECU_HSS_CONNECTED",
+        "ECU_HSS_SEPARATED"
+      ]
+    },
+    "LS_ACS_ENABLE_WD_ANSWER_SKIPPING": {
+      "enum": [
+        "acs_SW_ON",
+        "acs_SW_OFF"
+      ]
+    },
+    "LS_ACS_MONITOR_WATCHDOG_RUNNING": {
+      "enum": [
+        "acs_SW_ON",
+        "acs_SW_OFF"
+      ]
+    }
+  }
+}

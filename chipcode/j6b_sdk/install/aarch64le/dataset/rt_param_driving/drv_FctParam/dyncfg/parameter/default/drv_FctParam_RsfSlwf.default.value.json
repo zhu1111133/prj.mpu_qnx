@@ -1,0 +1,33 @@
+{
+  "slwfAccelerationThreshold": 0.5,
+  "slwfDecelerationThreshold": -0.5,
+  "slwfMaxAcousticWarningTime": 4000,
+  "slwfMaxHapticCascadedWarningTime": 11000,
+  "slwfMaxHapticOnlyWarningTime": 17000,
+  "slwfMaxHapticOnlyWarningInitTimeInterval": 1000,
+  "slwfSpeedLimitChangeIndicationInterval": 100,
+  "slwfTimeThresholdsForConstantSpeeds": [
+    6000,
+    5000,
+    4000,
+    3000
+  ],
+  "slwfTimeThresholdsWhenAccelerating": [
+    4500,
+    4000,
+    3500,
+    3000
+  ],
+  "slwfTimeThresholdsWhenDecelerating": [
+    6000,
+    5500,
+    5000,
+    4500
+  ],
+  "slwfMaxVisualWarningInitTime": 500,
+  "slwfMaxVisualWarningTimeoutInCaseOfHapticOnlyWarning": 5000,
+  "slwfIsSuccessiveWarningEnabled": 0,
+  "slwfOverspeedThresholdIncreasingPercentage": 0.0,
+  "slwfMinimumEgoSpeedToPossiblyTriggerVisualWarning": 0,
+  "slwfMinimumEgoSpeedToPossiblyTriggerAcousticWarning": 20
+}

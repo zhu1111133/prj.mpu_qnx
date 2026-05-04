@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "TPV specific alignment parameters",
+  "description": "Configuration values for LIB_TPV alignment",
+  "package": "rbp_park_core_pmp_tpv_alignment",
+  "required": [
+    "crossAlignment",
+    "targetDistToLowDepthRefCross",
+    "targetDistToHighDepthRefCross",
+    "targetDistToFrontDelimCross",
+    "targetDistToBackDelimCross",
+    "targetDistToLowDepthRefParallel",
+    "targetDistToHighDepthRefParallel",
+    "targetDistToFrontDelimParallel",
+    "targetDistToBackDelimParallel",
+    "offsetDepthRefIntoVpsdForOverhang",
+    "distRearAxisToWheelStopper",
+    "distFrontAxisToWheelStopper",
+    "useOverhangIfSpaceTooSmall",
+    "absDistOfCurbToDepthGroundDelimForOverhang",
+    "safeTargetDistOffsetToHighDepthRefCross",
+    "safeTargetDistOffsetToHighDepthRefParallel"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "crossAlignment": {
+      "description": "Defines the longitudinal alignment strategy in case of cross parking spaces.",
+      "type": "string",
+      "enum": [
+        "front",
+        "frontFlex",
+        "middle"
+      ]
+    },
+    "targetDistToLowDepthRefCross": {
+      "description": "Target distance between ego vehicle contour and LOW depth reference (if available).",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetDistToHighDepthRefCross": {
+      "description": "Target distance between ego vehicle contour and HIGH depth reference (if available).This distance is affected by the values of the pmp common parameters baseSafetyDistancesFront and baseSafetyDistancesRear.In the Front-In scenario, the higher value between targetDistToHighDepthRefCross and baseSafetyDistancesFront is used as target distance. Similarly, for the Back-In scenario, the higher value between targetDistToHighDepthRefCross and baseSafetyDistancesRear is used as target distance.See also safeTargetDistOffsetToHighDepthRefCross",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetDistToFrontDelimCross": {
+      "description": "Target distance between ego vehicle contour and front/street-side ground delimiter (if available).",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetDistToBackDelimCross": {
+      "description": "Target distance between ego vehicle contour and depth ground delimiter (if available).",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetDistToLowDepthRefParallel": {
+      "description": "Target distance between ego vehicle contour and LOW depth reference (if available).",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetDistToHighDepthRefParallel": {
+      "description": "Target distance between ego vehicle contour and HIGH depth reference (if available).This distance is affected by the values of the pmp common parameters baseSafetyDistancesLeft and baseSafetyDistancesRight.The higher value between targetDistToHighDepthRefParallel,baseSafetyDistancesLeft and baseSafetyDistancesRight is used as the target distance.See also safeTargetDistOffsetToHighDepthRefParallel",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetDistToFrontDelimParallel": {
+      "description": "Target distance between ego vehicle contour and front/street-side ground delimiter (if available).",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "targetDistToBackDelimParallel": {
+      "description": "Target distance between ego vehicle contour and depth ground delimiter (if available).",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "offsetDepthRefIntoVpsdForOverhang": {
+      "description": "Distance a low depth reference needs to be inside the VPSD space to be implicitly classified as wheel-stopper with overhang.",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "distRearAxisToWheelStopper": {
+      "description": "Target distance between ego vehicle rear axis and the wheel stopper / low depthRef in case of overhang (bwdIn).",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "distFrontAxisToWheelStopper": {
+      "description": "Target distance between ego vehicle front axis and the wheel stopper / low depthRef in case of overhang (fwdIn).",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "useOverhangIfSpaceTooSmall": {
+      "description": "Switch to activate the overhang over a low depth reference, as soon as it is close to the depth ground delimiter and the depth is not sufficient for the ego vehicle (+ target distances). Overhang will only be used to reach a street-side ground delimiter alignment first. If not possible fixed distances will be kept to the low depth reference and offset on street needs to be used.",
+      "type": "boolean"
+    },
+    "absDistOfCurbToDepthGroundDelimForOverhang": {
+      "description": "Absolute distance between low depth reference and depth ground delimiter, such that the low depthRef is used for the overhang with useOverhangIfSpaceTooSmall",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "safeTargetDistOffsetToHighDepthRefCross": {
+      "description": "Defines an offset with added safety margin, used alongside  higher safety distance to ensure safer positioning near the high-depth reference for Cross Parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "safeTargetDistOffsetToHighDepthRefParallel": {
+      "description": "Defines an offset with added safety margin, used alongside  higher safety distance to ensure safer positioning near the high-depth reference for Parallel Parking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    }
+  }
+}

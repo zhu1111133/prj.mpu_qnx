@@ -1,0 +1,29 @@
+{
+  "trpLatMaxAllowedDeviationDriverInteraction_axis_y": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "trpLatVyDiffMax_axis_y": [
+    0.0,
+    0.2,
+    0.4
+  ],
+  "trpLatYDiffMax_axis_y": [
+    0.0,
+    0.2,
+    0.3
+  ],
+  "trpLatCostWeightFrenetPositionConsistency_axis_y": [
+    200.0,
+    400.0,
+    500.0,
+    1500.0,
+    1500.0,
+    1000.0
+  ],
+  "trpLatCostWeightAccelerationViolation": 10000.0,
+  "trpLatCostWeightJerkViolation": 10000.0
+}

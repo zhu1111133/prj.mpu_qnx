@@ -1,0 +1,14 @@
+{
+  "cornerRadiusFront": 0.592,
+  "cornerRadiusRear": 0.542,
+  "halfWidth": 0.979,
+  "hitchHalfWidth": 0.03,
+  "hitchLength": 0.099,
+  "lengthFront": 4.11,
+  "lengthRear": 1.21,
+  "rWheel": 0.2913,
+  "wheelbase": 3.216,
+  "wheelHalfWidth": 0.11,
+  "trackWidthFront": 1.5,
+  "trackWidthRear": 1.599
+}

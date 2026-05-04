@@ -1,0 +1,23 @@
+{
+  "trcLatCycleTime": 0.02,
+  "trcLatDDGainRef": 1.0,
+  "trcLatDeltaAyFreezeThreshold": 1.0,
+  "trcLatDGainRef": 1.0,
+  "trcLatIGainRef": 1.0,
+  "trcLatInvDynPt2StationaryGain": 1.0,
+  "trcLatIPartVegoMin": 1.0,
+  "trcLatPGainRef": 1.0,
+  "trcLatPGainReleLat_axis_x": [
+    0.0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "trcLatPGainReleLat_axis_y": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "trcLatVegoMin": 10.0
+}

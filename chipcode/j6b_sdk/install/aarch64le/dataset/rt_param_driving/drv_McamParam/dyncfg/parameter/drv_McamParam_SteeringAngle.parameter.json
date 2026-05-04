@@ -1,0 +1,1150 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_McamParam_SteeringAngle Configuration values",
+  "description": "Configuration values for drv_McamParam_SteeringAngle",
+  "package": "drv_McamParam_SteeringAngle",
+  "required": [
+    "steeringAngleAddOffs",
+    "steeringAngleCycleTime",
+    "steeringAngleTqLimInit",
+    "steeringAngleTqLimInitTime",
+    "steeringAngle_UseYawrateBasedLatA",
+    "steeringAngleCalibrationType",
+    "steeringAngleCalibrationProfile_axis_x",
+    "steeringAngleCalibrationProfile_axis_y",
+    "steeringAngleCalibrationSineAmp",
+    "steeringAngleCalibrationSineFreq",
+    "yawRateCalibrationProfile_axis_x",
+    "yawRateCalibrationProfile_axis_y",
+    "yawRateCalibrationSineAmp",
+    "yawRateCalibrationSineFreq",
+    "yawRateCalibrationAyLim",
+    "yawRateCalibrationSteerTqMax",
+    "calibrationScalingFactor",
+    "mcamCalibrationParameterVariantId",
+    "perfEnvModelDampFast_SAC_RPC",
+    "perfEnvModelDampFast_YRC",
+    "perfEnvModelDampNom_SAC_RPC",
+    "perfEnvModelDampNom_YRC",
+    "perfEnvModelDampSlow_SAC_RPC",
+    "perfEnvModelDampSlow_YRC",
+    "perfEnvModelEigenFreqFast_SAC_RPC",
+    "perfEnvModelEigenFreqFast_YRC",
+    "perfEnvModelEigenFreqNom_SAC_RPC",
+    "perfEnvModelEigenFreqNom_YRC",
+    "perfEnvModelEigenFreqSlow_SAC_RPC",
+    "perfEnvModelEigenFreqSlow_YRC",
+    "perfEnvModelLeadDenom_YRC_axis_x",
+    "perfEnvModelLeadDenom_YRC_axis_y",
+    "perfEnvModelLeadNum_YRC_axis_x",
+    "perfEnvModelLeadNum_YRC_axis_y",
+    "perfEnvModelDeadTimeFast_SAC_RPC",
+    "perfEnvModelDeadTimeFast_YRC",
+    "perfEnvModelDeadTimeNom_SAC_RPC",
+    "perfEnvModelDeadTimeNom_YRC",
+    "perfEnvModelDeadTimeSlow_SAC_RPC",
+    "perfEnvModelDeadTimeSlow_YRC",
+    "perfEnvModelFilTiCon_YawRate",
+    "perfEnvModelOffs_SAC_RPC",
+    "perfEnvModelOffs_YRC",
+    "perfEnvEnabled",
+    "fadeInFilTiConAbsIncSteerTqDrvr",
+    "fadeInFilTiConAbsDecSteerTqDrvr",
+    "fadeOutSignOpLimit",
+    "fadeOutFilTiConSteerTqDrvr",
+    "fadeOutFilTiConSteerTqOffs",
+    "fadeOutShutDwnGrdtDueToDrvrTqGrdt_axis_x",
+    "fadeOutShutDwnGrdtDueToDrvrTqGrdt_axis_y",
+    "fadeOutAyTarDeadZone",
+    "yrcSteerAgOffsMax_axis_x",
+    "yrcSteerAgOffsMax_axis_y",
+    "yrcSteerAgRearDeadZone",
+    "yrcSteerAgTarDifMaxMdl",
+    "yrcSteerAgTarDifMaxInit",
+    "yrcPropGainSteerAgOffs",
+    "yrcFilTiConSteerAgForOffs",
+    "yrcYawRateTarDelayCycles",
+    "yrcLgtVMinSteerAgOffs",
+    "yrcLgtVMinYawRate",
+    "yrcLgtVMinYawRateHys",
+    "yrcFilTiConTqUtilizationFac",
+    "yrcSteerAgTarDifMaxStat",
+    "yrcSteerAgTarDifMaxDyn_axis_x",
+    "yrcSteerAgTarDifMaxDyn_axis_y",
+    "yrcSteerAgTarDifMin_axis_x",
+    "yrcSteerAgTarDifMin_axis_y",
+    "yrcSteerAgTarDifMinMaxFac",
+    "yrcFilTiConSteerAgForLim",
+    "yrcLgtAMaxGainEstimn",
+    "yrcLatAMaxGainEstimn",
+    "yrcLatAMinGainEstimn",
+    "yrcLatJMaxGainEstimn",
+    "yrcLgtVMinGainEstimnWheelBase",
+    "yrcLgtVMinGainEstimnChartcV",
+    "yrcSteerAgGrdtMaxGainEstimn",
+    "yrcGainEstimnRngWheelBase",
+    "yrcGainEstimnRngFacWheelBase",
+    "yrcGainEstimnRngChartcV",
+    "yrcGainEstimnRngFacChartcV",
+    "yrcFilTiConLatJ",
+    "yrcFilTiConWheelBase",
+    "yrcFilTiConChartcVSqd",
+    "yrcSideSlipStiffnessFac",
+    "yrcFfGainYawTorque_axis_x",
+    "yrcFfGainYawTorque_axis_y",
+    "yrcChartcVOffs",
+    "yrcYawTorqueTarGrdtMax",
+    "yrcYawTorqueTarGrdtMaxShutDown",
+    "yrcYawTorqueTarMaxSafety_axis_x",
+    "yrcYawTorqueTarMaxSafety_axis_y",
+    "yrcArbConsiderSafetyBalance",
+    "yrcArbFilTiConLatJInc",
+    "yrcArbFilTiConLatJDec",
+    "vscAdaptInManualDrv",
+    "vscAdaptThdLatA",
+    "vscAdaptThdLgtV",
+    "vscAdaptThdSteerAgGrdt",
+    "vscAdaptThdSteerAg",
+    "vscAdaptThdSteerTqDrvr",
+    "vscCovEntryMax",
+    "vscEpsPfArch",
+    "vscFilTiConEstimrInp",
+    "vscFRackGradient",
+    "vscFRackOffset",
+    "vscGrdtMax",
+    "vscGrdtMin",
+    "vscOffsMax",
+    "vscOffsMin",
+    "vscRLSForgettingFactor",
+    "vscFilTiConSteerAgGrdtAbs",
+    "vscWeighParamVsEstimr_axis_x",
+    "vscWeighParamVsEstimr_axis_y",
+    "mdiCore_EpsPfArch",
+    "mdiInputCond_FilTiConLatA",
+    "mdiInputCond_FilTiConSteerTqDrvrAbsInc",
+    "mdiVehState_SignumGrdtLimDepOnRefLineStability_axis_x",
+    "mdiVehState_SignumGrdtLimDepOnRefLineStability_axis_y",
+    "ayLimSteerTrqDrvDeadZone",
+    "yrcBiquadGainSteerAgOffs",
+    "yrcBiquadA1SteerAgOffs",
+    "yrcBiquadA2SteerAgOffs",
+    "yrcBiquadB1SteerAgOffs",
+    "yrcBiquadB2SteerAgOffs"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "steeringAngleAddOffs": {
+      "type": "boolean",
+      "description": "Enables adding EMS road wheel angle offset (only needed for EPS angle interface to ensure consistency) @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "steeringAngleCycleTime": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 1,
+      "unit": "second",
+      "description": "cycle time of steeringAngle service @Min( 0.005 ) @Max( 1 ) @Class(C)"
+    },
+    "steeringAngleTqLimInit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "newton_metre",
+      "description": "Torque limit used shortly after EPS interface activation @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "steeringAngleTqLimInitTime": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "second",
+      "description": "Time for which steeringAngleTqLimInit is used after EPS interface activation @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "steeringAngle_UseYawrateBasedLatA": {
+      "type": "boolean",
+      "description": "flag indicating whether VSC and MDI subcomponents use lateral acceleration based on yaw rate or on c2 for torque disturbance estimation and compensation @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "steeringAngleCalibrationType": {
+      "enum": [
+        "SteeringAngleCalibrationOff",
+        "SteeringAngleCalibrationAngleOn",
+        "SteeringAngleCalibrationYawRateOn"
+      ],
+      "description": "Desired calibration mode, 0: off, 1: steeringAngle, 2: yawRate @Class(A)"
+    },
+    "steeringAngleCalibrationProfile_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000,
+        "unit": "second"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Axis @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "steeringAngleCalibrationProfile_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -100,
+        "maximum": 100,
+        "unit": "degree"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Axis @Min( -100 ) @Max( 100 ) @Class(A)"
+    },
+    "steeringAngleCalibrationSineAmp": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "degree",
+      "description": "PLACEHOLDER_LANGNAME @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "steeringAngleCalibrationSineFreq": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50,
+      "unit": "hertz",
+      "description": "PLACEHOLDER_LANGNAME @Min( 0 ) @Max( 50 ) @Class(A)"
+    },
+    "yawRateCalibrationProfile_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000,
+        "unit": "second"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Axis @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "yawRateCalibrationProfile_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -100,
+        "maximum": 100,
+        "unit": "degree_per_second"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Axis @Min( -100 ) @Max( 100 ) @Class(A)"
+    },
+    "yawRateCalibrationSineAmp": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "degree_per_second",
+      "description": "Amplitude of sine stimulus for target yaw rate @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yawRateCalibrationSineFreq": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50,
+      "unit": "hertz",
+      "description": "Frequency of sine stimulus for target yaw rate @Min( 0 ) @Max( 50 ) @Class(A)"
+    },
+    "yawRateCalibrationAyLim": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_square_second",
+      "description": "Absolute maximum lateral acceleration, used for yaw rate calibration @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yawRateCalibrationSteerTqMax": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "newton_metre",
+      "description": "Absolute maximum steering torque, used for yaw rate and steering angle calibration @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "calibrationScalingFactor": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "scalar",
+      "description": "Scaling factor used during yaw rate and steering angle calibration @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mcamCalibrationParameterVariantId": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Parameter Id specifier for MCAM::SteeringAngle and MCAM::SteeringTorque calibration @Min( 0 ) @Max( 5 ) @Class(A)"
+    },
+    "perfEnvModelDampFast_SAC_RPC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Damping coefficient for fast SAC/RPC boundary dynamics Unit: none @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelDampFast_YRC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Damping coefficient for fast YRC boundary dynamics Unit: none @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelDampNom_SAC_RPC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Damping coefficient for nominal SAC/RPC dynamics Unit: none @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelDampNom_YRC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Damping coefficient for nominal YRC dynamics Unit: none @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelDampSlow_SAC_RPC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Damping coefficient for slow SAC/RPC boundary dynamics Unit: none @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelDampSlow_YRC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Damping coefficient for slow YRC boundary dynamics Unit: none @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelEigenFreqFast_SAC_RPC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "hertz",
+      "description": "Eigenfrequency for fast SAC/RPC boundary dynamics @Min( 0 ) @Max( 10 ) @Class(C)"
+    },
+    "perfEnvModelEigenFreqFast_YRC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "hertz",
+      "description": "Eigenfrequency for fast YRC boundary dynamics @Min( 0 ) @Max( 10 ) @Class(C)"
+    },
+    "perfEnvModelEigenFreqNom_SAC_RPC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "hertz",
+      "description": "Eigenfrequency for nominal SAC/RPC dynamics @Min( 0 ) @Max( 10 ) @Class(C)"
+    },
+    "perfEnvModelEigenFreqNom_YRC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "hertz",
+      "description": "Eigenfrequency for nominal YRC dynamics @Min( 0 ) @Max( 10 ) @Class(C)"
+    },
+    "perfEnvModelEigenFreqSlow_SAC_RPC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "hertz",
+      "description": "Eigenfrequency for slow SAC/RPC boundary dynamics @Min( 0 ) @Max( 10 ) @Class(C)"
+    },
+    "perfEnvModelEigenFreqSlow_YRC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "hertz",
+      "description": "Eigenfrequency for slow YRC boundary dynamics @Min( 0 ) @Max( 10 ) @Class(C)"
+    },
+    "perfEnvModelLeadDenom_YRC_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(C)"
+    },
+    "perfEnvModelLeadDenom_YRC_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(C)"
+    },
+    "perfEnvModelLeadNum_YRC_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(C)"
+    },
+    "perfEnvModelLeadNum_YRC_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(C)"
+    },
+    "perfEnvModelDeadTimeFast_SAC_RPC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Dead time for fast SAC/RPC boundary dynamics @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelDeadTimeFast_YRC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Dead time for fast YRC boundary dynamics @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelDeadTimeNom_SAC_RPC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Dead time for nominal SAC/RPC dynamics @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelDeadTimeNom_YRC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Dead time for nominal YRC dynamics @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelDeadTimeSlow_SAC_RPC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Dead time for slow SAC/RPC boundary dynamics @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelDeadTimeSlow_YRC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Dead time for fast YRC boundary dynamics @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelFilTiCon_YawRate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Filter time constant for yaw rate for YRC stationary accuracy evaluation @Min( 0 ) @Max( 1 ) @Class(C)"
+    },
+    "perfEnvModelOffs_SAC_RPC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "degree",
+      "description": "Stationary offset of upper and lower SAC/RPC boundary @Min( 0 ) @Max( 100 ) @Class(C)"
+    },
+    "perfEnvModelOffs_YRC": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "degree_per_second",
+      "description": "Stationary offset of upper and lower YRC boundary @Min( 0 ) @Max( 100 ) @Class(C)"
+    },
+    "perfEnvEnabled": {
+      "type": "boolean",
+      "description": "Enables calculation of boundary dynamics for YRC and SAC/RPC @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "fadeInFilTiConAbsIncSteerTqDrvr": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "second",
+      "description": "filter time constant for absolutely increasing driver steer torque @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "fadeInFilTiConAbsDecSteerTqDrvr": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "second",
+      "description": "filter time constant for absolutely decreasing driver steer torque @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "fadeOutSignOpLimit": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "description": "Sets behavior of opposite limit during fading: 1 - min=max, 0 - opp. limit zero, -1 - symmetric corridor decrease Unit: none @Min( -1 ) @Max( 1 ) @Class(A)"
+    },
+    "fadeOutFilTiConSteerTqDrvr": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "second",
+      "description": "filter time constant for driver steer torque @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "fadeOutFilTiConSteerTqOffs": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "second",
+      "description": "filter time constant for steer torque offset @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "fadeOutShutDwnGrdtDueToDrvrTqGrdt_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1000,
+        "maximum": 1000
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit: newton metre per second @Axis @Min( -1000 ) @Max( 1000 ) @Class(A)"
+    },
+    "fadeOutShutDwnGrdtDueToDrvrTqGrdt_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit: newton metre per second @Axis @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "fadeOutAyTarDeadZone": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_square_second",
+      "description": "absolute ay threshold for fading out @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcSteerAgOffsMax_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcSteerAgOffsMax_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 2,
+        "unit": "radian"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 2 ) @Class(A)"
+    },
+    "yrcSteerAgRearDeadZone": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4,
+      "unit": "radian",
+      "description": "Rear wheel steering angle dead zone @Min( 0 ) @Max( 4 ) @Class(A)"
+    },
+    "yrcSteerAgTarDifMaxMdl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4,
+      "unit": "radian",
+      "description": "Maximum allowed difference between target steering angle and modelled steering angle @Min( 0 ) @Max( 4 ) @Class(A)"
+    },
+    "yrcSteerAgTarDifMaxInit": {
+      "type": "number",
+      "minimum": -2,
+      "maximum": 2,
+      "unit": "radian",
+      "description": "Maximum difference to feedforward steering angle when initializing on the actual steering angle @Min( -2 ) @Max( 2 ) @Class(A)"
+    },
+    "yrcPropGainSteerAgOffs": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Gain for consideration of the model based steering angle offset Unit: none @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcFilTiConSteerAgForOffs": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Time constant for filtering actual steering angle as base for model based offset compensation @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcYawRateTarDelayCycles": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Number of cycles for delayed target yaw rate for FB portion @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcLgtVMinSteerAgOffs": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "metre_per_second",
+      "description": "Minimum velocity for steering angle offset estimation @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcLgtVMinYawRate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_second",
+      "description": "Minimum velocity for yaw rate based feedforward control, below target curvature is used @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcLgtVMinYawRateHys": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_second",
+      "description": "Longitudinal velocity hysteresis for switching between yaw rate and curvature based feedforward target steering angle calculation @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcFilTiConTqUtilizationFac": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Filter time constant for dynamic factor for torque limit utilization @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcSteerAgTarDifMaxStat": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4,
+      "unit": "radian",
+      "description": "Static maximum allowed difference between target steering angle and actual steering angle @Min( 0 ) @Max( 4 ) @Class(A)"
+    },
+    "yrcSteerAgTarDifMaxDyn_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 4,
+        "unit": "scalar"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 4 ) @Class(A)"
+    },
+    "yrcSteerAgTarDifMaxDyn_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 4,
+        "unit": "radian"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Min( 0 ) @Max( 4 ) @Class(A)"
+    },
+    "yrcSteerAgTarDifMin_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcSteerAgTarDifMin_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 4,
+        "unit": "radian"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Axis @Min( 0 ) @Max( 4 ) @Class(A)"
+    },
+    "yrcSteerAgTarDifMinMaxFac": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Factor applied to diffdeltamax for min/max arbitration Unit: none @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcFilTiConSteerAgForLim": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Time constant for PT1 filtering of the steering angle for working point limitation @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcLgtAMaxGainEstimn": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_square_second",
+      "description": "Maximum absolute value of longitudinal acceleration for yaw rate gain estimation @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcLatAMaxGainEstimn": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_square_second",
+      "description": "Maximum absolute value of lateral acceleration for yaw rate gain estimation @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcLatAMinGainEstimn": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_square_second",
+      "description": "Minimum absolute value of lateral acceleration for yaw rate gain estimation @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcLatJMaxGainEstimn": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximum absolute value of lateral jerk for yaw rate gain estimation @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcLgtVMinGainEstimnWheelBase": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "metre_per_second",
+      "description": "Minimum velocity for yaw rate gain estimation via wheel base @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcLgtVMinGainEstimnChartcV": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "metre_per_second",
+      "description": "Minimum velocity for yaw rate gain estimation via characteristic velocity @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcSteerAgGrdtMaxGainEstimn": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "radian_per_second",
+      "description": "Maximum absolute value of steering angle gradient for yaw rate gain estimation @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcGainEstimnRngWheelBase": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "scalar",
+      "description": "Relative estimation range in percent around nominal wheel base @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcMdlFitWeightActualSteerAngle_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "unit": "newton_metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Axis @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcMdlFitWeightActualSteerAngle_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcMdlFitWeightActualYawTorque": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "scalar",
+      "description": "Factor for weighting actual yaw torque vs target yaw torque as model fit input @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcMdlFitSteerAgDifMax_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcMdlFitSteerAgDifMax_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 4,
+        "unit": "radian"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "@Axis @Min( 0 ) @Max( 4 ) @Class(A)"
+    },
+    "yrcGainEstimnRngFacWheelBase": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 2,
+      "unit": "scalar",
+      "description": "Factor for relative wheel base estimation range between raw value and final value limits @Min( 1 ) @Max( 2 ) @Class(A)"
+    },
+    "yrcGainEstimnRngChartcV": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "scalar",
+      "description": "Relative estimation range in percent around nominal characteristic velocity @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcGainEstimnRngFacChartcV": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 2,
+      "unit": "scalar",
+      "description": "Factor for characteristic velocity estimation range between raw value and final value limits @Min( 1 ) @Max( 2 ) @Class(A)"
+    },
+    "yrcFilTiConLatJ": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "second",
+      "description": "Time constant for filtering lateral jerk @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcFilTiConWheelBase": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "second",
+      "description": "Time constant for filtering estimated effective wheel base @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcFilTiConChartcVSqd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "second",
+      "description": "Time constant for filtering estimated square of characteristic velocity @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcSideSlipStiffnessFac": {
+      "type": "number",
+      "minimum": 1.1,
+      "maximum": 2,
+      "unit": "scalar",
+      "description": "Factor between rear axle and front axle side slip stiffness @Min( 1.1 ) @Max( 2 ) @Class(A)"
+    },
+    "yrcFfGainYawTorque_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcFfGainYawTorque_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 16,
+        "unit": "scalar"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "Unit: none @Axis @Min( 0.1 ) @Max( 16 ) @Class(A)"
+    },
+    "yrcChartcVOffs": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 40,
+      "unit": "metre_per_second",
+      "description": "Motion specific offset for characteristic velocity @Min( -20 ) @Max( 40 ) @Class(A)"
+    },
+    "yrcYawTorqueTarGrdtMax": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200000,
+      "unit": "scalar",
+      "description": "Maximum target yaw torque gradient absolute value @Min( 0 ) @Max( 200000 ) @Class(A)"
+    },
+    "yrcYawTorqueTarGrdtMaxShutDown": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 30000,
+      "unit": "scalar",
+      "description": "Maximum target yaw torque gradient absolute value during shut-down @Min( 0 ) @Max( 30000 ) @Class(A)"
+    },
+    "yrcYawTorqueTarMaxSafety_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "yrcYawTorqueTarMaxSafety_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 15000,
+        "unit": "newton_metre"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 15000 ) @Class(A)"
+    },
+    "yrcArbConsiderSafetyBalance": {
+      "type": "boolean",
+      "description": "Enables considering safety balance between steering and asymmetric brake intervention @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "yrcArbFilTiConLatJInc": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Time constant for filtering target jerk for increasing target yaw rate @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcArbFilTiConLatJDec": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Time constant for filtering target jerk for decreasing target yaw rate @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "vscAdaptInManualDrv": {
+      "type": "boolean",
+      "description": "enable estimator update also in manual driving - works only if steeringAngle_UseYawrateBasedLatA=true @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "vscAdaptThdLatA": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": "metre_per_square_second",
+      "description": "upper absolute lateral acceleration threshold for estimator updates @Min( 0 ) @Max( 20 ) @Class(A)"
+    },
+    "vscAdaptThdLgtV": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 300,
+      "unit": "metre_per_second",
+      "description": "lower vehicle speed threshold for estimator updates @Min( 0 ) @Max( 300 ) @Class(A)"
+    },
+    "vscAdaptThdSteerAgGrdt": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 500,
+      "unit": "radian_per_second",
+      "description": "upper absolute steering angle gradient threshold for estimator updates @Min( 0 ) @Max( 500 ) @Class(A)"
+    },
+    "vscAdaptThdSteerAg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 500,
+      "unit": "radian",
+      "description": "upper absolute steering angle threshold for estimator updates @Min( 0 ) @Max( 500 ) @Class(A)"
+    },
+    "vscAdaptThdSteerTqDrvr": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": "newton_metre",
+      "description": "upper absolute driver steering torque threshold for estimator updates @Min( 0 ) @Max( 20 ) @Class(A)"
+    },
+    "vscCovEntryMax": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "absolute maximum value of entries in covariance matrix Unit: none @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "vscEpsPfArch": {
+      "type": "boolean",
+      "description": "flag indicating whether platform architecture is used in EPS (TBT offset internal torque coordination) @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "vscFilTiConEstimrInp": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "second",
+      "description": "filter time constant for estimator input values (lateral acceleration, torques of driver and function) @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "vscFRackGradient": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50000,
+      "description": "rack force based parameter: gradient Unit: none @Min( 0 ) @Max( 50000 ) @Class(A)"
+    },
+    "vscFRackOffset": {
+      "type": "number",
+      "minimum": -30000,
+      "maximum": 30000,
+      "unit": "newton",
+      "description": "rack force based parameter: offset @Min( -30000 ) @Max( 30000 ) @Class(A)"
+    },
+    "vscGrdtMax": {
+      "type": "number",
+      "minimum": -10000,
+      "maximum": 10000,
+      "description": "maximum value of estimated gradient Unit: no unit @Min( -10000 ) @Max( 10000 ) @Class(A)"
+    },
+    "vscGrdtMin": {
+      "type": "number",
+      "minimum": -10000,
+      "maximum": 10000,
+      "description": "minimum value of estimated gradient Unit: no unit @Min( -10000 ) @Max( 10000 ) @Class(A)"
+    },
+    "vscOffsMax": {
+      "type": "number",
+      "minimum": -10000,
+      "maximum": 10000,
+      "unit": "newton",
+      "description": "maximum value of estimated offset @Min( -10000 ) @Max( 10000 ) @Class(A)"
+    },
+    "vscOffsMin": {
+      "type": "number",
+      "minimum": -10000,
+      "maximum": 10000,
+      "unit": "newton",
+      "description": "minimum value of estimated offset @Min( -10000 ) @Max( 10000 ) @Class(A)"
+    },
+    "vscRLSForgettingFactor": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1,
+      "description": "forgetting factor for RLS estimator Unit: no unit @Min( 0.5 ) @Max( 1 ) @Class(A)"
+    },
+    "vscFilTiConSteerAgGrdtAbs": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "second",
+      "description": "filter time constant for absolute steering angle gradient @Min( 0 ) @Max( 100 ) @Class(A)"
+    },
+    "vscWeighParamVsEstimr_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 128
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 128 ) @Class(A)"
+    },
+    "vscWeighParamVsEstimr_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiCore_EpsPfArch": {
+      "type": "boolean",
+      "description": "flag indicating whether platform architecture is used in EPS (TBT offset internal torque coordination) @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiInputCond_FilTiConLatA": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Filter time constant for lateral acceleration @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiInputCond_FilTiConSteerTqDrvrAbsInc": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "filter time constant for abs. increasing driver steer torque @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "mdiVehState_SignumGrdtLimDepOnRefLineStability_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "unit": "scalar"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Axis @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "mdiVehState_SignumGrdtLimDepOnRefLineStability_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000,
+        "unit": "per_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Axis @Min( 0 ) @Max( 1000 ) @Class(A)"
+    },
+    "ayLimSteerTrqDrvDeadZone": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "newton_metre",
+      "description": "Dead zone for driver steering torque used in Ay limit calculation @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcBiquadGainSteerAgOffs": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Steering angle offset biquad filter gain @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcBiquadA1SteerAgOffs": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Steering angle offset biquad filter a1 @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcBiquadA2SteerAgOffs": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Steering angle offset biquad filter a2 @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcBiquadB1SteerAgOffs": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Steering angle offset biquad filter b1 @Min( -10 ) @Max( 10 ) @Class(A)"
+    },
+    "yrcBiquadB2SteerAgOffs": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "description": "Steering angle offset biquad filter b2 @Min( -10 ) @Max( 10 ) @Class(A)"
+    }
+  }
+}

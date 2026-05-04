@@ -1,0 +1,5 @@
+{
+  "maxLateralAcceleration": 0.4,
+  "maxVelocity": 9.0,
+  "vMaxModificationStrategy": "ramp"
+}

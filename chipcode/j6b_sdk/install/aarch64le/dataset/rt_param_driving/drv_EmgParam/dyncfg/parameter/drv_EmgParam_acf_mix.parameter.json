@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_mix Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_mix",
+  "package": "drv_EmgParam_acf_mix",
+  "required": [
+    "MIXaDeltaMaxOCT",
+    "MIXaDeltaMinOCT",
+    "MIXaDeltaAbsTlrSsrInCommandHyst",
+    "MIXaxvOffsetActivation4aDtUpperLimit",
+    "MIXaxvOffsetEnsured4aDtUpperLimit"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "MIXaDeltaMaxOCT": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "metre_per_square_second",
+      "description": "Maximum Delta between strongest FOC command value and strongest mixed command value to start sending FOC Object Control Type. Use max value in order to always use FOC Object Control Type @Min(0.0) @Max(15.0)"
+    },
+    "MIXaDeltaMinOCT": {
+      "type": "number",
+      "minimum": -16.0,
+      "maximum": 15.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum Delta between strongest FOC command value and strongest mixed command value to use mixed Object Control Type. Use min value in order to always use FOC Object Control Type @Min(-16.0) @Max(15.0)"
+    },
+    "MIXaDeltaAbsTlrSsrInCommandHyst": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_square_second",
+      "description": "Absolute delta to enter the hysteresis: If TLR/SSR is in command and requested axvCvAim is lower than 2nd strongest FOC request minus delta, then identifierFoControlStrategyInCommandTlrSsrDebounced takes value of identifierFoControlStrategyInCommand. @Min(0.0) @Max(3.0)"
+    },
+    "MIXaxvOffsetActivation4aDtUpperLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Command acceleration offset for aDtUpperLimit transition activation. when axvarbitartion < MixAxvCvAim - this value, take current jerk from the module which was winning upper jerk in precycle. Value has to be larger than MIXaxvOffsetEnsured4aDtUpperLimit @Min(0.0) @Max(1.0)"
+    },
+    "MIXaxvOffsetEnsured4aDtUpperLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Command acceleration offset for aDtUpperLimit transition finish. when axvarbitartion > MixAxvCvAim - this value, take current jerk from the current module. Value has to be smaller than MIXaxvOffsetActivation4aDtUpperLimit. @Min(0.0) @Max(1.0)"
+    }
+  }
+}

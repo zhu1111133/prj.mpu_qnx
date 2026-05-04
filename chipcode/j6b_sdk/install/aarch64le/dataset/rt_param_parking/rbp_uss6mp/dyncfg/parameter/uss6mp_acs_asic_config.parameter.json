@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "uss6mp_acs_asic_config",
+  "required": [
+    "ACS_SCON_VT_VALUE",
+    "LS_ACS_MAXNUMOFSCONRESETSBEFOREDEM"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ACS_SCON_VT_VALUE": {
+      "enum": [
+        "ACS_PF_DEFAULT_SCON_VT",
+        "ACS_PF_3V3_SYSTEM_SCON_VT",
+        "ACS_PF_5V0_SYSTEM_SCON_VT"
+      ]
+    },
+    "LS_ACS_MAXNUMOFSCONRESETSBEFOREDEM": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "unit": null
+    }
+  }
+}

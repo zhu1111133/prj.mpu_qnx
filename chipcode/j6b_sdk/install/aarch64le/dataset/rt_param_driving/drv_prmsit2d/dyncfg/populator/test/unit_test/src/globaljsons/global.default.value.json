@@ -1,0 +1,386 @@
+{
+    "$ACTIVE_VARIANT": "default",
+    "$ACTIVE_VARIANT_CONTENTS": {
+        "modules": {
+            "drv_prmsit2d": {
+                "options": "drv_prmsit2d:default"
+            }
+        }
+    },
+    "drv_prmsit2d_AebOcaEval": {
+        "$CLUSTER_OWNER": "drv_prmsit2d",
+        "egoVelocityMetrePerSecondForTimeToEnterCorridorThresholds_AebOcaEval": [
+            4.167,
+            8.33,
+            11.11,
+            13.89,
+            16.67
+        ],
+        "longitudinalDistancesAtInitialDetectionForMinimalDistanceThresholds": [
+            10.0,
+            15.0,
+            20.0,
+            25.0,
+            30.0
+        ],
+        "longitudinalDistancesForOverlapThresholdsWithRoadCorridorVru": [
+            10.0,
+            18.0
+        ],
+        "maxDistToCorridorToBeConsidered": 1.0,
+        "maxObjectCrossingProbability": 0.8,
+        "maximumAbsoluteFrontWheelAngleToConsiderOca": 6.5,
+        "minRequiredLineCounts": 5,
+        "minimalInitialDistancesBetweenObjectAndCorridorForTimeToEnterConsideration": [
+            0.25,
+            0.5,
+            0.75,
+            1.0,
+            1.25
+        ],
+        "minimalInitialDistancesBetweenObjectAndCorridorForTimeToEnterConsiderationForVruWarningBehaviors": [
+            0.25,
+            0.5,
+            0.75,
+            1.0,
+            1.25
+        ],
+        "minimumOverlapThresholdWithEgoLaneCorridorCiuBehaviors": 0.5,
+        "minimumOverlapThresholdWithEgoLaneCorridorCiuOncomingBehaviors": 0.5,
+        "minimumOverlapThresholdWithEgoLaneCorridorEftaBehaviors": 0.25,
+        "minimumOverlapThresholdWithEgoLaneCorridorFctaBehaviors": 0.5,
+        "minimumOverlapThresholdWithEgoLaneCorridorVruBehaviors": 0.25,
+        "minimumOverlapThresholdWithEgoTrackCorridorVruBehaviors": 0.15,
+        "minimumOverlapThresholdsWithRoadCorridorVruBehaviors": [
+            0.15,
+            0.5
+        ],
+        "timeToEnterThresholdsToNotConsiderOcaEgoLaneCorridor": [
+            0.33,
+            0.5,
+            0.7,
+            0.9,
+            1.1
+        ],
+        "timeToEnterThresholdsToNotConsiderOcaEgoLaneCorridorPoweredTwoWheeler": [
+            0.5,
+            0.7,
+            1.1,
+            1.3,
+            1.4
+        ],
+        "timeToEnterThresholdsToNotConsiderOcaRoadCorridor": [
+            0.33,
+            0.5,
+            0.7,
+            0.9,
+            1.1
+        ],
+        "timeToEnterWarningThresholdsToNotConsiderOcaEgoLaneCorridor": [
+            0.33,
+            0.5,
+            0.7,
+            0.9,
+            1.1
+        ],
+        "timeToEnterWarningThresholdsToNotConsiderOcaEgoLaneCorridorPoweredTwoWheeler": [
+            0.5,
+            0.7,
+            1.1,
+            1.3,
+            1.4
+        ]
+    },
+    "drv_prmsit2d_IBEA": {
+        "$CLUSTER_OWNER": "drv_prmsit2d",
+        "egoMotionLaneWidthInUnitsOfVehicleWidthIbea": 1.25,
+        "minEgoVelocityForEgoMotionRadiusUpdateIbea": 0.278
+    },
+    "drv_prmsit2d_SIT2D": {
+        "$CLUSTER_OWNER": "drv_prmsit2d",
+        "aDtminimum": -20.0,
+        "aeb2DCiuNecessityDynamic_stage_1": 0.85,
+        "aeb2DCiuNecessityDynamic_stage_2": 0.95,
+        "aeb2DCiuNecessityThresholdForAbortion": 0.55,
+        "aeb2DCiuNecessity_stage_1": 0.7,
+        "aeb2DCiuNecessity_stage_2": 0.8,
+        "aeb2DEftaNecessity_stage_1": 0.5,
+        "aeb2DEftaNecessity_stage_2": 0.6,
+        "aeb2DEftaNecessity_stage_3": 0.8,
+        "aeb2DFctaNecessity_stage_1": 0.7,
+        "aeb2DFctaNecessity_stage_2": 0.8,
+        "aeb2DVruNecessityDynamic_stage_1": 0.85,
+        "aeb2DVruNecessityDynamic_stage_2": 0.95,
+        "aeb2DVruNecessityThresholdForAbortion": 0.68,
+        "aeb2DVruNecessity_stage_1": 0.7,
+        "aeb2DVruNecessity_stage_2": 0.8,
+        "aebAdjustWarningStgOffsetValueEarly": -0.3,
+        "aebAdjustWarningStgOffsetValueLate": 0.2,
+        "aebAdjustWarningStgOffsetValueNormal": 0.0,
+        "aebCiuOncomingSpecificNecessityStages": [
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8
+        ],
+        "aebCiuOncomingSpecificNecessityStagesDynamic": [
+            0.8,
+            0.8,
+            0.8,
+            0.95,
+            0.95,
+            0.95
+        ],
+        "aebFcwCiuExistenceProbabilityStages": [
+            0.6,
+            0.6
+        ],
+        "brakeLatency": 0.2,
+        "ciuSpecificNecessityCascadeTurnOnEgoVelocityInKph": 80.0,
+        "comfortableEgoYawRateThreshold": 0.2,
+        "comfortableSafetyDistanceTurning": 1.5,
+        "crossingObjComfortableDeceleration": -3.0,
+        "crossingObjComfortableDecelerationForDynamicBraking": -4.0,
+        "crossingObjComfortableDecelerationForTwoWheeler": -1.5,
+        "crossingObjComfortableDecelerationForTwoWheelerDynamicBraking": -3.0,
+        "crossingObjComfortableStopSafetyDistance": 0.3,
+        "crossingObjDecelerationThreshold4DynamicBraking": -1.0,
+        "dxSecureCyclistRelativeVelocity": [
+            1.4,
+            2.8,
+            8.3,
+            16.6
+        ],
+        "dxSecureLateralCyclistDistance": [
+            0.0,
+            0.8,
+            1.2,
+            2.5
+        ],
+        "dxSecureLateralPedestrianDistance": [
+            0.0,
+            2.0,
+            4.0,
+            4.5
+        ],
+        "dxSecureLongitudinalCyclistDistance": [
+            0.8,
+            0.8,
+            1.2,
+            2.5
+        ],
+        "dxSecureLongitudinalPedestrianDistance": [
+            0.0,
+            2.0,
+            4.0,
+            4.5
+        ],
+        "dxSecurePedestrianRelativeVelocity": [
+            1.4,
+            2.8,
+            8.3,
+            16.6
+        ],
+        "dxSecureVehiclesDistance": [
+            0.0,
+            0.3,
+            1.0,
+            1.4
+        ],
+        "dxSecureVehiclesRelativeVelocity": [
+            1.4,
+            2.8,
+            8.3,
+            16.6
+        ],
+        "eba2DCiuNecessityThresholdForAbortion": 0.5,
+        "eba2dAxvThreshold": -3.5,
+        "egoDecelerationValuesForDxSecure": [
+            0.0,
+            1.5,
+            2.5,
+            3.5,
+            4.5
+        ],
+        "egoVelocityInMetresPerSecondForCiuWarningBehaviorsTimeOffsets": [
+            0.0,
+            2.78,
+            5.56,
+            8.33,
+            9.72,
+            11.11,
+            12.5,
+            13.89,
+            15.27,
+            16.67
+        ],
+        "egoVelocityInMetresPerSecondForVruWarning": [
+            2.77,
+            6.94,
+            13.88
+        ],
+        "egoVelocityInMetresPerSecondForVruWarningBehaviorsTimeOffsets": [
+            4.86,
+            5.56,
+            8.33,
+            11.11,
+            13.89,
+            16.67
+        ],
+        "fcw2DCiuNecessityDynamic_stage_1": 0.5,
+        "fcw2DCiuNecessityDynamic_stage_1_highVelocity": 0.25,
+        "fcw2DCiuNecessityDynamic_stage_2": 0.6,
+        "fcw2DCiuNecessityDynamic_stage_2_highVelocity": 0.25,
+        "fcw2DCiuNecessity_stage_1": 0.4,
+        "fcw2DCiuNecessity_stage_1_highVelocity": 0.3,
+        "fcw2DCiuNecessity_stage_2": 0.5,
+        "fcw2DCiuNecessity_stage_2_highVelocity": 0.4,
+        "fcw2DFctaNecessity_stage_1": 0.4,
+        "fcw2DFctaNecessity_stage_2": 0.5,
+        "fcw2DVruNecessityDynamic_stage_1": 0.5,
+        "fcw2DVruNecessityThresholdsDynamic_stage_2": [
+            0.95,
+            0.8,
+            0.6
+        ],
+        "fcw2DVruNecessityThresholds_stage_2": [
+            0.85,
+            0.7,
+            0.5
+        ],
+        "fcw2DVruNecessity_stage_1": 0.4,
+        "frontbumper_overlap_frac_necessary": 0.35,
+        "frontbumper_overlap_frac_necessary_for_cyclist": 0.35,
+        "handOfTrafficThreshold": -32,
+        "isDegradationToReducedFeatureScopeActivated": false,
+        "isMotorcyclistFilterNeeded": false,
+        "isControlledBrakeEnabled": false,
+        "isSideCollisionZoneCalculationForFCTAEnabled": false,
+        "maxAdditionalFrontBumperWidth": 3.5,
+        "maxDecelerationAeb": -8.0,
+        "maxDecelerationBrakeAssist": -10.0,
+        "maxDecelerationPartialBrake": -4.0,
+        "maxEgoVelocityToBeClassifiedAsLowSpeedEgoTurn": 3.8,
+        "maxEgoYawRateToConsiderStraightEgoDriving": 0.23,
+        "maxLatMovingProbabilityForStandingObject": 0.15,
+        "maxLongMovingProbabilityForStandingObject": 0.15,
+        "maxLongitudinalProbabilityForCrossingVru": 0.3,
+        "maxMovLaterallyHistoryForLongitudinalObject": 0.5,
+        "maxOvergroundVelocityForOncomingObjectFCTA": 5.0,
+        "maxOvergroundVelocityForStandingObject": 1.0,
+        "maxTtc2dToBeChecked": 2.0,
+        "maxTtc3dToBeChecked": 10.0,
+        "maxVelocityForInternalObjectTypeToBeClassifiedAsCyclist": 8.33,
+        "maxVelocityForInternalObjectTypeToBeClassifiedAsPedestrian": 2.6,
+        "maxVelocityForObjectToBeClassifiedAsOncomingEFTA": 33.3,
+        "maxVelocityForObjectToBeConsideredForCIUOncomingBehavior": 32.0,
+        "maxVelocityReductionAEB": 16.666,
+        "maxVelocityReductionCIUOncomingAEB": 5.55,
+        "maxVelocityReductionEBA": 22.222,
+        "maxWheelAngleFront": 0.1,
+        "maximumAngleBetweenTargetAndEgoVelocityVectors": 0.5236,
+        "minBrakePressureForFCWLate": 20.0,
+        "minConfidenceToAcceptClassifiedViewEstimation": 0.9,
+        "minLatObjectVelocityToBeConsideredDuringTurn": 0.5,
+        "minLatVelocityToBeTangentialTurningObject": 2.0,
+        "minLateralMovingProbCyclistCrossing": 0.3,
+        "minLateralProbabilityForCrossingVru": 0.9,
+        "minLongitudinalVelocityForObjectToBeClassifiedAsOncomingVRU": -2.0,
+        "minVelocityForObjectToBeClassifiedAsOncomingCIU": 2.5,
+        "minVelocityForObjectToBeClassifiedAsOncomingCyclistEFTA": 2.0,
+        "minVelocityForObjectToBeClassifiedAsOncomingEFTA": 4.16,
+        "minVelocityForObjectToBeClassifiedAsOncomingVRU": 4.17,
+        "minWidthHeightRatioOfCrossingCyclist": 0.9,
+        "minYawRateToBeTurningEgo": 0.1,
+        "minimalVelocityInKphToConsiderVruObjectAsMoving": 3.5,
+        "minimumAbsoluteVelocityOverGroundToCalculateObjectYawAngle": 10.0,
+        "necessityThresholdToActivateTTCConsistencyCheck": 0.3,
+        "numberOfStagesForVruSpecificNecessityCascade": [
+            6.0,
+            6.0,
+            4.0
+        ],
+        "relAccelerationThresholdToUseConstAModel": 0.8,
+        "relativeVelocityInMetresPerSecondForVruSpecificNecessityCascade": [
+            4.167,
+            6.94,
+            9.72
+        ],
+        "safetyDistanceBetweenEgoAndTarget": 0.5,
+        "scalingFactorForDxSecureBasedOnEgoDeceleration": [
+            1.0,
+            0.85,
+            0.5,
+            0.4,
+            0.35
+        ],
+        "signalNoiseRatioThresholdForNormVxCyclists": 6.5,
+        "signalNoiseRatioThresholdForNormVxPedestrians": 3.0,
+        "signalNoiseRatioThresholdForNormVxPoweredTwoWheelers": 3.0,
+        "sit2dRecommendedExecutionTimeThresholdForConfirmingAebReaction": 0.5,
+        "timeOffsetForPreFillExecution": 0.4,
+        "timeOffsetRelativeToFrontbumperTtcForVruFcwExecution": [
+            0.6,
+            1.9,
+            1.9,
+            1.9,
+            1.9,
+            1.9
+        ],
+        "timeOffsetRelativeToTtbForVruBrakeJerkExecution": [
+            0.2,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8
+        ],
+        "timeOffsetToAebInSecondsForCiuBrakeJerkBehavior": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8
+        ],
+        "timeOffsetToAebInSecondsForCiuFcwBehavior": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0,
+            1.25,
+            1.5
+        ],
+        "ttbOffset_EFTA_Time_0": 0.7,
+        "ttbOffset_EFTA_Time_1": 0.6,
+        "ttbOffset_EFTA_Time_2": 0.45,
+        "ttbOffset_EFTA_Time_3": 0.35,
+        "ttbOffset_EFTA_Time_4": 0.35,
+        "ttbOffset_EFTA_Velocity_0": 1.4,
+        "ttbOffset_EFTA_Velocity_1": 2.8,
+        "ttbOffset_EFTA_Velocity_2": 4.2,
+        "ttbOffset_EFTA_Velocity_3": 5.6,
+        "ttbOffset_EFTA_Velocity_4": 8.3,
+        "tteCascadeStagesVruSpecific": [
+            0.35,
+            0.2,
+            0.12
+        ],
+        "tte_cascade_stage_1": 0.4,
+        "tte_cascade_stage_2": 0.2,
+        "velocityThresholdForCiuWarningNecessityStages": 15.28,
+        "vruSpecificNecessityCascadeTurnOffEgoVelocityInKph": 70.0,
+        "yawRateChangeThresholdInRadPerSquareSecToUseConstYawRateChangeModel": 0.075,
+        "yawRateThresholdInRadPerSecToUseConstYawRateModel": 0.03
+    }
+}

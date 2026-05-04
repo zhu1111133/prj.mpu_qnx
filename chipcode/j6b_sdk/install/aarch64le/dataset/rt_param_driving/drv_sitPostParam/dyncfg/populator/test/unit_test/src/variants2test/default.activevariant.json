@@ -1,0 +1,7 @@
+{
+  "modules": {
+    "sit_post": {
+      "options": "drv_sitPostParam:default"
+    }
+  }
+}

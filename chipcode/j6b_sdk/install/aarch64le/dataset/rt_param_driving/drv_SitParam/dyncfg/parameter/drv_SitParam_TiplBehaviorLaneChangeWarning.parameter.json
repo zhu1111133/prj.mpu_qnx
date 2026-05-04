@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SitParam_TiplBehaviorLaneChangeWarning Configuration values",
+  "description": "Configuration values for drv_SitParam_TiplBehaviorLaneChangeWarning",
+  "package": "drv_SitParam_TiplBehaviorLaneChangeWarning",
+  "required": [
+    "vxOvertakingTargetObjectSelector_bsdLcaVxOvertakingTargetObjectSelectorMaxVxvRef",
+    "vxOvertakingTargetObjectSelector_bsdLcaMinVxOvertakingTarget",
+    "vxOvertakingTargetObjectSelector_bsdLcaMinVxOvertakingTargetHysteresis",
+    "warningZone_bsdLcaLxColl",
+    "warningZone_bsdLcaIsoLineCOffset",
+    "warningZone_bsdLcaLyColl",
+    "warningZone_bsdLcaLyNear",
+    "warningZone_bsdLcaInnerVerticalLineSecondaryDyDist",
+    "warningZone_bsdLcaInnerVerticalLineDxStartDist",
+    "warningZone_bsdLcaInnerVerticalLineDxEndDist",
+    "warningZone_bsdLcaInnerVerticalLineTtcLow",
+    "warningZone_bsdLcaInnerVerticalLineTtcHigh",
+    "warningZone_bsdLcaMinWarningDx",
+    "warningZone_bsdLcaTteColl",
+    "warningZone_bsdLcaOffsetUpperHorizontalLineLca",
+    "warningZone_bsdLcaWarningZoneHysteresisUpperHorizontalLine",
+    "warningZone_bsdLcaWarningZoneHysteresisRightVerticalLine",
+    "warningZone_bsdLcaWarningZoneHysteresisDxInnerVerticalLine",
+    "warningZone_bsdLcaWarningZoneHysteresisLowerHorizontalLine",
+    "warningZone_bsdLcaWarningZoneHysteresisLeftVerticalLine",
+    "warningZone_bsdLcaFarRangeDxHysteresis",
+    "warningZone_bsdLcaFarRangeTtcHysteresis",
+    "vxSuppression_minVxSuppressOn",
+    "vxSuppression_minVxSuppressOff",
+    "bPillarDx",
+    "bsdLcaCpillarOffset"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "vxOvertakingTargetObjectSelector_bsdLcaVxOvertakingTargetObjectSelectorMaxVxvRef": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Threshold for the ego velocity below which the object selector shall be active. @Min(0) @Max(10.0)"
+    },
+    "vxOvertakingTargetObjectSelector_bsdLcaMinVxOvertakingTarget": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Threshold on the relative velocity (vx) of the object. @Min(0) @Max(10.0)"
+    },
+    "vxOvertakingTargetObjectSelector_bsdLcaMinVxOvertakingTargetHysteresis": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Hysteresis on the relative velocity (vx) of the object. @Min(0) @Max(10.0)"
+    },
+    "warningZone_bsdLcaLxColl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 12.0,
+      "unit": "metre",
+      "description": "@Class(A) Longitudinal offset of the end of the warning zone behind ego rear bumper. @Min(0) @Max(12.0)"
+    },
+    "warningZone_bsdLcaIsoLineCOffset": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "@Class(A) Longitudinal offset added to Iso Line C: for positive values Iso Line C moves to the front of the subject vehicle, for negative values Iso Line C moves to the rear of the subject vehicle. @Min(0) @Max(5.0)"
+    },
+    "warningZone_bsdLcaLyColl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "@Class(A) Lateral distance of Iso line G to the left of line F. @Min(0) @Max(5.0)"
+    },
+    "warningZone_bsdLcaLyNear": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Lateral distance of Iso line F to the left outermost edge of the subject vehicle. @Min(0) @Max(1.0)"
+    },
+    "warningZone_bsdLcaInnerVerticalLineSecondaryDyDist": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1.5,
+      "unit": "metre",
+      "description": "@Class(A) Lateral distance of the secondary dy position of the inner vertical line with respect to the left outermost edge of the subject vehicle (positive values moves the dy position to the right). @Min(0) @Max(1.5)"
+    },
+    "warningZone_bsdLcaInnerVerticalLineDxStartDist": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Longitudinal distance of the start dx of the secondary dy position of the inner vertical line with respect to the trailing edge of the subject vehicle (positive values move the dx position to the front). @Min(-1.0) @Max(1.0)"
+    },
+    "warningZone_bsdLcaInnerVerticalLineDxEndDist": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Longitudinal distance of the end dx of the secondary dy position of the inner vertical line with respect to the leading edge of the subject vehicle (positive values move the dx position to the front). @Min(-1.0) @Max(1.0)"
+    },
+    "warningZone_bsdLcaInnerVerticalLineTtcLow": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "@Class(A) Lower TTC value: when TTC is lower than or equal to this value, the secondary dy line position is used. @Min(0) @Max(1.0)"
+    },
+    "warningZone_bsdLcaInnerVerticalLineTtcHigh": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 3.5,
+      "unit": "second",
+      "description": "@Class(A) High TTC value: when TTC is higher than or equal to this value, the main dy line position is used. @Min(1) @Max(3.5)"
+    },
+    "warningZone_bsdLcaMinWarningDx": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 0,
+      "unit": "metre",
+      "description": "@Class(A) Farthest warning dx behind ego. @Min(-100.0) @Max(0)"
+    },
+    "warningZone_bsdLcaTteColl": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 3.5,
+      "unit": "second",
+      "description": "@Class(A) Time To Enter until the target vehicle is passing upper horizontal line for LCA. @Min(2.0) @Max(3.5)"
+    },
+    "warningZone_bsdLcaOffsetUpperHorizontalLineLca": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 8.0,
+      "unit": "metre",
+      "description": "@Class(A) Longitudinal offset subtracted from Iso Line N for LCA: line for TTE calculation moves rearwards away from rear bumper. Negative values are not allowed due to ISO restriction. @Min(0) @Max(8.0)"
+    },
+    "warningZone_bsdLcaWarningZoneHysteresisUpperHorizontalLine": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2.0,
+      "unit": "metre",
+      "description": "@Class(A) Hysteresis of the upper horizontal line of the BSD/LCA Warning zone. @Min(0) @Max(2.0)"
+    },
+    "warningZone_bsdLcaWarningZoneHysteresisRightVerticalLine": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 0,
+      "unit": "metre",
+      "description": "@Class(A) Hysteresis of the right vertical line of the BSD/LCA Warning zone. @Min(-2.0) @Max(0)"
+    },
+    "warningZone_bsdLcaWarningZoneHysteresisDxInnerVerticalLine": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "@Class(A) Hysteresis to be added to dx position for start dx and end dx of the secondary dy position of the inner vertical line (hysteresis must always be positive). @Min(0) @Max(1.0)"
+    },
+    "warningZone_bsdLcaWarningZoneHysteresisLowerHorizontalLine": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 0,
+      "unit": "metre",
+      "description": "@Class(A) Hysteresis of the lower horizontal line of the BSD/LCA Warning zone. @Min(-2.0) @Max(0)"
+    },
+    "warningZone_bsdLcaWarningZoneHysteresisLeftVerticalLine": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2.0,
+      "unit": "metre",
+      "description": "@Class(A) Hysteresis of the left vertical line of the BSD/LCA Warning zone. @Min(0) @Max(2.0)"
+    },
+    "warningZone_bsdLcaFarRangeDxHysteresis": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "@Class(A) Hysteresis on dx used for the far range collision danger level calculation for BSD/LCA. @Min(-5.0) @Max(5.0)"
+    },
+    "warningZone_bsdLcaFarRangeTtcHysteresis": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "second",
+      "description": "@Class(A) Hysteresis on Ttc used for the far range collision danger level calculation for BSD/LCA. @Min(0.0) @Max(3.0)"
+    },
+    "vxSuppression_minVxSuppressOn": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Below this relative velocity no warning will be issued on target vehicles that are overtaken. @Min(-10.0) @Max(0)"
+    },
+    "vxSuppression_minVxSuppressOff": {
+      "type": "number",
+      "minimum": -6.0,
+      "maximum": 0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Above this relative velocity a warning will be issued again on target vehicles that are overtaken. @Min(-6.0) @Max(0)"
+    },
+    "bPillarDx": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "@Class(A) Longitudinal position of the ego vehicle B pillar. @Min(0) @Max(5.0)"
+    },
+    "bsdLcaCpillarOffset": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "@Class(A) Longitudinal offset to get C pillar from B pillar. @Min(0) @Max(5.0)"
+    }
+  }
+}

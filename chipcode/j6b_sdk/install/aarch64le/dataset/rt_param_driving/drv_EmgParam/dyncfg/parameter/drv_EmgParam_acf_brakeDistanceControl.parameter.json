@@ -1,0 +1,649 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_brakeDistanceControl Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_brakeDistanceControl",
+  "package": "drv_EmgParam_acf_brakeDistanceControl",
+  "required": [
+    "BDCNoRoll",
+    "BDCSafetyStopEnable",
+    "BDCaDtLowerLimit",
+    "BDCdresXAxis",
+    "BDCvRefYAxis",
+    "BDCaMaxZAxis",
+    "BDCaxvConstForStopMinDeltaForProfileRecalc",
+    "BDCaxvConstForStopMinDeltaForProfileRecalcSO",
+    "BDCaxvConstForStopMinForProfileRecalc",
+    "BDCaxvMinSO",
+    "BDCaxvRoadRollMin",
+    "BDCaxvRoadRollSlope",
+    "BDCaxvRoadSlopeActive",
+    "BDCaxvRoadSlopeInactive",
+    "BDCaMax2stand",
+    "BDCdRollMaxDecToStop",
+    "BDCdStandstillExpansionRoadSlope",
+    "BDCdStandstillExpansionTauMax",
+    "BDCdStandstillRoll",
+    "BDCdStandstillRollNarrowCorridor",
+    "BDCdStandstillTolerance",
+    "BDCfak2Roll",
+    "BDCtRollMin",
+    "BDCaLargeDecRestriction",
+    "BDCtauMaxExpansion",
+    "BDCvDecToStopMax",
+    "BDCvDecToStopMin",
+    "BDCvRollLim",
+    "BDCvRollMin",
+    "vRollMinTLR",
+    "vRollMinSSR",
+    "BDCvRollHiTLR",
+    "BDCvRollHiSSR",
+    "BDCvActRollTLR",
+    "BDCvActRollSSR",
+    "BDCvRollSlope",
+    "BDCvStartStop",
+    "BDCvDecToSoftStop",
+    "BDCdTol2",
+    "BDCaConvlo",
+    "BDCaDtLowerLimitDyn",
+    "BDCaDynProf",
+    "BDCaxvMaxSO",
+    "BDCdMin4ProfileRecalc",
+    "BDCaxvProfileMin",
+    "dStandstillProfAddTLR",
+    "dStandstillProfAddSSR",
+    "BDCdStandstillProfAdd",
+    "BDCdStandstillProfMax",
+    "BDCdStandstillProfMaxTLR",
+    "BDCdStandstillProfMaxSSR",
+    "BDCdStandstillProfMin",
+    "BDCdStop4ConstDecel",
+    "dStandstillTruckExtension",
+    "BDCtauMinExpansion",
+    "BDCtaxvZOpre",
+    "BDCvMaxEarlyProfile",
+    "BDCdStand_axis_x",
+    "BDCdStand_axis_y",
+    "BDCdStandTLR_axis_y",
+    "BDCdStandSSR_axis_y",
+    "BDCvMax",
+    "BDCtInitMax",
+    "BDCfak2RollTol",
+    "BDCtStopMaxTO",
+    "BDCtStopHoldTO",
+    "BDCtStopCheckProfileTLR",
+    "BDCtStopCheckProfileSSR",
+    "BDCtStopMinTO",
+    "BDCf4tStop",
+    "BDCdminStop",
+    "BDCfak2stand",
+    "BDCdTolProfMax",
+    "BDCdOptProf",
+    "BDCdTolProfCrit",
+    "BDCtMinJerkCalc"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "BDCNoRoll": {
+      "type": "boolean",
+      "description": "Main switch to avoid slow rolling."
+    },
+    "BDCSafetyStopEnable": {
+      "type": "boolean",
+      "description": "Main switch for Safety Stop. 1 -> enabled, 0 -> disabled"
+    },
+    "BDCaDtLowerLimit": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": -1.0,
+      "unit": "metre_per_cubic_second",
+      "description": "strongest negative jerk for transition to profile acceleration at BDC. @Min(-5.0) @Max(-1.0)"
+    },
+    "BDCdresXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 2.0,
+        "unit": "metre"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Distance points for minimum offset deceleration map. @Min(-2.0) @Max(2.0) @Axis"
+    },
+    "BDCvRefYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 6.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Velocity points for minimum offset deceleration map. @Min(0.0) @Max(6.0) @Axis"
+    },
+    "BDCaMaxZAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 6.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 9,
+      "maxItems": 9,
+      "description": "map entries of characteristic minimum offset deceleration. @Min(-2.0) @Max(6.0) @Axis"
+    },
+    "BDCaxvConstForStopMinDeltaForProfileRecalc": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Delta value for the absolute constant stopping acceleration. @Min(-0.5) @Max(1.0)"
+    },
+    "BDCaxvConstForStopMinDeltaForProfileRecalcSO": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Delta value for the absolute constant stopping acceleration for SO. @Min(0.0) @Max(1.0)"
+    },
+    "BDCaxvConstForStopMinForProfileRecalc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimal value of the needed absolute constant acceleration to stop in front of the target vehicle. @Min(0.0) @Max(10.0)"
+    },
+    "BDCaxvMinSO": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": -1.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum command acceleration at Profile Extremum of full Standing Object Control @Min(-10.0) @Max(-1.0)"
+    },
+    "BDCaxvRoadRollMin": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 2.0,
+      "unit": "metre_per_square_second",
+      "description": "road slope with minimum rolling speed vRollMin. @Min(-1.0) @Max(2.0)"
+    },
+    "BDCaxvRoadRollSlope": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 2.0,
+      "unit": "metre_per_square_second",
+      "description": "road slope with minimum rolling speed vRollSlope. @Min(-1.0) @Max(2.0)"
+    },
+    "BDCaxvRoadSlopeActive": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": -1.0,
+      "unit": "metre_per_square_second",
+      "description": "road slope with full expansion of standstill distance. This neg. value (falling slope) has to be smaller than BDCaxvRoadSlopeInactive. @Min(-2.0) @Max(-1.0)"
+    },
+    "BDCaxvRoadSlopeInactive": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": -0.5,
+      "unit": "metre_per_square_second",
+      "description": "road slope with no change of standstill distance. This neg. value (falling slope) has to be larger than BDCaxvRoadSlopeActive. @Min(-1.0) @Max(-0.5)"
+    },
+    "BDCaMax2stand": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": -0.1,
+      "unit": "metre_per_square_second",
+      "description": "Minimum deceleration before standstill. @Min(-0.5) @Max(-0.1)"
+    },
+    "BDCdRollMaxDecToStop": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre",
+      "description": "maximum stopping distance with DecToStop command. @Min(0.0) @Max(2.0)"
+    },
+    "BDCdStandstillExpansionRoadSlope": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre",
+      "description": "maximum increase of stopping distance at slopes greater than BDCaxvRoadSlopeActive. @Min(0.0) @Max(3.0) @Class(A)"
+    },
+    "BDCdStandstillExpansionTauMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.3,
+      "unit": "metre",
+      "description": "maximum standstill distance expansion at chosen time gaps greater than BDCtauMaxExpansion. @Min(0.0) @Max(2.3)"
+    },
+    "BDCdStandstillRoll": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 4,
+      "unit": "metre",
+      "description": "Minimum stopping distance. @Min(3) @Max(4)"
+    },
+    "BDCdStandstillRollNarrowCorridor": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 4,
+      "unit": "metre",
+      "description": "Minimum stopping distance for narrow corridor. @Min(1) @Max(4)"
+    },
+    "BDCdStandstillTolerance": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 1.5,
+      "unit": "metre",
+      "description": "positive tolerance of standstill distance. @Min(0.6) @Max(1.5)"
+    },
+    "BDCfak2Roll": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "adjustment factor of rolling phase. higher value will result in a longer rolling phase. setting this value to 0 aims for stopping without rolling phase. @Min(0.0) @Max(1.0)"
+    },
+    "BDCtRollMin": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.6,
+      "unit": "second",
+      "description": "minimum rolling time for activation of rolling phase. @Min(0.8) @Max(1.6)"
+    },
+    "BDCaLargeDecRestriction": {
+      "type": "number",
+      "minimum": -7.0,
+      "maximum": -2.5,
+      "unit": "metre_per_square_second",
+      "description": "Maximum deceleration to allow rolling phase for restrictions. @Min(-7.0) @Max(-2.5)"
+    },
+    "BDCtauMaxExpansion": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 4.0,
+      "unit": "second",
+      "description": "upper reference value of tauGapSet for standstill distance expansion. @Min(3) @Max(4.0)"
+    },
+    "BDCvDecToStopMax": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.6,
+      "unit": "metre_per_second",
+      "description": "maximum activation speed of DecToStop command. @Min(0.4) @Max(1.6)"
+    },
+    "BDCvDecToStopMin": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.4,
+      "unit": "metre_per_second",
+      "description": "minimum activation speed of DecToStop command. @Min(0.1) @Max(1.4)"
+    },
+    "BDCvRollLim": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.5,
+      "unit": "metre_per_second",
+      "description": "minimum rolling speed in NOROLL mode. @Min(0.4) @Max(1.5)"
+    },
+    "BDCvRollMin": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.5,
+      "unit": "metre_per_second",
+      "description": "minimum rolling speed at road slope smaller than BDCaxvRoadRollMin. @Min(0.4) @Max(1.5)"
+    },
+    "vRollMinTLR": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2.0,
+      "unit": "metre_per_second",
+      "description": "minimum TLR rolling speed at road slope smaller than BDCaxvRoadRollMin. Hint: no slope correction if value under BDCvRollSlope. @Min(0.4) @Max(2.0)"
+    },
+    "vRollMinSSR": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2.0,
+      "unit": "metre_per_second",
+      "description": "minimum SSR rolling speed at road slope smaller than BDCaxvRoadRollMin. Hint: no slope correction if value under BDCvRollSlope. @Min(0.4) @Max(2.0)"
+    },
+    "BDCvRollHiTLR": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 4.0,
+      "unit": "metre_per_second",
+      "description": "Maximum rolling velocity during TLR. Compare usage of constant CF_BDCvRollHi_d @Min(0.4) @Max(4.0)"
+    },
+    "BDCvRollHiSSR": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 4.0,
+      "unit": "metre_per_second",
+      "description": "Maximum rolling velocity during SSR. Compare usage of constant CF_BDCvRollHi_d @Min(0.4) @Max(4.0)"
+    },
+    "BDCvActRollTLR": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 3.0,
+      "unit": "metre_per_second",
+      "description": "Maximum activation velocity for the rolling phase during TLR. Compare usage of constant CF_BDCvActRoll_d @Min(0.4) @Max(3.0)"
+    },
+    "BDCvActRollSSR": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 3.0,
+      "unit": "metre_per_second",
+      "description": "Maximum activation velocity for the rolling phase during SSR. Compare usage of constant CF_BDCvActRoll_d @Min(0.4) @Max(3.0)"
+    },
+    "BDCvRollSlope": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.5,
+      "unit": "metre_per_second",
+      "description": "minimum rolling speed at rising road slope greater than BDCaxvRoadRollSlope. @Min(0.5) @Max(1.5)"
+    },
+    "BDCvStartStop": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre_per_second",
+      "description": "maximum speed to set StartStopEnable. @Min(0.0) @Max(2.0)"
+    },
+    "BDCvDecToSoftStop": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "unit": "metre_per_second",
+      "description": "maximum activation speed of DecToStop command in rolling phase. @Min(0.0) @Max(1.5)"
+    },
+    "BDCdTol2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "minimum distance to allow second roll phase. @Min(0.0) @Max(1.0)"
+    },
+    "BDCaConvlo": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.4,
+      "unit": "metre_per_square_second",
+      "description": "Target acceleration of roll controller at low speed. @Min(0.0) @Max(0.4)"
+    },
+    "BDCaDtLowerLimitDyn": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": -1.0,
+      "unit": "metre_per_cubic_second",
+      "description": "strongest negative jerk at BDC with dynamic profile. @Min(-5.0) @Max(-1.0)"
+    },
+    "BDCaDynProf": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second",
+      "description": "Required profile maximum to enable dynamic profile @Min(0.0) @Max(10.0)"
+    },
+    "BDCaxvMaxSO": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": -0.0,
+      "unit": "metre_per_square_second",
+      "description": "Maximum command acceleration at Profile Extremum of full Standing Object Control @Min(-5.0) @Max(-0.0)"
+    },
+    "BDCdMin4ProfileRecalc": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "Minimum distance for the recalculation of the stopping profile. @Min(5.0) @Max(5.0)"
+    },
+    "BDCaxvProfileMin": {
+      "type": "number",
+      "minimum": -5,
+      "maximum": -3.8994,
+      "unit": "metre_per_square_second",
+      "description": "Lower border of the BDC profile command acceleration @Min(-5) @Max(-3.8994)"
+    },
+    "dStandstillProfAddTLR": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "additional profile standstill distance for TLR @Min(0.0) @Max(20.0)"
+    },
+    "dStandstillProfAddSSR": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "additional profile standstill distance FOR SSR @Min(0.0) @Max(20.0)"
+    },
+    "BDCdStandstillProfAdd": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1.5,
+      "unit": "metre",
+      "description": "additional profile standstill distance @Min(0.2) @Max(1.5)"
+    },
+    "BDCdStandstillProfMax": {
+      "type": "number",
+      "minimum": 5.8,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "maximum profile standstill distance. Value has to be larger than BDCdStandstillProfMin @Min(5.8) @Max(10.0)"
+    },
+    "BDCdStandstillProfMaxTLR": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "maximum profile standstill distance for TLR. Independent of BDCdStandstillProfMin @Min(0.0) @Max(20.0)"
+    },
+    "BDCdStandstillProfMaxSSR": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "maximum profile standstill distance for SSR. Independent of BDCdStandstillProfMin @Min(0.0) @Max(20.0)"
+    },
+    "BDCdStandstillProfMin": {
+      "type": "number",
+      "minimum": 2.5,
+      "maximum": 5.8,
+      "unit": "metre",
+      "description": "minimum profile standstill distance. value has to be smaller than BDCdStandstillProfMax @Min(2.5) @Max(5.8)"
+    },
+    "BDCdStop4ConstDecel": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 2.0,
+      "unit": "metre",
+      "description": "Assumption for final distance at stop for the calculation of the constant acceleration needed to stop. @Min(2.0) @Max(2.0)"
+    },
+    "dStandstillTruckExtension": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6.0,
+      "unit": "metre",
+      "description": "Minimum stopping distance extension in case of a preceding truck. @Min(0.0) @Max(6.0)"
+    },
+    "BDCtauMinExpansion": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.2,
+      "unit": "second",
+      "description": "lower reference value of tauGapSet for standstill distance expansion. @Min(0.8) @Max(1.2)"
+    },
+    "BDCtaxvZOpre": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.2,
+      "unit": "second",
+      "description": "prediction time of target object acceleration used in profile calculation @Min(0.2) @Max(0.2)"
+    },
+    "BDCvMaxEarlyProfile": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 5.0,
+      "unit": "metre_per_second",
+      "description": "maximum ego speed with early BDC activation @Min(5.0) @Max(5.0)"
+    },
+    "BDCdStand_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 20,
+        "unit": "metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Lower and upper TO-distance to reduce standstill distance. @Min(0) @Max(20) @Axis @Class(A)"
+    },
+    "BDCdStand_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 20,
+        "unit": "metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Lower and upper reduced standstill distance. @Min(0) @Max(20) @Axis @Class(A)"
+    },
+    "BDCdStandTLR_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 30,
+        "unit": "metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Lower and upper reduced standstill distance for TLR. @Min(0) @Max(30) @Axis @Class(A)"
+    },
+    "BDCdStandSSR_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 30,
+        "unit": "metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Lower and upper reduced standstill distance for SSR. @Min(0) @Max(30) @Axis @Class(A)"
+    },
+    "BDCvMax": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 36,
+      "unit": "metre_per_second",
+      "description": "Maximum speed for BDC activation @Min(0) @Max(36) @Class(A)"
+    },
+    "BDCtInitMax": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": "second",
+      "description": "Maximum pause time for BDC activation @Min(0) @Max(20) @Class(A)"
+    },
+    "BDCfak2RollTol": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "scalar",
+      "description": "Reduced Roll Phase Limit with increased activation tolerance @Min(0) @Max(1) @Class(A)"
+    },
+    "BDCtStopMaxTO": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Maximum TO(target object) stop time for BDC activation @Min(0) @Max(10) @Class(A)"
+    },
+    "BDCtStopHoldTO": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "TO(target object) stopping time for keeping the BDC enable active @Min(0) @Max(10) @Class(A)"
+    },
+    "BDCtStopCheckProfileTLR": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Minimal target object stopping time for profile recalculation during TLR. Comp. usage of constant CF_BDCtStopCheckProfile_d @Min(0) @Max(10) @Class(A)"
+    },
+    "BDCtStopCheckProfileSSR": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Minimal target object stopping time for profile recalculation during SSR. Comp. usage of constant CF_BDCtStopCheckProfile_d @Min(0) @Max(10) @Class(A)"
+    },
+    "BDCtStopMinTO": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3.0,
+      "unit": "second",
+      "description": "Minimale TO-Anhaltezeit fuer BDC-Aktivierung @Min(0.5) @Max(3.0) @Class(A)"
+    },
+    "BDCf4tStop": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 3.0,
+      "unit": "scalar",
+      "description": "Bewertungsfaktor Rest-Anhaltezeit @Min(1.0) @Max(3.0) @Class(A)"
+    },
+    "BDCdminStop": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": -0.5,
+      "unit": "metre",
+      "description": "Minimal-Abstands-Reserve fuer Verzoegerungs-Korrektur @Min(-3.0) @Max(-0.5) @Class(A)"
+    },
+    "BDCfak2stand": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.5,
+      "unit": "scalar",
+      "description": "Amplification of correction gradient m_da, if it is too weak. @Min(1.0) @Max(1.5) @Class(A)"
+    },
+    "BDCdTolProfMax": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "Maximum tolerance distance to correct the BDC-profile. @Min(0.1) @Max(1.0) @Class(A)"
+    },
+    "BDCdOptProf": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 7.0,
+      "unit": "metre",
+      "description": "Optimum profile stopping distance. @Min(2.0) @Max(7.0) @Class(A)"
+    },
+    "BDCdTolProfCrit": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.8,
+      "unit": "metre",
+      "description": "Maximum tolerance distance to correct the BDC-profile. @Min(0.1) @Max(0.8) @Class(A)"
+    },
+    "BDCtMinJerkCalc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.3,
+      "unit": "second",
+      "description": "Time parameter limit for calculating gradient. @Min(0.0) @Max(0.3) @Class(A)"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AccAutoResumePlusConditions Configuration values",
+  "description": "Configuration values for drv_FctParam_AccAutoResumePlusConditions",
+  "package": "drv_FctParam_AccAutoResumePlusConditions",
+  "required": [
+    "enableConditionPlannedTrajectoryFree",
+    "enableConditionDriverAttentionOnRoad",
+    "enableConditionStandstillTimer",
+    "enableConditionDriveOffDelayTimer",
+    "autoResumePlusHmiWarningDelay",
+    "autoResumePlusWarningTimeBeforeDriveOff",
+    "extendedAutoResumeDurationACC",
+    "enableExtendedAutoResumeTimer"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enableConditionPlannedTrajectoryFree": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionPlannedTrajectoryFree 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionDriverAttentionOnRoad": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionDriverAttentionOnRoad 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionStandstillTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionStandstillTimer 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionDriveOffDelayTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionDriveOffDelayTimer 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "autoResumePlusHmiWarningDelay": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_autoResumePlusHmiWarningDelay The parameter defines a duration after which ACC sends an additional HMI warning before drive off"
+    },
+    "autoResumePlusWarningTimeBeforeDriveOff": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_autoResumePlusWarningTimeBeforeDriveOff The parameter defines a time ACC sends a warning before automatic drive off"
+    },
+    "extendedAutoResumeDurationACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_extendedAutoResumeDurationACC Extended duration of autoresumeTimer"
+    },
+    "enableExtendedAutoResumeTimer": {
+      "type": "boolean",
+      "description": "@Class(A) #P_enableExtendedAutoResumeTimer Enable extended automatic drive-off timer"
+    }
+  }
+}

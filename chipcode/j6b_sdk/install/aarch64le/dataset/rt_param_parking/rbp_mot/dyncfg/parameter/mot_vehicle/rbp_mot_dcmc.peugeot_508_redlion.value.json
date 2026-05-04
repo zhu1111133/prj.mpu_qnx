@@ -1,0 +1,32 @@
+{
+  "steeringAngleGradLimitStandstillFront": 0.15,
+  "steeringInStandstillTimeoutLimit": 8000,
+  "biquadCoefficientsInDeltaS": [
+    0.05912,
+    -0.9409,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "biquadCoefficientsInLatDev": [
+    0.08613,
+    -0.9139,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "biquadCoefficientsInStAgFront": [
+    0.05912,
+    -0.9409,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "biquadCoefficientsInOrientDev": [
+    0.08613,
+    -0.9139,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

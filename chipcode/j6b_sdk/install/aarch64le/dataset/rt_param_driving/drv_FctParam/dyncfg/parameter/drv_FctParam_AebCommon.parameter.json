@@ -1,0 +1,618 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AebCommon Configuration values",
+  "description": "Configuration values for drv_FctParam_AebCommon",
+  "package": "drv_FctParam_AebCommon",
+  "required": [
+    "aebHMISwitchBypass",
+    "fcwHMISwitchBypass",
+    "fcwHMISetting",
+    "aebEncodingBypass",
+    "additionalSensorAssociatedRequiredBypass",
+    "paramPositionAcceleratorPedalAboveThd",
+    "paramPositionAcceleratorPedalBelowThd",
+    "paramGradientAcceleratorPedalAboveThd",
+    "paramGradientAcceleratorPedalAboveThdStartPrevention",
+    "paramCurvatureTrajectoryAboveThd",
+    "acceleratorPedalPositionOvertakeActivationThreshold",
+    "acceleratorPedalPositionOvertakeAbortionThreshold",
+    "angleSteeringWheelAboveActivateOvertakeThreshold",
+    "overtakeManeuverProlongationThreshold",
+    "overtakeManeuverTimeoutThreshold",
+    "paramTimeHoldPedalError",
+    "paramPositionAcceleratorPedalDeltaPedalError",
+    "paramYawRateAboveThd",
+    "paramYawRateAboveThdStartPrevention",
+    "paramAccelerationLateralAboveThd",
+    "paramAccelerationLateralAboveThdStartPrevention",
+    "accelerationAvoidanceNotCritical",
+    "gradientSteeringBack",
+    "gradientSteeringWheelAboveThreshold",
+    "timeStandstillProlong",
+    "velocityStandstillMin",
+    "pressureBrakeBelowThreshold",
+    "timeBlockingForwardSafetyFunctions",
+    "probObjectMovingThreshold",
+    "probObjectTotalVehicleThreshold",
+    "probObjectTotalVruThreshold",
+    "paramTimeDynamicSituationProlong",
+    "paramNecessityActivationThdStartPrevention",
+    "paramNecessityAbortionThdStartPrevention",
+    "paramCollisionProbabilityActivationThdStartPrevention",
+    "paramDriverIntentionMatchActivationThdStartPrevention",
+    "paramDriverIntentionMatchAbortionThdStartPrevention",
+    "paramSelfAssessmentActivationThdStartPrevention",
+    "paramSelfAssessmentAbortionThdStartPrevention",
+    "paramTimeTtbBasedTriggerStartPrevention",
+    "paramTimeStandstillBelowThd",
+    "paramTimeStartFromStopAboveThd",
+    "paramAngleWheelFrontMin",
+    "paramRatioAngleWheelFrontTurnCompleted",
+    "paramTimeTtbShiftEarlyDriverMonitoringState",
+    "paramTimeTtbShiftMediumDriverMonitoringState",
+    "paramTimeTtbShiftLateDriverMonitoringState",
+    "paramTimeTtbShiftEarlyRoadConditions",
+    "paramTimeTtbShiftMediumRoadConditions",
+    "paramTimeTtbShiftLateRoadConditions",
+    "paramTimeActivationMinWarnAcoustic",
+    "timeActivationMaxWarnAcoustic",
+    "timeActivationMaxWarnHaptic",
+    "timeActivationMaxPrefill",
+    "paramTimeActivationMaxPedalErrorPartialBrake",
+    "paramTimeActivationMinHbas",
+    "timeActivationMaxHbas",
+    "paramTimeActivationMaxBkh",
+    "timeBlockingWarnAcoustic",
+    "timeBlockingPrePrecedingWarn",
+    "timeBlockingWarnHaptic",
+    "timeBlockingPrefill",
+    "timeBlockingEmergencyBrakeAssist",
+    "timeBlockingFullbrake",
+    "paramTimeBlockingPedalError",
+    "timeConstantFilterGradientDrivePedal",
+    "numberOfMeasuredCyclesCameraMin",
+    "paramProfileWarnHaptic",
+    "paramVelocityEgoAboveThdStartPrevention",
+    "paramVelocityEgoBelowThdStartPrevention",
+    "paramAccelerationLongitudinalAboveThd_x_velocity",
+    "paramAccelerationLongitudinalAboveThd_y_acceleration",
+    "velocityEgoAboveThdEgoLongTgtLongTwoWheeler",
+    "enableEgoLongTgtLongTwoWheeler",
+    "paramConditionBypass",
+    "paramTimeReactionPatternNotExecutedMax",
+    "paramTimeReactionPatternNotExecutedDebounce"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "aebHMISwitchBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: read from vehicle bus"
+    },
+    "fcwHMISwitchBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: read from vehicle bus"
+    },
+    "fcwHMISetting": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Early warning, 1: Medium warning, 2: Late warning, 3: Automated warning"
+    },
+    "aebEncodingBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: read from encoding structure #P_aebEncodingBypass"
+    },
+    "additionalSensorAssociatedRequiredBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: dynamic calculation"
+    },
+    "paramPositionAcceleratorPedalAboveThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "percent",
+      "description": "@Class(A) Upper Threshold for Accelerator Pedal Position Associated codex concern #816396 #P_PositionAcceleratorPedalAboveThd"
+    },
+    "paramPositionAcceleratorPedalBelowThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "percent",
+      "description": "@Class(A) LowerThreshold for Accelerator Pedal Position #P_PositionAcceleratorPedalBelowThd"
+    },
+    "paramGradientAcceleratorPedalAboveThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "percent_per_second",
+      "description": "@Class(A) Upper Threshold for Accelerator Pedal Gradient Associated codex concern #816396 #P_GradientAcceleratorPedalAboveThd"
+    },
+    "paramGradientAcceleratorPedalAboveThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "percent_per_second",
+      "description": "@Class(A) Upper Threshold for Accelerator Pedal Gradient for holding ego vehicle in standstill (Start Prevention) to activate on a crossing or oncoming target Associated codex concern #816396 #P_GradientAcceleratorPedalAboveThdStartPrevention"
+    },
+    "paramCurvatureTrajectoryAboveThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "per_metre",
+      "description": "@Class(A) Upper Threshold for road curvature Associated codex concern #816408 #P_CurvatureTrajectoryAboveThd"
+    },
+    "acceleratorPedalPositionOvertakeActivationThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "percent",
+      "description": "@Class(A) Upper Threshold for gas pedal position to activate an overtake maneuver Associated codex concern #816396 #P_AcceleratorPedalPositionOvertakeActivationThreshold"
+    },
+    "acceleratorPedalPositionOvertakeAbortionThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "percent",
+      "description": "@Class(A) Upper Threshold for gas pedal position to abort an overtake maneuver Associated codex concern #816396 #P_AcceleratorPedalPositionOvertakeAbortionThreshold"
+    },
+    "angleSteeringWheelAboveActivateOvertakeThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree",
+      "description": "@Class(A) Upper Threshold for Steering Wheel Angle Associated codex concern #816396 #P_AngleSteeringWheelAboveActivateOvertakeThreshold"
+    },
+    "overtakeManeuverProlongationThreshold": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Upper Threshold for prolonging the overtake threshold #P_OvertakeManeuverProlongationThreshold"
+    },
+    "overtakeManeuverTimeoutThreshold": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Upper Threshold for aborting the overtake maneuver #P_OvertakeManeuverTimeoutThreshold"
+    },
+    "paramTimeHoldPedalError": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Upper Threshold for pedal error hold time #P_TimeHoldPedalError"
+    },
+    "paramPositionAcceleratorPedalDeltaPedalError": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "percent",
+      "description": "@Class(A) Upper Threshold for pedal error delta position #P_PositionAcceleratorPedalDeltaPedalError"
+    },
+    "paramYawRateAboveThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "radian_per_second",
+      "description": "@Class(A) Upper Threshold for ego yaw rate Associated codex concern #816408 #P_YawRateAboveThd"
+    },
+    "paramYawRateAboveThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "radian_per_second",
+      "description": "@Class(A) Upper Threshold for ego yaw rate for feature StartPrevention Associated codex concern #816408 #P_YawRateAboveThdStartPrevention"
+    },
+    "paramAccelerationLateralAboveThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Upper Threshold for Ego Lateral Acceleration Associated codex concern #816408 #P_AccelerationLateralAboveThd"
+    },
+    "paramAccelerationLateralAboveThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Upper Threshold for Ego Lateral Acceleration for feature StartPrevention Associated codex concern #816408 #P_AccelerationLateralAboveThdStartPrevention"
+    },
+    "accelerationAvoidanceNotCritical": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Max allowed difference between ego longitudinal acceleration and necessary acceleration to avoid collision to not be critical #P_AccelerationAvoidanceNotCritical"
+    },
+    "gradientSteeringBack": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree_per_second",
+      "description": "@Class(A) Threshold for Gradient of Steering Back #P_GradientSteeringBack"
+    },
+    "gradientSteeringWheelAboveThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree_per_second",
+      "description": "@Class(A) Upper Threshold for Steering Wheel Angle Gradient Associated codex concern #816396 #P_GradientSteeringWheelAboveThreshold"
+    },
+    "timeStandstillProlong": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Threshold to prolong vehicle standstill time This time has to be lower than the blocking time between activations on brake ECU #P_TimeStandstillProlong"
+    },
+    "velocityStandstillMin": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Velocity Threshold for ego to be considered standstill. #P_VelocityStandstillMin"
+    },
+    "pressureBrakeBelowThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Lower threshold for Driver Brake Pressure Associated codex concern #816396 The unit used in sw is si_bar_f32_t but this is not available in vfc imports yet. Casting to be done in sw. #P_PressureBrakeBelowThreshold"
+    },
+    "timeBlockingForwardSafetyFunctions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Common Blocking Timer time for all functions. To be used when all functions have a common blocking time. #P_TimeBlockingForwardSafetyFunctions"
+    },
+    "probObjectMovingThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Lower threshold for confirming the object is stationary. #P_ProbObjectMovingThreshold"
+    },
+    "probObjectTotalVehicleThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Minimum total obstacle probability for fourPlusWheelers for function activation"
+    },
+    "probObjectTotalVruThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Minimum total obstacle probability for VRUs for function activation"
+    },
+    "paramTimeDynamicSituationProlong": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 500,
+      "unit": "milli_second",
+      "description": "@Min(0) @Max(500) @Class(A) Threshold to prolong a dynamic driving situation of the ego vehicle for #P_TimeDynamicSituationProlong"
+    },
+    "paramNecessityActivationThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for start prevention function to activate on a crossing or oncoming target #P_NecessityActivationThdStartPrevention"
+    },
+    "paramNecessityAbortionThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for start prevention function to abort on a crossing or oncoming target #P_NecessityAbortionThdStartPrevention"
+    },
+    "paramCollisionProbabilityActivationThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for start prevention function to activate on a crossing or oncoming target #P_CollisionProbabilityActivationThdStartPrevention"
+    },
+    "paramDriverIntentionMatchActivationThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for start prevention function to activate on a crossing or oncoming target #P_DriverIntentionMatchActivationThdStartPrevention"
+    },
+    "paramDriverIntentionMatchAbortionThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for start prevention function to abort on a crossing or oncoming target #P_DriverIntentionMatchAbortionThdStartPrevention"
+    },
+    "paramSelfAssessmentActivationThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for start prevention function to activate on a crossing or oncoming target #P_SelfAssessmentActivationThdStartPrevention"
+    },
+    "paramSelfAssessmentAbortionThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for start prevention function to abort on a crossing or oncoming target #P_SelfAssessmentAbortionThdStartPrevention"
+    },
+    "paramTimeTtbBasedTriggerStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake threshold for start prevention function on a crossing or oncoming target #P_TimeTtbBasedTriggerStartPrevention"
+    },
+    "paramTimeStandstillBelowThd": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time threshold for determination that ego vehicle surely has came to full stop after forward drive has ended #P_TimeStandstillBelowThd"
+    },
+    "paramTimeStartFromStopAboveThd": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time threshold for determination that ego vehicle surely has finished the starting process after starting into forward drive #P_TimeStartFromStopAboveThd"
+    },
+    "paramAngleWheelFrontMin": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "radian",
+      "description": "@Class(A) Threshold for the minimum ego-vehicle's front wheel angle in order for detection of turn #P_WheelAngleFrontMin"
+    },
+    "paramRatioAngleWheelFrontTurnCompleted": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) Threshold for the ratio of the maximum wheel angle during turn compared to current angel in order to detect end of turn. #P_RatioAngleWheelFrontTurnCompleted"
+    },
+    "paramTimeTtbShiftEarlyDriverMonitoringState": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) TTB shift time for acoustic warning functions early setting based on driver monitoring state Note: Positive value means that the activation will be delayed by that amount in case of attentive driver #P_timeTtbShiftEarlyDriverMonitoringState"
+    },
+    "paramTimeTtbShiftMediumDriverMonitoringState": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) TTB shift time for acoustic warning functions medium setting based on driver monitoring state Note: Positive value means that the activation will be delayed by that amount in case of attentive driver #P_timeTtbShiftMediumDriverMonitoringState"
+    },
+    "paramTimeTtbShiftLateDriverMonitoringState": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) TTB shift time for acoustic warning functions late setting based on driver monitoring state Note: Positive value means that the activation will be delayed by that amount in case of attentive driver #P_timeTtbShiftLateDriverMonitoringState"
+    },
+    "paramTimeTtbShiftEarlyRoadConditions": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) TTB shift time for acoustic warning functions early setting based on road friction Note: Positive value means that the activation will be preponed by that amount in case of low friction #P_timeTtbShiftEarlyRoadConditions"
+    },
+    "paramTimeTtbShiftMediumRoadConditions": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) TTB shift time for acoustic warning functions medium setting based on road friction Note: Positive value means that the activation will be preponed by that amount in case of low friction #P_timeTtbShiftMediumRoadConditions"
+    },
+    "paramTimeTtbShiftLateRoadConditions": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) TTB shift time for acoustic warning functions late setting based on road friction Note: Positive value means that the activation will be preponed by that amount in case of low friction #P_timeTtbShiftLateRoadConditions"
+    },
+    "paramTimeActivationMinWarnAcoustic": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum activation time for a any warning acoustic function. #P_TimeActivationMinWarnAcoustic"
+    },
+    "timeActivationMaxWarnAcoustic": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum activation time for acoustic warning functions. #P_TimeActivationMaxWarnAcoustic"
+    },
+    "timeActivationMaxWarnHaptic": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum activation time for haptic warning functions. #P_TimeActivationMaxWarnHaptic"
+    },
+    "timeActivationMaxPrefill": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum activation time for a prefill functions. #P_TimeActivationMaxPrefill"
+    },
+    "paramTimeActivationMaxPedalErrorPartialBrake": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum activation time for a pedal error partial brake function. #P_TimeActivationMaxPedalErrorPartialBrake"
+    },
+    "paramTimeActivationMinHbas": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum activation time for any Hbas functions. #P_TimeActivationMinHbas"
+    },
+    "timeActivationMaxHbas": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum activation time for Hbas functions. #P_TimeActivationMaxHbas"
+    },
+    "paramTimeActivationMaxBkh": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum activation time for a Brake Keep Holding functions. #P_TimeActivationMaxBkh"
+    },
+    "timeBlockingWarnAcoustic": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Blocking Timer time for Acoustic Warning Functions #P_TimeBlockingWarnAcoustic"
+    },
+    "timeBlockingPrePrecedingWarn": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Blocking Timer time for Pre-Preceding Warning Functions #P_TimeBlockingPrePrecedingWarn"
+    },
+    "timeBlockingWarnHaptic": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Blocking Timer time for Haptic Warning Functions #P_TimeBlockingWarnHaptic"
+    },
+    "timeBlockingPrefill": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Blocking Timer time for Prefill functions #P_TimeBlockingPrefill"
+    },
+    "timeBlockingEmergencyBrakeAssist": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Blocking Timer time for EBA Functions #P_TimeBlockingEba"
+    },
+    "timeBlockingFullbrake": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Blocking Timer time for Braking functions #P_TimeBlockingAeb"
+    },
+    "paramTimeBlockingPedalError": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Blocking Timer time for PedalError functions #P_TimeBlockingPedalError"
+    },
+    "timeConstantFilterGradientDrivePedal": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Filter rate for PT1 filtering of drive pedal gradient #P_TimeConstantFilterGradientDrivePedal"
+    },
+    "numberOfMeasuredCyclesCameraMin": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 255,
+      "description": "@Class(A) Minimum number of cycles that an object has to be measured by camera to be relevant for activation #P_NumberOfMeasuredCyclesCameraMin @Min(1) @Max(255)"
+    },
+    "paramProfileWarnHaptic": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "description": "@Class(A) Profile for brake jerk request - 1 low - 2 medium - 3 strong #P_ProfileWarnHaptic @Min(1) @Max(3)"
+    },
+    "paramVelocityEgoAboveThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for holding ego vehicle in standstill (Start Prevention) to activate on a crossing or oncoming target Associated codex concern #816408 #P_VelocityEgoAboveThdStartPrevention"
+    },
+    "paramVelocityEgoBelowThdStartPrevention": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for holding ego vehicle in standstill (Start Prevention) to activate on a crossing or oncoming target Associated codex concern #816408 #P_VelocityEgoBelowThdStartPrevention"
+    },
+    "paramAccelerationLongitudinalAboveThd_x_velocity": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Axis x: vEgo in m/s @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "paramAccelerationLongitudinalAboveThd_y_acceleration": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -5.0,
+        "maximum": 0.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Axis y: aEgo in m/s^2 @Min(-5.0) @Max(0.0) @Class(A)"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongTwoWheeler": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Maximum EgoVelocity to react on TwoWheeler Objects #P_VelocityEgoAboveThdEgoLongTgtLongTwoWheeler @Min(0.0) @Max(100.0)"
+    },
+    "enableEgoLongTgtLongTwoWheeler": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_EnableEgoLongTgtLongTwoWheeler 0: disable reaction on TwoWheeler , 1: Enable reaction on TwoWheeler"
+    },
+    "paramConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated #P_ConditionBypass"
+    },
+    "paramTimeReactionPatternNotExecutedMax": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Max time for which AEB-Braking is requested without Reaction Pattern feedback. #P_TimeReactionPatternNotExecutedMax"
+    },
+    "paramTimeReactionPatternNotExecutedDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) time threshold for debouncing AEB-Braking is requested without Reaction Pattern feedback. #P_TimeReactionPatternNotExecutedDebounce"
+    }
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_setSpeedControl Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_setSpeedControl",
+  "package": "drv_EmgParam_acf_setSpeedControl",
+  "required": [
+    "SSCResumeDelayEnable",
+    "SSCSuspendDelayEnable",
+    "SSCADeltaAbsAxvCvLowerBandMin",
+    "SSCADeltaAbsAxvCvUpperBandMin",
+    "SSCADtLowerLimitAxvCvComfortDeceleration",
+    "SSCADtLowerLimitAxvCvResumeDelay",
+    "SSCADtLowerLimitAxvCvSuspendDelay",
+    "SSCADtLowerLimitUpperLimit",
+    "SSCADtReleaseFreezed",
+    "SSCADtReleaseFreezedMax",
+    "SSCaDtReleaseFreezedVSetOffset",
+    "SSCaDtReleaseFreezedMinVSetOffset",
+    "SSCADtUpperLimitLowerLimit",
+    "SSCaLowBandUpLimComfortAccel",
+    "SSCaUpBandLowLimComfortDecel",
+    "SSCaUpperLimitAxvCv",
+    "SSCaxvcvAimDecelReleaseRampEnd",
+    "SSCaxvcvAimAccelReleaseRampEnd",
+    "SSCaxvComfortDecelAllowed",
+    "SSCfak2UWAxvCvBandMaxAbsValue",
+    "SSCfak2UWAxvCvBandMinAbsValue",
+    "SSCvADtUpperLimit",
+    "SSCaxvCvArbitratedNegativ",
+    "SSCtAdtaxvArbitratedNegativ",
+    "SSCaxvCvArbitratedPositive",
+    "SSCtAdtaxvArbitratedPositive",
+    "SSCtauPosVDiffVSetOffset",
+    "aDtReleaseFreezedDsetOffset",
+    "aDtReleaseFreezedMinDsetOffset",
+    "tauPosVDiffDsetOffset",
+    "SLJMinCrit",
+    "SLJMinOffset",
+    "SLVOffsetCrit",
+    "SLJMinVxRefAxis",
+    "SLJMinJMinAxis",
+    "SLJMaxVxRefAxis",
+    "SLJMaxJMaxAxis",
+    "SLaxTarLimMin"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "SSCResumeDelayEnable": {
+      "type": "boolean",
+      "description": "Function switch for resume delay activation in SSC"
+    },
+    "SSCSuspendDelayEnable": {
+      "type": "boolean",
+      "description": "Function switch for suspend delay activation in SSC"
+    },
+    "SSCADeltaAbsAxvCvLowerBandMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum absolute value the lower border of the comfort band has to lie below the command acceleration in default situations. @Min(0.0) @Max(1.0)"
+    },
+    "SSCADeltaAbsAxvCvUpperBandMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum value the upper border of the comfort band has to lie above the command acceleration in default situations. @Min(0.0) @Max(1.0)"
+    },
+    "SSCADtLowerLimitAxvCvComfortDeceleration": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximal negative jerk limitation in comfort deceleration case @Min(-5.0) @Max(0.0)"
+    },
+    "SSCADtLowerLimitAxvCvResumeDelay": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximal negative jerk limitation in resume delay case @Min(-5.0) @Max(0.0)"
+    },
+    "SSCADtLowerLimitAxvCvSuspendDelay": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximal negative jerk limitation in suspend delay case @Min(-5.0) @Max(0.0)"
+    },
+    "SSCADtLowerLimitUpperLimit": {
+      "type": "number",
+      "minimum": -6.0,
+      "maximum": -0.1,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimal negative jerk limitation. @Min(-6.0) @Max(-0.1)"
+    },
+    "SSCADtReleaseFreezed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1,
+      "unit": "metre_per_cubic_second",
+      "description": "Release gradient of freezed acceleration @Min(0.0) @Max(1)"
+    },
+    "SSCADtReleaseFreezedMax": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximal Release gradient of freezed acceleration @Min(0.05) @Max(1)"
+    },
+    "SSCaDtReleaseFreezedVSetOffset": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Release gradient of freezed acceleration for vSetOffset control @Min(-1) @Max(0.0)"
+    },
+    "SSCaDtReleaseFreezedMinVSetOffset": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": -0.05,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximal Release gradient of freezed acceleration for vSetOffset control @Min(-1) @Max(-0.05)"
+    },
+    "SSCADtUpperLimitLowerLimit": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 6.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimal positive jerk limitation. @Min(0.1) @Max(6.0)"
+    },
+    "SSCaLowBandUpLimComfortAccel": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 3.0,
+      "unit": "metre_per_square_second",
+      "description": "Maximum allowed value for lower acceleration comfort band in case of comfortable acceleration active. @Min(0.1) @Max(3.0)"
+    },
+    "SSCaUpBandLowLimComfortDecel": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": -0.1,
+      "unit": "metre_per_square_second",
+      "description": "Minimum allowed value for upper acceleration comfort band in case of resume delay, suspend delay or comfortable acceleration active. @Min(-3.0) @Max(-0.1)"
+    },
+    "SSCaUpperLimitAxvCv": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3.0,
+      "unit": "metre_per_square_second",
+      "description": "Upper limit of ssc command acceleration. @Min(0.5) @Max(3.0)"
+    },
+    "SSCaxvcvAimDecelReleaseRampEnd": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": -0.1,
+      "unit": "metre_per_square_second",
+      "description": "Aim of acceleration at end of ramp up for freezed acceleration @Min(-0.5) @Max(-0.1)"
+    },
+    "SSCaxvcvAimAccelReleaseRampEnd": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.5,
+      "unit": "metre_per_square_second",
+      "description": "Aim of acceleration at end of ramp down for freezed acceleration @Min(0.1) @Max(0.5)"
+    },
+    "SSCaxvComfortDecelAllowed": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "unit": "metre_per_square_second",
+      "description": "The comfort deceleration's jerk limit will only be used if the arbitrated value is lower than this value. @Min(-1) @Max(1)"
+    },
+    "SSCfak2UWAxvCvBandMaxAbsValue": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.5,
+      "unit": "scalar",
+      "description": "The value of the Comfort band border with the higher absolute value will be this parameter times the SSC command acceleration. @Min(1.0) @Max(1.5)"
+    },
+    "SSCfak2UWAxvCvBandMinAbsValue": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "The value of the Comfort band border with the lower absolute value will be this parameter times the SSC command acceleration. @Min(0.1) @Max(1.0)"
+    },
+    "SSCvADtUpperLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 70.0,
+      "unit": "metre_per_second",
+      "description": "The reduced upper jerk limit is only active if the velocity of the ACC vehicle lies below this value. @Min(0.0) @Max(70.0)"
+    },
+    "SSCaxvCvArbitratedNegativ": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "If AxvCvArbitrated is lower than this value, the SSCtAdtaxvArbitratedNegativ will be used. @Min(-1.0) @Max(0.0)"
+    },
+    "SSCtAdtaxvArbitratedNegativ": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "Time constant for negative jerk controller for SSC when axvCvArbitrated values are lower than SSCaxvCvArbitratedNegativ. @Min(0.1) @Max(2.0)"
+    },
+    "SSCaxvCvArbitratedPositive": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "If AxvCvArbitrated is higher than this value, the SSCtAdtaxvArbitratedPositive will be used. @Min(0.0) @Max(1.0)"
+    },
+    "SSCtAdtaxvArbitratedPositive": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "Time constant for negative jerk controller for SSC when axvCvArbitrated values are higher than SSCaxvCvArbitratedPositive. @Min(0.1) @Max(2.0)"
+    },
+    "SSCtauPosVDiffVSetOffset": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 8.0,
+      "unit": "second",
+      "description": "control time constant for vSet + vSetOffset > vDis and vSetOffset > 0. @Min(2.0) @Max(8.0)"
+    },
+    "aDtReleaseFreezedDsetOffset": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Release gradient of freezed acceleration for dSetOffset control @Min(-1) @Max(0.0)"
+    },
+    "aDtReleaseFreezedMinDsetOffset": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": -0.05,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximal Release gradient of freezed acceleration for dSetOffset control @Min(-1) @Max(-0.05)"
+    },
+    "tauPosVDiffDsetOffset": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 8.0,
+      "unit": "second",
+      "description": "control time constant for vSet + dSetOffset > vDis and dSetOffset > 0. @Min(2.0) @Max(8.0)"
+    },
+    "SLJMinCrit": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 2.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Speed limiter jMinCrit @Min(-2.0) @Max(2.0)"
+    },
+    "SLJMinOffset": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 2.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Speed limiter jMinOffset @Min(-2.0) @Max(2.0)"
+    },
+    "SLVOffsetCrit": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 2.0,
+      "unit": "metre_per_second",
+      "description": "Speed limiter vOffsetCrit @Min(-2.0) @Max(2.0)"
+    },
+    "SLJMinVxRefAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 60.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "jMin for speed limiter - velocity axis @Min(0.0) @Max(60.0) @Axis"
+    },
+    "SLJMinJMinAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -30.0,
+        "maximum": 0.0,
+        "unit": "metre_per_cubic_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "jMin for speed limiter - jMin axis @Min(-30.0) @Max(0.0) @Axis"
+    },
+    "SLJMaxVxRefAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 60.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "jMax for speed limiter - velocity axis @Min(0.0) @Max(60.0) @Axis"
+    },
+    "SLJMaxJMaxAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_cubic_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "jMax for speed limiter - jMax axis @Min(0.0) @Max(100.0) @Axis"
+    },
+    "SLaxTarLimMin": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Lower limit of speed limiter command acceleration. @Min(-5.0) @Max(0.0)"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "ussMaximumDrivenDistDiffAmplitudeModel": 0.2,
+  "ussTangentSideModel": 0.7002075382097098,
+  "ussAmplitudeModelDistanceBinsFront": [
+    0.0,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2
+  ],
+  "ussAmplitudeModelDistanceBinsRear": [
+    0.0,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2
+  ],
+  "ussAmplitudeModelCriticalAmplitudesFront": [
+    40.0,
+    60.0,
+    72.0,
+    82.0,
+    84.0,
+    84.0
+  ],
+  "ussAmplitudeModelCriticalAmplitudesRear": [
+    40.0,
+    60.0,
+    72.0,
+    82.0,
+    84.0,
+    84.0
+  ],
+  "ussAmplitudeModelBlurring": 0.05,
+  "ussAmplitudeModelCriticalHeight": 0.5
+}

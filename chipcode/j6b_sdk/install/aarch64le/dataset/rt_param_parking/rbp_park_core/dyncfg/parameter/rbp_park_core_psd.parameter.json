@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_park_core_psd",
+  "required": [
+    "enableVirtualSlotSearch",
+    "lengthVirtualSlotBigWidth",
+    "lengthVirtualSlotSmallWidth",
+    "depthQuadrilateralBigWidth",
+    "depthQuadrilateralSmallWidth",
+    "enableParkingspaceCandidateSearch",
+    "enableEarlyDetection",
+    "enableBackwardsDriveParkingspaceCandidateSearch",
+    "enableValidConstellationCheck",
+    "enableMoeObjectBasedEdgeOrientation",
+    "enableStrictObjectBasedFilteringWithVpsdInput",
+    "enableUsingMoeVdetOrientation",
+    "lengthForEnhancingIntersectingRois",
+    "offsetFromRoadDelimeterToPose",
+    "offsetFromRoadDelimeterToStraightOutPose",
+    "offsetEgoPoseToRoadDelimeter",
+    "distanceInStreetDirectionFromStartToPose",
+    "distanceFromEgoToStreetWithoutCsi",
+    "distanceInStreetDirectionToPoseParallelPoc",
+    "distanceFromEgoToPoseDiagonalBackOut",
+    "distanceFromEgoToPoseDiagonalFrontOut",
+    "validityStatusFilteringMaturationTime",
+    "validityStatusFilteringDematurationTime",
+    "enableFreeSpacePreFilteringByDelimiterObjects ",
+    "minDelimitingObjectLengthForValidSpaceSlot",
+    "validDelimitingTypesForObjectBasedParkingSpaces",
+    "parkPositionAdjustmentLongitudinalOffset",
+    "parkPositionAdjustmentLateralOffset"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enableEarlyDetection": {
+      "description": "Enable early detection for the parking space search. Early detection means that the parking space search will begin ahead of the vehicle.",
+      "type": "boolean"
+    },
+    "enableParkingspaceCandidateSearch": {
+      "description": "Enables the parking space candidate search for object-based parking spaces based on the NFM MOE map",
+      "type": "boolean"
+    },
+    "enableVirtualSlotSearch": {
+      "description": "Enables the search for virtual parking slots",
+      "type": "boolean"
+    },
+    "lengthVirtualSlotBigWidth": {
+      "description": "Length of a virtual slot classified as big width",
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 12.0,
+      "unit": "metre"
+    },
+    "lengthVirtualSlotSmallWidth": {
+      "description": "Length of a virtual slot classified as small width",
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 4.0,
+      "unit": "metre"
+    },
+    "depthQuadrilateralBigWidth": {
+      "description": "Depth of a big width slot",
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "depthQuadrilateralSmallWidth": {
+      "description": "Depth of a small width slot",
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "enableBackwardsDriveParkingspaceCandidateSearch": {
+      "description": "Enables the parking space candidate search for object-based parking spaces based on the NFM MOE map when the vehicle is driving backwards",
+      "type": "boolean"
+    },
+    "enableValidConstellationCheck": {
+      "description": "Enables the constellation check for the parking space validator",
+      "type": "boolean"
+    },
+    "enableMoeObjectBasedEdgeOrientation": {
+      "description": "Enables the orientation of the parking space edges based on MOE objects for parking space searcher",
+      "type": "boolean"
+    },
+    "enableStrictObjectBasedFilteringWithVpsdInput": {
+      "description": "Pure object based parking spaces will be filtered out, if they are next to a v-psd parking space. Parameter setting false expects the PS being next to two different v-psd PS and with the setting true one single neighboring v-psd space will be sufficient to filter this object based PS.",
+      "type": "boolean"
+    },
+    "enableUsingMoeVdetOrientation": {
+      "description": "Enables the usage of orientation information provided by MOE objects, that is at the moment only derived of video detected objects (VDet) to influence the parking space detection component PCS and the calculation of parking space orientations and quadrilateral edge orientations in this component.",
+      "type": "boolean"
+    },
+    "lengthForEnhancingIntersectingRois": {
+      "description": "Length for enhancing intersecting ROIs in meters. Leave at 0 if not intended",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "offsetFromRoadDelimeterToPose": {
+      "description": "Offset from road delimiter to the final pose into the street",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "offsetFromRoadDelimeterToStraightOutPose": {
+      "description": "Offset from road delimiter to the final straight out pose into the street",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "offsetEgoPoseToRoadDelimeter": {
+      "description": "Offset from ego pose to road delimiter",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "distanceInStreetDirectionFromStartToPose": {
+      "description": "Distance in street direction of final pose from starting position of the ego vehicle",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "distanceFromEgoToStreetWithoutCsi": {
+      "description": "Alternative distance to street if no CSI Street is available",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "distanceInStreetDirectionToPoseParallelPoc": {
+      "description": "Distance in street direction of final pose from starting position of the ego vehicle for parallel POC",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "distanceFromEgoToPoseDiagonalBackOut": {
+      "description": "Distance to final pose from starting position of the ego vehicle for diagonal back out POC.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "distanceFromEgoToPoseDiagonalFrontOut": {
+      "description": "Distance to final pose from starting position of the ego vehicle for diagonal front out POC",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "validityStatusFilteringMaturationTime": {
+      "description": "Maturation time for validity status filtering in milliseconds. This parameter defines the minimum duration (in ms) that a detected validity status candidate must remain valid before it is considered a valid status on the output interface.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "unit": "millisecond"
+    },
+    "validityStatusFilteringDematurationTime": {
+      "description": "Dematuration time for validity status filtering in milliseconds. This parameter defines the minimum duration (in ms) that a previously confirmed validity status candidate must remain invalid before it is removed from the list of valid status.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "unit": "millisecond"
+    },
+    "enableFreeSpacePreFilteringByDelimiterObjects ": {
+      "description": "Enables free space filtering for the parking space candidate search by doing basic checks on the parking space limiting objects. At the moment, only the parameter minDelimitingObjectLengthForValidSpaceSlot is used",
+      "type": "boolean"
+    },
+    "minDelimitingObjectLengthForValidSpaceSlot": {
+      "description": "Minimum street-side facing MOE object edge length for a limiting object such that a parking space candidate is still considered to be valid. Independent of ps type.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "validDelimitingTypesForObjectBasedParkingSpaces": {
+      "description": "Valid semantic delimiting object types. If objects are listed, both limiting object (except for virtual) need to be of this types. Empty means not semantic filtering will be used. Remark: DEPENDENT parameter. If no semantics are available (pre-check in PSD), the list will be cleared.",
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 5,
+      "items": {
+        "enum": [
+          "all",
+          "car",
+          "pillar",
+          "wall",
+          "curb"
+        ]
+      }
+    },
+    "parkPositionAdjustmentLongitudinalOffset": {
+      "description": "Longitudinal offset applied for determining the parking space quad around current ego position during park position adjustment ",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre"
+    },
+    "parkPositionAdjustmentLateralOffset": {
+      "description": "Lateral offset applied for determining the parking space quad around current ego position during park position adjustment ",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre"
+    }
+  }
+}

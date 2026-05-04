@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_ussper_sbd_calib",
+  "required": [
+    "clutterCalibOffset_sens_01",
+    "clutterCalibOffset_sens_02",
+    "clutterCalibOffset_sens_03",
+    "clutterCalibOffset_sens_04",
+    "clutterCalibOffset_sens_05",
+    "clutterCalibOffset_sens_06",
+    "clutterCalibOffset_sens_07",
+    "clutterCalibOffset_sens_08",
+    "clutterCalibOffset_sens_09",
+    "clutterCalibOffset_sens_10",
+    "clutterCalibOffset_sens_11",
+    "clutterCalibOffset_sens_12",
+    "clutterCalibOffset_sens_13",
+    "clutterCalibOffset_sens_14"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "clutterCalibOffset_sens_01": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_02": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_03": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_04": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_05": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_06": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_07": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_08": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_09": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_10": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_11": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_12": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_13": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    },
+    "clutterCalibOffset_sens_14": {
+      "type": "integer",
+      "minimum": -11,
+      "maximum": 10,
+      "unit": null
+    }
+  }
+}

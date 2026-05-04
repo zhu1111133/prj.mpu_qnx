@@ -1,0 +1,22 @@
+{
+  "max_deviation_scal_roll_in_degree": 5.0,
+  "max_deviation_scal_pitch_in_degree": 5.0,
+  "max_deviation_scal_yaw_in_degree": 5.0,
+  "max_deviation_scal_tz_in_meter": 0.5,
+  "max_deviation_iocal_roll_in_degree": 5.0,
+  "max_deviation_iocal_pitch_in_degree": 5.0,
+  "max_deviation_iocal_yaw_in_degree": 5.0,
+  "max_deviation_iocal_tz_in_meter": 0.5,
+  "max_deviation_pocal_roll_in_degree": 5.0,
+  "max_deviation_pocal_pitch_in_degree": 5.0,
+  "max_deviation_pocal_yaw_in_degree": 5.0,
+  "max_deviation_pocal_tz_in_meter": 0.5,
+  "max_deviation_ocal_roll_in_degree": 5.0,
+  "max_deviation_ocal_pitch_in_degree": 5.0,
+  "max_deviation_ocal_yaw_in_degree": 5.0,
+  "max_deviation_ocal_tz_in_meter": 0.5,
+  "max_deviation_fdd_roll_in_degree": 0.0,
+  "max_deviation_fdd_pitch_in_degree": 0.0,
+  "max_deviation_fdd_yaw_in_degree": 0.0,
+  "max_deviation_fdd_tz_in_meter": 0.0
+}

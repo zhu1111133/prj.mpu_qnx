@@ -1,0 +1,8 @@
+{
+  "minEgoVelocityThresholdForWarningActivation": 20.0,
+  "maxTTBForAcuteWarning": 0.9,
+  "maxTTBForPreWarning": 1.49,
+  "minBrakePressureForEgoVehicleBraking": 7.3,
+  "holdTime": 2000,
+  "debounceTime": 20000
+}

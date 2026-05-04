@@ -1,0 +1,4 @@
+{
+  "intervalWarnDistLimit": 0.9,
+  "continuousWarnDistLimit": 0.3
+}

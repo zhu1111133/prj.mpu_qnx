@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AesCommon Configuration values",
+  "description": "Configuration values for drv_FctParam_AesCommon",
+  "package": "drv_FctParam_AesCommon",
+  "required": [
+    "torqueSteeringWheelRelevantDriverCountersteering",
+    "torqueSteeringWheelOverrideDriverCountersteering",
+    "torqueSteeringWheelRelevantDriverOversteering",
+    "torqueSteeringWheelOverrideDriverOversteering",
+    "timeDebounceDriverCountersteering",
+    "paramTimeHandsOffDetectionDebounce",
+    "timeOverrideDriverCountersteering_x_torque",
+    "timeOverrideDriverCountersteering_y_time",
+    "timeDebounceDriverOversteering",
+    "timeOverrideDriverOversteering_x_torque",
+    "timeOverrideDriverOversteering_y_time",
+    "velocityEgoDriverEvading_x_velocity",
+    "gradientSteeringWheelDeltaDriverEvading_y_gradientAngle",
+    "gradientSteeringWheelDriverEvading_y_gradientAngle",
+    "angleSteeringWheelDriverEvading_y_angle",
+    "paramCollisionProbabilityFullBrakeCollisionAvoiding",
+    "paramVelocityObjectLongitudinalFullBrakeCollisionAvoiding",
+    "paramVelocityRelativeLongitudinalFullBrakeCollisionAvoiding",
+    "paramEvasionTrajectoryInfeasibleThd",
+    "timeActivationMaxEvasiveSteeringSupport",
+    "timeActivationMaxAutomaticEvasiveSteering",
+    "timeBlockingEvasiveSteeringSupport",
+    "timeBlockingAutomaticEvasiveSteering",
+    "timeDriverBrakingSignificantly",
+    "paramYawRateAboveThdEvade",
+    "paramCurvatureTrajectoryAboveThdEvade",
+    "paramAccelerationLateralAboveThdEvade",
+    "driverBrakingRequestAboveThd",
+    "paramDisplacementLateralAboveThdUnreliableEnv",
+    "paramDisplacementLateralBelowThd"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "torqueSteeringWheelRelevantDriverCountersteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "newton_metre",
+      "description": "@Class(A) Threshold for a steering to be recognized for countersteering. Associated codex concern #816396 #P_TorqueSteeringWheelRelevantDriverCountersteering"
+    },
+    "torqueSteeringWheelOverrideDriverCountersteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "newton_metre",
+      "description": "@Class(A) threshold for steering torque being considered as countersteering override. Associated codex concern #816396 #P_TorqueSteeringWheelOverrideDriverCountersteering"
+    },
+    "torqueSteeringWheelRelevantDriverOversteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "newton_metre",
+      "description": "@Class(A) Threshold for a steering to be recognized for oversteering. Associated codex concern #816396 #P_TorqueSteeringWheelRelevantDriverOversteering"
+    },
+    "torqueSteeringWheelOverrideDriverOversteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "newton_metre",
+      "description": "@Class(A) threshold for steering torque being considered as oversteering override. Associated codex concern #816396 #P_TorqueSteeringWheelOverrideDriverOversteering"
+    },
+    "timeDebounceDriverCountersteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) time threshold for debouncing steering torque countersteering Associated codex concern #816396 #P_TimeDebounceDriverCountersteering"
+    },
+    "paramTimeHandsOffDetectionDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Debouncing threshold to switch from hands-on to hands-off #P_TimeHandsOffDetectionDebounce"
+    },
+    "timeOverrideDriverCountersteering_x_torque": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "newton_metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) @Axis Curve axis-x: torqueSteeringWheelDriver in vfc_si_newton_metre_f32_t driver steering torque thresholds"
+    },
+    "timeOverrideDriverCountersteering_y_time": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) @Axis Curve axis-y: timeOverrideDriverCountersteering in vfc_si_second_f32_t time thresholds for overriding steering torque countersteering Associated codex concern #816396"
+    },
+    "timeDebounceDriverOversteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) time threshold for debouncing steering torque oversteering Associated codex concern #816396 #P_TimeDebounceDriverOversteering"
+    },
+    "timeOverrideDriverOversteering_x_torque": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "newton_metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) @Axis Curve axis-x: torqueSteeringWheelDriver in vfc_si_newton_metre_f32_t driver steering torque thresholds"
+    },
+    "timeOverrideDriverOversteering_y_time": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) @Axis Curve axis-y: timeOverrideDriverOversteering in vfc_si_second_f32_t time thresholds for overriding steering torque oversteering Associated codex concern #816396"
+    },
+    "velocityEgoDriverEvading_x_velocity": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis x: vEgo in m/s @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "gradientSteeringWheelDeltaDriverEvading_y_gradientAngle": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 750.0,
+        "unit": "degree_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min(0.0) @Max(750.0) @Class(A)"
+    },
+    "gradientSteeringWheelDriverEvading_y_gradientAngle": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 720.0,
+        "unit": "degree_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min(0.0) @Max(720.0) @Class(A)"
+    },
+    "angleSteeringWheelDriverEvading_y_angle": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 20.0,
+        "unit": "degree"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min(0.0) @Max(20.0) @Class(A)"
+    },
+    "paramCollisionProbabilityFullBrakeCollisionAvoiding": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability threshold below which FullBrake is considered sufficiently collision avoiding #P_CollisionProbabilityFullBrakeCollisionAvoiding"
+    },
+    "paramVelocityObjectLongitudinalFullBrakeCollisionAvoiding": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Object velocity threshold above which FullBrake is considered sufficiently collision avoiding, based on when an object is oncoming plus buffer #P_VelocityObjectLongitudinalFullBrakeCollisionAvoiding"
+    },
+    "paramVelocityRelativeLongitudinalFullBrakeCollisionAvoiding": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Relative velocity threshold above which FullBrake is considered sufficiently collision avoiding, based on velocity reduction limit for FullBrakes plus buffer #P_VelocityRelativeLongitudinalFullBrakeCollisionAvoiding"
+    },
+    "paramEvasionTrajectoryInfeasibleThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Threshold for indicating if target path of evasive function is feasible or not #P_EvasionTrajectoryInfeasibleThd"
+    },
+    "timeActivationMaxEvasiveSteeringSupport": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum activation time for an ess function. #P_TimeActivationMaxEvasiveSteeringSupport"
+    },
+    "timeActivationMaxAutomaticEvasiveSteering": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum activation time for an aes function. #P_TimeActivationMaxAutomaticEvasiveSteering"
+    },
+    "timeBlockingEvasiveSteeringSupport": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Blocking Timer time caused by ess functions #P_TimeBlockingEvasiveSteeringSupport"
+    },
+    "timeBlockingAutomaticEvasiveSteering": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Blocking Timer time caused by aes functions #P_TimeBlockingAutomaticEvasiveSteering"
+    },
+    "timeDriverBrakingSignificantly": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce Timer time for Driver Braking Significantly Condition Associated codex concern #816396 #P_TimeDriverBrakingSignificantly"
+    },
+    "paramYawRateAboveThdEvade": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "radian_per_second",
+      "description": "@Class(A) Upper Threshold for ego yaw rate for evasive functions #P_YawRateAboveThdEvade"
+    },
+    "paramCurvatureTrajectoryAboveThdEvade": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "per_metre",
+      "description": "@Class(A) Upper Threshold for road curvature for evasive functions #P_CurvatureTrajectoryAboveThdEvade"
+    },
+    "paramAccelerationLateralAboveThdEvade": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Upper Threshold for Ego Lateral Acceleration for evasive functions #P_AccelerationLateralAboveThdEvade"
+    },
+    "driverBrakingRequestAboveThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Upper threshold for Driver Braking Significantly Braking Pressure The unit used in sw is si_bar_f32_t but this is not available in vfc imports yet. Casting to be done in sw. Associated codex concern #816396 #P_DriverBrakingRequestAboveThd"
+    },
+    "paramDisplacementLateralAboveThdUnreliableEnv": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Upper threshold for distance of lateral displacement to activate on a longitudinal or oncoming target in unreliable environment conditions #P_DisplacementLateralAboveThdUnreliableEnv"
+    },
+    "paramDisplacementLateralBelowThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Lower threshold for distance of lateral displacement for an evasive function to activate on a longitudinal or oncoming target #P_DisplacementLateralBelowThd"
+    }
+  }
+}

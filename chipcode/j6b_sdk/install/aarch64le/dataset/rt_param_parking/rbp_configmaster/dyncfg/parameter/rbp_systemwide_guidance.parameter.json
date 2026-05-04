@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for general guidance parameters (relevant in multiple subsystems)",
+  "package": "rbp_systemwide_guidance",
+  "required": [
+    "minMoveLength",
+    "minVelocity",
+    "maxVelocityForwardApa",
+    "maxVelocityBackwardApa",
+    "maxVelocityGuidanceActivationForward",
+    "maxVelocityGuidanceActivationBackward",
+    "maxVelocityApaGuidanceActivation",
+    "maxVelocityVpaGuidanceActivation",
+    "maxVelocityGuidanceHandoverToDriver"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "minMoveLength": {
+      "description": "Minimum length of a single move.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "minVelocity": {
+      "description": "Minimum longitudinal velocity during guidance.",
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxVelocityForwardApa": {
+      "description": "Maximum longitudinal velocity during APA guidance in forward direction. This considers function specific limitations.",
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxVelocityBackwardApa": {
+      "description": "Maximum longitudinal velocity during APA guidance in backward direction. This considers function specific limitations.",
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxVelocityGuidanceActivationForward": {
+      "description": "Maximum velocity at which guidance can be activated, while the vehicle is moving forward. This considers general limitations like actuator limitations (allowed velocity for initial actuator activation) and eventual UX aspects (velocity up to which it feels comfortable to activate the guidance in forward direction). Hence this is applicable for all guidance functions with seamless activation.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxVelocityGuidanceActivationBackward": {
+      "description": "Maximum velocity at which guidance can be activated, while the vehicle is moving backward. This considers general limitations like actuator limitations (allowed velocity for initial actuator activation) and eventual UX aspects (velocity up to which it feels comfortable to activate the guidance in backward direction). Hence this is applicable for all guidance functions with seamless activation.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxVelocityApaGuidanceActivation": {
+      "description": "Maximum velocity at which APA guidance can be activated, while the vehicle is moving. This considers function specific limitations, e.g. from path planner, for planning of paths during vehicle moving.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxVelocityVpaGuidanceActivation": {
+      "description": "Maximum velocity at which VPA guidance can be activated, while the vehicle is moving. This considers function specific limitations, e.g. from path planner.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxVelocityGuidanceHandoverToDriver": {
+      "description": "Maximum velocity at which the driver can seamlessly take over from guidance. This parameter is function independant.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    }
+  }
+}

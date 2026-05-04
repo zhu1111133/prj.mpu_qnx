@@ -1,0 +1,18 @@
+{
+  "dzmin_Lower_Impedance1": 0.0,
+  "dzmin_Lower_Impedance2": -30.0,
+  "dzmin_Lower_Temp1": -30.0,
+  "dzmin_Lower_Temp2": 30.0,
+  "dzmin_Upper_Impedance1": 62.0,
+  "dzmin_Upper_Impedance2": 25.0,
+  "dzmin_Upper_Temp1": -10.0,
+  "dzmin_Upper_Temp2": 30.0,
+  "dfmin_Lower_Frequency1": -12.5013,
+  "dfmin_Lower_Frequency2": -0.60267,
+  "dfmin_Lower_Temp1": 0.0,
+  "dfmin_Lower_Temp2": 95.0,
+  "dfmin_Upper_Frequency1": 11.49867,
+  "dfmin_Upper_Frequency2": 16.5013,
+  "dfmin_Upper_Temp1": 0.0,
+  "dfmin_Upper_Temp2": 1.0
+}

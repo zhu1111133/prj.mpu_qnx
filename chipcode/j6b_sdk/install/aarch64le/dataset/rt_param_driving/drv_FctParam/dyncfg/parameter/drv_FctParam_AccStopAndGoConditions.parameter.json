@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AccStopAndGoConditions Configuration values",
+  "description": "Configuration values for drv_FctParam_AccStopAndGoConditions",
+  "package": "drv_FctParam_AccStopAndGoConditions",
+  "required": [
+    "enableConditionAutoResumeTimer",
+    "enableConditionDriveOffConfirmed",
+    "enableConditionDriveOffAutomatic",
+    "enableConditionNoTargetInCloseDistance",
+    "enableConditionTargetObjectLossInClose",
+    "enableConditionVehicleSpeedDriveOff",
+    "enableConditionTimeInDriveOff",
+    "enableConditionStandstill",
+    "enableConditionStandStillTimeInDriveOff",
+    "enableConditionVehicleWasMovingAfterDriveOff",
+    "enableConditionVehicleWasNOTMovingAfterDriveOff",
+    "enableConditionBrakePedalNotPressedAndStandstill",
+    "enableConditionAutoResumeTimerElapsed",
+    "standStillTimeInDriveOff",
+    "autoResumeDurationACC",
+    "timeStandstillDeactivationACC",
+    "driveOffVehicleSpeedLimitAcc",
+    "vehicleSpeedThresholdBackwardsDrivingActivationACC",
+    "vMaxRollBack",
+    "maxDistanceToTargetObjectForAutoResume"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enableConditionAutoResumeTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionAutoResumeTimer 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionDriveOffConfirmed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionDriveOffConfirmed 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionDriveOffAutomatic": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionDriveOffAutomatic 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionNoTargetInCloseDistance": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionNoTargetInCloseDistance 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionTargetObjectLossInClose": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionTargetObjectLossInClose 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionVehicleSpeedDriveOff": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionVehicleSpeedDriveOff 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionTimeInDriveOff": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionTimeInDriveOff 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionStandstill": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionStandstill 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionStandStillTimeInDriveOff": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionStandStillTimeInDriveOff 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionVehicleWasMovingAfterDriveOff": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionVehicleWasMovingAfterDriveOff 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionVehicleWasNOTMovingAfterDriveOff": {
+      "type": "boolean",
+      "description": "@Class(A) #P_enableConditionVehicleWasNOTMovingAfterDriveOff Enable Parameter"
+    },
+    "enableConditionBrakePedalNotPressedAndStandstill": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_BrakePedalNotPressedAndStandstill 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "enableConditionAutoResumeTimerElapsed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionAutoResumeTimerElapsed 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "standStillTimeInDriveOff": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_standstillTimeInDriveOff time of standstill in drive off"
+    },
+    "autoResumeDurationACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_autoResumeDurationACC The parameter defines a duration ACC can auto resume after reaching standstill."
+    },
+    "timeStandstillDeactivationACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeStandstillDeactivationACC Maximum duration of automatic drive-off"
+    },
+    "driveOffVehicleSpeedLimitAcc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_driveOffVehicleSpeedLimitAcc Maximum allowed speed during dive-off procedure"
+    },
+    "vehicleSpeedThresholdBackwardsDrivingActivationACC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_displaySpeedLowerThresholdCcDeactivationACC #P_vehicleSpeedThresholdBackwardsDrivingActivationACC Maximum velocity (km/h) in reverse, where ACC can be still activated. Note: The velocity is measured as absolute value and cannot be negative."
+    },
+    "vMaxRollBack": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_vMaxRollBack Defines the minimum threshold for vehicle velocity to be considered as rollback scenario. This value ensures controlled movement when the vehicle unintentionally rolls backward, typically on an incline or during low-speed maneuvers"
+    },
+    "maxDistanceToTargetObjectForAutoResume": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_maxDistanceToTargetObjectForAutoResume Maximum distance to target object in order to consider the target object as close to ego vehicle"
+    }
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AlcLane Configuration values",
+  "description": "Configuration values for drv_FctParam_AlcLane",
+  "package": "drv_FctParam_AlcLane",
+  "required": [
+    "minimumActivationWaitTimeUneceR79",
+    "minimumActivationWaitTimeNonUneceR79",
+    "maximumActivationWaitTimeNonUneceR79",
+    "lcmStartMinDebounceTimeNonUneceR79",
+    "lcmStartMaxDebounceTime1StepHmi",
+    "lcmStartMaxDebounceTime2StepHmi",
+    "lcmStartMaxDebounceTimeNonUneceR79",
+    "lcmTimingTolerance",
+    "lcmDurationTimeMax",
+    "lcmLaneBoundaryReferenceTime",
+    "lineMarkingLengthLookAheadTimeNearSideActivationAlc",
+    "lineMarkingLengthLookAheadTimeFarSideActivationAlc",
+    "lineMarkingLengthLookAheadTimeNearSideDeactivationAlc",
+    "lineMarkingLengthLookAheadTimeFarSideDeactivationAlc",
+    "debounceLineNearSideActivateAlc",
+    "debounceLineFarSideActivateAlc",
+    "debounceLineNearSideDeactivateAlc",
+    "debounceLineFarSideDeactivateAlc",
+    "SM_alcFcp_OriginLaneRadiusActivationDebounceTimeVideo",
+    "SM_alcFcp_TargetLaneRadiusActivationDebounceTimeVideo",
+    "SM_alcFcp_TargetLaneRadiusDeactivationDebounceTimeVideo",
+    "SM_alcFcp_OriginLaneRadiusDeactivationDebounceTimeVideo",
+    "FIP_ALC_laneRadiusLookAheadTime",
+    "SM_alcFcp_parameter_LaneRadiusActivationThresholdInputvxvRefAct",
+    "SM_alcFcp_parameter_LaneRadiusActivationThresholdInputRadiusAct",
+    "SM_alcFcp_parameter_LaneRadiusDeactivationThresholdInputvxvRefDeact",
+    "SM_alcFcp_parameter_LaneRadiusDeactivationThresholdInputRadiusDeact",
+    "vehPosHalfOpenSpaceRatio",
+    "bypassConditionLaneParallelDetectAlc",
+    "bypassDriverNotHoldingSteeringWheel",
+    "DriverHoldingSteeringWheelActivationDebounceTime",
+    "DriverHoldingSteeringWheelSuppressionDebounceTime",
+    "bypassSecondConfirmation",
+    "bypassSensorBlindnessCond",
+    "bypassFailureDetectedCond",
+    "steeringOverrideStrongTorqueThreshold",
+    "steeringOverrideWeakTorqueThreshold",
+    "DriverSecondConfirmationSteeringThreshold",
+    "driverSteerControlOverrideDebounceTime",
+    "DriverSecondConfirmationSteeringDebounceTime",
+    "OriginLaneWidthActivationDebounceTime",
+    "TargetLaneWidthActivationDebounceTime",
+    "OriginLaneWidthDeactivationDebounceTime",
+    "TargetLaneWidthDeactivationDebounceTime",
+    "MinimumOriginLaneWidthThreshold",
+    "MaximumOriginLaneWidthThreshold",
+    "MinimumTargetLaneWidthThreshold",
+    "MaximumTargetLaneWidthThreshold",
+    "bypassRoadTypePermittedCond",
+    "bypassvehPositionToLaneBoundary",
+    "bypassEgoStableInTargetLane",
+    "vehicleLateralPositionLowerThreshold",
+    "vehicleLateralPositionUpperThreshold",
+    "vehicleLateralPositionStartDebounce",
+    "vehicleLateralPositionEndDebounce",
+    "vehicleLateralPositionConditionBypass",
+    "bypassVehicleInLaneCenter",
+    "egoVehiclePositionStartDebounce",
+    "egoVehiclePositionEndDebounce",
+    "egoCenterToLaneCenterUpperLimit",
+    "egoCenterToLaneCenterLowerLimit",
+    "enableAdaptiveWaitTime",
+    "bypassConditionExecutionRecommendationInvalid",
+    "bypassTrafficRuleConformity",
+    "trafficRuleThreshold",
+    "bypassBehaviorSolutionDurationInvalid",
+    "behaviorSolutionInvalidDuration",
+    "egoLaneAssignmentJumpThreshold",
+    "laneChangeAssumedLateralAcceleration",
+    "lcmStartTargetTimeUneceR79",
+    "stableEgoLateralVelocityThreshold",
+    "stableEgoLateralVelocityDebounceTime",
+    "egoCenteredDebounce",
+    "egoCenteredThreshold"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "minimumActivationWaitTimeUneceR79": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change minimum activation wait time, from UNECE R79. During this time no lateral movement towards the intended lane shall start"
+    },
+    "minimumActivationWaitTimeNonUneceR79": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change minimum activation wait time, for Non-UNECE R79 compliant variants. During this time no lateral movement towards the intended lane shall start"
+    },
+    "maximumActivationWaitTimeNonUneceR79": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change maximum activation wait time for Non-UNECE R79 compliant variants (lateral movement initiated automatically)"
+    },
+    "lcmStartMinDebounceTimeNonUneceR79": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change Manoeuvre start minimum debounce duration for Non UneceR79"
+    },
+    "lcmStartMaxDebounceTime1StepHmi": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change Manoeuvre start maximum debounce duration for 1 Step HMI"
+    },
+    "lcmStartMaxDebounceTime2StepHmi": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change Manoeuvre start maximum debounce duration for 2 Step HMI"
+    },
+    "lcmStartMaxDebounceTimeNonUneceR79": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change Manoeuvre start maximum debounce duration for Non UneceR79"
+    },
+    "lcmTimingTolerance": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Tolerance for lcm timing."
+    },
+    "lcmDurationTimeMax": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change Manoeuvre duration time maximum"
+    },
+    "lcmLaneBoundaryReferenceTime": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Lane Change Manoeuvre based on lateral velocity threshold time to calculate threshold distance"
+    },
+    "lineMarkingLengthLookAheadTimeNearSideActivationAlc": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Minimum look-ahead distance (near side line marking) to enable a lane change."
+    },
+    "lineMarkingLengthLookAheadTimeFarSideActivationAlc": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Minimum look-ahead distance (far side line marking) to enable a lane change."
+    },
+    "lineMarkingLengthLookAheadTimeNearSideDeactivationAlc": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Maximum look-ahead distance (near side line marking) to disable a lane change."
+    },
+    "lineMarkingLengthLookAheadTimeFarSideDeactivationAlc": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Maximum look-ahead distance (far side line marking) to disable a lane change."
+    },
+    "debounceLineNearSideActivateAlc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Near side line detection debounce duration for ALC activation"
+    },
+    "debounceLineFarSideActivateAlc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Far side line detection debounce duration for ALC activation"
+    },
+    "debounceLineNearSideDeactivateAlc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Near side line detection debounce duration for ALC de-activation"
+    },
+    "debounceLineFarSideDeactivateAlc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Far side line detection debounce duration for ALC de-activation"
+    },
+    "SM_alcFcp_OriginLaneRadiusActivationDebounceTimeVideo": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for origin lane radius activation condition for Video solution"
+    },
+    "SM_alcFcp_TargetLaneRadiusActivationDebounceTimeVideo": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for target lane radius activation condition for Video solution"
+    },
+    "SM_alcFcp_TargetLaneRadiusDeactivationDebounceTimeVideo": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for target lane radius deactivation condition for Video solution"
+    },
+    "SM_alcFcp_OriginLaneRadiusDeactivationDebounceTimeVideo": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for origin lane radius deactivation condition for Video solution"
+    },
+    "FIP_ALC_laneRadiusLookAheadTime": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Lane Radius Look Ahead Time for ALC (Automatic Lane Change)"
+    },
+    "SM_alcFcp_parameter_LaneRadiusActivationThresholdInputvxvRefAct": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "kilometre_per_hour"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Class(A) input to calculate lane radius activation threshold"
+    },
+    "SM_alcFcp_parameter_LaneRadiusActivationThresholdInputRadiusAct": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Class(A) output radius calculated based on ego vehicle speed"
+    },
+    "SM_alcFcp_parameter_LaneRadiusDeactivationThresholdInputvxvRefDeact": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "kilometre_per_hour"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Class(A) input to calculate lane radius deactivation threshold"
+    },
+    "SM_alcFcp_parameter_LaneRadiusDeactivationThresholdInputRadiusDeact": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Class(A) output radius calculated based on ego vehicle speed"
+    },
+    "vehPosHalfOpenSpaceRatio": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) ratio to decide wheather vehicle position is within range for a lane"
+    },
+    "bypassConditionLaneParallelDetectAlc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for LaneParallelDetectAlc"
+    },
+    "bypassDriverNotHoldingSteeringWheel": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for DriverHoldingSteeringWheel"
+    },
+    "DriverHoldingSteeringWheelActivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Activation Debounce time for driver is holding steering wheel unit=milli sec"
+    },
+    "DriverHoldingSteeringWheelSuppressionDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Deactivation Debounce time for driver is holding steering wheel unit=milli sec"
+    },
+    "bypassSecondConfirmation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for secondConfirmation Switch for ALC Driver second confirmation condition: 0: Condition not fulfilled, 1: Condition fulfilled, 255: Condition dynamically set"
+    },
+    "bypassSensorBlindnessCond": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for sensorBlindnessDetected bypass parameter for sensor blindness detected condition: 0: Condition not fulfilled, 1: Condition fulfilled, 255: Condition dynamically set"
+    },
+    "bypassFailureDetectedCond": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for failureDetected bypass parameter for failure detected condition: 0: Condition not fulfilled, 1: Condition fulfilled, 255: Condition dynamically set"
+    },
+    "steeringOverrideStrongTorqueThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "newton_metre",
+      "description": "@Class(A) Driver Override Steering Control Threshold for ALC unit=Nm"
+    },
+    "steeringOverrideWeakTorqueThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "newton_metre",
+      "description": "@Class(A) Driver Override Steering Control Threshold for ALC unit=Nm"
+    },
+    "DriverSecondConfirmationSteeringThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver Second Confirmation Steering Threshold for ALC unit=Nm"
+    },
+    "driverSteerControlOverrideDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Driver Override Steering Control Debounce time for ALC unit=milli sec"
+    },
+    "DriverSecondConfirmationSteeringDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Driver second confirmation via steering debounce time for ALC unit=milli sec"
+    },
+    "OriginLaneWidthActivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for origin lane width activation condition unit=milli sec"
+    },
+    "TargetLaneWidthActivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for Target lane width activation condition unit=milli sec"
+    },
+    "OriginLaneWidthDeactivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for origin lane width deactivation condition unit=milli sec"
+    },
+    "TargetLaneWidthDeactivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "@Class(A) Debounce time for Target lane width deactivation condition unit=milli sec"
+    },
+    "MinimumOriginLaneWidthThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Threshold for minimum origin lane width for ALC unit=m"
+    },
+    "MaximumOriginLaneWidthThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Threshold for maximum origin lane width for ALC unit=m"
+    },
+    "MinimumTargetLaneWidthThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Threshold for minimum target lane width for ALC unit=m"
+    },
+    "MaximumTargetLaneWidthThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Threshold for maximum target lane width for ALC unit=m"
+    },
+    "bypassRoadTypePermittedCond": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for RoadTypePermission Condition Switch for ALC Road Type Permitted Condition: 0: Condition not fulfilled, 1: Condition fulfilled, 255: Condition dynamically set"
+    },
+    "bypassvehPositionToLaneBoundary": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypassvehPositionToLaneBoundary"
+    },
+    "bypassEgoStableInTargetLane": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypassEgoStableInTargetLane"
+    },
+    "vehicleLateralPositionLowerThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Lower threshold of lateral distance in meter w.r.t. lane boundary. Negative value: Vehicle position is outside the lane. Positive value: Vehicle position is inside the lane."
+    },
+    "vehicleLateralPositionUpperThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Upper threshold of lateral distance in meter w.r.t. lane boundary. Negative value: Vehicle position is outside the lane. Positive value: Vehicle position is inside the lane."
+    },
+    "vehicleLateralPositionStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Start debounce for lower lateral vehicle position"
+    },
+    "vehicleLateralPositionEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Start debounce for upper lateral vehicle position"
+    },
+    "vehicleLateralPositionConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of vehicle lateral position out of range condition for alc 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "bypassVehicleInLaneCenter": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for Vehicle Center To LaneCenter 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "egoVehiclePositionStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Ego Vehicle in lane center start Debounce"
+    },
+    "egoVehiclePositionEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Ego Vehicle in lane center End Debounce"
+    },
+    "egoCenterToLaneCenterUpperLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Ego center To Lane center Upper threshold"
+    },
+    "egoCenterToLaneCenterLowerLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Ego center To Lane center Lower threshold"
+    },
+    "enableAdaptiveWaitTime": {
+      "type": "boolean",
+      "description": "@Class(A) parameter for enabling AdaptiveWaitTime. 0: false, 1: true"
+    },
+    "bypassConditionExecutionRecommendationInvalid": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for execution Recommendation 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "bypassTrafficRuleConformity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for Traffic Rule Conformity 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "trafficRuleThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Traffic Rule Conformity Threshold for ALC"
+    },
+    "bypassBehaviorSolutionDurationInvalid": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass parameter for Behavior Solution Duration valid for ALC 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "behaviorSolutionInvalidDuration": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Behavior Solution Duration Invalid for ALC"
+    },
+    "egoLaneAssignmentJumpThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lateral distance threshold to detect when the lane model jumps"
+    },
+    "laneChangeAssumedLateralAcceleration": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Assumed lateral acceleration toward the target lane when ALC changing lanes"
+    },
+    "lcmStartTargetTimeUneceR79": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lane Change Manoeuvre start target minimum debounce duration for UneceR79"
+    },
+    "stableEgoLateralVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lateral velocity threshold to say vehicle is stable in lane."
+    },
+    "stableEgoLateralVelocityDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce timer for lateral velocity to say vehicle is stable in the lane."
+    },
+    "egoCenteredDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Ego Vehicle in lane center Debounce time"
+    },
+    "egoCenteredThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Ego center To Lane center threshold"
+    }
+  }
+}

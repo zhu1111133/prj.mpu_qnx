@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "",
+  "description": "",
+  "package": "oneviper_calibration_mpc_parameter",
+  "required": [
+    "max_deviation_scal_roll_in_degree",
+    "max_deviation_scal_pitch_in_degree",
+    "max_deviation_scal_yaw_in_degree",
+    "max_deviation_scal_tz_in_meter",
+    "max_deviation_iocal_roll_in_degree",
+    "max_deviation_iocal_pitch_in_degree",
+    "max_deviation_iocal_yaw_in_degree",
+    "max_deviation_iocal_tz_in_meter",
+    "max_deviation_pocal_roll_in_degree",
+    "max_deviation_pocal_pitch_in_degree",
+    "max_deviation_pocal_yaw_in_degree",
+    "max_deviation_pocal_tz_in_meter",
+    "max_deviation_ocal_roll_in_degree",
+    "max_deviation_ocal_pitch_in_degree",
+    "max_deviation_ocal_yaw_in_degree",
+    "max_deviation_ocal_tz_in_meter",
+    "max_deviation_fdd_roll_in_degree",
+    "max_deviation_fdd_pitch_in_degree",
+    "max_deviation_fdd_yaw_in_degree",
+    "max_deviation_fdd_tz_in_meter"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "max_deviation_scal_roll_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_scal_pitch_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_scal_yaw_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_scal_tz_in_meter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "max_deviation_iocal_roll_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_iocal_pitch_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_iocal_yaw_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_iocal_tz_in_meter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "max_deviation_pocal_roll_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_pocal_pitch_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_pocal_yaw_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_pocal_tz_in_meter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "max_deviation_ocal_roll_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_ocal_pitch_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_ocal_yaw_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_ocal_tz_in_meter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "max_deviation_fdd_roll_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_fdd_pitch_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_fdd_yaw_in_degree": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 30.0
+    },
+    "max_deviation_fdd_tz_in_meter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "trpLatDt": 0.02,
+  "trpLatDriverInteractionLevelFiltTime": 0.3,
+  "trpLatDriverInteractionLevelFromDriverTorque_axis_x": [
+    0.5,
+    0.7,
+    6.0
+  ],
+  "trpLatDriverInteractionLevelFromDriverTorque_axis_y": [
+    0.0,
+    1.0,
+    2.0
+  ],
+  "trpLattPredDistToPosConstraint": 0.5,
+  "trpLatRoadDynamicAccelerationGain": 1.0,
+  "trpLatRoadDynamicJerkGain": 4.0,
+  "trpLatRoadDynamicFilterUp": 0.2,
+  "trpLatRoadDynamicFilterDown": 0.8,
+  "trpLatTimeHorizon": 2.0,
+  "trpLatCurveCuttingMax": 0.2,
+  "trpLatLateralJerkConstraintScaling_axis_x": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+  ],
+  "trpLatLateralJerkConstraintScaling_axis_y": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "trpLatCostWeightFrenetPositionConsistencyScaling_axis_x": [
+    0.4,
+    1.2,
+    1.6
+  ],
+  "trpLatCostWeightFrenetPositionConsistencyScaling_axis_y": [
+    0.5,
+    0.75,
+    1.0
+  ],
+  "trpLatCostWeightVehicleJerkConsistencyScaling_axis_x": [
+    0.0,
+    0.4,
+    0.8
+  ],
+  "trpLatCostWeightVehicleJerkConsistencyScaling_axis_y": [
+    1.0,
+    0.2,
+    0.0
+  ],
+  "trpLatCostWeightVehicleJerkConsistencyScaling2_axis_x": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+  ],
+  "trpLatCostWeightVehicleJerkConsistencyScaling2_axis_y": [
+    1.0,
+    5.0,
+    10.0,
+    1.0,
+    1.0
+  ],
+  "trpLatQPIterations": 10,
+  "trpLatFilTiConLateralAccelerationLimitInc": 0.1,
+  "trpLatFilTiConLateralAccelerationLimitDec": 0.5,
+  "trpLatBodySlipScaling": 1.0
+}

@@ -1,0 +1,20 @@
+{
+  "modules": {
+    "uss3mp": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_uss3mp:rbp_uss3mp_config.default.value.json",
+            "rbp_uss3mp:rbp_uss3mp_sensor_config.default.value.json"
+          ]
+        },
+        "nfov": {
+          "base": "&rbp_uss3mp:default",
+          "patches": [
+            "rbp_uss3mp:rbp_uss3mp_sensor_config.nfov.value.json"
+          ]
+        }
+      }
+    }
+  }
+}

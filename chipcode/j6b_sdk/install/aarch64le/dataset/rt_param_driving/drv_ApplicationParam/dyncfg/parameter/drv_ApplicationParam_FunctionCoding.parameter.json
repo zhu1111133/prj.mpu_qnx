@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_ApplicationParam_FunctionCoding Configuration values",
+  "description": "Configuration values for drv_ApplicationParam_FunctionCoding",
+  "package": "drv_ApplicationParam_FunctionCoding",
+  "required": [
+    "aebEncodingBypass",
+    "functionEncodedEgoLonTgtLonLatentInfo",
+    "functionEncodedEgoLonTgtPrePrecedingWarn",
+    "functionEncodedEgoLonTgtLonWarnAcoustic",
+    "functionEncodedEgoLonTgtLonWarnHaptic",
+    "functionEncodedEgoLonTgtLonPrefill",
+    "functionEncodedEgoLonTgtLonPartialBrake",
+    "functionEncodedEgoLonTgtLonPedalErrorPartialBrake",
+    "functionEncodedEgoLonTgtLonHbas",
+    "functionEncodedEgoLonTgtLonFullBrake",
+    "functionEncodedEgoLonTgtLonEba",
+    "functionEncodedEgoLonTgtLonEss",
+    "functionEncodedEgoLonTgtLonAes",
+    "functionEncodedEgoLonTgtLonAeml",
+    "functionEncodedEgoLonTgtOncPrefill",
+    "functionEncodedEgoLonTgtOncFullBrake",
+    "functionEncodedEgoLonTgtOncEba",
+    "functionEncodedEgoLonTgtOncEss",
+    "functionEncodedEgoLonTgtOncAes",
+    "functionEncodedEgoLonTgtOncAeml",
+    "functionEncodedEgoLonTgtCroLatentInfo",
+    "functionEncodedEgoLonTgtCroStartPrevention",
+    "functionEncodedEgoLonTgtCroWarnAcoustic",
+    "functionEncodedEgoLonTgtCroPrefill",
+    "functionEncodedEgoLonTgtCroFullBrake",
+    "functionEncodedEgoLonTgtCroEba",
+    "functionEncodedEgoTurTgtLonWarnAcoustic",
+    "functionEncodedEgoTurTgtLonPrefill",
+    "functionEncodedEgoTurTgtLonFullBrake",
+    "functionEncodedEgoTurTgtCroWarnAcoustic",
+    "functionEncodedEgoTurTgtCroPrefill",
+    "functionEncodedEgoTurTgtCroFullBrake",
+    "functionEncodedBkh",
+    "functionEncodedFriction",
+    "functionEncodedDmsWarningSetting",
+    "functionEncodedLka",
+    "functionEncodedLdw",
+    "functionEncodedElkReH",
+    "functionEncodedElkOcv",
+    "functionEncodedElkReV",
+    "functionEncodedElkOt",
+    "functionEncodedElkPed",
+    "functionEncodedElkSolid",
+    "functionEncodedLks",
+    "hfEnabledCondition",
+    "functionEncodedTlaTli",
+    "functionEncodedTlaTlsi",
+    "functionEncodedTlaTlw"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "aebEncodingBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: read from encoding structure"
+    },
+    "functionEncodedEgoLonTgtLonLatentInfo": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling the a warning (LADI) function to activate on a longitudinal target #P_EnableEgoLonTgtLonLatentInfo"
+    },
+    "functionEncodedEgoLonTgtPrePrecedingWarn": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal PrePreceding warning function to activate on a longitudinal target #P_EnableEgoLonTgtLonPrePrecedingWarn"
+    },
+    "functionEncodedEgoLonTgtLonWarnAcoustic": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal warning acoustic function to activate on a longitudinal target #P_EnableEgoLonTgtLonWarnAcoustic"
+    },
+    "functionEncodedEgoLonTgtLonWarnHaptic": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal warning haptic function to activate on a longitudinal target #P_EnableEgoLonTgtLonWarnHaptic"
+    },
+    "functionEncodedEgoLonTgtLonPrefill": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal prefill function to activate on a longitudinal target #P_EnableEgoLonTgtLonPrefill"
+    },
+    "functionEncodedEgoLonTgtLonPartialBrake": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal braking (PB) function to activate on a longitudinal target #P_EnableEgoLonTgtLonPartialBrake"
+    },
+    "functionEncodedEgoLonTgtLonPedalErrorPartialBrake": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal pedal error partial brake function to activate on a longitudinal target #P_EnableEgoLonTgtLonPedalErrorPartialBrake"
+    },
+    "functionEncodedEgoLonTgtLonHbas": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling for an Hydraulic Brake Assist Sensitivity(Hbas) function to activate on a longitudinal target #P_EnableEgoLonTgtLonHbas"
+    },
+    "functionEncodedEgoLonTgtLonFullBrake": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal braking (AEB) function to activate on a longitudinal target #P_EnableEgoLonTgtLonFullBrake"
+    },
+    "functionEncodedEgoLonTgtLonEba": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal braking (EBA) function to activate on a longitudinal target #P_EnableEgoLonTgtLonEba"
+    },
+    "functionEncodedEgoLonTgtLonEss": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling for an evasive steering support (ESS) function to activate on a longitudinal target #P_EnableEgoLonTgtLonEss"
+    },
+    "functionEncodedEgoLonTgtLonAes": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling for an automatic evasive steering (AES) function to activate on a longitudinal target #P_EnableEgoLonTgtLonAes"
+    },
+    "functionEncodedEgoLonTgtLonAeml": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling for an automatic evasive steering (AES) MultiLane function to activate on a longitudinal target #P_EnableEgoLonTgtLonAeml"
+    },
+    "functionEncodedEgoLonTgtOncPrefill": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal prefill function to activate on an oncoming target #P_EnableEgoLonTgtOncPrefill"
+    },
+    "functionEncodedEgoLonTgtOncFullBrake": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal braking (AEB) function to activate on an oncoming target #P_EnableEgoLonTgtOncFullBrake"
+    },
+    "functionEncodedEgoLonTgtOncEba": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal braking (EBA) function to activate on an oncoming target #P_EnableEgoLonTgtOncEba"
+    },
+    "functionEncodedEgoLonTgtOncEss": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling for an evasive steering support (ESS) function to activate on a longitudinal oncoming target #P_EnableEgoLonTgtOncEss"
+    },
+    "functionEncodedEgoLonTgtOncAes": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling for an automatic evasive steering (AES) function to activate on a longitudinal oncoming target #P_EnableEgoLonTgtOncAes"
+    },
+    "functionEncodedEgoLonTgtOncAeml": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling for an automatic evasive steering (AES) MultiLane function to activate on a longitudinal oncoming target #P_EnableEgoLonTgtOncAeml"
+    },
+    "functionEncodedEgoLonTgtCroLatentInfo": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal LatentInfo function to activate on a crossing target #P_EnableEgoLonTgtCroLatentInfo"
+    },
+    "functionEncodedEgoLonTgtCroStartPrevention": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling the longitudinal start prevention function to activate on a crossing target #P_EnableEgoLonTgtCroStartPrevention"
+    },
+    "functionEncodedEgoLonTgtCroWarnAcoustic": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal warning acoustic function to activate on a crossing target #P_EnableEgoLonTgtCroWarnAcoustic"
+    },
+    "functionEncodedEgoLonTgtCroPrefill": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal prefill function to activate on a crossing target #P_EnableEgoLonTgtCroPrefill"
+    },
+    "functionEncodedEgoLonTgtCroFullBrake": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal braking (AEB) function to activate on a crossing target #P_EnableEgoLonTgtCroFullBrake"
+    },
+    "functionEncodedEgoLonTgtCroEba": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a longitudinal braking (EBA) function to activate on a crossing target #P_EnableEgoLonTgtCroEba"
+    },
+    "functionEncodedEgoTurTgtLonWarnAcoustic": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a turning ego warning acoustic function to activate on a longitudinal target #P_EnableEgoTurTgtLonWarnAcoustic"
+    },
+    "functionEncodedEgoTurTgtLonPrefill": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a turning ego prefill function to activate on a longitudinal target #P_EnableEgoTurTgtLonPrefill"
+    },
+    "functionEncodedEgoTurTgtLonFullBrake": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a turning ego braking (AEB) function to activate on a longitudinal target #P_EnableEgoTurTgtLonFullBrake"
+    },
+    "functionEncodedEgoTurTgtCroWarnAcoustic": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a turning ego warning acoustic function to activate on a crossing target #P_EnableEgoTurTgtCroWarnAcoustic"
+    },
+    "functionEncodedEgoTurTgtCroPrefill": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a turning ego prefill function to activate on a crossing target #P_EnableEgoTurTgtCroPrefill"
+    },
+    "functionEncodedEgoTurTgtCroFullBrake": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling a turning ego braking (AEB) function to activate on a crossing target #P_EnableEgoTurTgtCroFullBrake"
+    },
+    "functionEncodedBkh": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling standstill #P_EnableBkh"
+    },
+    "functionEncodedFriction": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling function friction #P_EnableFriction"
+    },
+    "functionEncodedDmsWarningSetting": {
+      "type": "boolean",
+      "description": "@Class(A) Configurable boolean for enabling/disabling dms warning setting #P_EnableDmsWarningSetting"
+    },
+    "functionEncodedLka": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedLka false: not enabled, true: enabled"
+    },
+    "functionEncodedLdw": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedLdw false: not enabled, true: enabled"
+    },
+    "functionEncodedElkReH": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedElkReH false: not enabled, true: enabled"
+    },
+    "functionEncodedElkOcv": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedElkOcv false: not enabled, true: enabled"
+    },
+    "functionEncodedElkReV": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedElkReV false: not enabled, true: enabled"
+    },
+    "functionEncodedElkOt": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedElkOt false: not enabled, true: enabled"
+    },
+    "functionEncodedElkPed": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedElkPed false: not enabled, true: enabled"
+    },
+    "functionEncodedElkSolid": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedElkSolid false: not enabled, true: enabled"
+    },
+    "functionEncodedLks": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedLks false: not enabled, true: enabled"
+    },
+    "hfEnabledCondition": {
+      "type": "boolean",
+      "description": "@Class(C) #P_hfEnabledCondition false: not enabled, true: enabled"
+    },
+    "functionEncodedTlaTli": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedTlaTli false: not enabled, true: enabled"
+    },
+    "functionEncodedTlaTlsi": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedTlaTlsi false: not enabled, true: enabled"
+    },
+    "functionEncodedTlaTlw": {
+      "type": "boolean",
+      "description": "@Class(C) #P_functionEncodedTlaTlw false: not enabled, true: enabled"
+    }
+  }
+}

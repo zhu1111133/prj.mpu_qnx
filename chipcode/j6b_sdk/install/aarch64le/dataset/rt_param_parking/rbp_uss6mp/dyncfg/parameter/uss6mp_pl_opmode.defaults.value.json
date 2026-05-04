@@ -1,0 +1,6 @@
+{
+  "mpVeloPasExclusive_decel": 20,
+  "mpVeloPasExtended_accel": 40,
+  "mpVeloPasExtended_decel": 90,
+  "mpVeloPsx_accel": 110
+}

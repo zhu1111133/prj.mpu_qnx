@@ -1,0 +1,5 @@
+{
+  "maxVelocityGuidanceActivationForward": 9.5,
+  "maxVelocityGuidanceActivationBackward": 5.0,
+  "maxVelocityGuidanceHandoverToDriver": 10.0
+}

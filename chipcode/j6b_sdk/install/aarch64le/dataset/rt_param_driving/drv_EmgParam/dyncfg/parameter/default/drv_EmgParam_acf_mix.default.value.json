@@ -1,0 +1,7 @@
+{
+  "MIXaDeltaMaxOCT": 1.0,
+  "MIXaDeltaMinOCT": 1.7,
+  "MIXaDeltaAbsTlrSsrInCommandHyst": 0.3,
+  "MIXaxvOffsetActivation4aDtUpperLimit": 0.7,
+  "MIXaxvOffsetEnsured4aDtUpperLimit": 0.2
+}
