@@ -1,6 +1,6 @@
 /**
  * @file stm_bsw.h
- * @brief Public interface for the STM BSW module (MPU Controller State Machine).
+ * @brief Public interface for the STM BSW module (MPU VRTE Controller State Machine).
  *
  * Declares all types, enumerations, and functions for managing the SM_CORE
  * Controller SM lifecycle and the dedicated HR IPC channels used to exchange
