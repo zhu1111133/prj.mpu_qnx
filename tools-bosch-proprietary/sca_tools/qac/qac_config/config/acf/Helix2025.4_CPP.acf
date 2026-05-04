@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<acf xmlversion="2.0.0">
+  <components>
+ <!-- sorted alphabetically -->
+    <!-- AUTOSAR 14 compliance module, we still have active checkers -->
+    <component name="ascm" target="C++" version="5.3.0"/>
+    <!-- CERT compliance module -->
+    <component name="certcppcm" target="C++" version="4.3.0"/>
+    <component name="dataflow" target="C_CPP" version="2.3.0"/>
+    <!-- MISRA C++ 2023 compliance module -->
+    <component name="m2cpp" target="C++" version="2.3.0"/>
+    <!-- multi-threading, we have checkers, but todo: still needed? -->
+    <component name="mta" target="C_CPP" version="5.3.0"/>
+    <component name="qacpp" target="C++" version="7.3.0"/>
+    <!-- cross-module analysis -->
+    <component name="rcma" target="C_CPP" version="5.3.0"/>
+  </components>
+  <component_settings>
+    <input_to component="ascm" target="C++" version="5.3.0">
+      <!-- see ascm-5056 -->
+      <option name="-prodoption " argument="extension::header=['','h','hpp','hxx','inl'] "/>
+    </input_to>
+    <input_to component="dataflow" target="C_CPP" version="2.3.0">
+      <option name="-prodoption " argument="df::query_timeout=50"/>
+      <option name="-prodoption " argument="df::function_timeout=10000"/>
+      <option name="-prodoption " argument="df::inter=4"/>
+    </input_to>
+    <input_to component="qacpp" target="C++" version="7.3.0">
+      <!-- macros important for getting code right, e.g. assertions -->
+      <option name="-d " argument="RB_BUILD_SCA()=true"/>
+      <option name="-d " argument="RB_BUILD_SCA_HELIX()=true"/>
+      <option name="-c++03exceptionspecification" argument="-"/>
+      <!-- The option is by default off/-, and should be this way when a project uses C++17, but should be on/+ when using C++11 or 14 -->
+      <option name="-c++14constexpr" argument="+"/>
+      <!-- C++17 allows aggregates to have base classes.
+      https://cpp-rules.bosch.com/vendor/qacpp/Default.html#doc/component_manual/html/Appx_B/Cpp14Aggregate.html -->
+      <option name="-c++14aggregate" argument="-"/>
+      <option name="-prodoption " argument="df::analyse_header_functions=intra"/>
+      <option name="-prodoption " argument="pass_by_value::max_size=24"/>
+      <!-- Do not ignore headers when calculating metrics. -->
+      <option name="-ppmetrics " argument="+"/>
+      <!-- C++ supports only the 'basic source character set', but encoding of files is implementation defined, while
+      UTF-8 is predominant. -->
+      <option name="-encoding " argument="UTF-8"/>
+      <!-- The expression 'T x = e;' uses copy initialization. 'T x{e};' is direct initialization.
+      This option would enforce direct initialization for the first for some reason. Default is '-'.
+      https://cpp-rules.bosch.com/vendor/qacpp/doc/component_manual/html/Appx_B/AlwaysUseDirectInitializer.html -->
+      <option name="-alwaysusedirectinitializer " argument="-"/>
+      <!-- Metrics. Keep ordered descending.
+      https://cpp-rules.bosch.com/vendor/qacpp/Default.html#doc/component_manual/html/5%202%201Threshold%20Order.html
+      Definition:
+      https://inside-docupedia.bosch.com/confluence/x/MahJCQE -->
+      <option name="-threshold " argument="STGTO>1:6011"/>
+      <option name="-threshold " argument="STGTO>0:6010"/>
+      <option name="-threshold " argument="STST3>150:6009"/>
+      <option name="-threshold " argument="STST3>100:6008"/>
+      <option name="-threshold " argument="STMIF>8:6007"/>
+      <option name="-threshold " argument="STMIF>6:6006"/>
+      <option name="-threshold " argument="STPTH>=10000:6005"/>
+      <option name="-threshold " argument="STPTH>=1000:6004"/>
+      <option name="-threshold " argument="STCYC>30:6003"/>
+      <option name="-threshold " argument="STCYC>20:6002"/>
+      <option name="-threshold " argument="STPAR>10:6001"/>
+      <option name="-threshold " argument="STPAR>5:6000"/>
+    </input_to>
+  </component_settings>
+</acf>
