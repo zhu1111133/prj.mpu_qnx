@@ -125,7 +125,12 @@ allow disable_spawn_ptype self:ability {
     map_fixed
     spawn_setuid:120
     spawn_setgid:220
+    settypeid:disable_spawn_ptype
 };
+
+allow disable_spawn_ptype {
+    devb_sdmmc_hobotj6x_t
+}:channel connect;
 
 allow tracelogger_t self:ability {
     nonroot
