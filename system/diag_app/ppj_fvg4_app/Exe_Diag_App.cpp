@@ -41,8 +41,14 @@ namespace
 {
 bool g_programming_session{false};
 constexpr std::uint8_t kProgrammingSession{0x02U};
+constexpr std::uint8_t kControlDtcSettingOn{0x01U};
+constexpr std::uint8_t kDefaultSession{0x01U};
+constexpr std::uint8_t kCommControlEnableRxAndTx{0x00U};
+constexpr std::uint8_t kCommControlNormalAndNetwork{0xF3U};
 std::atomic_bool g_enteredProgrammingSession{false};
 std::atomic_uint8_t g_lastSession{0U};
+std::atomic_bool g_returnedToDefaultSession{false};
+std::atomic_uint8_t g_defaultTransitionPrevSession{0U};
 std::atomic<bool> checkEnabled{false};
 } // anonymous namespace
 // PRQA S 2000, 2642, 2012 ++
@@ -88,6 +94,7 @@ void RegisterSessionChangeNotifiers()
             const std::uint8_t initSess =
                 static_cast<std::uint8_t>(conversation.GetDiagnosticSession().Value());
             g_lastSession.store(initSess, std::memory_order_relaxed);
+            g_defaultTransitionPrevSession.store(initSess, std::memory_order_relaxed);
 
             std::ignore = conversation.SetDiagnosticSessionNotifier(
                 [](ara::diag::SessionControlType s)
@@ -102,6 +109,13 @@ void RegisterSessionChangeNotifiers()
                     if ((curr == kProgrammingSession) && (old != kProgrammingSession))
                     {
                         g_enteredProgrammingSession.store(true, std::memory_order_release);
+                    }
+
+                    const std::uint8_t oldDefaultSession =
+                        g_defaultTransitionPrevSession.exchange(curr, std::memory_order_acq_rel);
+                    if ((curr == kDefaultSession) && (oldDefaultSession != kDefaultSession))
+                    {
+                        g_returnedToDefaultSession.store(true, std::memory_order_release);
                     }
                 });
         }
@@ -223,6 +237,53 @@ bool IsOtaprocessisrunning(void)
 }
 //PRQA S 2410 --
 
+bool EnableCommunicationControl(void)
+{
+    if (!ipc_impl::g_ipc_ready.load(std::memory_order_acquire))
+    {
+        std::cout << "[DIAG_IPC]: IPC not ready, skip 0x28 enable request." << std::endl;
+        return false;
+    }
+
+    const std::vector<std::uint8_t> request_msg{
+        diagapp::SID_Comm_CControl,
+        kCommControlEnableRxAndTx,
+        kCommControlNormalAndNetwork};
+    const diagapp::IpcResult result = diagapp::ipc_send_msg(request_msg);
+
+    if (result != diagapp::IpcResult::Ok)
+    {
+        std::cout << "[DIAG_IPC]: 0x28 enable request failed." << std::endl;
+        return false;
+    }
+
+    std::cout << "[DIAG_IPC]: 0x28 enable request sent after return to default session." << std::endl;
+    return true;
+}
+
+bool EnableControlDtcSetting(void)
+{
+    if (!ipc_impl::g_ipc_ready.load(std::memory_order_acquire))
+    {
+        std::cout << "[DIAG_IPC]: IPC not ready, skip 0x85 enable request." << std::endl;
+        return false;
+    }
+
+    const std::vector<std::uint8_t> request_msg{
+        diagapp::SID_CONTROL_DTC,
+        kControlDtcSettingOn};
+    const diagapp::IpcResult result = diagapp::ipc_send_msg(request_msg);
+
+    if (result != diagapp::IpcResult::Ok)
+    {
+        std::cout << "[DIAG_IPC]: 0x85 enable request failed." << std::endl;
+        return false;
+    }
+
+    std::cout << "[DIAG_IPC]: 0x85 enable request sent after return to default session." << std::endl;
+    return true;
+}
+
 void CyclicCheckAndSetFlag()
 {
     // If there is a transition into programming since last cycle, handle once
@@ -238,6 +299,12 @@ void CyclicCheckAndSetFlag()
 
             g_reset_flag = true;
         }
+    }
+
+    if (g_returnedToDefaultSession.exchange(false, std::memory_order_acq_rel))
+    {
+        std::ignore = EnableCommunicationControl();
+        std::ignore = EnableControlDtcSetting();
     }
 }
 
@@ -374,6 +441,7 @@ namespace Executable
         diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
         diagapp::GenericCommunicationControlUdsServiceAppl mGenericCommunicationControlUdsServiceAppl;
         diagapp::GenericControlDtcSettingUdsServiceAppl mGenericControlDtcSettingUdsServiceAppl;
+		ara::diag::swc1::ServiceValidationAppl mServiceValidationAppl;
     };
 
     static void signalHandler(std::int32_t signal)
