@@ -52,6 +52,8 @@ include(vrteb_fs_cli)
 set(ARXML_FILES
     # Component Specific
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp.arxml
+    ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-dia_vrteplugin_dcm.arxml
+    ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb-dm_dcm.arxml
 	#${RB_CFG_PATH}/j6e_single_machine/executable/DiagApp/Components/DEXT_DiagnosticDescription.arxml
     # someip interfaces
     #${ROOT_PROJECT_PATH}/com/vrte/interfaces/DiagApp_interface.arxml
@@ -89,6 +91,8 @@ set(STM_ARXML_LIST
 
     ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-required-port-sms.arxml
     ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-triggerout_statemachine.arxml
+    ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-dia_vrteplugin_dcm.arxml
+    ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb-dm_dcm.arxml
 
     ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-datatypes.arxml
     ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-sms.arxml
@@ -136,6 +140,8 @@ add_custom_target(generate_stm_sources ALL
     BYPRODUCTS 
         ${CMAKE_BINARY_DIR}/gen_stm/ara/sm/statemachineservice_proxy.cpp
         ${CMAKE_BINARY_DIR}/gen_stm/ara/sm/triggerout_statemachine_proxy.cpp
+        ${CMAKE_BINARY_DIR}/gen_stm/ara/sm/sessioncontrol_proxy.cpp
+        ${CMAKE_BINARY_DIR}/gen_stm/ara/sm/sessioncontrol_proxy.h
         ${CMAKE_BINARY_DIR}/gen_stm/ara/sm/statemachineservice_proxy.h
         ${CMAKE_BINARY_DIR}/gen_stm/ara/sm/triggerout_statemachine_proxy.h
 )
@@ -144,18 +150,23 @@ set(STM_PROXY_SRC_1 "${CMAKE_BINARY_DIR}/gen_stm/ara/sm/statemachineservice_prox
 set(STM_PROXY_SRC_2 "${CMAKE_BINARY_DIR}/gen_stm/ara/sm/triggerout_statemachine_proxy.cpp")
 set(STM_PROXY_HDR_1 "${CMAKE_BINARY_DIR}/gen_stm/ara/sm/statemachineservice_proxy.h")
 set(STM_PROXY_HDR_2 "${CMAKE_BINARY_DIR}/gen_stm/ara/sm/triggerout_statemachine_proxy.h")
+set(STM_PROXY_SRC_3 "${CMAKE_BINARY_DIR}/gen_stm/ara/diag/internal/sessioncontrol_proxy.cpp")
+set(STM_PROXY_HDR_3 "${CMAKE_BINARY_DIR}/gen_stm/ara/diag/internal/sessioncontrol_proxy.h")
 
 set_source_files_properties(
     ${STM_PROXY_SRC_1} 
     ${STM_PROXY_SRC_2}
     ${STM_PROXY_HDR_1}
     ${STM_PROXY_HDR_2}
+    ${STM_PROXY_SRC_3}
+    ${STM_PROXY_HDR_3}
     PROPERTIES GENERATED TRUE
 )
 
 add_library(diag_app_stm_aracom OBJECT
     ${STM_PROXY_SRC_1}
     ${STM_PROXY_SRC_2}
+    ${STM_PROXY_SRC_3}
 )
 
 add_dependencies(diag_app_stm_aracom generate_stm_sources)

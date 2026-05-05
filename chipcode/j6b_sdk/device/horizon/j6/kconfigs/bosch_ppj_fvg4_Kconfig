@@ -20,6 +20,8 @@ endmenu
 
 # Place Non-VRTE based app below
 
+source "../../boschadpter/packages/eth/Kconfig"
+
 source "../../boschadpter/packages/secmanager/Kconfig"
 
 source "../../boschadpter/packages/emmcdvtestapp/Kconfig"
