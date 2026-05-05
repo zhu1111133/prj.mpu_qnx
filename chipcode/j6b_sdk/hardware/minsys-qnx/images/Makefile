@@ -19,7 +19,9 @@ recovery: ifs-hobot-j6b-r.bin
 
 
 # Set RELEASE_ONLY: empty string in release (lines active), '#' in debug/develop (lines commented out)
-ifeq ($(TARGET_MODE),release)
+# Prefer HR_TARGET_MODE/TARGET_MODE from SDK build env, but also accept wrapper-exported
+# RB_BUILD_TYPE/BUILD_TYPE for external build orchestration scripts.
+ifneq (,$(filter release,$(HR_TARGET_MODE) $(TARGET_MODE) $(RB_BUILD_TYPE) $(BUILD_TYPE)))
 RELEASE_ONLY :=
 else
 RELEASE_ONLY := \#

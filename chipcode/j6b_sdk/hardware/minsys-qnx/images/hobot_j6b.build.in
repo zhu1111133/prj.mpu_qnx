@@ -601,7 +601,21 @@ libbz2.so.1
 [uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
 [uid=0 gid=0 perms=755] /sbin/hbinitrc=../../../install/aarch64le/sbin/hbinitrc
 [uid=0 gid=0 perms=744] /bin/enable_uart.sh=../../../install/aarch64le/bin/enable_uart.sh
-@RELEASE_ONLY@[uid=0 gid=0 perms=755] /bin/uart0_pinctrl_enable=../../../install/aarch64le/bin/uart0_pinctrl_enable
+[uid=0 gid=0 perms=755] /bin/uart0_pinctrl_enable = {
+#!/bin/sh
+
+mode="$1"
+case "$mode" in
+    default)
+        pinctrl uart0 default >/dev/null 2>&1 || true
+        ;;
+    rx_enabled)
+        pinctrl uart0 rx_enabled >/dev/null 2>&1 || true
+        ;;
+esac
+
+exit 0
+}
 
 ## UFS
 ## UFS
