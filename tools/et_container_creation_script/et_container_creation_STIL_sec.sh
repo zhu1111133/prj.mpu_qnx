@@ -763,74 +763,74 @@ generate_nor_xml  "${FLASHED_OUT_IMG_PATH}/Flashcontainer_32MB_NOR.xml"  "$TMP_E
 generate_emmc_xml "${FLASHED_OUT_IMG_PATH}/Flashcontainer_8GB_EMMC.xml" "$TMP_ET_PATH" "$TMP_STIL_PATH"
 
 #create test container folder for verification
-mkdir -p "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}"
-cp "${FLASHED_OUT_IMG_PATH}/nor_flash.img"             "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/nor_flash.img"
-cp "${FLASHED_OUT_IMG_PATH}/emmc_flash.dataio"         "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/emmc_flash.dataio"
-cp "${FLASHED_OUT_IMG_PATH}/Flashcontainer_32MB_NOR.xml" "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/Flashcontainer_32MB_NOR.xml"
-cp "${FLASHED_OUT_IMG_PATH}/Flashcontainer_8GB_EMMC.xml" "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/Flashcontainer_8GB_EMMC.xml"
+mkdir -p "${TMP_CONTAINER_TEST}"
+cp "${FLASHED_OUT_IMG_PATH}/nor_flash.img"             "${TMP_CONTAINER_TEST}/nor_flash.img"
+cp "${FLASHED_OUT_IMG_PATH}/emmc_flash.dataio"         "${TMP_CONTAINER_TEST}/emmc_flash.dataio"
+cp "${FLASHED_OUT_IMG_PATH}/Flashcontainer_32MB_NOR.xml" "${TMP_CONTAINER_TEST}/Flashcontainer_32MB_NOR.xml"
+cp "${FLASHED_OUT_IMG_PATH}/Flashcontainer_8GB_EMMC.xml" "${TMP_CONTAINER_TEST}/Flashcontainer_8GB_EMMC.xml"
 
 # Copy ET image files used during container creation
 echo "Copying ET image files to test folder..."
-cp "${TMP_ET_PATH}/${BANK_FPT}"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/${BANK_IVF}"                 "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/${BANK_FPT}"            "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/${BANK_IVF}"                 "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 if [[ "$SECURE" == "true" ]]; then
-    cp "${TMP_ET_PATH}/${BANK_HSM}"             "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+    cp "${TMP_ET_PATH}/${BANK_HSM}"             "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 fi
-cp "${TMP_ET_PATH}/${BANK_SBL}"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/${BANK_SPL}"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/${BANK_A_MCU_FLASH_TYPE}" "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/${BANK_STATIC_CONFIG}"   "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/plant_mode_entry.img"    "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/gpt_main.img"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/acore_cfg.img"           "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/bl31.img"                "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/optee.img"               "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/uboot.img"               "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/vbmeta.img"              "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/boot.img"                "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/system.img"              "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/basesystem.img"          "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/asw.img"                 "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/bsw.img"                 "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/${BANK_CALIB}"           "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/dataset.img"             "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/${BANK_SBL}"            "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/${BANK_SPL}"            "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/${BANK_A_MCU_FLASH_TYPE}" "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/${BANK_STATIC_CONFIG}"   "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/plant_mode_entry.img"    "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/gpt_main.img"            "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/acore_cfg.img"           "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/bl31.img"                "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/optee.img"               "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/uboot.img"               "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/vbmeta.img"              "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/boot.img"                "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/system.img"              "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/basesystem.img"          "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/asw.img"                 "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/bsw.img"                 "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/${BANK_CALIB}"           "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/dataset.img"             "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 
 # Copy STIL (Bank B) image files used during container creation
 echo "Copying STIL image files to test folder..."
-cp "${TMP_STIL_PATH}/${BANK_IVF}"             "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/${BANK_IVF}"             "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 if [[ "$SECURE" == "true" ]]; then
-    cp "${TMP_STIL_PATH}/${BANK_HSM%.img}_B.img"             "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+    cp "${TMP_STIL_PATH}/${BANK_HSM%.img}_B.img"             "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 fi
-cp "${TMP_STIL_PATH}/keyimage_B.img"        "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/${BANK_SBL%.img}_B.img"        "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/${BANK_SPL%.img}_B.img"        "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/${BANK_B_MCU_FLASH_TYPE}" "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/acore_cfg_B.img"       "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/bl31_B.img"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/optee_B.img"           "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/uboot_B.img"           "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/vbmeta_B.img"          "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/boot_B.img"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/system_B.img"          "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/basesystem_B.img"      "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-echo "Image files copied to: ${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}"
+cp "${TMP_STIL_PATH}/keyimage_B.img"        "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/${BANK_SBL%.img}_B.img"        "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/${BANK_SPL%.img}_B.img"        "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/${BANK_B_MCU_FLASH_TYPE}" "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/acore_cfg_B.img"       "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/bl31_B.img"            "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/optee_B.img"           "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/uboot_B.img"           "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/vbmeta_B.img"          "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/boot_B.img"            "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/system_B.img"          "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/basesystem_B.img"      "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+echo "Image files copied to: ${TMP_CONTAINER_TEST}"
 
 # Run flash container verification and store output in log files
 echo "Running flash container verification..."
-NOR_LOG="${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/compare_NOR_32MB.log"
-EMMC_LOG="${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/compare_EMMC_8GB.log"
+NOR_LOG="${FLASHED_OUT_IMG_PATH}/compare_NOR_32MB.log"
+EMMC_LOG="${FLASHED_OUT_IMG_PATH}/compare_EMMC_8GB.log"
 
 python3 tools/et_container_creation_script/compare_nor_emmc_flash_container.py \
-    "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/Flashcontainer_32MB_NOR.xml" \
-    "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/nor_flash.img" \
-    --dir "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}" \
+    "${TMP_CONTAINER_TEST}/Flashcontainer_32MB_NOR.xml" \
+    "${TMP_CONTAINER_TEST}/nor_flash.img" \
+    --dir "${TMP_CONTAINER_TEST}" \
     2>&1 | tee "${NOR_LOG}"
 echo "NOR verification log saved to: ${NOR_LOG}"
 
 python3 tools/et_container_creation_script/compare_nor_emmc_flash_container.py \
-    "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/Flashcontainer_8GB_EMMC.xml" \
-    "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/emmc_flash.dataio" \
-    --dir "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}" \
+    "${TMP_CONTAINER_TEST}/Flashcontainer_8GB_EMMC.xml" \
+    "${TMP_CONTAINER_TEST}/emmc_flash.dataio" \
+    --dir "${TMP_CONTAINER_TEST}" \
     2>&1 | tee "${EMMC_LOG}"
 echo "EMMC verification log saved to: ${EMMC_LOG}"
 
