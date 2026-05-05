@@ -34,7 +34,12 @@ allow aos_amp_default_t self:ability {
     iofunc/exec
     network/jailroot
     public_channel
+    io
     xprocess_query:0
+};
+
+allow_attach aos_amp_default_t {
+    /dev/name/local/gpio456_0_irq
 };
 
 allow aos_amp_default_t {

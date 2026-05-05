@@ -41,46 +41,8 @@ The following chapter describes security policies requirements for `system secur
    Each software binary within the operating system shall adhere to the principle of least privileges, 
    ensuring that it operates with the minimum permissions necessary to fulfill its designated functions.
 
-.. req-sw:: Least Privileges.
-   :id: REQ_SW_SYSTEM_SECURITY_POLICY_03
-   :da_safety_integrity: QM
-   :derives: CB_276418
-   :da_general_comment: No
-   :da_safety_relevance: No
-   :da_security_relevance: Yes
-   :da_status: Submitted
-   :da_test_platform: Debugger_SoL
-   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
-   :da_cfr_index: Low
-   :da_req_category: REQ
-
-   if a software binary spawns another function (e.g. AOS and exmd middleware), it shall assign a type with least privileges as well, 
-   maintaining a consistent approach to privilege management throughout the software ecosystem.
-
-.. req-sw:: White List-based Security Policy.
-   :id: REQ_SW_SYSTEM_SECURITY_POLICY_04
-   :da_safety_integrity: QM
-   :derives: CB_276418
-   :da_general_comment: No
-   :da_safety_relevance: No
-   :da_security_relevance: Yes
-   :da_status: Submitted
-   :da_test_platform: Debugger_SoL
-   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
-   :da_cfr_index: Low
-   :da_req_category: REQ
-
-   The ruleset governing the security policy for Mandatory Access Control (MAC) mechanisms within the operating system shall be based on a white list approach.
-
-   Description:
-   This approach entails defining explicit permissions for authorized actions and resources, thereby
-   allowing only approved activities and access while denying all others, enhancing security by
-   minimizing the attack surface and reducing the risk of unauthorized access or exploitation. Only
-   the privileged and unprivileged abilities that are actually required for a functional scope may be
-   assigned to a type
-
 .. req-sw:: Ability Subranges.
-   :id: REQ_SW_SYSTEM_SECURITY_POLICY_05
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_04
    :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
@@ -101,7 +63,7 @@ The following chapter describes security policies requirements for `system secur
    Link: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/abilities.html
 
 .. req-sw:: Initialization of Default Rules as empty set.
-   :id: REQ_SW_SYSTEM_SECURITY_POLICY_06
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_05
    :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
@@ -121,7 +83,7 @@ The following chapter describes security policies requirements for `system secur
    the following line has to be define: allow default self:ability {};
 
 .. req-sw:: Definition and Enforcement of Process Abilities.
-   :id: REQ_SW_SYSTEM_SECURITY_POLICY_07
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_06
    :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
@@ -140,7 +102,7 @@ The following chapter describes security policies requirements for `system secur
    (https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/procmgr_ability.html)
 
 .. req-sw:: Prohibition of Critical Static and Custom Abilities Usage.
-   :id: REQ_SW_SYSTEM_SECURITY_POLICY_08
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_07
    :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
@@ -174,7 +136,7 @@ The following chapter describes security policies requirements for `system secur
    vfs/mount-blk
 
 .. req-sw:: Prohibition of new Custom Abilities.
-   :id: REQ_SW_SYSTEM_SECURITY_POLICY_09
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_08
    :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
@@ -196,39 +158,8 @@ The following chapter describes security policies requirements for `system secur
    requirement ensures a standardized and controlled environment, reducing the risk of potential
    vulnerabilities and exploits.
 
-.. req-sw:: Provision of Minimum Rule Set MAC (MAC Dependency Information).
-   :id: REQ_SW_SYSTEM_SECURITY_POLICY_10
-   :da_safety_integrity: QM
-   :derives: CB_276418
-   :da_general_comment: No
-   :da_safety_relevance: No
-   :da_security_relevance: Yes
-   :da_status: Submitted
-   :da_test_platform: Debugger_SoL
-   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
-   :da_cfr_index: Low
-   :da_req_category: REQ
-
-   The software binaries within the operating system shall be accompanied by a comprehensive list
-   of the minimum set of rules required for creating a type in the security policy specifically
-   tailored to each binary.
-
-
-   Description:
-   This requirement ensures that integrators and customer project teams have access to essential
-   information regarding abilities, resource paths, public/private channels, and other relevant
-   parameters necessary for defining the security policy type associated with each binary. By
-   documenting essential parameters in a structured format, this requirement enhances transparency,
-   facilitates automation, and promotes consistency in security policy management. The following
-   references contain all the parameters defined by QNX in order to provide complete documentation.
-
-   References:
-   - https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/using_security_policies.html
-   - https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/secpol.html
-   - https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/secpol_language.html
-
 .. req-sw:: Storing compiled security policy file.
-   :id: REQ_SW_SYSTEM_SECURITY_POLICY_11
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_09
    :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
@@ -240,7 +171,7 @@ The following chapter describes security policies requirements for `system secur
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The binary security policy file SHALL be stored in the IFS.
+   The binary of security policy file SHALL be stored in the IFS.
 
    Description:
    Storing the policy file in the IFS makes the file read-only. Otherwise, the policy file (and associated binaries)
@@ -248,7 +179,7 @@ The following chapter describes security policies requirements for `system secur
    used to check the integrity of data when loading the IFS into memory.
 
 .. req-sw:: secpolgenerate utility.
-   :id: REQ_SW_SYSTEM_SECURITY_POLICY_12
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_10
    :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
@@ -268,3 +199,27 @@ The following chapter describes security policies requirements for `system secur
    libsecpol-gen.so.1 provides support for the secpol API that interacts with a mock security policy during system
    development and is intentionally insecure. Therefore, avoid storing libsecpol-gen.so.1 alongside secpolgenerate
    in a production IFS.
+
+.. req-sw:: procnto option.
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_11
+   :da_safety_integrity: QM
+   :derives: CB_276418
+   :da_general_comment: No
+   :da_safety_relevance: No
+   :da_security_relevance: Yes
+   :da_status: Submitted
+   :da_test_platform: Review
+   :da_verification_criteria: Review.
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   The procnto option -bl SHALL be used to avoid errors caused by calls to 
+   procmgr_ability() when a process attempts to configure locked abilities.
+
+   Description:
+   Abilities can be modified within a process or outside the process using a security policy. If a process attempts to
+   configure those abilities, which are locked by the security policy, the call to procmgr_ability() fails with unknown results.
+   The -bl option on a production system avoids processes from failing when they attempt to configure locked abilities.
+   It is possible to miss or assign extra privileges to processes when configuring security policies.
+   The following recommendations enable developers to configure a security policy with an optimal set of process privileges.
+

@@ -1549,6 +1549,7 @@ allow gpio_t {
     hb_powman_t
     slogger2_t
     io_sock_t
+    aos_amp_default_t
 }:channel connect;
 
 # === Rules for type pinctrl_t ============
