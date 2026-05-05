@@ -64,7 +64,7 @@
     #etc/init.d/enable_secpolgen.sh
 
     #on -u 0 secpolgenerate -v -u -t 50
-    on -T secpolgen_t secpolgenerate -l -v     #monitoring,restricted,verbose,slog2 mode
+    #on -T secpolgen_t secpolgenerate -l -v     #monitoring,restricted,verbose,slog2 mode
 
 	[pri=10r] on -T initrc_t hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
