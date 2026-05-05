@@ -25,7 +25,7 @@ print_usage () {
     echo -en "Use -b to define series build true/false (default: false)\n"
     echo -en "Use -v to define sw release version. FVG4_2512.4.1_J6B (default: develop)\n"
     echo -en "Use -O to define the HR OTA package type (default: false)\n"
-    echo -en "Use -p to define the Bazel platform config. qnx_aarch64/linux_aarch64/linux_x86_64 (default: qnx_aarch64)\n"
+    echo -en "Use -p to define the Bazel platform config. qnx_aarch64/linux_aarch64 (default: qnx_aarch64)\n"
     echo -en "Use -T to define the Bazel target label. e.g. //chipcode/j6b_sdk/external/cjson:cjson\n"
 }
 
@@ -182,8 +182,45 @@ if [ -z "${SYSTEM_SUPPLIER_IDENTIFIER}" ]; then
 fi
 
 # Default Bazel platform config if not provided via -p
+# Auto-detect from chipcode/j6b_sdk/out/.config
 if [ -z "${PLATFORM}" ]; then
-  PLATFORM="qnx_aarch64"
+  _config_file="${ROOT_PATH}/chipcode/j6b_sdk/out/.config"
+  _defconfig_dir="${ROOT_PATH}/chipcode/j6b_sdk/device/horizon/j6/defconfig"
+
+  # Generate .config from defconfig if it doesn't exist
+  if [ ! -f "$_config_file" ]; then
+    if [ -z "${BUILD_TYPE}" ]; then
+      BUILD_TYPE="debug"
+    fi
+    if [ "${DV_VARIANT}" = "true" ]; then
+      _defconfig="j6b_mpc4_dvt_debug_defconfig"
+    elif [ "${BUILD_TYPE}" = "release" ]; then
+      _defconfig="j6b_mpc4_release_defconfig"
+    else
+      _defconfig="j6b_mpc4_debug_defconfig"
+    fi
+    if [ -f "${_defconfig_dir}/${_defconfig}" ]; then
+      mkdir -p "$(dirname "$_config_file")"
+      cp "${_defconfig_dir}/${_defconfig}" "$_config_file"
+      echo "Generated .config from ${_defconfig}"
+    fi
+    unset _defconfig
+  fi
+
+  # Read platform from .config
+  if [ -f "$_config_file" ]; then
+    _qnx=$(grep -m1 '^export qnx=' "$_config_file" 2>/dev/null | cut -d= -f2)
+    if [ "$_qnx" = "y" ]; then
+      PLATFORM="qnx_aarch64"
+    else
+      PLATFORM="linux_aarch64"
+    fi
+    echo "Auto-detected PLATFORM=${PLATFORM} from $_config_file"
+  else
+    PLATFORM="qnx_aarch64"
+    echo "Warning: $_config_file not found, defaulting to PLATFORM=${PLATFORM}"
+  fi
+  unset _config_file _defconfig_dir _qnx
 fi
 
 # Default Bazel target if not provided via -T
