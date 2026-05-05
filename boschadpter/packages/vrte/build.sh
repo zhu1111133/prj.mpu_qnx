@@ -78,13 +78,8 @@ function install_package()
     ensure_dir "${RB_INSTALL_PATH}/opt/app/aracom_gateway/"
     copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/app/aracom_gateway/." "${RB_INSTALL_PATH}/opt/app/aracom_gateway/"
     # copy ecu-cfg files of persistency_manager
-<<<<<<< HEAD
-    # ensure_dir "${RB_INSTALL_PATH}/opt/app/persistency_manager/"
-    # copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/." "${RB_INSTALL_PATH}/opt/app/persistency_manager/"
-=======
     ensure_dir "${RB_INSTALL_PATH}/opt/app/persistency_manager/"
     copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/." "${RB_INSTALL_PATH}/opt/app/persistency_manager/"
->>>>>>> fd84de9439 (MPCGIV-18871 sync VRTE and application security DAC feature in feature/MPCGIV-18871-BSP_VRTE_SECPOL_UID_GID_Implementation to SDK 2.0.0 updates)
     
     echo "End of Installing VRTE application target files to ${RB_INSTALL_PATH}/opt/vrte/"
 
