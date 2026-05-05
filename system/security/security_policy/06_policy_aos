@@ -126,6 +126,7 @@ allow disable_spawn_ptype self:ability {
     spawn_setuid:120
     spawn_setgid:220
     settypeid:disable_spawn_ptype
+    spawn
 };
 
 allow disable_spawn_ptype {
