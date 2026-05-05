@@ -453,6 +453,7 @@ qnxdriver:x:1001
 [uid=0 gid=0 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall.sh
+[uid=0 gid=0 perms=0744] /etc/init.d/firewallplant.sh = ../../../install/etc/init.d/firewallplant.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/enable_secpolgen.sh = ../../../install/etc/init.d/enable_secpolgen.sh
 [uid=0 gid=0 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap
 
