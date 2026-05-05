@@ -150,21 +150,6 @@ class pack_img(paral):
             return
         self.run_cmd(mod, part_conf['pre_cmd'])
 
-        _kms_enabled = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n') == 'y'
-        _kms_signed_base_names = {
-            'bl31', 'bl31_r',
-            'optee', 'optee_r',
-            'uboot', 'uboot_r',
-            'acore_cfg', 'acore_cfg_r',
-            'vbmeta', 'vbmeta_r',
-        }
-        _base_name = part_conf.get('base_name', '')
-        if _kms_enabled and _base_name in _kms_signed_base_names:
-            mod.info("[KMS] Safety-net: skipping gen_img_raw for {} (base={}) - preserving KMS-signed image"
-                     .format(mod["name"], _base_name))
-            self.run_cmd(mod, part_conf.get('post_cmd', []), mod["out"])
-            mod.info("make img -> {} success (KMS mode)".format(mod["name"]))
-            return
         if part_conf["fs_type"] in ["none", "None", None]:
             self.gen_img_raw(mod, part_conf)
         elif part_conf["fs_type"] in ["ext4", "fat16"]:

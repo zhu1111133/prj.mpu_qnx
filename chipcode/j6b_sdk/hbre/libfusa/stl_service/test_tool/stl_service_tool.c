@@ -19,6 +19,8 @@
 #include <signal.h>
 #include <regex.h>
 #include <sys/ioctl.h>
+#include <sys/file.h>
+#include <fcntl.h>
 #include "diag_lib.h"
 #include "diaglib.h"
 #include "diag_lib_internal.h"
@@ -582,6 +584,8 @@ int main(int argc, char **argv)
     int32_t opt;
     int32_t i = 0;
     uint32_t value;
+    int32_t lock_fd = -1;
+    const char *lock_file = "/tmp/stl_service_tool.lock";
 
     for (int j = 0; j < 4; ++j) {
         payload[j] = j;
@@ -727,6 +731,21 @@ int main(int argc, char **argv)
         pr_err("param need to check!\n");
         return -1;
     }
+
+    /* Acquire flock lock to prevent concurrent execution */
+    lock_fd = open(lock_file, O_RDWR | O_CREAT, 0666);
+    if (lock_fd < 0) {
+        pr_warn("Failed to open lock file %s: %s\n", lock_file, strerror(errno));
+        return -1;
+    }
+
+    /* Try to acquire exclusive lock, block until available */
+    if (flock(lock_fd, LOCK_EX) < 0) {
+        pr_warn("Failed to acquire lock on %s: %s\n", lock_file, strerror(errno));
+        close(lock_fd);
+        return -1;
+    }
+
     switch (func_arg) {
     // [INJECT HW]
     case 1:
@@ -895,7 +914,12 @@ int main(int argc, char **argv)
         break;
 
     case 10:
-        if (all_period_permit == 0 || all_period_permit > 2) {
+#ifdef __QNX__
+        if (all_period_permit == 0 || all_period_permit > 3) 
+#else
+        if (all_period_permit == 0 || all_period_permit > 2) 
+#endif
+        {
             pr_err("[SET PERIOD]Please input correct all_period_permit:%d!\n", all_period_permit);
             break;
         }
@@ -1110,6 +1134,12 @@ int main(int argc, char **argv)
     default:
         pr_err("[stl tool]wrong func arg:%d!\n", func_arg);
         break;
+    }
+
+    /* Release the flock lock */
+    if (lock_fd >= 0) {
+        flock(lock_fd, LOCK_UN);
+        close(lock_fd);
     }
 
     return ret;

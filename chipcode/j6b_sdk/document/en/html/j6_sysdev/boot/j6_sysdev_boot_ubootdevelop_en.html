@@ -47,7 +47,7 @@
   
   
     <title>5.2. U-Boot Development Manual</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -714,11 +714,11 @@ peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span cl
 <h3 id="debug-log"><span class="section-number">5.2.4.1. </span>Debug Log<a class="headerlink" href="#debug-log" title="Link to this heading">¶</a></h3>
 <p>The boot console can be used to output error and trace logs, but by default, macros such as debug() and pr_debug() in U-Boot do not output any content.</p>
 <p>To enable these debug outputs in a specific .c file, you need to define the DEBUG macro and modify the CONFIG_LOGLEVEL macro. Add the following three macro definitions before #include, or modify the Makefile of this .c file, as shown in the figure below:</p>
-<p><img alt="image7" src="../../_images/image88.png"/></p>
-<p><img alt="image8" src="../../_images/image915.png"/></p>
+<p><img alt="image7" src="../../_images/image82.png"/></p>
+<p><img alt="image8" src="../../_images/image92.png"/></p>
 <p>To enable debug output across all U-Boot source code, first add CONFIG_LOGLEVEL=8 to $HR_TOP_DIR/uboot/configs/*defconfig, then add KBUILD_CFLAGS += -DDEBUG=1 to the top-level Makefile, as shown below:</p>
-<p><img alt="image9" src="../../_images/image106.png"/></p>
-<p><img alt="image10" src="../../_images/image1112.png"/></p>
+<p><img alt="image9" src="../../_images/image102.png"/></p>
+<p><img alt="image10" src="../../_images/image114.png"/></p>
 </section>
 <section id="common-commands">
 <h3 id="common-commands"><span class="section-number">5.2.4.2. </span>Common Commands<a class="headerlink" href="#common-commands" title="Link to this heading">¶</a></h3>
@@ -794,7 +794,7 @@ fastboot<span class="w"> </span>udp<span class="w"> </span><span class="c1">#Fas
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

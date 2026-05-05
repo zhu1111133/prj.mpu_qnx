@@ -67,8 +67,10 @@ static void clear_all_calib(void)
 	sensor_iq_ctx_ptr_t calib_ctx = NULL;
 	for (i = 0; i < (uint32_t)SENSOR_IQ_MAX_CTX_NUM; i++) {
 		calib_ctx = sensor_iq_get_ctx(i);
-		if (calib_ctx->calib.initialized) {
-			calib_ctx->calib.initialized = 0;
+		if (calib_ctx != NULL) {
+			if (calib_ctx->calib.initialized) {
+				calib_ctx->calib.initialized = 0;
+			}
 		}
 	}
 }
@@ -82,7 +84,8 @@ static void clear_calib_by_slot_file(int64_t c_file)
 		if (c_file == calib_dev_ctx.port_file[i]) {
 			calib_dev_ctx.port_file[i] = 0;
 			calib_ctx = sensor_iq_get_ctx(i);
-			calib_ctx->calib.initialized = 0;
+			if (calib_ctx != NULL)
+				calib_ctx->calib.initialized = 0;
 			sen_debug(NULL, "[flow%d] is destory, port_file %lld.\n", i, c_file);
 			break;
 		}
@@ -179,6 +182,9 @@ static int32_t calib_create(camera_calib_t *ptr, int64_t c_file)
 	if (ret) {
 		return ret;
 	}
+
+	if (calib_ctx == NULL)
+		return -ENODEV;
 
 	calib_ctx->calib.initialized = 0;
 
@@ -543,8 +549,10 @@ static void sensor_iq_ctx_destory(void)
 
 	for (i = 0; i < SENSOR_IQ_MAX_CTX_NUM; i++) {
 		calib_ptr = sensor_iq_get_ctx(i);
-		calib_ptr->calib.calib_mem_size = 0;
-		memset(calib_ptr, 0, sizeof(sensor_iq_ctx_t));
+		if (calib_ptr != NULL) {
+			calib_ptr->calib.calib_mem_size = 0;
+			memset(calib_ptr, 0, sizeof(sensor_iq_ctx_t));
+		}
 	}
 }
 
@@ -556,8 +564,10 @@ static int32_t sensor_iq_ctx_create(void)
 
 	for (i = 0u; i < SENSOR_IQ_MAX_CTX_NUM; i++) {
 		calib_ptr = sensor_iq_get_ctx(i);
-		calib_ptr->flow_id = i;
-		calib_ptr->calib.calib_mem_size = SENSOR_IQ_MAX_CALIB_DATA_SIZE;
+		if (calib_ptr != NULL) {
+			calib_ptr->flow_id = i;
+			calib_ptr->calib.calib_mem_size = SENSOR_IQ_MAX_CALIB_DATA_SIZE;
+		}
 	}
 
 	return ret;

@@ -47,7 +47,7 @@
   
   
     <title>4. FAQ</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -322,6 +322,10 @@
         <li class="md-nav__item"><a href="#vdsp-memory-allocation-usage-recommendations" class="md-nav__link">4.18. VDSP Memory Allocation Usage Recommendations</a>
         </li>
         <li class="md-nav__item"><a href="#description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios" class="md-nav__link">4.19. Description of abnormal logs during VDSP exit and restart scenarios</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-safety-compilation-option-usage-instructions" class="md-nav__link">4.20. VDSP -safety Compilation Option Usage Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-memcpy-performance-explanation" class="md-nav__link">4.21. VDSP memcpy Performance Explanation</a>
         </li></ul>
             </nav>
         </li>
@@ -460,6 +464,20 @@
       <a href="#description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios" class="md-nav__link">4.19. Description of abnormal logs during VDSP exit and restart scenarios</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vdsp-safety-compilation-option-usage-instructions" class="md-nav__link">4.20. VDSP -safety Compilation Option Usage Instructions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vdsp-memcpy-performance-explanation" class="md-nav__link">4.21. VDSP memcpy Performance Explanation</a>
+      
+    
     </li></ul>
     
     </li></ul>
@@ -553,6 +571,10 @@
         <li class="md-nav__item"><a href="#vdsp-memory-allocation-usage-recommendations" class="md-nav__link">4.18. VDSP Memory Allocation Usage Recommendations</a>
         </li>
         <li class="md-nav__item"><a href="#description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios" class="md-nav__link">4.19. Description of abnormal logs during VDSP exit and restart scenarios</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-safety-compilation-option-usage-instructions" class="md-nav__link">4.20. VDSP -safety Compilation Option Usage Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-memcpy-performance-explanation" class="md-nav__link">4.21. VDSP memcpy Performance Explanation</a>
         </li></ul>
             </nav>
         </li>
@@ -652,6 +674,7 @@ To support viewing the status of more than 32 threads, you can increase the size
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">cycle_check</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">arg</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">unused</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">countMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span>
+<span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -692,20 +715,30 @@ To support viewing the status of more than 32 threads, you can increase the size
 </section>
 <section id="vdsp-memory-allocation-usage-recommendations">
 <h2 id="vdsp-memory-allocation-usage-recommendations"><span class="section-number">4.18. </span>VDSP Memory Allocation Usage Recommendations<a class="headerlink" href="#vdsp-memory-allocation-usage-recommendations" title="Link to this heading">¶</a></h2>
-<blockquote>
-<div><ol class="arabic simple">
+<ol class="arabic simple">
 <li><p>Currently, users can allocate memory through the external interface of libhbmem and then map it using VDSP’s map interface for use by the VDSP firmware. However, in this scenario, an “import failed” log may appear when the application exits abnormally, but this does not affect the normal functioning of VDSP. The main reason is that memory reclamation through libhbmem may occur before the import operation when the application exits.</p></li>
 <li><p>It is recommended that users allocate memory using the external interface of Libvdsp.</p></li>
 </ol>
-</div></blockquote>
 </section>
 <section id="description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios">
 <h2 id="description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios"><span class="section-number">4.19. </span>Description of abnormal logs during VDSP exit and restart scenarios<a class="headerlink" href="#description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios" title="Link to this heading">¶</a></h2>
-<blockquote>
-<div><ol class="arabic simple">
+<ol class="arabic simple">
 <li><p>During restart or shutdown procedures, unexpected resource behavior may cause abnormal log entries. Such log entries can be safely ignored as long as they do not affect business processes.</p></li>
 </ol>
-</div></blockquote>
+</section>
+<section id="vdsp-safety-compilation-option-usage-instructions">
+<h2 id="vdsp-safety-compilation-option-usage-instructions"><span class="section-number">4.20. </span>VDSP -safety Compilation Option Usage Instructions<a class="headerlink" href="#vdsp-safety-compilation-option-usage-instructions" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>The VDSP functional safety manual requires that when compiling the FuSa version of VDSP, the -safety option should be included. After enabling the -safety option, there are several restrictions. For detailed information, please refer to: XT-CLANG_SafetyManual_RJ_2025_5.pdf.</p></li>
+</ol>
+</section>
+<section id="vdsp-memcpy-performance-explanation">
+<h2 id="vdsp-memcpy-performance-explanation"><span class="section-number">4.21. </span>VDSP memcpy Performance Explanation<a class="headerlink" href="#vdsp-memcpy-performance-explanation" title="Link to this heading">¶</a></h2>
+<p>Since the -safety mode does not support the -LNO:simd option, when the -safety option is enabled, the -LNO:simd option cannot be enabled either. Therefore, after disabling SIMD, the operations that were previously optimized by SIMD will revert to their original methods. For example, a function that is significantly affected is the memcpy function. The impact of SIMD on memcpy is as follows:</p>
+<ol class="arabic simple">
+<li><p>When the optimization level is set to O3 and the -LNO:simd compilation option is enabled, the VDSP memcpy function will be optimized into the __vec_memcpy function. Its bandwidth performance for transferring data between DRAMs is the same as that of __vec_memcpy.</p></li>
+<li><p>When the optimization level is set to O3 and the -LNO:simd compilation option is not enabled, the bandwidth performance of the VDSP memcpy function for transferring data between DRAMs is significantly lower than that of the __vec_memcpy function. If the user compiles the safety version and needs to transfer a large amount of data between DRAMs, it is recommended to use the __vec_memcpy function.</p></li>
+</ol>
 </section>
 </section>
 
@@ -756,7 +789,7 @@ To support viewing the status of more than 32 threads, you can increase the size
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

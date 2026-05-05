@@ -1,0 +1,14 @@
+{
+        "global": {
+                "diag_disable": 1
+        },
+        "txser_0": {
+                "txser_name": "tmax96717",
+                "txser_addr": "0x42",
+                "bus_select": 1,
+                "extra_mode": 7,
+                "lane_mode": "0x2",
+		"flags": "0x1002",
+                "txser_gpio": [0, 0]
+        }
+}

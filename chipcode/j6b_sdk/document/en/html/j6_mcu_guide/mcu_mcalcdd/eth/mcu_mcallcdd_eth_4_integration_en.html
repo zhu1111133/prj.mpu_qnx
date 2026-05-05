@@ -47,7 +47,7 @@
   
   
     <title>3.5.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -686,14 +686,14 @@
 <section id="example-ethgeneral">
 <h3 id="example-ethgeneral"><span class="section-number">3.5.5.1.1. </span>Example: EthGeneral<a class="headerlink" href="#example-ethgeneral" title="Link to this heading">¶</a></h3>
 <p>The EthGeneral configuration set is a general configuration of the Eth module that is not specific to the controller. The following is a reference configuration:</p>
-<img alt="../../../_images/image235.png" class="align-center" src="../../../_images/image235.png"/>
+<img alt="../../../_images/image230.png" class="align-center" src="../../../_images/image230.png"/>
 <ul class="simple">
 <li><p>The ETH module index number EthIndex and the maximum number of controllers supported EthMaxCtrlsSupported are non-configurable parameters.</p></li>
 <li><p>The ETH main function period EthMainFunctionPeriod should match the actual scheduling. This configuration does not take effect in the code.</p></li>
 <li><p>DET development error reporting, driver version retrieval API, TX/RX statistics retrieval API, and global time support API can be enabled or disabled via the checkbox.</p></li>
 <li><p>By default, the Tx Buffer application order needs to be the same as the sending order. If you want to send out of order, you need to check the EthSupportOutOfOrderSend option.</p></li>
 </ul>
-<img alt="../../../_images/image325.png" class="align-center" src="../../../_images/image325.png"/>
+<img alt="../../../_images/image326.png" class="align-center" src="../../../_images/image326.png"/>
 <ul class="simple">
 <li><p>IPv4/ICMP/UDP/TCP checksum offload features are required to be enabled/disabled simultaneously.</p></li>
 <li><p>If multi-core usage is necessary, EthMulticoreSupport is required to be enabled.</p></li>
@@ -739,12 +739,12 @@
 <ul class="simple">
 <li><p>This is a reference to an egress scheduler, and only one scheduler is supported by a controller.</p></li>
 </ul>
-<img alt="../../../_images/image1118.png" class="align-center" src="../../../_images/image1118.png"/>
+<img alt="../../../_images/image1119.png" class="align-center" src="../../../_images/image1119.png"/>
 <ul class="simple">
 <li><p>Scheduler is a necessary configuration item. MAC support multiple Qos scheduling algorithms. SP strict priority scheduling is recommended.</p></li>
 <li><p>EthTotalPacketsPerCycle can be configured only when the scheduling algorithm is WEIGHTED_ROUND_ROBIN, and EthTotalQuantumPerCycle can be configured only when the scheduling algorithm is DEFICIT_WEIGHTED_ROUND_ROBIN. For details, see <a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#configuration-description"><span class="std std-ref">Configuration Description</span></a>.</p></li>
 </ul>
-<img alt="../../../_images/image1211.png" class="align-center" src="../../../_images/image1211.png"/>
+<img alt="../../../_images/image1215.png" class="align-center" src="../../../_images/image1215.png"/>
 <ul class="simple">
 <li><p>Each configured TX FIFO must be referenced by the scheduler.</p></li>
 </ul>
@@ -752,7 +752,7 @@
 <section id="example-ethctrlconfigshaper">
 <h3 id="example-ethctrlconfigshaper"><span class="section-number">3.5.5.1.5. </span>Example: EthCtrlConfigShaper<a class="headerlink" href="#example-ethctrlconfigshaper" title="Link to this heading">¶</a></h3>
 <p>EthCtrlConfigShaper is a set of configuration parameters that support CBS traffic shaping. This is an optional configuration. The following is a reference configuration:</p>
-<img alt="../../../_images/image1311.png" class="align-center" src="../../../_images/image1311.png"/>
+<img alt="../../../_images/image1310.png" class="align-center" src="../../../_images/image1310.png"/>
 <ul class="simple">
 <li><p>Each shaper is required to reference a FIFO, but FIFO_0 cannot be referenced (FIFO_0 has the highest default priority and is not restricted).</p></li>
 <li><p>The unit of the idle slope of the shaper is bits/s. The send slope is the port rate minus the idle slope.</p></li>
@@ -768,7 +768,7 @@
 <li><p>The execution period of the gate control list is EthGateConfigCycleTime and the extension time is EthGateConfigExtendTime (unit: nanoseconds).</p></li>
 <li><p>If frame preemption is disabled, EthReleaseAdvanceTime and EthHoldAdvanceTime do not take effect. For details, see <a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#configuration-description"><span class="std std-ref">Configuration Description</span></a>. If frame preemption is enabled, the preemption type (preemptable/express) needs to be defined for each configured FIFO at the EthPreemptionClassification.</p></li>
 </ul>
-<img alt="../../../_images/image1510.png" class="align-center" src="../../../_images/image1510.png"/>
+<img alt="../../../_images/image158.png" class="align-center" src="../../../_images/image158.png"/>
 <ul class="simple">
 <li><p>The interval for each gate control list could be set separately as EthCtrlConfigInterval.</p></li>
 </ul>
@@ -800,7 +800,7 @@ EthIf_MainFunctionTx() and EthIf_MainFunctionRx_xxx()</p>
 </section>
 <section id="data-transmission-in-interrupt-mode">
 <h3 id="data-transmission-in-interrupt-mode"><span class="section-number">3.5.5.3.3. </span>Data Transmission in Interrupt Mode<a class="headerlink" href="#data-transmission-in-interrupt-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image196.png" class="align-center" src="../../../_images/image196.png"/>
+<img alt="../../../_images/image195.png" class="align-center" src="../../../_images/image195.png"/>
 </section>
 <section id="data-reception-in-polling-mode">
 <h3 id="data-reception-in-polling-mode"><span class="section-number">3.5.5.3.4. </span>Data Reception in Polling Mode<a class="headerlink" href="#data-reception-in-polling-mode" title="Link to this heading">¶</a></h3>
@@ -1003,7 +1003,7 @@ It is worth noting that if the associated configuration is not used, the tool wi
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

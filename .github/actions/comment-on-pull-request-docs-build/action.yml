@@ -1,0 +1,30 @@
+name: Comment on pull request with link to the docs build
+inputs:
+  PULL_REQUEST_ID:
+    required: true
+    type: string
+    description: The pull request number
+  GITHUB_TOKEN:
+    required: true
+    type: string
+    description: Github API token to fetch the docs URL, and to read and write the comments in pull request.
+  docs_url:
+    required: false
+    type: string
+    description: The URL where the documentation is published
+  project_name:
+    required: true
+    type: string
+    description: The name of the project to display in the PR comment
+runs:
+  using: "composite"
+  steps:
+    - name: "Post pull request comment with docs URL"
+      if: ${{ inputs.docs_url != '' }}
+      shell: bash
+      run: bash $GITHUB_ACTION_PATH/comment_with_docs_build_link.sh
+      env:
+        PULL_REQUEST_ID: ${{ inputs.PULL_REQUEST_ID }}
+        GITHUB_TOKEN: ${{ inputs.GITHUB_TOKEN }}
+        DOCS_URL: ${{ inputs.docs_url }}
+        PROJECT_NAME: ${{ inputs.project_name }}

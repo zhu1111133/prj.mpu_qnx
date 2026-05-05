@@ -47,7 +47,7 @@
   
   
     <title>20.1. Recovery Boot Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -384,7 +384,7 @@
         </li>
         <li class="md-nav__item"><a href="#exiting-recovery-mode" class="md-nav__link">20.1.6. Exiting Recovery Mode</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">20.1.7. 注意事项</a>
+        <li class="md-nav__item"><a href="#precautions" class="md-nav__link">20.1.7. Precautions</a>
         </li></ul>
             </nav>
         </li>
@@ -436,7 +436,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#id5" class="md-nav__link">20.1.7. 注意事项</a>
+      <a href="#precautions" class="md-nav__link">20.1.7. Precautions</a>
       
     
     </li></ul>
@@ -583,7 +583,7 @@
         </li>
         <li class="md-nav__item"><a href="#exiting-recovery-mode" class="md-nav__link">20.1.6. Exiting Recovery Mode</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">20.1.7. 注意事项</a>
+        <li class="md-nav__item"><a href="#precautions" class="md-nav__link">20.1.7. Precautions</a>
         </li></ul>
             </nav>
         </li>
@@ -603,7 +603,7 @@
 <p>In the J6X recovery mode, after repeated boot failures (eight times), the system will load a backup system that is stored in specific locations on the flash memory or block device on the next boot attempt, and this backup system allows the system to boot into a simplified recovery environment, which consists of two main parts: recovery boot and recovery system.</p>
 <p>Methods for Entering Recovery Mode:</p>
 <ul class="simple">
-<li><p>Active entry into recovery mode using the <code class="docutils literal notranslate"><span class="pre">reboot</span> <span class="pre">recovery</span></code>command in the Acore console (passes specific boot parameters on AON SRAM to enter recovery mode on the next reboot).</p></li>
+<li><p>Active entry into recovery mode using the <code class="docutils literal notranslate"><span class="pre">reboot</span> <span class="pre">recovery</span></code> command in the Acore console (passes specific boot parameters on AON SRAM to enter recovery mode on the next reboot).</p></li>
 <li><p>Passive entry into recovery mode after eight consecutive boot failures (on the ninth attempt).</p></li>
 </ul>
 <p>For details on specific modes and slot switching, refer to the MCU Boot Design document <a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#id1"><span class="std std-ref">Overall Boot Process</span></a>.</p>
@@ -617,7 +617,7 @@
 <figure class="align-default">
 <img alt="" src="../../_images/recovery_boot_en.png"/>
 </figure>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>s1: The BootROM loads and start the HSM recovery.
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>s1: The BootROM loads and starts the HSM recovery.
 s2: The HSM checks the boot mode; if it is recovery mode, it decrypts and verifies the SBL from the recovery partition and starts it.
 s3: The SBL loads the MCU domain image from the recovery partition into a designated location in SRAM.
 s4: The SBL verifies the digital signature of the image loaded into SRAM and starts the MCU and other associated images.
@@ -798,7 +798,7 @@ make<span class="w"> </span>menuconfig<span class="w">   </span><span class="c1"
 </pre></div>
 </div>
 <p>The generated image can be found at:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">$PRODUCT_IMAGE_DIR</span>/recovery_img$<span class="w">  </span><span class="c1">##The generated recovery image is in this directory</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">$PRODUCT_IMAGE_DIR</span>/recovery_img<span class="w">  </span><span class="c1">##The generated recovery image is in this directory</span>
 </pre></div>
 </div>
 </section>
@@ -809,7 +809,7 @@ make<span class="w"> </span>menuconfig<span class="w">   </span><span class="c1"
 <li><p>Note: The recovery image needs to be burned before the lifecycle is less than 4 (OHP). After OHP, the system will re-encrypt the original recovery image, at this time, the recovery image cannot be updated through conventional fastboot and dd methods, and it cannot be started after burning it. (Because there is no re-encryption)</p></li>
 <li><p>Method 1: Use fastboot flash_all after generating the recovery image.</p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PRODUCT_IMAGE_DIR</span>/<span class="w">  </span><span class="c1">## Navigate to img_package directory</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PRODUCT_IMAGE_DIR</span><span class="w">  </span><span class="c1">## Navigate to img_package directory</span>
 ./flash_all.sh<span class="w">    </span><span class="c1">##This will flash the recovery image if the recovery image is generated</span>
 </pre></div>
 </div>
@@ -838,8 +838,8 @@ make<span class="w"> </span>menuconfig<span class="w">   </span><span class="c1"
 </pre></div>
 </div>
 </section>
-<section id="id5">
-<h2 id="id5"><span class="section-number">20.1.7. </span>注意事项<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<section id="precautions">
+<h2 id="precautions"><span class="section-number">20.1.7. </span>Precautions<a class="headerlink" href="#precautions" title="Link to this heading">¶</a></h2>
 <p>In the QNX system, to streamline the recovery system, we by default only enable the most basic functions such as UART and eMMC.
 Therefore, during the boot/reboot phase, some error messages may appear, for example, UART depends on FUSA, but FUSA is not integrated in recovery mode.
 As a result, UART startup may print an error message: “uart diag_fusa_func_register fail, ret=-1”, this can be ignored or adapted by the customer based on their specific requirements.</p>
@@ -893,7 +893,7 @@ As a result, UART startup may print an error message: “uart diag_fusa_func_reg
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

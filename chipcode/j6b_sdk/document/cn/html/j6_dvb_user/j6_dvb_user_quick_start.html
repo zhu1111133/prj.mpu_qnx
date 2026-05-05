@@ -47,7 +47,7 @@
   
   
     <title>1. 快速部署指南</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -249,9 +249,11 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.2.2.1. 软件目录结构</a>
         </li>
-        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.2. ACORE镜像编译环境搭建</a>
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">1.2.2.2. MCU镜像编译环境搭建</a>
         </li>
-        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.3. VDSP镜像编译环境搭建</a>
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.3. ACORE镜像编译环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.4. VDSP镜像编译环境搭建</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -497,9 +499,11 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.2.2.1. 软件目录结构</a>
         </li>
-        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.2. ACORE镜像编译环境搭建</a>
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">1.2.2.2. MCU镜像编译环境搭建</a>
         </li>
-        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.3. VDSP镜像编译环境搭建</a>
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.3. ACORE镜像编译环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.4. VDSP镜像编译环境搭建</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -524,10 +528,10 @@
 <section id="id2">
 <h3 id="id2"><span class="section-number">1.1.1. </span>串口/网口连接软件<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>PC 需配备支持以下两种通讯方式的软件，以实现与开发板的连接：</p>
-<ul class="simple">
+<ol class="arabic simple">
 <li><p>通过 USB 与开发板串口通讯；</p></li>
 <li><p>通过网口以 SSH 协议与开发板通讯。</p></li>
-</ul>
+</ol>
 <p>当使用Windows通过串口连接J6X开发板时，需要注意如下事项：</p>
 <ol class="arabic simple">
 <li><p>安装对应驱动，驱动下载链接：<a class="reference external" href="http://www.ftdichip.cn/Drivers/VCP.htm">http://www.ftdichip.cn/Drivers/VCP.htm</a>。</p></li>
@@ -543,7 +547,7 @@
 <h3 id="tftp"><span class="section-number">1.1.3. </span>TFTP服务器建立及文件传输<a class="headerlink" href="#tftp" title="Link to this heading">¶</a></h3>
 <section id="windows-tftp">
 <h4 id="windows-tftp"><span class="section-number">1.1.3.1. </span>Windows TFTP服务器<a class="headerlink" href="#windows-tftp" title="Link to this heading">¶</a></h4>
-<p>使用”tftp_win32”或任意Windows下的tftp服务器程序。</p>
+<p>使用“tftp_win32”或任意Windows下的tftp服务器程序。</p>
 </section>
 <section id="linux-tftp">
 <h4 id="linux-tftp"><span class="section-number">1.1.3.2. </span>Linux TFTP服务器<a class="headerlink" href="#linux-tftp" title="Link to this heading">¶</a></h4>
@@ -729,8 +733,11 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 </tbody>
 </table>
 </section>
+<section id="mcu">
+<h4 id="mcu"><span class="section-number">1.2.2.2. </span>MCU镜像编译环境搭建<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h4>
+</section>
 <section id="acore">
-<h4 id="acore"><span class="section-number">1.2.2.2. </span>ACORE镜像编译环境搭建<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h4>
+<h4 id="acore"><span class="section-number">1.2.2.3. </span>ACORE镜像编译环境搭建<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h4>
 <p>开始编译前需要配置好QNX license和工具链，比如执行：source build_tools/Compiler/qnx800/qnxsdp-env.sh。</p>
 <p>进入代码根目录，执行make lunch命令，选择合适的选项，再执行source envsetup.sh命令。</p>
 <p>docker编译</p>
@@ -743,7 +750,7 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 </div>
 </section>
 <section id="vdsp">
-<h4 id="vdsp"><span class="section-number">1.2.2.3. </span>VDSP镜像编译环境搭建<a class="headerlink" href="#vdsp" title="Link to this heading">¶</a></h4>
+<h4 id="vdsp"><span class="section-number">1.2.2.4. </span>VDSP镜像编译环境搭建<a class="headerlink" href="#vdsp" title="Link to this heading">¶</a></h4>
 <p>VDSP需要在安装了Cadence VDSP License/xplorer/VDSP
 配置核的PC上进行编译，具体编译命令如下：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>vdsp_fw
