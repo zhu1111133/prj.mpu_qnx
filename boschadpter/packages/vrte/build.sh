@@ -78,8 +78,8 @@ function install_package()
     ensure_dir "${RB_INSTALL_PATH}/opt/app/aracom_gateway/"
     copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/app/aracom_gateway/." "${RB_INSTALL_PATH}/opt/app/aracom_gateway/"
     # copy ecu-cfg files of persistency_manager
-    ensure_dir "${RB_INSTALL_PATH}/opt/app/persistency_manager/"
-    copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/." "${RB_INSTALL_PATH}/opt/app/persistency_manager/"
+    # ensure_dir "${RB_INSTALL_PATH}/opt/app/persistency_manager/"
+    # copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/." "${RB_INSTALL_PATH}/opt/app/persistency_manager/"
     
     echo "End of Installing VRTE application target files to ${RB_INSTALL_PATH}/opt/vrte/"
 
