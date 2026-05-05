@@ -62,7 +62,6 @@ mount+:/opt/aos
 # === Rules for type aos_esme_default_t ============
 allow aos_esme_default_t self:ability {
     nonroot
-    fork
     noinherit
     mem_lock
     mem_phys
@@ -109,7 +108,6 @@ allow aos_amp_default_t self:ability {
     pgrp
     iofunc/read
     iofunc/exec
-    fork
 };
 
 allow aos_amp_default_t {
@@ -123,10 +121,6 @@ allow disable_spawn_ptype self:ability {
     prot_exec
     priority
     map_fixed
-    spawn_setuid:120
-    spawn_setgid:220
-    settypeid:disable_spawn_ptype
-    spawn
 };
 
 allow disable_spawn_ptype {
