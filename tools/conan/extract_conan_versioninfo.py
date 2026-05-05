@@ -271,7 +271,19 @@ class ConanVersionExtractor:
                 "ppj_fvg4_app_2bb_b2": version_string,
                 "ppj_fvg4_app_1bb_b2": version_string,
                 "ppj_fvg4_app_2bb_b1_svc": version_string,
-                "ppj_fvg4_app_2bb_b2_svc": version_string
+                "ppj_fvg4_app_2bb_b2_svc": version_string,
+                "ppj_fvg4_series_2bb_b2": version_string,
+                "ppj_fvg4_series_1bb_b2": version_string
+            },
+            "ppj_fvg4_dv_DV": {
+                "ppj_fvg4_dv_app_2bb_b2": version_string,
+                "ppj_fvg4_dv_app_1bb_b2": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "ppj_fvg4_PV": {
+                "ppj_fvg4_dv_app_1bb_c0": version_string,
+                "ppj_fvg4_app_1b": version_string,
+                "ppj_fvg4_sbl": version_string
             },
             "cpj_byd": {
                 "cpj_byd_app_1b": version_string,
@@ -282,12 +294,17 @@ class ConanVersionExtractor:
                 "cpj_chery_app_2bb_b2": version_string,
                 "ppj_fvg4_sbl": version_string
             },
-            "cpj_chery_eva0": {
+            "cpj_chery_e0va": {
                 "cpj_chery_app_2bb_b2": version_string,
                 "ppj_fvg4_sbl": version_string
             },
-            "cpj_chery_pf": {
+            "cpj_chery_dv": {
+                "cpj_chery_dv_app_2bb_b2": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_chery": {
                 "cpj_chery_app_2bb_b2": version_string,
+                "cpj_chery_dv_app_2bb_b2": version_string,
                 "ppj_fvg4_sbl": version_string
             },
             "cpj_gwm": {
@@ -305,6 +322,13 @@ class ConanVersionExtractor:
             },
             "cpj_msil": {
                 "cpj_msil_app_2b": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_nissan": {
+                "cpj_nissan_app_1b": version_string,
+                "cpj_nissan_app_1bb_b2": version_string,
+                "cpj_nissan_app_2b": version_string,
+                "cpj_nissan_app_2bb_b2_svc": version_string,
                 "ppj_fvg4_sbl": version_string
             },
             "cpj_nissan_l42p": {
@@ -373,6 +397,17 @@ class ConanVersionExtractor:
         if version_string:
             print(f"Applied version: {version_string}")
             print(f"Applied to:")
+            print(f"  - ppj_fvg4_app_1b: {version_string}")
+            print(f"  - ppj_fvg4_app_2b: {version_string}")
+            print(f"  - ppj_fvg4_sbl: {version_string}")
+            print(f"  - ppj_fvg4_app_1bb_b2: {version_string}")
+            print(f"  - ppj_fvg4_app_2bb_b2: {version_string}")
+            print(f"  - ppj_fvg4_app_2bb_b1_svc: {version_string}")
+            print(f"  - ppj_fvg4_app_2bb_b2_svc: {version_string}")
+            print(f"  - ppj_fvg4_dv_app_2bb_b2: {version_string}")
+            print(f"  - ppj_fvg4_dv_app_1bb_b2: {version_string}")
+            print(f"  - ppj_fvg4_series_2bb_b2: {version_string}")
+            print(f"  - ppj_fvg4_series_1bb_b2: {version_string}")
             for key in selected_versions.keys():
                 print(f"  - {key}: {version_string}")
 
@@ -383,7 +418,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="Extract Conan package version information"
     )
-    parser.add_argument("--package-name", required=True, help="Conan package name", default="ppj_fvg4_app_1b")
+    parser.add_argument("--package-name", required=True, help="Conan package name", default="ppj_fvg4")
     parser.add_argument("--user", required=False, help="Conan user", default="mpc4_mcu")
     parser.add_argument("--channel", required=True, help="Conan channel", default="test")
     parser.add_argument("--remote", required=True, default="mpc4-release",

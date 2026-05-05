@@ -184,11 +184,11 @@ stages:
               git add ${{ parameters.conan_version_file }}
               git status
               git diff --cached
-              git commit -m "MPCGIV-3738 Sync MCU Bins ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }} / ${{ parameters.conan_version }} for ${{ }}" \
+              git commit -m "MPCGIV-3738 Sync MCU Bins ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }} / ${{ parameters.conan_version }}" \
                -m "  - MCU branch: ${{ parameters.upstream_branch_name }}" \
-               -m "  - MPU Automation branch: $(Build.SourceBranch) \
+               -m "  - MPU Automation branch: $(Build.SourceBranch)" \
                -m "  - MPU release branch: ${{ parameters.upstream_branch_name }}" \
-               -m "  - MCU registry_channel: ${{ parameters.conan_channel }} / ${{ parameters.conan_channel }}" \
+               -m "  - MCU registry_channel: ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }}" \
                -m "  - MPU target release: ${{ parameters.downstream_release_project }}"
               git push origin "HEAD:$DOWNSTREAM_BRANCH"
             displayName: 'Checkout develop branch and prepare PR for mcu changes'
