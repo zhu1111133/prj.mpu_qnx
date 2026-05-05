@@ -8,7 +8,7 @@ HOST_MKIFS := mkifs
 
 SUFFIXES := .build .ifs .bin
 
-.PHONY: all clean j6 install
+.PHONY: all clean j6 install force_rebuild_buildfile
 
 all: clean recovery j6
 
@@ -27,7 +27,9 @@ else
 RELEASE_ONLY := \#
 endif
 
-hobot_j6b.build: hobot_j6b.build.in
+force_rebuild_buildfile:
+
+hobot_j6b.build: hobot_j6b.build.in force_rebuild_buildfile
 	sed 's|@RELEASE_ONLY@|$(RELEASE_ONLY)|g' $< > $@
 
 ifs-hobot-j6b.bin: hobot_j6b.build
