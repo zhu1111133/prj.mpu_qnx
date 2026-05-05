@@ -1265,6 +1265,7 @@ allow pfctl_t self:ability {
 allow_attach random_t {
     /dev/random
     /dev/urandom
+    /dev/hwrng
 };
 allow random_t self:ability {
     pathspace
