@@ -71,6 +71,7 @@ private:
     void daGetActiveBootChain(Message& msg) const;
     void diagGetActiveBootChain(Message& msg) const;
     void changeBootChain(Message& msg) const;
+    void restoreBootChain(Message& msg) const;
     void diagChangeBootChain(Message& msg) const;
 
     String getActiveBootChain() const;

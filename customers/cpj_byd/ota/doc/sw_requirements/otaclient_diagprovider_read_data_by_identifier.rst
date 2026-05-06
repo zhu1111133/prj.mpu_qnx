@@ -13,13 +13,13 @@ The following chapter describes all requirements for `OTA dia read data by ident
 .. req-sw:: Diagnostic Read data by identifier service NRC - Request out of range
    :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_RDBI_05
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
-   :da_feature_name:
+   :derives: CB_845739
+   :da_general_comment: Reviewed with peer developer and test engineer
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
@@ -38,13 +38,13 @@ The following chapter describes all requirements for `OTA dia read data by ident
 .. req-sw:: Diagnostic Read data by identifier service NRC - Invalid message length
    :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_RDBI_06
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
-   :da_feature_name:
+   :derives: CB_845739
+   :da_general_comment: Reviewed with peer developer
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria:

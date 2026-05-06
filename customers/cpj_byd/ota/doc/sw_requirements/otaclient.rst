@@ -8,12 +8,12 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of otaclient - component of FunctionManager
    :id: REQ_SW_BYD_OTA_OTACLIENT_01
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
-   :da_feature_name:
+   :derives: CB_845739
+   :da_general_comment: Reviewed with peer developer and test engineer
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_test_platform: Review
@@ -24,12 +24,12 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of BootChainProvider
    :id: REQ_SW_BYD_OTA_OTACLIENT_02
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: 
-   :da_feature_name:
+   :derives: CB_845739
+   :da_general_comment: Reviewed with peer developer and test engineer
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_test_platform: Review
@@ -40,12 +40,12 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of DiagProvider
    :id: REQ_SW_BYD_OTA_OTACLIENT_03
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: 
-   :da_feature_name:
+   :derives: CB_845739
+   :da_general_comment: Reviewed with peer developer and test engineer
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_test_platform: Review
@@ -56,12 +56,12 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of UcmmRequester
    :id: REQ_SW_BYD_OTA_OTACLIENT_04
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: 
-   :da_feature_name:
+   :derives: CB_845739
+   :da_general_comment: Reviewed with peer developer and test engineer
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_test_platform: Review
@@ -72,12 +72,12 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of VdaRequester
    :id: REQ_SW_BYD_OTA_OTACLIENT_05
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: 
-   :da_feature_name:
+   :derives: CB_845739
+   :da_general_comment: Reviewed with peer developer and test engineer
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_test_platform: Review
@@ -88,12 +88,12 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of VsmRequester
    :id: REQ_SW_BYD_OTA_OTACLIENT_06
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: 
-   :da_feature_name:
+   :derives: CB_845739
+   :da_general_comment: Reviewed with peer developer and test engineer
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_test_platform: Review
@@ -104,12 +104,12 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of VehicleDataRequester
    :id: REQ_SW_BYD_OTA_OTACLIENT_07
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: 
-   :da_feature_name:
+   :derives: CB_845739
+   :da_general_comment: Reviewed with peer developer and test engineer
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_test_platform: Review
