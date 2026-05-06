@@ -149,7 +149,7 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     //    m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
     //}
     Log_Info(m_paraRef.log) << "sync update state to --> " << static_cast<UInt32>(m_installStatus) << " " << DiagGetResultInd::str(m_installStatus);
-    const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str());
+    const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str()); //PRQA S 2427, 5024, 5031, 5368
     if (ret != 0)
     {
         Log_Error(m_paraRef.log) << "Write m_installStatus to ota_install_status.txt failed!";
@@ -549,7 +549,7 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
-    const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str());
+    const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str()); //PRQA S 2427, 5024, 5031, 5368
     if (ret != 0)
     {
         Log_Error(m_paraRef.log) << "Write m_installStatus to ota_install_status.txt failed!";
@@ -662,7 +662,7 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
             m_installStatus = diagGetResultInd->installStatus();
             Log_Trace(m_paraRef.log) << "Progress:" << std::hex << static_cast<UInt32>(m_installProgress);
             Log_Trace(m_paraRef.log) << "Status:" << DiagGetResultInd::str(m_installStatus);
-            const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str());
+            const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str()); //PRQA S 2427, 5024, 5031, 5368
             if (ret != 0)
             {
                 Log_Error(m_paraRef.log) << "Write m_installStatus to ota_install_status.txt failed!";
@@ -742,7 +742,7 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
                 Log_Error(m_paraRef.log) << "diagSecurityVerifyRes: security verify failed, marking progress 0xFF";
                 m_installProgress = 0xFFU;
                 m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifyFailed;
-                const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str());
+                const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str()); //PRQA S 2427, 5024, 5031, 5368
                 if (ret != 0)
                 {
                     Log_Error(m_paraRef.log) << "Write m_installStatus to ota_install_status.txt failed!";

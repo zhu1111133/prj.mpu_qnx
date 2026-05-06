@@ -153,9 +153,17 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
             }
 
-            // Try to set OTA flag
-            const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
-            g_reset_flag = true;
+            // Try to set OTA flag if precondition check passed (vehicle speed, voltage, etc.) 
+            if (response_msg[ARRAY_INDEX_4] == 0x00U)
+            {
+                const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
+                if (ret != 0)
+                {
+                    std::cout << "Write ABFC to ota_mode_signature.txt failed!"<< std::endl;
+                }
+                g_reset_flag = true;
+            }
+
 
             break;
         }
