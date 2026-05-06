@@ -1,14 +1,14 @@
 """
-chipcode/j6b_sdk/external — Bazel filegroup for all migrated external libraries.
+chipcode/j6b_sdk/external — Bazel filegroup for all migrated external components.
 
 Provides a single BUILD label to build every migrated external component at once.
 Extend the filegroup as more components are migrated from native qtargets.mk.
 
-Build all migrated external libraries:
+Build all migrated external components:
   bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/external:external_module
 
   # Or via bazel_build.sh:
-  ./bazel_build.sh -m external
+  ./bazel_build.sh -T //chipcode/j6b_sdk/external:external_module -m external
 """
 
 package(default_visibility = ["//visibility:public"])
