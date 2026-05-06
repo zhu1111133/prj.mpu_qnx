@@ -7,7 +7,7 @@
 #
 # Docker configurations
 #
-export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-release-local/prj-mpu_qnx_j6b_sdk0.8.0:latest"
+export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-release-local/prj-mpu_qnx_j6b_sdk_2.0.0:latest"
 
 #
 # horizon
@@ -26,7 +26,7 @@ export J6B=y
 export HR_TARGET_VENDOR="horizon"
 export HR_TARGET_PROJECT="j6b"
 export HR_CHIP_DIR="j6"
-export TAG_NAME="BSP_V0.9.5_1b_2b_v2.0"
+export TAG_NAME="SDK_V2.0.0_BSP_1b_2b_V2"
 
 #
 # src directory configuration

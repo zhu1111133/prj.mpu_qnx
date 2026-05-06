@@ -171,6 +171,7 @@ typedef struct vin_cim_private_s{
 	u32 sensor_frame_count;
 	u32 is_odd_frame;
 	u32 endian_mode;
+	u8 drop_cur_frame;
 } vin_cim_private_t;
 
 /**

@@ -47,7 +47,7 @@
   
   
     <title>1.3. Compilation of Tuning Parameters</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -418,7 +418,7 @@ The compilation method is divided into two processes: parameter saving and param
 <section id="parameter-saving">
 <h2 id="parameter-saving"><span class="section-number">1.3.1. </span>Parameter Saving<a class="headerlink" href="#parameter-saving" title="Link to this heading">¶</a></h2>
 <p>Open the control-tool utility and click on save static/dynamic calibration parameters to save the json file. The saving illustration is shown in the figure below.</p>
-<p><img alt="image9" src="../../_images/image918.png"/></p>
+<p><img alt="image9" src="../../_images/image99.png"/></p>
 <p>The saved json parameters are named static-calibrations.json and dynamic-calibrations.json by default. Since the default names are not easily recognizable, it is recommended to rename them in the format of module name + number of patterns + output mode + module manufacturer + dynamic/static.json.
 Customers can also name them according to their own preferences, but they must end with _dynamic.json or _static.json.</p>
 </section>
@@ -427,14 +427,14 @@ Customers can also name them according to their own preferences, but they must e
 <p>Each version of the SDK provides a complete compilation tool. Execute ‘make’ in the directory hbre/camsys/libcam/src/tools/host_calibration/json2c to compile the j2cf tool, and then copy it to the directory hbre/camsys/libcam/src/tools/host_calibration/generate_lib.
 After configuring the environment variables, run the compilation command: bd sys “cd hbre/camsys/libcam/src/tools/host_calibration/generate_lib; make all”, which will generate the dynamic link library *.so, intermediate files *.c, and backup files *.tar.gz.
 The compiled files are illustrated in the figure below.</p>
-<p><img alt="image10" src="../../_images/image109.png"/></p>
+<p><img alt="image10" src="../../_images/image103.png"/></p>
 <p>Illustration of Compiled Files</p>
 </section>
 <section id="parameter-deployment">
 <h2 id="parameter-deployment"><span class="section-number">1.3.3. </span>Parameter Deployment<a class="headerlink" href="#parameter-deployment" title="Link to this heading">¶</a></h2>
 <p>After compilation, place the dynamic link library *.so into the development board. When calib_lname is not set or is empty, the system defaults to the tuning parameter library.
 If users need to use a custom tuning parameter library, modify the calib_lname field in hb_j6dev.json, as shown in the figure.</p>
-<p><img alt="image11" src="../../_images/image1115.png"/></p>
+<p><img alt="image11" src="../../_images/image1110.png"/></p>
 <p>Illustration of Modifications for Parameter Deployment</p>
 </section>
 </section>
@@ -486,7 +486,7 @@ If users need to use a custom tuning parameter library, modify the calib_lname f
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

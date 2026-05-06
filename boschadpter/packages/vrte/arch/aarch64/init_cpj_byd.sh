@@ -86,12 +86,19 @@ ensure_someip_server_mac()
 
 ensure_someip_alias_ip
 ensure_someip_server_mac
-pfctl -d
 
 echo "BSW: App initialization"
 
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
+
+# Key inject APP
+if [ -x /opt/app/secmanager/bin/keyinject_app ]; then
+ 	echo "KEYINJECT_APP: Found and executable, starting..."
+ 	nohup /opt/app/secmanager/bin/keyinject_app > /dev/slog2/stdout 2>&1 &
+else
+ 	echo "KEYINJECT_APP: Not found or not executable, skipping."
+fi
 
 if [ -x "$vrte_start_script" ]; then
 	echo "VRTE startup found, executing..."

@@ -5,7 +5,7 @@
 			"[ ! -d ${SRC_INSTALL_DIR}/testcase ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/testcase ${DEPLOY_ASW_DIR}",
 			"[ ! -d ${SRC_INSTALL_DIR}/sample ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/sample ${DEPLOY_ASW_DIR}",
 			"[ ! -d ${SRC_INSTALL_DIR}/utils ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/utils/* ${DEPLOY_ASW_DIR}/utils",
-			"mk_qtd_fs.sh ${DEPLOY_ASW_DIR} asw 1536"
+			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/asw.build ${DEPLOY_ASW_DIR} ${PRODUCT_IMAGE_DIR}/asw.img"
 		],
 		"depends": ["boot_a"],
 		"medium": "emmc",

@@ -287,7 +287,8 @@ public:
     {
         return m_dataformat;
     }
-    const std::vector<uint8_t>& fileMD5Value() const
+    void fileMD5Value() && = delete;
+    const std::vector<uint8_t>& fileMD5Value() const&
     {
         return m_md5Value;
     }

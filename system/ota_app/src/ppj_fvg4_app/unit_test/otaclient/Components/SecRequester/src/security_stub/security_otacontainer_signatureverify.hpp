@@ -25,6 +25,7 @@ enum class SignatureVerifyResult : uint8_t {
     E_CERT_SIGNATURE_EXTRACTION_FAIL,
     E_CONTENT_EXTRACTION_FAIL,
     E_USER_CERT_HASH_FAIL,
+    E_ROOT_KEY_FETCH_FAIL,
     E_CERT_SIGNATURE_VERIFY_FAIL,
     E_PUBLIC_KEY_EXTRACTION_FAIL,
     E_CONTAINER_HASH_FAIL,
@@ -36,11 +37,10 @@ enum class EcdsaVerifyResult : uint8_t {
     E_SUCCESS = 0,
     E_INVALID_PARAMETERS,
     E_KEY_INIT_FAIL,
-    E_KEY_STORE_FAIL,
     E_KEY_IMPORT_FAIL,
-    E_KEY_ALLOC_FAIL,
     E_AKCIPHER_INIT_FAIL,
-    E_VERIFY_FAIL
+    E_VERIFY_FAIL,
+    E_KEY_ALLOC_FAIL
 };
 
 std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
@@ -48,10 +48,6 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
 
 std::vector<uint8_t> read_file_data(ComponentParameterRef& m_paraRef,
                                     const std::string& file_path);
-
-EcdsaVerifyResult init_ImportKey(ComponentParameterRef& m_paraRef,
-                                 const char* key_path,
-                                 int64_t& key_id);
 
 EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
                                    const uint8_t* key, size_t keylen,

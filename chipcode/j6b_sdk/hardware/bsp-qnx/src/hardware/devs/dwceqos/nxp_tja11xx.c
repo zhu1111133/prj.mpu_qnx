@@ -1,7 +1,13 @@
+#ifdef UNIT_TEST
+#include "unit_test/nxp_tja11xx_ut/nxp_tja11xx_ut.h"
+#else
 #include "nxp_tja11xx.h"
+#endif
 
 uint64_t tx_delay = DEFAULT_ID_PS;
 uint64_t rx_delay = DEFAULT_ID_PS;
+
+#ifndef UNIT_TEST
 
 static device_method_t tja11xxphy_methods[] = {
 	/* device interface */
@@ -20,16 +26,18 @@ static driver_t tja11xxphy_driver = {
 
 DRIVER_MODULE(tja11xxphy, miibus, tja11xxphy_driver, 0, 0);
 
-static const struct mii_phy_funcs tja11xxphy_funcs = {
-	tja11xxphy_service,
-	tja11xxphy_status,
-	tja11xxphy_c45_soft_reset
-};
-
 static const struct mii_phydesc tja11xxphy[] = {
 	MII_PHY_DESC(xxNXP, 1103),
 	MII_PHY_DESC(xxNXP, 1120),
 	MII_PHY_END
+};
+
+#endif
+
+static const struct mii_phy_funcs tja11xxphy_funcs = {
+	tja11xxphy_service,
+	tja11xxphy_status,
+	tja11xxphy_c45_soft_reset
 };
 
 int tja11xxphy_probe(device_t dev)
@@ -39,24 +47,9 @@ int tja11xxphy_probe(device_t dev)
 
 static void phy_100ms_callout(void *arg)
 {
-    // uint16_t module_id = 0;
-    // uint16_t event_id = 0;
-	// uint8_t event_status = 0;
-	// int32_t ret = 0;
 
     struct mii_softc *phy = arg;
 
-	// static int count = 0;
-	// count++;
-	// if(count == 10)
-	// {
-	// 	phy_clear_bits_mmd(phy, CL45_MMD_VEND1, ALWAYS_ACCESSIBLE, BIT(4));
-	// 	phy_set_bits_mmd(phy, CL45_MMD_VEND1, ALWAYS_ACCESSIBLE, BIT(3));
-	// 	// Read core voltage
-	// 	int value = PHY_READEXT(phy, CL45_MMD_VEND1, ALWAYS_ACCESSIBLE);
-
-	// 	printf("set error ALWAYS ACCESSIBLE value is 0x%X\n", value);	
-	// }
 
     // Read core voltage
 	int value = PHY_READEXT(phy, CL45_MMD_VEND1, ALWAYS_ACCESSIBLE);
@@ -67,6 +60,8 @@ static void phy_100ms_callout(void *arg)
 	{
 		if(((value & 0x20) != 0) || ((value & 0x10) == 0) || ((value & 0x08) != 0) || ((value & 0x04) == 0))
 		{
+			*(volatile uint32_t *)phy->mem_mapped = 0x1;
+
 			printf("Core voltage error with value = 0x%X\n", value);
 
 			value = PHY_READEXT(phy, CL45_MMD_VEND1, CORE_SUPPLY_STATUS);
@@ -77,9 +72,11 @@ static void phy_100ms_callout(void *arg)
 
 			tja11xxphy_c45_soft_reset(phy);
 
-    		tja11xxphy_c45_config_init(phy);
-
-			// ret = hb_diag_send_event(module_id, event_id, event_status);
+    		tja11xxphy_c45_config_init(phy);			
+		}
+		else
+		{
+			*(volatile uint32_t *)phy->mem_mapped = 0x0;
 		}
 	}
 	else
@@ -87,6 +84,8 @@ static void phy_100ms_callout(void *arg)
 		int fusaStatus = PHY_READEXT(phy, CL45_MMD_VEND1, FUSA_STATUS);
 		if(((value & 0x10) != 0) || ((value & 0x08) != 0) || ((value & 0x04) == 0) || (((fusaStatus >> 13) & 0x3) == 0x1))
 		{
+			*(volatile uint32_t *)phy->mem_mapped = 0x1;
+			
 			printf("Core voltage error with value = 0x%X\n", value);
 
 			value = PHY_READEXT(phy, CL45_MMD_VEND1, CORE_SUPPLY_STATUS);
@@ -97,11 +96,13 @@ static void phy_100ms_callout(void *arg)
 
 			tja11xxphy_c45_soft_reset(phy);
 
-    		tja11xxphy_c45_config_init(phy);
-
-			// ret = hb_diag_send_event(module_id, event_id, event_status);
+    		tja11xxphy_c45_config_init(phy);			
 		}
-	}
+		else
+		{
+			*(volatile uint32_t *)phy->mem_mapped = 0x0;
+		}
+	}		
 
     // recall 100ms task
     callout_reset(&phy->phy_co, 10000 / 100, phy_100ms_callout, phy);
@@ -133,6 +134,13 @@ int tja11xxphy_attach(device_t dev)
 	}
 #undef ADD
 	MIIBUS_MEDIAINIT(sc->mii_dev);
+
+	sc->mem_mapped = mmap_device_memory(0, 0x4, PROT_READ|PROT_WRITE, 0, (_uintptr)XDOMAIN_B_Rserved);
+	if ( sc->mem_mapped == MAP_FAILED ) 
+	{
+		perror( "mmap_device_memory for physical address failed" );
+		exit( EXIT_FAILURE );
+	}
 
 	callout_init(&sc->phy_co, 1);
 
@@ -239,11 +247,13 @@ int phy_read_mmd_poll_timeout(struct mii_softc *phy, int devad, int regnum, int 
         long elapsed_us = (now.tv_sec - start.tv_sec) * 1000000L +
                           (now.tv_usec - start.tv_usec);
         if (elapsed_us > timeout_us) {
-            return -1;
+            break;
         }
 
         DELAY(delay_us);
     }
+
+	return -1;
 }
 
 int phy_set_bits_mmd(struct mii_softc *phy, int devad, uint32_t regnum, uint16_t set)
@@ -553,50 +563,6 @@ void tja11xxphy_c45_soft_reset(struct mii_softc *phy)
 					 VEND1_DEVICE_CONTROL,  DEVICE_CONTROL_RESET, 20000,
 					 240000); 
 }
-
-/*
-	config aneg
-*/
-
-// int tja11xxphy_c45_config_aneg(struct mii_softc *phy)
-// {
-// 	int ctrl1, ctrl2, ret;
-// 	struct mii_data *mii = phy->mii_pdata;
-
-// 	ctrl1 = PHY_READEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL1);
-// 	if (ctrl1 < 0)
-// 		return ctrl1;
-
-// 	ctrl2 = PHY_READEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL2);
-// 	if (ctrl2 < 0)
-// 		return ctrl2;
-
-// 	ctrl1 &= ~(CL45_PMA_CTRL1_SPEEDSELEXT | 0x003c);
-// 	/*
-// 	 * PMA/PMD type selection is 1.7.5:0 not 1.7.3:0.  See 45.2.1.6.1
-// 	 * in 802.3-2012 and 802.3-2015.
-// 	 */
-// 	ctrl2 &= ~(CL45_PMA_CTRL2_TYPE | 0x30);
-
-// 	if((mii->mii_media_active & IFM_100_T1) == IFM_100_T1){
-// 		ctrl1 |= 0x2000;
-// 		ctrl2 |= 0x000e;
-// 	}else if((mii->mii_media_active & IFM_1000_T1) == IFM_1000_T1){
-// 		ctrl1 |= 0x0040;
-// 		/* Assume 1000base-T */
-// 		ctrl2 |= 0x000c;
-// 	}
-
-// 	ret = PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL1, ctrl1);
-// 	if (ret < 0)
-// 		return ret;
-
-// 	ret = PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL2, ctrl2);
-// 	if (ret < 0)
-// 		return ret;
-
-// 	return ret;
-// }
 
 int tja11xx_enable_test_mode(struct dwceqos_softc *sc, unsigned long cmd){
 
@@ -984,6 +950,8 @@ int tja11xx_get_cable_fault(struct dwceqos_softc *sc, struct ifdrv *ifd){
 
 	printf("get cable fault\n");
 
+	int deleayTimes = 0;
+
 	// get first phy
 	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
 	
@@ -1015,6 +983,11 @@ int tja11xx_get_cable_fault(struct dwceqos_softc *sc, struct ifdrv *ifd){
 				break;
 			}
 			DELAY(500);
+			deleayTimes++;
+			if(deleayTimes >= 3)
+			{
+				break;
+			}
 		}	
 
 		printf("After enable, CABLE_TEST_REG value is 0x%X\n", value);
@@ -1053,6 +1026,11 @@ int tja11xx_get_cable_fault(struct dwceqos_softc *sc, struct ifdrv *ifd){
 				break;
 			}
 			DELAY(500);
+			deleayTimes++;
+			if(deleayTimes >= 3)
+			{
+				break;
+			}
 		}
 
 		char tdr_state = (value & (0x7 << 12)) >> 12;

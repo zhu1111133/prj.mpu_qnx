@@ -10,7 +10,7 @@ I2c_cfg.h主要包括了所有功能的宏开关以及定义的符号名字。
 +------------------+------------------------------------------------+
 |       Item       |                  Description                   |
 +==================+================================================+
-| Pre-compile time | All code and data is decided before the        |
+| Pre-compile time | All code and data are decided before the       |
 |                  | compiler runs                                  |
 +------------------+------------------------------------------------+
 | Link time        | No data is added when compiling a code, the    |
@@ -19,7 +19,7 @@ I2c_cfg.h主要包括了所有功能的宏开关以及定义的符号名字。
 +------------------+------------------------------------------------+
 | Post-build time  | The data used in the code is not added to the  |
 |                  | code after the compilation and linking is      |
-|                  | completed, but the code point to a flash       |
+|                  | completed, but the code points to a flash      |
 |                  | address by means of a pointer, and the data is |
 |                  | usually provide during the manufacture process |
 |                  | or at a later stage.                           |

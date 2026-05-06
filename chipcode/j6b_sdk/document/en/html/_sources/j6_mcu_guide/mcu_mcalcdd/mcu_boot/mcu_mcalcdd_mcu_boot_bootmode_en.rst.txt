@@ -35,7 +35,7 @@ In Serial Secure Boot mode, the BootRom first loads the HSM firmware, which then
 .. image:: media_en/Secure_Serial_en.png
     :align: center
 
-In Serial Secure CAN Boot mode, the BootROM first loads the HSM FW, which then loads the SBL image. The SBL image sequentially downloads the SPL, MCU, DTB, BL31, Optee, and Uboot images, and then executes the MCU image.  The SPL is started within the MCU image. The SPL image does not load any images related to Acore Boot, but directly performs the Acore Boot operation.
+In Serial Secure CAN Boot mode, the BootROM first loads the HSM FW, which then loads the SBL image. The SBL image sequentially downloads the SPL, MCU, DTB, BL31, OP-TEE, and Uboot images, and then executes the MCU image.  The SPL is started within the MCU image. The SPL image does not load any images related to Acore Boot, but directly performs the Acore Boot operation.
 
 .. image:: media_en/Secure_Serial_CAN_en.png
     :align: center

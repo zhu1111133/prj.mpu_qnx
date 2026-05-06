@@ -42,6 +42,22 @@ public:
 
 enum class future_status { ready, timeout };
 
+inline std::size_t& stubFutureTimeoutCount()
+{
+    static std::size_t count{0U};
+    return count;
+}
+
+inline void stubSetFutureTimeoutCount(std::size_t count)
+{
+    stubFutureTimeoutCount() = count;
+}
+
+inline void stubResetFutureTimeoutCount()
+{
+    stubFutureTimeoutCount() = 0U;
+}
+
 template<typename T, typename E = ErrorCode> class Future;
 
 template<typename T, typename E = ErrorCode>
@@ -69,7 +85,15 @@ public:
     Future() = default;
     T get() { return state_ ? state_->value : T{}; }
     void wait() {}
-    future_status wait_for(std::chrono::seconds) { return future_status::ready; }
+    future_status wait_for(std::chrono::seconds)
+    {
+        auto& count = stubFutureTimeoutCount();
+        if (count > 0U) {
+            --count;
+            return future_status::timeout;
+        }
+        return future_status::ready;
+    }
     std::shared_ptr<typename Promise<T, E>::State> state_;
 };
 
@@ -79,7 +103,15 @@ public:
     Future() = default;
     void get() {}
     void wait() {}
-    future_status wait_for(std::chrono::seconds) { return future_status::ready; }
+    future_status wait_for(std::chrono::seconds)
+    {
+        auto& count = stubFutureTimeoutCount();
+        if (count > 0U) {
+            --count;
+            return future_status::timeout;
+        }
+        return future_status::ready;
+    }
 };
 
 template<typename T, typename E>
@@ -127,6 +159,8 @@ enum class DiagUdsNrcErrc : std::uint8_t {
     kRequestSequenceError = 0x24,
     kRequestOutOfRange = 0x31,
     kSecurityAccessDenied = 0x33,
+    kUploadDownloadNotAccepted = 0x70,
+    kGeneralProgrammingFailure = 0x72,
     kWrongBlockSequenceCounter = 0x73,
     kServiceNotSupportedInActiveSession = 0x7F,
 };
@@ -320,6 +354,18 @@ enum class MsgId {
     kDiagChangeBootChain,
 };
 
+enum class ErrorCode : std::uint16_t {
+    Ok = 0x0000,
+    InsufficientMemory = 1,
+    IncorrectBlock = 2,
+    TransferFailed = 38,
+    WrongMessageType = 1003,
+    InsufficientSpace = 1010,
+    FileNotOpen = 1013,
+    FilePathInvalid = 1014,
+    CreateFolderFailed = 1016,
+};
+
 class Message {
 public:
     virtual ~Message() = default;
@@ -327,8 +373,17 @@ public:
     MsgId getMsgId() const { return msgId_; }
     SeqId getSeqId() const { return seqId_; }
     void setSeqId(SeqId id) { seqId_ = id; }
-    void setErrCode(ara::diag::DiagUdsNrcErrc) { error_ = true; }
+    void setErrCode(ErrorCode errCode) {
+        errCode_ = errCode;
+        error_ = (errCode != ErrorCode::Ok);
+    }
+    ErrorCode getErrCode() const { return errCode_; }
+    void setErrCode(ara::diag::DiagUdsNrcErrc) {
+        errCode_ = ErrorCode::WrongMessageType;
+        error_ = true;
+    }
     bool error_{false};
+    ErrorCode errCode_{ErrorCode::Ok};
     MsgId msgId_{};
     SeqId seqId_{0};
 };
@@ -505,12 +560,21 @@ struct UDS_38_RequestingtoTransferFileAck {
     Vector<UInt8> compressedFileSize;
     Vector<UInt8> FilePosition;
     void setError(UDSMessage::UDSErrorDef) { error_ = true; }
-    void setUdsNrcError(ara::diag::DiagUdsNrcErrc) {}
+    void setUdsNrcError(ara::diag::DiagUdsNrcErrc err) { udsNrcError_ = err; hasUdsNrcError_ = true; }
     Bool hasError() const { return error_; }
-    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc&) const { return false; }
+    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc& err) const
+    {
+        if (!hasUdsNrcError_) {
+            return false;
+        }
+        err = udsNrcError_;
+        return true;
+    }
     Vector<UInt8> getPayload() const { return {}; }
     UInt64 getMaxNumberOfBlockLength() const { return 0; }
     Bool error_{false};
+    Bool hasUdsNrcError_{false};
+    ara::diag::DiagUdsNrcErrc udsNrcError_{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
 struct UDS_34_RequestingtoDownload {
@@ -523,39 +587,67 @@ struct UDS_34_RequestingtoDownload {
 
 struct UDS_34_RequestingtoDownloadAck {
     void setError(UDSMessage::UDSErrorDef) { error_ = true; }
-    void setUdsNrcError(ara::diag::DiagUdsNrcErrc) {}
+    void setUdsNrcError(ara::diag::DiagUdsNrcErrc err) { udsNrcError_ = err; hasUdsNrcError_ = true; }
     Bool hasError() const { return error_; }
-    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc&) const { return false; }
+    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc& err) const
+    {
+        if (!hasUdsNrcError_) {
+            return false;
+        }
+        err = udsNrcError_;
+        return true;
+    }
     Vector<UInt8> getPayload() const { return {}; }
     UInt64 getMaxNumberOfBlockLength() const { return 0; }
     Bool error_{false};
+    Bool hasUdsNrcError_{false};
+    ara::diag::DiagUdsNrcErrc udsNrcError_{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
 struct UDS_36_TransmittingData {
     UInt8 blockSequenceCounter{0};
     Vector<UInt8> data;
     Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
-    Vector<UInt8> getPayload() const { return {}; }
+    Vector<UInt8> getPayload() const { return payload; }
+    Vector<UInt8> payload;
 };
 
 struct UDS_36_TransmittingDataAck {
     UInt8 blockSequenceCounter{0};
     Vector<UInt8> transferResponseParameterRecord;
     void setError(UDSMessage::UDSErrorDef) { error_ = true; }
-    void setUdsNrcError(ara::diag::DiagUdsNrcErrc) {}
+    void setUdsNrcError(ara::diag::DiagUdsNrcErrc err) { udsNrcError_ = err; hasUdsNrcError_ = true; }
     Bool hasError() const { return error_; }
-    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc&) const { return false; }
+    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc& err) const
+    {
+        if (!hasUdsNrcError_) {
+            return false;
+        }
+        err = udsNrcError_;
+        return true;
+    }
     Vector<UInt8> getPayload() const { return {}; }
     Bool error_{false};
+    Bool hasUdsNrcError_{false};
+    ara::diag::DiagUdsNrcErrc udsNrcError_{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
 struct UDS_37_RequestingtoExitDownloadingModeAck {
     void setError(UDSMessage::UDSErrorDef) { error_ = true; }
-    void setUdsNrcError(ara::diag::DiagUdsNrcErrc) {}
+    void setUdsNrcError(ara::diag::DiagUdsNrcErrc err) { udsNrcError_ = err; hasUdsNrcError_ = true; }
     Bool hasError() const { return error_; }
-    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc&) const { return false; }
+    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc& err) const
+    {
+        if (!hasUdsNrcError_) {
+            return false;
+        }
+        err = udsNrcError_;
+        return true;
+    }
     Vector<UInt8> getPayload() const { return {}; }
     Bool error_{false};
+    Bool hasUdsNrcError_{false};
+    ara::diag::DiagUdsNrcErrc udsNrcError_{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
 }  // namespace otaclient
@@ -741,8 +833,11 @@ struct RID_FF01_ProgramDepedenceCheckStart {
 struct RID_FF01_ProgramDepedenceCheckStartAck {
     enum class IndicatesType { Successful, VehicleStatusFail, ProgramCounterFail };
     RID_FF01_ProgramDepedenceCheckStartAck() = default;
-    explicit RID_FF01_ProgramDepedenceCheckStartAck(IndicatesType) {}
-    Vector<UInt8> getPayload() const { return {}; }
+    explicit RID_FF01_ProgramDepedenceCheckStartAck(IndicatesType indicates) : indicates_{indicates} {}
+    Vector<UInt8> getPayload() const { return {static_cast<UInt8>(indicates_)}; }
+    UInt8 getIndicates() const { return static_cast<UInt8>(indicates_); }
+private:
+    IndicatesType indicates_{IndicatesType::Successful};
 };
 struct RID_DD02_SecuritySignatureVerifyStart {
     Vector<UInt8> securitySignatureValue;
@@ -751,8 +846,11 @@ struct RID_DD02_SecuritySignatureVerifyStart {
 struct RID_DD02_SecuritySignatureVerifyStartAck {
     enum class IndicatesType { Successful, OEMSignatureFails };
     RID_DD02_SecuritySignatureVerifyStartAck() = default;
-    explicit RID_DD02_SecuritySignatureVerifyStartAck(IndicatesType) {}
-    Vector<UInt8> getPayload() const { return {}; }
+    explicit RID_DD02_SecuritySignatureVerifyStartAck(IndicatesType indicates) : indicates_{indicates} {}
+    Vector<UInt8> getPayload() const { return {static_cast<UInt8>(indicates_)}; }
+    UInt8 getIndicates() const { return static_cast<UInt8>(indicates_); }
+private:
+    IndicatesType indicates_{IndicatesType::Successful};
 };
 struct RID_DD03_VersionInstallationStart {
     Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
@@ -760,8 +858,11 @@ struct RID_DD03_VersionInstallationStart {
 struct RID_DD03_VersionInstallationStartAck {
     enum class IndicatesType { Successful, Failure, SignatureVerifyResult_FAIL };
     RID_DD03_VersionInstallationStartAck() = default;
-    explicit RID_DD03_VersionInstallationStartAck(IndicatesType) {}
-    Vector<UInt8> getPayload() const { return {}; }
+    explicit RID_DD03_VersionInstallationStartAck(IndicatesType indicates) : indicates_{indicates} {}
+    Vector<UInt8> getPayload() const { return {static_cast<UInt8>(indicates_)}; }
+    UInt8 getIndicates() const { return static_cast<UInt8>(indicates_); }
+private:
+    IndicatesType indicates_{IndicatesType::Successful};
 };
 struct RID_DD04_PartitionSwitchStart {
     Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
@@ -797,7 +898,11 @@ private:
     IndicatesType indicates_{IndicatesType::Successful};
 };
 struct SecurityVerifyStartAck {
-    enum class IndicatesType : UInt8 { Successful = 0, ProcessSecureContainerHeader_FAIL = 0x01 };
+    enum class IndicatesType : UInt8 {
+        Successful = 0,
+        ProcessSecureContainerHeader_FAIL = 0x01,
+        SignatureVerifyResult_FAIL = 0x02
+    };
     static inline UInt8 stubIndicates = static_cast<UInt8>(IndicatesType::Successful);
     SecurityVerifyStartAck() = default;
     explicit SecurityVerifyStartAck(IndicatesType indicates)
@@ -877,6 +982,10 @@ namespace detail {
 struct OtaPersistenceOverrides {
     std::optional<Bool> needNotifyResultFlag;
     std::optional<Bool> blockPartitionSwitchFlag;
+    std::optional<Bool> startUpdateFlag;
+    std::optional<Bool> startActivateFlag;
+    std::optional<Bool> startRevertFlag;
+    std::optional<Bool> doingCampaignFlag;
     std::optional<UInt8> secureBootMode;
 };
 
@@ -896,7 +1005,34 @@ public:
     }
     static UInt16 getOTAState(swupdate::per::Persistence::Ptr&, UInt16 d) { return d; }
     static Bool getEnableRollbackFlag(swupdate::per::Persistence::Ptr&, Bool d) { return d; }
-    static Bool getStartActivateFlag(swupdate::per::Persistence::Ptr&, Bool d) { return d; }
+    static Bool getStartUpdateFlag(swupdate::per::Persistence::Ptr&, Bool d) {
+        auto& store = detail::otaPersistenceOverrides();
+        return store.startUpdateFlag.value_or(d);
+    }
+    static void setStartUpdateFlag(swupdate::per::Persistence::Ptr&, Bool value) {
+        detail::otaPersistenceOverrides().startUpdateFlag = value;
+    }
+    static Bool getStartActivateFlag(swupdate::per::Persistence::Ptr&, Bool d) {
+        auto& store = detail::otaPersistenceOverrides();
+        return store.startActivateFlag.value_or(d);
+    }
+    static void setStartActivateFlag(swupdate::per::Persistence::Ptr&, Bool value) {
+        detail::otaPersistenceOverrides().startActivateFlag = value;
+    }
+    static Bool getStartRevertFlag(swupdate::per::Persistence::Ptr&, Bool d) {
+        auto& store = detail::otaPersistenceOverrides();
+        return store.startRevertFlag.value_or(d);
+    }
+    static void setStartRevertFlag(swupdate::per::Persistence::Ptr&, Bool value) {
+        detail::otaPersistenceOverrides().startRevertFlag = value;
+    }
+    static Bool getDoingCampaignFlag(swupdate::per::Persistence::Ptr&, Bool d) {
+        auto& store = detail::otaPersistenceOverrides();
+        return store.doingCampaignFlag.value_or(d);
+    }
+    static void setDoingCampaignFlag(swupdate::per::Persistence::Ptr&, Bool value) {
+        detail::otaPersistenceOverrides().doingCampaignFlag = value;
+    }
     static String getFingerprintData(swupdate::per::Persistence::Ptr&, String d) { return d; }
     static void setFingerprintData(swupdate::per::Persistence::Ptr&, const String&) {}
     static UInt8 getFingerPrintYear(swupdate::per::Persistence::Ptr&, UInt8 d) { return d; }

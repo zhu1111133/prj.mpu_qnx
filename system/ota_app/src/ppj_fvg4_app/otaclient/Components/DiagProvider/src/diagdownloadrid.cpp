@@ -239,7 +239,17 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
             break;
         }
+        // DD03 re-entrance check, if campaign is already running, give NRC 0x24
+        Bool doingCampaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
+        Bool startUpdateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
+        Bool startActivateFlag = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
+        Bool startRevertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);
         
+        if (doingCampaign || startUpdateFlag || startActivateFlag || startRevertFlag) {
+            Log_Warn(m_paraRef.log) << "Start() Install rejected: previous campaign finished and awaiting reboot acknowledgement.";
+            promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
+            break;
+        }
         // coco begin validated: stub getSecureBootMode returns 0; secure boot install path and nested security-verify failure branch unreachable in UT.
         auto secureboot_result = ota_is_secureboot();
         if (secureboot_result.is_secureboot == false) {
@@ -301,7 +311,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     default: {
         // should not reach here, but give print and NRC
         Log_Error(m_paraRef.log) << "Unhandled RID 0x" << std::hex << routineId;
-        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
+        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
         break;
     }
     // coco end

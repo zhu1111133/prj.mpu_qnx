@@ -1,11 +1,11 @@
 diff --git a/hardware/minsys-qnx/images/hobot_j6b.build b/hardware/minsys-qnx/images/hobot_j6b.build
-index 4383556e23..718a336569 100755
+index 4b3230518e..9b8d75fe3b 100644
 --- a/hardware/minsys-qnx/images/hobot_j6b.build
 +++ b/hardware/minsys-qnx/images/hobot_j6b.build
-@@ -35,7 +35,7 @@
-     PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin
+@@ -40,7 +40,7 @@
      # [+raw]
      LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci:/app/lib
+     MM_CLEANUP_PRIO=30
 -    [+keeplinked] procnto-smp-instr -mr -bl
 +    [+keeplinked] procnto-smp-instr -mr -bl -P 220
  }

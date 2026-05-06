@@ -113,8 +113,6 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
         if (strategyPtr != nullptr) {
             // 1.2 prepare input, need check withh diag / VRTE how to get these info
-            uint8_t currentSession = 2; // TODO: m_providerPtr->GetCurrentSession();
-            uint8_t currentSecLevel = 0x02; // TODO: m_providerPtr->GetCurrentSecurityLevel();
             uint32_t progStateMask = 0xFFFFFFFFu; // TODO: Get real state
             
             // suppress bit, need check with VRTE
@@ -122,8 +120,6 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             bool isFunctionalRequest = false; // TODO: Check metaInfo?
 
             checker::CheckContext ctx{};
-            ctx.currentSession = currentSession;
-            ctx.currentSecLevel = currentSecLevel;
             ctx.hasData = !requestData.empty();
             ctx.reqDataLen = requestData.size();
             Log_Debug(m_paraRef.log) << "Req data size " << std::hex << requestData.size();

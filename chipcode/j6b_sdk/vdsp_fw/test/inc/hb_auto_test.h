@@ -113,6 +113,7 @@ int32_t hb_msg_vdsp_api_test_func(rpmsg_handle *handle_test, int32_t *param);
 int32_t hb_libipcfhal_multi_thread_test_func(rpmsg_handle *handle_test, int32_t *param);
 int32_t hb_hwlock_test_func(rpmsg_handle *handle_test, int32_t *param);
 int32_t hb_trace_test_func(rpmsg_handle *handle_test, int32_t *param);
+int32_t hb_stl_test_func(rpmsg_handle *handle_test, int32_t *param);
 
 int32_t XosCond_test(void);
 int32_t XosBarrier_test(void);

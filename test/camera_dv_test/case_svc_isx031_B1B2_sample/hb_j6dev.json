@@ -10,7 +10,7 @@
 		"deserial_name": "max96724",
 		"deserial_addr": "0x27",
 		"deserial_gpio": {
-			"camerr_pin": [5],
+			"camerr_pin": [7,8,1,2],
 			"trig_pin": [0]
 		},
     "lane_mode": "0x904",

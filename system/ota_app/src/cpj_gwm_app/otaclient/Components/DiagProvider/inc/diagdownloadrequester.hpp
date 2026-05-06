@@ -90,7 +90,7 @@ private:
     std::shared_ptr<DiagProvider> m_providerPtr;
     UInt64 m_maxNumberBlockLen{0};
     UInt8 m_upOrDown{0};
-    UInt8 m_upFileKd{3};
+    UInt8 m_upFileKd{4};
 };
 
 }  // namespace otaclient

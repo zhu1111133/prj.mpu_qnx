@@ -101,7 +101,7 @@ public:
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
-	Future<SecurityVerifyStartAck> diagSecurityVerify();
+    Future<SecurityVerifyStartAck> diagSecurityVerify();
     void diagSecurityVerifyRes(Message& msg);
     void setPendingInstallPayload(const Vector<UInt8>& payload) { m_pendingInstallPayload = payload; }
 

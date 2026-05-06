@@ -9,7 +9,7 @@
 **SBL**\ ：（Second BootLoader）二级引导加载程序。Serial Boot，SBL负责加载SPL镜像、加载并启动MCU镜像，由MCU镜像启动SPL镜像；
 Flash Boot，SBL负责加载并启动MCU镜像，MCU镜像加载并启动SPL镜像。
 
-- SPL镜像：SPL镜像负责加载bl31、optee、uboot镜像，引导Acore启动。
+- SPL镜像：SPL镜像负责加载bl31、OP-TEE、uboot镜像，引导Acore启动。
 - MCU镜像：MCU镜像指运行在MCU上面的程序，一般是基于AUTOSAR构建。
 
 缩略语

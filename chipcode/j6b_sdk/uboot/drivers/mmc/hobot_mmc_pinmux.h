@@ -134,6 +134,7 @@ static inline void set_pinctrl_ctrl_reg(bool st, bool pu, bool pd, bool ie, uint
 #if defined(CONFIG_HOBOT_J6B)
 #define PERI_IOMUX_BASE     (0x25009000)
 #define PERI_IO_PG4_BASE    (0x25008000)
+#define PERI_SYSREG_BASE    (0x25007000)
 
 #define SD_CLK_FUNC       (PERI_IOMUX_BASE + 0xdc)
 #define SD_CMD_FUNC       (PERI_IOMUX_BASE + 0xe0)
@@ -160,6 +161,9 @@ static inline void set_pinctrl_ctrl_reg(bool st, bool pu, bool pd, bool ie, uint
 #define SD_DATA7_CTRL     (PERI_IO_PG4_BASE + 0x84)
 #define SD_DATA_STRB_CTRL (PERI_IO_PG4_BASE + 0x88)
 #define SD_RST_CTRL       (PERI_IO_PG4_BASE + 0xe4)
+
+#define PERI_SD_DEVICE_RST      (PERI_SYSREG_BASE + 0x14)
+#define PERI_SD_DEVICE_RST_BIT  (0)
 
 #elif defined(CONFIG_HOBOT_J6P)
 
@@ -288,3 +292,5 @@ static const struct pinreg sdemmc_pins[] = {
 #endif
 
 #endif  // HOBOT_MMC_PINMUX_H_
+
+
