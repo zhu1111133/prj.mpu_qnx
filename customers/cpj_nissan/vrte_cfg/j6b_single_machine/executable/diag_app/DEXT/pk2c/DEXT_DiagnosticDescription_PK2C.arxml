@@ -61,8 +61,14 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F0F3</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F184</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F18C</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F190</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_F190</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F191</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F194</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F195</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F1A1</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F1A2</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_F1A2</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_FD01</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_FD01</SERVICE-INSTANCE-REF>
               </SERVICE-INSTANCE-REFS>
@@ -252,6 +258,24 @@
                       <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
                     </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
                     <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_F190</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F190</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>WDBI_F190</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_SecurityLevel1</ACCESS-PERMISSION-REF>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F190</DATA-IDENTIFIER-REF>
+                      <WRITE-CLASS-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass</WRITE-CLASS-REF>
+                    </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_F191</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F191</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
                       <SHORT-NAME>RDBI_F194</SHORT-NAME>
                       <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
                       <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F194</DATA-IDENTIFIER-REF>
@@ -263,6 +287,24 @@
                       <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F195</DATA-IDENTIFIER-REF>
                       <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
                     </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_F1A1</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1A1</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_F1A2</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1A2</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>WDBI_F1A2</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_SecurityLevel1</ACCESS-PERMISSION-REF>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1A2</DATA-IDENTIFIER-REF>
+                      <WRITE-CLASS-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass</WRITE-CLASS-REF>
+                    </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
                     <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
                       <SHORT-NAME>RDBI_FD01</SHORT-NAME>
                       <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
