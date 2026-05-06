@@ -216,7 +216,7 @@ private:
     UInt8 m_pendingSwitchBankValue{0};
     bool m_nsmTransitionApproved{false};
     enum class TransferRequest : UInt8 {kUnknown = 0U, kService34, kService38};
-    TransferRequest m_TransferRequest{TransferRequest::kUnknown};
+    TransferRequest m_TransferRequest{TransferRequest::kService38};
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};
