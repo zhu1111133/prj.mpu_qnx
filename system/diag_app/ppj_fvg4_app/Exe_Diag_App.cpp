@@ -366,12 +366,19 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 namespace {
 void waitForServiceAndTrigger(uint16_t clientAddress);
 void EnsureProgrammingSessionDuringOta();
+std::atomic_bool stopMain{false};
+std::atomic_bool signalStopRequested{false};
+
+void signalHandler(int) noexcept
+{
+    signalStopRequested.store(true, std::memory_order_relaxed);
+    stopMain.store(true, std::memory_order_release);
+}
 }
 
 namespace Executable
 {
-    static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
-    static volatile std::atomic<bool> stopMain{false};
+    constexpr ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
 
     class App
     {
@@ -441,15 +448,9 @@ namespace Executable
         diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
         diagapp::GenericCommunicationControlUdsServiceAppl mGenericCommunicationControlUdsServiceAppl;
         diagapp::GenericControlDtcSettingUdsServiceAppl mGenericControlDtcSettingUdsServiceAppl;
-		ara::diag::swc1::ServiceValidationAppl mServiceValidationAppl;
+        ara::diag::swc1::ServiceValidationAppl mServiceValidationAppl;
     };
 
-    static void signalHandler(std::int32_t signal)
-    {
-        static_cast<void>(signal);
-        std::cout << "[INFO] Received signal, shutting down..." << std::endl;
-        Executable::stopMain = true;
-    }
 } // namespace Executable
 
 namespace {
@@ -747,15 +748,18 @@ int main(int argc, char **argv)
     }
 
     // m2cpp-5226 # Use of std::signal is intentional for graceful shutdown
-    // qacpp-0228 # Language linkage difference is accepted for POSIX signal handler
+    // qacpp-0228 justified: std::signal is intentionally used for SIGINT/SIGTERM shutdown.
+    // The handler has the required void(int) signature; QAC reports linkage-model mismatch only.
     // qacpp-4697 # Handler is noexcept; exception will not be thrown
-    auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
+    auto signal_ret = std::signal(SIGINT, &signalHandler);
     if (signal_ret == SIG_ERR)
     {
         std::cerr << "[ERROR] Failed to register SIGINT handler" << std::endl;
         return EXIT_FAILURE;
     }
-    signal_ret = std::signal(SIGTERM, &Executable::signalHandler);
+    // qacpp-0228 justified: std::signal is intentionally used for SIGINT/SIGTERM shutdown.
+    // The handler has the required void(int) signature; QAC reports linkage-model mismatch only.
+    signal_ret = std::signal(SIGTERM, &signalHandler);
     if (signal_ret == SIG_ERR)
     {
         std::cerr << "[ERROR] Failed to register SIGTERM handler" << std::endl;
@@ -788,10 +792,15 @@ int main(int argc, char **argv)
         EnableOTA();
         RewriteOtaFile();
     }
-    while (Executable::stopMain == false)
+    while (stopMain.load(std::memory_order_acquire) == false)
     {
         app.Run();
         std::this_thread::sleep_for(std::chrono::seconds(5));
+    }
+
+    if (signalStopRequested.load(std::memory_order_relaxed) == true)
+    {
+        std::cout << "[INFO] Received signal, shutting down..." << std::endl;
     }
 
     std::cout << "[INFO] Application shutting down" << std::endl;

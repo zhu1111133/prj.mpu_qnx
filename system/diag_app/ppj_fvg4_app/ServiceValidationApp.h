@@ -28,7 +28,7 @@ class ServiceValidationAppl
    : public ara::diag::ServiceValidation
 {
 public:
-   ServiceValidationAppl( const ara::core::StringView& root_ctx );
+   explicit ServiceValidationAppl( const ara::core::StringView& root_ctx );
 
    ~ServiceValidationAppl() override;
 
