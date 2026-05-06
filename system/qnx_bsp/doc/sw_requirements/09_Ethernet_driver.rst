@@ -10,7 +10,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -23,7 +23,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -38,7 +38,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -54,7 +54,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276824, CB_276830, CB_276838    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -70,7 +70,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276837
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -92,7 +92,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -123,7 +123,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -140,7 +140,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -164,7 +164,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -177,7 +177,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -190,7 +190,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -204,7 +204,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -218,7 +218,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822 
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -232,7 +232,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822  
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -245,7 +245,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -258,7 +258,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -271,7 +271,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -284,7 +284,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -297,7 +297,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -310,7 +310,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -323,7 +323,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -336,7 +336,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -349,7 +349,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -362,7 +362,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -375,7 +375,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -388,7 +388,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -401,7 +401,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -414,7 +414,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -427,7 +427,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -440,7 +440,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -453,7 +453,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -466,7 +466,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -479,7 +479,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -504,7 +504,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -519,7 +519,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -534,7 +534,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -549,7 +549,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -565,7 +565,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -580,7 +580,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -595,7 +595,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -611,7 +611,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276830, CB_276838, CB_276843, CB_737640, CB_748736, CB_507509
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -627,7 +627,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276827
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -641,7 +641,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276834
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -655,7 +655,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276835
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -669,7 +669,7 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276828, CB_276832
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins" and "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
