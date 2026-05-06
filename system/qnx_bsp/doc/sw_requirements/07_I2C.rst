@@ -11,7 +11,7 @@ The following chapter describes all requirements for `I2C`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :derives: CB_840738
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "pidin ar"
@@ -30,8 +30,8 @@ The following chapter describes all requirements for `I2C`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_849632
-   :da_status: Submitted
+   :derives: CB_849632, CB_849632
+   :da_status: Agreed
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "/system/bin/i2cdetect -r -y 0", "/system/bin/i2cdetect -r -y 1" and "/system/bin/i2cdetect -r -y 2"
@@ -47,7 +47,7 @@ The following chapter describes all requirements for `I2C`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :derives: CB_840772
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: i2c0 initialization can be verified by checking the process list (ps -A). i2c-j6 to be verified from the process list. -By checking the presence of "/dev/i2c0". -Check for error/warning with slog2info  for  i2c driver. "slog2info -S | grep -i i2c-j6"
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -61,7 +61,7 @@ The following chapter describes all requirements for `I2C`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :derives: CB_840772
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: i2c0 initialization parameters can be checked using the qnx command "pidin -p i2c-j6 arg".
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -79,7 +79,7 @@ The following chapter describes all requirements for `I2C`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :derives: CB_840772   
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: i2c1 initialization can be verified by checking the process list (ps -A). i2c-j6 to be verified from the process list. -By checking the presence of "/dev/i2c1". -Check for error/warning with slog2info  for  i2c driver. "slog2info -S | grep -i i2c-j6"
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -93,7 +93,7 @@ The following chapter describes all requirements for `I2C`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :derives: CB_840772
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: i2c1 initialization parameters can be checked using the qnx command "pidin -p i2c-j6 arg".
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -111,7 +111,7 @@ The following chapter describes all requirements for `I2C`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :derives: CB_840772
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: i2c2 initialization can be verified by checking the process list (ps -A). i2c-j6 to be verified from the process list. -By checking the presence of "/dev/i2c2". -Check for error/warning with slog2info  for  i2c driver. "slog2info -S | grep -i i2c-j6"
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -125,7 +125,7 @@ The following chapter describes all requirements for `I2C`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :derives: CB_840772
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: i2c2 initialization parameters can be checked using the qnx command "pidin -p i2c-j6 arg".
    :da_cfr_index: Low
    :da_test_platform: Review
