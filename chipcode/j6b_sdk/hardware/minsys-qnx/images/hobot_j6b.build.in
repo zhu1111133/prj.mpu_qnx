@@ -451,6 +451,7 @@ qnxdriver:x:1001
 [uid=0 gid=0 perms=0744] /etc/init.d/hobot-appinit.sh = ../../../install/etc/init.d/hobot-appinit.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/hobot-log-service.sh = ../../../install/etc/init.d/hobot-log-service.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/ec_public_key.pem = ../../../device/horizon/j6/secure_keys_files/qtd_keys/ec_public_key.pem
+[uid=0 gid=0 perms=0744] /etc/init.d/ec_public_key_kms.pem = ../../../install/etc/qtd_pub_key/ec_public_key_kms.pem
 [uid=0 gid=0 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh

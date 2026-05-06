@@ -59,6 +59,8 @@ System
    doc_symlink/system/persistency_manager/doc/index.rst
    doc_symlink/system/security/doc/index.rst
    doc_symlink/system/qnx_bsp/doc/index.rst
+   doc_symlink/system/diag_app/ppj_fvg4_app/stm/doc/index.rst
+   doc_symlink/system/diag_app/ppj_fvg4_app/stm/test/test_cases/index.rst
 
 .. toctree::
    :numbered:
