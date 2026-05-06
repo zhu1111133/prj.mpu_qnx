@@ -317,10 +317,13 @@ def compare_sessions(flash_path: str, img_dir: str, sessions: list[dict],
     print(f"  {RED}FAIL           : {fail_count}{RESET}")
     print(f"  {YELLOW}SKIP (no file) : {skip_count}{RESET}")
 
-    if fail_count == 0 and pass_count > 0:
+    if fail_count == 0 and skip_count == 0 and pass_count > 0:
         print(f"\n{GREEN}{BOLD}All verified sessions match! ✔{RESET}")
-    elif fail_count > 0:
-        print(f"\n{RED}{BOLD}One or more sessions FAILED! ✘{RESET}")
+    else:
+        if fail_count > 0:
+            print(f"\n{RED}{BOLD}One or more sessions FAILED! ✘{RESET}")
+        if skip_count > 0:
+            print(f"\n{YELLOW}{BOLD}One or more sessions were SKIPPED! ✘{RESET}")
         sys.exit(1)
 
 
