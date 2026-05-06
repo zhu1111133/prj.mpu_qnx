@@ -412,13 +412,13 @@ bool SecRequester::SecureContainerPreprocess(const String& container_file_path, 
     return true;
 }
 
-bool SecRequester::isDummySecurityContainer(const Array<UInt8, kSecureHeaderIvSizeBytes>& iv) const
+bool SecRequester::isDummySecurityContainer(const Array<UInt8, kSecureHeaderIvSizeBytes>& iv)
 {
-    const Array<UInt8, kSecureHeaderIvSizeBytes> dummy_iv{
+    const Array<UInt8, kSecureHeaderIvSizeBytes> dummy_iv{{
         0x11, 0x22, 0x33, 0x44,
         0x55, 0x66, 0x77, 0x88,
         0x99, 0xAA, 0xBB, 0xCC,
-        0xDD, 0xEE, 0xFF, 0x11};
+        0xDD, 0xEE, 0xFF, 0x11}};
 
     return iv == dummy_iv;
 }
