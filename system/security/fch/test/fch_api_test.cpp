@@ -1,38 +1,41 @@
 /*
  * fch_api_test.cpp
- * FCH Security Component — Diagnostic test executable
+ * FCH Security Component -- Integration test executable
  *
- * Exercises and prints output of:
- *   • SA_FCH_GenerateNonceAndIV()    — prints NONCE[16] and IV[12]
- *   • SA_FCH_GenerateECDHKeypair()   — prints host P-256 pubkey X[32], Y[32]
- *                                      (and private key when BUILD_FCH_TEST is set)
- *   • SA_FCH_SetSensorUID()          — prints stored sensor UID
- *
- * Build with BUILD_FCH_TEST=ON (set in lib/CMakeLists.txt) to enable
- * the private-key print in SA_FCH_GenerateECDHKeypair().
+ * Exercises active FCH modules (BUILD_FCH_TEST=ON):
+ *   - fch_cert_verify: fch_verify_sensor_certificate_from_buffer (hex DER from argv[1])
+ *   - fch_uid:         SA_FCH_SetSensorUID / SA_FCH_GetStoredUID
  *
  * Usage:
- *   ./fch_api_test
+ *   ./fch_api_test <cert_der_hex>
+ *
+ *   <cert_der_hex>  Sensor DER certificate from sensor OTP, encoded as a
+ *                   hex string (no spaces/delimiters, lower- or upper-case).
+ *   Example:
+ *   ./fch_api_test 308201273081cea003...ac3ae8
+ *
+ * Build-enable:  export BUILD_FCH_TEST=ON  before cmake configure
  *
  * Copyright (c) 2026 Robert Bosch GmbH
  */
 
-#include "fch_nonce_iv.hpp"
-#include "fch_ecdh_keygen.hpp"
+#include "fch_cert_verify.hpp"
 #include "fch_uid.hpp"
-#include <sa_fch_api.hpp>
+#include "sa_fch_api.hpp"
 
-#include <stdio.h>
-#include <string.h>
-#include <hb_st_key_manager.h>
+#include <cctype>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include "hb_st_key_manager.h"
 
-/* -----------------------------------------------------------------------
- * Print helpers
- * ----------------------------------------------------------------------- */
+/* ----------------------------------------------------------------------- */
+/* Print helpers                                                            */
+/* ----------------------------------------------------------------------- */
 
 static void print_hex(const char *label, const uint8_t *buf, size_t len)
 {
-    fprintf(stdout, "  %-12s [%zu bytes]: ", label, len);
+    fprintf(stdout, "  %-14s [%zu bytes]: ", label, len);
     for (size_t i = 0U; i < len; i++) {
         fprintf(stdout, "%02X%s", buf[i], (i < len - 1U) ? " " : "\n");
     }
@@ -45,106 +48,89 @@ static void print_separator(const char *title)
     fflush(stdout);
 }
 
-/* -----------------------------------------------------------------------
- * Test: SA_FCH_GenerateNonceAndIV
- * ----------------------------------------------------------------------- */
-
-static int test_generate_nonce_iv(void)
+/* ----------------------------------------------------------------------- */
+/* hex_decode: hex string -> malloc'd byte buffer                          */
+/* Returns nullptr and sets *out_len = 0 on any error.                     */
+/* ----------------------------------------------------------------------- */
+static uint8_t *hex_decode(const char *hex_str, size_t *out_len)
 {
-    print_separator("SA_FCH_GenerateNonceAndIV");
-
-    uint8_t nonce[SA_FCH_NONCE_SIZE] = {0U};
-    uint8_t iv[SA_FCH_IV_SIZE]       = {0U};
-
-    int32_t ret = SA_FCH_GenerateNonceAndIV(nonce, iv);
-    if (ret != SA_FCH_SUCCESS) {
-        fprintf(stderr, "[TEST FAIL] SA_FCH_GenerateNonceAndIV returned %d\n", ret);
-        return -1;
+    *out_len = 0U;
+    if (hex_str == nullptr) {
+        fprintf(stderr, "[FCH ERROR] hex_decode: null input\n");
+        return nullptr;
     }
 
-    fprintf(stdout, "[TEST PASS] SA_FCH_GenerateNonceAndIV succeeded\n");
-    print_hex("NONCE", nonce, SA_FCH_NONCE_SIZE);
-    print_hex("IV",    iv,    SA_FCH_IV_SIZE);
-
-    /* Verify non-zero (sanity check — all-zero output means TRNG is broken) */
-    bool nonce_nonzero = false;
-    bool iv_nonzero    = false;
-    for (size_t i = 0U; i < SA_FCH_NONCE_SIZE; i++) {
-        if (nonce[i] != 0U) { nonce_nonzero = true; }
-    }
-    for (size_t i = 0U; i < SA_FCH_IV_SIZE; i++) {
-        if (iv[i] != 0U) { iv_nonzero = true; }
-    }
-    if (!nonce_nonzero) {
-        fprintf(stderr, "[TEST WARN] NONCE is all zeros — TRNG may be broken!\n");
-    }
-    if (!iv_nonzero) {
-        fprintf(stderr, "[TEST WARN] IV is all zeros — TRNG may be broken!\n");
+    const size_t hex_len = std::strlen(hex_str);
+    if ((hex_len == 0U) || ((hex_len & 1U) != 0U)) {
+        fprintf(stderr, "[FCH ERROR] hex_decode: invalid length %zu\n", hex_len);
+        return nullptr;
     }
 
-    return 0;
+    const size_t byte_len = hex_len / 2U;
+    uint8_t *buf = static_cast<uint8_t *>(std::malloc(byte_len));
+    if (buf == nullptr) {
+        fprintf(stderr, "[FCH ERROR] hex_decode: malloc failed\n");
+        return nullptr;
+    }
+
+    for (size_t i = 0U; i < byte_len; ++i) {
+        const char hi = hex_str[i * 2U];
+        const char lo = hex_str[i * 2U + 1U];
+        if (std::isxdigit(static_cast<unsigned char>(hi)) == 0 ||
+            std::isxdigit(static_cast<unsigned char>(lo)) == 0) {
+            fprintf(stderr, "[FCH ERROR] hex_decode: non-hex char at position %zu\n", i * 2U);
+            std::free(buf);
+            *out_len = 0U;
+            return nullptr;
+        }
+        const uint8_t high_nibble = static_cast<uint8_t>(
+            (hi >= '0' && hi <= '9') ? (hi - '0') :
+            (std::toupper(static_cast<unsigned char>(hi)) - 'A' + 10));
+        const uint8_t low_nibble = static_cast<uint8_t>(
+            (lo >= '0' && lo <= '9') ? (lo - '0') :
+            (std::toupper(static_cast<unsigned char>(lo)) - 'A' + 10));
+        buf[i] = static_cast<uint8_t>((high_nibble << 4U) | low_nibble);
+    }
+
+    *out_len = byte_len;
+    return buf;
 }
 
-/* -----------------------------------------------------------------------
- * Test: SA_FCH_GenerateECDHKeypair
- * ----------------------------------------------------------------------- */
-
-static int test_generate_ecdh_keypair(void)
+/* ----------------------------------------------------------------------- */
+/* Test 1: fch_verify_sensor_certificate_from_buffer                       */
+/* ----------------------------------------------------------------------- */
+static int test_cert_verify(const uint8_t *der, size_t der_len)
 {
-    print_separator("SA_FCH_GenerateECDHKeypair");
+    print_separator("fch_verify_sensor_certificate_from_buffer");
+    fprintf(stdout, "  DER length: %zu bytes\n", der_len);
 
-    uint8_t pubkey[SA_FCH_ECDH_PUBKEY_SIZE] = {0U};
+    const int32_t ret = fch_verify_sensor_certificate_from_buffer(der, der_len);
 
-    /*
-     * SA_FCH_GenerateECDHKeypair() internally calls hb_st_key_add and stores
-     * the key in HSM.  When BUILD_FCH_TEST is defined, the function itself
-     * prints both the public key and the private key to stdout.
-     * Here we print the public key independently for test traceability.
-     */
-    int ret = SA_FCH_GenerateECDHKeypair(pubkey);
-    if (ret != 0) {
-        fprintf(stderr, "[TEST FAIL] SA_FCH_GenerateECDHKeypair returned %d\n", ret);
-        return -1;
+    if (ret == SA_FCH_SUCCESS) {
+        fprintf(stdout, "[TEST PASS] fch_verify_sensor_certificate_from_buffer returned %d (SUCCESS)\n", ret);
+        return 0;
     }
-
-    fprintf(stdout, "[TEST PASS] SA_FCH_GenerateECDHKeypair succeeded\n");
-
-    fprintf(stdout, "  Host P-256 ECDH Public Key (64 bytes):\n");
-    fprintf(stdout, "    X[32]: ");
-    for (int i = 0; i < 32; i++) {
-        fprintf(stdout, "%02X%s", pubkey[i], (i < 31) ? " " : "\n");
+    else {
+        fprintf(stderr, "[TEST FAIL] fch_verify_sensor_certificate_from_buffer returned %d\n", ret);
+        return 1;
     }
-    fprintf(stdout, "    Y[32]: ");
-    for (int i = 32; i < 64; i++) {
-        fprintf(stdout, "%02X%s", pubkey[i], (i < 63) ? " " : "\n");
-    }
-    fflush(stdout);
-
-#ifndef BUILD_FCH_TEST
-    fprintf(stdout, "  [NOTE] Rebuild with BUILD_FCH_TEST=ON to also print the "
-            "private key for SSK traceability\n");
-#endif
-
-    return 0;
 }
 
-/* -----------------------------------------------------------------------
- * Test: SA_FCH_SetSensorUID
- * ----------------------------------------------------------------------- */
-
+/* ----------------------------------------------------------------------- */
+/* Test 2: SA_FCH_SetSensorUID / SA_FCH_GetStoredUID                       */
+/* ----------------------------------------------------------------------- */
 static int test_set_sensor_uid(void)
 {
-    print_separator("SA_FCH_SetSensorUID");
+    print_separator("SA_FCH_SetSensorUID / SA_FCH_GetStoredUID");
 
-    /* Example UID — in production the camera application reads this from sensor OTP */
+    /* Example UID -- in production the camera app reads this from sensor OTP */
     uint8_t test_uid[SA_FCH_UID_SIZE] = {0x01U, 0x02U, 0x03U, 0x04U, 0x05U, 0x06U};
 
     int32_t ret = SA_FCH_SetSensorUID(test_uid, SA_FCH_UID_SIZE);
     if (ret != SA_FCH_SUCCESS) {
         fprintf(stderr, "[TEST FAIL] SA_FCH_SetSensorUID returned %d\n", ret);
-        return -1;
+        return 1;
     }
-
     fprintf(stdout, "[TEST PASS] SA_FCH_SetSensorUID succeeded\n");
 
     uint8_t uid_readback[SA_FCH_UID_SIZE] = {0U};
@@ -152,48 +138,71 @@ static int test_set_sensor_uid(void)
         print_hex("UID(stored)", uid_readback, SA_FCH_UID_SIZE);
     }
 
-    /* Mismatch test */
     if (memcmp(test_uid, uid_readback, SA_FCH_UID_SIZE) != 0) {
-        fprintf(stderr, "[TEST FAIL] UID readback mismatch!\n");
-        return -1;
+        fprintf(stderr, "[TEST FAIL] UID readback mismatch\n");
+        return 1;
     }
-    fprintf(stdout, "  UID readback matches input \u2014 PASS\n");
+    fprintf(stdout, "[TEST PASS] UID readback matches input\n");
+
+    /* Negative: NULL pointer must be rejected */
+    if (SA_FCH_SetSensorUID(nullptr, SA_FCH_UID_SIZE) == SA_FCH_SUCCESS) {
+        fprintf(stderr, "[TEST FAIL] SA_FCH_SetSensorUID accepted NULL uid pointer\n");
+        return 1;
+    }
+    fprintf(stdout, "  NULL uid correctly rejected -- PASS\n");
+
+    /* Negative: wrong size must be rejected */
+    if (SA_FCH_SetSensorUID(test_uid, SA_FCH_UID_SIZE - 1U) == SA_FCH_SUCCESS) {
+        fprintf(stderr, "[TEST FAIL] SA_FCH_SetSensorUID accepted wrong uid_size\n");
+        return 1;
+    }
+    fprintf(stdout, "  Wrong uid_size correctly rejected -- PASS\n");
 
     return 0;
 }
 
-/* -----------------------------------------------------------------------
- * main
- * ----------------------------------------------------------------------- */
-
-int main(void)
+/* ----------------------------------------------------------------------- */
+/* main                                                                     */
+/* ----------------------------------------------------------------------- */
+int main(int argc, char *argv[])
 {
-    fprintf(stdout, "=====================================\n");
-    fprintf(stdout, "  FCH Security Component API Tests  \n");
-    fprintf(stdout, "=====================================\n");
-
-    /* Initialise Horizon HSM key manager (required before any hb_st_* calls) */
-    int init_ret = hb_st_key_init(nullptr, nullptr);
-    if (init_ret != 0) {
-        fprintf(stderr, "[FCH ERROR] hb_st_key_init failed — HSM not available?\n");
-        fprintf(stderr, "            Tests requiring HSM will likely fail.\n");
-        /* Continue: non-HSM tests (e.g., TRNG) may still pass */
+    if (argc < 2) {
+        fprintf(stderr, "Usage: %s <cert_der_hex>\n", argv[0]);
+        fprintf(stderr, "  <cert_der_hex>  sensor DER certificate as a hex string\n");
+        fprintf(stderr, "  Example: ./fch_api_test 308201273081ce...\n");
+        return 1;
     }
 
-    int overall = 0;
-
-    overall |= test_generate_nonce_iv();
-    overall |= test_generate_ecdh_keypair();
-    overall |= test_set_sensor_uid();
-
-    fprintf(stdout, "\n=====================================\n");
-    if (overall == 0) {
-        fprintf(stdout, "  All FCH API tests PASSED\n");
-    } else {
-        fprintf(stderr, "  One or more FCH API tests FAILED\n");
+    /* hb_st_key_init is also called by the library constructor (fch_lib_init).
+     * Calling it here is safe -- the function is idempotent for this process. */
+    const int32_t ks_ret = hb_st_key_init(nullptr, nullptr);
+    if (ks_ret != SA_FCH_SUCCESS) {
+        fprintf(stderr, "[FCH WARNING] main: hb_st_key_init returned %d\n", ks_ret);
     }
-    fprintf(stdout, "=====================================\n");
 
+    size_t der_len = 0U;
+    uint8_t *der = hex_decode(argv[1], &der_len);
+    if (der == nullptr) {
+        fprintf(stderr, "[FCH ERROR] Failed to decode hex cert DER from argv[1]\n");
+        hb_st_key_deinit();
+        return 1;
+    }
+
+    fprintf(stdout, "[FCH TEST] Decoded %zu bytes from hex input\n", der_len);
+
+    int failures = 0;
+    failures += test_cert_verify(der, der_len);
+    failures += test_set_sensor_uid();
+
+    std::free(der);
     hb_st_key_deinit();
-    return overall;
+
+    if (failures == 0) {
+        fprintf(stdout, "\n[FCH TEST SUITE] ALL TESTS PASSED\n");
+        return 0;
+    }
+    else {
+        fprintf(stderr, "\n[FCH TEST SUITE] %d TEST(S) FAILED\n", failures);
+        return 1;
+    }
 }

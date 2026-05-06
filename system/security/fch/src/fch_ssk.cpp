@@ -23,6 +23,9 @@
  * Copyright (c) 2026 Robert Bosch GmbH
  */
 
+/* FCH_FUTURE_MODULE: Reserved for future use. Excluded from active build -- see lib/CMakeLists.txt. */
+#if 0
+
 #include "fch_ssk.hpp"
 #include "fch_ecdh_keygen.hpp"
 #include "fch_uid.hpp"
@@ -238,7 +241,7 @@ extern "C" int32_t SA_FCH_TriggerSSKGeneration(void)
         BIGNUM   *px        = nullptr;
         BIGNUM   *py        = nullptr;
         int       ecdh_len  = 0;
-        int32_t   ok        = 0;
+        bool      ok        = false;
 
         rd_len = hb_st_skey_read(host_keypair_id,
                                  reinterpret_cast<char *>(host_priv),
@@ -263,19 +266,19 @@ extern "C" int32_t SA_FCH_TriggerSSKGeneration(void)
                                         static_cast<int>(SA_FCH_P256_SCALAR_SIZE),
                                         nullptr);
             peer_pt = EC_POINT_new(EC_KEY_get0_group(peer_ec));
-            ok = ((priv_bn != nullptr) && (peer_pt != nullptr) &&
-                  (EC_KEY_set_private_key(host_ec, priv_bn) == 1) &&
-                  (EC_POINT_set_affine_coordinates_GFp(
-                      EC_KEY_get0_group(peer_ec), peer_pt, px, py, nullptr) == 1) &&
-                  (EC_KEY_set_public_key(peer_ec, peer_pt) == 1)) ? 1 : 0;
+            ok = (priv_bn != nullptr) && (peer_pt != nullptr) &&
+                 (EC_KEY_set_private_key(host_ec, priv_bn) == 1) &&
+                 (EC_POINT_set_affine_coordinates_GFp(
+                     EC_KEY_get0_group(peer_ec), peer_pt, px, py, nullptr) == 1) &&
+                 (EC_KEY_set_public_key(peer_ec, peer_pt) == 1);
             if (priv_bn != nullptr) { BN_free(priv_bn); }
         }
 
-        if (ok != 0) {
+        if (ok) {
             ecdh_len = ECDH_compute_key(ssk, SA_FCH_SSK_SIZE,
                                         EC_KEY_get0_public_key(peer_ec),
                                         host_ec, nullptr);
-            ok = (ecdh_len == static_cast<int>(SA_FCH_SSK_SIZE)) ? 1 : 0;
+            ok = (ecdh_len == static_cast<int>(SA_FCH_SSK_SIZE));
         }
 
         if (px      != nullptr) { BN_free(px); }
@@ -285,7 +288,7 @@ extern "C" int32_t SA_FCH_TriggerSSKGeneration(void)
         if (peer_ec != nullptr) { EC_KEY_free(peer_ec); }
         (void)memset(host_priv, 0, sizeof(host_priv));
 
-        if (ok == 0) {
+        if (!ok) {
             ERR_print_errors_fp(stderr);
             fprintf(stderr,
                     "[FCH ERROR] SA_FCH_TriggerSSKGeneration: "
@@ -356,3 +359,5 @@ extern "C" bool SA_FCH_IsSessionKeyReady(void)
 {
     return g_session_keys_ready;
 }
+
+#endif /* FCH_FUTURE_MODULE */

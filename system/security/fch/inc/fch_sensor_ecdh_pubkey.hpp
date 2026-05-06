@@ -22,6 +22,9 @@
 #ifndef FCH_SENSOR_ECDH_PUBKEY_HPP
 #define FCH_SENSOR_ECDH_PUBKEY_HPP
 
+/* FCH_FUTURE_MODULE: Reserved for future use. Excluded from active build -- see lib/CMakeLists.txt. */
+#if 0
+
 #include <stdint.h>
 #include <stddef.h>
 
@@ -81,5 +84,7 @@ int32_t SA_FCH_GetStoredSensorECDHPubKey(uint8_t *pubkey_out);
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* FCH_FUTURE_MODULE */
 
 #endif /* FCH_SENSOR_ECDH_PUBKEY_HPP */

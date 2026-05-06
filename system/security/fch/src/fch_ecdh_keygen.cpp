@@ -18,6 +18,9 @@
  * Copyright (c) 2026 Robert Bosch GmbH
  */
 
+/* FCH_FUTURE_MODULE: Reserved for future use. Excluded from active build -- see lib/CMakeLists.txt. */
+#if 0
+
 #include "fch_ecdh_keygen.hpp"
 #include <sa_fch_api.hpp>
 #include <hb_st_key_manager.h>
@@ -31,15 +34,11 @@
 #include <openssl/err.h>
 
 /* Correct ECDSA key pair type (TEE_TYPE_ECDSA_KEYPAIR = 0xA1000041) */
-static const uint32_t FCH_TEE_TYPE_ECDSA_KEYPAIR =
-    static_cast<uint32_t>(TEE_TYPE_ECDSA_KEYPAIR);
+#define FCH_TEE_TYPE_ECDSA_KEYPAIR  ((uint32_t)TEE_TYPE_ECDSA_KEYPAIR)
 
 /* HSM key description label and bit length for P-256 */
 #define FCH_ECDSA_KEY_DESCRIPTION   "fch_host_ecdh_p256"
 #define FCH_ECDSA_KEY_BITLEN        256U
-
-/* PEM buffer size for hb_st_pubkey_read (Horizon S83_Sample PAY_LOAD value) */
-#define FCH_HSM_PUBKEY_PEM_BUF_SIZE 4096U
 
 /* Private key size: P-256 scalar = 32 bytes (test builds only) */
 #define FCH_ECDH_PRIVKEY_SIZE       32U
@@ -92,12 +91,7 @@ static void fch_print_privkey(key_serial_t id)
     rd_len = hb_st_skey_read(id, reinterpret_cast<char *>(privbuf),
                              sizeof(privbuf));
     if (rd_len < 0) {
-        /* HSM refuses private key export by design (security policy).
-         * Return code -10100 (HBST_LOAD_ERR_GENERIC) is expected on
-         * production builds where the key is non-extractable.        */
-        fprintf(stdout,
-                "[FCH ECDH] Private key export not permitted by HSM "
-                "(security policy, ret: %ld) -- expected in production\n",
+        fprintf(stdout, "[FCH ECDH] Private key read failed (ret: %ld)\n",
                 static_cast<long>(rd_len));
         return;
     }
@@ -155,7 +149,7 @@ extern "C" int32_t SA_FCH_GenerateECDHKeypair(uint8_t *pubkey_out)
             "in HSM (type=0x%08x)...\n", FCH_TEE_TYPE_ECDSA_KEYPAIR);
 
     /* Generate keypair -- TA global key store persists across TEEC sessions */
-    id = hb_st_key_add(nullptr, FCH_ECDSA_KEY_DESCRIPTION,
+    id = hb_st_key_add(NULL, FCH_ECDSA_KEY_DESCRIPTION,
                        payload, sizeof(payload) - 1U, 0);
     if (id < 0) {
         fprintf(stderr,
@@ -168,14 +162,14 @@ extern "C" int32_t SA_FCH_GenerateECDHKeypair(uint8_t *pubkey_out)
     /*
      * Export public key — the Horizon J6B HSM returns the key in PEM format.
      * Use a 4096-byte buffer (same as Horizon S83_Sample PAY_LOAD constant).
-     * The buffer is static to avoid a large stack frame on embedded targets.
      * Parse the PEM to extract raw X[32]||Y[32] required by the camera app.
      */
     {
-        static char pem_buf[FCH_HSM_PUBKEY_PEM_BUF_SIZE];
-        (void)memset(pem_buf, 0, FCH_HSM_PUBKEY_PEM_BUF_SIZE);
+        static const size_t PEM_BUF_SIZE = 4096U;
+        char pem_buf[PEM_BUF_SIZE];
+        (void)memset(pem_buf, 0, PEM_BUF_SIZE);
 
-        rd_ret = hb_st_pubkey_read(id, pem_buf, FCH_HSM_PUBKEY_PEM_BUF_SIZE - 1U);
+        rd_ret = hb_st_pubkey_read(id, pem_buf, PEM_BUF_SIZE - 1U);
         if (rd_ret < 0) {
             fprintf(stderr,
                     "[FCH ERROR] SA_FCH_GenerateECDHKeypair: "
@@ -207,36 +201,26 @@ extern "C" int32_t SA_FCH_GenerateECDHKeypair(uint8_t *pubkey_out)
         const EC_POINT *pt   = (ec != nullptr) ? EC_KEY_get0_public_key(ec) : nullptr;
         BIGNUM         *x_bn = BN_new();
         BIGNUM         *y_bn = BN_new();
-        int32_t coord_ok = ((grp != nullptr) && (pt != nullptr) &&
-                            (x_bn != nullptr) && (y_bn != nullptr) &&
-                            (EC_POINT_get_affine_coordinates_GFp(
-                                 grp, pt, x_bn, y_bn, nullptr) == 1)) ? 1 : 0;
+        bool coord_ok = (grp != nullptr) && (pt != nullptr) &&
+                        (x_bn != nullptr) && (y_bn != nullptr) &&
+                        (EC_POINT_get_affine_coordinates_GFp(
+                             grp, pt, x_bn, y_bn, nullptr) == 1);
 
-        if (coord_ok != 0) {
+        if (coord_ok) {
             int xb = BN_num_bytes(x_bn);
             int yb = BN_num_bytes(y_bn);
             if ((xb <= static_cast<int>(SA_FCH_P256_SCALAR_SIZE)) &&
                 (yb <= static_cast<int>(SA_FCH_P256_SCALAR_SIZE))) {
-                int xb_written;
-                int yb_written;
                 (void)memset(pubkey_out, 0, SA_FCH_ECDH_PUBKEY_SIZE);
                 /* right-align each coordinate in its 32-byte field */
-                xb_written = BN_bn2bin(x_bn,
+                (void)BN_bn2bin(x_bn,
                     pubkey_out + (SA_FCH_P256_SCALAR_SIZE -
                                   static_cast<size_t>(xb)));
-                yb_written = BN_bn2bin(y_bn,
+                (void)BN_bn2bin(y_bn,
                     pubkey_out + SA_FCH_ECDH_PUBKEY_SIZE -
                                   static_cast<size_t>(yb));
-                if ((xb_written == xb) && (yb_written == yb)) {
-                    g_host_keypair_id = id;
-                    ret = SA_FCH_SUCCESS;
-                } else {
-                    fprintf(stderr,
-                            "[FCH ERROR] SA_FCH_GenerateECDHKeypair: "
-                            "BN_bn2bin failed (xb_written=%d xb=%d "
-                            "yb_written=%d yb=%d)\n",
-                            xb_written, xb, yb_written, yb);
-                }
+                g_host_keypair_id = id;
+                ret = SA_FCH_SUCCESS;
             } else {
                 fprintf(stderr,
                         "[FCH ERROR] SA_FCH_GenerateECDHKeypair: "
@@ -273,3 +257,5 @@ extern "C" int32_t SA_FCH_GenerateECDHKeypair(uint8_t *pubkey_out)
 done:
     return ret;
 }
+
+#endif /* FCH_FUTURE_MODULE */

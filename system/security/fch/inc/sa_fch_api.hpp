@@ -1,6 +1,6 @@
 /*
  * sa_fch_api.hpp
- * FCH (Front Camera Head) Security API — Constants, Error Codes, and API Declarations
+ * FCH (Front Camera Head) Security API -- Constants, Error Codes, and API Declarations
  *
  * This header defines all shared constants, return codes, and public API prototypes
  * for the FCH security library (libfchsec.so).
@@ -13,8 +13,8 @@
 #ifndef SA_FCH_API_HPP
 #define SA_FCH_API_HPP
 
-#include <stdint.h>
-#include <stddef.h>
+#include <cstdint>
+#include <cstddef>
 
 /* -------------------------------------------------------------------------
  * Buffer size constants
@@ -29,7 +29,7 @@
 /** NONCE size: 128-bit (16 bytes) */
 #define SA_FCH_NONCE_SIZE           16U
 
-/** IV size: 96-bit (12 bytes) — standard AES-GCM IV length */
+/** IV size: 96-bit (12 bytes) -- standard AES-GCM IV length */
 #define SA_FCH_IV_SIZE              12U
 
 /** ECDH public key size: 64 bytes (P-256 uncompressed X[32]||Y[32], big-endian) */
@@ -38,7 +38,7 @@
 /** ECDH signature size: 64 bytes (ECDSA-SHA256 r[32]||s[32]) */
 #define SA_FCH_ECDH_SIGNATURE_SIZE  64U
 
-/** SSK (Shared Session Key) size: 32 bytes — ECDH P-256 shared secret */
+/** SSK (Shared Session Key) size: 32 bytes -- ECDH P-256 shared secret */
 #define SA_FCH_SSK_SIZE             32U
 
 /** AKEY (AES-256 GMAC authentication key) size: 32 bytes */
@@ -53,10 +53,10 @@
 /** P-256 raw coordinate size in bytes (X or Y) and private key scalar size */
 #define SA_FCH_P256_SCALAR_SIZE     32U
 
-/** P-256 key length in bits — used in HSM key metadata */
+/** P-256 key length in bits -- used in HSM key metadata */
 #define SA_FCH_P256_KEYBITLEN       256
 
-/** AES-256 key length in bits — used in HSM metadata when importing AKEY / RSKEY */
+/** AES-256 key length in bits -- used in HSM metadata when importing AKEY / RSKEY */
 #define SA_FCH_AES256_KEYBITLEN     256
 
 /** KDF diversifier byte for AKEY: AKEY = SHA-256(SSK || UID || NONCE || SA_FCH_KDF_DIV_AKEY) */
@@ -69,38 +69,96 @@
 #define SA_FCH_HSM_INVALID_KEY_ID   (-1L)
 
 /* -------------------------------------------------------------------------
+ * Error code infrastructure
+ *
+ * 16-bit status word layout  (embedded in the lower half of int32_t):
+ *
+ *   Nibble:  [3]  [2]  [1][0]
+ *            0x3   1    C  EE
+ *                  |    |   |
+ *      fixed prefix    |   └── error id  (bits  7:0)
+ *               fixed  └────── error class (bits 11:8)
+ *
+ *   Middle nibble (class field) meaning:
+ *     0x0  Success
+ *     0x1  HSM status codes
+ *     0x3  Security status codes
+ *
+ *   Positive value → success  (SA_FCH_MAKE_SUCCESS)
+ *   Negative value → error    (SA_FCH_MAKE_ERROR)
+ * ------------------------------------------------------------------------- */
+
+/** Base prefix for all SA_FCH status values */
+static constexpr int32_t SA_FCH_BASE = 0x3100;
+
+/**
+ * Build a negative (error) SA_FCH status code.
+ * Value = -(SA_FCH_BASE | ((cls) << 8) | (id))
+ */
+#define SA_FCH_MAKE_ERROR(cls, id) \
+    (-(static_cast<int32_t>(static_cast<uint32_t>(SA_FCH_BASE)     \
+                            | (static_cast<uint32_t>(cls) << 8U)   \
+                            | static_cast<uint32_t>(id))))
+
+/**
+ * Build a non-negative (success) SA_FCH status code.
+ * Value = SA_FCH_BASE | (id)
+ */
+#define SA_FCH_MAKE_SUCCESS(id) \
+    (static_cast<int32_t>(static_cast<uint32_t>(SA_FCH_BASE) \
+                          | static_cast<uint32_t>(id)))
+
+/** Error class encoded in bits [11:8] of the SA_FCH status word */
+enum SA_FCH_ERR_CLASS : uint8_t
+{
+    SA_FCH_CLASS_SUCCESS  = 0x0U,  /**< Success codes (SA_FCH_MAKE_SUCCESS) */
+    SA_FCH_CLASS_HSM      = 0x1U,  /**< HSM status codes                   */
+    SA_FCH_CLASS_SECURITY = 0x3U,  /**< Security status codes              */
+};
+
+/* -------------------------------------------------------------------------
  * Return codes
  * ------------------------------------------------------------------------- */
 
 /** Operation completed successfully */
-#define SA_FCH_SUCCESS               (0)
+static constexpr int32_t SA_FCH_SUCCESS =
+    SA_FCH_MAKE_SUCCESS(0x00U);                                      /* 0x3100 */
 
 /** Invalid parameter (NULL pointer or out-of-range argument) */
-#define SA_FCH_ERR_INVALID_PARAM     (-1)
+static constexpr int32_t SA_FCH_ERR_INVALID_PARAM =
+    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x01U);                 /* -0x3401 */
 
 /** Hardware TRNG call failed */
-#define SA_FCH_ERR_TRNG_FAILED       (-2)
+static constexpr int32_t SA_FCH_ERR_TRNG_FAILED =
+    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x02U);                 /* -0x3402 */
 
 /** HSM key generation, import, or export failed */
-#define SA_FCH_ERR_HSM_FAILED        (-3)
+static constexpr int32_t SA_FCH_ERR_HSM_FAILED =
+    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_HSM,      0x01U);                 /* -0x3201 */
 
 /** Certificate parse or verification failed */
-#define SA_FCH_ERR_CERT_INVALID      (-4)
+static constexpr int32_t SA_FCH_ERR_CERT_INVALID =
+    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x03U);                 /* -0x3403 */
 
 /** Per-frame GMAC authentication tag mismatch */
-#define SA_FCH_ERR_FRAME_AUTH_FAILED (-5)
+static constexpr int32_t SA_FCH_ERR_FRAME_AUTH_FAILED =
+    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x04U);                 /* -0x3404 */
 
 /** Sensor ECDH public key signature verification failed */
-#define SA_FCH_ERR_ECDH_VERIFY_FAILED (-6)
+static constexpr int32_t SA_FCH_ERR_ECDH_VERIFY_FAILED =
+    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x05U);                 /* -0x3405 */
 
 /** ECDH shared secret (SSK) computation failed */
-#define SA_FCH_ERR_SSK_COMPUTE_FAILED (-7)
+static constexpr int32_t SA_FCH_ERR_SSK_COMPUTE_FAILED =
+    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x06U);                 /* -0x3406 */
 
 /** Keyimage fetch failed (OmniVision CA cert unavailable) */
-#define SA_FCH_ERR_KEYIMAGE_FAILED   (-8)
+static constexpr int32_t SA_FCH_ERR_KEYIMAGE_FAILED =
+    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x07U);                 /* -0x3407 */
 
 /** SSK key rotation is required (FN >= ssk_fc_limit) */
-#define SA_FCH_ERR_SSK_ROTATION_NEEDED (-9)
+static constexpr int32_t SA_FCH_ERR_SSK_ROTATION_NEEDED =
+    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x08U);                 /* -0x3408 */
 
 #ifdef __cplusplus
 extern "C" {
@@ -220,10 +278,10 @@ int32_t SA_FCH_SetSensorECDHPubKey(const uint8_t *sensor_ecdh_pubkey, size_t pub
  *   RSKEY = SHA-256( SSK[32] || UID[SA_FCH_UID_SIZE] || NONCE[SA_FCH_NONCE_SIZE] || SA_FCH_KDF_DIV_RSKEY )
  *
  * Prerequisites (must be called in order):
- *   1. SA_FCH_GenerateNonceAndIV()    — NONCE stored internally
- *   2. SA_FCH_GenerateECDHKeypair()   — host private key in HSM
- *   3. SA_FCH_SetSensorUID()          — UID stored internally
- *   4. SA_FCH_SetSensorECDHPubKey()   — sensor pubkey stored internally
+ *   1. SA_FCH_GenerateNonceAndIV()    -- NONCE stored internally
+ *   2. SA_FCH_GenerateECDHKeypair()   -- host private key in HSM
+ *   3. SA_FCH_SetSensorUID()          -- UID stored internally
+ *   4. SA_FCH_SetSensorECDHPubKey()   -- sensor pubkey stored internally
  *
  * @return SA_FCH_SUCCESS           on success (AKEY + RSKEY in HSM SRAM).
  * @return SA_FCH_ERR_INVALID_PARAM if prerequisites are not met.

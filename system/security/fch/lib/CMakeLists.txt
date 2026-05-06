@@ -8,18 +8,15 @@ set(J6B_SDK_PATH ${ROOT_PROJECT_PATH}/chipcode/j6b_sdk)
 add_library(${EXE_LIB_NAME} SHARED)
 set_target_properties(${EXE_LIB_NAME} PROPERTIES POSITION_INDEPENDENT_CODE on)
 
-file(GLOB COMPONENT_SRC_LIST ../src/*.cpp ../inc/*.h ../inc/*.hpp)
-
-# Ensure all FCH security source files are included
-list(APPEND COMPONENT_SRC_LIST
-  ${CMAKE_CURRENT_SOURCE_DIR}/../src/fch_ecdh_keygen.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/../inc/fch_ecdh_keygen.hpp
+# Active FCH sources: certificate verification and UID are currently enabled.
+# NONCE/IV, ECDH key-pair, sensor ECDH key, and SSK modules are reserved
+# for future use and excluded from the build (marked #if 0 in their source files).
+set(COMPONENT_SRC_LIST
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/fch_cert_verify.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../inc/fch_cert_verify.hpp
   ${CMAKE_CURRENT_SOURCE_DIR}/../src/fch_uid.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/../inc/fch_uid.hpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/../src/fch_sensor_ecdh_pubkey.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/../inc/fch_sensor_ecdh_pubkey.hpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/../src/fch_ssk.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/../inc/fch_ssk.hpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../inc/sa_fch_api.hpp
 )
  
 target_sources(${EXE_LIB_NAME}

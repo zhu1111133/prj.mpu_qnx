@@ -1,13 +1,13 @@
 /*
  * fch_uid.cpp
- * Sensor UID Receive — Store 48-bit sensor UID for SSK key derivation
+ * Sensor UID Receive -- Store 48-bit sensor UID for SSK key derivation
  *
  * The camera application reads the sensor UID from the sensor OTP and
  * delivers it to the Security Component via SA_FCH_SetSensorUID().
  * The UID is kept in process-local storage and consumed by
  * SA_FCH_TriggerSSKGeneration() when deriving AKEY and RSKEY.
  *
- * Security note: the UID is NOT a secret — it is a public device identifier.
+ * Security note: the UID is NOT a secret -- it is a public device identifier.
  * It is used as a diversifier in the SHA-256 KDF to bind derived keys to a
  * specific sensor instance.  It must therefore be authentic (i.e., read after
  * a successful certificate verification).
@@ -18,8 +18,8 @@
 #include "fch_uid.hpp"
 #include <sa_fch_api.hpp>
 
-#include <stdio.h>
-#include <string.h>
+#include <cstdio>
+#include <cstring>
 
 /* -----------------------------------------------------------------------
  * Module-internal state
@@ -100,7 +100,7 @@ extern "C" int32_t SA_FCH_GetStoredUID(uint8_t *uid_out)
     }
 
     if (!g_uid_valid) {
-        fprintf(stderr, "[FCH ERROR] SA_FCH_GetStoredUID: UID not yet set — "
+        fprintf(stderr, "[FCH ERROR] SA_FCH_GetStoredUID: UID not yet set -- "
                 "call SA_FCH_SetSensorUID() first\n");
         goto done;
     }

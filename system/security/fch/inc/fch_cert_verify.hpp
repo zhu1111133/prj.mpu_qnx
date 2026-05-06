@@ -15,18 +15,13 @@
 
 #include <cstddef>
 #include <stdint.h>
-#ifdef __QNX__
-typedef long key_serial_t;
-#else
-#include <sys/types.h>
-#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 /**
- * @brief PRIMARY API — Verify sensor X.509v3 certificate against OmniVision Global CA
+ * @brief PRIMARY API -- Verify sensor X.509v3 certificate against OmniVision Global CA
  *                       whose public key is fetched from the platform keyimage.
  *
  * Called by the camera application after reading the sensor certificate DER bytes

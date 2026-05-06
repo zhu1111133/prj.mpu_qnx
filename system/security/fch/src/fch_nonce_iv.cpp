@@ -20,6 +20,9 @@
  * Copyright (c) 2026 Robert Bosch GmbH
  */
 
+/* FCH_FUTURE_MODULE: Reserved for future use. Excluded from active build -- see lib/CMakeLists.txt. */
+#if 0
+
 #include "fch_nonce_iv.hpp"
 #include <sa_fch_api.hpp>
 
@@ -188,3 +191,5 @@ extern "C" int32_t SA_FCH_GenerateNonceAndIV(uint8_t *nonce_buffer, uint8_t *iv_
 done:
     return ret;
 }
+
+#endif /* FCH_FUTURE_MODULE */

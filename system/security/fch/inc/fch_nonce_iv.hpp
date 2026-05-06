@@ -19,6 +19,9 @@
 #ifndef FCH_NONCE_IV_HPP
 #define FCH_NONCE_IV_HPP
 
+/* FCH_FUTURE_MODULE: Reserved for future use. Excluded from active build -- see lib/CMakeLists.txt. */
+#if 0
+
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -46,5 +49,7 @@ int32_t SA_FCH_GenerateNonceAndIV(uint8_t *nonce_buffer, uint8_t *iv_buffer);
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* FCH_FUTURE_MODULE */
 
 #endif /* FCH_NONCE_IV_HPP */

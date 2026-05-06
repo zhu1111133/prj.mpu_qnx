@@ -8,6 +8,9 @@
 #ifndef FCH_ECDH_KEYGEN_HPP
 #define FCH_ECDH_KEYGEN_HPP
 
+/* FCH_FUTURE_MODULE: Reserved for future use. Excluded from active build -- see lib/CMakeLists.txt. */
+#if 0
+
 #include <stdint.h>
 
 /* key_serial_t: HSM key handle used by hb_st_key_add / hb_st_pubkey_read */
@@ -45,5 +48,7 @@ key_serial_t fch_get_host_keypair_id(void);
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* FCH_FUTURE_MODULE */
 
 #endif /* FCH_ECDH_KEYGEN_HPP */

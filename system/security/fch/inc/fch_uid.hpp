@@ -2,16 +2,16 @@
  * fch_uid.hpp
  * Sensor UID Receive API for FCH Security Component
  *
- * Provides SA_FCH_SetSensorUID() — called by the camera application after
+ * Provides SA_FCH_SetSensorUID() -- called by the camera application after
  * reading the 48-bit sensor UID from sensor OTP. The Security Component
  * stores the UID internally so it can be used as input material when deriving
  * AKEY and RSKEY during SA_FCH_TriggerSSKGeneration().
  *
  * Data flow:
- *   Sensor OTP  →  Camera application  →  SA_FCH_SetSensorUID()
- *                                            ↓ (stored in SecComp)
- *                                        SA_FCH_TriggerSSKGeneration()
- *                                            uses UID as KDF input
+ * Camera application  ->  SA_FCH_SetSensorUID()
+ *                                 (stored in SecComp)
+ *                                 SA_FCH_TriggerSSKGeneration()
+ *                                 uses UID as KDF input
  *
  * Copyright (c) 2026 Robert Bosch GmbH
  */
@@ -19,8 +19,8 @@
 #ifndef FCH_UID_HPP
 #define FCH_UID_HPP
 
-#include <stdint.h>
-#include <stddef.h>
+#include <cstdint>
+#include <cstddef>
 
 #ifdef __cplusplus
 extern "C" {

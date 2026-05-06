@@ -25,6 +25,9 @@
 #ifndef FCH_SSK_HPP
 #define FCH_SSK_HPP
 
+/* FCH_FUTURE_MODULE: Reserved for future use. Excluded from active build -- see lib/CMakeLists.txt. */
+#if 0
+
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -56,5 +59,7 @@ bool SA_FCH_IsSessionKeyReady(void);
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* FCH_FUTURE_MODULE */
 
 #endif /* FCH_SSK_HPP */

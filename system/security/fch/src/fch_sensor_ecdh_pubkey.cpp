@@ -15,6 +15,9 @@
  * Copyright (c) 2026 Robert Bosch GmbH
  */
 
+/* FCH_FUTURE_MODULE: Reserved for future use. Excluded from active build -- see lib/CMakeLists.txt. */
+#if 0
+
 #include "fch_sensor_ecdh_pubkey.hpp"
 #include <sa_fch_api.hpp>
 
@@ -282,3 +285,5 @@ extern "C" int32_t SA_FCH_GetStoredSensorECDHPubKey(uint8_t *pubkey_out)
 done:
     return ret;
 }
+
+#endif /* FCH_FUTURE_MODULE */

@@ -48,27 +48,23 @@ install(TARGETS fch_cert_test DESTINATION /${INSTALL_PATH}/opt/app/secmanager/bi
 message(STATUS "FCH test executable configured: fch_cert_test")
 
 # -----------------------------------------------------------------------
-# Target 2: fch_api_test — prints NONCE, IV, and ECDH keypair
+# Target 2: fch_api_test -- active module integration test
+# Exercises cert verification and UID.
+# Built whenever BUILD_FCH_TEST=ON (this file is only included in that case).
 # -----------------------------------------------------------------------
+
 add_executable(fch_api_test
-    fch_api_test.cpp
-    ../src/fch_nonce_iv.cpp
-    ../src/fch_ecdh_keygen.cpp
+  fch_api_test.cpp
+    ../src/fch_cert_verify.cpp
     ../src/fch_uid.cpp
-    ../src/fch_sensor_ecdh_pubkey.cpp
-    ../src/fch_ssk.cpp
 )
 
-# Enable diagnostic key printing in the library functions
-target_compile_definitions(fch_api_test PRIVATE
-    BUILD_FCH_TEST
-)
-
+target_compile_definitions(fch_api_test PRIVATE BUILD_FCH_TEST)
 target_include_directories(fch_api_test PRIVATE ${FCH_INC_DIRS})
 target_link_directories(fch_api_test PUBLIC ${_FCH_TEST_LIB_DIR})
 target_link_libraries(fch_api_test PRIVATE ${FCH_LINK_LIBS})
 
 install(TARGETS fch_api_test RUNTIME DESTINATION bin EXCLUDE_FROM_ALL)
-# Install fch_api_test to /opt (same pattern as keyinject_app -> /opt/app/secmanager/bin)
 install(TARGETS fch_api_test DESTINATION /${INSTALL_PATH}/opt/app/secmanager/bin)
-message(STATUS "FCH test executable configured: fch_api_test")
+message(STATUS "FCH test executable configured: fch_api_test (cert_verify + uid)")
+

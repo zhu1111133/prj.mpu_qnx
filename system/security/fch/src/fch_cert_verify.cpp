@@ -44,7 +44,7 @@
 #define FCH_OPENSSL_FAILURE         (0)
 
 /*
- * OmniVision Global CA — key source: platform keyimage
+ * OmniVision Global CA -- key source: platform keyimage
  *
  * Design (2026): the OmniVision global public key is stored in the platform
  * keyimage (secure firmware partition) and fetched at runtime by
@@ -77,7 +77,7 @@ static int32_t fch_load_ov_ca_cert_from_keyimage(unsigned char **ca_der_out, siz
      * TODO: remove this fallback once keyimage integration is complete.
      */
     static const unsigned char OV_CA_DER[] = {
-        /* OmniVision Technologies Inc. Global CA — DER encoded
+        /* OmniVision Technologies Inc. Global CA -- DER encoded
          * Source: x8d_ovt_global_cert.cer
          * Validity: 2024-04-23 to 2064-04-23 */
         0x30,0x82,0x01,0x62,0x30,0x82,0x01,0x08,0xa0,0x03,0x02,0x01,0x02,0x02,0x01,0x01,
@@ -111,7 +111,7 @@ static int32_t fch_load_ov_ca_cert_from_keyimage(unsigned char **ca_der_out, siz
     }
     memcpy(*ca_der_out, OV_CA_DER, sizeof(OV_CA_DER));
     *ca_der_len = sizeof(OV_CA_DER);
-    fprintf(stdout, "[FCH WARNING] Using fallback OV CA cert — integrate keyimage API for production\n");
+    fprintf(stdout, "[FCH WARNING] Using fallback OV CA cert -- integrate keyimage API for production\n");
     return SA_FCH_SUCCESS;
 #endif
 }
@@ -138,7 +138,7 @@ static int32_t read_pem_pubkey_from_cert(X509 *cert, char **pem_pubkey, int *pem
         goto cleanup;
     }
 
-    /* X509_get_pubkey increments refcount — must be freed via EVP_PKEY_free */
+    /* X509_get_pubkey increments refcount -- must be freed via EVP_PKEY_free */
     pub = X509_get_pubkey(cert);
     if ((pub == nullptr) || (PEM_write_bio_PUBKEY(bio, pub) == FCH_OPENSSL_FAILURE)) {
         fprintf(stderr, "[FCH ERROR] read_pem_pubkey_from_cert: failed to write public key to PEM\n");
@@ -290,7 +290,7 @@ static int32_t ecdsa_verify_hsm_crypto(uint32_t algo,
     }
     ctx_init = 1;
 
-    /* Step 4: Verify — pass SHA-256 hash (32 bytes) and raw R||S (64 bytes) */
+    /* Step 4: Verify -- pass SHA-256 hash (32 bytes) and raw R||S (64 bytes) */
     fprintf(stdout, "[FCH] Verifying sensor certificate signature using HSM...\n");
     verify_res = hb_akcipher_verify(&ctx, &akp,
                                     tbs_hash, static_cast<size_t>(hash_len),
@@ -496,7 +496,7 @@ cleanup:
     if (key_meta_data != nullptr) { free(key_meta_data); }
     if (pubkey_pem_buf != nullptr) { free(pubkey_pem_buf); }
     if (ca_pubkey != nullptr)     { EVP_PKEY_free(ca_pubkey); }
-    /* Always invalidate the temporary HSM key — clean up on both success and failure */
+    /* Always invalidate the temporary HSM key -- clean up on both success and failure */
     if (keyid != static_cast<key_serial_t>(SA_FCH_HSM_INVALID_KEY_ID)) {
         invalidate_hsm_key(keyid);
     }
