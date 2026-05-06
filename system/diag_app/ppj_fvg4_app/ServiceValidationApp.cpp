@@ -29,8 +29,7 @@ ServiceValidationAppl::ServiceValidationAppl( const ara::core::StringView& root_
 ServiceValidationAppl::~ServiceValidationAppl() noexcept = default;
 ara::core::Future<void> ServiceValidationAppl::Validate( ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo )
 {
-   static_cast<void>( metaInfo );
-
+   std::ignore = meta_info;
    ara::core::Promise<void, ara::core::ErrorCode> promise;
 
    if (requestData.empty())
@@ -55,8 +54,8 @@ ara::core::Future<void> ServiceValidationAppl::Validate( ara::core::Span<const s
 
 ara::core::Future<void> ServiceValidationAppl::Confirmation( ara::diag::ConfirmationStatusType status, const ara::diag::MetaInfo& metaInfo )
 {
-   static_cast<void>( status );
-   static_cast<void>( metaInfo );
+   std::ignore = status;
+   std::ignore = metaInfo;
 
    ara::core::Promise<void, ara::core::ErrorCode> promise;
 
