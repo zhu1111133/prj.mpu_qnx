@@ -36,10 +36,6 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F062</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PPortPrototype_DID_F187</SHORT-NAME>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F187</PROVIDED-INTERFACE-TREF>
-                </P-PORT-PROTOTYPE>
-                <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_DID_F188</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F188</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
@@ -215,25 +211,6 @@
                   </ARGUMENT-DATA-PROTOTYPE>
                 </ARGUMENTS>
               </WRITE>
-            </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
-            <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
-              <SHORT-NAME>DataIdentifier_F187</SHORT-NAME>
-              <NAMESPACES>
-                <SYMBOL-PROPS>
-                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
-                  <SYMBOL>DiagApp</SYMBOL>
-                </SYMBOL-PROPS>
-              </NAMESPACES>
-              <READ>
-                <SHORT-NAME>read</SHORT-NAME>
-                <ARGUMENTS>
-                  <ARGUMENT-DATA-PROTOTYPE>
-                    <SHORT-NAME>value</SHORT-NAME>
-                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F187_DataType</TYPE-TREF>
-                    <DIRECTION>OUT</DIRECTION>
-                  </ARGUMENT-DATA-PROTOTYPE>
-                </ARGUMENTS>
-              </READ>
             </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
             <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
               <SHORT-NAME>DataIdentifier_F188</SHORT-NAME>
@@ -444,16 +421,6 @@
             </STD-CPP-IMPLEMENTATION-DATA-TYPE>
             <STD-CPP-IMPLEMENTATION-DATA-TYPE>
               <SHORT-NAME>DFL_F012_DataType</SHORT-NAME>
-              <CATEGORY>ARRAY</CATEGORY>
-              <ARRAY-SIZE>10</ARRAY-SIZE>
-              <TEMPLATE-ARGUMENTS>
-                <CPP-TEMPLATE-ARGUMENT>
-                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
-                </CPP-TEMPLATE-ARGUMENT>
-              </TEMPLATE-ARGUMENTS>
-            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
-            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
-              <SHORT-NAME>DFL_F187_DataType</SHORT-NAME>
               <CATEGORY>ARRAY</CATEGORY>
               <ARRAY-SIZE>10</ARRAY-SIZE>
               <TEMPLATE-ARGUMENTS>
