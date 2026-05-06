@@ -29,7 +29,7 @@ ServiceValidationAppl::ServiceValidationAppl( const ara::core::StringView& root_
 ServiceValidationAppl::~ServiceValidationAppl() noexcept = default;
 ara::core::Future<void> ServiceValidationAppl::Validate( ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo )
 {
-   std::ignore = meta_info;
+   std::ignore = metainfo;
    ara::core::Promise<void, ara::core::ErrorCode> promise;
 
    if (requestData.empty())

@@ -751,7 +751,9 @@ int main(int argc, char **argv)
     // qacpp-0228 justified: std::signal is intentionally used for SIGINT/SIGTERM shutdown.
     // The handler has the required void(int) signature; QAC reports linkage-model mismatch only.
     // qacpp-4697 # Handler is noexcept; exception will not be thrown
+    // PRQA S 0228 ++
     auto signal_ret = std::signal(SIGINT, &signalHandler);
+    // PRQA S 0228 --
     if (signal_ret == SIG_ERR)
     {
         std::cerr << "[ERROR] Failed to register SIGINT handler" << std::endl;
@@ -759,7 +761,9 @@ int main(int argc, char **argv)
     }
     // qacpp-0228 justified: std::signal is intentionally used for SIGINT/SIGTERM shutdown.
     // The handler has the required void(int) signature; QAC reports linkage-model mismatch only.
+    // PRQA S 0228 ++
     signal_ret = std::signal(SIGTERM, &signalHandler);
+    // PRQA S 0228 --
     if (signal_ret == SIG_ERR)
     {
         std::cerr << "[ERROR] Failed to register SIGTERM handler" << std::endl;
