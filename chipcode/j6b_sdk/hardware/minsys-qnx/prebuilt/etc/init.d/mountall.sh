@@ -159,7 +159,7 @@ function mount_all
 	mount_part userdata
 	mount_part calib
 	mount_part dataset"$slot_suffix"
-	mount_part reserved
+	mount_part userdata_custom
 	#mount -ur /app
 	mkdir -p /userdata/tmp
 	mkdir -p /userdata/vrte_dlt
