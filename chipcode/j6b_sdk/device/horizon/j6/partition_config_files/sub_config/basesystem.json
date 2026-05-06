@@ -63,7 +63,7 @@
 			"[ ! -d ${SRC_INSTALL_DIR}/hobot ] && exit 0 || rm ${DEPLOY_BASESYS_DIR}/lib/sensor/libtmax96717.so.1",
 			"[ ! -d ${SRC_INSTALL_DIR}/hobot ] && exit 0 || rm ${DEPLOY_BASESYS_DIR}/lib/sensor/libtmax96793.so",
 			"[ ! -d ${SRC_INSTALL_DIR}/hobot ] && exit 0 || rm ${DEPLOY_BASESYS_DIR}/lib/sensor/libtmax96793.so.1",
-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/basesystem.build ${DEPLOY_BASESYS_DIR} ${PRODUCT_IMAGE_DIR}/basesystem.img"
+			"mk_qtd_fs.sh ${DEPLOY_BASESYS_DIR} basesystem 20"
 		],
 		"depends": ["boot_a"],
 		"medium": "emmc",
