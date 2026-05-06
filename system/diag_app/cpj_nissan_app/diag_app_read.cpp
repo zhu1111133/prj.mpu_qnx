@@ -55,17 +55,6 @@ DID_F062::DID_F062(const ara::core::StringView& root_ctx) :
     std::cout << "[INFO] DID_F062 constructor called" << std::endl;
 }
 
-DID_F187::DID_F187(const ara::core::StringView& root_ctx) :
-    DataIdentifier_F187{
-        ara::core::InstanceSpecifier(
-            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_DID_F187"),
-        {ara::diag::ReentrancyType::kNot, 
-         ara::diag::ReentrancyType::kNot, 
-         ara::diag::ReentrancyType::kNot}}
-{
-    std::cout << "[INFO] DID_F187 constructor called" << std::endl;
-}
-
 DID_F188::DID_F188(const ara::core::StringView& root_ctx) :
     DataIdentifier_F188{
         ara::core::InstanceSpecifier(
@@ -409,50 +398,6 @@ ara::core::Future<void> DID_F062::Write(
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
     }
 
-    return promise.get_future();
-}
-
-ara::core::Future<DataIdentifier_F187::Output> DID_F187::Read(
-    const ara::diag::MetaInfo& meta_info,
-    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
-{
-    std::ignore = meta_info;
-    std::ignore = cancellation_handler;
-
-    DataIdentifier_F187::Output output{};
-  
-    ara::core::Promise<DataIdentifier_F187::Output> promise;
-
-    if (!g_ipc_is_ready.load()) {
-       
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-        return promise.get_future();
-    }
-
-    const uint16_t did_to_request = MCU_DID_F187;
-    const std::vector<uint8_t> request_msg{
-        SID_READ_DID,
-        static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE),
-        static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)};
-
-    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
-
-    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) 
-    {
-        // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
-        static_cast<void>(memcpy(output.value.begin(), &response_msg[ARRAY_INDEX_3],MCU_DID_F187_SIZE));
-        promise.set_value(output);
-    }
-    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
-    {
-        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
-    }
-    else 
-    {
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-    }
-    
     return promise.get_future();
 }
 

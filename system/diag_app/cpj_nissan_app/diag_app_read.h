@@ -5,7 +5,6 @@
 #include <diagapp/dataidentifier_f011.h>
 #include <diagapp/dataidentifier_f012.h>
 #include <diagapp/dataidentifier_f062.h>
-#include <diagapp/dataidentifier_f187.h>
 #include <diagapp/dataidentifier_f188.h>
 #include <diagapp/dataidentifier_f18c.h>
 #include <diagapp/dataidentifier_f190.h>
@@ -74,17 +73,6 @@ public:
     // PRQA S 2120 4 # Write override hides base overloads; using directive above unhides them
     ara::core::Future<void> Write(
         std::uint8_t value,
-        const ara::diag::MetaInfo& meta_info,
-        ara::diag::CancellationHandler cancellation_handler) override;
-};
-
-class DID_F187 : public DataIdentifier_F187 {
-public:
-    explicit DID_F187(const ara::core::StringView& root_ctx);
-
-    using ara::diag::GenericDataIdentifier::Read; // unhide overloads into derived scope
-
-    ara::core::Future<DataIdentifier_F187::Output> Read(
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 };
