@@ -13,6 +13,7 @@
 #include <diagapp/dataidentifier_f195.h>
 #include <diagapp/dataidentifier_f1a1.h>
 #include <diagapp/dataidentifier_f1a2.h>
+#include <diagapp/dataidentifier_fd45.h>
 
 
 namespace diagapp {
@@ -185,6 +186,25 @@ public:
     // PRQA S 2120 4 # Write override hides base overloads; using directive above unhides them
     ara::core::Future<void> Write(
         DFL_F1A2_DataType value,
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+};
+
+class DID_FD45 : public DataIdentifier_FD45 {
+public:
+    explicit DID_FD45(const ara::core::StringView& root_ctx);
+
+    // unhide overloads into derived scope
+    using ara::diag::GenericDataIdentifier::Read;
+    using ara::diag::GenericDataIdentifier::Write; 
+
+    ara::core::Future<DataIdentifier_FD45::Output> Read(
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+
+    // PRQA S 2120 4 # Write override hides base overloads; using directive above unhides them
+    ara::core::Future<void> Write(
+        DFL_FD45_DataType value,
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 };
