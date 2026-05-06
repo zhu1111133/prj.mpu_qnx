@@ -373,19 +373,13 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 namespace {
 void waitForServiceAndTrigger(uint16_t clientAddress);
 void EnsureProgrammingSessionDuringOta();
-std::atomic_bool stopMain{false};
-std::atomic_bool signalStopRequested{false};
 
-void signalHandler(int) noexcept
-{
-    signalStopRequested.store(true, std::memory_order_relaxed);
-    stopMain.store(true, std::memory_order_release);
-}
 }
 
 namespace Executable
 {
-    constexpr ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
+    static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
+    static volatile std::atomic<bool> stopMain{false};
 
     class App
     {
@@ -792,7 +786,7 @@ int main(int argc, char **argv)
     // The handler has the required void(int) signature; QAC reports linkage-model mismatch only.
     // qacpp-4697 # Handler is noexcept; exception will not be thrown
     // PRQA S 0228 ++
-    auto signal_ret = std::signal(SIGINT, &signalHandler);
+    auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
     // PRQA S 0228 --
     if (signal_ret == SIG_ERR)
     {
@@ -802,7 +796,7 @@ int main(int argc, char **argv)
     // qacpp-0228 justified: std::signal is intentionally used for SIGINT/SIGTERM shutdown.
     // The handler has the required void(int) signature; QAC reports linkage-model mismatch only.
     // PRQA S 0228 ++
-    signal_ret = std::signal(SIGTERM, &signalHandler);
+    signal_ret = std::signal(SIGTERM, &Executable::signalHandler);
     // PRQA S 0228 --
     if (signal_ret == SIG_ERR)
     {
@@ -844,15 +838,10 @@ int main(int argc, char **argv)
         EnableOTA();
         RewriteOtaFile();
     }
-    while (stopMain.load(std::memory_order_acquire) == false)
+    while (Executable::stopMain == false)
     {
         app.Run();
         std::this_thread::sleep_for(std::chrono::seconds(5));
-    }
-
-    if (signalStopRequested.load(std::memory_order_relaxed) == true)
-    {
-        std::cout << "[INFO] Received signal, shutting down..." << std::endl;
     }
 
     std::cout << "[INFO] Application shutting down" << std::endl;
