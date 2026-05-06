@@ -10,6 +10,7 @@ import RB.DFL_DataTypes.DFL_F194_DataType
 import RB.DFL_DataTypes.DFL_F195_DataType
 import RB.DFL_DataTypes.DFL_F1A1_DataType
 import RB.DFL_DataTypes.DFL_F1A2_DataType
+import RB.DFL_DataTypes.DFL_FD45_DataType
 
 package RB.DiagApp {
 	interface<DiagnosticDataIdentifierInterface> DataIdentifier_2700 namespace DiagApp {
@@ -94,6 +95,14 @@ package RB.DiagApp {
 
 	}
 
+	interface<DiagnosticDataIdentifierInterface> DataIdentifier_FD45 namespace DiagApp {
+
+		read(value of DFL_FD45_DataType)
+
+		write(value of DFL_FD45_DataType)
+
+	}
+
 	interface<DiagnosticEcuResetInterface> DiagnosticEcuResetInterface namespace DiagApp
 	interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface namespace DiagApp
 	interface<DiagnosticGenericUdsInterface> DiagnosticGenericUdsInterface namespace DiagApp
@@ -111,6 +120,7 @@ package RB.DiagApp {
 		provide PPortPrototype_DID_F195 for DataIdentifier_F195
 		provide PPortPrototype_DID_F1A1 for DataIdentifier_F1A1
 		provide PPortPrototype_DID_F1A2 for DataIdentifier_F1A2
+		provide PPortPrototype_DID_FD45 for DataIdentifier_FD45
 		provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
 		provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
 		provide PPortPrototype_EcuKeyOffOnReset for DiagnosticEcuResetInterface
