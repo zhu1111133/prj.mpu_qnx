@@ -11,7 +11,7 @@ The following chapter describes all requirements for `startup`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :derives: CB_838350, CB_838384
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: Review

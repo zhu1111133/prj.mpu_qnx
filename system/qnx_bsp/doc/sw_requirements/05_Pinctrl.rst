@@ -973,7 +973,7 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :derives: CB_276633
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start.
                               2)Connect QNX console by UART serial port or ethernet SSH port.
                               3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
@@ -994,7 +994,7 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :derives: CB_276633, CB_823956, CB_823963, CB_823966
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start.
                               2)Connect QNX console by UART serial port or ethernet SSH port.
                               3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
