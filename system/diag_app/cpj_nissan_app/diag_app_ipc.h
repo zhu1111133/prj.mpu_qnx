@@ -33,6 +33,7 @@ namespace diagapp
     constexpr std::uint16_t MCU_DID_F195 = 0xF195;
     constexpr std::uint16_t MCU_DID_F1A1 = 0xF1A1;
     constexpr std::uint16_t MCU_DID_F1A2 = 0xF1A2;
+    constexpr std::uint16_t MCU_DID_FD45 = 0xFD45;
 
     constexpr std::uint16_t MCU_DID_2700_SIZE = 32;
     constexpr std::uint16_t MCU_DID_F011_SIZE = 10;
@@ -46,6 +47,7 @@ namespace diagapp
     constexpr std::uint16_t MCU_DID_F195_SIZE = 32;
     constexpr std::uint16_t MCU_DID_F1A1_SIZE = 10;
     constexpr std::uint16_t MCU_DID_F1A2_SIZE = 10;
+    constexpr std::uint16_t MCU_DID_FD45_SIZE = 32;
 
     // Service identifier for Read DID service
     constexpr std::uint8_t SID_READ_DID = 0x22;

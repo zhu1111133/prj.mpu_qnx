@@ -109,6 +109,7 @@ namespace Executable
             mDidF195{root_ctx},
             mDidF1A1{root_ctx},
             mDidF1A2{root_ctx},
+            mDidFD45{root_ctx},
             mEcuResetHandlerHard{root_ctx}, 
             mEcuResetHandlerKeyOffOn{root_ctx}, 
             mSecurityAccessAppl{ara::core::String{root_ctx}},
@@ -133,6 +134,7 @@ namespace Executable
             static_cast<void>(mDidF195.Offer());
             static_cast<void>(mDidF1A1.Offer());
             static_cast<void>(mDidF1A2.Offer());
+            static_cast<void>(mDidFD45.Offer());
             static_cast<void>(mEcuResetHandlerHard.Offer());
             static_cast<void>(mEcuResetHandlerKeyOffOn.Offer());
             static_cast<void>(mSecurityAccessAppl.Offer());
@@ -158,6 +160,7 @@ namespace Executable
         diagapp::DID_F195 mDidF195;
         diagapp::DID_F1A1 mDidF1A1;
         diagapp::DID_F1A2 mDidF1A2;
+        diagapp::DID_FD45 mDidFD45;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetKeyOffOnResetHandler mEcuResetHandlerKeyOffOn;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;

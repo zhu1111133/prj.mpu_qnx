@@ -143,6 +143,17 @@ DID_F1A2::DID_F1A2(const ara::core::StringView& root_ctx) :
     std::cout << "[INFO] DID_F1A2 constructor called" << std::endl;
 }
 
+DID_FD45::DID_FD45(const ara::core::StringView& root_ctx) :
+    DataIdentifier_FD45{
+        ara::core::InstanceSpecifier(
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_DID_FD45"),
+        {ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot}}
+{
+    std::cout << "[INFO] DID_FD45 constructor called" << std::endl;
+}
+
 ara::core::Future<DataIdentifier_F011::Output> DID_F011::Read(
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
@@ -856,6 +867,92 @@ ara::core::Future<void> DID_F1A2::Write(
         static_cast<uint8_t>(did_to_write >> BITS_PER_BYTE),
         static_cast<uint8_t>(did_to_write & G_CONST_MASK_VALUE)};
     request_msg.reserve(3U + MCU_DID_F1A2_SIZE);
+    static_cast<void>(request_msg.insert(request_msg.cend(), value.cbegin(), value.cend()));
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_WRITE_DID) 
+    {
+        promise.set_value();
+    }
+    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
+    {
+        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
+    }
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+
+    return promise.get_future();
+}
+
+ara::core::Future<DataIdentifier_FD45::Output> DID_FD45::Read(
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    DataIdentifier_FD45::Output output{};
+  
+    ara::core::Promise<DataIdentifier_FD45::Output> promise;
+
+    if (!g_ipc_is_ready.load()) {
+       
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    const uint16_t did_to_request = MCU_DID_FD45;
+    const std::vector<uint8_t> request_msg{
+        SID_READ_DID,
+        static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE),
+        static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)};
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) 
+    {
+        // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
+        static_cast<void>(memcpy(output.value.begin(), &response_msg[ARRAY_INDEX_3],MCU_DID_FD45_SIZE));
+        promise.set_value(output);
+    }
+    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
+    {
+        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
+    }
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+    
+    return promise.get_future();
+}
+
+ara::core::Future<void> DID_FD45::Write(
+    DFL_FD45_DataType value,
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    ara::core::Promise<void> promise;
+
+    if (!g_ipc_is_ready.load()) {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    const uint16_t did_to_write = MCU_DID_FD45;
+    std::vector<uint8_t> request_msg{
+        SID_WRITE_DID,
+        static_cast<uint8_t>(did_to_write >> BITS_PER_BYTE),
+        static_cast<uint8_t>(did_to_write & G_CONST_MASK_VALUE)};
+    request_msg.reserve(3U + MCU_DID_FD45_SIZE);
     static_cast<void>(request_msg.insert(request_msg.cend(), value.cbegin(), value.cend()));
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
