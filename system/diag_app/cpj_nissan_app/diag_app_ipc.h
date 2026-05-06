@@ -25,17 +25,29 @@ namespace diagapp
     constexpr std::uint16_t MCU_DID_F011 = 0xF011;
     constexpr std::uint16_t MCU_DID_F012 = 0xF012;
     constexpr std::uint16_t MCU_DID_F062 = 0xF062;
+    constexpr std::uint16_t MCU_DID_F187 = 0xF187;
+    constexpr std::uint16_t MCU_DID_F188 = 0xF188;
     constexpr std::uint16_t MCU_DID_F18C = 0xF18C;
+    constexpr std::uint16_t MCU_DID_F190 = 0xF190;
+    constexpr std::uint16_t MCU_DID_F191 = 0xF191;
     constexpr std::uint16_t MCU_DID_F194 = 0xF194;
     constexpr std::uint16_t MCU_DID_F195 = 0xF195;
+    constexpr std::uint16_t MCU_DID_F1A1 = 0xF1A1;
+    constexpr std::uint16_t MCU_DID_F1A2 = 0xF1A2;
 
     constexpr std::uint16_t MCU_DID_2700_SIZE = 32;
     constexpr std::uint16_t MCU_DID_F011_SIZE = 10;
     constexpr std::uint16_t MCU_DID_F012_SIZE = 10;
     constexpr std::uint16_t MCU_DID_F062_SIZE = 1;
+    constexpr std::uint16_t MCU_DID_F187_SIZE = 10;
+    constexpr std::uint16_t MCU_DID_F188_SIZE = 10;
     constexpr std::uint16_t MCU_DID_F18C_SIZE = 20;
+    constexpr std::uint16_t MCU_DID_F190_SIZE = 17;
+    constexpr std::uint16_t MCU_DID_F191_SIZE = 10;
     constexpr std::uint16_t MCU_DID_F194_SIZE = 32;
     constexpr std::uint16_t MCU_DID_F195_SIZE = 32;
+    constexpr std::uint16_t MCU_DID_F1A1_SIZE = 10;
+    constexpr std::uint16_t MCU_DID_F1A2_SIZE = 10;
 
     // Service identifier for Read DID service
     constexpr std::uint8_t SID_READ_DID = 0x22;

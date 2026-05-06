@@ -55,6 +55,28 @@ DID_F062::DID_F062(const ara::core::StringView& root_ctx) :
     std::cout << "[INFO] DID_F062 constructor called" << std::endl;
 }
 
+DID_F187::DID_F187(const ara::core::StringView& root_ctx) :
+    DataIdentifier_F187{
+        ara::core::InstanceSpecifier(
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_DID_F187"),
+        {ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot}}
+{
+    std::cout << "[INFO] DID_F187 constructor called" << std::endl;
+}
+
+DID_F188::DID_F188(const ara::core::StringView& root_ctx) :
+    DataIdentifier_F188{
+        ara::core::InstanceSpecifier(
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_DID_F188"),
+        {ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot}}
+{
+    std::cout << "[INFO] DID_F188 constructor called" << std::endl;
+}
+
 DID_F18C::DID_F18C(const ara::core::StringView& root_ctx) :
     DataIdentifier_F18C{
         ara::core::InstanceSpecifier(
@@ -64,6 +86,28 @@ DID_F18C::DID_F18C(const ara::core::StringView& root_ctx) :
          ara::diag::ReentrancyType::kNot}}
 {
     std::cout << "[INFO] DID_F18C constructor called" << std::endl;
+}
+
+DID_F190::DID_F190(const ara::core::StringView& root_ctx) :
+    DataIdentifier_F190{
+        ara::core::InstanceSpecifier(
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_DID_F190"),
+        {ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot}}
+{
+    std::cout << "[INFO] DID_F190 constructor called" << std::endl;
+}
+
+DID_F191::DID_F191(const ara::core::StringView& root_ctx) :
+    DataIdentifier_F191{
+        ara::core::InstanceSpecifier(
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_DID_F191"),
+        {ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot}}
+{
+    std::cout << "[INFO] DID_F191 constructor called" << std::endl;
 }
 
 DID_F194::DID_F194(const ara::core::StringView& root_ctx) :
@@ -86,6 +130,28 @@ DID_F195::DID_F195(const ara::core::StringView& root_ctx) :
          ara::diag::ReentrancyType::kNot}}
 {
     std::cout << "[INFO] DID_F195 constructor called" << std::endl;
+}
+
+DID_F1A1::DID_F1A1(const ara::core::StringView& root_ctx) :
+    DataIdentifier_F1A1{
+        ara::core::InstanceSpecifier(
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_DID_F1A1"),
+        {ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot}}
+{
+    std::cout << "[INFO] DID_F1A1 constructor called" << std::endl;
+}
+
+DID_F1A2::DID_F1A2(const ara::core::StringView& root_ctx) :
+    DataIdentifier_F1A2{
+        ara::core::InstanceSpecifier(
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_DID_F1A2"),
+        {ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot}}
+{
+    std::cout << "[INFO] DID_F1A2 constructor called" << std::endl;
 }
 
 ara::core::Future<DataIdentifier_F011::Output> DID_F011::Read(
@@ -350,6 +416,136 @@ ara::core::Future<void> DID_F062::Write(
     return promise.get_future();
 }
 
+ara::core::Future<DataIdentifier_F187::Output> DID_F187::Read(
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    DataIdentifier_F187::Output output{};
+  
+    ara::core::Promise<DataIdentifier_F187::Output> promise;
+
+    if (!g_ipc_is_ready.load()) {
+       
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    const uint16_t did_to_request = MCU_DID_F187;
+    const std::vector<uint8_t> request_msg{
+        SID_READ_DID,
+        static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE),
+        static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)};
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) 
+    {
+        // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
+        static_cast<void>(memcpy(&output, &response_msg[ARRAY_INDEX_3],MCU_DID_F187_SIZE));
+        promise.set_value(output);
+    }
+    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
+    {
+        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
+    }
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+    
+    return promise.get_future();
+}
+
+ara::core::Future<DataIdentifier_F188::Output> DID_F188::Read(
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    DataIdentifier_F188::Output output{};
+  
+    ara::core::Promise<DataIdentifier_F188::Output> promise;
+
+    if (!g_ipc_is_ready.load()) {
+       
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    const uint16_t did_to_request = MCU_DID_F188;
+    const std::vector<uint8_t> request_msg{
+        SID_READ_DID,
+        static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE),
+        static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)};
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) 
+    {
+        // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
+        static_cast<void>(memcpy(&output, &response_msg[ARRAY_INDEX_3],MCU_DID_F188_SIZE));
+        promise.set_value(output);
+    }
+    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
+    {
+        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
+    }
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+    
+    return promise.get_future();
+}
+
+ara::core::Future<void> DID_F188::Write(
+    DFL_F188_DataType value,
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    ara::core::Promise<void> promise;
+
+    if (!g_ipc_is_ready.load()) {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    const uint16_t did_to_write = MCU_DID_F188;
+    std::vector<uint8_t> request_msg{
+        SID_WRITE_DID,
+        static_cast<uint8_t>(did_to_write >> BITS_PER_BYTE),
+        static_cast<uint8_t>(did_to_write & G_CONST_MASK_VALUE)};
+    request_msg.reserve(3U + MCU_DID_F188_SIZE);
+    static_cast<void>(request_msg.insert(request_msg.cend(), value.cbegin(), value.cend()));
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_WRITE_DID) 
+    {
+        promise.set_value();
+    }
+    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
+    {
+        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
+    }
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+
+    return promise.get_future();
+}
+
 ara::core::Future<DataIdentifier_F18C::Output> DID_F18C::Read(
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
@@ -380,6 +576,136 @@ ara::core::Future<DataIdentifier_F18C::Output> DID_F18C::Read(
     {
         // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
         static_cast<void>(memcpy(&output, &response_msg[ARRAY_INDEX_3],MCU_DID_F18C_SIZE));
+        promise.set_value(output);
+    }
+    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
+    {
+        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
+    }
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+    
+    return promise.get_future();
+}
+
+ara::core::Future<DataIdentifier_F190::Output> DID_F190::Read(
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    DataIdentifier_F190::Output output{};
+  
+    ara::core::Promise<DataIdentifier_F190::Output> promise;
+
+    if (!g_ipc_is_ready.load()) {
+       
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    const uint16_t did_to_request = MCU_DID_F190;
+    const std::vector<uint8_t> request_msg{
+        SID_READ_DID,
+        static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE),
+        static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)};
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) 
+    {
+        // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
+        static_cast<void>(memcpy(&output, &response_msg[ARRAY_INDEX_3],MCU_DID_F190_SIZE));
+        promise.set_value(output);
+    }
+    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
+    {
+        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
+    }
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+    
+    return promise.get_future();
+}
+
+ara::core::Future<void> DID_F190::Write(
+    DFL_F190_DataType value,
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    ara::core::Promise<void> promise;
+
+    if (!g_ipc_is_ready.load()) {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    const uint16_t did_to_write = MCU_DID_F190;
+    std::vector<uint8_t> request_msg{
+        SID_WRITE_DID,
+        static_cast<uint8_t>(did_to_write >> BITS_PER_BYTE),
+        static_cast<uint8_t>(did_to_write & G_CONST_MASK_VALUE)};
+    request_msg.reserve(3U + MCU_DID_F190_SIZE);
+    static_cast<void>(request_msg.insert(request_msg.cend(), value.cbegin(), value.cend()));
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_WRITE_DID) 
+    {
+        promise.set_value();
+    }
+    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
+    {
+        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
+    }
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+
+    return promise.get_future();
+}
+
+ara::core::Future<DataIdentifier_F191::Output> DID_F191::Read(
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    DataIdentifier_F191::Output output{};
+  
+    ara::core::Promise<DataIdentifier_F191::Output> promise;
+
+    if (!g_ipc_is_ready.load()) {
+       
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    const uint16_t did_to_request = MCU_DID_F191;
+    const std::vector<uint8_t> request_msg{
+        SID_READ_DID,
+        static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE),
+        static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)};
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) 
+    {
+        // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
+        static_cast<void>(memcpy(&output, &response_msg[ARRAY_INDEX_3],MCU_DID_F191_SIZE));
         promise.set_value(output);
     }
     else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
@@ -480,6 +806,134 @@ ara::core::Future<DataIdentifier_F195::Output> DID_F195::Read(
     return promise.get_future();
 }
 
+ara::core::Future<DataIdentifier_F1A1::Output> DID_F1A1::Read(
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
 
+    DataIdentifier_F1A1::Output output{};
+  
+    ara::core::Promise<DataIdentifier_F1A1::Output> promise;
+
+    if (!g_ipc_is_ready.load()) {
+       
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    const uint16_t did_to_request = MCU_DID_F1A1;
+    const std::vector<uint8_t> request_msg{
+        SID_READ_DID,
+        static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE),
+        static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)};
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) 
+    {
+        // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
+        static_cast<void>(memcpy(&output, &response_msg[ARRAY_INDEX_3],MCU_DID_F1A1_SIZE));
+        promise.set_value(output);
+    }
+    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
+    {
+        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
+    }
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+    
+    return promise.get_future();
+}
+
+ara::core::Future<DataIdentifier_F1A2::Output> DID_F1A2::Read(
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    DataIdentifier_F1A2::Output output{};
+  
+    ara::core::Promise<DataIdentifier_F1A2::Output> promise;
+
+    if (!g_ipc_is_ready.load()) {
+       
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    const uint16_t did_to_request = MCU_DID_F1A2;
+    const std::vector<uint8_t> request_msg{
+        SID_READ_DID,
+        static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE),
+        static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)};
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) 
+    {
+        // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
+        static_cast<void>(memcpy(&output, &response_msg[ARRAY_INDEX_3],MCU_DID_F1A2_SIZE));
+        promise.set_value(output);
+    }
+    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
+    {
+        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
+    }
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+    
+    return promise.get_future();
+}
+
+ara::core::Future<void> DID_F1A2::Write(
+    DFL_F1A2_DataType value,
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    ara::core::Promise<void> promise;
+
+    if (!g_ipc_is_ready.load()) {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    const uint16_t did_to_write = MCU_DID_F1A2;
+    std::vector<uint8_t> request_msg{
+        SID_WRITE_DID,
+        static_cast<uint8_t>(did_to_write >> BITS_PER_BYTE),
+        static_cast<uint8_t>(did_to_write & G_CONST_MASK_VALUE)};
+    request_msg.reserve(3U + MCU_DID_F1A2_SIZE);
+    static_cast<void>(request_msg.insert(request_msg.cend(), value.cbegin(), value.cend()));
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_WRITE_DID) 
+    {
+        promise.set_value();
+    }
+    else if (result > 0 && response_msg[ARRAY_INDEX_0] == NEG_RESP) 
+    {
+        promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[ARRAY_INDEX_2])));
+    }
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+
+    return promise.get_future();
+}
 
 } // namespace diagapp
