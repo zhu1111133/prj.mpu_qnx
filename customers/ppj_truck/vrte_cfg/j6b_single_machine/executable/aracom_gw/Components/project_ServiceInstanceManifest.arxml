@@ -1,0 +1,691 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>eHMI_ParkingUI_Deployment</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfParkingFuncModReq</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/eHMI_ParkingUI/EventNtfParkingFuncModReq</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfApaRpaFcnOperating</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/eHMI_ParkingUI/EventNtfApaRpaFcnOperating</EVENT-REF>
+                      <EVENT-ID>2</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfSVSStatus</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/eHMI_ParkingUI/EventNtfSVSStatus</EVENT-REF>
+                      <EVENT-ID>6</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/ADCC/eHMI_ParkingUI</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>eHMI_ParkingUI_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ParkingUI_Deployment/EventNtfParkingFuncModReq</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ParkingUI_Deployment/EventNtfApaRpaFcnOperating</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ParkingUI_Deployment/EventNtfSVSStatus</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>43412</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>eHMI_ADASSetting_Deployment</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfADASSettingInfo</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/eHMI_ADASSetting/EventNtfADASSettingInfo</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/ADCC/eHMI_ADASSetting</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>eHMI_ADASSetting_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ADASSetting_Deployment/EventNtfADASSettingInfo</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>43413</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>ADCC_DrivingHmiEnv_Deployment</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfDynamicObjectList_Drvg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingHmiEnv/EventNtfDynamicObjectList_Drvg</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfLaneLineListt_Drvg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingHmiEnv/EventNtfLaneLineListt_Drvg</EVENT-REF>
+                      <EVENT-ID>3</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfRoadMarkerList</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingHmiEnv/EventNtfRoadMarkerList</EVENT-REF>
+                      <EVENT-ID>5</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/ADCC/ADCC_DrivingHmiEnv</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>ADCC_DrivingHmiEnv_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingHmiEnv_Deployment/EventNtfDynamicObjectList_Drvg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingHmiEnv_Deployment/EventNtfLaneLineListt_Drvg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingHmiEnv_Deployment/EventNtfRoadMarkerList</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>43776</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>ADCC_SensorInfo_Deployment</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfSensorSt</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_SensorInfo/EventNtfSensorSt</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/ADCC/ADCC_SensorInfo</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>ADCC_SensorInfo_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_SensorInfo_Deployment/EventNtfSensorSt</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>43777</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>ADCC_DrivingFuncInfo_Deployment</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfTrafficSign_Drvg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfTrafficSign_Drvg</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfISLIInfo_Drvg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfISLIInfo_Drvg</EVENT-REF>
+                      <EVENT-ID>2</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfACCInfo_Drvg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfACCInfo_Drvg</EVENT-REF>
+                      <EVENT-ID>3</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfALCInfo_Drvg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfALCInfo_Drvg</EVENT-REF>
+                      <EVENT-ID>4</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfICAInfo_Drvg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfICAInfo_Drvg</EVENT-REF>
+                      <EVENT-ID>5</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfIntelligentEvasionInfo_Drvg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfIntelligentEvasionInfo_Drvg</EVENT-REF>
+                      <EVENT-ID>6</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfHodDmsInfo_Drvg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfHodDmsInfo_Drvg</EVENT-REF>
+                      <EVENT-ID>9</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfLSSInfo_Drvg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfLSSInfo_Drvg</EVENT-REF>
+                      <EVENT-ID>10</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfIHCInfo_Drvg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_DrivingFuncInfo/EventNtfIHCInfo_Drvg</EVENT-REF>
+                      <EVENT-ID>17</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/ADCC/ADCC_DrivingFuncInfo</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>ADCC_DrivingFuncInfo_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment/EventNtfTrafficSign_Drvg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment/EventNtfISLIInfo_Drvg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment/EventNtfACCInfo_Drvg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment/EventNtfALCInfo_Drvg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment/EventNtfICAInfo_Drvg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment/EventNtfIntelligentEvasionInfo_Drvg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment/EventNtfHodDmsInfo_Drvg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment/EventNtfLSSInfo_Drvg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment/EventNtfIHCInfo_Drvg</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>43778</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>ADCC_ParkingFuncInfo_Deployment</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfParkingGenaralInfo</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfParkingGenaralInfo</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfAPARPAInfo</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfAPARPAInfo</EVENT-REF>
+                      <EVENT-ID>2</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfParkingHMIInfo</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfParkingHMIInfo</EVENT-REF>
+                      <EVENT-ID>19</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>TCP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/ADCC/ADCC_ParkingFuncInfo</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>ADAS_ParkingFuncInfo_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingFuncInfo_Deployment/EventNtfParkingGenaralInfo</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingFuncInfo_Deployment/EventNtfAPARPAInfo</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingFuncInfo_Deployment/EventNtfParkingHMIInfo</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>43779</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  <SHORT-NAME>ADCC_ParkingHmiEnv_Deployment</SHORT-NAME>
+                  <EVENT-DEPLOYMENTS>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfDynamicObjectList_Prkg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_ParkingHmiEnv/EventNtfDynamicObjectList_Prkg</EVENT-REF>
+                      <EVENT-ID>1</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfStaticObjectList_Prkg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_ParkingHmiEnv/EventNtfStaticObjectList_Prkg</EVENT-REF>
+                      <EVENT-ID>2</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventNtfParkingSlot_Prkg</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_ParkingHmiEnv/EventNtfParkingSlot_Prkg</EVENT-REF>
+                      <EVENT-ID>3</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
+                  </EVENT-DEPLOYMENTS>
+                  <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/ADCC/ADCC_ParkingHmiEnv</SERVICE-INTERFACE-REF>
+                  <EVENT-GROUPS>
+                    <SOMEIP-EVENT-GROUP>
+                      <SHORT-NAME>ADCC_ParkingHmiEnv_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                      <EVENT-REFS>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingHmiEnv_Deployment/EventNtfDynamicObjectList_Prkg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingHmiEnv_Deployment/EventNtfStaticObjectList_Prkg</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingHmiEnv_Deployment/EventNtfParkingSlot_Prkg</EVENT-REF>
+                      </EVENT-REFS>
+                    </SOMEIP-EVENT-GROUP>
+                  </EVENT-GROUPS>
+                  <SERVICE-INTERFACE-ID>43780</SERVICE-INTERFACE-ID>
+                  <SERVICE-INTERFACE-VERSION>
+                    <MAJOR-VERSION>1</MAJOR-VERSION>
+                    <MINOR-VERSION>1</MINOR-VERSION>
+                  </SERVICE-INTERFACE-VERSION>
+                </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstances</SHORT-NAME>
+              <ELEMENTS>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>FlexibleSafety_MD_RSSI_eHMI_ParkingUI</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ParkingUI_Deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>FlexibleSafety_MD_RSSI_eHMI_ParkingUI_eHMI_ParkingUI_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ParkingUI_Deployment/eHMI_ParkingUI_Eventgroup</EVENT-GROUP-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>1</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>1</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/SSDCSIC_eHMI_ParkingUI</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>FlexibleSafety_MD_RSSI_eHMI_ADASSetting</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ADASSetting_Deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <REQUIRED-EVENT-GROUPS>
+                    <SOMEIP-REQUIRED-EVENT-GROUP>
+                      <SHORT-NAME>FlexibleSafety_MD_RSSI_eHMI_ADASSetting_eHMI_ADASSetting_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/eHMI_ADASSetting_Deployment/eHMI_ADASSetting_Eventgroup</EVENT-GROUP-REF>
+                    </SOMEIP-REQUIRED-EVENT-GROUP>
+                  </REQUIRED-EVENT-GROUPS>
+                  <REQUIRED-MINOR-VERSION>1</REQUIRED-MINOR-VERSION>
+                  <REQUIRED-SERVICE-INSTANCE-ID>1</REQUIRED-SERVICE-INSTANCE-ID>
+                  <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/SSDCSIC_eHMI_ADASSetting</SD-CLIENT-CONFIG-REF>
+                  <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_DrivingHmiEnv</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingHmiEnv_Deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_DrivingHmiEnv_ADCC_DrivingHmiEnv_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingHmiEnv_Deployment/ADCC_DrivingHmiEnv_Eventgroup</EVENT-GROUP-REF>
+                      <MULTICAST-THRESHOLD>1</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/SSDSSIC_ADCC_DrivingHmiEnv</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>1</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_SensorInfo</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_SensorInfo_Deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_SensorInfo_ADCC_SensorInfo_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/ADCC_SensorInfo_Deployment/ADCC_SensorInfo_Eventgroup</EVENT-GROUP-REF>
+                      <MULTICAST-THRESHOLD>1</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/SSDSSIC_ADCC_SensorInfo</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>1</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_DrivingFuncInfo</SHORT-NAME>
+                  <E-2-E-EVENT-PROTECTION-PROPSS>
+                    <END-2-END-EVENT-PROTECTION-PROPS>
+                      <SHORT-NAME>EventNtfACCInfo_Drvg_E2EProps</SHORT-NAME>
+                      <DATA-IDS>
+                        <DATA-ID>2869067779</DATA-ID>
+                      </DATA-IDS>
+                      <E-2-E-PROFILE-CONFIGURATION-REF DEST="E-2-E-PROFILE-CONFIGURATION">/RB/VRTE/E2EProfileConfigurationSets/project_ServiceInstanceManifest_E2EProfileConfigurationSet/FlexibleSafety_MD_PSSI_ADCC_DrivingFuncInfo_EventNtfACCInfo_Drvg_E2EProfile</E-2-E-PROFILE-CONFIGURATION-REF>
+                      <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment/EventNtfACCInfo_Drvg</EVENT-REF>
+                      <MAX-DATA-LENGTH>32768</MAX-DATA-LENGTH>
+                      <MIN-DATA-LENGTH>96</MIN-DATA-LENGTH>
+                    </END-2-END-EVENT-PROTECTION-PROPS>
+                  </E-2-E-EVENT-PROTECTION-PROPSS>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_DrivingFuncInfo_ADCC_DrivingFuncInfo_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/ADCC_DrivingFuncInfo_Deployment/ADCC_DrivingFuncInfo_Eventgroup</EVENT-GROUP-REF>
+                      <MULTICAST-THRESHOLD>1</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/SSDSSIC_ADCC_DrivingFuncInfo</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>1</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_ParkingFuncInfo</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingFuncInfo_Deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_ParkingFuncInfo_ADAS_ParkingFuncInfo_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingFuncInfo_Deployment/ADAS_ParkingFuncInfo_Eventgroup</EVENT-GROUP-REF>
+                      <MULTICAST-THRESHOLD>1</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/SSDSSIC_ADCC_ParkingFuncInfo</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>1</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                  <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_ParkingHmiEnv</SHORT-NAME>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingHmiEnv_Deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                  <PROVIDED-EVENT-GROUPS>
+                    <SOMEIP-PROVIDED-EVENT-GROUP>
+                      <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_ParkingHmiEnv_ADCC_ParkingHmiEnv_Eventgroup</SHORT-NAME>
+                      <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/RB/VRTE/ServiceInterfaceDeployments/ADCC_ParkingHmiEnv_Deployment/ADCC_ParkingHmiEnv_Eventgroup</EVENT-GROUP-REF>
+                      <MULTICAST-THRESHOLD>1</MULTICAST-THRESHOLD>
+                    </SOMEIP-PROVIDED-EVENT-GROUP>
+                  </PROVIDED-EVENT-GROUPS>
+                  <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/RB/VRTE/SomeipSdTimingConfigs/SSDSSIC_ADCC_ParkingHmiEnv</SD-SERVER-CONFIG-REF>
+                  <SERVICE-INSTANCE-ID>1</SERVICE-INSTANCE-ID>
+                </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SomeipSdTimingConfigs</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>SSDCSIC_eHMI_ParkingUI</SHORT-NAME>
+                  <INITIAL-FIND-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0</INITIAL-DELAY-MIN-VALUE>
+                    <INITIAL-REPETITIONS-BASE-DELAY>0.03</INITIAL-REPETITIONS-BASE-DELAY>
+                    <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                  </INITIAL-FIND-BEHAVIOR>
+                  <SERVICE-FIND-TIME-TO-LIVE>3</SERVICE-FIND-TIME-TO-LIVE>
+                </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>SSDCSIC_eHMI_ADASSetting</SHORT-NAME>
+                  <INITIAL-FIND-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0</INITIAL-DELAY-MIN-VALUE>
+                    <INITIAL-REPETITIONS-BASE-DELAY>0.03</INITIAL-REPETITIONS-BASE-DELAY>
+                    <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                  </INITIAL-FIND-BEHAVIOR>
+                  <SERVICE-FIND-TIME-TO-LIVE>3</SERVICE-FIND-TIME-TO-LIVE>
+                </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>SSDSSIC_ADCC_DrivingHmiEnv</SHORT-NAME>
+                  <INITIAL-OFFER-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0</INITIAL-DELAY-MIN-VALUE>
+                    <INITIAL-REPETITIONS-BASE-DELAY>0.03</INITIAL-REPETITIONS-BASE-DELAY>
+                    <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                  </INITIAL-OFFER-BEHAVIOR>
+                  <OFFER-CYCLIC-DELAY>1</OFFER-CYCLIC-DELAY>
+                  <REQUEST-RESPONSE-DELAY>
+                    <MAX-VALUE>0</MAX-VALUE>
+                    <MIN-VALUE>0</MIN-VALUE>
+                  </REQUEST-RESPONSE-DELAY>
+                  <SERVICE-OFFER-TIME-TO-LIVE>3</SERVICE-OFFER-TIME-TO-LIVE>
+                </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>SSDSSIC_ADCC_SensorInfo</SHORT-NAME>
+                  <INITIAL-OFFER-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0</INITIAL-DELAY-MIN-VALUE>
+                    <INITIAL-REPETITIONS-BASE-DELAY>0.03</INITIAL-REPETITIONS-BASE-DELAY>
+                    <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                  </INITIAL-OFFER-BEHAVIOR>
+                  <OFFER-CYCLIC-DELAY>1</OFFER-CYCLIC-DELAY>
+                  <REQUEST-RESPONSE-DELAY>
+                    <MAX-VALUE>0</MAX-VALUE>
+                    <MIN-VALUE>0</MIN-VALUE>
+                  </REQUEST-RESPONSE-DELAY>
+                  <SERVICE-OFFER-TIME-TO-LIVE>3</SERVICE-OFFER-TIME-TO-LIVE>
+                </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>SSDSSIC_ADCC_DrivingFuncInfo</SHORT-NAME>
+                  <INITIAL-OFFER-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0</INITIAL-DELAY-MIN-VALUE>
+                    <INITIAL-REPETITIONS-BASE-DELAY>0.03</INITIAL-REPETITIONS-BASE-DELAY>
+                    <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                  </INITIAL-OFFER-BEHAVIOR>
+                  <OFFER-CYCLIC-DELAY>1</OFFER-CYCLIC-DELAY>
+                  <REQUEST-RESPONSE-DELAY>
+                    <MAX-VALUE>0</MAX-VALUE>
+                    <MIN-VALUE>0</MIN-VALUE>
+                  </REQUEST-RESPONSE-DELAY>
+                  <SERVICE-OFFER-TIME-TO-LIVE>3</SERVICE-OFFER-TIME-TO-LIVE>
+                </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>SSDSSIC_ADCC_ParkingFuncInfo</SHORT-NAME>
+                  <INITIAL-OFFER-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0</INITIAL-DELAY-MIN-VALUE>
+                    <INITIAL-REPETITIONS-BASE-DELAY>0.03</INITIAL-REPETITIONS-BASE-DELAY>
+                    <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                  </INITIAL-OFFER-BEHAVIOR>
+                  <OFFER-CYCLIC-DELAY>1</OFFER-CYCLIC-DELAY>
+                  <REQUEST-RESPONSE-DELAY>
+                    <MAX-VALUE>0</MAX-VALUE>
+                    <MIN-VALUE>0</MIN-VALUE>
+                  </REQUEST-RESPONSE-DELAY>
+                  <SERVICE-OFFER-TIME-TO-LIVE>3</SERVICE-OFFER-TIME-TO-LIVE>
+                </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                  <SHORT-NAME>SSDSSIC_ADCC_ParkingHmiEnv</SHORT-NAME>
+                  <INITIAL-OFFER-BEHAVIOR>
+                    <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0</INITIAL-DELAY-MIN-VALUE>
+                    <INITIAL-REPETITIONS-BASE-DELAY>0.03</INITIAL-REPETITIONS-BASE-DELAY>
+                    <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                  </INITIAL-OFFER-BEHAVIOR>
+                  <OFFER-CYCLIC-DELAY>1</OFFER-CYCLIC-DELAY>
+                  <REQUEST-RESPONSE-DELAY>
+                    <MAX-VALUE>0</MAX-VALUE>
+                    <MIN-VALUE>0</MIN-VALUE>
+                  </REQUEST-RESPONSE-DELAY>
+                  <SERVICE-OFFER-TIME-TO-LIVE>3</SERVICE-OFFER-TIME-TO-LIVE>
+                </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_SSITMM_eHMI_ParkingUI</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_eHMI_ParkingUI</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30501</TCP-PORT-REF>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30501</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_SSITMM_eHMI_ADASSetting</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_eHMI_ADASSetting</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30501</TCP-PORT-REF>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30501</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_SSITMM_ADCC_DrivingHmiEnv</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_DrivingHmiEnv</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30500</TCP-PORT-REF>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30500</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_SSITMM_ADCC_SensorInfo</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_SensorInfo</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30500</TCP-PORT-REF>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30500</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_SSITMM_ADCC_DrivingFuncInfo</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_DrivingFuncInfo</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30500</TCP-PORT-REF>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30500</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_SSITMM_ADCC_ParkingFuncInfo</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_ParkingFuncInfo</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30500</TCP-PORT-REF>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30500</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_SSITMM_ADCC_ParkingHmiEnv</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_ParkingHmiEnv</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30500</TCP-PORT-REF>
+                  <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30500</UDP-PORT-REF>
+                </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToPortPrototypeMappings</SHORT-NAME>
+              <ELEMENTS>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_RSSI_eHMI_ParkingUI_rp_eHMI_ParkingUI</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_AraCOM_Gateway/Exe_Someip_Gateway_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/SomeipComponentPackage/Someip/rp_eHMI_ParkingUI</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Someip_Gateway_PD</PROCESS-DESIGN-REF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_AraCOM_Gateway</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_eHMI_ParkingUI</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_RSSI_eHMI_ADASSetting_rp_eHMI_ADASSetting</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_AraCOM_Gateway/Exe_Someip_Gateway_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/SomeipComponentPackage/Someip/rp_eHMI_ADASSetting</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Someip_Gateway_PD</PROCESS-DESIGN-REF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_AraCOM_Gateway</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_eHMI_ADASSetting</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_DrivingHmiEnv_pp_ADCC_DrivingHmiEnv</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_AraCOM_Gateway/Exe_Someip_Gateway_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/SomeipComponentPackage/Someip/pp_ADCC_DrivingHmiEnv</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Someip_Gateway_PD</PROCESS-DESIGN-REF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_AraCOM_Gateway</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_DrivingHmiEnv</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_SensorInfo_pp_ADCC_SensorInfo</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_AraCOM_Gateway/Exe_Someip_Gateway_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/SomeipComponentPackage/Someip/pp_ADCC_SensorInfo</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Someip_Gateway_PD</PROCESS-DESIGN-REF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_AraCOM_Gateway</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_SensorInfo</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_DrivingFuncInfo_pp_ADCC_DrivingFuncInfo</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_AraCOM_Gateway/Exe_Someip_Gateway_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/SomeipComponentPackage/Someip/pp_ADCC_DrivingFuncInfo</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Someip_Gateway_PD</PROCESS-DESIGN-REF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_AraCOM_Gateway</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_DrivingFuncInfo</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_ParkingFuncInfo_pp_ADCC_ParkingFuncInfo</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_AraCOM_Gateway/Exe_Someip_Gateway_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/SomeipComponentPackage/Someip/pp_ADCC_ParkingFuncInfo</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Someip_Gateway_PD</PROCESS-DESIGN-REF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_AraCOM_Gateway</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_ParkingFuncInfo</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_ParkingHmiEnv_pp_ADCC_ParkingHmiEnv</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_AraCOM_Gateway/Exe_Someip_Gateway_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/SomeipComponentPackage/Someip/pp_ADCC_ParkingHmiEnv</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Someip_Gateway_PD</PROCESS-DESIGN-REF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_AraCOM_Gateway</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_ParkingHmiEnv</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>E2EProfileConfigurationSets</SHORT-NAME>
+              <ELEMENTS>
+                <E-2-E-PROFILE-CONFIGURATION-SET>
+                  <SHORT-NAME>project_ServiceInstanceManifest_E2EProfileConfigurationSet</SHORT-NAME>
+                  <E-2-E-PROFILE-CONFIGURATIONS>
+                    <E-2-E-PROFILE-CONFIGURATION>
+                      <SHORT-NAME>FlexibleSafety_MD_PSSI_ADCC_DrivingFuncInfo_EventNtfACCInfo_Drvg_E2EProfile</SHORT-NAME>
+                      <MAX-DELTA-COUNTER>2</MAX-DELTA-COUNTER>
+                      <MAX-ERROR-STATE-INIT>1</MAX-ERROR-STATE-INIT>
+                      <MAX-ERROR-STATE-INVALID>1</MAX-ERROR-STATE-INVALID>
+                      <MAX-ERROR-STATE-VALID>1</MAX-ERROR-STATE-VALID>
+                      <MIN-OK-STATE-INIT>1</MIN-OK-STATE-INIT>
+                      <MIN-OK-STATE-INVALID>2</MIN-OK-STATE-INVALID>
+                      <MIN-OK-STATE-VALID>1</MIN-OK-STATE-VALID>
+                      <PROFILE-NAME>PROFILE_04</PROFILE-NAME>
+                      <WINDOW-SIZE-INIT>3</WINDOW-SIZE-INIT>
+                      <WINDOW-SIZE-INVALID>3</WINDOW-SIZE-INVALID>
+                      <WINDOW-SIZE-VALID>3</WINDOW-SIZE-VALID>
+                    </E-2-E-PROFILE-CONFIGURATION>
+                  </E-2-E-PROFILE-CONFIGURATIONS>
+                </E-2-E-PROFILE-CONFIGURATION-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
