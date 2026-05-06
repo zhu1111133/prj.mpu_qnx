@@ -29,24 +29,24 @@ production_builds:
       - ./tools/dafuq_tool/flist_to_bom.sh ./build/ppj_fvg4/flist.txt ./build/ppj_fvg4/bom.txt
 
 test_builds:
-  coco_gcc:
+  coco_gcc_ppj_fvg4:
     build_commands:
       - conan install . -pr:h tools/conan/profiles/coco_gcc_ppj_fvg4 --build=missing
       - ./tools/cx-scripts/setup_and_configure.sh . coco_gcc_ppj_fvg4 coco_gcc_ppj_fvg4
       - ./tools/cx-scripts/build-cmake.sh . coco_gcc_ppj_fvg4 coco_gcc_ppj_fvg4
-      - ./tools/dafuq_tool/generate_flist.sh ./_build/coco_gcc_ppj_fvg4/compile_commands.json ./_build/coco_gcc_ppj_fvg4/flist.txt
-      - ./tools/dafuq_tool/flist_to_bom.sh ./_build/coco_gcc_ppj_fvg4/flist.txt ./_build/coco_gcc_ppj_fvg4/bom.txt
+      - ./tools/dafuq_tool/generate_flist.sh ./build/coco_gcc_ppj_fvg4/compile_commands.json ./build/coco_gcc_ppj_fvg4/flist.txt
+      - ./tools/dafuq_tool/flist_to_bom.sh ./build/coco_gcc_ppj_fvg4/flist.txt ./build/coco_gcc_ppj_fvg4/bom.txt
 
     ctests:
       - ctest --preset=coco_gcc_ppj_fvg4  -R .*test.*
 
-  ut_gcc:
+  ut_gcc_ppj_fvg4:
     build_commands:
       - conan install . -pr:h tools/conan/profiles/ut_gcc_ppj_fvg4 --build=missing
       - ./tools/cx-scripts/setup_and_configure.sh . ut_gcc_ppj_fvg4 ut_gcc_ppj_fvg4
       - ./tools/cx-scripts/build-cmake.sh . ut_gcc_ppj_fvg4 ut_gcc_ppj_fvg4
-      - ./tools/dafuq_tool/generate_flist.sh ./_build/ut_gcc_ppj_fvg4/compile_commands.json ./_build/ut_gcc_ppj_fvg4/flist.txt
-      - ./tools/dafuq_tool/flist_to_bom.sh ./_build/ut_gcc_ppj_fvg4/flist.txt ./_build/ut_gcc_ppj_fvg4/bom.txt
+      - ./tools/dafuq_tool/generate_flist.sh ./build/ut_gcc_ppj_fvg4/compile_commands.json ./build/ut_gcc_ppj_fvg4/flist.txt
+      - ./tools/dafuq_tool/flist_to_bom.sh ./build/ut_gcc_ppj_fvg4/flist.txt ./build/ut_gcc_ppj_fvg4/bom.txt
 
     ctests:
       - ctest --preset=ut_gcc_ppj_fvg4  -R .*test.*
