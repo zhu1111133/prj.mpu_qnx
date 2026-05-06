@@ -103,6 +103,10 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std
 IpcResult ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg);
 IpcResult ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, std::int32_t timeout_ms);
 
+// ProcessIncomingMcuMessage() will be called in the main loop to continuously check for incoming messages from MCU
+// Then forward the received messages to respective handlers to process further based on service ID
+void ProcessIncomingMcuMessage();
+
 } // namespace diagapp
 
 #endif

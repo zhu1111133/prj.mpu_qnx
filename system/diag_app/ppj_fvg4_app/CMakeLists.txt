@@ -189,6 +189,8 @@ endif()
 add_executable(${PROJECT_NAME}
     ${MAIN_SOURCE}
     diag_app_read.cpp
+    diag_app_mcu_generic_receiver.cpp
+    diag_app_mcu_service_handlers.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
     # Local implementations for EcuReset handlers (located in 0x11)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_hard_reset.cpp

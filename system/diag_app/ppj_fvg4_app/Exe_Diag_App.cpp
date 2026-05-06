@@ -358,6 +358,7 @@ namespace Executable
             EnsureProgrammingSessionDuringOta();
             // Execute cyclic monitoring logic for session change and update internal flags
             CyclicCheckAndSetFlag();
+            diagapp::ProcessIncomingMcuMessage();
         }
 
     private:
