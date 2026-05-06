@@ -119,6 +119,8 @@ copy_rpu_bin () {
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
     elif [ "$CUSTOMER" = "cpj_byd" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
+	elif [ "$CUSTOMER" = "ppj_truck" ]; then
+        copy_bin ${SOURCE_RPU_APP_BIN_1B} ${TARGET_RPU_APP_BIN_1B}	
     fi
     
     copy_bin ${SOURCE_RPU_APP_RECOVERY_BIN} ${TARGET_RPU_APP_RECOVERY_BIN}
