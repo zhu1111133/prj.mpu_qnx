@@ -23,6 +23,7 @@ type sshd_t__privsep;
 type secpolgen_t;
 type aos_esme_default_t;
 type aos_amp_default_t;
+type hello_secpol_esme;
 type enable_spawn_ptype;
 type disable_spawn_ptype;
 type tracelogger_t;
@@ -50,6 +51,18 @@ allow secpolgen_t self:ability {
 allow_attach secpolgen_t /dev/secpolgenerate/...;
 allow_attach ksh_t /dev/secpolgenerate/...;
 allow_attach secpolgen_t /dev/name/local/_tracelog;
+
+# hello_secpol_esme parity with middleware baseline: keep additive grants here
+# for local AOS-owned types. Do not add sshd_t here because this file is compiled
+# before 03_policy_vrte, where sshd_t is declared in the split policy stack.
+allow ksh_t self:ability {
+    settypeid:hello_secpol_esme
+};
+
+allow robot_t self:ability {
+    settypeid:hello_secpol_esme
+};
+
 # Allow block driver to mount AOS partition at /opt/aos
 allow_attach devb_sdmmc_hobotj6x_t {
 /
@@ -71,6 +84,7 @@ allow aos_esme_default_t self:ability {
     map_fixed
     spawn
     settypeid:aos_amp_default_t
+    settypeid:hello_secpol_esme
     settypeid:aos_esme_default_t
     settypeid:disable_spawn_ptype
     signal
@@ -114,6 +128,18 @@ allow aos_amp_default_t {
     ramdisk_t
     devb_sdmmc_hobotj6x_t
 }:channel connect;
+
+# === Rules for type hello_secpol_esme ============
+allow hello_secpol_esme self:ability {
+    nonroot
+    prot_exec
+    io:0
+    map_fixed
+    network/privport
+    network/rawsocket
+    network/jailroot
+    pgrp
+};
 
 allow disable_spawn_ptype self:ability {
     nonroot
