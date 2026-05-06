@@ -32,6 +32,7 @@ protected:
 
     void TearDown() override {
         OtaPersistence::resetOverrides();
+        ara::core::stubResetFutureTimeoutCount();
         m_provider->getEvent().clearSentEvents();
         m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::Idle);
     }
@@ -262,6 +263,18 @@ TEST_F(DiagProviderTest, DiagProgramDepedenceCheck_ReturnsFuture) {
     EXPECT_NO_THROW(f.get());
 }
 
+TEST_F(DiagProviderTest, DiagProgramDepedenceCheck_TimeoutReturnsVehicleStatusFailAck) {
+    ara::core::stubSetFutureTimeoutCount(1U);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagProgramDepedenceCheck(payload);
+    const auto ack = f.get();
+
+    EXPECT_EQ(ack.getIndicates(),
+              static_cast<UInt8>(RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::VehicleStatusFail));
+    EXPECT_TRUE(m_provider->m_promiseMap.empty());
+}
+
 TEST_F(DiagProviderTest, DiagVersionInstallation_ReturnsFuture) {
     Vector<UInt8> payload{};
     auto f = m_provider->diagVersionInstallation(payload);
@@ -295,15 +308,50 @@ TEST_F(DiagProviderTest, DiagVersionInstallation_WhenSecurebootEnabled_ReturnsFu
     EXPECT_NO_THROW(f.get());
 }
 
+TEST_F(DiagProviderTest, DiagVersionInstallation_TimeoutReturnsFailureAck) {
+    ara::core::stubSetFutureTimeoutCount(1U);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagVersionInstallation(payload);
+    const auto ack = f.get();
+
+    EXPECT_EQ(ack.getIndicates(),
+              static_cast<UInt8>(RID_DD03_VersionInstallationStartAck::IndicatesType::Failure));
+    EXPECT_TRUE(m_provider->m_promiseMap.empty());
+}
+
 TEST_F(DiagProviderTest, DiagSecuritySignatureVerify_ReturnsFuture) {
     Vector<UInt8> payload{};
     auto f = m_provider->diagSecuritySignatureVerify(payload);
     EXPECT_NO_THROW(f.get());
 }
 
+TEST_F(DiagProviderTest, DiagSecuritySignatureVerify_TimeoutReturnsOemSignatureFailsAck) {
+    ara::core::stubSetFutureTimeoutCount(1U);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagSecuritySignatureVerify(payload);
+    const auto ack = f.get();
+
+    EXPECT_EQ(ack.getIndicates(),
+              static_cast<UInt8>(RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails));
+    EXPECT_TRUE(m_provider->m_promiseMap.empty());
+}
+
 TEST_F(DiagProviderTest, DiagSecurityVerify_ReturnsFuture) {
     auto f = m_provider->diagSecurityVerify();
     EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagProviderTest, DiagSecurityVerify_TimeoutReturnsSignatureVerifyFailAck) {
+    ara::core::stubSetFutureTimeoutCount(1U);
+
+    auto f = m_provider->diagSecurityVerify();
+    const auto ack = f.get();
+
+    EXPECT_EQ(ack.getIndicates(),
+              static_cast<UInt8>(SecurityVerifyStartAck::IndicatesType::SignatureVerifyResult_FAIL));
+    EXPECT_TRUE(m_provider->m_promiseMap.empty());
 }
 
 TEST_F(DiagProviderTest, DiagInstallProgressObtaining_ReturnsFuture) {
@@ -314,6 +362,16 @@ TEST_F(DiagProviderTest, DiagInstallProgressObtaining_ReturnsFuture) {
 TEST_F(DiagProviderTest, DiagGetActiveBootChainReq_ReturnsFuture) {
     auto f = m_provider->diagGetActiveBootChainReq();
     EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagProviderTest, DiagGetActiveBootChainReq_TimeoutReturnsDefaultOutput) {
+    ara::core::stubSetFutureTimeoutCount(1U);
+
+    auto f = m_provider->diagGetActiveBootChainReq();
+    const auto out = f.get();
+
+    EXPECT_TRUE(out.bootchain.empty());
+    EXPECT_TRUE(m_provider->m_promiseMap.empty());
 }
 
 // ── Res callbacks ──
@@ -355,6 +413,20 @@ TEST_F(DiagProviderTest, DiagVersionInstallationRes_Success) {
     EXPECT_NO_THROW(m_provider->diagVersionInstallationRes(msg));
     EXPECT_EQ(m_provider->m_promiseMap.count(50), 0u);
     EXPECT_EQ(m_provider->m_installStatus, DiagGetResultInd::DiagGetResultDef::kInstalling);
+}
+
+TEST_F(DiagProviderTest, DiagVersionInstallationRes_UnknownSeq_DropsResponse) {
+    Promise<RID_DD03_VersionInstallationStartAck> p;
+    auto f = p.get_future();
+    m_provider->safeMapEmplace(60, std::move(p));
+
+    swupdate::com::Message msg;
+    msg.seqId_ = 61;
+    msg.error_ = false;
+
+    EXPECT_NO_THROW(m_provider->diagVersionInstallationRes(msg));
+    EXPECT_EQ(m_provider->m_promiseMap.count(60), 1u);
+    EXPECT_TRUE(m_provider->getEvent().sentEvents.empty());
 }
 
 TEST_F(DiagProviderTest, DiagSecuritySignatureVerifyRes_Success) {
