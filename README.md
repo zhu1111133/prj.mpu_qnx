@@ -120,9 +120,7 @@ https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/260
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_keyimage_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_serial_scriptAdoptive_changes.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v01.patch  --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v02.patch  --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v03.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes.patch  --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes_v02.patch --whitespace=nowarn
