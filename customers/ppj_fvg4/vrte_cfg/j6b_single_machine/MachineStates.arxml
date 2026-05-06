@@ -47,6 +47,9 @@
                       <SHORT-NAME>Verify</SHORT-NAME>
                     </MODE-DECLARATION>
                     <MODE-DECLARATION>
+                      <SHORT-NAME>ShutdownVrte</SHORT-NAME>
+                    </MODE-DECLARATION>
+                    <MODE-DECLARATION>
                       <SHORT-NAME>Dummy</SHORT-NAME>
                     </MODE-DECLARATION>
                   </MODE-DECLARATIONS>
