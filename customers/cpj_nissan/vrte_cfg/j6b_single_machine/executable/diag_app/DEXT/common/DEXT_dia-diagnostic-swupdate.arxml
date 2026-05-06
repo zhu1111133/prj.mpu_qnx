@@ -881,7 +881,7 @@
                       <ID>672</ID>
                       <REQUEST-RESULT>
                         <SHORT-NAME>Routine_02A0_Results</SHORT-NAME>
-                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Default_Fota</ACCESS-PERMISSION-REF>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_AllExceptProgramming</ACCESS-PERMISSION-REF>
                         <RESPONSES>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -904,7 +904,7 @@
                       </REQUEST-RESULT>
                       <START>
                         <SHORT-NAME>Routine_02A0_Start</SHORT-NAME>
-                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Default_Fota</ACCESS-PERMISSION-REF>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_AllExceptProgramming</ACCESS-PERMISSION-REF>
                         <REQUESTS>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -950,7 +950,7 @@
                       <ID>674</ID>
                       <REQUEST-RESULT>
                         <SHORT-NAME>Routine_02A2_Results</SHORT-NAME>
-                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_AllExceptProgramming</ACCESS-PERMISSION-REF>
                         <RESPONSES>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -973,7 +973,7 @@
                       </REQUEST-RESULT>
                       <START>
                         <SHORT-NAME>Routine_02A2_Start</SHORT-NAME>
-                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_AllExceptProgramming</ACCESS-PERMISSION-REF>
                         <REQUESTS>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -1065,7 +1065,7 @@
                       <ID>676</ID>
                       <START>
                         <SHORT-NAME>Routine_02A4_Start</SHORT-NAME>
-                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_AllExceptProgramming</ACCESS-PERMISSION-REF>
                         <RESPONSES>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
