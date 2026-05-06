@@ -149,6 +149,15 @@ TEST_F(FuncDownloadTest, DiagCreateFile_BaseMessage_CastFails_ReturnsIdle) {
     EXPECT_EQ(result, FuncId::kIdle);
 }
 
+TEST_F(FuncDownloadTest, DiagCreateFile_BaseMessage_CastFails_SendsWrongMessageType) {
+    Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestFile));
+    msg.setSrcId(EventId::EventDiagProvider);
+    FuncId result = download->diagCreateFile(msg);
+    EXPECT_EQ(result, FuncId::kIdle);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->lastMsg->getErrCode(), ErrorCode::WrongMessageType);
+}
+
 TEST_F(FuncDownloadTest, DiagCreateFile_EmptyFilepath_ReturnsIdle) {
     DiagRequestFileReq req;
     req.setFilepath("");
@@ -159,6 +168,20 @@ TEST_F(FuncDownloadTest, DiagCreateFile_EmptyFilepath_ReturnsIdle) {
     Message& msgRef = req;
     FuncId result = download->diagCreateFile(msgRef);
     EXPECT_EQ(result, FuncId::kIdle);
+}
+
+TEST_F(FuncDownloadTest, DiagCreateFile_EmptyFilepath_SendsFilePathInvalid) {
+    DiagRequestFileReq req;
+    req.setFilepath("");
+    req.setFileSize(100);
+    req.setWorkMode(1);
+    req.setdataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagCreateFile(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->lastMsg->getErrCode(), ErrorCode::FilePathInvalid);
 }
 
 TEST_F(FuncDownloadTest, DiagCreateFile_ValidReq_StubCantCreateDir_ReturnsIdle) {
@@ -290,6 +313,15 @@ TEST_F(FuncDownloadTest, DiagRequestDownloadFile_BaseMessage_CastFails_ReturnsId
     EXPECT_EQ(result, FuncId::kIdle);
 }
 
+TEST_F(FuncDownloadTest, DiagRequestDownloadFile_BaseMessage_CastFails_SendsWrongMessageType) {
+    Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestDownload));
+    msg.setSrcId(EventId::EventDiagProvider);
+    FuncId result = download->diagRequestDownloadFile(msg);
+    EXPECT_EQ(result, FuncId::kIdle);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->lastMsg->getErrCode(), ErrorCode::WrongMessageType);
+}
+
 TEST_F(FuncDownloadTest, DiagRequestDownloadFile_EmptyFilepath_ReturnsIdle) {
     DiagRequestDownloadReq req;
     req.setFilepath("");
@@ -298,6 +330,18 @@ TEST_F(FuncDownloadTest, DiagRequestDownloadFile_EmptyFilepath_ReturnsIdle) {
     Message& msgRef = req;
     FuncId result = download->diagRequestDownloadFile(msgRef);
     EXPECT_EQ(result, FuncId::kIdle);
+}
+
+TEST_F(FuncDownloadTest, DiagRequestDownloadFile_EmptyFilepath_SendsFilePathInvalid) {
+    DiagRequestDownloadReq req;
+    req.setFilepath("");
+    req.setFileSize(100);
+
+    Message& msgRef = req;
+    FuncId result = download->diagRequestDownloadFile(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->lastMsg->getErrCode(), ErrorCode::FilePathInvalid);
 }
 
 TEST_F(FuncDownloadTest, DiagRequestDownloadFile_ValidReq_StubCantCreateDir_ReturnsIdle) {
@@ -419,6 +463,15 @@ TEST_F(FuncDownloadTest, DiagTransferData_BaseMessage_CastFails_ReturnsIdle) {
     EXPECT_EQ(result, FuncId::kIdle);
 }
 
+TEST_F(FuncDownloadTest, DiagTransferData_BaseMessage_CastFails_SendsWrongMessageType) {
+    Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kDiagTransferData));
+    msg.setSrcId(EventId::EventDiagProvider);
+    FuncId result = download->diagTransferData(msg);
+    EXPECT_EQ(result, FuncId::kIdle);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->lastMsg->getErrCode(), ErrorCode::WrongMessageType);
+}
+
 TEST_F(FuncDownloadTest, DiagTransferData_WrongSequence_ReturnsIdle) {
     download->m_expectedTransferDataSeq = 5;
 
@@ -429,6 +482,20 @@ TEST_F(FuncDownloadTest, DiagTransferData_WrongSequence_ReturnsIdle) {
     Message& msgRef = req;
     FuncId result = download->diagTransferData(msgRef);
     EXPECT_EQ(result, FuncId::kIdle);
+}
+
+TEST_F(FuncDownloadTest, DiagTransferData_WrongSequence_SendsIncorrectBlock) {
+    download->m_expectedTransferDataSeq = 5;
+
+    DiagTransferDataReq req;
+    req.setBlockCounter(10);
+    req.setData({0x01, 0x02});
+
+    Message& msgRef = req;
+    FuncId result = download->diagTransferData(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->lastMsg->getErrCode(), ErrorCode::IncorrectBlock);
 }
 
 TEST_F(FuncDownloadTest, DiagTransferData_DuplicateSequence_ReturnsDataTransfer) {
@@ -455,6 +522,21 @@ TEST_F(FuncDownloadTest, DiagTransferData_CorrectSeq_NullFs_ReturnsIdle) {
     Message& msgRef = req;
     FuncId result = download->diagTransferData(msgRef);
     EXPECT_EQ(result, FuncId::kIdle);
+}
+
+TEST_F(FuncDownloadTest, DiagTransferData_CorrectSeq_NullFs_SendsFileNotOpen) {
+    download->m_expectedTransferDataSeq = 1;
+    download->m_fs = nullptr;
+
+    DiagTransferDataReq req;
+    req.setBlockCounter(1);
+    req.setData({0xAA, 0xBB});
+
+    Message& msgRef = req;
+    FuncId result = download->diagTransferData(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->lastMsg->getErrCode(), ErrorCode::FileNotOpen);
 }
 
 TEST_F(FuncDownloadTest, DiagTransferData_CorrectSeq_FsOpen_WritesData) {
@@ -489,6 +571,15 @@ TEST_F(FuncDownloadTest, DiagTransferExit_BaseMessage_CastFails_ReturnsIdle) {
     EXPECT_EQ(result, FuncId::kIdle);
 }
 
+TEST_F(FuncDownloadTest, DiagTransferExit_BaseMessage_CastFails_SendsWrongMessageType) {
+    Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kDiagTransferExit));
+    msg.setSrcId(EventId::EventDiagProvider);
+    FuncId result = download->diagTransferExit(msg);
+    EXPECT_EQ(result, FuncId::kIdle);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->lastMsg->getErrCode(), ErrorCode::WrongMessageType);
+}
+
 TEST_F(FuncDownloadTest, DiagTransferExit_NullFs_ReturnsIdle) {
     download->m_fs = nullptr;
 
@@ -496,6 +587,17 @@ TEST_F(FuncDownloadTest, DiagTransferExit_NullFs_ReturnsIdle) {
     Message& msgRef = req;
     FuncId result = download->diagTransferExit(msgRef);
     EXPECT_EQ(result, FuncId::kIdle);
+}
+
+TEST_F(FuncDownloadTest, DiagTransferExit_NullFs_SendsFileNotOpen) {
+    download->m_fs = nullptr;
+
+    DiagTransferExitReq req;
+    Message& msgRef = req;
+    FuncId result = download->diagTransferExit(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->lastMsg->getErrCode(), ErrorCode::FileNotOpen);
 }
 
 TEST_F(FuncDownloadTest, DiagTransferExit_FsOpen_ClosesFile_ReturnsIdle) {
@@ -537,6 +639,15 @@ TEST_F(FuncDownloadTest, DiagFileResume_BaseMessage_CastFails_ReturnsIdle) {
     EXPECT_EQ(result, FuncId::kIdle);
 }
 
+TEST_F(FuncDownloadTest, DiagFileResume_BaseMessage_CastFails_SendsWrongMessageType) {
+    Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestFileResume));
+    msg.setSrcId(EventId::EventDiagProvider);
+    FuncId result = download->diagFileResume(msg);
+    EXPECT_EQ(result, FuncId::kIdle);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->lastMsg->getErrCode(), ErrorCode::WrongMessageType);
+}
+
 TEST_F(FuncDownloadTest, DiagFileResume_EmptyFilepath_ReturnsIdle) {
     DiagRequestFileResumeReq req;
     req.setFilepath("");
@@ -546,6 +657,19 @@ TEST_F(FuncDownloadTest, DiagFileResume_EmptyFilepath_ReturnsIdle) {
     Message& msgRef = req;
     FuncId result = download->diagFileResume(msgRef);
     EXPECT_EQ(result, FuncId::kIdle);
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_EmptyFilepath_SendsFilePathInvalid) {
+    DiagRequestFileResumeReq req;
+    req.setFilepath("");
+    req.setFileSize(100);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->lastMsg->getErrCode(), ErrorCode::FilePathInvalid);
 }
 
 TEST_F(FuncDownloadTest, DiagFileResume_ReplaceMode_Success_ReturnsDataTransfer) {

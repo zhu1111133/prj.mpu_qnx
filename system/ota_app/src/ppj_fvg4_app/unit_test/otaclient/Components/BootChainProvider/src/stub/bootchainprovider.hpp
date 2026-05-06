@@ -201,7 +201,8 @@ enum class MsgId : std::uint32_t {
     kDaGetActiveBootChain = 2,
     kDiagGetActiveBootChain = 3,
     kFuncChangeBootChain = 4,
-    kDiagChangeBootChain = 5
+    kDiagChangeBootChain = 5,
+    kFuncRestoreBootChain = 6
 };
 
 class BootChainProvider : public swupdate::app::EventService, public std::enable_shared_from_this<BootChainProvider>
@@ -223,6 +224,7 @@ private:
     void daGetActiveBootChain(swupdate::com::Message& msg) const;
     void diagGetActiveBootChain(swupdate::com::Message& msg) const;
     void changeBootChain(swupdate::com::Message& msg) const;
+    void restoreBootChain(swupdate::com::Message& msg) const;
     void diagChangeBootChain(swupdate::com::Message& msg) const;
 
     String getActiveBootChain() const;

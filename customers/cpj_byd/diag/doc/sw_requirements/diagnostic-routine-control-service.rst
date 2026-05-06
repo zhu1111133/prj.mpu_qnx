@@ -7,13 +7,13 @@ And response is send back to mpu and then to doip tester.
    :id: REQ_SW_CPJ_BYD_DIAG_ROUTINE_CONTROL_01
    :da_req_category: req
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: reviewed with tester team
+   :derives: CB_816123
+   :da_general_comment: Reviewed with peer developer and test engineer
    :da_test_platform: BSW_HoL
    :da_feature_name: Routine Control
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
                               b)Enter 10 03 to enter into extended session
                               c)Send 31 01 02 03

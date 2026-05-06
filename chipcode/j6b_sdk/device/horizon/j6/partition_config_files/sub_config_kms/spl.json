@@ -1,0 +1,20 @@
+{
+    "spl_common": {
+        "components":["${TARGET_DEPLOY_DIR}/spl/u-boot-spl.bin:384k"],
+        "components_nose":["${TARGET_DEPLOY_DIR}/spl/u-boot-spl.bin:384k"],
+        "pre_cmd": [],
+        "post_cmd":[
+            "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
+        ],
+        "keys": ["${PART_MISC_ENC_MODE}", "ohp"],
+        "fs_type": null,
+        "medium": "nor",
+        "load_addr": "0x43E01000",
+        "entry_addr": "0x43E01000",
+        "ota_is_update": true,
+        "nose_support": true,
+        "part_type": "AB",
+        "magic": "HSPL",
+        "size": "384k"
+    }
+}
