@@ -647,8 +647,9 @@ The following chapter describes all requirements for `OTA dia routine control se
                                    (0x20 if the last Start passed, 0x21 if the last Start failed)
    :da_cfr_index: Low
 
-   The SW shall validate whether the software package file at ``SW_PACKAGE_PATH`` is a real zip file and can be opened,
-   without unzipping the file. The validation result shall be returned by the routineInfo byte in the positive response.
+   The SW shall validate whether the software package file at ``SW_PACKAGE_PATH`` is a real zip file and can be opened.
+   The validation includes a full per-entry CRC-32 check by decompressing each entry in-memory (no extraction to disk).
+   The validation result shall be returned by the routineInfo byte in the positive response.
 
    The SW shall cache the result of the most recent ``31 01 C0 00`` (StartRoutine) and return the same result
    when ``31 03 C0 00`` (RequestResults) is received, so that the tester can re-read the outcome without
@@ -703,7 +704,7 @@ The following chapter describes all requirements for `OTA dia routine control se
       }
 
       note bottom of DiagProvider
-        4-stage check (no decompression / no extraction):
+        4-stage check (no extraction to disk):
 
         1. sizeValid     : actualFileSize == getFileDownloadedSize()
         2. isValidMagic  : bytes[0..3] == PK\x03\x04
@@ -711,10 +712,12 @@ The following chapter describes all requirements for `OTA dia routine control se
                            EOCD parsed -> cdOffset, totalEntries
         4. crcAllOk      : for each CD entry:
                              verify PK\x01\x02 magic at cdOffset
-                             seek to local header -> PK\x03\x04
-                             read compressed data in 64 KiB chunks
-                             CRC-32 (poly 0xEDB88320) computed incrementally
-                             compare vs stored CRC in Central Directory entry
+                             seek to local header (PK\x03\x04)
+                             open Poco::Zip::ZipInputStream on the entry:
+                               STORED (method=0): verify CRC-32 over raw bytes
+                               DEFLATE (method=8): zlib-decompress in-memory,
+                                 compute CRC-32 over uncompressed bytes
+                             compare computed CRC-32 vs value stored in CD entry
 
         All 4 pass  ->  RI = 0x20 (Successful)
         Any fail    ->  RI = 0x21 (Failure)
@@ -764,18 +767,21 @@ The following chapter describes all requirements for `OTA dia routine control se
       Implementation note:
          - Check 1 – file size: actual file size must equal the size recorded at download time.
          - Check 2 – ZIP magic: bytes 0–3 of the file must be ``PK\x03\x04`` (local file header signature).
-         - Check 3 – EOCD + Central Directory + per-entry CRC-32 (no extraction):
+         - Check 3 – EOCD + Central Directory + per-entry CRC-32 (no extraction to disk):
             a. Searches backward in the last 65 557 bytes for the EOCD signature ``PK\x05\x06``.
             b. Parses the EOCD to locate the Central Directory offset and total entry count.
             c. Walks every Central Directory entry; verifies ``PK\x01\x02`` magic at each entry.
-            d. For each entry, seeks to the Local File Header (``PK\x03\x04``), then reads the
-               compressed data in 64 KiB chunks and computes a standard CRC-32
-               (PKZIP/ISO-HDLC polynomial, 0xEDB88320) incrementally.
-            e. Compares the computed CRC-32 with the value stored in the Central Directory entry.
-               Any mismatch — including corruption of even a single byte of compressed data —
-               causes the check to fail.
+            d. For each entry, seeks to the Local File Header (``PK\x03\x04``) and opens a
+               ``Poco::Zip::ZipInputStream`` on the entry (using ``Poco::Zip::ZipLocalFileHeader``).
+               The stream decompresses the entry in-memory via zlib (DEFLATE, method=8) or reads
+               raw bytes (STORED, method=0), computing CRC-32 over the **uncompressed** data.
+               Draining the stream to EOF triggers Poco's built-in CRC-32 verification.
+            e. After draining, ``ZipInputStream::crcValid()`` is checked; any mismatch —
+               including corruption of even a single byte of the compressed payload —
+               causes the check to fail with a ``Poco::Zip::ZipException``.
          - All four checks must pass for RI = 0x20 (Successful).
-         - No decompression/extraction is performed.
+         - No files are extracted to disk; decompression is performed in-memory solely for
+           CRC-32 verification (Poco ZipInputStream + zlib InflatingInputStream).
          - The result is cached in DiagProvider::m_rid_C000_LastResult and replayed verbatim
            by 31 03 C0 00 (RequestResults).
 

@@ -32,6 +32,10 @@
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
+#include "Poco/Zip/ZipLocalFileHeader.h"
+#include "Poco/Zip/ZipStream.h"
+#include "Poco/Zip/SkipCallback.h"
+#include "Poco/Exception.h"
 
 namespace
 {
@@ -1137,21 +1141,6 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
         bool eocdFound = false;
         bool crcAllOk  = false;
         if (actualFileSize >= 22U) {
-            // Build CRC-32 lookup table once (standard PKZIP/ISO-HDLC polynomial 0xEDB88320).
-            // Note: single-threaded diag path; no mutex needed for the init flag.
-            static UInt32 s_crc32Table[256] = {};
-            static bool   s_crc32TableReady  = false;
-            if (!s_crc32TableReady) {
-                for (UInt32 n = 0U; n < 256U; ++n) {
-                    UInt32 c = n;
-                    for (int k = 0; k < 8; ++k) {
-                        c = ((c & 1U) != 0U) ? (0xEDB88320U ^ (c >> 1U)) : (c >> 1U);
-                    }
-                    s_crc32Table[n] = c;
-                }
-                s_crc32TableReady = true;
-            }
-
             // Search last 65557 bytes for EOCD signature PK\x05\x06
             constexpr UInt64 kEocdMaxSearchSize = 65557U;  // 22 + 65535
             const UInt64 searchSize = std::min(actualFileSize, kEocdMaxSearchSize);
@@ -1188,7 +1177,7 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
                 Log_Debug(m_paraRef.log) << "C000: totalEntries=" << totalEntries
                                          << " cdOffset=0x" << std::hex << cdOffset;
 
-                // Walk Central Directory entries and verify CRC-32 for each compressed chunk
+                // Walk Central Directory entries and verify CRC-32 for each entry
                 crcAllOk = true;
                 constexpr std::size_t kChunkSize = 65536U;
                 std::vector<unsigned char> dataBuf(kChunkSize);
@@ -1228,54 +1217,34 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
                                                (static_cast<UInt32>(cdHdr[44]) << 16)|
                                                (static_cast<UInt32>(cdHdr[45]) << 24);
 
-                    // Read 30-byte local file header to find compressed data start offset
-                    zipStream.clear();
-                    zipStream.seekg(static_cast<std::streamoff>(localOffset), std::ios::beg);
-                    unsigned char lhdr[30] = {};
-                    zipStream.read(reinterpret_cast<char*>(lhdr), sizeof(lhdr));
-                    if (zipStream.gcount() < static_cast<std::streamsize>(sizeof(lhdr))) {
-                        Log_Error(m_paraRef.log) << "C000: entry=" << entry << " local header short read";
-                        crcAllOk = false;
-                        break;
-                    }
-                    // Verify local header magic: PK\x03\x04
-                    if (lhdr[0] != 0x50U || lhdr[1] != 0x4BU ||
-                        lhdr[2] != 0x03U || lhdr[3] != 0x04U) {
-                        Log_Error(m_paraRef.log) << "C000: entry=" << entry << " bad local header magic";
-                        crcAllOk = false;
-                        break;
-                    }
-                    const UInt16 lhFileNameLen = static_cast<UInt16>(lhdr[26]) | (static_cast<UInt16>(lhdr[27]) << 8);
-                    const UInt16 lhExtraLen    = static_cast<UInt16>(lhdr[28]) | (static_cast<UInt16>(lhdr[29]) << 8);
-                    const UInt32 dataOffset    = localOffset + 30U
-                                                 + static_cast<UInt32>(lhFileNameLen)
-                                                 + static_cast<UInt32>(lhExtraLen);
-
-                    // Compute CRC-32 over compressed data in kChunkSize chunks (no extraction)
-                    zipStream.clear();
-                    zipStream.seekg(static_cast<std::streamoff>(dataOffset), std::ios::beg);
-                    UInt32 accumCRC = 0xFFFFFFFFU;
-                    UInt32 remaining = compSize;
-                    bool readOk = true;
-                    while (remaining > 0U) {
-                        const std::size_t toRead = static_cast<std::size_t>(
-                            std::min(remaining, static_cast<UInt32>(kChunkSize)));
-                        zipStream.read(reinterpret_cast<char*>(dataBuf.data()),
-                                       static_cast<std::streamsize>(toRead));
-                        const std::streamsize gotBytes = zipStream.gcount();
-                        if (gotBytes <= 0) { readOk = false; break; }
-                        for (std::streamsize b = 0; b < gotBytes; ++b) {
-                            accumCRC = s_crc32Table[(accumCRC ^ static_cast<UInt32>(dataBuf[static_cast<std::size_t>(b)])) & 0xFFU]
-                                       ^ (accumCRC >> 8U);
+                    // Verify data integrity using POCO Zip: handles both STORED (method=0)
+                    // and DEFLATE (method=8) by decompressing on-the-fly via zlib and
+                    // computing CRC-32 over the uncompressed bytes, then comparing against
+                    // the CRC stored in the local file header.
+                    // ZipInputStream throws Poco::Zip::ZipException on CRC failure.
+                    try {
+                        Poco::Zip::SkipCallback skipCb;
+                        zipStream.clear();
+                        zipStream.seekg(static_cast<std::streamoff>(localOffset), std::ios::beg);
+                        Poco::Zip::ZipLocalFileHeader lhPoco(zipStream, false, skipCb);
+                        // reposition=false: stream is already positioned right after the header
+                        Poco::Zip::ZipInputStream zipIs(zipStream, lhPoco, false);
+                        // Drain completely to trigger full decompression + CRC verification.
+                        // Poco throws ZipException internally if CRC mismatches.
+                        while (zipIs.good()) {
+                            zipIs.read(reinterpret_cast<char*>(dataBuf.data()),
+                                       static_cast<std::streamsize>(kChunkSize));
                         }
-                        remaining -= static_cast<UInt32>(gotBytes);
+                        if (!zipIs.crcValid()) {
+                            Log_Error(m_paraRef.log) << "C000: entry=" << entry
+                                                     << " CRC failure (storedCRC=0x" << std::hex << storedCRC << ")";
+                            crcAllOk = false;
+                            break;
+                        }
                     }
-                    const UInt32 computedCRC = accumCRC ^ 0xFFFFFFFFU;
-
-                    if (!readOk || (computedCRC != storedCRC)) {
+                    catch (const Poco::Exception& e) {
                         Log_Error(m_paraRef.log) << "C000: entry=" << entry
-                                                 << " CRC mismatch stored=0x" << std::hex << storedCRC
-                                                 << " computed=0x" << std::hex << computedCRC;
+                                                 << " ZIP error: " << e.displayText();
                         crcAllOk = false;
                         break;
                     }
