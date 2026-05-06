@@ -1,5 +1,5 @@
 # A sample buildfile for mkqnx6fsimg
-[num_sectors=75k]
+[num_sectors=65k]
 [sector_size=4096]
 
 [uid=0 gid=0 perms=755] /bin/valgrind-di-server=${DEPLOY_ROOTFS_DIR}/bin/valgrind-di-server
