@@ -38,7 +38,7 @@ function mount_part
 
 	local dev_name="hd0.${partition_uuid}.${mount_part_name}"
 
-	if [ "$mount_part_name" != "app_param" ]; then
+	if [ "$mount_part_name" != "app_param" ] && [ "$mount_part_name" != "userdata_custom" ]; then
 		mount_part_name=${mount_part_name%_*}
 	fi
 
