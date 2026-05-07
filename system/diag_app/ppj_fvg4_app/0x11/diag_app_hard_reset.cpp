@@ -10,9 +10,26 @@
 #include <ara/core/result.h>
 #include <ara/core/string.h>
 #include <ara/core/string_view.h>
+#include <exception>
 #include <iostream>
 #include <chrono> 
 #include <thread> 
+
+
+namespace {
+
+ara::core::Future<void> MakeGeneralProgrammingFailureFuture() noexcept
+{
+    try {
+        ara::core::Promise<void, ara::core::ErrorCode> promise;
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
+        return promise.get_future();
+    } catch (const std::exception&) {
+        return {};
+    }
+}
+
+} // namespace
 
 
 namespace diagapp { 
@@ -38,10 +55,14 @@ ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enab
     std::ignore = enable;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
-    std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
-    ara::core::Promise<void> promise;
-    promise.set_value();
-    return promise.get_future();
+    try {
+        std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
+        ara::core::Promise<void, ara::core::ErrorCode> promise;
+        promise.set_value();
+        return promise.get_future();
+    } catch (const std::exception&) {
+        return MakeGeneralProgrammingFailureFuture();
+    }
 }
 // PRQA S 2008 --
 
@@ -49,24 +70,28 @@ ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enab
 ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
-    std::ignore = resetType;
-    std::ignore = id;
-    std::ignore = metaInfo;
-    std::ignore = cancellationHandler;
-    std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
-              << static_cast<uint32_t>(resetType) << ", id: ";
+    try {
+        std::ignore = resetType;
+        std::ignore = id;
+        std::ignore = metaInfo;
+        std::ignore = cancellationHandler;
+        std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
+                  << static_cast<uint32_t>(resetType) << ", id: ";
 
-    if (id.has_value()) {
+        if (id.has_value()) {
 
-        std::cout << static_cast<uint32_t>(id.value_or(0));
-    } else {
-        std::cout << "N/A";
+            std::cout << static_cast<uint32_t>(id.value_or(0));
+        } else {
+            std::cout << "N/A";
+        }
+        std::cout << std::endl;
+
+        ara::core::Promise<void, ara::core::ErrorCode> promise {};
+        promise.set_value();
+        return promise.get_future();
+    } catch (const std::exception&) {
+        return MakeGeneralProgrammingFailureFuture();
     }
-    std::cout << std::endl;
-
-    ara::core::Promise<void> promise {};
-    promise.set_value();
-    return promise.get_future();
 }
 
 
