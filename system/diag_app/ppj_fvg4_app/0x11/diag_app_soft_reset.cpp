@@ -52,7 +52,7 @@ EcuResetSoftResetHandler::EcuResetSoftResetHandler( const ara::core::StringView&
 
 EcuResetSoftResetHandler::~EcuResetSoftResetHandler() noexcept = default;
 
-// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
+// PRQA S 2008 ++# Signature required by base class/interface; cannot change to reference.
 ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
     std::ignore = enable;
@@ -67,7 +67,9 @@ ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enab
         return MakeGeneralProgrammingFailureFuture();
     }
 }
+// // PRQA S 2008 --
 
+// PRQA S 2008 ++ # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
@@ -107,9 +109,10 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
         return MakeGeneralProgrammingFailureFuture();
     }
 }
-
+// PRQA S 2008 --
 
 void EcuResetSoftResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo) {
+
     try {
         std::cout << "[INFO] EcuResetSoftResetHandler::ExecuteReset called." << std::endl;
         std::ignore = metaInfo;
@@ -124,6 +127,7 @@ void EcuResetSoftResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo)
     } catch (const std::exception&) {
         return;
     }
+
 }
 
 

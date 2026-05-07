@@ -66,7 +66,7 @@ ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enab
 }
 // PRQA S 2008 --
 
-// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
+// PRQA S 2008 ++ # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
@@ -93,6 +93,7 @@ ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::Reset
         return MakeGeneralProgrammingFailureFuture();
     }
 }
+// PRQA S 2008 --
 
 
 void EcuResetHardResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo) {

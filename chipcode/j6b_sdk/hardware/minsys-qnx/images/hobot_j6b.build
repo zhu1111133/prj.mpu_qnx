@@ -38,7 +38,7 @@
     #######################################################################
     PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin
     # [+raw]
-    LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci:/app/lib
+    LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
     MM_CLEANUP_PRIO=30
     [+keeplinked] procnto-smp-instr -mr -bl -P 220
 }
@@ -849,7 +849,7 @@ libbz2.so.1
 export SYSNAME=nto
 export TERM=qansi
 export HOME=/
-export LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci:/app/lib
+export LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
 export PATH=/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/opt/bin
 export SHELL=/bin/sh
 export DISPLAY=127.1:0

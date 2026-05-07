@@ -35,7 +35,14 @@
                     <!-- <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_persistency_manager</CONTAINED-PROCESS-REF> -->
                   </CONTAINED-PROCESS-REFS>
                   <DIAGNOSTIC-EXTRACT-REF DEST="DIAGNOSTIC-CONTRIBUTION-SET">/Diagnostic_Description/DiagContributionSet</DIAGNOSTIC-EXTRACT-REF>
-                  <MODULE-INSTANTIATION-REFS>                                        
+                  <DIAGNOSTIC-PROPS>
+                    <VALIDATION-CONFIGURATION>
+                      <MANUFACTURER-VALIDATION-ORDER-REFS>
+                        <MANUFACTURER-VALIDATION-ORDER-REF DEST="DIAGNOSTIC-SERVICE-VALIDATION-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceValidationMapping</MANUFACTURER-VALIDATION-ORDER-REF>
+                      </MANUFACTURER-VALIDATION-ORDER-REFS>
+                    </VALIDATION-CONFIGURATION>
+                  </DIAGNOSTIC-PROPS>
+                  <MODULE-INSTANTIATION-REFS>
                     <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/PhmModuleInstantiation</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiation</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
