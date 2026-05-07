@@ -58,11 +58,11 @@ if [ "${QTD_ENABLE}" == "yes" ]; then
 	case "${PARTITION}" in
 		system)
 			patch_num_sectors 10
-			"${MKXFS}" -t qnx6fsimg "${BUILD_FILE}" "${TMP_IMG}"
+			sudo -E "${MKXFS}" -t qnx6fsimg "${BUILD_FILE}" "${TMP_IMG}"
 			;;
 		basesystem)
 			patch_num_sectors 2
-			"${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
+			sudo -E "${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
 			;;
 		bsw)
 			patch_num_sectors 10
@@ -72,7 +72,7 @@ if [ "${QTD_ENABLE}" == "yes" ]; then
 			;;
 		*)
 			patch_num_sectors 10
-			"${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
+			sudo -E "${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
 			;;
 	esac
 
@@ -84,7 +84,7 @@ else
 	case "${PARTITION}" in
 		system)
 			patch_num_sectors 0
-			"${MKXFS}" -t qnx6fsimg "${BUILD_FILE}" "${OUT_IMG}"
+			sudo -E "${MKXFS}" -t qnx6fsimg "${BUILD_FILE}" "${OUT_IMG}"
 			;;
 		bsw)
 			# bsw.build has all entries with =${DEPLOY_BSW_DIR}/... absolute paths;
@@ -92,7 +92,7 @@ else
 			sudo -E "${MKQNX6FSIMG}" "${BUILD_FILE}" "${OUT_IMG}"
 			;;
 		*)
-			"${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${OUT_IMG}"
+			sudo -E "${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${OUT_IMG}"
 			;;
 	esac
 fi
