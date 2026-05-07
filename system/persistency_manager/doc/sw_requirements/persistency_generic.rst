@@ -93,3 +93,46 @@ The following chapter describes all requirements for `persistency_manager`.
    :da_cfr_index: Low
 
    The emmc calib partition should not be updatable via OTA.   
+
+.. req-sw:: Fault Reporting for PDM Write Failure
+   :id: REQ_SW_FV_IF_PDM_GENERIC_04
+   :da_safety_integrity: ASIL B
+   :derives: CB_722054, CB_722052
+   :da_general_comment: Reviewed with IEV5KOR, ITG3KOR and VMT2KOR
+   :da_safety_relevance: FUSA
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: Debugger_HoL
+   :da_verification_criteria:
+                           1. Power on the system.
+                           2. Trigger a PDM write operation for the target data item.
+                           3. Inject a backend write failure for the configured persistency storage.
+                           4. Verify that the PDM write operation is not completed successfully.
+                           5. Verify that fault m_FAULT_MPU_PDM_WRITE_FAILURE is raised.
+
+   If PDM write operation cannot be completed because of various reasons, the PDM software shall raise fault m_FAULT_MPU_PDM_WRITE_FAILURE to failure manager.
+
+   Note: The additional information shall contain the reason for the PDM write failure 
+
+
+.. req-sw:: Fault Reporting for PDM Read Failure
+   :id: REQ_SW_FV_IF_PDM_GENERIC_05
+   :da_safety_integrity: ASIL B
+   :derives: CB_722054, CB_722052
+   :da_general_comment: Reviewed with IEV5KOR, ITG3KOR and VMT2KOR
+   :da_safety_relevance: FUSA
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: Debugger_HoL
+   :da_verification_criteria:
+                           1. Power on the system.
+                           2. Trigger a PDM read operation for the target data item.
+                           3. Inject a backend read failure for the configured persistency storage.
+                           4. Verify that the PDM read operation is not completed successfully.
+                           5. Verify that fault m_FAULT_MPU_PDM_READ_FAILURE is raised.
+
+   If PDM read operation cannot be completed because of various reasons, the PDM software shall raise fault m_FAULT_MPU_PDM_READ_FAILURE to failure manager.
+   
+   Note: The additional information shall contain the reason for the PDM read failure
