@@ -139,6 +139,7 @@ allow hello_secpol_esme self:ability {
     network/rawsocket
     network/jailroot
     pgrp
+    channel_connect:io_sock_t
 };
 
 allow disable_spawn_ptype self:ability {
