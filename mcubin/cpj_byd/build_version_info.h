@@ -22,18 +22,18 @@
 #define RBVINFO_BUILD_USER           { 'A', 'z', 'D', 'e', 'v', 'O' }
 #define RBVINFO_BUILD_TIME            __TIME__
 #define RBVINFO_BUILD_DATE            __DATE__
-#define RBVINFO_BUILD_ID             { '1', 'f', 'c', '4', '9', 'c', '1', '3', '3', '4', 'd', 'b', '4', '1', '4', 'e', '0', 'd', '4', 'a', '1', '8', '0', '1', 'a', 'd', '6', '5', '5', 'a', '1', 'b' }
+#define RBVINFO_BUILD_ID             { '0', '8', 'a', 'c', '7', 'd', '4', 'e', '7', '4', '3', '8', 'f', '3', '7', '9', '0', '1', '9', '0', '6', '1', '0', 'd', '9', '0', '3', 'a', '1', '0', '8', '7' }
 #define RBVINFO_GIT_REPO             { 'h', 't', 't', 'p', 's', ':', '/', '/', 'g', 'i', 't', 'h', 'u', 'b', '.', 'c', 'o', 'm', '/', 'b', 'o', 's', 'c', 'h', '-', 'r', 'b', 'a', 'd', 'a', 's', '/', 'm', 'p', 'c', '4', '-', 'm', 'c', 'u', '-', 'b', 's', 'w' }
-#define RBVINFO_BUILD_GIT_COMMIT_ID  { 'b', '5', '8', '9', '8', '6', '4', 'c', 'c', '0', '0', '7' }
+#define RBVINFO_BUILD_GIT_COMMIT_ID  { '2', 'b', 'b', '2', '1', 'd', '3', '4', '3', '9', '7', '7' }
 #define RBVINFO_STATUS_SW            0x00
 #define RBVINFO_STATUS_TOOLS         0x00
 #define RBVINFO_BUILD_TYPE           0x55
 #define RBVINFO_RESERVED             0xFF
-#define RBVINFO_TAG_CU8              { 'B', 'Y', 'D', '_', 'B', 'L', '0', '1', 'V', '1', '1', '.', '6' }
+#define RBVINFO_TAG_CU8              { 'B', 'Y', 'D', '_', 'B', 'L', '0', '1', 'V', '1', '1', '.', '6', '.', '1' }
 #define RBVINFO_VARIANT_CU8          { 'u', 'n', 'k', 'n', 'o', 'w', 'n' }
-#define RBVINFO_HOST_CU8             { 'f', '6', 'b', '9', 'e', '0', 'd', '4', '0', 'e' }
+#define RBVINFO_HOST_CU8             { '8', '2', '2', 'a', '8', '7', 'e', '6', '5', '5' }
 #define RBVINFO_SEPARATOR_CU8        0x2E
-#define RBVINFO_CUSTSWID_CU8         { 'B', 'Y', 'D', '_', 'M', 'P', 'C', '4', '_', 'B', 'L', '0', '1', 'V', '1', '1', '.', '6' }
+#define RBVINFO_CUSTSWID_CU8         { 'B', 'Y', 'D', '_', 'M', 'P', 'C', '4', '_', 'B', 'L', '0', '1', 'V', '1', '1', '.', '6', '.', '1' }
 #define RBVINFO_ANTENNA_CU8          { 'u' }
 
 #endif
