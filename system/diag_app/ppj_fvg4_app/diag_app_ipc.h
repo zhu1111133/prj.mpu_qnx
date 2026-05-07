@@ -92,7 +92,6 @@ enum class IpcResult : std::uint8_t {
 
 } // namespace diagapp
 
-
 namespace diagapp {
 
 // PRQA S 2000 # Required global function for IPC interface; legacy/compatibility.

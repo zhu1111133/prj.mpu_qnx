@@ -445,13 +445,14 @@ qnxdriver:x:1001
 [type=link] /usr/lib/pam_secpol.so=pam_secpol.so.2
 [uid=0 gid=0 perms=0755] /usr/lib/pam_self.so.2=pam_self.so.2
 [type=link] /usr/lib/pam_self.so=pam_self.so.2
-[uid=6002 gid=6002 perms=0744] /etc/init.d/mountall.sh = ../../../install/etc/init.d/mountall.sh
-[uid=6002 gid=6002 perms=0744] /etc/init.d/hobot-appinit.sh = ../../../install/etc/init.d/hobot-appinit.sh
-[uid=6002 gid=6002 perms=0744] /etc/init.d/hobot-log-service.sh = ../../../install/etc/init.d/hobot-log-service.sh
-[uid=6002 gid=6002 perms=0744] /etc/init.d/ec_public_key.pem = ../../../device/horizon/j6/secure_keys_files/qtd_keys/ec_public_key.pem
-[uid=6002 gid=6002 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
-[uid=6002 gid=6002 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
-[uid=6002 gid=6002 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
+[uid=0 gid=0 perms=0744] /etc/init.d/mountall.sh = ../../../install/etc/init.d/mountall.sh
+[uid=0 gid=0 perms=0744] /etc/init.d/hobot-appinit.sh = ../../../install/etc/init.d/hobot-appinit.sh
+[uid=0 gid=0 perms=0744] /etc/init.d/hobot-log-service.sh = ../../../install/etc/init.d/hobot-log-service.sh
+[uid=0 gid=0 perms=0744] /etc/init.d/ec_public_key.pem = ../../../device/horizon/j6/secure_keys_files/qtd_keys/ec_public_key.pem
+[uid=0 gid=0 perms=0744] /etc/init.d/ec_public_key_kms.pem = ../../../install/etc/qtd_pub_key/ec_public_key_kms.pem
+[uid=0 gid=0 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
+[uid=0 gid=0 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
+[uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/enable_secpolgen.sh = ../../../install/etc/init.d/enable_secpolgen.sh
 [uid=347 gid=347 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap

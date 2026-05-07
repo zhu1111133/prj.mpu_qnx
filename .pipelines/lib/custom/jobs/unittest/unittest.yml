@@ -76,14 +76,14 @@ steps:
     conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.UNITTEST_VARIANT }} --build=missing
     cmake --preset ${{parameters.UNITTEST_VARIANT}}
     cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target mpc4_mcu_app_all_unit_tests
-    cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target test | tee $(Build.Repository.LocalPath)/_build/${{parameters.UNITTEST_VARIANT}}/unit_test.log
+    cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target test | tee $(Build.Repository.LocalPath)/build/${{parameters.UNITTEST_VARIANT}}/unit_test.log
   displayName: Build and run unittest for ${{ parameters.UNITTEST_VARIANT }}
   target: ${{ parameters.VARIANT.unittests.docker_image }}
 
 - task: CopyFiles@2
   displayName: Copy unittest artifacts for ${{ parameters.UNITTEST_VARIANT }}
   inputs:
-    SourceFolder: $(Build.Repository.LocalPath)/_build/${{parameters.UNITTEST_VARIANT}}
+    SourceFolder: $(Build.Repository.LocalPath)/build/${{parameters.UNITTEST_VARIANT}}
     Contents: |
       test_output/**
       unit_test.log

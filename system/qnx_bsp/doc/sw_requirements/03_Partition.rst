@@ -499,7 +499,7 @@ The following chapter describes all requirements for `partition`.
    
    5. Mounted folder: /dataset
 
-.. req-sw:: reserved partition
+.. req-sw:: userdata_custom partition
    :id: REQ_SW_QNXBSP_PARTITION_19
    :da_safety_integrity: QM    
    :da_safety_relevance: No
@@ -512,9 +512,9 @@ The following chapter describes all requirements for `partition`.
    :da_test_platform: Review
    :da_req_category: REQ
 
-   reserved partition:
+   userdata_custom partition:
    
-   Reserved Partition.
+   userdata_custom Partition.
    
    1. 1Box/2Box support: Both
    
@@ -524,4 +524,4 @@ The following chapter describes all requirements for `partition`.
    
    4. Part type: permanent
    
-   5. Mounted folder: /reserved
+   5. Mounted folder: /userdata_custom
