@@ -1,0 +1,33 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "optee_client_headers",
+    hdrs = glob(
+        [
+            "**/*.h",
+            "**/*.hpp",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+        exclude = [
+            "libckteec/**",
+            "libteec/**",
+            "tee-supplicant/**",
+        ],
+    ),
+    includes = [
+        ".",
+        "inc",
+        "inc/uapi",
+        "public",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "optee_client_libs",
+    srcs = [
+        ":optee_client_headers",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,71 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "tee-supplicant",
+    srcs = glob(
+        [
+            "src/*.c",
+            "src/qnx_ufs/*.c",
+            "src/**/*.h",
+        ],
+        allow_empty = True,
+        exclude = [
+            "src/prof.c",
+            "src/plugin.c",
+            "src/rpmb_ufs.c",
+            "src/qnx_ufs/qnx_rpmb_ufs.c",
+        ],
+    ),
+    hdrs = glob(
+        [
+            "**/*.h",
+            "**/*.hpp",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    copts = [
+        "-Ichipcode/j6b_sdk/external/optee_client/inc",
+        "-Ichipcode/j6b_sdk/external/optee_client/inc/uapi",
+        "-Ichipcode/j6b_sdk/external/optee_client/libteec/include",
+        "-Ichipcode/j6b_sdk/external/optee_client/public",
+        '-DBINARY_PREFIX=\\"\"TEEC\"\\"',
+        '-DTEEC_LOAD_PATH=\\"\"/system/lib\"\\"',
+        '-DTEE_FS_PARENT_PATH=\\"\"/userdata/data/tee\"\\"',
+    ],
+    defines = [
+        "CFG_GP_SOCKETS=1",
+        "DEBUGLEVEL_1",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/external/optee_client/libteec:libteec_headers",
+    ],
+    includes = [
+        ".",
+        "src",
+        "src/qnx_ufs",
+    ],
+    textual_hdrs = glob(
+        [
+            "**/*.c",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "tee-supplicant_headers",
+    actual = ":tee-supplicant",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "tee-supplicant_libs",
+    srcs = [
+        ":tee-supplicant",
+    ],
+    visibility = ["//visibility:public"],
+)

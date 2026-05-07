@@ -1,0 +1,41 @@
+"""
+
+Build (QNX AArch64 — the production target):
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/external/cjson:cjson
+
+Build (Linux AArch64 — CI / host-side validation):
+  bazel build --config=linux_aarch64 //chipcode/j6b_sdk/external/cjson:cjson
+"""
+
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "cjson",
+    srcs = [
+        "cJSON.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "EXT_LF64SRC",
+        "__EXT_LF64SRC",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "cjson_headers",
+    actual = ":cjson",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "cjson_libs",
+    srcs = [
+        ":cjson",
+    ],
+    visibility = ["//visibility:public"],
+)

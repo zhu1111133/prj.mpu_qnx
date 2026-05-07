@@ -1,0 +1,34 @@
+"""
+chipcode/j6b_sdk/external — Bazel filegroup for all migrated external components.
+
+Provides a single BUILD label to build every migrated external component at once.
+Extend the filegroup as more components are migrated from native qtargets.mk.
+
+Build all migrated external components:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/external:external_module
+
+  # Or via bazel_build.sh:
+  ./bazel_build.sh -m external
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+# Each entry represents a component that has been migrated to Bazel.
+# Add new entries here as each component's BUILD.bazel is created.
+filegroup(
+    name = "external_module",
+    srcs = [
+        "//chipcode/j6b_sdk/external/cjson:cjson_libs",
+        "//chipcode/j6b_sdk/external/hpatchz:hpatchz_libs",
+        "//chipcode/j6b_sdk/external/jsoncpp:jsoncpp_libs",
+        "//chipcode/j6b_sdk/external/liblog:liblog_libs",
+        "//chipcode/j6b_sdk/external/minizip:minizip_libs",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_libs",
+        "//chipcode/j6b_sdk/external/optee_client/libckteec:ckteec_libs",
+        "//chipcode/j6b_sdk/external/optee_client/libteec:teec_libs",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:tee-supplicant_libs",
+        "//chipcode/j6b_sdk/external/qnx_tools/devmem:devmem_libs",
+        "//chipcode/j6b_sdk/external/qnx_tools/mem-dumper:mem-dumper_libs",
+        "//chipcode/j6b_sdk/external/zlib:zlib_libs",
+    ],
+)
