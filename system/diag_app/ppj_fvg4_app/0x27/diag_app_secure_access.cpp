@@ -3,6 +3,7 @@
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 //#include "TestApps_fileParser.h"
 #include <algorithm>
+#include <exception>
 #include <ara/core/promise.h>
 #include <iostream>
 #include <diag_app_secure_access.h>
@@ -20,7 +21,39 @@ namespace ara {
 namespace diag {
 namespace swc1 {
 
-SecurityAccessAppl::SecurityAccessAppl( const ara::core::String& context )
+namespace {
+
+ara::core::Future<ara::core::Span<std::uint8_t>> MakeSeedGeneralProgrammingFailureFuture() noexcept
+{
+   try
+   {
+      ara::core::Promise<ara::core::Span<std::uint8_t>, ara::core::ErrorCode> promise {};
+      promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
+      return promise.get_future();
+   }
+   catch (const std::exception&)
+   {
+      return {};
+   }
+}
+
+ara::core::Future<KeyCompareResultType> MakeCompareKeyGeneralProgrammingFailureFuture() noexcept
+{
+   try
+   {
+      ara::core::Promise<KeyCompareResultType, ara::core::ErrorCode> promise {};
+      promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
+      return promise.get_future();
+   }
+   catch (const std::exception&)
+   {
+      return {};
+   }
+}
+
+} // namespace
+
+SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
    : SecurityAccess{ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1")},
      m_OEMSeed{},
      m_OEMKey{},
@@ -30,88 +63,98 @@ SecurityAccessAppl::SecurityAccessAppl( const ara::core::String& context )
 
 SecurityAccessAppl::~SecurityAccessAppl() = default;
 
-// PRQA S 2008 ++ # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
                                                                               const ara::diag::MetaInfo&          meta_info,
                                                                               ara::diag::CancellationHandler      cancellation_handler )
-// PRQA S 2008 --
 {
-   std::ignore = security_access_data_record;
-   std::ignore = meta_info;
-   std::ignore = cancellation_handler;
-   
-   ara::core::Promise<ara::core::Span<std::uint8_t>, ara::core::ErrorCode> promise {};
-
-   m_getSeedCalled = 1U;
-
-   const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;
-   std::vector<std::uint8_t> request_msg;
-   
-   request_msg.push_back(SID_SECURITY_ACCESS);
-   request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
-
-   std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-   const diagapp::IpcResult result = diagapp::ipc_request_response(request_msg, response_msg);
-   m_OEMSeed = {response_msg[2], response_msg[3]}; 
-
-   const ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
-
-   if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
+   try
    {
-      promise.set_value(getSeed_output);
-   } 
-   else 
-   {
-      promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-   }
+      std::ignore = security_access_data_record;
+      std::ignore = meta_info;
+      std::ignore = cancellation_handler;
+      
+      ara::core::Promise<ara::core::Span<std::uint8_t>, ara::core::ErrorCode> promise {};
 
-   return promise.get_future();
-}
+      m_getSeedCalled = 1U;
 
-
-// PRQA S 2008 ++ # Signature required by base class/interface; cannot change to reference.
-ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::core::Span<const std::uint8_t> key,
-                                                                        const ara::diag::MetaInfo&          meta_info,
-                                                                        ara::diag::CancellationHandler      cancellation_handler )
-// PRQA S 2008 --
-{
-   std::ignore = meta_info;
-   std::ignore = cancellation_handler;
-
-   ara::core::Promise<KeyCompareResultType, ara::core::ErrorCode> promise {};
-
-   if( 0U == m_getSeedCalled )
-   {
-      std::cout << "Request ComapareKey: wrong sequence." << std::endl;
-      promise.SetError( ara::diag::DiagUdsNrcErrc::kRequestSequenceError );
-   }
-   else
-   {
-      // Unlocking the server
-      const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
+      const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;
       std::vector<std::uint8_t> request_msg;
-      std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
-
+      
       request_msg.push_back(SID_SECURITY_ACCESS);
-      request_msg.push_back(subfunc_to_request);
-      request_msg.push_back(key[0]);
-      request_msg.push_back(key[1]);
+      request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
 
+      std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
       const diagapp::IpcResult result = diagapp::ipc_request_response(request_msg, response_msg);
+      m_OEMSeed = {response_msg[2], response_msg[3]}; 
 
-      if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
+      const ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
+
+      if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
       {
-         promise.set_value( KeyCompareResultType::kKeyValid );
+         promise.set_value(getSeed_output);
       } 
       else 
       {
-         promise.set_value( KeyCompareResultType::kKeyInvalid );
+         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
       }
 
-      m_getSeedCalled = 0U;
+      return promise.get_future();
    }
+   catch (const std::exception&)
+   {
+      return MakeSeedGeneralProgrammingFailureFuture();
+   }
+}
 
-   return promise.get_future();
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
+ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::core::Span<const std::uint8_t> key,
+                                                                        const ara::diag::MetaInfo&          meta_info,
+                                                                        ara::diag::CancellationHandler      cancellation_handler )
+{
+   try
+   {
+      std::ignore = meta_info;
+      std::ignore = cancellation_handler;
+
+      ara::core::Promise<KeyCompareResultType, ara::core::ErrorCode> promise {};
+
+      if( 0U == m_getSeedCalled )
+      {
+         std::cout << "Request ComapareKey: wrong sequence." << std::endl;
+         promise.SetError( ara::diag::DiagUdsNrcErrc::kRequestSequenceError );
+      }
+      else
+      {
+         // Unlocking the server
+         const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
+         std::vector<std::uint8_t> request_msg;
+         std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+
+         request_msg.push_back(SID_SECURITY_ACCESS);
+         request_msg.push_back(subfunc_to_request);
+         request_msg.push_back(key[0]);
+         request_msg.push_back(key[1]);
+
+         const diagapp::IpcResult result = diagapp::ipc_request_response(request_msg, response_msg);
+
+         if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
+         {
+            promise.set_value( KeyCompareResultType::kKeyValid );
+         } 
+         else 
+         {
+            promise.set_value( KeyCompareResultType::kKeyInvalid );
+         }
+
+         m_getSeedCalled = 0U;
+      }
+
+      return promise.get_future();
+   }
+   catch (const std::exception&)
+   {
+      return MakeCompareKeyGeneralProgrammingFailureFuture();
+   }
 }
 
 } // namespace swc1
