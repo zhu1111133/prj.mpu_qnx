@@ -173,9 +173,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         strategy.subFunctionRules[0xFF13u] = {
         };
 
-        strategy.subFunctionRules[0xFF14u] = {
-        };
-
         strategy.subFunctionRules[0xFF11u] = {
         };
 

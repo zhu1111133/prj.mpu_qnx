@@ -43,8 +43,12 @@ find_package(dia-diagnostic-manager CONFIG REQUIRED)
 #find_package(ara-core REQUIRED)
 #find_package(ara-log REQUIRED)
 
+# STM
+find_package(stm-project-if CONFIG REQUIRED) 
 
 include(vrteb_fs_cli)
+
+# Define ARXML files for Diagnostic Generation
 set(ARXML_FILES
     # Component Specific
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp.arxml
@@ -53,18 +57,116 @@ set(ARXML_FILES
     #${ROOT_PROJECT_PATH}/com/vrte/interfaces/DiagApp_interface.arxml
 )
 
-file(COPY ${ARXML_FILES} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
+file(COPY ${ARXML_FILES} DESTINATION ${CMAKE_BINARY_DIR}/arxml)
 
-### generate C++ src files from ARXML files
+### generate C++ src files from ARXML files (Diagnostic)
 message("${Green}-- pMyPort ReadDataByIdentifier  Generation -- ")
-message("Command: ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen  -o ${CMAKE_BINARY_DIR}/gen ${ColourReset}")
+message("Command: ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_BINARY_DIR}/arxml -fp **.arxml diagen -o ${CMAKE_BINARY_DIR}/gen ${ColourReset}")
 
-execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen)
+
+execute_process(COMMAND 
+    ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_BINARY_DIR}/arxml -fp "**.arxml" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    RESULT_VARIABLE _diag_gen_result
+)
+if(NOT _diag_gen_result EQUAL 0)
+    message(WARNING "Diagnostic code generation failed during configure time!")
+endif()
 
 add_custom_target(generate_sources ALL
-	COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
+    COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_BINARY_DIR}/arxml -fp "**.arxml" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Generating source files from ARXML"
+    COMMENT "Generating source files from ARXML (Diagnostic)"
+    VERBATIM
+)
+
+# --- STM SOME/IP Proxy Generation ---
+message("${Green}-- STM IPC Proxy Generation -- ")
+
+set(STM_ARXML_LIST
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/STM/stm-aap-state-manager-required-port-sms-prj.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/STM/stm-aap-state-manager-provided-port-triggerout_statemachine-prj.arxml
+
+    ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-required-port-sms.arxml
+    ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-triggerout_statemachine.arxml
+
+    ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-datatypes.arxml
+    ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-sms.arxml
+    ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-triggerout-statemachine.arxml
+)
+
+file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/gen_stm)
+
+set(STM_COMMON_CMD 
+    ${VRTE_FS_PROCESSOR_CLI_EXE} 
+    -b ${VRTE_SDK_ROOT} 
+    -v
+)
+
+foreach(f ${STM_ARXML_LIST})
+    list(APPEND STM_COMMON_CMD "-i${f}")
+endforeach()
+
+list(APPEND STM_COMMON_CMD 
+    comapi 
+    -ftl ${VRTE_SDK_ROOT}/templates/com-aap-generator-templates 
+    -o ${CMAKE_BINARY_DIR}/gen_stm
+)
+
+execute_process(
+    COMMAND ${STM_COMMON_CMD}
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    RESULT_VARIABLE _stm_exec_result
+    OUTPUT_VARIABLE _stm_exec_output
+    ERROR_VARIABLE _stm_exec_error
+)
+
+if(NOT _stm_exec_result EQUAL 0)
+    message(WARNING 
+        "STM code generation failed during configure time!\n"
+        "Error: ${_stm_exec_error}"
+    )
+endif()
+
+add_custom_target(generate_stm_sources ALL
+    COMMAND ${STM_COMMON_CMD}
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Generating SOME/IP STM Proxy/Stub files"
+    VERBATIM
+    BYPRODUCTS 
+        ${CMAKE_BINARY_DIR}/gen_stm/ara/sm/statemachineservice_proxy.cpp
+        ${CMAKE_BINARY_DIR}/gen_stm/ara/sm/triggerout_statemachine_proxy.cpp
+        ${CMAKE_BINARY_DIR}/gen_stm/ara/sm/statemachineservice_proxy.h
+        ${CMAKE_BINARY_DIR}/gen_stm/ara/sm/triggerout_statemachine_proxy.h
+)
+
+set(STM_PROXY_SRC_1 "${CMAKE_BINARY_DIR}/gen_stm/ara/sm/statemachineservice_proxy.cpp")
+set(STM_PROXY_SRC_2 "${CMAKE_BINARY_DIR}/gen_stm/ara/sm/triggerout_statemachine_proxy.cpp")
+set(STM_PROXY_HDR_1 "${CMAKE_BINARY_DIR}/gen_stm/ara/sm/statemachineservice_proxy.h")
+set(STM_PROXY_HDR_2 "${CMAKE_BINARY_DIR}/gen_stm/ara/sm/triggerout_statemachine_proxy.h")
+
+set_source_files_properties(
+    ${STM_PROXY_SRC_1} 
+    ${STM_PROXY_SRC_2}
+    ${STM_PROXY_HDR_1}
+    ${STM_PROXY_HDR_2}
+    PROPERTIES GENERATED TRUE
+)
+
+add_library(diag_app_stm_aracom OBJECT
+    ${STM_PROXY_SRC_1}
+    ${STM_PROXY_SRC_2}
+)
+
+add_dependencies(diag_app_stm_aracom generate_stm_sources)
+
+target_include_directories(diag_app_stm_aracom PUBLIC
+    ${CMAKE_BINARY_DIR}/gen_stm
+    ${com-communication-manager_INCLUDE_DIRS}
+)
+
+target_link_libraries(diag_app_stm_aracom PUBLIC
+    ${com-communication-manager_LIBRARIES}
 )
 
 # Main application
@@ -87,6 +189,7 @@ add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/0x28/diag_app_communicationcontrol.cpp
     # Local implementations for ControlDTCSetting  handlers (located in 0x85)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x85/diag_app_controldtcsetting.cpp
+    statemachineinoutproxy.cpp 
 )
 
 add_dependencies(${PROJECT_NAME} generate_sources)
@@ -111,6 +214,7 @@ target_include_directories(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/0x28
     ${CMAKE_CURRENT_SOURCE_DIR}/0x85
     ${CMAKE_BINARY_DIR}/gen
+    ${CMAKE_BINARY_DIR}/gen_stm 
     ${dia_diagnostic_manager_INCLUDE_DIRS}
 )
 
@@ -157,6 +261,7 @@ target_link_libraries(${PROJECT_NAME}
         dia-diagnostic-manager::rb-diag
         ${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}
         ${SOCKET_LIB}
+        diag_app_stm_aracom 
 )
 
 # Conditional QNX specific direct library links
