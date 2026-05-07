@@ -222,6 +222,7 @@ stages:
   # =========================================================================
   - stage: Build_Conan2_Package
     displayName: "Stage 1b — Build + Conan 2 Package (${{ parameters.SDK_VERSION }}_conan2)"
+    dependsOn: []
     condition: |
       or(
         eq('${{ parameters.CONAN_VERSION }}', 'conan2'),
