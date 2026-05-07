@@ -1,173 +1,176 @@
 #!/bin/ksh
 
-#---for  cpj_chery proj---
+#################--------------- cpj_chery ---------------#################
 
-dec2hex(){
-	printf "0x%x" $1
-}
+echo "Starting cpj_chery IP config ..."
 
-
-set_eth0_default_ip(){
-	IP_default=$(cat /tmp/ip_ip_eth0)
-	if [ x"$IP_default" == x"default" ]; then
-		IP_default=
-	fi
-	netmask_default=255.255.255.0
-	echo "set eth0 default ipaddr"
-
-	ifconfig eth0 $IP_default netmask $netmask_default
-}
-
-
-
-set_eth1_default_ip(){
-	IP_default=$(cat /tmp/ip_ip_eth1)
-	if [ x"$IP_default" == x"default" ]; then
-		IP_default=
-	fi
-	netmask_default=255.255.255.0
-
-	echo "set eth1 default ipaddr"
-	ifconfig eth1 $IP_default netmask $netmask_default
-}
-
-
-set_default_ip(){
-	echo $1
-	if [ "eth0" = "$1" ];then
-		set_eth0_default_ip
-	else
-		set_eth1_default_ip
-	fi
-}
-
-vlan_cfg()
+# Check MAC
+is_valid_mac()
 {
-    netcard=$1
-    id=$2
-    pcpprio=$3
-    ##1. Create vlan interface with parent emac0
-    ifconfig vlan$id create
-    if_up -p vlan$id
-    ifconfig vlan$id vlan $id vlandev $netcard
-    ifconfig vlan$id vlanpcp $pcpprio
-    ifconfig vlan$id 192.168.$id.11/24 up
-    ifconfig vlan$id -arp
+    mac="$1"
+
+    [ -z "$mac" ] && return 1
+
+    mac=$(echo "$mac" | tr -d '\r')
+
+    echo "$mac" | grep -E '^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$' >/dev/null 2>&1 || return 1
+
+    # reject invalid special MAC
+    [ "$mac" = "FF:FF:FF:FF:FF:FF" ] && return 1
+    [ "$mac" = "00:00:00:00:00:00" ] && return 1
+
+    return 0
 }
 
- 
-netcard0="eth0"
-netcard1="eth1"
-netcard0_ip="10.44.0.28"
-netcard1_ip="10.43.0.28"
-base_vlan="vlan72"
-netcard0_ip_OK=0
-netcard1_ip_OK=0
-netcard1_vlan_OK=0
-count=5
+####### ETH default config
+board_mac_addrss=02:50:51:00:00:0B
+debug_mac_addrss=02:50:51:00:00:02
+board_ip_addrss=10.44.0.28
+debug_ip_addrss=10.43.0.28
+board_netmask=255.255.255.0
+debug_netmask=255.255.255.0
 
-##=======disable ipv6 auto config====
-sysctl -w net.inet6.ip6.auto_linklocal=0
-##================================
-while [ $count -gt 0 ]
-do  
-    eth_if=$(ifconfig $netcard0 | grep "inet " | awk '{print $2}')
-    if [ "$eth_if"  != "$netcard0_ip" ]; then
-        echo "<debug> time : $count. $netcard0"
-        #ifconfig $netcard0 down
-        #ifconfig $netcard0 ether 02:50:51:00:00:02
-        ifconfig $netcard0 inet 10.44.0.28 netmask 255.255.255.0 up     
-        netcard0_ip_OK=1	
+####### ECU_ETH: dwceqos0 config
+# PHY Setting
+ifconfig dwceqos0 down
+if [ -f /opt/eth/mac_addr_dwceqos0 ];then
+    MAC_0="$(cat /opt/eth/mac_addr_dwceqos0)"
+    ifconfig dwceqos0 ether "$MAC_0"
+else
+    ifconfig dwceqos0 ether "$board_mac_addrss"
+fi
+
+if [ -f /opt/eth/ip_mask_dwceqos0 ];then
+    MASK_0="$(cat /opt/eth/ip_mask_dwceqos0)"
+else
+    MASK_0="$board_netmask"
+fi
+
+if [ -f /opt/eth/ip_dwceqos0 ];then
+    IP_0="$(cat /opt/eth/ip_dwceqos0)"
+    ifconfig dwceqos0 "$IP_0" netmask "$MASK_0"
+else
+    ifconfig dwceqos0 "$board_ip_addrss" netmask "$board_netmask"
+fi
+
+# VLAN Setting
+# 
+if [ -f /opt/eth/vlan0 ];then
+    while IFS=',' read -r IP VLANID PCP MASK MAC || [ -n "$IP" ]
+    do
+        #ignore # line
+        case "$IP" in ""|\#*) continue ;; esac
+
+        #delete CR
+        IP=$(echo "$IP" | tr -d '\r')
+        VLANID=$(echo "$VLANID" | tr -d '\r')
+        PCP=$(echo "$PCP" | tr -d '\r')
+        MASK=$(echo "$MASK" | tr -d '\r')
+        MAC=$(echo "$MAC" | tr -d '\r')
+
+        if ! is_valid_mac "$MAC"; then
+            echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK"
+        else
+            echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK, MAC=$MAC"
+        fi
+
+        ifconfig "vlan$VLANID" create  2>/dev/null || true
+        ifconfig "vlan$VLANID" vlan "$VLANID" vlandev dwceqos0
+        if is_valid_mac "$MAC"; then
+            ifconfig "vlan$VLANID" ether "$MAC"
+        fi
+        ifconfig "vlan$VLANID" vlanpcp "$PCP"
+        ifconfig "vlan$VLANID" "$IP" netmask "$MASK" up
+
+    done < /opt/eth/vlan0
+else
+    echo "[INFO]ETH: No vlan0 file found, applying fallback static VLAN config."
+
+    # Fallback static VLAN config when /opt/eth/vlan0 is not provided.
+    vlans="
+    69 192.168.69.11 4
+    62 192.168.62.11 4
+    "
+
+    echo "$vlans" | while read -r vlanid ip pcp; do
+        [ -z "$vlanid" ] && continue
+
+        iface="vlan${vlanid}"
+
+        echo "Configuring $iface (VLAN $vlanid, IP $ip, PCP $pcp)..."
+        ifconfig "$iface" create 2>/dev/null || true
+        ifconfig "$iface" vlan "$vlanid" vlandev dwceqos0
+        ifconfig "$iface" vlanpcp "$pcp"
+        ifconfig "$iface" "$ip" netmask "$board_netmask" up
+    done
+
+    arp -s 192.168.62.31 02:51:52:00:00:1F
+    arp -s 192.168.62.32 02:51:52:00:00:20
+fi
+
+ifconfig dwceqos0 up
+ifconfig dwceqos0 promisc
+
+####### DEBUG_ETH:dwceqos1 config
+DEBUG_ETH_NODE="/dev/io-sock/devs-dwceqos.so/dwceqos1"
+
+if [ -e "$DEBUG_ETH_NODE" ]; then
+
+    # PHY Setting
+    ifconfig dwceqos1 down
+    if [ -f /opt/eth/mac_addr_dwceqos1 ];then
+        MAC_1="$(cat /opt/eth/mac_addr_dwceqos1)"
+        ifconfig dwceqos1 ether "$MAC_1"
     else
-        netcard0_ip_OK=1	
+        ifconfig dwceqos1 ether "$debug_mac_addrss"
     fi
-	
-    eth_if=$(ifconfig $netcard1 | grep "inet " | awk '{print $2}')   
-    if [ "$eth_if" != "$netcard1_ip" ]; then
-        #ifconfig $netcard1 down
-        #ifconfig $netcard1 ether 02:50:51:00:00:0B
-        ifconfig $netcard1 inet 10.43.0.28 netmask 255.255.255.0 up	
-        ifconfig $netcard1  inet6 fe80::51:52ff:fe00:b -alias
-        netcard1_ip_OK=1
-     else
-        netcard1_ip_OK=1
-    fi 
-    eth_if=$(ifconfig $base_vlan | grep "inet " | awk '{print $2}')
-    if [ -z $eth_if ]; then
-        vlan_cfg $netcard1 54 5
-        vlan_cfg $netcard1 55 4
-        vlan_cfg $netcard1 56 6
-        vlan_cfg $netcard1 57 0
-        vlan_cfg $netcard1 61 7
-        vlan_cfg $netcard1 62 6
-        vlan_cfg $netcard1 65 5
-        vlan_cfg $netcard1 69 4
-        vlan_cfg $netcard1 71 0
-        vlan_cfg $netcard1 72 0
-        #==enable arp for diag vlan69
-        ifconfig vlan69 arp
-        #===static arp
-        #----1. Tbox
-        arp -s  192.168.57.1 02:51:52:00:00:01
-        arp -s  192.168.61.1 02:51:52:00:00:01
-        arp -s  192.168.62.1 02:51:52:00:00:01
-        arp -s  192.168.71.1 02:51:52:00:00:01
-        arp -s  192.168.72.1 02:51:52:00:00:01
-        #---2. ICC android
-        arp -s  192.168.54.31 02:51:52:00:00:1F
-        arp -s  192.168.55.31 02:51:52:00:00:1F
-        arp -s  192.168.56.31 02:51:52:00:00:1F
-        arp -s  192.168.61.31 02:51:52:00:00:1F
-        arp -s  192.168.62.31 02:51:52:00:00:1F
-        arp -s  192.168.69.31 02:51:52:00:00:1F
-        #---3. ICC qnx
-        arp -s  192.168.54.32 02:51:52:00:00:20
-        arp -s  192.168.55.32 02:51:52:00:00:20
-        arp -s  192.168.56.32 02:51:52:00:00:20
-        arp -s  192.168.61.32 02:51:52:00:00:20
-        arp -s  192.168.62.32 02:51:52:00:00:20
-        arp -s  192.168.69.32 02:51:52:00:00:20
-        #---4. DVR
-        arp -s  192.168.65.39 02:51:52:00:00:27
-        #---5. internal mcu
-        arp -s  10.43.0.147 02:50:51:00:00:01
-        
-        netcard1_vlan_OK=1
+
+    if [ -f /opt/eth/ip_mask_dwceqos1 ];then
+        MASK_1="$(cat /opt/eth/ip_mask_dwceqos1)"
     else
-        netcard1_vlan_OK=1
-    fi  
-    echo "netcard0_ip_OK=$netcard0_ip_OK , netcard1_ip_OK =$netcard1_ip_OK ,netcard1_vlan_OK=$netcard1_vlan_OK"
-    if [ "$netcard0_ip_OK" -eq 1 ] && [ "$netcard1_ip_OK" -eq 1 ] && [ "$netcard1_vlan_OK" -eq 1 ]; then
-         echo "config successfully!">/tmp/network_ready
-         break
-    else
-        echo "config failed ,retry!">/tmp/network_ready
-        sleep 1
-        let count-=1
+        MASK_1="$debug_netmask"
     fi
-done
 
-##===set synack retran times to 6
-sysctl -w net.inet.tcp.syncache.rexmtlimit=6
+    if [ -f /opt/eth/ip_dwceqos1 ];then
+        IP_1="$(cat /opt/eth/ip_dwceqos1)"
+        ifconfig dwceqos1 "$IP_1" netmask "$MASK_1"
+    else
+        ifconfig dwceqos1 "$debug_ip_addrss" netmask "$debug_netmask"
+    fi
 
-##===set default ttl to 1, vlan72 need to set to 64 by pfctl====
-sysctl -w net.inet.ip.ttl=1
+    # VLAN Setting
+    if [ -f /opt/eth/vlan1 ];then
+        while IFS=',' read -r IP VLANID PCP MASK MAC || [ -n "$IP" ]
+        do
+            #ignore # line
+            case "$IP" in ""|\#*) continue ;; esac
 
-##==keepalive 
-sysctl -w net.inet.tcp.keepcnt=9 
+            #delete CR
+            IP=$(echo "$IP" | tr -d '\r')
+            VLANID=$(echo "$VLANID" | tr -d '\r')
+            PCP=$(echo "$PCP" | tr -d '\r')
+            MASK=$(echo "$MASK" | tr -d '\r')
+            MAC=$(echo "$MAC" | tr -d '\r')
 
-##==disable fragment
-sysctl -w net.inet.ip.maxfrags=0
-sysctl -w net.inet.ip.maxfragpackets=0
-sysctl -w net.inet.ip.maxfragsperpacket=0
+            if ! is_valid_mac "$MAC"; then
+                echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK"
+            else
+                echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK, MAC=$MAC"
+            fi
 
-##==disable the icmp unreach show when the sockets are for asw applications
-sysctl -w net.inet.icmp.icmplim_output=0
+            ifconfig "vlan$VLANID" create  2>/dev/null || true
+            ifconfig "vlan$VLANID" vlan "$VLANID" vlandev dwceqos1
+            if is_valid_mac "$MAC"; then
+                ifconfig "vlan$VLANID" ether "$MAC"
+            fi
+            ifconfig "vlan$VLANID" vlanpcp "$PCP"
+            ifconfig "vlan$VLANID" "$IP" netmask "$MASK" up
 
-##==add shadow mode route
-route add -net 10.4.0.0/24  192.168.57.1
-##==add tbox as default route
-route add default 192.168.72.1
+        done < /opt/eth/vlan1
+    else
+        echo "[INFO]ETH: No vlan1"
+    fi
 
-exit 0
-
+    ifconfig dwceqos1 up
+    ifconfig dwceqos1 tso
+fi
