@@ -211,33 +211,6 @@ std::vector<uint8_t> read_file_data(ComponentParameterRef &m_paraRef, const std:
     return buffer;
 }
 
-EcdsaVerifyResult init_ImportKey(ComponentParameterRef& m_paraRef,
-                                         const char* key_path,
-                                         int64_t& key_id) {
-    // PRQA S 4678, 4287 --
-    int64_t hb_res = HBST_OK;
-
-    Log_Debug(m_paraRef.log) << "Initializing secure storage for key management" << std::endl;
-    // Initialize secure storage
-    hb_res = hb_st_key_init(nullptr, nullptr);
-    if (hb_res != 0) {
-        Log_Debug(m_paraRef.log) << "Failed to initialize secure storage, error code: 0x" << std::hex << hb_res << std::endl;
-        return EcdsaVerifyResult::E_KEY_INIT_FAIL;
-    }
-    Log_Debug(m_paraRef.log) << "Secure storage initialized successfully" << std::endl;
-
-    Log_Debug(m_paraRef.log) << "Importing ECDSA key and getting key ID" << std::endl;
-    key_id = hb_st_key_import(key_path, nullptr);
-
-    if (key_id < 0) {
-        Log_Debug(m_paraRef.log) << "Failed to import ECDSA key, error code: 0x" << std::hex << key_id << std::endl;
-        hb_st_key_deinit();
-        return EcdsaVerifyResult::E_KEY_IMPORT_FAIL;
-    }
-    Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << key_id << std::endl;
-    return EcdsaVerifyResult::E_SUCCESS;
-}
-
 // --- Key management responsibility ---
 // Initialises secure storage, allocates key metadata, stores and imports the ECDSA public key.
 // On success returns E_SUCCESS, populates out_key_id and out_key_meta_data.
@@ -278,12 +251,14 @@ EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
     if (out_key_id < 0) {
         Log_Debug(m_paraRef.log) << "Failed to import ECDSA key, error code: 0x" << std::hex << out_key_id << "\n";
         free(out_key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
+        out_key_meta_data = nullptr;
         hb_st_key_deinit();
         return EcdsaVerifyResult::E_KEY_IMPORT_FAIL;
     }
 
     Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << out_key_id << "\n";
     free(out_key_meta_data);
+    out_key_meta_data = nullptr;
 
     return EcdsaVerifyResult::E_SUCCESS;
 }
@@ -476,14 +451,12 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
 SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_paraRef,
                          const std::string& package_file_path,
                          const std::string& ecdsa_file_path) {
-   // m_paraRef =m_paraRef1;
+
     // Input validation
     if (package_file_path.empty() || ecdsa_file_path.empty()) {
         Log_Debug(m_paraRef.log)  << "Invalid file paths provided\n";
         return SignatureVerifyResult::E_INVALID_FILE_PATHS;
     }
- 
-    constexpr char root_key_path[] = "/storage/secure/RB_SEC_STORAGE_2";
  
     const std::vector<uint8_t> ecdsa_hex = read_file_data(m_paraRef, ecdsa_file_path);
    
@@ -524,26 +497,25 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
         return SignatureVerifyResult::E_USER_CERT_HASH_FAIL;
     }
  
-    // Step 4: Verify certificate signature using hardcoded root public key
-    // Step 4a: Import root public key into HSM
+    // Step 4: Verify certificate signature using root public key from key image
+
     int64_t root_key_id = -1;
-    const EcdsaVerifyResult root_import_result = init_ImportKey(m_paraRef,
-        &root_key_path[0],
-        root_key_id);
-    if (root_import_result != EcdsaVerifyResult::E_SUCCESS) {
-        Log_Debug(m_paraRef.log) << "Failed to import root public key\n";
-        return SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
+
+    constexpr uint32_t root_key_flag = 0x8U;
+    constexpr uint32_t root_key_usage = 0x20U;
+    root_key_id = hb_st_get_keyid_by_usage(root_key_flag, root_key_usage);
+    if (root_key_id < 0) {
+        Log_Debug(m_paraRef.log) << "Failed to get root key ID from HSM, error code: 0x" << std::hex << root_key_id << "\n";
+        return SignatureVerifyResult::E_ROOT_KEY_FETCH_FAIL;
     }
 
-    // Step 4b: Verify certificate signature using the imported root key ID
+    // Verify certificate signature using the imported root key ID
     const EcdsaVerifyResult verify_result = hsm_akcipher_ecdsa_verify(m_paraRef,
         cert_signature_buffer.data(),
         cert_signature_buffer.size(),
         user_cert_hash.data(),
         user_cert_hash.size(),
         root_key_id);
-
-    hb_st_key_deinit();
  
     // Step 5: If certificate signature is verified, extract public key and verify container
     if (verify_result == EcdsaVerifyResult::E_SUCCESS) {

@@ -38,7 +38,7 @@ function mount_part
 
 	local dev_name="hd0.${partition_uuid}.${mount_part_name}"
 
-	if [ "$mount_part_name" != "app_param" ]; then
+	if [ "$mount_part_name" != "app_param" ] && [ "$mount_part_name" != "userdata_custom" ]; then
 		mount_part_name=${mount_part_name%_*}
 	fi
 
@@ -76,21 +76,30 @@ function mount_part
 			fi
 		else
 			echo "qtd mount $mount_part_name dev_name=$dev_name"
+			if grep -q "kms_on" /etc/version 2>/dev/null; then
+				echo "kms_on is found in version, use kms key for qtd"
+				qtd_key="/etc/init.d/ec_public_key_kms.pem"
+			else
+				echo "kms_on not found in version, use default key for qtd"
+				qtd_key="/etc/init.d/ec_public_key.pem"
+			fi
 			attempt=1
-			max_retries=3
+			max_retries=1 # Patch from HR, commit id: b3777fad8278406b00e60dac4e65bf4661cfb268, patch: fbfceb83ad9dbdeaa0c8138c255af122615978c8
 			while [ $attempt -le $max_retries ]; do
-				mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
-				[ $? -eq 0 ] && break || ((attempt++))
+				mount -t qtd -o key=${qtd_key},stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name; mount_result=$?
+				echo "Mounting key"
+				[ $mount_result -eq 0 ] && break || ((attempt++))
 			done
 			if [ $attempt -gt $max_retries ]; then
 				echo "qtd mount step1 failed, reboot"
 				reboot
 			fi
 			attempt=1
-			max_retries=3
+			max_retries=1 # Patch from HR, commit id: b3777fad8278406b00e60dac4e65bf4661cfb268, patch: fbfceb83ad9dbdeaa0c8138c255af122615978c8
 			while [ $attempt -le $max_retries ]; do
-				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
-				[ $? -eq 0 ] && break || ((attempt++))
+				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name; mount_result=$?
+				echo "Mounting image"
+				[ $mount_result -eq 0 ] && break || ((attempt++))
 			done
 			if [ $attempt -gt $max_retries ]; then
 				echo "qtd mount step2 failed, reboot"
@@ -130,7 +139,7 @@ function qtd_enable
 {
 	local cmdline=`cat $cmdline`
 	#echo "cmdline=$cmdline"
-	if echo $cmdline | grep -q "qtd_enable=yes"; then
+	if echo $cmdline | grep -q "qtd_enable=yes" && grep -wq "release" /etc/version; then
 		echo "qtd was enabled"
 		return 1
 	else
@@ -147,19 +156,23 @@ function mount_all
 	get_slot_suffix
 	if [ "$qtd_enable_ret" -eq 1 ]; then
 		mount_part system"$slot_suffix" qtd
+		mount_part bsw"$slot_suffix" qtd
+		mount_part basesystem"$slot_suffix" qtd
+		mount_part dataset"$slot_suffix" qtd
+		mount_part asw"$slot_suffix" qtd
 	else
 		mount_part system"$slot_suffix"
+		mount_part bsw"$slot_suffix"
+		mount_part basesystem"$slot_suffix"
+		mount_part dataset"$slot_suffix"
+		mount_part asw"$slot_suffix"
 	fi
 	mount_part log
 	record_timestamp mount
-	mount_part asw"$slot_suffix"
-	mount_part bsw"$slot_suffix"
-	mount_part basesystem"$slot_suffix"
 	mount_part ota
 	mount_part userdata
 	mount_part calib
-	mount_part dataset"$slot_suffix"
-	mount_part reserved
+	mount_part userdata_custom
 	#mount -ur /app
 	mkdir -p /userdata/tmp
 	mkdir -p /userdata/vrte_dlt
