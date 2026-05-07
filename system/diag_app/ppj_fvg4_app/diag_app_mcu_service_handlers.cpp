@@ -44,13 +44,13 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
               << ", CSI length=" << controlStateInfo.size() << std::endl;
     // Place holder for response byte
     std::uint8_t l_responseByte = 0x00U;
-
+    
+    std::vector<std::uint8_t> response_msg;
     // Prepare response message to be sent to MCU.       
     if((l_responseByte == CONST_VALUE_ZERO) || (l_responseByte == CONST_VALUE_ONE)) 
     {
         // Positive response message
         const std::uint16_t responseMsg_did = did;
-        std::vector<std::uint8_t> response_msg;
         response_msg.push_back(SID_0x2F_POS_RES); // 0x6F
         response_msg.push_back(static_cast<uint8_t>(responseMsg_did >> BITS_PER_BYTE));  // DID high byte 
         response_msg.push_back(static_cast<uint8_t>(responseMsg_did & G_CONST_MASK_VALUE)); // DID low byte
@@ -60,7 +60,6 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
     else 
     {
         // Negative response message
-        std::vector<std::uint8_t> response_msg;
         response_msg.push_back(NEG_RESP_BYTE); // 0x7F
         response_msg.push_back(SID_0x2F); // 0x2F
         response_msg.push_back(0x31U); // replace with proper NRC       
