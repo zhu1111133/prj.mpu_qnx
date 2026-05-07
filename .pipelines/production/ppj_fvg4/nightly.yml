@@ -28,6 +28,7 @@ schedules:
     branches:
       include:
         - develop
+        - feature/MPCFBYD-762_ut_mpu
     always: true
 
 trigger: none
@@ -585,7 +586,7 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: false
       unittests:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
