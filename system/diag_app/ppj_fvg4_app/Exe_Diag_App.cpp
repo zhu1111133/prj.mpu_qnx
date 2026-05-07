@@ -20,6 +20,7 @@
 #include "diag_app_cleardtc.h"
 #include "diag_app_communicationcontrol.h"
 #include "diag_app_controldtcsetting.h"
+#include "ServiceValidationApp.h"
 
 //ipc header files 
 #include "hb_ipcf_hal.h"
@@ -44,8 +45,14 @@ namespace
 {
 bool g_programming_session{false};
 constexpr std::uint8_t kProgrammingSession{0x02U};
+constexpr std::uint8_t kControlDtcSettingOn{0x01U};
+constexpr std::uint8_t kDefaultSession{0x01U};
+constexpr std::uint8_t kCommControlEnableRxAndTx{0x00U};
+constexpr std::uint8_t kCommControlNormalAndNetwork{0xF3U};
 std::atomic_bool g_enteredProgrammingSession{false};
 std::atomic_uint8_t g_lastSession{0U};
+std::atomic_bool g_returnedToDefaultSession{false};
+std::atomic_uint8_t g_defaultTransitionPrevSession{0U};
 std::atomic<bool> checkEnabled{false};
 std::atomic<bool> g_stopMainWorker{false};
 } // anonymous namespace
@@ -92,6 +99,7 @@ void RegisterSessionChangeNotifiers()
             const std::uint8_t initSess =
                 static_cast<std::uint8_t>(conversation.GetDiagnosticSession().Value());
             g_lastSession.store(initSess, std::memory_order_relaxed);
+            g_defaultTransitionPrevSession.store(initSess, std::memory_order_relaxed);
 
             std::ignore = conversation.SetDiagnosticSessionNotifier(
                 [](ara::diag::SessionControlType s)
@@ -106,6 +114,13 @@ void RegisterSessionChangeNotifiers()
                     if ((curr == kProgrammingSession) && (old != kProgrammingSession))
                     {
                         g_enteredProgrammingSession.store(true, std::memory_order_release);
+                    }
+
+                    const std::uint8_t oldDefaultSession =
+                        g_defaultTransitionPrevSession.exchange(curr, std::memory_order_acq_rel);
+                    if ((curr == kDefaultSession) && (oldDefaultSession != kDefaultSession))
+                    {
+                        g_returnedToDefaultSession.store(true, std::memory_order_release);
                     }
                 });
         }
@@ -227,6 +242,53 @@ bool IsOtaprocessisrunning(void)
 }
 //PRQA S 2410 --
 
+bool EnableCommunicationControl(void)
+{
+    if (!ipc_impl::g_ipc_ready.load(std::memory_order_acquire))
+    {
+        std::cout << "[DIAG_IPC]: IPC not ready, skip 0x28 enable request." << std::endl;
+        return false;
+    }
+
+    const std::vector<std::uint8_t> request_msg{
+        diagapp::SID_Comm_CControl,
+        kCommControlEnableRxAndTx,
+        kCommControlNormalAndNetwork};
+    const diagapp::IpcResult result = diagapp::ipc_send_msg(request_msg);
+
+    if (result != diagapp::IpcResult::Ok)
+    {
+        std::cout << "[DIAG_IPC]: 0x28 enable request failed." << std::endl;
+        return false;
+    }
+
+    std::cout << "[DIAG_IPC]: 0x28 enable request sent after return to default session." << std::endl;
+    return true;
+}
+
+bool EnableControlDtcSetting(void)
+{
+    if (!ipc_impl::g_ipc_ready.load(std::memory_order_acquire))
+    {
+        std::cout << "[DIAG_IPC]: IPC not ready, skip 0x85 enable request." << std::endl;
+        return false;
+    }
+
+    const std::vector<std::uint8_t> request_msg{
+        diagapp::SID_CONTROL_DTC,
+        kControlDtcSettingOn};
+    const diagapp::IpcResult result = diagapp::ipc_send_msg(request_msg);
+
+    if (result != diagapp::IpcResult::Ok)
+    {
+        std::cout << "[DIAG_IPC]: 0x85 enable request failed." << std::endl;
+        return false;
+    }
+
+    std::cout << "[DIAG_IPC]: 0x85 enable request sent after return to default session." << std::endl;
+    return true;
+}
+
 void CyclicCheckAndSetFlag()
 {
     // If there is a transition into programming since last cycle, handle once
@@ -242,6 +304,12 @@ void CyclicCheckAndSetFlag()
 
             g_reset_flag = true;
         }
+    }
+
+    if (g_returnedToDefaultSession.exchange(false, std::memory_order_acq_rel))
+    {
+        std::ignore = EnableCommunicationControl();
+        std::ignore = EnableControlDtcSetting();
     }
 }
 
@@ -305,6 +373,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 namespace {
 void waitForServiceAndTrigger(uint16_t clientAddress);
 void EnsureProgrammingSessionDuringOta();
+
 }
 
 namespace Executable
@@ -326,7 +395,8 @@ namespace Executable
               mGenericReadDtcUdsServiceAppl{root_ctx},
               mGenericClearDtcUdsServiceAppl{root_ctx},
               mGenericCommunicationControlUdsServiceAppl{root_ctx},
-              mGenericControlDtcSettingUdsServiceAppl{root_ctx}
+              mGenericControlDtcSettingUdsServiceAppl{root_ctx},
+			  mServiceValidationAppl{root_ctx}
         {
             std::cout << "[INFO] App constructor called" << std::endl;   
         }
@@ -344,6 +414,7 @@ namespace Executable
             std::ignore = mGenericClearDtcUdsServiceAppl.Offer();
             std::ignore = mGenericCommunicationControlUdsServiceAppl.Offer();
             std::ignore = mGenericControlDtcSettingUdsServiceAppl.Offer();
+            std::ignore = mServiceValidationAppl.Offer();
             std::cout << "[INFO] Service offered" << std::endl;
         }
 
@@ -380,6 +451,7 @@ namespace Executable
         diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
         diagapp::GenericCommunicationControlUdsServiceAppl mGenericCommunicationControlUdsServiceAppl;
         diagapp::GenericControlDtcSettingUdsServiceAppl mGenericControlDtcSettingUdsServiceAppl;
+        ara::diag::swc1::ServiceValidationAppl mServiceValidationAppl;
     };
 
     static void signalHandler(std::int32_t signal)
@@ -389,6 +461,7 @@ namespace Executable
         Executable::stopMain = true;
         g_stopMainWorker = true;
     }
+
 } // namespace Executable
 
 namespace {
@@ -711,15 +784,22 @@ int main(int argc, char **argv)
     }
 
     // m2cpp-5226 # Use of std::signal is intentional for graceful shutdown
-    // qacpp-0228 # Language linkage difference is accepted for POSIX signal handler
+    // qacpp-0228 justified: std::signal is intentionally used for SIGINT/SIGTERM shutdown.
+    // The handler has the required void(int) signature; QAC reports linkage-model mismatch only.
     // qacpp-4697 # Handler is noexcept; exception will not be thrown
+    // PRQA S 0228 ++
     auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
+    // PRQA S 0228 --
     if (signal_ret == SIG_ERR)
     {
         std::cerr << "[ERROR] Failed to register SIGINT handler" << std::endl;
         return EXIT_FAILURE;
     }
+    // qacpp-0228 justified: std::signal is intentionally used for SIGINT/SIGTERM shutdown.
+    // The handler has the required void(int) signature; QAC reports linkage-model mismatch only.
+    // PRQA S 0228 ++
     signal_ret = std::signal(SIGTERM, &Executable::signalHandler);
+    // PRQA S 0228 --
     if (signal_ret == SIG_ERR)
     {
         std::cerr << "[ERROR] Failed to register SIGTERM handler" << std::endl;

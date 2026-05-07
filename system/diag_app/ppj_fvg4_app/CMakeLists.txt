@@ -197,6 +197,7 @@ add_executable(${PROJECT_NAME}
     diag_app_read.cpp
     diag_app_mcu_generic_receiver.cpp
     diag_app_mcu_service_handlers.cpp
+    ServiceValidationApp.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/stm/stm_bsw.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
     # Local implementations for EcuReset handlers (located in 0x11)
