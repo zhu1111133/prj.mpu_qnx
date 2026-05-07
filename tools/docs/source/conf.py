@@ -133,6 +133,8 @@ include_patterns = [
     "system/security/doc/**",
     "system/diag_app/doc/**",
     "system/qnx_bsp/doc/**",
+    "system/diag_app/ppj_fvg4_app/stm/doc/**",
+    "system/diag_app/ppj_fvg4_app/stm/test/test_cases/**",
     "arch/doc/**",
     "tools/sw_int_test/**",
 ]
