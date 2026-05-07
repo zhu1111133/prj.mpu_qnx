@@ -20,7 +20,7 @@ namespace ara {
 namespace diag {
 namespace swc1 {
 
-SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
+SecurityAccessAppl::SecurityAccessAppl( const ara::core::String& context )
    : SecurityAccess{ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1")},
      m_OEMSeed{},
      m_OEMKey{},
@@ -30,9 +30,11 @@ SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
 
 SecurityAccessAppl::~SecurityAccessAppl() = default;
 
+// PRQA S 2008 ++ # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
                                                                               const ara::diag::MetaInfo&          meta_info,
                                                                               ara::diag::CancellationHandler      cancellation_handler )
+// PRQA S 2008 --
 {
    std::ignore = security_access_data_record;
    std::ignore = meta_info;
@@ -66,10 +68,12 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    return promise.get_future();
 }
 
-// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
+
+// PRQA S 2008 ++ # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::core::Span<const std::uint8_t> key,
                                                                         const ara::diag::MetaInfo&          meta_info,
                                                                         ara::diag::CancellationHandler      cancellation_handler )
+// PRQA S 2008 --
 {
    std::ignore = meta_info;
    std::ignore = cancellation_handler;
