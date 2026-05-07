@@ -314,6 +314,7 @@ fi
 [uid=0 gid=0 perms=644] /etc/pf.os=../../../install/etc/pf.os
 [uid=0 gid=0 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
 [uid=0 gid=0 perms=644] /etc/pf_bosch.conf=../../../install/etc/pf_bosch.conf
+[uid=0 gid=0 perms=644] /etc/pf_plant.conf=../../../install/etc/pf_plant.conf
 [uid=0 gid=0 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
 [uid=0 gid=0 perms=755] /usr/bin/safety_check.sh=../../../install/aarch64le/bin/safety_check.sh
 ################################################################################################
