@@ -87,7 +87,8 @@ message("${Green}-- STM IPC Proxy Generation -- ")
 
 set(STM_ARXML_LIST
     # Executable/process/component definitions needed for IPC instance resolution
-    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/Exe_Diag_App_ExecutionManifest.arxml
+    # ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/Exe_Diag_App_ExecutionManifest.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/ExecutionManifest_sec/Exe_Diag_App_ExecutionManifest.arxml
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp_SwComponentTypes_CompositionSwComponentType.arxml
     
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/STM/stm-aap-state-manager-required-port-sms-prj.arxml
