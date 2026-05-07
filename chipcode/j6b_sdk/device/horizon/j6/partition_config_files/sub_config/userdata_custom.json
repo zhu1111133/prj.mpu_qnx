@@ -1,5 +1,5 @@
 {
-	"reserved_common": {
+	"userdata_custom_common": {
 		"components":[],
 		"fs_type": "ext4",
 		"medium": "emmc",

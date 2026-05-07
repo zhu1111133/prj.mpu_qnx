@@ -86,8 +86,14 @@ add_custom_target(generate_sources ALL
 message("${Green}-- STM IPC Proxy Generation -- ")
 
 set(STM_ARXML_LIST
+    # Executable/process/component definitions needed for IPC instance resolution
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/Exe_Diag_App_ExecutionManifest.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp_SwComponentTypes_CompositionSwComponentType.arxml
+    
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/STM/stm-aap-state-manager-required-port-sms-prj.arxml
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/STM/stm-aap-state-manager-provided-port-triggerout_statemachine-prj.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/STM/explicit_ipc/Controller_Proxy_IPC_Instance.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/STM/explicit_ipc/TriggerOutController_Proxy_IPC_Instance.arxml
 
     ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-required-port-sms.arxml
     ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-triggerout_statemachine.arxml
@@ -191,6 +197,7 @@ add_executable(${PROJECT_NAME}
     diag_app_read.cpp
     diag_app_mcu_generic_receiver.cpp
     diag_app_mcu_service_handlers.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/stm/stm_bsw.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
     # Local implementations for EcuReset handlers (located in 0x11)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_hard_reset.cpp
@@ -222,6 +229,7 @@ target_include_directories(${PROJECT_NAME}
    
     PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
+	${CMAKE_CURRENT_SOURCE_DIR}/stm
 	${CMAKE_CURRENT_SOURCE_DIR}/0x11
     ${CMAKE_CURRENT_SOURCE_DIR}/0x27
     ${CMAKE_CURRENT_SOURCE_DIR}/0x19

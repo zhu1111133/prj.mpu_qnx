@@ -125,6 +125,7 @@ allow_attach devb_ufs_t {
     /map
     /ota
     /userdata
+        /userdata_custom
     /backhaul
 };
 allow devb_ufs_t self:ability {
@@ -1759,6 +1760,7 @@ allow_attach devb_sdmmc_hobotj6x_t {
     /calib
     /reserved
     /userdata
+	/userdata_custom
 	/dev/qtd-system
     /dataset
     /dev/qtd-/opt

@@ -7,8 +7,12 @@
 #include <array>
 #include <utility>
 #include <iostream>
+#include <string>
+#include <limits>
+
 #include "diag_app_read.h"
 #include "diag_app_ipc.h"
+#include "stm_bsw.h"
 #include "diag_app_hard_reset.h"
 #include "diag_app_soft_reset.h"
 #include "diag_app_secure_access.h"
@@ -43,6 +47,7 @@ constexpr std::uint8_t kProgrammingSession{0x02U};
 std::atomic_bool g_enteredProgrammingSession{false};
 std::atomic_uint8_t g_lastSession{0U};
 std::atomic<bool> checkEnabled{false};
+std::atomic<bool> g_stopMainWorker{false};
 } // anonymous namespace
 // PRQA S 2000, 2642, 2012 ++
 
@@ -244,6 +249,9 @@ constexpr std::uint32_t kSmp4KbLen{1024U * 4U};
 constexpr std::uint32_t kSmpSleep1s{1U};
 constexpr const char* kSmpCfgFile{"/opt/app/diag_app/etc/EvM_ipcfhal_config.json"};
 constexpr std::int32_t kResTimeoutVal{1800};
+// Diagnostic IPC channel config keys (existing channels 2/3)
+constexpr const char* kIpcDiagRxCfgName{"cpu2mcu_ins4ch2"};
+constexpr const char* kIpcDiagTxCfgName{"cpu2mcu_ins4ch3"};
 
 struct service_context_t {
     uint32_t package_size; /* Max package size*/
@@ -262,7 +270,6 @@ void InitServiceContext()
         g_ctx.package_size = kSmp4KbLen;
         g_ctx.ipcfhal_config = kSmpCfgFile;
     }
-
 } // unnamed namespace
 
 #define MODULE_NAME         "Exe_Diag_App"
@@ -379,6 +386,7 @@ namespace Executable
         static_cast<void>(signal);
         std::cout << "[INFO] Received signal, shutting down..." << std::endl;
         Executable::stopMain = true;
+        g_stopMainWorker = true;
     }
 } // namespace Executable
 
@@ -495,7 +503,7 @@ bool initialize_ipc()
     // --- Initialize RX channel ---
     if (!flag_initialized)
     {
-        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch2", &ipcf_generic_ch, json_path);
+        ret = hb_ipcfhal_getchan_byjson(kIpcDiagRxCfgName, &ipcf_generic_ch, json_path);
         if (ret < 0)
         {
             std::cerr << "[ERROR] RX channel getchan failed!" << std::endl;
@@ -528,7 +536,7 @@ bool initialize_ipc()
     // --- Initialize TX channel ---
     if (!flag_initialized_tx && is_ok) // Only proceed if everything is still ok.
     {
-        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch3", &ipcf_generic_ch_tx, json_path);
+        ret = hb_ipcfhal_getchan_byjson(kIpcDiagTxCfgName, &ipcf_generic_ch_tx, json_path);
         if (ret < 0)
         {
             std::cerr << "[ERROR] TX channel getchan failed!" << std::endl;
@@ -567,6 +575,9 @@ bool initialize_ipc()
     return is_ok; 
 }
 
+} // namespace diagapp
+
+namespace diagapp {
 
 // Implementation of the general request/response function
 IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std::vector<std::uint8_t>& response_msg) {
@@ -647,7 +658,20 @@ static void cleanup_ipc()
     {
         hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
     }
+    // STM BSW: Release Controller HR IPC channels (ch6 RX, ch7 TX) on application exit.
+    stm::deinitialize_stm_ipc();
 }
+
+namespace
+{
+void InitializeStmStateManagers()
+{
+    SMManager::Instance().Initialize(); // PRQA S 4038
+    // STM BSW: Initialize SM_CORE Controller SMS/TriggerOut proxies for the
+    // S_Startup -> S_ShutdownVrte request-state path (Controller SM).
+    stm::InitializeStmController();
+}
+} // anonymous namespace
 
 int main(int argc, char **argv)
 {
@@ -676,6 +700,15 @@ int main(int argc, char **argv)
         return EXIT_FAILURE; // Exit immediately.
     }
 
+    // STM BSW: Open dedicated Controller HR IPC channels:
+    //   ch6 (MCU -> MPU): receive sleep/shutdown request messages from MCU.
+    //   ch7 (MPU -> MCU): send running notification and sleep ACK to MCU.
+    if (stm::initialize_stm_ipc() != stm::IpcResult::Ok)
+    {
+        std::cerr << "[ERROR] STM IPC initialization failed. Application exits." << std::endl;
+        return EXIT_FAILURE;
+    }
+
     // m2cpp-5226 # Use of std::signal is intentional for graceful shutdown
     // qacpp-0228 # Language linkage difference is accepted for POSIX signal handler
     // qacpp-4697 # Handler is noexcept; exception will not be thrown
@@ -692,8 +725,11 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-    // Add for STM state request
-    SMManager::Instance().Initialize(); // PRQA S 4038
+    // STM BSW: Initialize OTA SM instance (pre-existing) and Controller SM instance.
+    InitializeStmStateManagers();
+    // STM BSW: Register state-change callback on Controller SMS proxy; on first stable entry
+    // into S_Startup, sends stm_apuSoc0OnRunning_e (value 2) to MCU over ch7.
+    stm::RegisterStmControllerStartupNotifier();
     
     if (!SMManager::Instance().IsReady()) {
     } else {
@@ -712,8 +748,13 @@ int main(int argc, char **argv)
     }
 
     RegisterSessionChangeNotifiers();
+
+    // STM BSW: Spawn dedicated HR IPC worker thread that polls ch6 for MCU sleep/shutdown
+    // requests; on stm_apuSoc0ShutdownOngoing_e (value 7), sends ACK over ch7 then triggers
+    // SM_CORE Controller -> S_ShutdownVrte. Thread exits when stopMain flag is set.
+    std::thread hr_ipc_worker = stm::StartStmHrIpcWorker(g_stopMainWorker);
     const bool otaUpdateRequested = IsOtaUpdateRequested();
-    if(otaUpdateRequested == true)
+    if (otaUpdateRequested == true)
     {
         EnableOTA();
         RewriteOtaFile();
@@ -725,6 +766,11 @@ int main(int argc, char **argv)
     }
 
     std::cout << "[INFO] Application shutting down" << std::endl;
+
+    if (hr_ipc_worker.joinable())
+    {
+        hr_ipc_worker.join();
+    }
 
     // Call cleanup function 
     cleanup_ipc();
