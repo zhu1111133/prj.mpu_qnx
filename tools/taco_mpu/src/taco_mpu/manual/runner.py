@@ -30,7 +30,7 @@ class ManualRunnerABC(taco.das.DASRunnerABC):
 
         # Kafka parameters
         self.namespace = "urn:mpc4-mpu-qnx:"
-        self.kafka_topic = "service.elefanto.prod-write-triples"
+        self.kafka_topic = "service.elefanto.prod-write-triples.mpc4-hw-bsw"
         self.splunk = ""
 
     def _common_setup(self) -> None:
