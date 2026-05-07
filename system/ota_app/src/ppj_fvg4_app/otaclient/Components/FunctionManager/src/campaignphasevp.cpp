@@ -22,6 +22,7 @@
 #include "campaignphasevp.hpp"
 #include "logcontextcapturer.hpp"
 #include "message_fun.hpp"
+#include "message_ucmm.hpp"
 #include <unistd.h>
 
 /* PRQA S 2442,5003 EOF */
@@ -200,6 +201,26 @@ PhaseId CampaignPhaseVp::transferVehiclePackageDataRes(const Message& msg)
         return changeSts(stsId);
     }
     // coco end
+}
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+PhaseId CampaignPhaseVp::updateFinish(Message& msg)
+{
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
+    if (nullptr == rmsg) {
+        return failAndIdle("CampaignPhaseVp::updateFinish");
+    }
+
+    // UcmmUpdateFinish is not expected in VP under nominal ordering. If it arrives here,
+    // force a deterministic cancel path so the state machine never waits indefinitely.
+    Log_Warn(m_paraRef.log) << "unexpected UcmmUpdateFinish in VP, result=" << std::boolalpha << rmsg->getResult();
+    constexpr StsId stsId = StsId::kCancelling;
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager,
+                      std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed,
+                                                            "unexpected update finish during vehicle package transfer",
+                                                            ErrorCode::TransferFailed));
+    return changeSts(stsId);
 }
 
 }  // namespace otaclient

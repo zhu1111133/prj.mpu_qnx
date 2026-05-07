@@ -84,7 +84,7 @@ TEST_F(CampaignPhaseBaseTest, GetCampaignHistoryRes_Success_ValidCast_ErrorCodeO
 TEST_F(CampaignPhaseBaseTest, GetCampaignHistoryRes_Success_NullCast_ReturnsPhaseId) {
     Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetCampaignHistory));
     PhaseId result = phase->getCampaignHistoryRes(msg);
-    EXPECT_EQ(result, PhaseId::kCheck);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 TEST_F(CampaignPhaseBaseTest, GetCampaignHistoryRes_Success_ErrorCodeNotOk_SetsErrorAndNotifies) {

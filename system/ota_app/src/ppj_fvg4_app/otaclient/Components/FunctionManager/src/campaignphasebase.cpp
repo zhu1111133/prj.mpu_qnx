@@ -105,8 +105,7 @@ PhaseId CampaignPhaseBase::getCampaignHistoryRes(Message& msg) const
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const FuncGetCampaignHistoryRes* const resMsg = dynamic_cast<FuncGetCampaignHistoryRes*>(&msg);
         if (nullptr == resMsg) {
-            Log_Error(m_paraRef.log) << "not FuncGetCampaignHistoryRes message";
-            return getPhaseId();
+            return failAndIdle("CampaignPhaseBase::getCampaignHistoryRes");
         }
         ErrorCode errorCode = resMsg->calculateFailureError();
         Log_Info(m_paraRef.log) << "getCampaignHistoryRes: " << errorCode;
@@ -130,6 +129,32 @@ void CampaignPhaseBase::cleanCampaignFlags() const
     OtaPersistence::setStartRevertFlag(m_paraRef.persistence, false);
     OtaPersistence::setStartActivateFlag(m_paraRef.persistence, false);
     OtaPersistence::setActivatingFlag(m_paraRef.persistence, false);
+    OtaPersistence::setSystemMode(m_paraRef.persistence, 1);
+}
+
+bool CampaignPhaseBase::tryRequestHistory(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const
+{
+    bool waitingForHistory = false;
+    Log_Info(m_paraRef.log) << "tryRequestHistory: result=" << result << " needHistory=" << needGetErrorCode;
+    if (!result && needGetErrorCode) {
+        // Ask UcmmRequester for the last campaign error code persisted by UCM/UCMM.
+        m_event.sendEvent(seqId, EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
+        waitingForHistory = true;
+    }
+    cleanCampaignFlags();
+    return waitingForHistory;
+}
+
+PhaseId CampaignPhaseBase::failAndIdle(const char* context) const
+{
+    // A dynamic_cast on a response message failed. This means an unexpected message type
+    // reached this handler - an internal contract violation. Log it, clean persistent flags
+    // so subsequent boots do not re-enter a broken campaign, and return to Idle.
+    Log_Error(m_paraRef.log) << context << ": unexpected message type, aborting campaign";
+    m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::WrongMessageType);
+    cleanCampaignFlags();
+    notifyProgress();
+    return PhaseId::kIdle;
 }
 
 }  // namespace otaclient

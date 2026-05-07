@@ -392,7 +392,6 @@ void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
 
         const UInt8 otasystemmode = OtaPersistence::getSystemMode(m_paraRef.persistence, 0);
         Log_Info(m_paraRef.log) << "Get system mode: " << otasystemmode;
-        std::this_thread::sleep_for(std::chrono::seconds(3));
         if (otasystemmode == 0) {
             Log_Info(m_paraRef.log) << "All Ecus in update mode";
             stmEnterUpdateModeReq(StmSystemMode::kUpdate);

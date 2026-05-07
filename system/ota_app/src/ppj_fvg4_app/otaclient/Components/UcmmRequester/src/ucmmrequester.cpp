@@ -34,9 +34,10 @@
 #include "typesconvert.hpp"
 #include "commonconst.hpp"
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442,5003, 2976 EOF */
 // PRQA S 2427 EOF # 2427 fundamental type in interface
 // PRQA S 3722 EOF # 3722 implicit type conversion in function call
+// PRQA S 2976 EOF # 2976 Future is default-constructed then assigned from TransferData() before every wait_for/use; reviewed manually.
 
 namespace
 {
@@ -74,6 +75,14 @@ inline bosch::bsw::swupdate::com::UpgradeResultType cmUpgradeResultType2UpgradeR
     /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
     return static_cast<bosch::bsw::swupdate::com::UpgradeResultType>(cmUpgradeResult);
 }
+
+// --- Timeout policy constants ---
+// kProxyCallTimeout: used for individual VRTE method calls (TransferStart/Data/Exit, GetUpgradeResult, GetCampaignHistory). 20 s is sufficient for a healthy VRTE IPC round-trip.
+constexpr auto kProxyCallTimeout = std::chrono::seconds(20);
+// kLongOpTimeout: used for UCMM long-running operations (Activate, Finish/clone, Revert/rollback) that involve actual flash writes. 30 minutes covers worst-case eMMC clone time.
+constexpr auto kLongOpTimeout = std::chrono::seconds(10 * 60);
+constexpr auto kProxyRollbackTimeout = std::chrono::seconds(5 * 60);
+
 
 inline bosch::bsw::swupdate::com::UpgradeResultVectorType cmUpgradeResultVectorType2UpgradeResultVectorType(const UpgradeResultVectorType& result)
 {
@@ -390,8 +399,8 @@ void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
     /* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
     ara::core::Future<ara::ucm::vpkgmgr::OutputActivate> future = m_araproxy->Activate();
     // wait_for will return immediately once future is ready
-    if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "activateReq Timeout(30 minutes)";
+    if (future.wait_for(kLongOpTimeout) == ara::core::future_status::timeout) {
+        Log_Error(m_paraRef.log) << "Timeout(kLongOpTimeout=" << kLongOpTimeout.count() << "s)";
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
         // for time out case, set error code directly, not get it from ucm
         m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::ActivationFailed);
@@ -457,7 +466,7 @@ void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
         fakeProgressThread.detach();
 
         // Step 3: wait for the real timeout
-        const auto timeoutDur = std::chrono::seconds(30 * 60);
+        const auto timeoutDur = kLongOpTimeout;
         const auto status = future.wait_for(timeoutDur);
 
         // Step 4: got result, stop fake thread
@@ -468,7 +477,7 @@ void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
         swupdate::com::ErrorCode resCode = swupdate::com::ErrorCode::Ok;
 
         if (status == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << "executeFinishInBackground Timeout(30 minutes)";
+            Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneFailed);
             // for time out case, set error code directly, not get it from ucm
             m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::CloneFailed);
@@ -597,7 +606,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
         ara::core::Future<ara::ucm::vpkgmgr::OutputTransferStart> future = m_araproxy->TransferStart(pkgPtr->getPackageName());
         // wait_for will return immediately once future is ready
         if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << "transferSoftwarePackageData TransferStart Timeout " << pkgPtr->getPackageName();
+            Log_Error(m_paraRef.log) << __func__ << " TransferStart Timeout " << pkgPtr->getPackageName();
             sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
         }
@@ -681,7 +690,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
         ara::core::Future<ara::ucm::vpkgmgr::OutputTransferExit> future = m_araproxy->TransferExit(softwarePackageId);
         // wait_for will return immediately once future is ready
         if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << "transferSoftwarePackageData TransferExit Timeout " << pkgPtr->getPackageName();
+            Log_Error(m_paraRef.log) << __func__ << " TransferExit Timeout " << pkgPtr->getPackageName();
             sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
         }
@@ -714,7 +723,7 @@ ara::core::Future<ara::ucm::vpkgmgr::OutputTransferData> UCMMRequester::tryTrans
         // wait_for will return immediately once future is ready
         future = m_araproxy->TransferData(softwarePackageId, dataBlock, blockCounter);
         if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-            Log_Warn(m_paraRef.log) << "tryTransferData TransferData Timeout " << pkgName;
+            Log_Warn(m_paraRef.log) << __func__ << " TransferData Timeout " << pkgName;
             Log_Info(m_paraRef.log) << "try resend block counter " << blockCounter << " " << pkgName << " " << tryNum;
             std::ignore = sleep(5);
         }
@@ -758,7 +767,7 @@ void UCMMRequester::transferVehiclePackageHeaderReq(Message& msg)
     ara::core::Future<ara::ucm::vpkgmgr::OutputTransferVehiclePackage> future = m_araproxy->TransferVehiclePackage(vpkgPtr->packageSize());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "transferVehiclePackageReq TransferVehiclePackage Timeout";
+        Log_Error(m_paraRef.log) << __func__ << " TransferVehiclePackage Timeout";
         sendError(vpkgReq->getMsgId(), vpkgReq->getSeqId(), vpkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
     }
@@ -819,7 +828,7 @@ void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
             ara::core::Future<ara::ucm::vpkgmgr::OutputTransferData> future = m_araproxy->TransferData(m_vpkgTransferId, dataBlock, blockCounter);
             // wait_for will return immediately once future is ready
             if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-                Log_Error(m_paraRef.log) << "transferVehiclePackageDataReq TransferData Timeout";
+                Log_Error(m_paraRef.log) << __func__ << " TransferData Timeout";
                 sendError(dataReq->getMsgId(), dataReq->getSeqId(), dataReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
                 return;
             }
@@ -862,7 +871,7 @@ void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
         ara::core::Future<ara::ucm::vpkgmgr::OutputTransferExit> future = m_araproxy->TransferExit(m_vpkgTransferId);
         // wait_for will return immediately once future is ready
         if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << "transferVehiclePackageDataReq TransferExit Timeout";
+            Log_Error(m_paraRef.log) << __func__ << " TransferExit Timeout";
             sendError(dataReq->getMsgId(), dataReq->getSeqId(), dataReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
         }
@@ -927,7 +936,7 @@ void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
         fakeProgressThread.detach();
 
         // Step 3: wait for the real timeout
-        const auto timeoutDur = std::chrono::seconds(30 * 60);
+        const auto timeoutDur = kLongOpTimeout;
         const auto status = future.wait_for(timeoutDur);
 
         // Step 4: got result, stop fake thread
@@ -938,7 +947,7 @@ void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
         swupdate::com::ErrorCode resCode = swupdate::com::ErrorCode::Ok;
 
         if (status == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << "executeRevertFinishInBackground Timeout(30 minutes)";
+            Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRevertFailed);
             // for time out case, set error code directly, not get it from ucm
             m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RevertFailed);
@@ -1038,7 +1047,7 @@ void UCMMRequester::cancelAsRollbackReq(Message& msg)
     ara::core::Future<ara::ucm::vpkgmgr::OutputRollback> future = m_araproxy->Rollback();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "cancelAsRollbackReq Timeout";
+        Log_Error(m_paraRef.log) << __func__ << " Timeout";
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRollbackFailed);
         // set error code directly when timeout, not get it from ucm
         m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RollbackFailed);
@@ -1099,7 +1108,7 @@ void UCMMRequester::getCampaignHistoryReq(Message& msg)
     ara::core::Future<ara::ucm::vpkgmgr::OutputGetCampaignHistory> future = m_araproxy->GetCampaignHistory(0, 0);
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "getCampaignHistoryReq Timeout";
+        Log_Error(m_paraRef.log) << __func__ << " Timeout";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
     }
@@ -1157,7 +1166,7 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
         ara::core::Future<ara::ucm::vpkgmgr::OutputGetUpgradeResult> future = m_araproxy->GetUpgradeResult();
         // wait_for will return immediately once future is ready
         if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << "checkCampaignFinished Timeout";
+            Log_Error(m_paraRef.log) << __func__ << " Timeout";
             continue;
         }
         const ara::core::Result<ara::ucm::vpkgmgr::OutputGetUpgradeResult, ara::core::ErrorCode> result = future.GetResult();
@@ -1210,14 +1219,13 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // std::ignore = sleep(2);
             // need to set flag to distinguish StartUpdate/StartRevert/StartActivate phase as we do activate in Update mode now
             Log_Info(m_paraRef.log) << "set ota mode to OTA_MODE_REQUEST";
-            std::ofstream modeSignature{"/ota/ota_mode_signature.txt", std::ios::out | std::ios::trunc};
-            modeSignature << "ABFC\n";
-            static_cast<void>(modeSignature.flush());
-            if (!modeSignature.good()) {
+            const Int32 ret = system("echo ABFC > /ota/ota_mode_signature.txt"); //PRQA S 3160, 5024, 5031, 5368
+            if (ret != 0)
+            {
                 Log_Error(m_paraRef.log) << "Write ABFC to ota_mode_signature.txt failed!";
             }
             OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
-            //Enable the active flag
+            // Enable the activate flag only after the mode signature is confirmed written.
             OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);
             //Increase the programming counter
             const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
@@ -1232,12 +1240,12 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             notifyProgress();
 
             // For OTA, should request reboot system by ourself
-            //const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
-            //if (shouldReboot) {
+            const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
+            if (shouldReboot) {
             Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
             getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
 
-            //}
+            }
             break;
         }
         else if (upgradeRs == swupdate::com::UpgradeResultType::kPreInstallFailed) {

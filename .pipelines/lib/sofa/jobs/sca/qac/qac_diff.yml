@@ -68,6 +68,7 @@ steps:
     source /opt/python/sofa-cli/bin/activate
     # Replace placeholder for .conan2 folder for whitelisting
     sed -i "s|AGENT_HOME_DIR|$HOME|g" $(Build.Repository.LocalPath)/.std_tools_config/sca/qac/qac_config_common.json
+    sed -i "s|AGENT_CONAN2_DIR|$(dirname ${CONAN_HOME:-$HOME/.conan2})|g" $(Build.Repository.LocalPath)/.std_tools_config/sca/qac/qac_config_common.json
     if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
         TARGET_BRANCH=develop
     else
