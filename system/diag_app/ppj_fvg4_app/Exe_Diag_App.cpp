@@ -373,6 +373,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 namespace {
 void waitForServiceAndTrigger(uint16_t clientAddress);
 void EnsureProgrammingSessionDuringOta();
+
 }
 
 namespace Executable
