@@ -1,0 +1,40 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "rpmsg",
+    srcs = [
+        "src/rpmsg_lib.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    defines = [
+        "RPMSG_QNX",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Wall",
+        "-g",
+    ],
+    implementation_deps = [
+        "liblog",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "rpmsg_headers",
+    actual = ":rpmsg",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "librpmsg_headers",
+    actual = ":rpmsg",
+    visibility = ["//visibility:public"],
+)

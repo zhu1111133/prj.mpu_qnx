@@ -1,0 +1,57 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hbmem",
+    srcs = [
+        "src/hb_mem_adapter.c",
+        "src/hb_mem_allocator.c",
+        "src/hb_mem_allocator_qnx.c",
+        "src/hb_mem_manager.c",
+        "src/hb_mem_pool.c",
+        "src/hb_mem_queue.c",
+        "src/hb_mem_share.c",
+        "src/hb_mem_share_pool.c",
+        "src/mem_allocator/qnx/mem_allocator_qnx.c",
+        "src/mem_pool/mem_pool_allocator.c",
+        "src/mem_pool/mem_share_pool_allocator.c",
+        "src/mem_queue/mem_data_queue.c",
+        "src/utils/mem_err.c",
+        "src/utils/mem_log.c",
+        "src/utils/mem_pool_tree.c",
+        "src/utils/mem_rb_tree.c",
+        "src/utils/mem_tree_node.c",
+    ] + glob(["src/**/*.h"], allow_empty = True),
+    hdrs = glob(["inc/**/*.h", "inc/**/*.hpp", "inc/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "inc",
+        "src",
+        "src/mem_allocator",
+        "src/mem_allocator/qnx",
+        "src/mem_pool",
+        "src/mem_queue",
+        "src/utils",
+    ],
+    defines = [
+        "ENABLE_QNX_SMMU",
+        "QNX710",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-O2",
+        "-Wall",
+        "-g",
+    ],
+    implementation_deps = [
+        "liblog",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libhbmem_headers",
+    actual = ":hbmem",
+    visibility = ["//visibility:public"],
+)

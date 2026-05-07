@@ -1,0 +1,37 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "lifecycle",
+    srcs = [
+        "src/hb_lifecycle.c",
+    ] + glob(["src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "include/",
+        "src",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/optee_client/public",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "optee_client_dev",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "lifecycle_headers",
+    actual = ":lifecycle",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "liblifecycle_headers",
+    actual = ":lifecycle",
+    visibility = ["//visibility:public"],
+)

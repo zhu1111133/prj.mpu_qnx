@@ -1,0 +1,124 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+cc_library(
+    name = "hb_powman",
+    srcs = [
+        "src/hb_powman/os/qnx/connect.c",
+    ] + glob(["src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src/hb_powman",
+        "src/hb_powman/bridge",
+        "src/hb_powman/bridge/aarch64",
+        "src/hb_powman/bridge/aarch64/le",
+        "src/hb_powman/lib",
+        "src/hb_powman/lib/aarch64",
+        "src/hb_powman/lib/aarch64/so.le",
+        "src/hb_powman/os/qnx",
+        "src/hb_powman/server",
+        "src/hb_powman/server/aarch64",
+        "src/hb_powman/server/aarch64/le",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/hardware/osal/qnx",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lsocket",
+        "-lepoll",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "hb_powman_bridge",
+    srcs = [
+        "src/hb_powman/os/qnx/connect.c",
+    ] + glob(["src/**/*.h", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src/hb_powman",
+        "src/hb_powman/bridge",
+        "src/hb_powman/bridge/aarch64",
+        "src/hb_powman/bridge/aarch64/le",
+        "src/hb_powman/lib",
+        "src/hb_powman/lib/aarch64",
+        "src/hb_powman/lib/aarch64/so.le",
+        "src/hb_powman/os/qnx",
+        "src/hb_powman/server",
+        "src/hb_powman/server/aarch64",
+        "src/hb_powman/server/aarch64/le",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/hardware/osal/qnx",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lsocket",
+        "-lepoll",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "hb_powman_server",
+    srcs = [
+        "src/hb_powman/os/qnx/connect.c",
+        "src/hb_powman/server/hb_powman_server.c",
+    ] + glob(["src/**/*.h", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src/hb_powman",
+        "src/hb_powman/bridge",
+        "src/hb_powman/bridge/aarch64",
+        "src/hb_powman/bridge/aarch64/le",
+        "src/hb_powman/lib",
+        "src/hb_powman/lib/aarch64",
+        "src/hb_powman/lib/aarch64/so.le",
+        "src/hb_powman/os/qnx",
+        "src/hb_powman/server",
+        "src/hb_powman/server/aarch64",
+        "src/hb_powman/server/aarch64/le",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/hardware/osal/qnx",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lsocket",
+        "-lepoll",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "hb_powman_headers",
+    actual = ":hb_powman",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "power-ctl_headers",
+    actual = ":hb_powman",
+    visibility = ["//visibility:public"],
+)

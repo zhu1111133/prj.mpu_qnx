@@ -1,0 +1,22 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "boardinfo",
+    srcs = [
+        "src/boardinfo.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "boardinfo_headers",
+    actual = ":boardinfo",
+    visibility = ["//visibility:public"],
+)

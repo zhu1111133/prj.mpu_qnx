@@ -1,0 +1,35 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "vdsp",
+    srcs = [
+        "src/hb_vdsp_mgr.c",
+    ] + glob(["src/**/*.h"], allow_empty = True),
+    hdrs = glob(["inc/**/*.h", "inc/**/*.hpp", "inc/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "inc",
+        "src",
+    ],
+    copts = [
+        "-Wall",
+    ],
+    implementation_deps = [
+        "liblog",
+        "libhbmem",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "vdsp_headers",
+    actual = ":vdsp",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libvdsp_headers",
+    actual = ":vdsp",
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,31 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "armce",
+    srcs = glob(["src/*.c", "src/**/*.h"], exclude = ["src/arm64_bti.S", "src/aes_modes_armv8a_ce_a64.S", "src/sha256_armv8a_ce_a64.S", "src/asm.S"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "include/",
+        "src",
+        "src/",
+    ],
+    copts = [
+        "-Wno-address",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "armce_headers",
+    actual = ":armce",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libarmce_headers",
+    actual = ":armce",
+    visibility = ["//visibility:public"],
+)

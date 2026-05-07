@@ -1,0 +1,20 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hrut_ddr",
+    srcs = [
+        "hrut_ddr.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "hrut_ddr_headers",
+    actual = ":hrut_ddr",
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,38 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hsm-prov",
+    srcs = [
+        "src/hb_hsm_prov.c",
+    ] + glob(["src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "include/",
+        "src",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/optee_client/public",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "liblog",
+        "optee_client_dev",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "hsm-prov_headers",
+    actual = ":hsm-prov",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libhsm-prov_headers",
+    actual = ":hsm-prov",
+    visibility = ["//visibility:public"],
+)

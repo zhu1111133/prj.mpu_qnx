@@ -1,0 +1,47 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hb_crypto",
+    srcs = [
+        "src/hb_crypto_ecies.c",
+        "src/hb_crypto_gmac.c",
+        "src/hb_trng.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    defines = [
+        "CONFIG_HB_SM9_NOT_SUPPORT",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/external/optee_client/public",
+        "-Ichipcode/j6b_sdk/hbre/secure_storage/include",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "optee_client_dev",
+        "liblog",
+        "secure_storage",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "hb_crypto_headers",
+    actual = ":hb_crypto",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libhb_crypto_headers",
+    actual = ":hb_crypto",
+    visibility = ["//visibility:public"],
+)

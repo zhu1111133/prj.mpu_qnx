@@ -1,0 +1,40 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hbipcfhal",
+    srcs = [
+        "src/hb_ipcf_hal.cpp",
+    ] + glob(["src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    defines = [
+        "IPC_QNX",
+    ],
+    copts = [
+        "-Wall",
+        "-Wno-deprecated-declarations",
+        "-g",
+    ],
+    implementation_deps = [
+        "liblog",
+        "libjsoncpp",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "hbipcfhal_headers",
+    actual = ":hbipcfhal",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libipcfhal_headers",
+    actual = ":hbipcfhal",
+    visibility = ["//visibility:public"],
+)
