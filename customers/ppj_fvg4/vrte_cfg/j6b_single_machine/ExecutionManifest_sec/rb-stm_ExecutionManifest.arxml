@@ -40,10 +40,6 @@
                         <SDGS>
                           <SDG GID="VRTE">
                             <SD GID="role">SM</SD>
-                            <SDG GID="dependencies">
-                              <SD GID="RUNNING">arapipcd</SD>                              
-                              <SD GID="RUNNING">rb_phmd</SD>
-                            </SDG>
                             <SD GID="uid">2005</SD>
                             <SD GID="gid">2005</SD>
                             <SD GID="sgid">500</SD>
@@ -87,6 +83,10 @@
                             <FUNCTION-GROUP-STATE-IREF>
                               <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
                               <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownVrte</TARGET-MODE-DECLARATION-REF>
                             </FUNCTION-GROUP-STATE-IREF>
                           </FUNCTION-GROUP-STATE-IREFS>
                           <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/FlexibleSafety/StartupConfigSets/rb_stm_StartupConfigSet_rb_stm_StartupConfig</STARTUP-CONFIG-REF>
