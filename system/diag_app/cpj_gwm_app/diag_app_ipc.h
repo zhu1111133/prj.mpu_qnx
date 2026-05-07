@@ -48,8 +48,16 @@
  //POSITIVE RESPONSE for Read DID
  constexpr uint8_t POS_RESP_READ_DID = 0x62;
 
+ //Service identifier for Write DID service (0x2E)
+ constexpr uint8_t SID_WRITE_DID = 0x2E;
+
+ //POSITIVE RESPONSE for Write DID
+ constexpr uint8_t POS_RESP_WRITE_DID = 0x6E;
+
  constexpr uint8_t NRC_CONDITIONS_NOT_CORRECT  = 0x22;
  constexpr uint8_t NRC_REQUEST_OUT_OF_RANGE = 0x31;
+ constexpr uint8_t NRC_PENDING = 0x78;
+ constexpr uint8_t NRC_PROGRAMMING_FAILED = 0x72;
  //POSITIVE RESPONSE for ECU Reset
  constexpr uint8_t POS_RESP_ECU_RESET = 0x51;
 
