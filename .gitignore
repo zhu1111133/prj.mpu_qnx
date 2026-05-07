@@ -26,3 +26,8 @@ local.keytab
 .github/agents
 .github/skills
 .github/instructions
+
+# bazel-related
+build_bazel/
+MODULE.bazel.lock
+tools/bazel/constants_data.bzl
