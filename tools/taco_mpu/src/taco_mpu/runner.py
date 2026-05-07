@@ -36,7 +36,7 @@ class RunnerABC(taco.das.DASRunnerABC):
 
         # Kafka parameters
         self.namespace = "urn:mpc4-mpu-qnx:"
-        self.kafka_topic = "service.elefanto.prod-write-triples"
+        self.kafka_topic = "service.elefanto.prod-write-triples.mpc4-hw-bsw"
         self.splunk = ""
         self.project = ""
 
