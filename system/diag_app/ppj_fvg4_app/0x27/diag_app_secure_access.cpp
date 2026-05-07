@@ -53,7 +53,7 @@ ara::core::Future<KeyCompareResultType> MakeCompareKeyGeneralProgrammingFailureF
 
 } // namespace
 
-SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
+SecurityAccessAppl::SecurityAccessAppl( const ara::core::String& context )
    : SecurityAccess{ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1")},
      m_OEMSeed{},
      m_OEMKey{},
