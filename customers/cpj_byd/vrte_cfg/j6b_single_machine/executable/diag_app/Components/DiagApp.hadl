@@ -30,6 +30,8 @@ package RB.DiagApp namespace DiagApp {
         provide PPortPrototype_CustomService_0x85 for DiagnosticGenericUdsInterface
         /*Port for check programming preconditions rid 0203*/
         provide PPortPrototype_Routine0203 for DiagnosticRoutineInterface
+		/*Port for Software install status check rid FF14*/
+		provide PP_SW_Install_Status_Check for DiagnosticRoutineInterface
     }
 }
 

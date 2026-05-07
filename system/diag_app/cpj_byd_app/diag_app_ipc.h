@@ -84,6 +84,7 @@ namespace diagapp {
  constexpr uint8_t ARRAY_INDEX_1 = 0x01U;
  constexpr uint8_t ARRAY_INDEX_2 = 0x02U;
  constexpr uint8_t ARRAY_INDEX_3 = 0x03U;
+ constexpr uint8_t ARRAY_INDEX_4 = 0x04U;
 
  //Security access service SID
  constexpr uint8_t SID_SECURITY_ACCESS = 0x27;

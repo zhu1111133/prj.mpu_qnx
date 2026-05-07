@@ -212,20 +212,6 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Warn(m_paraRef.log) << "Start() Software Install Progress Check end";
         break;
     }
-    case RID_SOFTWARE_INSTALL_STATUS_CHECK: {
-        // Response data of positive respone message
-        ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        Log_Info(m_paraRef.log) << "Start() Software Install Status Check"; 
-        
-        auto diagSoftwareInstallStatusCheckAck = m_providerPtr->diagSoftwareInstallStatusCheck().get(); /*PRQA S 0469 ++*/
-
-        Vector<UInt8> data{diagSoftwareInstallStatusCheckAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Software Install Status Check end";
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
-    }
     case RID_FILE_MD5_VALIDATION: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
