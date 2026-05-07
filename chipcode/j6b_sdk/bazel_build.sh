@@ -604,11 +604,11 @@ function build_preaction
 		fi
 
 		# write constants_data.bzl
-# 		echo "writing constants_data.bzl"
-#         cat > ""${ROOT_PATH}/tools/bazel/constants_data.bzl"" <<CONSTANTS_EOF
-# QNX_SDP_ROOT = "$QNX_TOOLCHAIN_PATH"
-# AARCH64_LINUX_TC_ROOT = "${HR_TOP_DIR}/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu"
-# CONSTANTS_EOF
+		echo "writing constants_data.bzl"
+        cat > ""${ROOT_PATH}/tools/bazel/constants_data.bzl"" <<CONSTANTS_EOF
+QNX_SDP_ROOT = "$QNX_TOOLCHAIN_PATH"
+AARCH64_LINUX_TC_ROOT = "${HR_TOP_DIR}/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu"
+CONSTANTS_EOF
 	fi
 }
 
@@ -640,14 +640,14 @@ function build_module
 function build_clean
 {
 	if [[ "$1" == "--help" ]]; then
-		echo "Usage: build.sh clean <module_name>"
+		echo "Usage: bazel_build.sh clean <module_name>"
 		echo "part_name=uboot, kernel, hbutils ... etc."
-		echo "(e.g.) clean kernel, run \"build.sh clean kernel\""
+		echo "(e.g.) clean kernel, run \"bazel_build.sh clean kernel\""
 		return
 	fi
     echo "==========Start clean $1 module==========="
 
-	paral_build.py clean "$1"
+	bazel clean
 
     finish_build
 }

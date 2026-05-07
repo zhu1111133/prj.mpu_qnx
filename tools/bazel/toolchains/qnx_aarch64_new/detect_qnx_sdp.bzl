@@ -4,7 +4,7 @@ def _detect_qnx_sdp_impl(repository_ctx):
     home = repository_ctx.os.environ.get("HOME", "")
 
     result = repository_ctx.execute(
-        ["bash", "-c", "for d in \"$HOME\"/.conan2/p/qnx_*/p/qos*; do [ -d \"$d/host/linux/x86_64/usr/bin\" ] && echo \"$d\" && exit 0; done; exit 1"],
+        ["bash", "-c", "for d in \"$HOME\"/.conan2/p/qnx_*/p; do [ -d \"$d/host/linux/x86_64/usr/bin\" ] && echo \"$d\" && exit 0; done; exit 1"],
         environment = {"HOME": home},
     )
 

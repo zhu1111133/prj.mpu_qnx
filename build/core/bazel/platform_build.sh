@@ -72,7 +72,7 @@ platform_build()
                 ret=$?
             fi
         else
-            build.sh clean $modulename
+            $HR_TOP_DIR/bazel_build.sh clean $modulename
             ret=$?
         fi
     elif [ "$action" = "build" ]; then

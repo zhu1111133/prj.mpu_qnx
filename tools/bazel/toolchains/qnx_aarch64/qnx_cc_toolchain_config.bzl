@@ -38,7 +38,6 @@ def _qnx_cc_toolchain_config_impl(ctx):
         tool_path(name = "objcopy", path = host_bin + "/ntoaarch64-objcopy"),
         tool_path(name = "objdump", path = host_bin + "/ntoaarch64-objdump"),
         tool_path(name = "strip",   path = host_bin + "/ntoaarch64-strip"),
-        tool_path(name = "dwp",     path = "/bin/false"),  # no dwp for QNX
     ]
 
     return create_cc_toolchain_config_info(

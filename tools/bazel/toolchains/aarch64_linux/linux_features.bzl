@@ -3,157 +3,119 @@
 # Compiler feature flags for the AArch64 Linux GNU toolchain
 # (aarch64-none-linux-gnu-gcc 12.2.1 from arm-gnu-toolchain-12.2.rel1).
 
-load("@bazel_tools//tools/cpp:cc_toolchain_config_lib.bzl",
-     "feature", "flag_group", "flag_set")
+load(
+    "@bazel_tools//tools/cpp:cc_toolchain_config_lib.bzl",
+    "feature",
+    "flag_group",
+    "flag_set",
+    "tool_path",
+)
+load("@bazel_tools//tools/build_defs/cc:action_names.bzl", "ACTION_NAMES")
 
-_COMPILE_ACTIONS = [
-    "preprocess-assemble",
-    "assemble",
-    "c-compile",
-    "cpp-compile",
-    "cpp-header-parsing",
-    "cpp-module-compile",
-    "linkstamp-compile",
+_ALL_COMPILE_ACTIONS = [
+    ACTION_NAMES.preprocess_assemble,
+    ACTION_NAMES.assemble,
+    ACTION_NAMES.c_compile,
+    ACTION_NAMES.cpp_compile,
+    ACTION_NAMES.cpp_header_parsing,
+    ACTION_NAMES.cpp_module_compile,
+    ACTION_NAMES.linkstamp_compile,
 ]
 
-# C++-only actions — used to apply -std=c++17 without affecting C targets.
 _CPP_COMPILE_ACTIONS = [
-    "cpp-compile",
-    "cpp-header-parsing",
-    "cpp-module-compile",
-    "linkstamp-compile",
+    ACTION_NAMES.cpp_compile,
+    ACTION_NAMES.cpp_header_parsing,
+    ACTION_NAMES.cpp_module_compile,
+    ACTION_NAMES.linkstamp_compile,
 ]
 
-_LINK_ACTIONS = [
-    "c++-link-executable",
-    "c++-link-dynamic-library",
-    "c++-link-nodeps-dynamic-library",
+_ALL_LINK_ACTIONS = [
+    ACTION_NAMES.cpp_link_executable,
+    ACTION_NAMES.cpp_link_dynamic_library,
+    ACTION_NAMES.cpp_link_nodeps_dynamic_library,
 ]
-
 
 def linux_compiler_features():
     """Return the feature list for the AArch64 Linux GNU toolchain.
 
-    Features whose names match legacy Bazel feature names ('dbg', 'opt',
-    'unfiltered_compile_flags', 'coverage') override the corresponding
+    Features whose names match legacy Bazel feature names override the corresponding
     legacy defaults injected by create_cc_toolchain_config_info.
     All remaining legacy features (dependency_file, include_paths, pic,
     supports_dynamic_linker, archiver_flags, etc.) are injected automatically.
 
+    
     Returns:
         List of feature() objects.
     """
-    return [
-        # ── Always-on: base compile / link hardening flags ────────────────────
-        # -fstack-protector: explicit because arm-gnu-toolchain was NOT compiled
-        # with --enable-default-ssp (unlike ntoaarch64-gcc which fires it by default).
-        feature(
-            name = "linux_default_flags",
-            enabled = True,
-            flag_sets = [
-                flag_set(
-                    actions = _COMPILE_ACTIONS,
-                    flag_groups = [
-                        flag_group(flags = [
-                            "-fstack-protector",
-                            "-Wall",
-                            "-fno-omit-frame-pointer",
-                            # Required by Bazel's include-scanning: prevents path
-                            # canonicalisation in .d files which breaks sandboxed
-                            # header tracking.
-                            "-fno-canonical-system-headers",
-                        ]),
-                    ],
-                ),
-                flag_set(
-                    actions = _LINK_ACTIONS,
-                    flag_groups = [
-                        flag_group(flags = [
-                            "-Wl,-z,relro",
-                            "-Wl,-z,now",
-                            "-pass-exit-codes",
-                        ]),
-                    ],
-                ),
-            ],
-        ),
 
-        # ── C++ standard: C++17 for all C++ compile actions ───────────────────
-        # Matches the standard used by VRTE and the Bosch adapter packages.
-        # Applied only to C++ actions to avoid invalid -std= on C targets.
-        feature(
-            name = "linux_cxx_standard",
-            enabled = True,
-            flag_sets = [
-                flag_set(
-                    actions = _CPP_COMPILE_ACTIONS,
-                    flag_groups = [flag_group(flags = ["-std=c++17"])],
-                ),
-            ],
-        ),
+    default_compile_flags = feature(
+        name = "default_compile_flags",
+        enabled = True,
+        flag_sets = [
+            flag_set(
+                actions = _ALL_COMPILE_ACTIONS,
+                flag_groups = [
+                    flag_group(flags = [
+                        "-fPIC",
+                        "-fstack-protector",
+                        "-Wall",
+                        "-fno-omit-frame-pointer",
+                        "-fno-canonical-system-headers",
+                    ]),
+                ],
+            ),
+        ],
+    )
 
-        # ── Build-mode flags — activated by --compilation_mode=dbg / opt ──────
-        feature(
-            name = "dbg",
-            flag_sets = [
-                flag_set(
-                    actions = _COMPILE_ACTIONS,
-                    flag_groups = [flag_group(flags = ["-g"])],
-                ),
-            ],
-        ),
-        feature(
-            name = "opt",
-            flag_sets = [
-                flag_set(
-                    actions = _COMPILE_ACTIONS,
-                    flag_groups = [
-                        flag_group(flags = [
-                            "-O2",
-                            "-g0",
-                            "-DNDEBUG",
-                            # Dead-code stripping: requires --gc-sections at link time.
-                            "-ffunction-sections",
-                            "-fdata-sections",
-                        ]),
-                    ],
-                ),
-            ],
-        ),
+    cxx_standard = feature(
+        name = "linux_cxx_standard",
+        enabled = True,
+        flag_sets = [
+            flag_set(
+                actions = _CPP_COMPILE_ACTIONS,
+                flag_groups = [flag_group(flags = ["-std=c++17"])],
+            ),
+        ],
+    )
 
-        # ── Unfiltered flags: applied after normal feature expansion ──────────
-        # Overrides the legacy 'unfiltered_compile_flags' feature.
-        # Redacts build-time macros to produce reproducible output.
-        feature(
-            name = "unfiltered_compile_flags",
-            enabled = True,
-            flag_sets = [
-                flag_set(
-                    actions = _COMPILE_ACTIONS,
-                    flag_groups = [
-                        flag_group(flags = [
-                            "-Wno-builtin-macro-redefined",
-                            "-D__DATE__=\"redacted\"",
-                            "-D__TIMESTAMP__=\"redacted\"",
-                            "-D__TIME__=\"redacted\"",
-                        ]),
-                    ],
-                ),
-            ],
-        ),
+    default_link_flags = feature(
+        name = "default_link_flags",
+        enabled = True,
+        flag_sets = [
+            flag_set(
+                actions = _ALL_LINK_ACTIONS,
+                flag_groups = [
+                    flag_group(flags = [
+                        "-Wl,-z,relro",
+                        "-Wl,-z,now",
+                        "-pass-exit-codes",
+                    ]),
+                ],
+            ),
+        ],
+    )
 
-        # ── Coverage: activated by --collect_code_coverage ────────────────────
-        feature(
-            name = "coverage",
-            flag_sets = [
-                flag_set(
-                    actions = _COMPILE_ACTIONS,
-                    flag_groups = [flag_group(flags = ["--coverage"])],
-                ),
-                flag_set(
-                    actions = _LINK_ACTIONS,
-                    flag_groups = [flag_group(flags = ["--coverage"])],
-                ),
-            ],
-        ),
+    shared_flag = feature(
+        name = "shared_flag",
+        flag_sets = [
+            flag_set(
+                actions = _ALL_LINK_ACTIONS,
+                flag_groups = [flag_group(flags = ["-shared"])],
+            ),
+        ],
+    )
+
+    supports_dynamic_linker = feature(
+        name = "supports_dynamic_linker",
+        enabled = True,
+    )
+
+    features = [
+        default_compile_flags,
+        cxx_standard,
+        default_link_flags,
+        shared_flag,
+        supports_dynamic_linker,
     ]
+
+    return features

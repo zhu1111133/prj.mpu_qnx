@@ -1,6 +1,6 @@
 #!/bin/bash
 if [[ -z "$QNX_HOST" ]]; then
-    for d in "$HOME"/.conan2/p/qnx_*/p/qos*; do
+    for d in "$HOME"/.conan2/p/qnx_*/p; do
         [[ -d "$d/host/linux/x86_64/usr/bin" ]] && { QNX_HOST="$d/host/linux/x86_64"; QNX_TARGET="$d/target/qnx"; break; }
     done
 fi

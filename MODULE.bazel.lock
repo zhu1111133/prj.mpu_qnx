@@ -205,7 +205,7 @@
     },
     "//tools/bazel/toolchains/qnx_aarch64_new:extensions.bzl%qnx_sdp_detect": {
       "general": {
-        "bzlTransitiveDigest": "PcgBTflrFpnoPC73r8RiB9KTaWcTvffzuuC0LD6rSGY=",
+        "bzlTransitiveDigest": "2vRzdhko5ajGXMUxkJg7QdMgab1nXYql0fJKut3X4tQ=",
         "usagesDigest": "WpL/kckUHw8M+o8CBLA8r8K6qP2zzMqDhAGTaC4Geec=",
         "recordedInputs": [],
         "generatedRepoSpecs": {

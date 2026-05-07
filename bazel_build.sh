@@ -223,9 +223,55 @@ if [ -z "${PLATFORM}" ]; then
   unset _config_file _defconfig_dir _qnx
 fi
 
-# Default Bazel target if not provided via -T
+
+# Bazel target mapping.
+# Extend support for new modules by adding one entry to each helper below.
+infer_module_type() {
+    local bazel_target="$1"
+
+    case "${bazel_target}" in
+        //chipcode/j6b_sdk/external*)
+            echo "external"
+            ;;
+        //chipcode/j6b_sdk/hbbin*)
+            echo "hbbin"
+            ;;
+        *)
+            echo "all"
+            ;;
+    esac
+}
+
+get_default_bazel_target() {
+    local module_type="$1"
+
+    case "${module_type}" in
+        all)
+            echo "//chipcode/j6b_sdk/..."
+            ;;
+        external)
+            echo "//chipcode/j6b_sdk/external:external_module"
+            ;;
+        hbbin)
+            echo "//chipcode/j6b_sdk/hbbin:hbbin_module"
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+}
+
+# Infer MODULE_TYPE from the explicit Bazel target.
+if [ -n "${BAZEL_TARGET}" ]; then
+    MODULE_TYPE="$(infer_module_type "${BAZEL_TARGET}")"
+fi
+
+# Only set the default target when -T was not explicitly provided.
 if [ -z "${BAZEL_TARGET}" ]; then
-  BAZEL_TARGET="//..."
+    if ! BAZEL_TARGET="$(get_default_bazel_target "${MODULE_TYPE}")"; then
+        echo "ERROR: Unknown module '${MODULE_TYPE}'. Supported: all | external | hbbin"
+        exit 1
+    fi
 fi
 
 # Set conan profile based on customer

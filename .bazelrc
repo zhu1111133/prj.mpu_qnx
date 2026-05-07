@@ -8,10 +8,10 @@ build --verbose_failures
 build --incompatible_enable_cc_toolchain_resolution
 
 # Cross-compile for AArch64 Linux
-build:linux_aarch64 --platforms=//tools/bazel/platforms:linux_aarch64_new
+build:linux_aarch64 --platforms=//tools/bazel/platforms:linux_aarch64
 
 # Cross-compile for AArch64 QNX 8.0 (ntoaarch64-gcc 12.2.0 via Conan)
-build:qnx_aarch64 --platforms=//tools/bazel/platforms:qnx_aarch64_new
+build:qnx_aarch64 --platforms=//tools/bazel/platforms:qnx_aarch64
 
 # Pass Conan-generated QNX environment variables into QNX actions only.
 build:qnx_aarch64 --action_env=QNX_HOST
