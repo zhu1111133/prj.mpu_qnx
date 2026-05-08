@@ -21,6 +21,9 @@
 /// @remarks
 
 #include <fstream>
+#include <algorithm>
+#include <array>
+#include <cstdlib>
 #include "jsonpersistence.hpp"
 #include "fileUtility.hpp"
 
@@ -35,6 +38,22 @@ namespace per
 namespace
 {
 String json_path{"/ota/ota_db.json"};
+
+Bool isCriticalPersistenceKey(const String& key)
+{
+    // Keys that participate directly in reboot/relaunch continuation decisions.
+    static const std::array<String, 7> kCriticalKeys = {
+        "StartUpdateFlagField",
+        "StartActivateFlagField",
+        "StartRevertFlagField",
+        "ActivatingFlagField",
+        "DoingCampaignFlagField",
+        "SystemMode",
+        "ReportFinalSucceedFlagField",
+    };
+
+    return std::find(kCriticalKeys.begin(), kCriticalKeys.end(), key) != kCriticalKeys.end();
+}
 }
 
 JsonPersistence::JsonPersistence(const String& name, JsonType type)
@@ -227,7 +246,7 @@ Bool JsonPersistence::GetValue(const String& key, Bool default_value)
     }
     // coco end
 }
-Bool JsonPersistence::saveConfigToFile() const
+Bool JsonPersistence::saveConfigToFile(const String& key) const
     {
         // coco begin validated: m_config is always initialized and json_path is always set after constructor
         if (!m_config || json_path.empty()) {
@@ -246,7 +265,29 @@ Bool JsonPersistence::saveConfigToFile() const
 
         // coco begin validated: UT config.open() fails on non-kFile json_path, normal save path unreachable
         m_config->save(config);
-        return !config.fail();
+        if (config.fail()) {
+            return false;
+        }
+
+        config.flush();
+        if (config.fail()) {
+            return false;
+        }
+
+        config.close();
+        if (config.fail()) {
+            return false;
+        }
+
+        if (isCriticalPersistenceKey(key)) {
+            const Int32 syncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
+            if (syncRet != 0) {
+                std::cout << "[Warn] JsonPersistence critical key sync failed: " << key << std::endl;
+                return false;
+            }
+        }
+
+        return true;
         // coco end
     }
 
@@ -256,7 +297,7 @@ Bool JsonPersistence::StoreValue(const String& key, const String& value)
         // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setString(key.c_str(), value.c_str());
-            return saveConfigToFile();
+            return saveConfigToFile(key);
         }
         else {
             return false;
@@ -276,7 +317,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt8 value)
         // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setUInt(key.c_str(), value);
-            return saveConfigToFile();
+            return saveConfigToFile(key);
         }
         else {
             return false;
@@ -296,7 +337,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt16 value)
         // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setUInt(key.c_str(), value);
-            return saveConfigToFile();
+            return saveConfigToFile(key);
         }
         else {
             return false;
@@ -316,7 +357,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt32 value)
         // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setUInt(key.c_str(), value);
-            return saveConfigToFile();
+            return saveConfigToFile(key);
         }
         else {
             return false;
@@ -336,7 +377,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt64 value)
         // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setUInt64(key.c_str(), value);
-            return saveConfigToFile();
+            return saveConfigToFile(key);
         }
         else {
             return false;
@@ -356,7 +397,7 @@ Bool JsonPersistence::StoreValue(const String& key, Bool value)
         // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setBool(key.c_str(), value);
-            return saveConfigToFile();
+            return saveConfigToFile(key);
         }
         else {
             return false;

@@ -228,6 +228,10 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
         const swupdate::com::UpgradeResultType currentUpgradeResult = m_paraRef.dataMgr->getUpgradeResult();
         const Bool awaitingNotify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
+        Bool doingCampaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
+        Bool startUpdateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
+        Bool startActivateFlag = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
+        Bool startRevertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);
         // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment. It is a configuration-dependent feature.
         const Bool finishState = (currentUpgradeResult == swupdate::com::UpgradeResultType::kCloneSucceed
                                   || currentUpgradeResult == swupdate::com::UpgradeResultType::kFinalSucceed
@@ -235,16 +239,20 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
                                   || currentUpgradeResult == swupdate::com::UpgradeResultType::kInstallSucceed);
         if (awaitingNotify && finishState) {
         // coco end
-            Log_Warn(m_paraRef.log) << "Start() Install rejected: previous campaign finished and awaiting reboot acknowledgement.";
-            promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
-            break;
+            // Minimal relaxation: if campaign markers are all cleared, treat this as stale notify state
+            // and allow a new DD03 instead of blocking forever when DA notify ack is unavailable.
+            if (!doingCampaign && !startUpdateFlag && !startActivateFlag && !startRevertFlag) {
+                Log_Warn(m_paraRef.log) << "Start() Install found stale NeedNotifyResult in finished state, clear and continue.";
+                OtaPersistence::setNeedNotifyResultFlag(m_paraRef.persistence, false);
+            }
+            else {
+                Log_Warn(m_paraRef.log) << "Start() Install rejected: previous campaign finished and awaiting reboot acknowledgement.";
+                promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
+                break;
+            }
         }
         // DD03 re-entrance check, if campaign is already running, give NRC 0x24
-        Bool doingCampaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
-        Bool startUpdateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
-        Bool startActivateFlag = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
-        Bool startRevertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);
-        
+
         if (doingCampaign || startUpdateFlag || startActivateFlag || startRevertFlag) {
             Log_Warn(m_paraRef.log) << "Start() Install rejected: previous campaign finished and awaiting reboot acknowledgement.";
             promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
