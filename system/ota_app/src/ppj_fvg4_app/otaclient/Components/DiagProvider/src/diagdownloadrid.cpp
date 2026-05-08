@@ -24,11 +24,13 @@
 
 #include <ara/diag/generic_uds_service.h>       /*PRQA S 1012 ++*/
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
+#include <filesystem>
 #include <memory>
 #include <ostream>
 #include "serviceconditiontypes.hpp"
 #include <algorithm> // for find_if
 #include "otaclient_cmdline.hpp"
+#include "fileUtility.hpp"
 
 // PRQA S 2442, 5003, 4117, 2427, 4018 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
@@ -62,6 +64,31 @@ inline ara::core::ErrorCode MakeNrcError(ara::diag::DiagUdsNrcErrc nrc)
         domain,
         0
     );
+}
+
+inline bool cleanupInstallWorkDirs(const bosch::bsw::swupdate::log::Logger::Ptr& log)
+{
+    const bosch::bsw::String ucmmDir = "/ota/bsw/ucmm";
+    const bosch::bsw::String ucmDir = "/ota/bsw/ucm";
+    bool cleanupOk = true;
+
+    for (const auto& dir : {ucmmDir, ucmDir}) {
+        if (!bosch::bsw::swupdate::utl::dirExists(dir)) {
+            continue;
+        }
+
+        std::error_code ec;
+        const auto removed = std::filesystem::remove_all(dir.c_str(), ec);
+        if (ec) {
+            cleanupOk = false;
+            Log_Warn(log) << "failed to clean install dir: " << dir << ", ec=" << ec.message();
+        }
+        else {
+            Log_Info(log) << "cleaned install dir: " << dir << ", removed=" << removed;
+        }
+    }
+
+    return cleanupOk;
 }
 }  // namespace
 
@@ -258,6 +285,13 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
             break;
         }
+
+        if (!cleanupInstallWorkDirs(m_paraRef.log)) {
+            Log_Warn(m_paraRef.log) << "Start() Install rejected: pre-install cleanup failed.";
+            promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
+            break;
+        }
+
         // coco begin validated: stub getSecureBootMode returns 0; secure boot install path and nested security-verify failure branch unreachable in UT.
         auto secureboot_result = ota_is_secureboot();
         if (secureboot_result.is_secureboot == false) {
