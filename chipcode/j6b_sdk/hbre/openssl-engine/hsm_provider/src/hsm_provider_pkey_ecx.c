@@ -405,11 +405,11 @@ static int get_algo_from_gpname(const char *gpname, uint32_t *algo, size_t *sigm
 {
     int ret;
 
-    if (strcmp(gpname, HSM_PROVIDER_EDDSA_ED25519) == 0) {
+    if (memcmp(gpname, HSM_PROVIDER_EDDSA_ED25519, strlen(HSM_PROVIDER_EDDSA_ED25519)) == 0) {
         *algo = TA_ALGO_ED25519;
         *sigmax = HSM_ED25519_MAX_SIGNATURE_LENGTH;
         ret = 1;
-    } else if (strcmp(gpname, HSM_PROVIDER_EDDSA_ED448) == 0) {
+    } else if (memcmp(gpname, HSM_PROVIDER_EDDSA_ED448, strlen(HSM_PROVIDER_EDDSA_ED448)) == 0) {
         *algo = TA_ALGO_ED448;
         *sigmax = HSM_ED448_MAX_SIGNATURE_LENGTH;
         ret = 1;

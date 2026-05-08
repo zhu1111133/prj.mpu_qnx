@@ -516,10 +516,10 @@ public:
 
     UInt64 getMaxNumberOfBlockLength(void)
     {
-        const UInt64 byte0 = maxNumberOfBlockLength[0];
-        const UInt64 byte1 = maxNumberOfBlockLength[1];
-        const UInt64 byte2 = maxNumberOfBlockLength[2];
-        const UInt64 byte3 = maxNumberOfBlockLength[3];
+        const UInt64 byte0 = gwm_get_maxNumberOfBlockLength[0];
+        const UInt64 byte1 = gwm_get_maxNumberOfBlockLength[1];
+        const UInt64 byte2 = gwm_get_maxNumberOfBlockLength[2];
+        const UInt64 byte3 = gwm_get_maxNumberOfBlockLength[3];
         return static_cast<UInt64>(byte0 << 24) + static_cast<UInt64>(byte1 << 16) + static_cast<UInt64>(byte2 << 8) + byte3 - 2;
     }
 
@@ -557,94 +557,78 @@ private:
 public:
 
     UInt8 lengthFormatIdentifier{0x40};                            // max number of block is 4Byte
-    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x06};  // max num current set to 64KB
+    Vector<UInt8> gwm_get_maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x06};
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x02};  // max num current set to 64KB
     ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
 class UDS_35_RequestingtouploadAck : public UDSMessage
 {
 public:
-    UDS_35_RequestingtouploadAck() = delete;
-
-    explicit UDS_35_RequestingtouploadAck(UInt8 lengthFormatId, UInt64 maxBlockLength)
-        : UDSMessage{0x75}  
-        , m_lengthFormatIdentifier(lengthFormatId)
-        , m_maxNumberOfBlockLength(maxBlockLength)
+    UDS_35_RequestingtouploadAck()
+        : UDSMessage{SID_REQ_UPLOAD_35_ACK}
     {
-        if (lengthFormatId > 0xF0 || lengthFormatId == 0) {
-            // throw std::invalid_argument("LengthFormatIdentifier must be 0x01~0xF0");
-        }
-        m_blockLengthBytes = static_cast<size_t>(lengthFormatId); // m = LengthFormatIdentifier
     }
 
     Vector<UInt8> serialzeMsg() override
     {
-        std::ignore = setValue(m_sid);
-        std::ignore = setValue(m_lengthFormatIdentifier);
-        Vector<UInt8> blockLengthBytes;
-        // Extract the high-order bytes of maxBlockLength using m bytes (MSB first)
-        for (size_t i = 0; i < m_blockLengthBytes; i++) {
-            const size_t shift = 8 * (m_blockLengthBytes - 1 - i);
-            const UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFFU);
-            blockLengthBytes.push_back(byteVal);
-        }
-        std::ignore = setValue(blockLengthBytes);
+        STUB;
+        setPayload();
         return Serialzers::serialzeMsg();
     }
 
     Vector<UInt8> getPayload() override
     {
-        std::ignore = setValue(m_sid);
-        std::ignore = setValue(m_lengthFormatIdentifier);
-        Vector<UInt8> blockLengthBytes;
-        for (size_t i = 0; i < m_blockLengthBytes; i++) {
-            const size_t shift = 8 * (m_blockLengthBytes - 1 - i);
-            const UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFFU);
-            blockLengthBytes.push_back(byteVal);
-        }
-        std::ignore = setValue(blockLengthBytes);
+        STUB;
+        setPayload();
         return UDSMessage::getPayload();
     }
 
-    bool parseMsg(const Vector<UInt8>& buffer) override
+    UInt64 getMaxNumberOfBlockLength(void)
     {
-        if (!Deserialzers::parseMsg(buffer)) {
-            setError(UDSError::UDSNG);
-            return false;
-        }
-        
-        if (!getValue(m_sid) || m_sid != 0x75) {
-            setError(UDSError::UDSNG);
-            return false;
-        }
-        
-        if (!getValue(m_lengthFormatIdentifier)) {
-            setError(UDSError::UDSNG);
-            return false;
-        }
-        m_blockLengthBytes = static_cast<size_t>(m_lengthFormatIdentifier);
-        
-        Vector<UInt8> blockLengthBytes;
-        if (!getValue(blockLengthBytes, m_blockLengthBytes)) {
-            setError(UDSError::UDSNG);
-            return false;
-        }
-        
-        m_maxNumberOfBlockLength = 0;
-        for (const UInt8 byteVal : blockLengthBytes) {
-            m_maxNumberOfBlockLength = (m_maxNumberOfBlockLength << 8) | byteVal;
-        }
-        return true;
+        const UInt64 byte0 = gwm_get_maxNumberOfBlockLength[0];
+        const UInt64 byte1 = gwm_get_maxNumberOfBlockLength[1];
+        const UInt64 byte2 = gwm_get_maxNumberOfBlockLength[2];
+        const UInt64 byte3 = gwm_get_maxNumberOfBlockLength[3];
+        return static_cast<UInt64>(byte0 << 24) + static_cast<UInt64>(byte1 << 16) + static_cast<UInt64>(byte2 << 8) + byte3 - 2;
     }
 
-    UInt8 getLengthFormatIdentifier() const { return m_lengthFormatIdentifier; }
-    UInt64 getMaxNumberOfBlockLength() const { return m_maxNumberOfBlockLength; }
+    void setUdsNrcError(ara::diag::DiagUdsNrcErrc errCode)
+    {
+        if (hasError()) {
+            m_udsNrcErrc = errCode;
+        }
+    }
+
+    /* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
+    /* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
+    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc& errCode) const
+    {
+        if (hasError()) {
+            errCode = m_udsNrcErrc;
+        }
+        return hasError();
+    }
+
+private:
+    /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
+    void setMaxNumberOfBlockLength(Vector<UInt8> data)
+    {
+        maxNumberOfBlockLength = std::move(data);
+    }
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    void setPayload()
+    {
+        std::ignore = setValue(lengthFormatIdentifier);
+        std::ignore = setValue(maxNumberOfBlockLength);
+    }
 
 public:
-
-    UInt8 m_lengthFormatIdentifier{0};    // 2:LengthFormatIdentifier
-    UInt64 m_maxNumberOfBlockLength{0};
-    size_t m_blockLengthBytes{0};         // m:MaxNumberOfBlockLength byte nums.
+    UInt8 lengthFormatIdentifier{0x40};    // 2:LengthFormatIdentifier
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x02};
+    Vector<UInt8> gwm_get_maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x06};
+    ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
 class UDS_38_RequestingtoTransferFileAck : public UDSMessage

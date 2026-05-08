@@ -2,35 +2,35 @@
 <manifest>
   <remote name="gerrit" fetch=".." review="gerrit.hobot.cc"/>
   
-  <default remote="gerrit" revision="dev-j6" sync-j="4" sync-c="true"/>
+  <default remote="gerrit" revision="rel-j6b-qnx-cs2.0" sync-j="4" sync-c="true"/>
   
-  <project name="mcu/Apps" revision="3880e61a39bd338bf8f754247ed5c011008142af" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Autosar" revision="bd9b659102351e635f5f4d8dcaaef6bb5eb11ae7" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/BootLoader" revision="344749af4eceb4e048eaf78463e38c831bfa12ef" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Build" revision="a1cf305cab26181ef69fa7d9e2e4a67cfa99fc61" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Common" revision="487b8b664cc80545e3c792d7559b40de8821aca7" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Component" revision="8bf1f81e4bc3bfc17d535fa2b29059d123177bfb" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Config" revision="f87a4b4516d98ccf8cfad110caf859e1fa760675" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Config_Alpha" revision="bd107ea787390d7e010773b7c376331b6831c400" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Config_Galaxy" revision="438ad285ea9be9fa810fb4ff77baa04f50a80484" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Config_Saturn" revision="371bfbba9837c499073b800204e7254a7b434827" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Config_Starfish" revision="66f693097fe54c1503374002a7d85208a661451d" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Library" revision="1fd06b05efcc003bb928ee0505e7b0a8de5dc58d" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Manifest" revision="fd5d8afda8043e08d4ddc4d842e5c89a7ee20c5f" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/McalCdd" revision="48742990795b5a7a406a039c641e6547d65425fe" upstream="feat-bosch-1204" dest-branch="feat-bosch-1204"/>
-  <project name="mcu/OpenSource" revision="f0e47287258f27aea7449a11a30dbbdf9f4e6b3d" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Os" revision="fe5fae8188c4b9a4a8cebf381fbe9330c23b5913" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Platform" revision="9c56b133148dd707b09aef304d04d015593d335e" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/PowerLib" path="mcu/Power" revision="d94ab27380a826634dc107409eccbda47363fefc" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/SafetyLib" revision="20a10e60e2289eb2444471cc65dea2b067b159d1" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Service" revision="19463550f4417a0cb89b70d7ef96387820c032c4" upstream="feat-bosch-1204" dest-branch="feat-bosch-1204"/>
-  <project name="mcu/Target" revision="4d28c457be9b4235c0321c2c6e8c620da01f63ae" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Target_Alpha" revision="52fc21491d59c48ecabbe91387b53398ff6a5999" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Target_Galaxy" revision="fdebe60522c5c9efe729af9415d6ba878b9de075" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Target_Saturn" revision="9e27b1285b4b24d4e3a00fa4e1ba7ae63c8a4141" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Target_Starfish" revision="d7dd50f82cfbd6f61767c13a90e7bbea1ccf5293" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Tools" revision="51ae8b4c662d956b71e1ab76e0540e423f35c64b" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/fusa_config" revision="03b01d27ee095b2df25268e91a32c419f23c6d88" upstream="feat-bosch-1204" dest-branch="feat-bosch-1204"/>
-  <project name="mcu/qualitytest" revision="8203b6b83a7735972621cfd3bd992980e724da9f" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/samples" revision="7e301c9becf10be3ef7b33df61ae8b06fd4c34d7" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Apps" revision="3880e61a39bd338bf8f754247ed5c011008142af" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Autosar" revision="e19a2db7768868d3b028ee92ee23743307758236" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/BootLoader" revision="c7b2bf21cb437bd51f933a8442817594065da78e" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Build" revision="dc5139e337a6f8c8360c6436ca9079fa37602f50" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Common" revision="7f3d468e10655c48bdb50c97c95f533ca3bc2170" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Component" revision="21e47d37dccdf19142f053e09adeae3b298b5a51" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Config" revision="7c1e167451d34ed5f7f9d3e158386df75862d8cf" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Config_Alpha" revision="df5fc6c104c0a130afffdfbd45c13f9e3c03d9d6" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Config_Galaxy" revision="16e1e97d0e17c5c310342e9d8e8c8e7a5111604a" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Config_Saturn" revision="e6505c2ddc4ae614e6bb5f52919be2f1a3379bb0" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Config_Starfish" revision="4d54133f149b8c1632307366e4c617808aab045d" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Library" revision="1fd06b05efcc003bb928ee0505e7b0a8de5dc58d" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Manifest" revision="f1e7a95e625ffb65522175a76d29f55274ef12be" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/McalCdd" revision="6bffa26173106ef5a754cfeaf54b0b96dea62a88" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/OpenSource" revision="00a33cf4b436814341a02c702d0b90b43716230d" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Os" revision="9eef78a6b5af220a3557b5bf602689e6aadbe511" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Platform" revision="9c56b133148dd707b09aef304d04d015593d335e" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/PowerLib" path="mcu/Power" revision="6d1b8142beadd94c60637fd3a66162364e8df9c5" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/SafetyLib" revision="ef1af73e6b0add514351dd2603ceb5f317412e00" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Service" revision="08eaf6a8e03a855960aced4b0a3be85d162cf361" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Target" revision="b901aacb53bba5ef6df2a028da61e584cffef373" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Target_Alpha" revision="50488bfb9654190af604db14294af79dc8750c5c" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Target_Galaxy" revision="6700a1db7e75a34e2e4568e2500ec28e63a7014e" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Target_Saturn" revision="dc1f381b828c8fa12899ece9fb41fd9eda3bd599" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Target_Starfish" revision="a0c86cc3afb5b31a82ec3dde9a631b61351a35d3" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/Tools" revision="82cf004877ddef26e40b308b5aeee79d3fdba779" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/fusa_config" revision="0d0aeb40d0c8d4e4c74a01ccf76eda283946447d" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/qualitytest" revision="3e9957473ea22d15ea85de8e235fdb671a13c807" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
+  <project name="mcu/samples" revision="4111252284dbd3c0992c06fc130d6a725ff588b1" upstream="rel-j6b-qnx-cs2.0" dest-branch="rel-j6b-qnx-cs2.0"/>
 </manifest>

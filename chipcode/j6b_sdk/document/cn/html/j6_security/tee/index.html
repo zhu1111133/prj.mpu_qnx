@@ -46,8 +46,8 @@
   
   
   
-    <title>2. OP-TEE开发使用手册</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <title>3. OP-TEE开发使用手册</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,11 +62,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="2.1. ARM TrustZone" href="j6_security_tee_zh_CN_qnx.html" />
-    <link rel="prev" title="1.1. 引言" href="../cybersecurity/j6_security_cybersecurity_overall_zh_CN_qnx.html" />
+    <link rel="next" title="3.1. ARM TrustZone" href="j6_security_tee_zh_CN.html" />
+    <link rel="prev" title="2.1. 引言" href="../cybersecurity/j6_security_cybersecurity_overall_zh_CN.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 2. OP-TEE开发使用手册 </span>
+          <span class="md-header-nav__topic"> 3. OP-TEE开发使用手册 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -247,7 +247,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../cybersecurity/index.html" class="md-nav__link">1. 网络安全整体介绍</a>
+      <a href="../security_intergration.html" class="md-nav__link">1. Security功能集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cybersecurity/index.html" class="md-nav__link">2. 信息安全整体介绍</a>
       
     
     </li>
@@ -255,9 +262,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 2. OP-TEE开发使用手册 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3. OP-TEE开发使用手册 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">2. OP-TEE开发使用手册</a>
+      <a href="#" class="md-nav__link md-nav__link--active">3. OP-TEE开发使用手册</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -268,28 +275,28 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_security_tee_zh_CN_qnx.html" class="md-nav__link">2.1. ARM TrustZone</a>
+      <a href="j6_security_tee_zh_CN.html" class="md-nav__link">3.1. ARM TrustZone</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_security_tee_zh_CN_qnx.html#op-tee" class="md-nav__link">2.2. OP-TEE总体架构</a>
+      <a href="j6_security_tee_zh_CN.html#op-tee" class="md-nav__link">3.2. OP-TEE总体架构</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_security_tee_zh_CN_qnx.html#j6x-op-tee" class="md-nav__link">2.3. 关于J6X OP-TEE</a>
+      <a href="j6_security_tee_zh_CN.html#id1" class="md-nav__link">3.3. 关于 OP-TEE</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_security_tee_zh_CN_qnx.html#ta" class="md-nav__link">2.4. TA开发</a>
+      <a href="j6_security_tee_zh_CN.html#ta" class="md-nav__link">3.4. TA开发</a>
       
     
     </li></ul>
@@ -298,91 +305,98 @@
     <li class="md-nav__item">
     
     
-      <a href="../secure_storage/index.html" class="md-nav__link">3. 安全存储</a>
+      <a href="../secure_storage/index.html" class="md-nav__link">4. 安全存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../fbe/index.html" class="md-nav__link">4. FBE文件加密</a>
+      <a href="../fbe/index.html" class="md-nav__link">5. FBE文件加密</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../crypto_algo/index.html" class="md-nav__link">5. 密码学算法</a>
+      <a href="../crypto_algo/index.html" class="md-nav__link">6. 密码学算法</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../Security_Policies/index.html" class="md-nav__link">6. Security Policy</a>
+      <a href="../Security_Policies/index.html" class="md-nav__link">7. Security Policy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_boot/index.html" class="md-nav__link">7. 安全启动</a>
+      <a href="../secure_boot/index.html" class="md-nav__link">8. 安全启动</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../efuse/index.html" class="md-nav__link">8. Efuse介绍</a>
+      <a href="../efuse/index.html" class="md-nav__link">9. eFuse介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../provision/index.html" class="md-nav__link">9. provision_tool使用说明</a>
+      <a href="../provision/index.html" class="md-nav__link">10. provision_tool使用说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">10. Lifecycle介绍</a>
+      <a href="../lifecycle/index.html" class="md-nav__link">11. Lifecycle介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">11. 密钥管理介绍</a>
+      <a href="../key_manager/index.html" class="md-nav__link">12. 密钥管理介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hsm_log/index.html" class="md-nav__link">12. Hsm log介绍</a>
+      <a href="../hsm_log/index.html" class="md-nav__link">13. Hsm log介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../optee_log/index.html" class="md-nav__link">13. optee log介绍</a>
+      <a href="../optee_log/index.html" class="md-nav__link">14. OP-TEE log介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">14. IVT和XSPICP打包方法</a>
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">15. IVT和XSPICP打包方法</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_debug/index.html" class="md-nav__link">15. Secure Debug</a>
+      <a href="../secure_debug/index.html" class="md-nav__link">16. Secure Debug</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_app/index.html" class="md-nav__link">17. Secure App说明</a>
       
     
     </li></ul>
@@ -416,6 +430,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -439,39 +467,39 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="op-tee">
-<h1 id="j6-security-tee-index--page-root"><span class="section-number">2. </span>OP-TEE开发使用手册<a class="headerlink" href="#j6-security-tee-index--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-security-tee-index--page-root"><span class="section-number">3. </span>OP-TEE开发使用手册<a class="headerlink" href="#j6-security-tee-index--page-root" title="Link to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html">2.1. ARM TrustZone</a></li>
-<li class="toctree-l1"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#op-tee">2.2. OP-TEE总体架构</a></li>
-<li class="toctree-l1"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#j6x-op-tee">2.3. 关于J6X OP-TEE</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id1">2.3.1. 编译OP-TEE</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id3">2.3.2. 运行内存和生命周期</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#log">2.3.3. 开启log示例</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id4">2.3.4. 固件版本号识别</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_security_tee_zh_CN.html">3.1. ARM TrustZone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_security_tee_zh_CN.html#op-tee">3.2. OP-TEE总体架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_security_tee_zh_CN.html#id1">3.3. 关于 OP-TEE</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#id2">3.3.1. 编译OP-TEE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#id4">3.3.2. 运行内存和生命周期</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#log">3.3.3. 开启Log示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#id5">3.3.4. 固件版本号识别</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#ta">2.4. TA开发</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id5">2.4.1. 密钥</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id6">2.4.2. 签名</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id7">2.4.2.1. 替换密钥</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_security_tee_zh_CN.html#ta">3.4. TA开发</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#id6">3.4.1. 密钥</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#id7">3.4.2. 签名</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_security_tee_zh_CN.html#id8">3.4.2.1. 替换密钥</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id9">2.4.3. 加密</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id10">2.4.3.1. 加密配置</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id11">2.4.3.2. 替换密钥</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#id10">3.4.3. 加密</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_security_tee_zh_CN.html#id11">3.4.3.1. 加密配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_security_tee_zh_CN.html#id12">3.4.3.2. 替换密钥</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#sdk">2.4.4. SDK准备</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id13">2.4.5. 编译</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id14">2.4.6. 调试方法</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id15">2.4.6.1. 错误码</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#id16">2.4.6.2. 调用栈</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#sdk">3.4.4. SDK准备</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#id14">3.4.5. 编译</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#id15">3.4.6. 调试方法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_security_tee_zh_CN.html#id16">3.4.6.1. 错误码</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_security_tee_zh_CN.html#id17">3.4.6.2. 调用栈</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#hobot-ta">2.4.7. Hobot TA</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN_qnx.html#pkcs11-ta">2.4.8. Pkcs11 TA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#hobot-ta">3.4.7. Hobot TA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_security_tee_zh_CN.html#pkcs11-ta">3.4.8. Pkcs11 TA</a></li>
 </ul>
 </li>
 </ul>
@@ -488,7 +516,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../cybersecurity/j6_security_cybersecurity_overall_zh_CN_qnx.html" title="1.1. 引言"
+            <a href="../cybersecurity/j6_security_cybersecurity_overall_zh_CN.html" title="2.1. 引言"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -497,17 +525,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.1. </span>引言 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">2.1. </span>引言 </span>
               </div>
             </a>
           
           
-            <a href="j6_security_tee_zh_CN_qnx.html" title="2.1. ARM TrustZone"
+            <a href="j6_security_tee_zh_CN.html" title="3.1. ARM TrustZone"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2.1. </span>ARM TrustZone </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.1. </span>ARM TrustZone </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

@@ -1,13 +1,13 @@
 CAN
 -------
 
-在单板无法正常启动时，可以通过CAN下载启动到uboot下，再使用fastboot烧录所需镜像。
+在单板无法正常启动时，可以通过CAN下载启动到U-Boot下，再使用fastboot烧录所需镜像。
 
 烧录准备：
 
 1) 下载TSMaster软件(建议版本V2025.4.23.1400)并安装 TSMaster 客户端。
 
-2) 在安装目录找到 TSMaster SDK 路径，并添加TSMaster Python Api路径到环境变量。
+2) 在安装目录找到 TSMaster SDK 路径，并添加TSMaster Python API路径到环境变量。
 
 .. image:: media/tsmaster_path.png
     :align: center
@@ -29,16 +29,83 @@ CAN
 
 6) 下载并解压发布包。
 
-7) 找到xmodem_tools目录并执行如下命令启动到uboot：
+7) 找到xmodem_tools目录并执行如下命令启动到U-Boot：
 
    NonSecure（命令参数 json文件依据硬件情况修改）
    
    .. code:: shell
    
       python3 candownload_sbl_boot.py j6b_sbl_xmodem_config.json
+
+
+   candownload_sbl_boot.py 命令也可指定MCU镜像，如：
+
+
+   .. code:: shell
    
+      python3 candownload_sbl_boot.py j6b_sbl_xmodem_config.json J6B_MCU_EVM_PLUS_V1.0.bin
+
+
    Secure（命令参数 json文件依据硬件情况修改）
    
    .. code:: shell
    
       python3 candownload_secure_boot.py j6b_secure_xmodem_config.json
+
+
+   candownload_secure_boot.py 命令也可指定MCU镜像，如：
+
+
+   .. code:: shell
+   
+      python3 candownload_secure_boot.py j6b_secure_xmodem_config.json MCU_J6B_EVM_PLUS_V1.0.img
+
+
+8) 进入U-Boot后使用 ``hobot fastboot over canfd`` 工具进行后续镜像烧写。此工具包括PC端的eth-canfd网关和U-Boot端基于CANFD的虚拟网卡驱动，两者配合实现fastboot UDP报文在CANFD链路上传输，且对上层无感。
+   eth-canfd网关软件所在目录为：``{sdk_dir}/tools/misc_tools/fastboot_tools/canfd_fastboot_gateway.py`` 。
+   注意：由于CAN控制器位于MCU侧，MCU镜像需要开启允许Acore访问CAN控制器的firewall权限，且保证在CAN下载过程中，MCU没有其他业务使用下载CAN。
+
+   具体使用步骤如下：
+
+   首先PC端启动eth-canfd网关软件：
+
+   .. code:: shell
+
+      python3 canfd_fastboot_gateway.py #本文使用的python版本为3.13.2
+
+
+   接着在U-Boot下将真实以太网卡切换到基于CANFD的虚拟以太网卡：
+
+   .. code:: shell
+
+      setenv ipaddr 10.106.44.144 #注意：CANFD网关会将报文转发到这个固定ip，因此基于CANFD运行fastboot时请严格遵循如下网络配置
+      setenv gatewayip 10.106.44.1
+      setenv netmask 255.255.255.0
+      setenv ethact canfd-eth
+
+
+   然后在U-Boot下启动标准的fastboot升级工具：
+
+   .. code:: shell
+
+      fastboot udp
+
+
+   最后在PC端使用标准的fastboot升级工具。注意：由于fastboot流量要过本地eth-canfd网关，因此PC端的fastboot ip地址务必填写为 ``127.0.0.1`` ，示范如下：
+
+   .. code:: shell
+
+      export ANDROID_SERIAL="udp:127.0.0.1:5554" 
+      fastboot -s udp:127.0.0.1:5554 flash -S 32M [part] [file]
+
+   其中 ``part`` 为分区名， ``file`` 为要烧录的文件。
+
+   用户也可以在PC端安装Git Bash（本文使用的软件版本号是5.2.37）后, 在Git Bash下运行 ``flash_all.sh`` 脚本进行整刷，示范如下：
+
+   .. code:: shell
+
+      cd $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages
+      export ANDROID_SERIAL="udp:127.0.0.1:5554" 
+      flash_all.sh
+
+    

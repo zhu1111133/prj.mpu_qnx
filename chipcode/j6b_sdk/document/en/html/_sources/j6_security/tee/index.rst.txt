@@ -1,9 +1,9 @@
 .. generated toc file
 
-tee
-====
+OP-TEE Development and User Manual
+===================================
 
 .. toctree::
    :caption: Contents:
 
-   ./j6_security_tee_qnx_en.rst
+   ./j6_security_tee_en.rst

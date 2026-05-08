@@ -47,7 +47,7 @@
   
   
     <title>6.2. GDC软件功能</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="6.3. 应用场景" href="j6_media_debug_gdc_application_scenario_scheme.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -470,6 +470,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -558,8 +572,7 @@
 <h3 id="id2"><span class="section-number">6.2.2.1. </span>回灌流程<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>回灌流程，指的是从系统存储中读取文件，将读取数据作为GDC的输入图像，进行处理。典型调用流程图如下：</p>
 <img alt="" class="align-center" src="../../_images/gdc_feedback_flow.png"/>
-<p>使用自定义GDC配置和默认使用的区别主要是：hb_vio_set_gdc_cfg
-的内容由接口直接带入，无需调用hb_vio_set_gdc_cfg接口。将hb_vio_run_gdc核心处理函数改成hb_vio_run_gdc_adv。</p>
+<p>使用hb_vio_run_gdc_adv与hb_vio_run_gdc的区别主要是：前者可同时完成hb_vio_set_gdc_cfg接口的工作。</p>
 <p>调用流程图如下：</p>
 <img alt="" class="align-center" src="../../_images/gdc_feedback_selfcfg_flow.png"/>
 <p>使用自定义GDC配置，加上层分配输出buffer的调用流程图如下：</p>
@@ -1226,7 +1239,7 @@ src_img_info, hb_vio_buffer_t * dst_img_info, int32_t rotate)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>输入GDC配置内存的指针为空</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1311,7 +1324,7 @@ uint64_t cfg_size)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>输入GDC配置内存的指针为空</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1346,7 +1359,7 @@ cfg_buf, uint64_t cfg_size)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>输入GDC配置内存的指针为空</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1385,7 +1398,7 @@ int32_t rotate)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>输入GDC配置内存的指针为空</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1439,7 +1452,7 @@ hb_vio_buffer_t *dst_img_info, int32_t rotate)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>输入GDC配置内存的指针为空</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1496,7 +1509,7 @@ hb_vio_buffer_t *dst_img_info, int32_t rotate)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>输入GDC配置内存的指针为空</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1547,12 +1560,12 @@ hb_vio_buffer_t *dst_img_info, int32_t rotate)</strong></p>
 </section>
 <section id="id11">
 <h2 id="id11"><span class="section-number">6.2.5. </span>配置文件说明<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
-<p>GDC配置文件有layout.json和vpm_config.json。layout.json详细说明见 <a class="reference internal" href="../../pc_tools/gdc_gui_tool/j6_media_debug_gdc_GDC_GUI_TOOL_debug.html#config-file-introduct"><span class="std std-ref">配置文件说明</span></a> 章节，vpm_config.json详细说明见 <a class="reference internal" href="../vio_config/j6_media_debug_vio_config_video_scenario_vpm.html"><span class="doc">VPM配置</span></a>，其中GDC部分如下：</p>
+<p>GDC配置文件有layout.json和vpm_config.json。layout.json详细说明见 <a class="reference internal" href="../../pc_tools/gdc_gui_tool/j6_media_debug_gdc_GDC_GUI_TOOL_debug.html#config-file-introduct"><span class="std std-ref">配置文件说明及效果</span></a> 章节，vpm_config.json详细说明见 <a class="reference internal" href="../vio_config/j6_media_debug_vio_config_video_scenario_vpm.html"><span class="doc">VPM配置</span></a>，其中GDC部分如下：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"gdc_node0"</span>:<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="s2">"input_width"</span>:<span class="w"> </span><span class="m">640</span>,<span class="w">        </span><span class="c1">#GDC输入图像宽，需要16 bit对齐</span>
-<span class="w">    </span><span class="s2">"input_height"</span>:<span class="w"> </span><span class="m">480</span>,<span class="w">       </span><span class="c1">#GDC输入图像宽</span>
+<span class="w">    </span><span class="s2">"input_height"</span>:<span class="w"> </span><span class="m">480</span>,<span class="w">       </span><span class="c1">#GDC输入图像高</span>
 <span class="w">    </span><span class="s2">"output_width"</span>:<span class="w"> </span><span class="m">640</span>,<span class="w">       </span><span class="c1">#GDC输出图像宽</span>
-<span class="w">    </span><span class="s2">"output_height"</span>:<span class="w"> </span><span class="m">480</span>,<span class="w">      </span><span class="c1">#GDC输出图像宽</span>
+<span class="w">    </span><span class="s2">"output_height"</span>:<span class="w"> </span><span class="m">480</span>,<span class="w">      </span><span class="c1">#GDC输出图像高</span>
 <span class="w">    </span><span class="s2">"buf_num"</span>:<span class="w"> </span><span class="m">8</span>,<span class="w">              </span><span class="c1">#GDC输出buffer数量</span>
 <span class="w">    </span><span class="s2">"fb_buf_num"</span>:<span class="w"> </span><span class="m">8</span>,<span class="w">           </span><span class="c1">#GDC输入buffer数量</span>
 <span class="w">    </span><span class="s2">"format"</span>:<span class="w"> </span><span class="m">1</span><span class="w">                </span><span class="c1">#GDC输入输出y_plane的像素格式：0表示每个像素的有效位为8bit，1为10bit，2为12bit（没有该字段时，format默认为0；当format为1或2时，y_plane每个像素占用2个字节，且都是MSB（高位有效））</span>

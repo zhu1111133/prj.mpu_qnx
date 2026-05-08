@@ -1,6 +1,10 @@
-//
-// Copyright 2023 Horizon Robotics.
-//
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************************
+ *                                COPYRIGHT NOTICE
+ *                 Copyright (C) 2022 -2024 Horizon Robotics, Inc.
+ *                                All rights reserved.
+ ************************************************************************************/
+
  //coverity[autosar_cpp14_a1_1_1_violation:SUPPRESS]
 #include <stdint.h>
 #if defined __linux__

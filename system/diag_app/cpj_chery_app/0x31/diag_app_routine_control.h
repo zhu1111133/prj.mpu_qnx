@@ -2,6 +2,9 @@
 #define SRC_DIAG_APP_ROUTINE_CONTROL_H_
 
 #include <ara/diag/generic_routine.h> /*PRQA S 1012 ++*/
+#include <ara/core/error_code.h>
+#include <ara/core/promise.h>
+#include <vector>
 
 namespace diagapp {
 
@@ -11,6 +14,9 @@ constexpr std::uint16_t RID_4084 = 0x4084;
 constexpr std::uint16_t RID_4085 = 0x4085;
 constexpr std::uint16_t RID_4086 = 0x4086;
 constexpr std::uint16_t RID_4087 = 0x4087;
+constexpr std::uint16_t RID_4082 = 0x4082;
+constexpr std::uint16_t RID_800B = 0x800B;
+constexpr std::uint16_t RID_800C = 0x800C;
 
 class DiagCustomerRid : public ara::diag::GenericRoutine
 {
@@ -45,6 +51,14 @@ public:
 
 private:
 };
+
+bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
+                                   std::vector<uint8_t>& response_msg,
+                                   ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode>& promise);
+
+bool SetPositiveResponse(std::vector<uint8_t>& response_msg,
+                         std::size_t payloadLen,
+                         ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode>& promise);
 
 } // namespace diagapp
 

@@ -202,5 +202,7 @@ extern int32_t hobot_mipi_phy_debug_probe(const struct mipi_phy_ops_s *ops,
 extern int32_t hobot_mipi_host_debug_remove(uint32_t mask);
 extern int32_t hobot_mipi_host_debug_probe(uint32_t mask, const struct mipi_sub_ops_s *ops,
 			const struct mipi_dbg_ops_s *dops);
+extern int32_t __init hobot_mipi_dev_module_init(void);
+extern void __exit hobot_mipi_dev_module_exit(void);
 
 #endif // __HOBOT_MIPI_CSI_H__

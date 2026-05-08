@@ -47,7 +47,7 @@
   
   
     <title>6.5. J6X OTA Implementation Details</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="6.6. J6X OTA Upgrade Endpoint Introduction" href="j6_sysdev_ota_upgrade_part_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -303,8 +303,6 @@
         <li class="md-nav__item"><a href="#veeprom-region" class="md-nav__link">6.5.2.4. veeprom Region</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#ota-region" class="md-nav__link">6.5.2.4.1. OTA Region</a>
-        </li>
-        <li class="md-nav__item"><a href="#anti-version-region" class="md-nav__link">6.5.2.4.2. anti version Region</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -324,11 +322,9 @@
         </li>
         <li class="md-nav__item"><a href="#j6x-ota-security-measures" class="md-nav__link">6.5.6. J6X OTA Security Measures</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#image-anti-rollback-protection" class="md-nav__link">6.5.6.1. Image Anti-Rollback Protection</a>
+        <li class="md-nav__item"><a href="#ota-version-verification" class="md-nav__link">6.5.6.1. OTA Version Verification</a>
         </li>
-        <li class="md-nav__item"><a href="#ota-version-verification" class="md-nav__link">6.5.6.2. OTA Version Verification</a>
-        </li>
-        <li class="md-nav__item"><a href="#partition-verification" class="md-nav__link">6.5.6.3. Partition Verification</a>
+        <li class="md-nav__item"><a href="#partition-verification" class="md-nav__link">6.5.6.2. Partition Verification</a>
         </li></ul>
             </nav>
         </li>
@@ -402,7 +398,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -493,7 +489,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -537,7 +533,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -572,14 +568,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -618,8 +621,6 @@
         <li class="md-nav__item"><a href="#veeprom-region" class="md-nav__link">6.5.2.4. veeprom Region</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#ota-region" class="md-nav__link">6.5.2.4.1. OTA Region</a>
-        </li>
-        <li class="md-nav__item"><a href="#anti-version-region" class="md-nav__link">6.5.2.4.2. anti version Region</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -639,11 +640,9 @@
         </li>
         <li class="md-nav__item"><a href="#j6x-ota-security-measures" class="md-nav__link">6.5.6. J6X OTA Security Measures</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#image-anti-rollback-protection" class="md-nav__link">6.5.6.1. Image Anti-Rollback Protection</a>
+        <li class="md-nav__item"><a href="#ota-version-verification" class="md-nav__link">6.5.6.1. OTA Version Verification</a>
         </li>
-        <li class="md-nav__item"><a href="#ota-version-verification" class="md-nav__link">6.5.6.2. OTA Version Verification</a>
-        </li>
-        <li class="md-nav__item"><a href="#partition-verification" class="md-nav__link">6.5.6.3. Partition Verification</a>
+        <li class="md-nav__item"><a href="#partition-verification" class="md-nav__link">6.5.6.2. Partition Verification</a>
         </li></ul>
             </nav>
         </li>
@@ -750,11 +749,6 @@
 <span class="cp">     VEEPROM_OTA_STAT_SIZE) </span><span class="cm">/**&lt; offset of recovery information in the veeprom partition */</span>
 <span class="cp">#define VEEPROM_RECOVERY_STAT_SIZE \</span>
 <span class="cp">    (128) </span><span class="cm">/**&lt; size of recovery information in the veeprom partition */</span>
-<span class="cp">#define VEEPROM_ANTI_VER_OFFSET         \</span>
-<span class="cp">    (VEEPROM_RECOVERY_STAT_OFFSET + \</span>
-<span class="cp">     VEEPROM_RECOVERY_STAT_SIZE) </span><span class="cm">/**&lt; offset of antirollback information in the veeprom partition*/</span>
-<span class="cp">#define VEEPROM_ANTI_VER_SIZE \</span>
-<span class="cp">    16 </span><span class="cm">/**&lt; size of antirollback information in the veeprom partition*/</span>
 </pre></div>
 </div>
 <section id="ota-region">
@@ -782,27 +776,6 @@ Data stored as follows:</p>
 <span class="w">    </span><span class="kt">uint8_t</span><span class="w">            </span><span class="n">reserved</span><span class="p">[</span><span class="n">ARRAY_32</span><span class="p">];</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w">           </span><span class="n">crc32_le</span><span class="p">;</span><span class="w">            </span><span class="cm">/**&lt; crc verify value */</span>
 <span class="p">}</span><span class="w"> </span><span class="n">ota_status_t</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
-<section id="anti-version-region">
-<h4 id="anti-version-region"><span class="section-number">6.5.2.4.2. </span>anti version Region<a class="headerlink" href="#anti-version-region" title="Link to this heading">¶</a></h4>
-<p>Start Position: 3200
-Size: 16
-Function: antirollback version
-Data stored as follows:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
-<span class="cm"> * @struct antirollback_ver_t</span>
-<span class="cm"> * @brief antirollback version information</span>
-<span class="cm"> * @NO{S21E03C02}</span>
-<span class="cm"> */</span>
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">antirollback_ver_s</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">hsm_up_flag</span><span class="p">;</span><span class="w"> </span><span class="cm">/**&lt; version update flag */</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">host_up_flag</span><span class="p">;</span><span class="w"> </span><span class="cm">/**&lt; version update flag */</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">hsm_ver</span><span class="p">;</span><span class="w"> </span><span class="cm">/**&lt; security firmware version */</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">host_ver</span><span class="p">;</span><span class="w"> </span><span class="cm">/**&lt; host partition version*/</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">crc32_le</span><span class="p">;</span><span class="w"> </span><span class="cm">/**&lt; crc verify value */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">antirollback_ver_t</span><span class="p">;</span>
 </pre></div>
 </div>
 </section>
@@ -846,25 +819,21 @@ Data stored as follows:</p>
 </section>
 <section id="j6x-ota-security-measures">
 <h2 id="j6x-ota-security-measures"><span class="section-number">6.5.6. </span>J6X OTA Security Measures<a class="headerlink" href="#j6x-ota-security-measures" title="Link to this heading">¶</a></h2>
-<section id="image-anti-rollback-protection">
-<h3 id="image-anti-rollback-protection"><span class="section-number">6.5.6.1. </span>Image Anti-Rollback Protection<a class="headerlink" href="#image-anti-rollback-protection" title="Link to this heading">¶</a></h3>
-<p>OTA upgrade supports image anti-rollback protection to prevent upgrading to a version lower than the device’s current anti-rollback version.
--  Anti-rollback version number in the OTA package: Obtained by parsing the anti-rollback version number in the image header.
--  Anti-rollback version number of the upgraded device: Stored in eFuse.
-If you need to modify the anti-rollback version of the image, execute <cite>make menuconfig</cite> in the top directory of the source code and modify <cite>HOST_ANTIROLLBACK_VER</cite>.
-Currently, image anti-rollback verification is turned off by default. If you need to enable or skip the anti-rollback version verification for a specific image, you must modify the partition configuration under <cite>device/horizon/j6/partition_config_files/sub_config</cite> by adding the option <cite>“have_anti_ver”: true</cite> or <cite>“have_anti_ver”: false</cite>.</p>
-</section>
 <section id="ota-version-verification">
-<h3 id="ota-version-verification"><span class="section-number">6.5.6.2. </span>OTA Version Verification<a class="headerlink" href="#ota-version-verification" title="Link to this heading">¶</a></h3>
-<p>In addition to image anti-rollback, J6X OTA also supports version verification of the upgrade package before upgrading. It checks whether the upgrade package version is lower than the system version. If it is lower, the upgrade is stopped.
--  Version in the OTA package: The OTA configuration file data.json contains the version information field <cite>sys_version</cite>.
--  Version number of the upgraded device: The target board contains the /etc/version file. The current system version is obtained by parsing this file.
-Note: If the user has root privileges, they can temporarily unlock the ability to downgrade by modifying <cite>echo 20200101-000000 &gt; /userdata/version</cite>. This file is copied from /etc/version during the boot process.</p>
+<h3 id="ota-version-verification"><span class="section-number">6.5.6.1. </span>OTA Version Verification<a class="headerlink" href="#ota-version-verification" title="Link to this heading">¶</a></h3>
+<p>J6X OTA supports version verification of the upgrade package before upgrading. It checks whether the upgrade package version is lower than the system version. If it is lower, the upgrade is stopped.</p>
+<ul class="simple">
+<li><p>Version in the OTA package: The OTA configuration file data.json contains the version information field <cite>sys_version</cite>.</p></li>
+<li><p>Version number of the upgraded device: The target board contains the /etc/version file. The current system version is obtained by parsing this file.</p></li>
+</ul>
+<p>Note: If the user has root privileges, they can temporarily unlock the ability to downgrade by modifying <cite>echo a b 20200101-000000 &gt; /userdata/version</cite>. This file is copied from /etc/version during the boot process.</p>
 </section>
 <section id="partition-verification">
-<h3 id="partition-verification"><span class="section-number">6.5.6.3. </span>Partition Verification<a class="headerlink" href="#partition-verification" title="Link to this heading">¶</a></h3>
-<p>J6X OTA supports verification of the fpt/GPT partition files in the image. It compares them with the current system’s fpt/GPT partitions to verify if there are any adjustments to the fpt/GPT partition table. If there are adjustments, the upgrade is stopped.
--  The OTA upgrade includes a partition file gpt.conf generated by the build system. The specific content format is as follows:</p>
+<h3 id="partition-verification"><span class="section-number">6.5.6.2. </span>Partition Verification<a class="headerlink" href="#partition-verification" title="Link to this heading">¶</a></h3>
+<p>J6X OTA supports verification of the fpt/GPT partition files in the image. It compares them with the current system’s fpt/GPT partitions to verify if there are any adjustments to the fpt/GPT partition table. If there are adjustments, the upgrade is stopped.</p>
+<ul class="simple">
+<li><p>The OTA upgrade includes a partition file gpt.conf generated by the build system. The specific content format is as follows:</p></li>
+</ul>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span> fpt:0:32767:0
  IVF:32768:65535:0
  IVF_bak:65536:98303:0
@@ -890,7 +859,7 @@ Note: If the user has root privileges, they can temporarily unlock the ability t
 <li><p>Call <cite>otaSetPartition</cite> to set the next boot partition to the opposite partition and execute the reboot process.</p></li>
 <li><p>After reboot, the OTA Service calls <cite>otaGetOwnerFlag</cite> to get the upgrade owner. If the owner is the OTA Service, the OTA Service is responsible for the verification of this upgrade and enters the verification process.</p></li>
 <li><p>Call <cite>otaCheckUpdate</cite> to get the upgrade result. This API mainly checks whether the image was written completely, whether it booted from the expected AB slot, and whether it booted from the Backup slot.</p></li>
-<li><p>Call <cite>otaMarkOTASuccessful</cite> to mark the current partition as successfully booted. This API operates the AB state machine to mark this slot as <cite>boot_successful</cite>, ensuring that subsequent boots are from this slot. If a reboot occurs before this step, the next boot will be from the slot with the old version image, and the upgrade fails. At the same time, this step updates the anti-rollback version.</p></li>
+<li><p>Call <cite>otaMarkOTASuccessful</cite> to mark the current partition as successfully booted. This API operates the AB state machine to mark this slot as <cite>boot_successful</cite>, ensuring that subsequent boots are from this slot. If a reboot occurs before this step, the next boot will be from the slot with the old version image, and the upgrade fails.</p></li>
 <li><p>Call <cite>otaPartitionSync</cite> to synchronize partitions.</p></li>
 <li><p>Call <cite>otaClearFlags</cite> to clear the upgrade flag and end the upgrade.</p></li>
 </ol>
@@ -945,7 +914,7 @@ Note: If the user has root privileges, they can temporarily unlock the ability t
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -47,7 +47,7 @@
   
   
     <title>3.21.3. Configuration Descriptions</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.21.4. Application Programming Interface (API)" href="mcu_mcallcdd_i2c_3_api_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -528,6 +528,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -541,7 +548,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -576,14 +583,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -676,7 +690,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Pre-compile time</p></td>
-<td><p>All code and data is decided before the
+<td><p>All code and data are decided before the
 compiler runs</p></td>
 </tr>
 <tr class="row-odd"><td><p>Link time</p></td>
@@ -687,10 +701,10 @@ during the linking phase</p></td>
 <tr class="row-even"><td><p>Post-build time</p></td>
 <td><p>The data used in the code is not added to the
 code after the compilation and linking is
-completed, but the code point to a flash
+completed, but the code points to a flash
 address by means of a pointer, and the data is
-usually provide during the manufacture process
-or at a later stage.</p></td>
+usually provide during the manufacturing
+process or at a later stage.</p></td>
 </tr>
 </tbody>
 </table>
@@ -757,7 +771,7 @@ time, Link time and Post-build time.</p></td>
 <tr class="row-even"><td><p>I2C_AR_RELEASE_REVISION_VERSION</p></td>
 <td><p>I2c.c</p></td>
 <td><p>0</p></td>
-<td><p>Minor version number of AUTOSAR specification</p></td>
+<td><p>Revision version number of AUTOSAR specification</p></td>
 </tr>
 <tr class="row-odd"><td><p>I2C_SW_MAJOR_VERSION</p></td>
 <td><p>I2c.c</p></td>
@@ -856,7 +870,7 @@ Parameters</strong></p></td>
 <td><p>Horizon Robotics specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>1</p></td>
+<td><p>boolean</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>true</p></td>
@@ -886,7 +900,7 @@ Parameters</strong></p></td>
 <td><p>Horizon Robotics specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>1</p></td>
+<td><p>boolean</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>true</p></td>
@@ -915,14 +929,14 @@ following adjustments: a) Modification of REG_PROT settings to enable access to 
 registers from user mode by changing the UAA bit in REG_PROT_GCR to 1, when applicable.
 b) Employment of ‘trusted calls’ stubs for any internal functions that necessitate supervisor
 mode access to registers, where relevant. c) Additional adjustments specific to the module. For
-For further information, please consult section ‘5.6 User Mode Support’ in the Integration Manual
+further information, please consult section ‘5.6 User Mode Support’ in the Integration Manual
 .This parameter is specific to the implementation.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
 <td><p>Horizon Robotics specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>1</p></td>
+<td><p>boolean</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>false</p></td>
@@ -954,7 +968,7 @@ variants. If enabled, at least one EcucPartition needs to be defined among all v
 <td><p>Horizon Robotics specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>1</p></td>
+<td><p>boolean</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>false</p></td>
@@ -1266,7 +1280,7 @@ ECUC partition is a subset of the ECUC partition mapped by the I2c driver.</p></
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

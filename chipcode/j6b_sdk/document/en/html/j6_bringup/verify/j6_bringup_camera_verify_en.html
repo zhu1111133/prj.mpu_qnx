@@ -47,7 +47,7 @@
   
   
     <title>3.6. Camera Access Verification</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,11 +61,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="3.7. MIPI TX Verification" href="j6_bringup_mipitx_verify_en.html" />
-    <link rel="prev" title="3.5. MCU MCAL Can Verification" href="j6_bringup_mcu_can_verify_en.html" />
+    <link rel="prev" title="3.5. MCU MCAL CAN Verification" href="j6_bringup_mcu_can_verify_en.html" />
   
    
 
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -259,7 +259,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_bringup_mcu_can_verify_en.html" class="md-nav__link">3.5. MCU MCAL Can Verification</a>
+      <a href="j6_bringup_mcu_can_verify_en.html" class="md-nav__link">3.5. MCU MCAL CAN Verification</a>
       
     
     </li>
@@ -277,7 +277,9 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-bringup-verify-j6-bringup-camera-verify-en--page-root" class="md-nav__link">3.6. Camera Access Verification</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#running-example" class="md-nav__link">3.6.1. Running Example</a>
+        <li class="md-nav__item"><a href="#hardware-environment-setup" class="md-nav__link">3.6.1. Hardware Environment Setup</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-example" class="md-nav__link">3.6.2. Running Example</a>
         </li></ul>
             </nav>
         </li>
@@ -287,7 +289,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#running-example" class="md-nav__link">3.6.1. Running Example</a>
+      <a href="#hardware-environment-setup" class="md-nav__link">3.6.1. Hardware Environment Setup</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#running-example" class="md-nav__link">3.6.2. Running Example</a>
       
     
     </li></ul>
@@ -328,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -363,14 +372,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -390,7 +406,9 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-bringup-verify-j6-bringup-camera-verify-en--page-root" class="md-nav__link">3.6. Camera Access Verification</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#running-example" class="md-nav__link">3.6.1. Running Example</a>
+        <li class="md-nav__item"><a href="#hardware-environment-setup" class="md-nav__link">3.6.1. Hardware Environment Setup</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-example" class="md-nav__link">3.6.2. Running Example</a>
         </li></ul>
             </nav>
         </li>
@@ -405,6 +423,8 @@
             
   <section id="camera-access-verification">
 <h1 id="j6-bringup-verify-j6-bringup-camera-verify-en--page-root"><span class="section-number">3.6. </span>Camera Access Verification<a class="headerlink" href="#j6-bringup-verify-j6-bringup-camera-verify-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="hardware-environment-setup">
+<h2 id="hardware-environment-setup"><span class="section-number">3.6.1. </span>Hardware Environment Setup<a class="headerlink" href="#hardware-environment-setup" title="Link to this heading">¶</a></h2>
 <p>For the J6B Evm hardware platform, the terminal connection definitions are as follows:</p>
 <img alt="../../_images/evmplus6b.png" src="../../_images/evmplus6b.png"/>
 <p>As an example, the module connection information for running on this hardware platform with 6V is as follows:</p>
@@ -434,8 +454,9 @@
 </tr>
 </tbody>
 </table>
+</section>
 <section id="running-example">
-<h2 id="running-example"><span class="section-number">3.6.1. </span>Running Example<a class="headerlink" href="#running-example" title="Link to this heading">¶</a></h2>
+<h2 id="running-example"><span class="section-number">3.6.2. </span>Running Example<a class="headerlink" href="#running-example" title="Link to this heading">¶</a></h2>
 <p>Board-side execution of case test cases, the command is as follows:</p>
 <p>Please provide the specific command or further text for translation.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus
@@ -450,7 +471,7 @@
 </pre></div>
 </div>
 <p>4V test command: 4V_4xISX031_RX4</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample<span class="w"> </span>-c<span class="w"> </span>./4V_4xISX031_RX4/hb_j6dev.json<span class="w"> </span>-v<span class="w"> </span>./4V_4xISX031_RX4/vpm_config.json<span class="w"> </span>-r<span class="w"> </span><span class="m">10</span><span class="w"> </span>-t<span class="w"> </span>b25
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample<span class="w"> </span>-c<span class="w"> </span>./4V_4xISX031_RX4/hb_j6dev.json<span class="w"> </span>-v<span class="w"> </span>./4V_4xISX031_RX4/vpm_config.json<span class="w"> </span>-r<span class="w"> </span><span class="m">10</span><span class="w"> </span>-t<span class="w"> </span>b25
 </pre></div>
 </div>
 <p>The following is the normal log for 1Vcase:</p>
@@ -500,7 +521,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_bringup_mcu_can_verify_en.html" title="3.5. MCU MCAL Can Verification"
+            <a href="j6_bringup_mcu_can_verify_en.html" title="3.5. MCU MCAL CAN Verification"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -509,7 +530,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.5. </span>MCU MCAL Can Verification </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.5. </span>MCU MCAL CAN Verification </span>
               </div>
             </a>
           
@@ -537,7 +558,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

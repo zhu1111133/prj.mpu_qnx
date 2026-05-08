@@ -1,15 +1,16 @@
-/**
- * @file: hb_videostitch_interface.h
- * @
- * @NO{S09E04C02}
- * @ASIL{B}
- * @Copyright (c) 2023 by horizon, All Rights Reserved.
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2019 -2022 Horizon Robotics, Inc.
  *                   All rights reserved.
  ***/
+/**
+ * @file: hb_videostitch_interface.h
+ * @
+ * @NO{S09E04C02}
+ * @ASIL{B}
+ */
+
 #ifndef HB_VIDEOSTITCH_INTERFACE_H_
 #define HB_VIDEOSTITCH_INTERFACE_H_
 #include <stdint.h>

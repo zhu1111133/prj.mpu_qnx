@@ -6,17 +6,29 @@ package RB.DiagApp namespace DiagApp {
     {
     	read(value of uint8_t)
     }
-    
+    /* doip Diag app Customer Did interface */
+    interface<DiagnosticDataIdentifierGenericInterface> DataIdentifier_MyPort_Generic
+    /* doip Diag app Customer Rid interface */
+	interface <DiagnosticRoutineGenericInterface> DiagnosticRoutineInterface
     interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
     interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface
+    interface<DiagnosticGenericUdsInterface> DiagnosticGenericUdsInterface
     
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
-	provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
+		provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
         provide PPortPrototype_EcuSoftReset for DiagnosticEcuResetInterface
         provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
         provide PPortPrototype_SecaLvl35 for DiagnosticSecurityLevelInterface
+        provide PPortPrototype_SecaLvl19 for DiagnosticSecurityLevelInterface
+        provide PPortPrototype_SecaLvl29 for DiagnosticSecurityLevelInterface
+        provide PPortPrototype_CustomService_0x19 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x14 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x28 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x85 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_DID_ReadWrite_Generic for DataIdentifier_MyPort_Generic
+        provide PPortPrototype_RID_Generic for DiagnosticRoutineInterface
     }
 }
 

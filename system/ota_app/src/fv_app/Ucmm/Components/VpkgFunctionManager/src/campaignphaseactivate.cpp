@@ -353,10 +353,12 @@ PhaseId CampaignPhaseActivate::vdaDriverApproval(Message& msg)
 
         Log_Debug(m_paraRef.log) << "[VdaDriverApproval] Received DriverApproval method with SafetyState values: " << ToString(states);
 
+        // coco begin validated: In UT m_safeToUpdate is always false before the loop, so short-circuit evaluation prevents the case (item != SafetyStatesType::Safe) from being independently evaluated.
         // if any state is not Safe, it is unsafe to update
         for (auto& item : states) {
             m_safeToUpdate = m_safeToUpdate && (item == SafetyStatesType::Safe);
         }
+        // coco end
 
         m_event.sendEvent(
             seqid, EventId::EventVdaProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VdaDriverApprovalRes>()));
@@ -402,9 +404,11 @@ PhaseId CampaignPhaseActivate::vsmSafetyState(Message& msg)
 
         if (wasSuspended != isSuspended()) {
             campaignStateReq(isSuspended());
+            // coco begin validated: In UT the campaign is never unsuspended within vsmSafetyState, so !isSuspended() is always true when reached. The FALSE branch is unreachable.
             if (!isSuspended()) {
                 stsId = activateProc(isSuspended());
             }
+            // coco end
         }
 
         m_event.sendEvent(

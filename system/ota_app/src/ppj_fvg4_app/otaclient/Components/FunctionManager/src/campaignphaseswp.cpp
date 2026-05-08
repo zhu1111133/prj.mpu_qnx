@@ -24,6 +24,8 @@
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -161,7 +163,27 @@ PhaseId CampaignPhaseSwp::startUpdating(const Message& msg)
     return changeSts(stsId);
 }
 
-#if 0
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+PhaseId CampaignPhaseSwp::updateFinish(Message& msg)
+{
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
+    if (nullptr == rmsg) {
+        return failAndIdle("CampaignPhaseSwp::updateFinish");
+    }
+
+    // UcmmUpdateFinish is not expected in SWP under nominal ordering. If it arrives here,
+    // force a deterministic cancel path so the state machine never waits indefinitely.
+    Log_Warn(m_paraRef.log) << "unexpected UcmmUpdateFinish in SWP, result=" << std::boolalpha << rmsg->getResult();
+    constexpr StsId stsId = StsId::kCancelling;
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager,
+                      std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed,
+                                                            "unexpected update finish during software package transfer",
+                                                            ErrorCode::TransferFailed));
+    return changeSts(stsId);
+}
+
+/*
 PhaseId CampaignPhaseSwp::updateFailed(Message& msg)
 {
     std::ignore = msg;
@@ -169,7 +191,7 @@ PhaseId CampaignPhaseSwp::updateFailed(Message& msg)
     Log_Warn(m_paraRef.log) << "[Error] updateFailed";
     return changeSts(stsId);
 }
-#endif
+*/
 
 }  // namespace otaclient
 }  // namespace bsw

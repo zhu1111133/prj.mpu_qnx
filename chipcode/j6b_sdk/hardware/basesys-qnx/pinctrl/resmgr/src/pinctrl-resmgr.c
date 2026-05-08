@@ -60,30 +60,51 @@ static int pinctrl_fops_release(struct inode *inode, struct file *file)
     return 0;
 }
 
+/*coverity[misra_c_2012_rule_8_4_violation:SUPPRESS]##violation reason SYSSW_V_8.4_02 */
+/*coverity[misra_c_2012_rule_8_7_violation:SUPPRESS]##violation reason SYSSW_V_8.7_04 */
+static bool atomic_dec_if_gt_one(_Atomic int *v)
+{
+    int val = atomic_load(v);  // Load the current value
+
+    do {
+        if (val <= 1) {
+            return false;      // Condition not met; do not decrement
+        }
+
+        int new_val = val - 1;
+        // Attempt CAS: if *v == val, set it to new_val
+        // Note: atomic_compare_exchange_weak updates 'val' to the actual current value on failure
+        if (atomic_compare_exchange_weak(v, &val, new_val)) {
+            return true;       // Success
+        }
+        // If CAS fails, 'val' has already been updated to the current value of *v; retry the loop
+    } while (true);
+}
+
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static long pinctrl_fops_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
 	long ret = 0;
-    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-    void __user *user_ptr = (void __user *)arg;
-    struct pinctrl      *pinctrl_p = NULL;
-    struct pinctrl_state *state_p;
-    pinctrl_packet_t pinctrl_packet_p;
-    struct device *dev;
-       uint32_t gpio;
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-    dev = (struct device *)osal_malloc(sizeof(struct device));
-    if (dev == NULL) {
-        return -ENOMEM;
-    }
-    memset(dev, 0, sizeof(struct device));
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+	void __user *user_ptr = (void __user *)arg;
+	struct pinctrl      *pinctrl_p = NULL;
+	struct pinctrl_state *state_p = NULL;
+	pinctrl_packet_t pinctrl_packet_p;
+	struct device *dev = NULL;
+	uint32_t gpio = 0;
 	switch ((int)cmd) {
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
         //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_PINCTRL_SET:
+            //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+            dev = (struct device *)osal_malloc(sizeof(struct device));
+            if (dev == NULL) {
+                return -ENOMEM;
+            }
+            memset(dev, 0, sizeof(struct device));
             ret = (long)osal_copy_from_app(&pinctrl_packet_p, user_ptr, sizeof(pinctrl_packet_t));
             if (ret) {
                 ret = -EFAULT;
@@ -108,7 +129,8 @@ static long pinctrl_fops_ioctl(struct file *file, unsigned int cmd, unsigned lon
                 //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
                 goto err_dev;
             }
-            if(kref_read(&pinctrl_p->users) > 1U) {
+            //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+			if(atomic_dec_if_gt_one((_Atomic int *)&pinctrl_p->users.refcount.refs)) {
                 osal_pr_info("full->name %s have pinctrl\n", dev->init_name);
                 //coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
                 free(dev);
@@ -163,9 +185,6 @@ static long pinctrl_fops_ioctl(struct file *file, unsigned int cmd, unsigned lon
 			break;
 		default:
 			osal_pr_err("cmd[%d] is err.", cmd);
-			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
-			free(dev);
-			dev = NULL;
 			break;
 	}
     return 0;

@@ -53,19 +53,53 @@ enum class PhaseId : std::uint16_t
 inline std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<PhaseId, String> phaseMapStr =
-        {
-            {PhaseId::kIdle, "kIdle"},
-            {PhaseId::kCheck, "kCheck"},
-            {PhaseId::kVp, "kVp"},
-            {PhaseId::kSwp, "kSwp"},
-            {PhaseId::kUpdating, "kUpdating"},
-            {PhaseId::kCancelling, "kCancelling"},
-            {PhaseId::kActivating, "kActivating"},
-            {PhaseId::kReverting, "kReverting"},
-            {PhaseId::kFinishing, "kFinishing"},
-            {PhaseId::kError, "kError"}};
-    out << "PhaseId::" << phaseMapStr[phaseId];
+    out << "PhaseId::";
+    switch (phaseId) {
+    case PhaseId::kIdle: {
+        out << "kIdle";
+        break;
+    }
+    case PhaseId::kCheck: {
+        out << "kCheck";
+        break;
+    }
+    case PhaseId::kVp: {
+        out << "kVp";
+        break;
+    }
+    case PhaseId::kSwp: {
+        out << "kSwp";
+        break;
+    }
+    case PhaseId::kUpdating: {
+        out << "kUpdating";
+        break;
+    }
+    case PhaseId::kCancelling: {
+        out << "kCancelling";
+        break;
+    }
+    case PhaseId::kActivating: {
+        out << "kActivating";
+        break;
+    }
+    case PhaseId::kReverting: {
+        out << "kReverting";
+        break;
+    }
+    case PhaseId::kFinishing: {
+        out << "kFinishing";
+        break;
+    }
+    case PhaseId::kError: {
+        out << "kError";
+        break;
+    }
+    default: {
+        out << "Unknown";
+        break;
+    }
+    }
 
     return out;
 }
@@ -115,6 +149,19 @@ private:
 protected:
     PhaseId Error(const Message& msg) const;
     void cleanCampaignFlags() const;
+
+    /// Common helper: if (!result && needHistory) send FuncGetCampaignHistoryReq to UcmmRequester,
+    /// then always call cleanCampaignFlags(). Returns true when waiting for history (kWorking),
+    /// false when done immediately (kDone). Centralises the identical finishResult() pattern
+    /// that previously existed independently in CampaignPhaseActivate/Finish/Revert.
+    bool tryRequestHistory(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const;
+
+    /// Common helper: log a wrong-message-type error, set WrongMessageType error code,
+    /// clean campaign flags and notify progress, then return PhaseId::kIdle.
+    /// Use this in all dynamic_cast-failure branches of response handlers to avoid
+    /// leaving the state machine stuck in the current phase indefinitely.
+    PhaseId failAndIdle(const char* context) const;
+
     ComponentParameterRef& m_paraRef;
     Event& m_event;
 

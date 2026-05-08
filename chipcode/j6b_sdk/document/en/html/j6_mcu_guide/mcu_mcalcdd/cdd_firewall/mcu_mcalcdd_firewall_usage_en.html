@@ -47,7 +47,7 @@
   
   
     <title>3.16.4. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.17. PVT User Manual" href="../cdd_pvt/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -483,6 +483,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -496,7 +503,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -531,14 +538,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -592,32 +606,32 @@
 <ol class="arabic simple">
 <li><p>After MCU power-on, all regions in each Firewall default to allowing secure master read/write access; non-secure masters have no access.</p></li>
 <li><p>By default, all Firewall masters on the MCU side are remapped to ID31. To control the access permissions of a specific master individually, it must first be remapped to a new and unique Remap_ID.</p></li>
-<li><p>During Acore’s boot process, it operates as a secure master in BL31/UBoot, and becomes a non-secure master after entering the kernel.</p></li>
-<li><p>Firewall region start and end addresses must be aligned to 4KB and whole length must be multiples of 4K. The protected range is [start, end + 4KB). Here, start and end are values read from the region registers.</p></li>
+<li><p>During Acore’s boot process, it operates as a secure master in BL31/U-Boot, and becomes a non-secure master after entering the kernel.</p></li>
+<li><p>Firewall region start and end addresses must be aligned to 4KB and whole length must be multiples of 4KB. The protected range is [start, end + 4KB). Here, start and end are values read from the region registers.</p></li>
 <li><p>A master accessing an address may pass through multiple Firewalls. If any of them fails the permission check for that master, access is denied.</p></li>
 <li><p>If a master is a secure master, only its read-write permissions are checked. If it’s a non-secure master, both its own read-write permissions and the non-secure access permissions of the corresponding region must be verified.</p></li>
 <li><p>If two regions overlap in configuration, the overlapping address space is subject to the stricter of the two permission sets. For example, read-write vs. read-only results in read-only.</p></li>
-<li><p>A region register in a Firewall can be locked individually, or the entire Firewall register set can be locked. The former is immutable unless reset; the latter can be unlocked via API.</p></li>
+<li><p>A region’s registers in a Firewall can be locked individually, and the region’s registers are immutable unless reset. Or the entire Firewall’s registers set can be locked, this lock can be unlocked via API.</p></li>
 </ol>
 <p>In practice, an access that fails permission checks is called a violation.
-When an AXI Firewall detects a violation, it triggers a FUSA interrupt without raising an exception.
-When an AHB/APB Firewall detects a violation, it triggers a FUSA interrupt and raises an exception.</p>
+When a firewall which protects memory detects a violation, it triggers a FUSA interrupt without raising an exception.
+When a firewall which protects registers detects a violation, it triggers a FUSA interrupt and raises an exception.</p>
 </section>
 <section id="software-behavior">
 <h2 id="software-behavior"><span class="section-number">3.16.4.2. </span>Software Behavior<a class="headerlink" href="#software-behavior" title="Link to this heading">¶</a></h2>
 <p>In Horizon’s software, Firewall is configured before the OS boots, with the following access rules:</p>
 <ol class="arabic simple">
-<li><p>For address storing MCU code/data: Acore can read, but not write.</p></li>
+<li><p>For address storing MCU code/data: Acore can not write.</p></li>
 <li><p>For shared space between MCU and Acore: Acore can read and write.</p></li>
 <li><p>MCU registers space: Acore cannot access them after entering the kernel.</p></li>
 <li><p>MCU master has read and write access to all MCU space.</p></li>
 </ol>
+<p>For detailed information, refer to <a class="reference internal" href="../../mcu_os_dev_guide/j6_sysdev_mcu_en.html#mcu-image-layout"><span class="std std-ref">MCU Image Layout</span></a></p>
 </section>
 <section id="api-description">
 <h2 id="api-description"><span class="section-number">3.16.4.3. </span>API Description<a class="headerlink" href="#api-description" title="Link to this heading">¶</a></h2>
 <p>A Firewall configuration includes individual region configurations and shared register settings of that Firewall.</p>
-<p>For AXI Firewalls: Configure start and end addresses of each region, and the read/write permissions for both secure and non-secure masters.
-For APB/AHB Firewalls: Only permissions are configured (start/end addresses are fixed).</p>
+<p>For Firewalls: Configuring start and end addresses of each region, and the read/write permissions for both secure and non-secure masters are generally required.</p>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
 <p>Addresses like SRAM_START_ADDR come from the linker script. If the start address already meets the alignment requirement, no adjustment is needed.</p>
@@ -644,15 +658,11 @@ For APB/AHB Firewalls: Only permissions are configured (start/end addresses are 
 <span class="n">Firewall_RegionAddress</span><span class="w"> </span><span class="n">addr</span><span class="p">;</span>
 <span class="n">addr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
 
-<span class="c1">// Note: The address here is rounded down to the nearest 4KB-aligned boundary.</span>
-<span class="c1">// i.e., address /4096*4096.</span>
+<span class="c1">// Note: The region start address must be 4KB boundary</span>
 <span class="n">addr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">SRAM_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
 <span class="n">Firewall_SetRegionStartAddr</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">addr</span><span class="p">);</span>
 
-<span class="c1">// Note: The end address of the firewall region is also aligned to 4KB.</span>
-<span class="c1">// When the hardware checks the range, it internally adds 0x1000 to the end address, but the final byte at that address is not included.</span>
-<span class="c1">// To ensure the actual protected range is as intended, the software subtracts 4KB from the desired end address,</span>
-<span class="c1">// so that when the hardware adds 4KB, the effective range ends as expected.</span>
+<span class="c1">// Note: The len between region start and end must be a multiple of 4KB</span>
 <span class="n">addr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">NON_SECURE_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
 <span class="n">Firewall_SetRegionEndAddr</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">addr</span><span class="p">);</span>
 
@@ -686,20 +696,16 @@ For APB/AHB Firewalls: Only permissions are configured (start/end addresses are 
 <span class="n">setting</span><span class="p">.</span><span class="n">WriteAttr</span><span class="p">.</span><span class="n">ID_Attr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0000000F</span><span class="p">;</span>
 
 <span class="n">setting</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
-<span class="c1">// Note: The address here is rounded down to the nearest 4KB-aligned boundary.</span>
-<span class="c1">// i.e., address /4096*4096.</span>
+<span class="c1">// Note: The region start address must be 4KB boundary</span>
 <span class="n">setting</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">SRAM_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
 
 <span class="n">setting</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
-<span class="c1">// Note: The end address of the firewall region is also aligned to 4KB.</span>
-<span class="c1">// When the hardware checks the range, it internally adds 0x1000 to the end address, but the final byte at that address is not included.</span>
-<span class="c1">// To ensure the actual protected range is as intended, the software subtracts 4KB from the desired end address,</span>
-<span class="c1">// so that when the hardware adds 4KB, the effective range ends as expected.</span>
+<span class="c1">// Note: The len between region start and end must be a multiple of 4KB</span>
 <span class="n">setting</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">NON_SECURE_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
 
 <span class="c1">// bit0 configures non-secure master’s read access; bit1 configures write access.</span>
 <span class="c1">// bit0 = 0 means read is allowed; bit1 = 1 means write is denied.</span>
-<span class="n">setting</span><span class="p">.</span><span class="n">NoneSecureAccessAttr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x20</span><span class="p">;</span>
+<span class="n">setting</span><span class="p">.</span><span class="n">NoneSecureAccessAttr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">;</span>
 
 <span class="c1">// The function automatically locks the region after configuration.</span>
 <span class="n">Firewall_ConfigureRegion</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">setting</span><span class="p">);</span>
@@ -726,8 +732,8 @@ For APB/AHB Firewalls: Only permissions are configured (start/end addresses are 
 </dl>
 </li>
 <li><dl class="simple">
-<dt>MCU encounters exceptions accessing main domain address space due to Firewall:</dt><dd><ul class="simple">
-<li><p>Confirm whether the firewall on the corresponding address space in the main domain is blocking MCU access.</p></li>
+<dt>MCU encounters exceptions accessing Main domain address space due to Firewall:</dt><dd><ul class="simple">
+<li><p>Confirm whether the firewall on the corresponding address space in the Main domain is blocking MCU access.</p></li>
 <li><p>Check whether the access location overlaps with other firewall configurations, which could lead to stricter permissions.</p></li>
 </ul>
 </dd>
@@ -743,7 +749,7 @@ For APB/AHB Firewalls: Only permissions are configured (start/end addresses are 
 </li>
 <li><dl class="simple">
 <dt>Modify Firewall register configuration at runtime:</dt><dd><ul class="simple">
-<li><p>will cause system unexpected error.</p></li>
+<li><p>will cause unexpected system errors.</p></li>
 </ul>
 </dd>
 </dl>
@@ -799,7 +805,7 @@ For APB/AHB Firewalls: Only permissions are configured (start/end addresses are 
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

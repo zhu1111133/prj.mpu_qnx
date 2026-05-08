@@ -47,7 +47,7 @@
   
   
     <title>12.3. Global Time Source Configurations</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="12.4. MCU Time Synchronization" href="j6_mcu_timesync_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -324,7 +324,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_pps_en.html" class="md-nav__link">12.5. PPS Descriptions</a>
+      <a href="j6_pps_en.html" class="md-nav__link">12.5. PPS Description</a>
       
     
     </li>
@@ -389,7 +389,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -433,7 +433,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -468,14 +468,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -503,9 +510,9 @@
             
   <section id="global-time-source-configurations">
 <h1 id="j6-sysdev-timesync-j6-sysdev-global-time-en--page-root"><span class="section-number">12.3. </span>Global Time Source Configurations<a class="headerlink" href="#j6-sysdev-timesync-j6-sysdev-global-time-en--page-root" title="Link to this heading">¶</a></h1>
-<p id="global-time">Since the current system includes multiple timelines such as systime, PHC, and RTC, and different modules support selecting different timelines for their timestamp logs, a unified timeline is essential for consistent timestamps across modules. To address this, a new <cite>hb_systime</cite> module has been introduced to standardize the timeline selection across all system modules. The module provides the following functionality:</p>
+<p id="global-time">Since the current system includes multiple <code class="docutils literal notranslate"><span class="pre">timeline</span></code> such as SYSTIME, PHC, and RTC, and different modules support selecting different <code class="docutils literal notranslate"><span class="pre">timelines</span></code> for their timestamp logs, a unified timeline is essential for consistent timestamps across modules. To address this, a new <code class="docutils literal notranslate"><span class="pre">hb_systime</span></code> module has been introduced to standardize the timeline selection across all system modules. The module provides the following functionality:</p>
 <ol class="arabic simple">
-<li><p>Parse the default timeline configuration in DTS.</p></li>
+<li><p>Parse the default <code class="docutils literal notranslate"><span class="pre">timeline</span></code> configuration in DTS.</p></li>
 </ol>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">globaltime</span><span class="p">:</span> <span class="n">globaltime</span> <span class="p">{</span>
                     <span class="n">compatible</span> <span class="o">=</span> <span class="s2">"hobot,globaltime"</span><span class="p">;</span>
@@ -515,25 +522,25 @@
     <span class="p">};</span>
 </pre></div>
 </div>
-<p>The <cite>globaltime</cite> property in the DTS specifies the system’s default global timeline. The mapping is as follows:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">globaltime</span></code> property in the DTS specifies the system’s default global <code class="docutils literal notranslate"><span class="pre">timeline</span></code>. The mapping is as follows:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">0</span><span class="p">:</span><span class="n">systime</span>
 <span class="mi">1</span><span class="p">:</span><span class="n">phc</span>
 <span class="mi">2</span><span class="p">:</span><span class="n">rtc</span>
 </pre></div>
 </div>
-<p>If the PHC time from a network card is selected as the timeline, the <cite>phc-index</cite> property determines which network card’s PHC time to use. The mapping is as follows:</p>
+<p>If the PHC time from a network card is selected as the <code class="docutils literal notranslate"><span class="pre">timeline</span></code>, the <code class="docutils literal notranslate"><span class="pre">phc-index</span></code> property determines which network card’s PHC time to use. The mapping is as follows, If there are other network cards, proceed similarly:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">0</span><span class="p">:</span><span class="n">phc0</span>
 <span class="mi">1</span><span class="p">:</span><span class="n">phc1</span>
 </pre></div>
 </div>
 <ol class="arabic simple" start="2">
-<li><p>Provide <cite>/sys</cite> interfaces to the application layer for setting or getting the current system’s global timeline selection. The commands are as follows:</p></li>
+<li><p>Provide <code class="docutils literal notranslate"><span class="pre">/sys</span></code> interfaces to the application layer for setting or getting the current system’s global <code class="docutils literal notranslate"><span class="pre">timeline</span></code> selection. The commands are as follows:</p></li>
 </ol>
-<p>Command to view the current global timeline configuration:</p>
+<p>Command to view the current global <code class="docutils literal notranslate"><span class="pre">timeline</span></code> configuration:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">globaltime</span>
 </pre></div>
 </div>
-<p>Command to set the global timeline option:</p>
+<p>Command to set the global <code class="docutils literal notranslate"><span class="pre">timeline</span></code> option:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">echo</span> <span class="mi">0</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">globaltime</span>
 <span class="ow">or</span>
 <span class="n">echo</span> <span class="mi">1</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">globaltime</span>
@@ -542,11 +549,9 @@
 </pre></div>
 </div>
 <ol class="arabic simple" start="3">
-<li><p>Provide <cite>/sys</cite> interfaces to the application layer for setting and getting the selected PHC index.</p></li>
+<li><p>Provide <code class="docutils literal notranslate"><span class="pre">/sys</span></code> interfaces to the application layer for setting and getting the selected PHC index.</p></li>
 </ol>
-<blockquote>
-<div><p>Command to view the selected PHC index:</p>
-</div></blockquote>
+<p>Command to view the selected PHC index:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">phcindex</span>
 </pre></div>
 </div>
@@ -556,16 +561,16 @@
 <span class="n">echo</span> <span class="mi">1</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">phcindex</span>
 </pre></div>
 </div>
-<p>Note: Make sure the <cite>phc-index</cite> value does not exceed the actual number of network cards.</p>
+<p>Note: Make sure the <code class="docutils literal notranslate"><span class="pre">phc-index</span></code> value does not exceed the actual number of network cards.</p>
 <ol class="arabic simple" start="4">
-<li><p>Provide kernel interfaces for other modules. These interfaces allow other kernel modules to determine the current timeline and the selected PHC, as follows:</p></li>
+<li><p>Provide kernel interfaces for other modules. These interfaces allow other kernel modules to determine the current <code class="docutils literal notranslate"><span class="pre">timeline</span></code> and the selected PHC, as follows:</p></li>
 </ol>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">int32_t</span> <span class="n">hobot_get_global_time_type</span><span class="p">(</span><span class="n">uint32_t</span> <span class="o">*</span><span class="n">global_time_type</span><span class="p">);</span>
 
 <span class="n">int32_t</span> <span class="n">hobot_get_phc_index</span><span class="p">(</span><span class="n">uint32_t</span> <span class="o">*</span><span class="n">phc_index</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>The source code directory is located at：hardware/basesys-qnx/global_time.</p>
+<p>The source code directory is located at：<code class="docutils literal notranslate"><span class="pre">hardware/basesys-qnx/global_time</span></code>.</p>
 </section>
 
 
@@ -615,7 +620,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

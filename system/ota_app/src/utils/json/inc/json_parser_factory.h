@@ -22,6 +22,7 @@
 #include "interface/json_storer_interface.h"
 #include "interface/json_parser_interface.h"
 #include "json_memory.h"
+// PRQA S 2323, 3128, 3333 EOF # 2323 overriding virtual function; 3128 function pointer conversion; 3333 narrowing conversion
 
 namespace bosch
 {
@@ -86,7 +87,7 @@ private:
     template <class T>
     JsonParserBaseItem* allocateItem(JsonParserInterface& parser)
     {
-        void* ptr = m_json_memory.allocate<T>();
+        void* const ptr = m_json_memory.allocate<T>();
         if (ptr) {
             return new (ptr) T(parser);
         }

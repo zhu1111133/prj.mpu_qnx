@@ -6,11 +6,9 @@
  */
 
 /dts-v1/;
-#include "hobot-pinctrl-j6b.dtsi"
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/hobot/hobot_j6b_ipc.h>
 #include <dt-bindings/hobot/hobot_j6b_clk.h>
-#include "hobot-j6b-boardcfg.dtsi"
 #include "hobot-j6b-pm.dtsi"
 #include "hobot-j6b-scmi.dtsi"
 
@@ -135,8 +133,21 @@
 			hs200-tuning-point= <24>;
 		};
 
-
 		eth0: gmac0 {
+			status = "disabled";
+			compatible = "hobot,j6-gmac";
+			//mac-address = [de 03 5e 33 44 00];
+			phy-mode = "rgmii-id";
+			#address-cells = <0x1>;
+			#size-cells = <0x0>;
+			reg = <0x0 0x25014000 0x0 0x2000>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_emac1>;
+			clocks = <&scmi_clk CLK_IDX_ETH1_MAC_TX_CLK >;
+			clock-names = "tx";
+		};
+
+		eth1: gmac1 {
 			status = "disabled";
 			compatible = "hobot,j6-gmac";
 			//mac-address = [de 03 5e 33 44 00];
@@ -150,18 +161,8 @@
 			clock-names = "tx";
 		};
 
-		eth1: gmac1 {
-			status = "disabled";
-			compatible = "hobot,j6-gmac";
-			//mac-address = [de 03 5e 33 44 00];
-			phy-mode = "rgmii-id";
-			#address-cells = <0x1>;
-			#size-cells = <0x0>;
-			reg = <0x0 0x25014000 0x0 0x2000>;
-			pinctrl-names = "default";
-			pinctrl-0 = <&peri_emac1>;
-			clocks = <&scmi_clk CLK_IDX_ETH1_MAC_TX_CLK >;
-			clock-names = "tx";
+		canfd_eth0: canfd-eth {
+			compatible = "hobot,canfd-eth";
 		};
 
 		ipc_mcu_ddr_reserved: ipc_mcu_ddr_reserved@B4000000 {

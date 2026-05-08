@@ -47,7 +47,7 @@
   
   
     <title>3.15.3. Configuration Description</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.15.4. API" href="mcu_mcallcdd_resource_ecuc_3_api_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -382,71 +382,69 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#version-parameters" class="md-nav__link">3.15.3.2. Version Parameters</a>
-        </li>
-        <li class="md-nav__item"><a href="#eb-tresos-configurations" class="md-nav__link">3.15.3.3. EB Tresos Configurations</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#eb-tresos-configurations" class="md-nav__link">3.15.3.2. EB Tresos Configurations</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#resource" class="md-nav__link">3.15.3.3.1. Resource</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#resource" class="md-nav__link">3.15.3.2.1. Resource</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#container-resourcegeneral" class="md-nav__link">3.15.3.3.1.1. Container: ResourceGeneral</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#container-resourcegeneral" class="md-nav__link">3.15.3.2.1.1. Container: ResourceGeneral</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#parameter-resourcesubderivative" class="md-nav__link">3.15.3.3.1.1.1. Parameter: ResourceSubderivative</a>
+        <li class="md-nav__item"><a href="#parameter-resourcesubderivative" class="md-nav__link">3.15.3.2.1.1.1. Parameter: ResourceSubderivative</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#container-commonpublishedinfomation" class="md-nav__link">3.15.3.3.1.2. Container: CommonPublishedInfomation</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#container-commonpublishedinformation" class="md-nav__link">3.15.3.2.1.2. Container: CommonPublishedInformation</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#ar-release-major-version" class="md-nav__link">3.15.3.3.1.2.1. Ar Release Major Version</a>
+        <li class="md-nav__item"><a href="#ar-release-major-version" class="md-nav__link">3.15.3.2.1.2.1. Ar Release Major Version</a>
         </li>
-        <li class="md-nav__item"><a href="#ar-release-minor-version" class="md-nav__link">3.15.3.3.1.2.2. Ar Release Minor Version</a>
+        <li class="md-nav__item"><a href="#ar-release-minor-version" class="md-nav__link">3.15.3.2.1.2.2. Ar Release Minor Version</a>
         </li>
-        <li class="md-nav__item"><a href="#ar-release-revision-version" class="md-nav__link">3.15.3.3.1.2.3. Ar Release Revision Version</a>
+        <li class="md-nav__item"><a href="#ar-release-revision-version" class="md-nav__link">3.15.3.2.1.2.3. Ar Release Revision Version</a>
         </li>
-        <li class="md-nav__item"><a href="#vendor-id" class="md-nav__link">3.15.3.3.1.2.4. Vendor Id</a>
+        <li class="md-nav__item"><a href="#vendor-id" class="md-nav__link">3.15.3.2.1.2.4. Vendor Id</a>
         </li>
-        <li class="md-nav__item"><a href="#module-id" class="md-nav__link">3.15.3.3.1.2.5. Module Id</a>
+        <li class="md-nav__item"><a href="#module-id" class="md-nav__link">3.15.3.2.1.2.5. Module Id</a>
         </li>
-        <li class="md-nav__item"><a href="#sw-major-version" class="md-nav__link">3.15.3.3.1.2.6. Sw Major Version</a>
+        <li class="md-nav__item"><a href="#sw-major-version" class="md-nav__link">3.15.3.2.1.2.6. Sw Major Version</a>
         </li>
-        <li class="md-nav__item"><a href="#sw-minor-version" class="md-nav__link">3.15.3.3.1.2.7. Sw Minor Version</a>
+        <li class="md-nav__item"><a href="#sw-minor-version" class="md-nav__link">3.15.3.2.1.2.7. Sw Minor Version</a>
         </li>
-        <li class="md-nav__item"><a href="#sw-patch-version" class="md-nav__link">3.15.3.3.1.2.8. Sw Patch Version</a>
-        </li></ul>
-            </nav>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#ecuc" class="md-nav__link">3.15.3.3.2. EcuC</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#container-ecucgeneral" class="md-nav__link">3.15.3.3.2.1. Container: EcuCGeneral</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#parameter-ecucselectedloadableref" class="md-nav__link">3.15.3.3.2.1.1. Parameter: EcucSelectedLoadableRef</a>
-        </li>
-        <li class="md-nav__item"><a href="#parameter-ecucselectedpostbuildvariantref" class="md-nav__link">3.15.3.3.2.1.2. Parameter: EcucSelectedPostBuildVariantRef</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#container-ecuchardware" class="md-nav__link">3.15.3.3.2.2. Container: EcucHardware</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sub-container-ecuccoredefinition" class="md-nav__link">3.15.3.3.2.2.1. Sub-container: EcucCoreDefinition</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#parameter-ecuccoreid" class="md-nav__link">3.15.3.3.2.2.1.1. Parameter: EcucCoreId</a>
+        <li class="md-nav__item"><a href="#sw-patch-version" class="md-nav__link">3.15.3.2.1.2.8. Sw Patch Version</a>
         </li></ul>
             </nav>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#container-ecucpartitioncollection" class="md-nav__link">3.15.3.3.2.3. Container: EcucPartitionCollection</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#ecuc" class="md-nav__link">3.15.3.2.2. EcuC</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sub-container-ecucpartition" class="md-nav__link">3.15.3.3.2.3.1. Sub-container: EcucPartition</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#container-ecucgeneral" class="md-nav__link">3.15.3.2.2.1. Container: EcuCGeneral</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#parameter-partitioncanberestarted" class="md-nav__link">3.15.3.3.2.3.1.1. Parameter: PartitionCanBeRestarted</a>
+        <li class="md-nav__item"><a href="#parameter-ecucselectedloadableref" class="md-nav__link">3.15.3.2.2.1.1. Parameter: EcucSelectedLoadableRef</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-ecucpartitionqmbswmoduleexecution" class="md-nav__link">3.15.3.3.2.3.1.2. Parameter: EcucPartitionQmBswModuleExecution</a>
+        <li class="md-nav__item"><a href="#parameter-ecucselectedpostbuildvariantref" class="md-nav__link">3.15.3.2.2.1.2. Parameter: EcucSelectedPostBuildVariantRef</a>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#parameter-ecucpartitionbswmoduleexecution" class="md-nav__link">3.15.3.3.2.3.1.3. Parameter: EcucPartitionBswModuleExecution</a>
+        <li class="md-nav__item"><a href="#container-ecuchardware" class="md-nav__link">3.15.3.2.2.2. Container: EcucHardware</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sub-container-ecuccoredefinition" class="md-nav__link">3.15.3.2.2.2.1. Sub-container: EcucCoreDefinition</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-ecuccoreid" class="md-nav__link">3.15.3.2.2.2.1.1. Parameter: EcucCoreId</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#parameter-ecuccoredefinition" class="md-nav__link">3.15.3.3.2.3.1.4. Parameter: EcucCoreDefinition</a>
+        <li class="md-nav__item"><a href="#container-ecucpartitioncollection" class="md-nav__link">3.15.3.2.2.3. Container: EcucPartitionCollection</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sub-container-ecucpartition" class="md-nav__link">3.15.3.2.2.3.1. Sub-container: EcucPartition</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-partitioncanberestarted" class="md-nav__link">3.15.3.2.2.3.1.1. Parameter: PartitionCanBeRestarted</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-ecucpartitionqmbswmoduleexecution" class="md-nav__link">3.15.3.2.2.3.1.2. Parameter: EcucPartitionQmBswModuleExecution</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-ecucpartitionbswmoduleexecution" class="md-nav__link">3.15.3.2.2.3.1.3. Parameter: EcucPartitionBswModuleExecution</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-ecuccoredefinition" class="md-nav__link">3.15.3.2.2.3.1.4. Parameter: EcucCoreDefinition</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -454,13 +452,13 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#os" class="md-nav__link">3.15.3.3.3. Os</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#os" class="md-nav__link">3.15.3.2.3. Os</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#container-osgeneral" class="md-nav__link">3.15.3.3.3.1. Container: OsGeneral</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#container-osgeneral" class="md-nav__link">3.15.3.2.3.1. Container: OsGeneral</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#parameter-osappecucpartitionref" class="md-nav__link">3.15.3.3.3.1.1. Parameter: OsAppEcucPartitionRef</a>
+        <li class="md-nav__item"><a href="#parameter-osappecucpartitionref" class="md-nav__link">3.15.3.2.3.1.1. Parameter: OsAppEcucPartitionRef</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-osapplicationcoreref" class="md-nav__link">3.15.3.3.3.1.2. Parameter: OsApplicationCoreRef</a>
+        <li class="md-nav__item"><a href="#parameter-osapplicationcoreref" class="md-nav__link">3.15.3.2.3.1.2. Parameter: OsApplicationCoreRef</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -576,6 +574,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -589,7 +594,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -624,14 +629,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -659,71 +671,69 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#version-parameters" class="md-nav__link">3.15.3.2. Version Parameters</a>
-        </li>
-        <li class="md-nav__item"><a href="#eb-tresos-configurations" class="md-nav__link">3.15.3.3. EB Tresos Configurations</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#eb-tresos-configurations" class="md-nav__link">3.15.3.2. EB Tresos Configurations</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#resource" class="md-nav__link">3.15.3.3.1. Resource</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#resource" class="md-nav__link">3.15.3.2.1. Resource</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#container-resourcegeneral" class="md-nav__link">3.15.3.3.1.1. Container: ResourceGeneral</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#container-resourcegeneral" class="md-nav__link">3.15.3.2.1.1. Container: ResourceGeneral</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#parameter-resourcesubderivative" class="md-nav__link">3.15.3.3.1.1.1. Parameter: ResourceSubderivative</a>
+        <li class="md-nav__item"><a href="#parameter-resourcesubderivative" class="md-nav__link">3.15.3.2.1.1.1. Parameter: ResourceSubderivative</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#container-commonpublishedinfomation" class="md-nav__link">3.15.3.3.1.2. Container: CommonPublishedInfomation</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#container-commonpublishedinformation" class="md-nav__link">3.15.3.2.1.2. Container: CommonPublishedInformation</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#ar-release-major-version" class="md-nav__link">3.15.3.3.1.2.1. Ar Release Major Version</a>
+        <li class="md-nav__item"><a href="#ar-release-major-version" class="md-nav__link">3.15.3.2.1.2.1. Ar Release Major Version</a>
         </li>
-        <li class="md-nav__item"><a href="#ar-release-minor-version" class="md-nav__link">3.15.3.3.1.2.2. Ar Release Minor Version</a>
+        <li class="md-nav__item"><a href="#ar-release-minor-version" class="md-nav__link">3.15.3.2.1.2.2. Ar Release Minor Version</a>
         </li>
-        <li class="md-nav__item"><a href="#ar-release-revision-version" class="md-nav__link">3.15.3.3.1.2.3. Ar Release Revision Version</a>
+        <li class="md-nav__item"><a href="#ar-release-revision-version" class="md-nav__link">3.15.3.2.1.2.3. Ar Release Revision Version</a>
         </li>
-        <li class="md-nav__item"><a href="#vendor-id" class="md-nav__link">3.15.3.3.1.2.4. Vendor Id</a>
+        <li class="md-nav__item"><a href="#vendor-id" class="md-nav__link">3.15.3.2.1.2.4. Vendor Id</a>
         </li>
-        <li class="md-nav__item"><a href="#module-id" class="md-nav__link">3.15.3.3.1.2.5. Module Id</a>
+        <li class="md-nav__item"><a href="#module-id" class="md-nav__link">3.15.3.2.1.2.5. Module Id</a>
         </li>
-        <li class="md-nav__item"><a href="#sw-major-version" class="md-nav__link">3.15.3.3.1.2.6. Sw Major Version</a>
+        <li class="md-nav__item"><a href="#sw-major-version" class="md-nav__link">3.15.3.2.1.2.6. Sw Major Version</a>
         </li>
-        <li class="md-nav__item"><a href="#sw-minor-version" class="md-nav__link">3.15.3.3.1.2.7. Sw Minor Version</a>
+        <li class="md-nav__item"><a href="#sw-minor-version" class="md-nav__link">3.15.3.2.1.2.7. Sw Minor Version</a>
         </li>
-        <li class="md-nav__item"><a href="#sw-patch-version" class="md-nav__link">3.15.3.3.1.2.8. Sw Patch Version</a>
-        </li></ul>
-            </nav>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#ecuc" class="md-nav__link">3.15.3.3.2. EcuC</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#container-ecucgeneral" class="md-nav__link">3.15.3.3.2.1. Container: EcuCGeneral</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#parameter-ecucselectedloadableref" class="md-nav__link">3.15.3.3.2.1.1. Parameter: EcucSelectedLoadableRef</a>
-        </li>
-        <li class="md-nav__item"><a href="#parameter-ecucselectedpostbuildvariantref" class="md-nav__link">3.15.3.3.2.1.2. Parameter: EcucSelectedPostBuildVariantRef</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#container-ecuchardware" class="md-nav__link">3.15.3.3.2.2. Container: EcucHardware</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sub-container-ecuccoredefinition" class="md-nav__link">3.15.3.3.2.2.1. Sub-container: EcucCoreDefinition</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#parameter-ecuccoreid" class="md-nav__link">3.15.3.3.2.2.1.1. Parameter: EcucCoreId</a>
+        <li class="md-nav__item"><a href="#sw-patch-version" class="md-nav__link">3.15.3.2.1.2.8. Sw Patch Version</a>
         </li></ul>
             </nav>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#container-ecucpartitioncollection" class="md-nav__link">3.15.3.3.2.3. Container: EcucPartitionCollection</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#ecuc" class="md-nav__link">3.15.3.2.2. EcuC</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sub-container-ecucpartition" class="md-nav__link">3.15.3.3.2.3.1. Sub-container: EcucPartition</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#container-ecucgeneral" class="md-nav__link">3.15.3.2.2.1. Container: EcuCGeneral</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#parameter-partitioncanberestarted" class="md-nav__link">3.15.3.3.2.3.1.1. Parameter: PartitionCanBeRestarted</a>
+        <li class="md-nav__item"><a href="#parameter-ecucselectedloadableref" class="md-nav__link">3.15.3.2.2.1.1. Parameter: EcucSelectedLoadableRef</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-ecucpartitionqmbswmoduleexecution" class="md-nav__link">3.15.3.3.2.3.1.2. Parameter: EcucPartitionQmBswModuleExecution</a>
+        <li class="md-nav__item"><a href="#parameter-ecucselectedpostbuildvariantref" class="md-nav__link">3.15.3.2.2.1.2. Parameter: EcucSelectedPostBuildVariantRef</a>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#parameter-ecucpartitionbswmoduleexecution" class="md-nav__link">3.15.3.3.2.3.1.3. Parameter: EcucPartitionBswModuleExecution</a>
+        <li class="md-nav__item"><a href="#container-ecuchardware" class="md-nav__link">3.15.3.2.2.2. Container: EcucHardware</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sub-container-ecuccoredefinition" class="md-nav__link">3.15.3.2.2.2.1. Sub-container: EcucCoreDefinition</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-ecuccoreid" class="md-nav__link">3.15.3.2.2.2.1.1. Parameter: EcucCoreId</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#parameter-ecuccoredefinition" class="md-nav__link">3.15.3.3.2.3.1.4. Parameter: EcucCoreDefinition</a>
+        <li class="md-nav__item"><a href="#container-ecucpartitioncollection" class="md-nav__link">3.15.3.2.2.3. Container: EcucPartitionCollection</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sub-container-ecucpartition" class="md-nav__link">3.15.3.2.2.3.1. Sub-container: EcucPartition</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-partitioncanberestarted" class="md-nav__link">3.15.3.2.2.3.1.1. Parameter: PartitionCanBeRestarted</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-ecucpartitionqmbswmoduleexecution" class="md-nav__link">3.15.3.2.2.3.1.2. Parameter: EcucPartitionQmBswModuleExecution</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-ecucpartitionbswmoduleexecution" class="md-nav__link">3.15.3.2.2.3.1.3. Parameter: EcucPartitionBswModuleExecution</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-ecuccoredefinition" class="md-nav__link">3.15.3.2.2.3.1.4. Parameter: EcucCoreDefinition</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -731,13 +741,13 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#os" class="md-nav__link">3.15.3.3.3. Os</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#os" class="md-nav__link">3.15.3.2.3. Os</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#container-osgeneral" class="md-nav__link">3.15.3.3.3.1. Container: OsGeneral</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#container-osgeneral" class="md-nav__link">3.15.3.2.3.1. Container: OsGeneral</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#parameter-osappecucpartitionref" class="md-nav__link">3.15.3.3.3.1.1. Parameter: OsAppEcucPartitionRef</a>
+        <li class="md-nav__item"><a href="#parameter-osappecucpartitionref" class="md-nav__link">3.15.3.2.3.1.1. Parameter: OsAppEcucPartitionRef</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-osapplicationcoreref" class="md-nav__link">3.15.3.3.3.1.2. Parameter: OsApplicationCoreRef</a>
+        <li class="md-nav__item"><a href="#parameter-osapplicationcoreref" class="md-nav__link">3.15.3.2.3.1.2. Parameter: OsApplicationCoreRef</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -775,8 +785,8 @@
 code after the compilation and linking is
 completed, but the code point to a flash
 address by means of a pointer, and the data is
-usually provide during the manufacture process
-or at a later stage.</p></td>
+usually provide during the manufacturing
+process or at a later stage.</p></td>
 </tr>
 </tbody>
 </table>
@@ -799,14 +809,10 @@ time, Link time and Post-build time.</p></td>
 </table>
 </section>
 </section>
-<section id="version-parameters">
-<h2 id="version-parameters"><span class="section-number">3.15.3.2. </span>Version Parameters<a class="headerlink" href="#version-parameters" title="Link to this heading">¶</a></h2>
-<p>None.</p>
-</section>
 <section id="eb-tresos-configurations">
-<h2 id="eb-tresos-configurations"><span class="section-number">3.15.3.3. </span>EB Tresos Configurations<a class="headerlink" href="#eb-tresos-configurations" title="Link to this heading">¶</a></h2>
+<h2 id="eb-tresos-configurations"><span class="section-number">3.15.3.2. </span>EB Tresos Configurations<a class="headerlink" href="#eb-tresos-configurations" title="Link to this heading">¶</a></h2>
 <section id="resource">
-<h3 id="resource"><span class="section-number">3.15.3.3.1. </span>Resource<a class="headerlink" href="#resource" title="Link to this heading">¶</a></h3>
+<h3 id="resource"><span class="section-number">3.15.3.2.1. </span>Resource<a class="headerlink" href="#resource" title="Link to this heading">¶</a></h3>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Module Name</strong></p></th>
@@ -846,7 +852,7 @@ parameters.</p></td>
 </tbody>
 </table>
 <section id="container-resourcegeneral">
-<h4 id="container-resourcegeneral"><span class="section-number">3.15.3.3.1.1. </span>Container: ResourceGeneral<a class="headerlink" href="#container-resourcegeneral" title="Link to this heading">¶</a></h4>
+<h4 id="container-resourcegeneral"><span class="section-number">3.15.3.2.1.1. </span>Container: ResourceGeneral<a class="headerlink" href="#container-resourcegeneral" title="Link to this heading">¶</a></h4>
 <p>This container includes all general Resource module configuration parameters.</p>
 <table>
 <thead>
@@ -866,7 +872,7 @@ Parameters</strong></p></td>
 </tbody>
 </table>
 <section id="parameter-resourcesubderivative">
-<h5 id="parameter-resourcesubderivative"><span class="section-number">3.15.3.3.1.1.1. </span>Parameter: ResourceSubderivative<a class="headerlink" href="#parameter-resourcesubderivative" title="Link to this heading">¶</a></h5>
+<h5 id="parameter-resourcesubderivative"><span class="section-number">3.15.3.2.1.1.1. </span>Parameter: ResourceSubderivative<a class="headerlink" href="#parameter-resourcesubderivative" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -878,7 +884,7 @@ Parameters</strong></p></td>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td><p>Define the Resource
-Subdivitive to be used.</p></td>
+Subderivate to be used.</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -929,10 +935,10 @@ Variant Value</strong></p></td>
 </table>
 </section>
 </section>
-<section id="container-commonpublishedinfomation">
-<h4 id="container-commonpublishedinfomation"><span class="section-number">3.15.3.3.1.2. </span>Container: CommonPublishedInfomation<a class="headerlink" href="#container-commonpublishedinfomation" title="Link to this heading">¶</a></h4>
+<section id="container-commonpublishedinformation">
+<h4 id="container-commonpublishedinformation"><span class="section-number">3.15.3.2.1.2. </span>Container: CommonPublishedInformation<a class="headerlink" href="#container-commonpublishedinformation" title="Link to this heading">¶</a></h4>
 <section id="ar-release-major-version">
-<h5 id="ar-release-major-version"><span class="section-number">3.15.3.3.1.2.1. </span>Ar Release Major Version<a class="headerlink" href="#ar-release-major-version" title="Link to this heading">¶</a></h5>
+<h5 id="ar-release-major-version"><span class="section-number">3.15.3.2.1.2.1. </span>Ar Release Major Version<a class="headerlink" href="#ar-release-major-version" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -980,7 +986,7 @@ Value</strong></p></td>
 </table>
 </section>
 <section id="ar-release-minor-version">
-<h5 id="ar-release-minor-version"><span class="section-number">3.15.3.3.1.2.2. </span>Ar Release Minor Version<a class="headerlink" href="#ar-release-minor-version" title="Link to this heading">¶</a></h5>
+<h5 id="ar-release-minor-version"><span class="section-number">3.15.3.2.1.2.2. </span>Ar Release Minor Version<a class="headerlink" href="#ar-release-minor-version" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1028,7 +1034,7 @@ Value</strong></p></td>
 </table>
 </section>
 <section id="ar-release-revision-version">
-<h5 id="ar-release-revision-version"><span class="section-number">3.15.3.3.1.2.3. </span>Ar Release Revision Version<a class="headerlink" href="#ar-release-revision-version" title="Link to this heading">¶</a></h5>
+<h5 id="ar-release-revision-version"><span class="section-number">3.15.3.2.1.2.3. </span>Ar Release Revision Version<a class="headerlink" href="#ar-release-revision-version" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1077,7 +1083,7 @@ Value</strong></p></td>
 </table>
 </section>
 <section id="vendor-id">
-<h5 id="vendor-id"><span class="section-number">3.15.3.3.1.2.4. </span>Vendor Id<a class="headerlink" href="#vendor-id" title="Link to this heading">¶</a></h5>
+<h5 id="vendor-id"><span class="section-number">3.15.3.2.1.2.4. </span>Vendor Id<a class="headerlink" href="#vendor-id" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1093,7 +1099,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>196</p></td>
@@ -1108,7 +1114,7 @@ list</p></td>
 </table>
 </section>
 <section id="module-id">
-<h5 id="module-id"><span class="section-number">3.15.3.3.1.2.5. </span>Module Id<a class="headerlink" href="#module-id" title="Link to this heading">¶</a></h5>
+<h5 id="module-id"><span class="section-number">3.15.3.2.1.2.5. </span>Module Id<a class="headerlink" href="#module-id" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1124,7 +1130,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>255</p></td>
@@ -1139,7 +1145,7 @@ list</p></td>
 </table>
 </section>
 <section id="sw-major-version">
-<h5 id="sw-major-version"><span class="section-number">3.15.3.3.1.2.6. </span>Sw Major Version<a class="headerlink" href="#sw-major-version" title="Link to this heading">¶</a></h5>
+<h5 id="sw-major-version"><span class="section-number">3.15.3.2.1.2.6. </span>Sw Major Version<a class="headerlink" href="#sw-major-version" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1154,7 +1160,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>1</p></td>
@@ -1169,7 +1175,7 @@ list</p></td>
 </table>
 </section>
 <section id="sw-minor-version">
-<h5 id="sw-minor-version"><span class="section-number">3.15.3.3.1.2.7. </span>Sw Minor Version<a class="headerlink" href="#sw-minor-version" title="Link to this heading">¶</a></h5>
+<h5 id="sw-minor-version"><span class="section-number">3.15.3.2.1.2.7. </span>Sw Minor Version<a class="headerlink" href="#sw-minor-version" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1184,7 +1190,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>0</p></td>
@@ -1199,7 +1205,7 @@ list</p></td>
 </table>
 </section>
 <section id="sw-patch-version">
-<h5 id="sw-patch-version"><span class="section-number">3.15.3.3.1.2.8. </span>Sw Patch Version<a class="headerlink" href="#sw-patch-version" title="Link to this heading">¶</a></h5>
+<h5 id="sw-patch-version"><span class="section-number">3.15.3.2.1.2.8. </span>Sw Patch Version<a class="headerlink" href="#sw-patch-version" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1214,7 +1220,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>0</p></td>
@@ -1231,7 +1237,7 @@ list</p></td>
 </section>
 </section>
 <section id="ecuc">
-<h3 id="ecuc"><span class="section-number">3.15.3.3.2. </span>EcuC<a class="headerlink" href="#ecuc" title="Link to this heading">¶</a></h3>
+<h3 id="ecuc"><span class="section-number">3.15.3.2.2. </span>EcuC<a class="headerlink" href="#ecuc" title="Link to this heading">¶</a></h3>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Module Name</strong></p></th>
@@ -1286,7 +1292,7 @@ parameters of PostBuild.</p></td>
 </tbody>
 </table>
 <section id="container-ecucgeneral">
-<h4 id="container-ecucgeneral"><span class="section-number">3.15.3.3.2.1. </span>Container: EcuCGeneral<a class="headerlink" href="#container-ecucgeneral" title="Link to this heading">¶</a></h4>
+<h4 id="container-ecucgeneral"><span class="section-number">3.15.3.2.2.1. </span>Container: EcuCGeneral<a class="headerlink" href="#container-ecucgeneral" title="Link to this heading">¶</a></h4>
 <p>This container includes all general EcuC module configuration parameters.</p>
 <table>
 <thead>
@@ -1306,7 +1312,7 @@ Parameters</strong></p></td>
 </tbody>
 </table>
 <section id="parameter-ecucselectedloadableref">
-<h5 id="parameter-ecucselectedloadableref"><span class="section-number">3.15.3.3.2.1.1. </span>Parameter: EcucSelectedLoadableRef<a class="headerlink" href="#parameter-ecucselectedloadableref" title="Link to this heading">¶</a></h5>
+<h5 id="parameter-ecucselectedloadableref"><span class="section-number">3.15.3.2.2.1.1. </span>Parameter: EcucSelectedLoadableRef<a class="headerlink" href="#parameter-ecucselectedloadableref" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1372,8 +1378,7 @@ Class</strong></p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Value
 Configuration
@@ -1390,8 +1395,7 @@ Class</strong></p></td>
 <tr class="row-even"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Scope</strong></p></td>
 <td><p>ECU</p></td>
@@ -1407,7 +1411,7 @@ ANT-POST-BUILD</p></td>
 </table>
 </section>
 <section id="parameter-ecucselectedpostbuildvariantref">
-<h5 id="parameter-ecucselectedpostbuildvariantref"><span class="section-number">3.15.3.3.2.1.2. </span>Parameter: EcucSelectedPostBuildVariantRef<a class="headerlink" href="#parameter-ecucselectedpostbuildvariantref" title="Link to this heading">¶</a></h5>
+<h5 id="parameter-ecucselectedpostbuildvariantref"><span class="section-number">3.15.3.2.2.1.2. </span>Parameter: EcucSelectedPostBuildVariantRef<a class="headerlink" href="#parameter-ecucselectedpostbuildvariantref" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1473,8 +1477,7 @@ Class</strong></p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Value
 Configuration
@@ -1491,8 +1494,7 @@ Class</strong></p></td>
 <tr class="row-even"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Scope</strong></p></td>
 <td><p>ECU</p></td>
@@ -1509,7 +1511,7 @@ ANT-POST-BUILD</p></td>
 </section>
 </section>
 <section id="container-ecuchardware">
-<h4 id="container-ecuchardware"><span class="section-number">3.15.3.3.2.2. </span>Container: EcucHardware<a class="headerlink" href="#container-ecuchardware" title="Link to this heading">¶</a></h4>
+<h4 id="container-ecuchardware"><span class="section-number">3.15.3.2.2.2. </span>Container: EcucHardware<a class="headerlink" href="#container-ecuchardware" title="Link to this heading">¶</a></h4>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Container
@@ -1538,9 +1540,7 @@ SubContainers</strong></p></th>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>Container Name</strong></p></td>
-<td><p><strong>Mu
-ltipli
-city</strong></p></td>
+<td><p><strong>Multiplicity</strong></p></td>
 <td><p><strong>Scope / Dependency</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p>EcucCoreDefinition</p></td>
@@ -1551,7 +1551,7 @@ definitions.</p></td>
 </tbody>
 </table>
 <section id="sub-container-ecuccoredefinition">
-<h5 id="sub-container-ecuccoredefinition"><span class="section-number">3.15.3.3.2.2.1. </span>Sub-container: EcucCoreDefinition<a class="headerlink" href="#sub-container-ecuccoredefinition" title="Link to this heading">¶</a></h5>
+<h5 id="sub-container-ecuccoredefinition"><span class="section-number">3.15.3.2.2.2.1. </span>Sub-container: EcucCoreDefinition<a class="headerlink" href="#sub-container-ecuccoredefinition" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Container
@@ -1571,7 +1571,7 @@ Parameters</strong></p></td>
 </tbody>
 </table>
 <section id="parameter-ecuccoreid">
-<h6 id="parameter-ecuccoreid"><span class="section-number">3.15.3.3.2.2.1.1. </span>Parameter: EcucCoreId<a class="headerlink" href="#parameter-ecuccoreid" title="Link to this heading">¶</a></h6>
+<h6 id="parameter-ecuccoreid"><span class="section-number">3.15.3.2.2.2.1.1. </span>Parameter: EcucCoreId<a class="headerlink" href="#parameter-ecuccoreid" title="Link to this heading">¶</a></h6>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1582,8 +1582,7 @@ Parameters</strong></p></td>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>Define the Resource
-Subdivitive to be used.</p></td>
+<td><p>ID of the core.</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1652,7 +1651,7 @@ Class</strong></p></td>
 </section>
 </section>
 <section id="container-ecucpartitioncollection">
-<h4 id="container-ecucpartitioncollection"><span class="section-number">3.15.3.3.2.3. </span>Container: EcucPartitionCollection<a class="headerlink" href="#container-ecucpartitioncollection" title="Link to this heading">¶</a></h4>
+<h4 id="container-ecucpartitioncollection"><span class="section-number">3.15.3.2.2.3. </span>Container: EcucPartitionCollection<a class="headerlink" href="#container-ecucpartitioncollection" title="Link to this heading">¶</a></h4>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Container
@@ -1691,7 +1690,7 @@ definitions.</p></td>
 </tbody>
 </table>
 <section id="sub-container-ecucpartition">
-<h5 id="sub-container-ecucpartition"><span class="section-number">3.15.3.3.2.3.1. </span>Sub-container: EcucPartition<a class="headerlink" href="#sub-container-ecucpartition" title="Link to this heading">¶</a></h5>
+<h5 id="sub-container-ecucpartition"><span class="section-number">3.15.3.2.2.3.1. </span>Sub-container: EcucPartition<a class="headerlink" href="#sub-container-ecucpartition" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Container
@@ -1710,7 +1709,7 @@ Parameters</strong></p></td>
 </tbody>
 </table>
 <section id="parameter-partitioncanberestarted">
-<h6 id="parameter-partitioncanberestarted"><span class="section-number">3.15.3.3.2.3.1.1. </span>Parameter: PartitionCanBeRestarted<a class="headerlink" href="#parameter-partitioncanberestarted" title="Link to this heading">¶</a></h6>
+<h6 id="parameter-partitioncanberestarted"><span class="section-number">3.15.3.2.2.3.1.1. </span>Parameter: PartitionCanBeRestarted<a class="headerlink" href="#parameter-partitioncanberestarted" title="Link to this heading">¶</a></h6>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1743,7 +1742,7 @@ can not be restarted.</p>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Type</strong></p></td>
-<td><p>EcucIntegerParamDef</p></td>
+<td><p>EcucBooleanParamDef</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1795,7 +1794,7 @@ Class</strong></p></td>
 </table>
 </section>
 <section id="parameter-ecucpartitionqmbswmoduleexecution">
-<h6 id="parameter-ecucpartitionqmbswmoduleexecution"><span class="section-number">3.15.3.3.2.3.1.2. </span>Parameter: EcucPartitionQmBswModuleExecution<a class="headerlink" href="#parameter-ecucpartitionqmbswmoduleexecution" title="Link to this heading">¶</a></h6>
+<h6 id="parameter-ecucpartitionqmbswmoduleexecution"><span class="section-number">3.15.3.2.2.3.1.2. </span>Parameter: EcucPartitionQmBswModuleExecution<a class="headerlink" href="#parameter-ecucpartitionqmbswmoduleexecution" title="Link to this heading">¶</a></h6>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1810,7 +1809,7 @@ BSW.</p>
 <p>true: the partition
 runs QM BSW.</p>
 <p>false: the partition
-runs none QM BSW.</p>
+runs no QM BSW.</p>
 </td>
 <td></td>
 <td></td>
@@ -1878,7 +1877,7 @@ Class</strong></p></td>
 </table>
 </section>
 <section id="parameter-ecucpartitionbswmoduleexecution">
-<h6 id="parameter-ecucpartitionbswmoduleexecution"><span class="section-number">3.15.3.3.2.3.1.3. </span>Parameter: EcucPartitionBswModuleExecution<a class="headerlink" href="#parameter-ecucpartitionbswmoduleexecution" title="Link to this heading">¶</a></h6>
+<h6 id="parameter-ecucpartitionbswmoduleexecution"><span class="section-number">3.15.3.2.2.3.1.3. </span>Parameter: EcucPartitionBswModuleExecution<a class="headerlink" href="#parameter-ecucpartitionbswmoduleexecution" title="Link to this heading">¶</a></h6>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -1965,7 +1964,7 @@ Class</strong></p></td>
 </table>
 </section>
 <section id="parameter-ecuccoredefinition">
-<h6 id="parameter-ecuccoredefinition"><span class="section-number">3.15.3.3.2.3.1.4. </span>Parameter: EcucCoreDefinition<a class="headerlink" href="#parameter-ecuccoredefinition" title="Link to this heading">¶</a></h6>
+<h6 id="parameter-ecuccoredefinition"><span class="section-number">3.15.3.2.2.3.1.4. </span>Parameter: EcucCoreDefinition<a class="headerlink" href="#parameter-ecuccoredefinition" title="Link to this heading">¶</a></h6>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -2066,7 +2065,7 @@ Class</strong></p></td>
 </section>
 </section>
 <section id="os">
-<h3 id="os"><span class="section-number">3.15.3.3.3. </span>Os<a class="headerlink" href="#os" title="Link to this heading">¶</a></h3>
+<h3 id="os"><span class="section-number">3.15.3.2.3. </span>Os<a class="headerlink" href="#os" title="Link to this heading">¶</a></h3>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Module Name</strong></p></th>
@@ -2120,7 +2119,7 @@ parameters of PostBuild.</p></td>
 </tbody>
 </table>
 <section id="container-osgeneral">
-<h4 id="container-osgeneral"><span class="section-number">3.15.3.3.3.1. </span>Container: OsGeneral<a class="headerlink" href="#container-osgeneral" title="Link to this heading">¶</a></h4>
+<h4 id="container-osgeneral"><span class="section-number">3.15.3.2.3.1. </span>Container: OsGeneral<a class="headerlink" href="#container-osgeneral" title="Link to this heading">¶</a></h4>
 <p>This container includes all general Os module configuration parameters.</p>
 <table>
 <thead>
@@ -2140,7 +2139,7 @@ Parameters</strong></p></td>
 </tbody>
 </table>
 <section id="parameter-osappecucpartitionref">
-<h5 id="parameter-osappecucpartitionref"><span class="section-number">3.15.3.3.3.1.1. </span>Parameter: OsAppEcucPartitionRef<a class="headerlink" href="#parameter-osappecucpartitionref" title="Link to this heading">¶</a></h5>
+<h5 id="parameter-osappecucpartitionref"><span class="section-number">3.15.3.2.3.1.1. </span>Parameter: OsAppEcucPartitionRef<a class="headerlink" href="#parameter-osappecucpartitionref" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -2206,8 +2205,7 @@ Class</strong></p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Value
 Configuration
@@ -2224,8 +2222,7 @@ Class</strong></p></td>
 <tr class="row-even"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Scope</strong></p></td>
 <td><p>ECU</p></td>
@@ -2241,7 +2238,7 @@ ANT-POST-BUILD</p></td>
 </table>
 </section>
 <section id="parameter-osapplicationcoreref">
-<h5 id="parameter-osapplicationcoreref"><span class="section-number">3.15.3.3.3.1.2. </span>Parameter: OsApplicationCoreRef<a class="headerlink" href="#parameter-osapplicationcoreref" title="Link to this heading">¶</a></h5>
+<h5 id="parameter-osapplicationcoreref"><span class="section-number">3.15.3.2.3.1.2. </span>Parameter: OsApplicationCoreRef<a class="headerlink" href="#parameter-osapplicationcoreref" title="Link to this heading">¶</a></h5>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
@@ -2307,8 +2304,7 @@ Class</strong></p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Value
 Configuration
@@ -2325,8 +2321,7 @@ Class</strong></p></td>
 <tr class="row-even"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Scope</strong></p></td>
 <td><p>ECU</p></td>
@@ -2393,7 +2388,7 @@ ANT-POST-BUILD</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

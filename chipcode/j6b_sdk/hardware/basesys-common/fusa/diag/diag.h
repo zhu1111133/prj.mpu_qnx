@@ -90,7 +90,7 @@ extern bool debug_switch;
 #define DIAG_DRIVER_INIT_NOT_OK 0
 
 #define NCF_MAX_ALLOW_CNT     100
-#define DIAG_CHECK_MODULE_MAX_ID 926
+#define DIAG_CHECK_MODULE_MAX_ID 927
 
 #define DIAG_SUCC                 0 /* no error */
 #define DIAG_EINVAL              -1 /* invalid parameter */
@@ -173,6 +173,10 @@ struct level3_map_setting {
 
 #define TURN_ON_STL_PERIOD_CHECK 1
 #define TURN_OFF_STL_PERIOD_CHECK 2
+#ifdef __QNX__
+#define SHUTDOWN_STL_PERIOD_FLAG   3u
+#endif
+
 #define SELFCHECK_FUSA_INTR_MAX 20u
 
 /*
@@ -355,6 +359,7 @@ void diag_send_open_switch(void);
 void diag_send_close_switch(void);
 void diag_send_open_debug_switch(void);
 void diag_send_close_debug_switch(void);
+uint8_t diag_get_stl_phase(uint16_t module_id);
 int32_t diag_fchm_detect_storm_judge(uint16_t fchm_id, uint16_t fchm_err_code, int8_t on_off_flag);
 #endif  /* end of __DIAGNOSE_DRIVER_HOBOT_H__ */
 

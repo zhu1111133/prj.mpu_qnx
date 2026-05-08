@@ -1,6 +1,6 @@
-#!/bin/bash
+#!/bin/ksh
 
-#---for  ppj_fvg4 proj---
+#---for  cpj_jetour proj---
 
 dec2hex(){
 	printf "0x%x" $1

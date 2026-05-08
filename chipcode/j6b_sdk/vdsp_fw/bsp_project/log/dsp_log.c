@@ -22,6 +22,22 @@
 #define ROUNDUP_VAL (32)
 
 /**
+ * The safety mode does not support the --whole-archive option.
+ * Therefore, some functions or variables need to be called to ensure that the relevant file is properly linked.
+ * Currently, only J6B is required to activate the safety mode, while J6EP does not need to do so.
+*/
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+extern struct remote_resource_table resources;
+void *force_ref_var0 = &resources;
+extern const struct xthal_MPU_entry __xt_mpu_init_table[];
+void *force_ref_var1 = (void *)&__xt_mpu_init_table;
+extern void __reset_hook(void);
+void * force_ref_fun0 = &__reset_hook;
+extern void uart_init(void);
+void * force_ref_fun1 = &uart_init;
+#endif
+
+/**
  * Purpose: Key word for different log level
  * Value: NA
  * Range: NA
@@ -79,7 +95,7 @@ static inline uint32_t vdsp_log_round_up(uint32_t n_div_round_up, uint32_t dcoun
 {
 	return ((((uint32_t)n_div_round_up) + ((uint32_t)dcount) - 1u) / ((uint32_t)dcount)) * ((uint32_t)dcount);
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static inline void vdsp_log_send_to_acore(const uint8_t *data, uint32_t num)
 {
 	static uint8_t *log_shmem = (uint8_t*)&_logbuffer_start;
@@ -87,7 +103,6 @@ static inline void vdsp_log_send_to_acore(const uint8_t *data, uint32_t num)
 	uint32_t write_index = 0, pos, free_log, ps;
 	uint32_t len, need_write;
 	uint32_t dsp_id;
-	int32_t ret;
 
 	ps = xos_disable_interrupts();
 	if (xthal_get_prid() == NUM_VDSP0) {
@@ -138,10 +153,7 @@ static inline void vdsp_log_send_to_acore(const uint8_t *data, uint32_t num)
 
 	if (mbox_log_ready()) {
 		dsp_id = xthal_get_prid();
-		ret = vdsp_vic_int_to_acore(dsp_id, IPI_REASON_LOG);
-		if(ret) {
-			printf("vdsp_vic_int_to_acore failed, ret = %d\n", ret);
-		}
+		(void)vdsp_vic_int_to_acore(dsp_id, IPI_REASON_LOG);
 	}
 }
 
@@ -200,5 +212,40 @@ void vdsp_log_print(uint8_t type, const char *format, ...)
 	if ((0 != log_attr.uart.state)
         && log_level_policy((uint8_t)(log_attr.uart.level != -1 ? log_attr.uart.level : log_attr.level), type)) {
 		printf("%s", hobot_log_buf);
+	}
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+__attribute__((noinline, optnone)) void hobot_memcpy(uint8_t *dst, const uint8_t *src,uint32_t len)
+{
+	volatile uint8_t *p_d;
+	const uint8_t *p_s;
+	uint32_t tmp = len;
+
+	p_d = dst;
+	p_s = src;
+	while(tmp != 0U) {
+		tmp = tmp-1U;
+		*p_d = *p_s;
+		(void)*p_d; //readback
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		p_d = p_d+1;
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		p_s = p_s+1;
+	}
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+__attribute__((noinline, optnone)) void hobot_memset(uint8_t *dst, uint8_t val,uint32_t len)
+{
+	volatile uint8_t *p_d;
+	uint32_t tmp = 0;
+
+	p_d = dst;
+	while(tmp != len) {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		*(p_d + tmp) = val;
+		(void)*(p_d + tmp); //readback
+		tmp = tmp + 1U;
 	}
 }

@@ -37,11 +37,13 @@ variables:
 
 # Variables for build machine pool
   - name: default_pool
-    value: mdp-mpc4-ubuntu-large
+    value: vmss-ubuntu-mpc4fw-large
+  - name: large_pool
+    value: vmss-ubuntu-mpc4fw-large
   - name: medium_pool
-    value: mdp-mpc4-ubuntu-medium
+    value: vmss-ubuntu-mpc4fw-medium
   - name: small_pool
-    value: mdp-mpc4-ubuntu-small
+    value: vmss-ubuntu-mpc4fw-small
   - name: on_prem_pool
     value: onsite_ci_agents_linux
 
@@ -70,7 +72,10 @@ variables:
     ${{ if eq(variables['Build.Reason'], 'PullRequest') }}:
       value: $[ replace(variables['System.PullRequest.SourceBranch'], 'refs/heads/', '') ]
     ${{ else }}:
-      value: $[ replace(variables['Build.SourceBranch'], 'refs/heads/', '') ]
+      ${{ if startsWith(variables['Build.SourceBranch'], 'refs/tags/') }}:
+        value: $[ replace(variables['Build.SourceBranch'], 'refs/tags/', '') ]
+      ${{ else }}:
+        value: $[ replace(variables['Build.SourceBranch'], 'refs/heads/', '') ]
 
 # Variables for determining CCACHE environment
   - name: containerCacheDirectory
@@ -78,17 +83,28 @@ variables:
   - name: hostCacheDirectory
     value: /agent/_work/_temp/.cache
   - name: CCACHE_DIR
-    value: $(containerCacheDirectory)/ccache
+    value: $(Build.SourcesDirectory)/.ccache
   - name: CACHE_VERSION
     value: $(azure_cache_version)
   - name: USE_CACHE
     value: true
+  # Default value - override via FORCE_CCACHE_REFRESH pipeline parameter in develop.yml/pr_develop.yml
+  - name: FORCE_CCACHE_REFRESH
+    value: false
 
 # Variables for determining CONAN environment
+  - name: CONAN_HOME
+    value: $(Pipeline.Workspace)/.conan2
+  - name: CONAN_CACHE_SCOPE
+    value: daily
   - name: CONAN_USER_HOME
     value: $(containerCacheDirectory)/conan
+  # Must live under Pipeline.Workspace so the path is identical inside the
+  # build container and on the host agent. Host-side Post-job Cache@2 cannot
+  # see anything written under $(containerCacheDirectory) in pipelines that
+  # don't explicitly mount hostCacheDirectory:containerCacheDirectory.
   - name: CONAN_DOWNLOAD_CACHE_DIR
-    value: $(CONAN_USER_HOME)/conan_download_cache
+    value: $(Pipeline.Workspace)/.conan_download_cache
 
 # Variables for release artifactory release information
   - name: artifactory_release_base_path
@@ -105,3 +121,15 @@ variables:
     value: mpc4-generic-develop-local/plant_delivery/
   - name: artifactory_server_url
     value: "https://artifactory-02.boschdevcloud.com/artifactory/"
+  - name: artifactory_dev_conan_registry
+    value: mpc4-develop
+  - name: artifactory_temp_conan_registry
+    value: mpc4-temp
+  - name: artifactory_release_conan_registry
+    value: mpc4-release
+  - name: conan_dev_channel
+    value: test
+  - name: conan_test_channel
+    value: temp
+  - name: conan_release_channel
+    value: stable

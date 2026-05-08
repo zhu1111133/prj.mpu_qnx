@@ -24,6 +24,8 @@
 #include "message_ucmm.hpp"
 #include <iostream>
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -97,18 +99,11 @@ PhaseId CampaignPhaseUpdating::updateFinish(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not UcmmUpdateFinishReq message";
-        return getPhaseId();
+        return failAndIdle("CampaignPhaseUpdating::updateFinish");
     }
-    StsId stsId{StsId::kDone};
     Bool result = rmsg->getResult();
     Log_Info(m_paraRef.log) << "update finish, result: " << std::boolalpha << result;
-    if (!result && rmsg->needGetErrorCode()) {
-        // get error code
-        m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
-        stsId = StsId::kUpdating;
-    }
-    cleanCampaignFlags();
+    const StsId stsId = tryRequestHistory(result, rmsg->needGetErrorCode(), msg.getSeqId()) ? StsId::kUpdating : StsId::kDone;
     return changeSts(stsId);
 }
 

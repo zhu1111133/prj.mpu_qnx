@@ -41,7 +41,7 @@ static struct mipi_csi_s g_csi = {};
  */
 #define mipi_rx_op(ops, ...) \
 	({ \
-		int32_t retval; \
+		int32_t retval = 0; \
 		if ((g_csi.rx_ops == NULL) || (g_csi.rx_ops->ops == NULL)) \
 			retval = -EFAULT; \
 		if ((g_csi.rx_dbg_ops != NULL) && (g_csi.rx_dbg_ops->ops != NULL)) \
@@ -375,7 +375,7 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 	dev_add = mipi_csi_tx_add_index(c_tx);
 	if ((tx_do != 0) && (c_tx->tx_enable != 0) && (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED_DEV(dev)) == 0U)) {
 		/* tx open first */
-		if ((g_csi.tx[dev] != NULL) || ((dev_add >= 0) && (g_csi.tx[dev_add] != NULL)))
+		if ((g_csi.tx[(uint32_t)dev] != NULL) || ((dev_add >= 0) && (g_csi.tx[dev_add] != NULL)))
 			return -EBUSY;
 		mipi_debug(NULL, "TX%d open\n", dev);
 		ret = mipi_tx_op(open, dev);
@@ -489,7 +489,7 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 			mipi_debug(NULL, "TX%d add %d attach 0x%x enable %d\n", dev, dev_add, config->attach, config->tx_enable);
 			memcpy(&config->tx_attr, &c_tx->tx_attr, sizeof(struct mipi_dev_cfg_s));
 		}
-		g_csi.tx[dev] = csi;
+		g_csi.tx[(uint32_t)dev] = csi;
 		if (dev_add >= 0) {
 			g_csi.tx[dev_add] = csi;
 			mipi_debug(NULL, "TX%d add %d attach 0x%x\n", dev, dev_add, config->attach);
@@ -600,7 +600,7 @@ static int32_t mipi_csi_detach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 		if (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED_DEV(dev)) == (uint32_t)MIPI_CSI_TX_ATTACHED_DEV(dev)) {
 			mipi_debug(NULL, "TX%d close\n", dev);
 			mipi_tx_op(close, dev);
-			g_csi.tx[dev] = NULL;
+			g_csi.tx[(uint32_t)dev] = NULL;
 			if (dev_add >= 0) {
 				mipi_debug(NULL, "TX%d add close\n", dev_add);
 				mipi_tx_op(close, dev_add);

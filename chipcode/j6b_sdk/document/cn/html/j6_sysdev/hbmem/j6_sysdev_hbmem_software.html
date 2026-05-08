@@ -47,7 +47,7 @@
   
   
     <title>10.3. 软件说明</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,10 +62,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="10.4. debug信息" href="j6_sysdev_hbmem_debug_qnx.html" />
+    <link rel="next" title="10.4. Debug信息" href="j6_sysdev_hbmem_debug_qnx.html" />
     <link rel="prev" title="10.2. 硬件信息" href="j6_sysdev_hbmem_hardware_qnx.html" />
   
    
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -372,7 +372,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_hbmem_debug_qnx.html" class="md-nav__link">10.4. debug信息</a>
+      <a href="j6_sysdev_hbmem_debug_qnx.html" class="md-nav__link">10.4. Debug信息</a>
       
     
     </li>
@@ -437,7 +437,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -531,6 +531,20 @@
     
     
       <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -746,123 +760,111 @@
 <td><p>hb_mem_set_buf_gid</p></td>
 <td><p>通过fd修改该buffer的owner的gid</p></td>
 </tr>
-<tr class="row-even"><td></td>
-<td><p>hb_mem_get_heap_size</p></td>
-<td><p>获取指定heap的size总大小</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p>hb_mem_scatter_alloc_com_buf_with_label</p></td>
-<td><p>申请或者共享内存</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p>hb_mem_get_buffer_process_cons_info_with_share_id</p></td>
-<td><p>获取指定buffer的consume cnt进程信息</p></td>
-</tr>
-<tr class="row-odd"><td><p>内存池功能接口:hb_mem_pool.c</p></td>
+<tr class="row-even"><td><p>内存池功能接口:hb_mem_pool.c</p></td>
 <td><p>hb_mem_pool_create</p></td>
 <td><p>创建内存池</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_pool_destroy</p></td>
 <td><p>销毁内存池</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_pool_alloc_buf</p></td>
 <td><p>在内存池上分配buffer</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_pool_free_buf</p></td>
 <td><p>释放在内存池上分配的内存</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_pool_get_info</p></td>
 <td><p>获取内存池信息</p></td>
 </tr>
-<tr class="row-even"><td><p>共享内存池功能接口:hb_mem_share_pool.c</p></td>
+<tr class="row-odd"><td><p>共享内存池功能接口:hb_mem_share_pool.c</p></td>
 <td><p>hb_mem_share_pool_create</p></td>
 <td><p>创建共享内存池</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_share_pool_destroy</p></td>
 <td><p>销毁共享内存池</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_share_pool_alloc_buf</p></td>
 <td><p>在共享内存池上分配buffer</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_share_pool_free_buf</p></td>
 <td><p>释放在共享内存池上分配的内存</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_share_pool_get_info</p></td>
 <td><p>获取共享内存池信息</p></td>
 </tr>
-<tr class="row-odd"><td><p>内存队列功能接口:hb_mem_queue.c</p></td>
+<tr class="row-even"><td><p>内存队列功能接口:hb_mem_queue.c</p></td>
 <td><p>hb_mem_create_buf_queue</p></td>
 <td><p>创建queue</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_destroy_buf_queue</p></td>
 <td><p>销毁queue</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_dequeue_buf</p></td>
 <td><p>取出queue中的空闲可用slot</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_queue_buf</p></td>
 <td><p>在queue中插入buffer</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_request_buf</p></td>
 <td><p>在queue中请求buffer</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_release_buf</p></td>
 <td><p>释放queue中请求的buffer</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_cancel_buf</p></td>
 <td><p>取消对queue的操作</p></td>
 </tr>
-<tr class="row-even"><td><p>内存共享功能接口:hb_mem_share.c</p></td>
+<tr class="row-odd"><td><p>内存共享功能接口:hb_mem_share.c</p></td>
 <td><p>hb_mem_import_com_buf</p></td>
 <td><p>共享 com_buf</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_import_graph_buf</p></td>
 <td><p>共享 graph buffer</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_inc_com_buf_consume_cnt</p></td>
 <td><p>增加com buffer consume count</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_dec_consume_cnt</p></td>
 <td><p>减少consume count</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_dec_consume_cnt_with_vaddr</p></td>
 <td><p>通过虚拟地址减少consume count</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_inc_graph_buf_consume_cnt</p></td>
 <td><p>增加graph buffer consume count</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_import_com_buf_with_paddr</p></td>
 <td><p>通过物理地址进行import操作</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_import_graph_buf_group</p></td>
 <td><p>共享 graphic buffer group</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_inc_graph_buf_group_consume_cnt</p></td>
 <td><p>增加graphic buffer group consume count</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_dma_copy</p></td>
 <td><p>dma 拷贝</p></td>
 </tr>
@@ -911,7 +913,8 @@ buffer，不影响内存分配，用于debug信息</p></td>
 buffer，不影响内存分配，用于debug信息</p></td>
 </tr>
 <tr class="row-even"><td><p>HB_MEM_USAGE_HW_STITCH</p></td>
-<td><p>表明该内存用于stitch相关模块，不影响内存分配，用于debug信息</p></td>
+<td><p>表明该内存用于stitch相关模块，不影响内存分配，用于debug信息
+J6B 不支持Stitch功能，此属性仅作兼容保留。</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_OPTICAL_FLOW</p></td>
 <td><p>表明该内存用于optical flow相关模块，不影响内存分配，用于debug信息</p></td>
@@ -938,10 +941,12 @@ buffer，不影响内存分配，用于debug信息</p></td>
 <td><p>表明该内存用于ipc相关模块，不影响内存分配，用于debug信息</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_PCIE</p></td>
-<td><p>表明该内存用于PCIe相关模块，不影响内存分配，用于debug信息</p></td>
+<td><p>表明该内存用于PCIe相关模块，不影响内存分配，用于debug信息
+J6B 不支持 PCIe功能，此属性仅作兼容保留。</p></td>
 </tr>
 <tr class="row-even"><td><p>HB_MEM_USAGE_HW_YNR</p></td>
-<td><p>表明该内存用于YNR相关模块，不影响内存分配，用于debug信息</p></td>
+<td><p>表明该内存用于YNR相关模块，不影响内存分配，用于debug信息
+J6B 不支持 YNR 功能，此属性仅作兼容保留。</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_MASK</p></td>
 <td><p>用于获取硬件相关属性的掩码，该掩码下的属性互斥，从上到下优先级依次降低，当指定多个属性或指定为非上述值时，默认指定成“other”</p></td>
@@ -1055,17 +1060,17 @@ buffer</p></td>
 <section id="id3">
 <h2 id="id3"><span class="section-number">10.3.5. </span>内存分配原则<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>Hbmem在ION驱动中分配内存时，首先会去预期的heap上查询是否剩余足够内存。如果没有，则需要从其他heap进行分配。具体分配逻辑如下：
-（cma_reserved=&gt;cma or carveout=&gt;cma or cma）。</p>
+（如果期望在cma_reserved heap上分配内存，若不足则在cma heap上分配；如果期望在carveout heap上分配内存，若不足则在cma heap上分配）。</p>
 </section>
 <section id="id4">
 <h2 id="id4"><span class="section-number">10.3.6. </span>头文件说明<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>libhbmem的对外头文件为hb_mem_mgr.h，hbmem.h和hb_mem_err.h。
-其中hb_mem_mgr.h为libhbmem主要的对外接口文件，其中定义了libhbmem相关操作的所有接口；hbmem.h中为一些兼容接口，如果新开发应用推荐使用对外头文件hb_mem_mgr.h；
+其中hb_mem_mgr.h为libhbmem主要的对外接口文件，其中定义了libhbmem相关操作的所有接口；hbmem.h中为一些兼容接口，新开发应用推荐使用对外头文件hb_mem_mgr.h；
 hb_mem_err.h中定义了libhbmem返回的错误码。</p>
 </section>
 <section id="id5">
 <h2 id="id5"><span class="section-number">10.3.7. </span>静态库和动态库说明<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
-<p>libhbmem编译输出一个静态库文件libhbmemS.a，和两个动态库文件libhbmem.so.1, libhbmem.so.</p>
+<p>libhbmem编译输出一个静态库文件libhbmem.a，和两个动态库文件libhbmem.so.1, libhbmem.so.</p>
 </section>
 </section>
 
@@ -1093,12 +1098,12 @@ hb_mem_err.h中定义了libhbmem返回的错误码。</p>
             </a>
           
           
-            <a href="j6_sysdev_hbmem_debug_qnx.html" title="10.4. debug信息"
+            <a href="j6_sysdev_hbmem_debug_qnx.html" title="10.4. Debug信息"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">10.4. </span>debug信息 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">10.4. </span>Debug信息 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

@@ -47,7 +47,7 @@
   
   
     <title>10.1. 功能说明</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="10.2. 硬件信息" href="j6_sysdev_hbmem_hardware_qnx.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -363,7 +363,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_hbmem_debug_qnx.html" class="md-nav__link">10.4. debug信息</a>
+      <a href="j6_sysdev_hbmem_debug_qnx.html" class="md-nav__link">10.4. Debug信息</a>
       
     
     </li>
@@ -428,7 +428,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -525,6 +525,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -568,11 +582,11 @@
 <h1 id="j6-sysdev-hbmem-j6-sysdev-hbmem-introduce-qnx--page-root"><span class="section-number">10.1. </span>功能说明<a class="headerlink" href="#j6-sysdev-hbmem-j6-sysdev-hbmem-introduce-qnx--page-root" title="Link to this heading">¶</a></h1>
 <p>Hbmem模块主要为感知模块提供分配管理大块连续内存的功能。
 Hbmem模块主要实现的功能包括 <strong>内存分配</strong> 、 <strong>内存共享</strong> 、 <strong>内存队列管理</strong>、 <strong>内存池</strong> 、 <strong>共享内存池</strong> 和 <strong>内存权限控制</strong>，专门用于对 <strong>系统预留内存</strong> 进行管理。</p>
-<img alt="" class="align-center" src="../../_images/image119.png"/>
+<img alt="" class="align-center" src="../../_images/image13.png"/>
 <section id="id2">
 <h2 id="id2"><span class="section-number">10.1.1. </span>内存分配<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>内存分配相关接口主要实现了连续物理内存的分配、释放和刷新等功能。该模块提供了两种类型的内存分配，com_buf用于常规的整块连续内存分配，适用于语音，纯featuremap等场景，graph_buf用于RGB、RAW和YUV图像的内存分配，对于RGB和RAW格式，使用一个buffer；对于planar YUV格式，各个component的物理地址不连续 ，适用于Pyramid的输出buffer等场景。</p>
-<p>此外如果需要申请使用多个graphic，可以利用graphic buffer group相关的接口。这系列接口支持一次性申请多个graphic buffer，并组成一个group返回。</p>
+<p>此外如果需要申请使用多个graphic buffer，可以利用graphic buffer group相关的接口。这系列接口支持一次性申请多个graphic buffer，并组成一个group返回。</p>
 <p>该模块同时支持设置内存属性，包括cache属性和内存heap属性等。内存分配成功后， <strong>用户可获得对应的文件句柄</strong> 。基于该文件句柄，用户可对相关的物理内存进行释放，invalidate/flush，获取buffer信息等操作。为了便于用户操作内存，该模块也支持使用虚拟地址进行invalidate/flush，获取buffer信息等操作。</p>
 <p>不建议用户直接对物理地址进行mmap或传递等操作，这些操作 <strong>不会增加该内存的引用计数</strong> ，存在内存释放后用户仍在访问的情况。</p>
 </section>
@@ -584,14 +598,14 @@ Hbmem模块主要实现的功能包括 <strong>内存分配</strong> 、 <strong
 <section id="id4">
 <h2 id="id4"><span class="section-number">10.1.3. </span>内存队列管理<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>内存队列管理模块提供了一种通用的队列管理机制，该机制支持生产者和消费者以 <strong>FREE/DEQUEUE/QUEUE/REQUEST</strong> 4种状态操作队列元素。FREE状态代表生产者可获取该队列空间并填充元素信息；DEQUEUE状态代表该元素被生产者获取并尚未归还；QUEUE状态代表生产者已填充该队列元素并可被消费者获取；REQUEST状态代表该元素被消费者获取并尚未释放。生产者和消费者通过各自的接口保证buffer元素在两者之间正常轮转。</p>
-<p><strong>需要注意的是，因为内存队列为一个环形队列，所以要当队列满了之后，再往队列中写入事件，就会将之前的第一个事件给覆盖。此外，该队列只支持单进程内操作。</strong></p>
-<img alt="" class="align-center" src="../../_images/image210.png"/>
+<p><strong>需要注意的是，由于内存队列是一个环形队列，当队列满时，如果继续写入新事件，会覆盖队列中的第一个事件。</strong></p>
+<img alt="" class="align-center" src="../../_images/image23.png"/>
 </section>
 <section id="id5">
 <h2 id="id5"><span class="section-number">10.1.4. </span>内存池<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>内存池模块相关接口支持用户通过内存分配功能创建本地内存池，再从该内存池中分配和释放小块的内存。</p>
-<p><strong>使用内存池模块可以保证用户不经过驱动进程快速分配内存</strong> ，从而实现更高效的内存管理。目前用户程序（hbrt、dnn等）中常有自身实现的内存管理模块来提高内存分配速度，造成代码重复，开发和维护不便，因此用户可使用内存池模块来进行内存管理，可提高模块的复用性。</p>
-<p>在系统启动过程中，提前为用户申请一块大内存，这样用户在申请内存时，可以直接使用内存池中的内存，绕过了陷入驱动进程申请内存的步骤，或者说是提前将该步骤实现了。 <strong>需要注意的是，该内存池暂时只支持单进程内操作，从内存池上分配得到的内存不支持多进程间共享。</strong></p>
+<p><strong>使用内存池模块可以保证用户不经过驱动进程快速分配内存</strong> ，从而实现更高效的内存管理。目前用户程序（hbrt、dnn等）中常有自身实现的内存管理模块来提高内存分配速度，造成代码重复，开发和维护不便，因此用户可使用内存池模块来进行内存管理，可提高模块的复用性。
+在系统启动过程中，提前申请一块大内存作为内存池。这样，用户申请内存时可直接从内存池分配，绕过驱动进程的申请步骤。 <strong>需要注意的是，该内存池暂时只支持单进程内操作，从内存池上分配得到的内存不支持多进程间共享。</strong></p>
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">10.1.5. </span>共享内存池<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>

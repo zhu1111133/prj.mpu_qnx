@@ -1,0 +1,72 @@
+name: Run RDT Tool
+
+on:
+  workflow_dispatch:
+    inputs:
+      config_file:
+        description: "Path to config file"
+        required: true
+        default: "./.config_files/release_configuration.yaml"
+
+      release_type:
+        description: "Release type"
+        required: true
+        default: "internal"
+
+      template_version:
+        description: "Template version"
+        required: true
+        default: "2.0"
+
+      config_page_id:
+        description: "Confluence config page ID"
+        required: true
+        default: "913454115"
+
+jobs:
+  run-rdt:
+    name: Execute RDT Release Notes
+    runs-on: cx-mpc4
+    timeout-minutes: 30
+
+    container:
+      image: artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-04-22.200403-base
+      credentials:
+        username: ${{ secrets.TECHNICAL_USER_NT_EMAIL }}
+        password: ${{ secrets.TECHNICAL_USER_TOKEN_BDC_ARTIFACTORY_02 }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run RDT Tool
+        shell: bash
+        run: |
+          set -e
+          echo "Running RDT..."
+          echo "Config file: ${{ github.event.inputs.config_file }}"
+          echo "Release type: ${{ github.event.inputs.release_type }}"
+          source /opt/python/rdt/bin/activate
+          rdt \
+            --config_file=${{ github.event.inputs.config_file }} \
+            --release_type=${{ github.event.inputs.release_type }} \
+            --template_version=${{ github.event.inputs.template_version }} \
+            --config_page_id=${{ github.event.inputs.config_page_id }} \
+            --confluence_publish_token=${{ secrets.TECHNICAL_USER_TOKEN_DOCUPEDIA }} \
+            --jira_token=${{ secrets.TECHNICAL_USER_TOKEN_JIRA }} \
+            --github_token=${{ secrets.TECHNICAL_USER_TOKEN_GITHUB }}
+
+      - name: Verify output exists
+        shell: bash
+        run: |
+          if [ ! -d "output" ]; then
+            echo "Output folder not found!"
+            exit 1
+          fi
+
+      - name: Upload output
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: rdt-output
+          path: output/

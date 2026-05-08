@@ -83,10 +83,11 @@ int32_t ota_back_slot_stat(uint8_t *value)
 	sz = fread(buf, sizeof(uint8_t), sizeof(buf), fp);
 	if (sz == 0UL) {
 		OTA_LOGERR("read back slot file failed\n");
-		fclose(fp);
+		(void)fclose(fp);
 		return -(int32_t)OTAERR_IO;
 	}
-	fclose(fp);
+	(void)fclose(fp);
+	// coverity[cert_str32_c_violation:SUPPRESS]
 	c_option = strstr(buf, BOOTCOUNT_OPTION);
 	if (c_option == NULL) {
 		OTA_LOGERR("cannot find c_option %s in cmdline", BOOTCOUNT_OPTION);
@@ -150,9 +151,9 @@ int32_t ota_sync_back_part(const char *direction)
 
 	/* partition MD5 check */
 	/* check HSM FW */
-	snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
+	(void)snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
 		 HSM_FW_PRI_PART);
-	snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
+	(void)snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
 		 HSM_FW_BAK_PART);
 	ret = ota_check_two_partition_md5(pri_part, bak_part, 0x800);
 	if (ret < 0) {
@@ -161,9 +162,9 @@ int32_t ota_sync_back_part(const char *direction)
 	}
 
 	/* check HSM RCA */
-	snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
+	(void)snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
 		 HSM_RCA_PRI_PART);
-	snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
+	(void)snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
 		 HSM_RCA_BAK_PART);
 	ret = ota_check_two_partition_md5(pri_part, bak_part, 0x800);
 	if (ret < 0) {
@@ -172,9 +173,9 @@ int32_t ota_sync_back_part(const char *direction)
 	}
 
 	/* check keyimage */
-	snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
+	(void)snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
 		 KEYIMAGE_PRI_PART);
-	snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
+	(void)snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
 		 KEYIMAGE_BAK_PART);
 	ret = ota_check_two_partition_md5(pri_part, bak_part, 0x800);
 	if (ret < 0) {
@@ -183,9 +184,9 @@ int32_t ota_sync_back_part(const char *direction)
 	}
 
 	/* check SBL */
-	snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
+	(void)snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
 		 SBL_PRI_PART);
-	snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
+	(void)snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
 		 SBL_BAK_PART);
 	ret = ota_check_two_partition_md5(pri_part, bak_part, 0x800);
 	if (ret < 0) {
@@ -232,9 +233,9 @@ int32_t ota_sync_back_part(const char *direction)
 
 	/* partition MD5 check */
 	for (int i = 0; i < (int)bak_count; i++) {
-		snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
+		(void)snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
 		 	ota_bak_part[i]);
-		snprintf(bak_part, sizeof(bak_part), "%s/%s%s", BYNAME_PATH,
+		(void)snprintf(bak_part, sizeof(bak_part), "%s/%s%s", BYNAME_PATH,
 		 	ota_bak_part[i], "_bak");
 		len = (long)bak_size[i];
 		if (MD5DevPart(pri_part,  0, len, part1_md5)) {
@@ -289,9 +290,9 @@ int32_t ota_sync_back_part(const char *direction)
 
 	/* partition MD5 check after sync */
 	for (int i = 0; i < (int)bak_count; i++) {
-		snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
+		(void)snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
 		 	ota_bak_part[i]);
-		snprintf(bak_part, sizeof(bak_part), "%s/%s%s", BYNAME_PATH,
+		(void)snprintf(bak_part, sizeof(bak_part), "%s/%s%s", BYNAME_PATH,
 		 	ota_bak_part[i], "_bak");
 		len = (long)bak_size[i];
 		if (MD5DevPart(pri_part,  0, len, part1_md5)) {
@@ -371,8 +372,8 @@ int32_t ota_get_antirollback_version(char *hsm_ver, char *host_ver, int32_t len)
 	    (len < (int32_t)sizeof(ver.host_ver) + 1)) {
 		return -(int32_t)OTAERR_SHORTBUF;
 	}
-	snprintf(hsm_ver, (size_t)len, "%d", ver.hsm_ver);
-	snprintf(host_ver, (size_t)len, "%d", ver.hsm_ver);
+	(void)snprintf(hsm_ver, (size_t)len, "%d", ver.hsm_ver);
+	(void)snprintf(host_ver, (size_t)len, "%d", ver.hsm_ver);
 
 	return 0;
 }
@@ -472,7 +473,7 @@ int32_t ota_sec_uncompress(const char *zip_path, const char *img)
 	char *token, *file_name;
 	char  path_tmp[ARRAY_512] = { 0 };
 	char  system_package[ARRAY_128] = { 0 };
-	snprintf(path_tmp, sizeof(path_tmp), "%s", zip_path);
+	(void)snprintf(path_tmp, sizeof(path_tmp), "%s", zip_path);
 	char *path_ptr = path_tmp;
 
 	if (zip_path[0] == '\0') {
@@ -492,8 +493,9 @@ int32_t ota_sec_uncompress(const char *zip_path, const char *img)
 			return -(int32_t)OTAERR_IO;
 		}
 		file_name = ota_get_file_name(token);
+		// coverity[cert_exp34_c_violation:SUPPRESS]
 		if (strstr(file_name, SYSTEM_FILE_HEAD) != NULL) {
-			snprintf(system_package, sizeof(system_package), "%s",
+			(void)snprintf(system_package, sizeof(system_package), "%s",
 				 token);
 			break;
 		}

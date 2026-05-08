@@ -1,10 +1,10 @@
-ARG DockerimageInheritFrom
+ARG DockerimageInheritFrom=ubuntu:22.04
 
 # https://faun.pub/set-current-host-user-for-docker-container-4e521cef9ffc
 # https://www.redhat.com/en/blog/understanding-root-inside-and-outside-container
 # https://jtreminio.com/blog/running-docker-containers-as-current-host-user/
 # the is no perfect solution,
-FROM ${DockerimageInheritFrom} as developer
+FROM ${DockerimageInheritFrom} AS developer
 ARG DockerUSER=Smith
 ARG DockerUID=1984
 ARG DockerGID=1984

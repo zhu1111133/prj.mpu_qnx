@@ -47,7 +47,7 @@
   
   
     <title>1.4.7. CheckList</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="1.5. Debug Configuration" href="../j6_media_debug_camera_user_guide_debug_configuration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -399,7 +399,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -434,14 +434,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -469,7 +476,7 @@
             
   <section id="checklist">
 <h1 id="j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-checklist-en--page-root"><span class="section-number">1.4.7. </span>CheckList<a class="headerlink" href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-checklist-en--page-root" title="Link to this heading">¶</a></h1>
-<p>During the debugging phase of sensor bringup, refer to previous experience and perform checks on the implemented Sensor library to avoid known issues and improve code quality.</p>
+<p>During the debugging phase of sensor bringup, refer to previous experience and perform checks on the implemented sensor library to avoid known issues and improve code quality.</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>ID</p></th>
@@ -482,13 +489,14 @@
 <tr class="row-even"><td><p><strong>1</strong></p></td>
 <td><p><strong>Sensor Library Implementation</strong></p></td>
 <td></td>
-<td><p><strong>Points to consider when writing the Sensor library</strong></p></td>
+<td><p><strong>Points to consider when writing the sensor library</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p>1.1</p></td>
 <td><p>When adding a new sensor library, use <strong>config_index</strong> and <strong>extra_mode</strong> consistently;</p></td>
 <td><p>For standard sensor design, custom configuration should consist of:
-config_index: Differentiation of different modules;
-extra_mode: Different functional attributes mask;</p></td>
+extra_mode:  Differentiation of different modules;</p>
+<p>config_index: Different functional attributes mask;</p>
+</td>
 <td><p><strong>Requirement</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>1.2</p></td>
@@ -497,9 +505,10 @@ extra_mode: Different functional attributes mask;</p></td>
 <td><p>Recommendation</p></td>
 </tr>
 <tr class="row-odd"><td><p>1.3</p></td>
-<td><p>Any modifications or additions to the custom configuration of the Sensor should be synchronized with the <strong>updated configuration documentation</strong>:
-Code and documents are synchronized for easy user access.</p></td>
-<td><p>This includes mainly the config_index,extra_mode.</p></td>
+<td><p>Any modifications or additions to the custom configuration of the sensor should be synchronized with the <strong>updated configuration documentation</strong>:</p></td>
+<td><p>This includes mainly the config_index,extra_mode.</p>
+<p>Code and documents are synchronized for easy user access.</p>
+</td>
 <td><p><strong>Requirement</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>1.4</p></td>
@@ -514,7 +523,7 @@ Code and documents are synchronized for easy user access.</p></td>
 </tr>
 <tr class="row-even"><td><p>1.6</p></td>
 <td><p>When implementing the stop function, <strong>stop the stream as early as possible</strong> to complete it quickly.</p></td>
-<td><p>For Sensors that cannot guarantee a complete stream-off, the stream-off mechanism in the FE will rely on this implementation.</p></td>
+<td><p>For sensors that cannot guarantee a complete stream-off, the stream-off mechanism in the FE will rely on this implementation.</p></td>
 <td><p><strong>Requirement</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p>1.7</p></td>
@@ -528,8 +537,8 @@ Code and documents are synchronized for easy user access.</p></td>
 <td><p>Recommendation</p></td>
 </tr>
 <tr class="row-odd"><td><p>1.9</p></td>
-<td><p>For Sensors with a RESET connection, it is recommended to perform a <strong>hard reset</strong> operation using SER’s GPIO.</p></td>
-<td><p>This avoids potential timing issues with power reset for certain Sensors, which could lead to occasional boot abnormalities.</p></td>
+<td><p>For sensors with a RESET connection, it is recommended to perform a <strong>hard reset</strong> operation using SER’s GPIO.</p></td>
+<td><p>This avoids potential timing issues with power reset for certain sensors, which could lead to occasional boot abnormalities.</p></td>
 <td><p>Recommendation</p></td>
 </tr>
 <tr class="row-even"><td><p>1.10</p></td>
@@ -544,12 +553,12 @@ Code and documents are synchronized for easy user access.</p></td>
 </tr>
 <tr class="row-even"><td><p>1.12</p></td>
 <td><p>Use <strong>vin_pr</strong> universally and use the <strong>sensor name</strong> as the pr_fmt <strong>TAG</strong>. <strong>Log printing</strong> should be done at different levels as needed.</p></td>
-<td><p>This allows for effective distinction of information from different Sensor libraries and enables printing of different levels of logs for debugging purposes.</p></td>
+<td><p>This allows for effective distinction of information from different sensor libraries and enables printing of different levels of logs for debugging purposes.</p></td>
 <td><p><strong>Requirement</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p>1.13</p></td>
 <td><p>For scenarios where the <strong>same DES is used by multiple processes</strong>, the sensor library should try to <strong>avoid mutual interference</strong>.</p></td>
-<td><p>This includes the impact of the same DES but different Links: removing the Sensor may affect the output stream, and independent start/stop may cause frame loss errors.</p></td>
+<td><p>This includes the impact of the same DES but different Links: removing the sensor may affect the output stream, and independent start/stop may cause frame loss errors.</p></td>
 <td><p><strong>Requirement</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>1.14</p></td>
@@ -562,67 +571,62 @@ Code and documents are synchronized for easy user access.</p></td>
 <td><p>The same DES is initialized only once, and if dual CSI is used, having two PRE operations crossing each other may result in low probability deadlock.</p></td>
 <td><p><strong>Mandatory</strong></p></td>
 </tr>
-<tr class="row-even"><td><p>1.16</p></td>
-<td><p>For scenarios where the <strong>same DES is used by multiple processes</strong>, the sensor library should try to <strong>avoid mutual interference</strong>.</p></td>
-<td><p>This includes the impact of the same DES but different Links: removing the Sensor may affect the output stream, and independent start/stop may cause frame loss errors.</p></td>
-<td><p><strong>Requirement</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>2</strong></p></td>
+<tr class="row-odd"><td><p><strong>2</strong></p></td>
 <td><p><strong>SerDes Configuration</strong></p></td>
 <td></td>
 <td><p><strong>Some points to note when configuring SerDes</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p>2.1</p></td>
+<tr class="row-even"><td><p>2.1</p></td>
 <td><p>It is recommended to configure the DES to <strong>ignore the first frame</strong> in the configuration: max9296: 0x325.b7=1; max96712: 0x435.b3-0&gt;=1;</p></td>
 <td><p>Some sensors may have an abnormal first frame, which can be filtered out using DES.</p></td>
 <td><p>Recommendation</p></td>
 </tr>
-<tr class="row-even"><td><p>2.2</p></td>
+<tr class="row-odd"><td><p>2.2</p></td>
 <td><p>The configuration differences on <strong>different Links</strong> of the DES can be distinguished using the existing <strong>deserial_port</strong>.</p></td>
 <td><p>Correct configuration is required for shared configuration parameters to avoid introducing unnecessary custom configurations.</p></td>
 <td><p><strong>Requirement</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p>2.3</p></td>
+<tr class="row-even"><td><p>2.3</p></td>
 <td><p>The <strong>Link reset</strong> for the DES should have sufficient delay, preferably <strong>100ms</strong>.</p></td>
 <td><p>It takes some time for the Link to be reestablished between SerDes, so as to avoid instability and exceptions.</p></td>
 <td><p><strong>Requirement</strong></p></td>
 </tr>
-<tr class="row-even"><td><p>2.4</p></td>
-<td><p><strong>MAX96717(F) does not require LDO configuration</strong> item (0x10.bit2/0x12.bit4), and can be left unset.</p></td>
-<td><p>It may cause an error of 0x1d=0x20 VDD overflow.</p></td>
+<tr class="row-odd"><td><p>2.4</p></td>
+<td><p><strong>MAX96717(F) LDO configuration</strong> item (0x10.bit2/0x12.bit4),configured according to the hardware design.</p></td>
+<td><p>If wrong configuration,it may cause an error of 0x1d=0x20 VDD overflow.</p></td>
 <td><p><strong>Requirement</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>3</strong></p></td>
+<tr class="row-odd"><td><p><strong>3</strong></p></td>
 <td><p><strong>MIPI Configuration</strong></p></td>
 <td></td>
 <td><p><strong>Some points to note when configuring MIPI</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p>3.1</p></td>
+<tr class="row-even"><td><p>3.1</p></td>
 <td><p>Configure the <strong>mipiclk</strong> to match the actual MIPI rate as much as possible (if there is a DES, it is the output of the DES).</p></td>
 <td><p>This avoids issues caused by mismatched frequency and configuration and facilitates verification.</p></td>
 <td><p><strong>Requirement</strong></p></td>
 </tr>
-<tr class="row-even"><td><p>3.2</p></td>
+<tr class="row-odd"><td><p>3.2</p></td>
 <td><p>If there is no possibility of multiple inputs, set <strong>vc_num</strong> to the <strong>maximum value required</strong>, instead of setting it to 4 unnecessarily.</p></td>
 <td><p>Confirming unused IPIs can be disabled to avoid unnecessary power consumption.</p></td>
 <td><p>Recommendation</p></td>
 </tr>
-<tr class="row-odd"><td><p>3.3</p></td>
+<tr class="row-even"><td><p>3.3</p></td>
 <td><p>If not specifically needed, it is recommended to keep the default relationship between VC and IPI: <strong>vc0~3_index=0~3</strong>.</p></td>
 <td><p>This default relationship is smoother for usage and understanding, reducing communication costs.</p></td>
 <td><p><strong>Requirement</strong></p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td></td>
 <td></td>
 <td></td>
@@ -682,7 +686,7 @@ Code and documents are synchronized for easy user access.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

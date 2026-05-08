@@ -101,7 +101,7 @@ TxDly/RxDly: This parameter is used to set the phase of input txdelay and rxdela
 
 In bypass mode, the delay is txdelay/rxdelay multiplied by dll cell delay.
 
-UserDlyEn: This configuration is used to select whether to use the user-configured TxDly/RxDly. If Yes is selected, the default configuration is used.
+UserDlyEn: This setting is used to select whether to use the user-configured TxDly/RxDly values. If selected, the user-configured values ​​will be used; otherwise, the default configuration will be used.
 
 .. image:: media_en/image15.png
     :align: center
@@ -195,6 +195,19 @@ Info: Hardware information about the corresponding Flash ID. A new FlsMemInfo no
 
 XspiDsCfg: This parameter is not used. You can select any node.
 
+
+
+Fls EB supports WRSR operations. The configuration of the Status Register must strictly adhere to the specifications outlined in the corresponding Flash datasheet; for instance, with certain Flash devices, the Status Register can be used to configure parameters such as the Flash chip's drive strength.
+
+WrsrCmd can only be configured sequentially—specifically, WrsrCmd0; WrsrCmd0 & WrsrCmd1; or WrsrCmd0 & WrsrCmd1 & WrsrCmd2.
+
+Each set of SrVal entries can only be configured sequentially—for example, you may configure Sr0Val0; Sr0Val0 & Sr0Val1; or Sr0Val0 & Sr0Val1 & Sr0Val2.
+
+.. image:: media_en/wrsr.png
+    :align: center
+
+
+
 Adding a New FlsMemInfo Node
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -227,11 +240,6 @@ Flags: If the flag is 1, the corresponding switch to 4 address mode, will use th
 
 Selecting the Specified Flash Particle
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In the following figure, if FlashConfigUsed is not selected, the code automatically reads the external Flash ID and matches the configured Flash list one by one. If the matching succeeds, the parameters of the Flash are used.
-
-.. image:: media_en/image25.png
-    :align: center
-
 If the specified Flash is selected, the code will only match the Flash information. If the matching succeeds, this parameter is used. Otherwise, it fails. It will not match other Flash information.
 
 .. image:: media_en/image26.png
@@ -266,7 +274,7 @@ As shown in the figure below, if Fls Cfg Selectd By FlashId is enabled, the MCU 
 
 Example: How to configure NoDqs Flash.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-As shown in the following figure, configure DqsSel to LPBK_DQS, that is, do not use external Flash DQS, and remove DqsDropEn and UserDlyEn. Do not use the RxDly configured below.
+As shown in the figure below, configure DqsSel to LPBK_DQS, meaning that the external Flash DQS is not used, and disable DqsDropEn and UserDlyEn, so that the RxDly configured below is no longer used.
 
 .. image:: media_en/nodqs.png
     :align: center
@@ -274,10 +282,37 @@ As shown in the following figure, configure DqsSel to LPBK_DQS, that is, do not 
 
 Example: How to configure Qspi Flash.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-As shown below, select FLASH_PROTO_4_4_4 for Current Proto. Generally, only read operations on QSPI Flash support double-trigger transmission. If Flash read operations support double-trigger transmission, enable Fls Only Read In Double Transfer Rate and configure the corresponding ReadOpCode and ReadDummy to match the cmd & dummy of Dtr Read.
+As shown below, select FLASH_PROTO_4_4_4 for Current Proto. Generally, only read operations on QSPI Flash support double-trigger transmission(4s-4d-4d). If Flash read operations support double-trigger transmission, enable Fls Only Read In Double Transfer Rate and configure the corresponding ReadOpCode and ReadDummy to match the cmd & dummy of Dtr Read.
 
 .. image:: media_en/qspi.png
     :align: center
+
+
+
+Due to differences in operations such as reading the Flash ID and enabling QSPI for different QSPI Flash devices, to ensure compatibility, a `Fls_FlashTable` has been added in `McalCdd\\Fls\\src\\flash\\Fls_Lld_NorCore.c`. This table uses the Flash ID to match the corresponding operations for compatibility. Therefore, in addition to adapting the EB (Embedded Bootloader), QSPI Flash devices also require adaptation of the `Fls_FlashTable`.
+For MXIC's QSPI Flash, you can refer to MX25U25645G; for other QSPI Flash devices, you can refer to GD25LF256FBARR.
+
+Before adaptation:
+
+.. code:: c
+
+	static Fls_FlashTable_t Fls_FlashTable[] =
+	{
+		{{0xc8, 0x63, 0x19, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},   // GD25LF256FBARR
+		{{0xC2, 0x25, 0x39, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, MX25U25645G_FLASH_INDEX},   // MX25U25645G
+	};
+
+After adaptation:
+
+.. code:: c
+
+	static Fls_FlashTable_t Fls_FlashTable[] =
+	{
+		{{0xc8, 0x63, 0x19, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},  // GD25LF256FBARR
+		{{0xC2, 0x25, 0x39, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, MX25U25645G_FLASH_INDEX},     // MX25U25645G
+		{{0xc8, 0x63, 0x18, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},  // GD25LF128J
+	};
+
 
 
 
@@ -385,10 +420,6 @@ Memmap
 Multicore Support
 ---------------------------------------------------------------------
 FLS currently only supports deployment on the same core.
-
-FLS write protection
----------------------------------------------------------------------
-Fls provides Flash write protection interfaces Fls_BpLock/Fls_BpUnLock and Fls_ReadSr.Users can confirm the write protection command, write protection parameters and read status register by checking the Nor Flash manual used, configure the corresponding cmd and input parameter BpStatus by adapting SPINOR_OP_WRSR, configure the block protection area, release the block write protection by Fls_BpUnLock, and read the Flash status by adapting SPINOR_OP_RDSR to configure the corresponding cmd.If the user needs to erase the area that has been configured as write protection again, it is necessary to read the current write protection status through Fls_ReadSr and release the protection before performing the erase operation. After the erase operation is completed, the read write protection status needs to be configured back to the original state through Fls_BpLock.For example, if the write protection configured by the user includes the ota-related area, the corresponding unprotection operation needs to be implemented in the VirtXspi_Fls_BpLock_callback&VirtXspi_Fls_BpUnLock_callback provided by the ota Flash module.
 
 
 Other

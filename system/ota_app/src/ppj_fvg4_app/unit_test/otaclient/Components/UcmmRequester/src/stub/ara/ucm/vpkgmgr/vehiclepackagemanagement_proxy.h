@@ -1,0 +1,4 @@
+#ifndef VEHICLEPACKAGEMANAGEMENT_PROXY_H_STUB
+#define VEHICLEPACKAGEMANAGEMENT_PROXY_H_STUB
+#include "ucmmrequester.hpp"
+#endif

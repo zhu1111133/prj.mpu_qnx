@@ -47,7 +47,7 @@
   
   
     <title>3.5.4. API</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.5.5. Integration Guide" href="mcu_mcallcdd_eth_4_integration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -602,6 +602,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -615,7 +622,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -650,14 +657,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -1246,8 +1260,7 @@ in
 on the
 HW,
 quality
-in
-formation
+information
 regarding
 the
 evaluated
@@ -1346,8 +1359,7 @@ FFFF]
 C9FF]
 invalid
 value in
-nan
-oseconds:
+nanoseconds:
 [0x3B9A
 CA00] to
 [0x3FFF
@@ -1525,12 +1537,11 @@ a Switch
 Port, Bit
 0
 represents
-EthSwic
-htPortIdx
+EthSwitchPortIdx
 = 0 , Bit
 1
 represents
-EthSwichtPortIdx
+EthSwitchPortIdx
 = 1 and
 so on.</p>
 <p>In case
@@ -2151,7 +2162,7 @@ MIB dot3StatsLateCollisions.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>uint32</p></td>
-<td><p>TxExcessiveCollison</p></td>
+<td><p>TxExcessiveCollision</p></td>
 <td><p>A count of frames for which
 transmission on a particular
 interface fails due to excessive
@@ -3253,7 +3264,7 @@ transmission</p></td>
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: success</p>
-<p>E_NOTOK: Tx-statistics
+<p>E_NOT_OK: Tx-statistics
 could not be obtained</p>
 </td>
 </tr>
@@ -3335,7 +3346,7 @@ values for transmission</p></td>
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: success</p>
-<p>E_NOTOK: Tx-statistics
+<p>E_NOT_OK: Tx-statistics
 could not be obtained</p>
 </td>
 </tr>
@@ -3423,7 +3434,7 @@ e.g. based on current drift</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td><p>E_OK: successE_OK</p>
+<td><p>E_OK: success: E_OK</p>
 <p>E_NOT_OK: failed</p>
 </td>
 </tr>
@@ -3438,7 +3449,7 @@ is lower than the
 Eth_TimeStampType
 resolution resp.
 range,</p>
-<p>than an the remaining
+<p>then the remaining
 bits will be filled
 with 0.</p>
 <p>Important Note:
@@ -3941,7 +3952,7 @@ Name</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
-<td><p>Void Eth_Receive(</p>
+<td><p>void Eth_Receive(</p>
 <p>uint8 CtrlIdx,</p>
 <p>uint8 FifoIdx,</p>
 <p>Eth_RxStatusType*
@@ -4386,7 +4397,7 @@ uint8 DMAChannel)</p>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
 Id[hex]</strong></p></td>
-<td></td>
+<td><p>0x26</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Source</strong></p></td>
@@ -4456,7 +4467,7 @@ uint8 DMAChannel)</p>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
 Id[hex]</strong></p></td>
-<td></td>
+<td><p>0x27</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Source</strong></p></td>
@@ -4713,7 +4724,7 @@ Collision</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

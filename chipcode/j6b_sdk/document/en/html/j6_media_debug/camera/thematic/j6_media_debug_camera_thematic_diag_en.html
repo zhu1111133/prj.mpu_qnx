@@ -47,7 +47,7 @@
   
   
     <title>1.6.4. Camera Topic: Diagnosis Implementation and User Guide for Camera</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="1.6.5. Camera Topic: Self-Recovery Function User Manual" href="j6_media_debug_camera_thematic_self_recovery_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -451,7 +451,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -486,14 +486,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -601,16 +608,16 @@
 <h3 id="deserializer-hardware-connection"><span class="section-number">1.6.4.2.1. </span>Deserializer Hardware Connection<a class="headerlink" href="#deserializer-hardware-connection" title="Link to this heading">¶</a></h3>
 <p>Deserializer hardware connection to SoC consists of two GPIO pins, namely ERRB pin and link lock pin.
 In addition, there is also I2C used for SOC read/write of deserializer registers, while diagnosis purposes only require I2C read.</p>
-<p><a class="reference internal" href="../../../_images/image90.png"><img alt="image0" src="../../../_images/image90.png" style="width: 4.96875in; height: 2.43750in;"/></a></p>
+<p><img alt="image0" src="../../../_images/image901.png"/></p>
 <p>The functional mapping relationship of deserializer’s ERRB pin is as follows, it can map to decode err, idle err, line.
 crc and other malfunctions, some of them can be specific to a particular link.
 When any of these malfunctions occur, ERRB pin will be pulled down. After the SOC receives a low-level signal, it reads the monitored fault bits via I2C to determine which specific faults have occurred.</p>
-<p>The link lock pin reflects the specific status of linka/b/c/d. Any route occur unlock, lock pin will be pulled low, and the specific register will determine which route is unlocked.</p>
-<p><a class="reference internal" href="../../../_images/image913.png"><img alt="image1" src="../../../_images/image913.png" style="width: 5.58333in; height: 2.61458in;"/></a></p>
+<p>The link lock pin reflects the specific status of linka/b/c/d. If any route becomes unlocked, the lock pin will be pulled low, and the specific register identifies which route is unlocked.</p>
+<p><img alt="image1" src="../../../_images/image912.png"/></p>
 </section>
 <section id="sensor-hardware-connection">
 <h3 id="sensor-hardware-connection"><span class="section-number">1.6.4.2.2. </span>Sensor Hardware Connection<a class="headerlink" href="#sensor-hardware-connection" title="Link to this heading">¶</a></h3>
-<p><a class="reference internal" href="../../../_images/image921.png"><img alt="image2" src="../../../_images/image921.png" style="width: 5.75000in; height: 3.88542in;"/></a></p>
+<p><img alt="image2" src="../../../_images/image921.png"/></p>
 <p>The interruption form of monitoring sensor ERRB requires transmitting the status of the ERRB pin of the Sensor in the remote module to J6 SOC, the encoder-decoder provides support for state propagation, and the specific method of state propagation is shown in the above diagram.</p>
 <p>Taking the example of connecting two OVX8B+OVX3C cameras to MAX9296 as shown in the above figure:</p>
 <p>Internal module sensor ERRB is connected to the serialiser max96717’s mfp7/mfp8 pins, and the SOC end deserializer max9296’s mfp0/6 is connected to gpio361/gpio362 on J6. In theory,
@@ -627,11 +634,11 @@ If the sensor ERRB level changes, the mfp7/mfp8 of the serializer will also chan
 <p>According to the diagnosis type, a unique diag id will be defined to coordinate with the customized part of the project.</p>
 <p><strong>Customized Project Diagnosis:</strong></p>
 <p>Diagnosis information mapping. The system defines a unique diag id for each diagnosis while also defining the information structure of diagnosis reports.
-The project needs to implement the conversion from this diag id to diagnosis information(module id, event id).
+The project needs to implement the conversion from this diag id to diagnosis information(module ID, event ID).
 It can be implemented using callback function. The specific project needs to implement this function, which can be customized through table lookup or other methods.</p>
 <p><strong>Public Platform Diagnosis:</strong></p>
 <p>Core part of this implementation. It defines an abstract diagnosis node and implements a diagnosis detection thread. It also performs diagnosis detection, processing, callback, and reporting on the registered node according to the defined polling and judging mechanism.</p>
-<p><a class="reference internal" href="../../../_images/image931.png"><img alt="image3" src="../../../_images/image931.png" style="width: 5.75000in; height: 4.39583in;"/></a></p>
+<p><img alt="image3" src="../../../_images/image931.png"/></p>
 </section>
 <section id="data-structure">
 <h3 id="data-structure"><span class="section-number">1.6.4.3.2. </span>Data Structure<a class="headerlink" href="#data-structure" title="Link to this heading">¶</a></h3>
@@ -1452,12 +1459,12 @@ It can be implemented using callback function. The specific project needs to imp
 <p>Two loop monitoring threads, respectively, poll-monitor thread A (diag_node) and node-thread B (diag_sub_node).</p>
 <p>When the polling monitors a status change in a node in the diag_list, it first checks whether there are sub-nodes. If no sub-nodes exist, it reports the status change of that node. If sub-nodes exist, it traverses through the sub-nodes and reports the corresponding sub-node status change, and posts a semaphore.</p>
 <p>When there are multiple diag_sub_node under a diag_node, and one of the diag_sub_node is always faulty, the status of the diag_node remains unchanged. Thread A cannot obtain the status of diag_sub_node, while Thread B will continuously monitor diag_sub_node through polling if the diag_node is determined as faulty and has sub-nodes.</p>
-<p><a class="reference internal" href="../../../_images/image941.png"><img alt="image4" src="../../../_images/image941.png" style="width: 5.75000in; height: 3.45833in;"/></a></p>
+<p><img alt="image4" src="../../../_images/image94.png"/></p>
 </section>
 <section id="report-component">
 <h3 id="report-component"><span class="section-number">1.6.4.3.4. </span>Report Component<a class="headerlink" href="#report-component" title="Link to this heading">¶</a></h3>
 <p>The diagnosis report thread will wait for a semaphore posted by the monitor component. If it is received, it will dequeue a diag_node from the diag_list, map the diag_id to a module ID, event ID, and priority according to the rules, and call the diagnosis library to send the diagnosis interface to the MCU, and also call diag_event_cb to send information to the Sensor Center.</p>
-<p><a class="reference internal" href="../../../_images/image951.png"><img alt="image5" src="../../../_images/image951.png" style="width: 5.75000in; height: 3.06250in;"/></a></p>
+<p><img alt="image5" src="../../../_images/image95.png"/></p>
 </section>
 <section id="device-component">
 <h3 id="device-component"><span class="section-number">1.6.4.3.5. </span>Device Component<a class="headerlink" href="#device-component" title="Link to this heading">¶</a></h3>
@@ -1498,7 +1505,7 @@ It can be implemented using callback function. The specific project needs to imp
 </tbody>
 </table>
 <p>When implementing deserializer diagnosis, considering that some hardware designs did not take into account <cite>ERRB/LOCK pin</cite> use, the code logic provides a pure polling solution. The diagnosis feature can be used even without configuring the <cite>ERRB/LOCK pin</cite> in the JSON file.</p>
-<p><a class="reference internal" href="../../../_images/image961.png"><img alt="image6" src="../../../_images/image961.png" style="width: 5.75000in; height: 4.02083in;"/></a></p>
+<p><img alt="image6" src="../../../_images/image96.png"/></p>
 </section>
 <section id="sensor-device">
 <h4 id="sensor-device"><span class="section-number">1.6.4.3.5.2. </span>Sensor Device<a class="headerlink" href="#sensor-device" title="Link to this heading">¶</a></h4>
@@ -1520,7 +1527,7 @@ It can be implemented using callback function. The specific project needs to imp
 </tr>
 <tr class="row-odd"><td><p>Temperature</p></td>
 <td><p>SNR_TEMP</p></td>
-<td><p>Real-time check of the normal operating temperature of the sensor.</p></td>
+<td><p>Real-time check for the normal operating temperature of the sensor.</p></td>
 <td><p>x8b/x3c/</p>
 <p>isx031</p>
 </td>
@@ -1560,7 +1567,7 @@ It can be implemented using callback function. The specific project needs to imp
 </tr>
 </tbody>
 </table>
-<p><a class="reference internal" href="../../../_images/image971.png"><img alt="image7" src="../../../_images/image971.png" style="width: 5.75000in; height: 4.01042in;"/></a></p>
+<p><img alt="image7" src="../../../_images/image97.png"/></p>
 </section>
 <section id="poc-device">
 <h4 id="poc-device"><span class="section-number">1.6.4.3.5.3. </span>POC Device<a class="headerlink" href="#poc-device" title="Link to this heading">¶</a></h4>
@@ -1572,8 +1579,10 @@ It can be implemented using callback function. The specific project needs to imp
 <li><p>Overvoltage (OV)</p></li>
 <li><p>Overcurrent (OC)</p></li>
 <li><p>Under voltage (UV)</p></li>
-<li><p>Overheating (TS)</p></li>
-<li><p>Input Node Faults:</p></li>
+<li><p>Thermal Shutdown (TS)</p></li>
+</ul>
+<p>Input Node Faults:</p>
+<ul class="simple">
 <li><p>VIN Overvoltage (OVIN)</p></li>
 <li><p>VIN Under-voltage (UVIN)</p></li>
 <li><p>VDD Overvoltage (OVDD)</p></li>
@@ -1588,7 +1597,7 @@ It can be implemented using callback function. The specific project needs to imp
 <p>The development of camera diagnosis primarily relies on the aforementioned diagnosis architecture, implementing specific functionalities for the devices and components mentioned above. This involves breaking down the diagnosis functions, constructing diagnosis nodes, embedding the code into the architecture, and performing debugging and validation for newly added Deserializer/Sensor/POC devices.</p>
 <section id="sensor-diagnosis-development">
 <h3 id="sensor-diagnosis-development"><span class="section-number">1.6.4.4.1. </span>Sensor Diagnosis Development<a class="headerlink" href="#sensor-diagnosis-development" title="Link to this heading">¶</a></h3>
-<p>In the sensor library (<cite>sensor lib</cite>), the diagnoses are initialized within the sensor_init. Then, the diag_nodes_init interface is implemented to add registered diagnosis nodes.</p>
+<p>In the sensor library, the diagnoses are initialized within the sensor_init. Then, the diag_nodes_init interface is implemented to add registered diagnosis nodes.</p>
 <p>For example, when connecting a deserializer <cite>max9296</cite> and sensor <cite>ar0820</cite> on the develop board, it is necessary to add voltage fault and ERRB checks:</p>
 <ul class="simple">
 <li><p>Add initialization fault diagnoses in sensor_init.</p></li>
@@ -1831,7 +1840,11 @@ It can be implemented using callback function. The specific project needs to imp
 <h3 id="configuration-description"><span class="section-number">1.6.4.5.1. </span>Configuration Description<a class="headerlink" href="#configuration-description" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>Add diag_mask_disabled to control the disabling of diagnosis types for the sensor. If not configured, it will be enabled by default.</p></li>
-<li><p>Add diag_policy -&gt;diag_polling_ms to control the polling time period of the camera diagnosis thread. If not configured, the default polling interval is 200ms.</p></li>
+<li><p>Add diag_policy -&gt;diag_polling_ms</p>
+<blockquote>
+<div><p>Used to control the polling time period of the camera diagnosis thread. If not configured, the default polling interval is 200ms.</p>
+</div></blockquote>
+</li>
 <li><p>Configure the sensor_errb and camerr_pin fields.</p>
 <blockquote>
 <div><p>Used to configure the MFP index for the sensor_err feature connected to the deserializer. Configured using arrays for multiple channels.</p>
@@ -1946,8 +1959,8 @@ Others only support SNR_VOLTAGE.</p></td>
 <tr>
 <td align="center" class="highlight" width="200px">Block Name</td>
 <td align="center" class="highlight" width="200px">module_id Description</td>
-<td align="center" class="highlight" width="100px">module_id</td>
-<td align="center" class="highlight" width="200px">event_id<br/>Event ID Definition and Description</td>
+<td align="center" class="highlight" width="100px">module_id(default)</td>
+<td align="center" class="highlight" width="200px">event_id(default)<br/>Event ID Definition and Description</td>
 <td align="center" class="highlight" width="500px">Diagnosis Item Description</td>
 <td align="center" class="highlight" width="500px">Integration Fault Handling Guide (assumption of use)<br/>Transient faults are managed under the assumption of use integrated into the application. If the application layer's safety mechanisms cover the fault, the MCU side may not need to take action.</td>
 <td align="center" class="highlight" width="500px">Fault Cause</td>
@@ -1960,7 +1973,6 @@ Others only support SNR_VOLTAGE.</p></td>
 <td>DES_LFLT_INT</td>
 <td>0xC01B</td>
 <td rowspan="4">0x000f RX0, SERDES<br/>
-                0x001f RX1, SERDES<br/>
                 0x004f RX4, SERDES</td>
 <td>Hardware LVDS cable check.</td>
 <td>Not applicable.</td>
@@ -2011,11 +2023,6 @@ Others only support SNR_VOLTAGE.</p></td>
                 0x0003 RX0, LINKC<br/>
                 0x0004 RX0, LINKD<br/>
                 0x000f RX0, LINKS<br/>
-                0x0011 RX1, LINKA<br/>
-                0x0012 RX1, LINKB<br/>
-                0x0013 RX1, LINKC<br/>
-                0x0014 RX1, LINKD<br/>
-                0x001f RX1, LINKS<br/>
                 0x0041 RX4, LINKA<br/>
                 0x0042 RX4, LINKB<br/>
                 0x0043 RX4, LINKC<br/>
@@ -2148,7 +2155,7 @@ Others only support SNR_VOLTAGE.</p></td>
 <tr class="even">
 <td>SENSOR_FCNT_ID</td>
 <td>0xC004</td>
-<td>Check of the frame-count/frame-rate state of the camera sensor. The output-frame count is abnormal.<br/>
+<td>Check for the frame-count/frame-rate state of the camera sensor. The output-frame count is abnormal.<br/>
 <br/>
                 If there is a fault, it indicates that the output-frame count per second on the sensor side exceeds or falls below the set frame rate by ±4 frames. This may suggest checking the sensor's FPS or synchronizing relevant settings.<br/>
 <br/>
@@ -2168,7 +2175,7 @@ Others only support SNR_VOLTAGE.</p></td>
 <tr class="odd">
 <td>SENSOR_TEMPER_ID</td>
 <td>0xC005</td>
-<td>Check of the operating temperature state of the camera sensor. The operating temperature in the sensor module is abnormal.<br/>
+<td>Check for the operating temperature state of the camera sensor. The operating temperature in the sensor module is abnormal.<br/>
 <br/>
                 If the sensor operates in an abnormal temperature environment (above 120°C or below -40°C), a fault will be reported.</td>
 <td>For short-term recovery, consider adjusting the operating environment's temperature.<br/>
@@ -2180,7 +2187,7 @@ Others only support SNR_VOLTAGE.</p></td>
 <tr class="even">
 <td>SENSOR_ROW_COLUMN_ID</td>
 <td>0xC006</td>
-<td>Check of the accuracy of the camera sensor's image pixel rows and columns, verifying whether each frame correctly increments from row to row and column to column. If not, the Row Column ID fault is triggered.<br/>
+<td>Check for the accuracy of the camera sensor's image pixel rows and columns, verifying whether each frame correctly increments from row to row and column to column. If not, the Row Column ID fault is triggered.<br/>
 <br/>
                 If this fault is reported, the current frame is unusable, and the sensor's operating state is no longer trusted. Sensor reset is recommended.</td>
 <td>It is suggested to reset the sensor and restart the initialization process.</td>
@@ -2200,7 +2207,7 @@ Others only support SNR_VOLTAGE.</p></td>
 <tr class="odd">
 <td>SENSOR_PLL_CLOCK_ID</td>
 <td>0xC007</td>
-<td>Check of the camera sensor's working clock state, monitoring the system core clock SCLK PCLK for internal clock generation (PLL) anomalies.<br/>
+<td>Check for the camera sensor's working clock state, monitoring the system core clock SCLK PCLK for internal clock generation (PLL) anomalies.<br/>
 <br/>
                 If this fault is reported, it indicates that the sensor's working clock is abnormal, which may affect the image or result in no image data.</td>
 <td>It is suggested to reset the sensor and restart the initialization process.</td>
@@ -2217,7 +2224,7 @@ Others only support SNR_VOLTAGE.</p></td>
 <tr class="even">
 <td>SENSOR_I2C_CRC_ID</td>
 <td>0xC008</td>
-<td>Check of the accuracy of the camera sensor's I2C data writing, where real-time data writing to the sensor registers' AE, AWB may fail.<br/>
+<td>Check for the accuracy of the camera sensor's I2C data writing, where real-time data writing to the sensor registers' AE, AWB may fail.<br/>
 <br/>
                 If this fault is reported, it indicates that the single-frame 2A adjustment did not meet expectations.</td>
 <td>Not applicable.</td>
@@ -2237,7 +2244,7 @@ Others only support SNR_VOLTAGE.</p></td>
 <tr class="even">
 <td>SENSOR_RAM_CRC_ID</td>
 <td>0xC00A</td>
-<td>Check of the accuracy of RAM data stored in and retrieved from the camera sensor. A CRC calculation is performed on data stored in SRAM, and the CRC calculation is also performed when the data is read out. Any mismatch triggers a fault.<br/>
+<td>Check for the accuracy of RAM data stored in and retrieved from the camera sensor. A CRC calculation is performed on data stored in SRAM, and the CRC calculation is also performed when the data is read out. Any mismatch triggers a fault.<br/>
                 If this fault is reported, it indicates that single-frame image data processing is abnormal, and the single-frame image quality is no longer trusted.</td>
 <td>It is suggested to reset the sensor and restart the initialization process.</td>
 <td>Single-frame image data processing is abnormal.</td>
@@ -2253,7 +2260,7 @@ Others only support SNR_VOLTAGE.</p></td>
 <tr class="odd">
 <td>SENSOR_ROM_CRC_ID</td>
 <td>0xC00B</td>
-<td>Check of the accuracy of ROM data retrieved from the camera sensor. This mechanism calculates the ROM CRC during loading and compare it with the stored CRC in the boot mode. Any mismatch between the calculated CRC and the stored ROM CRC will trigger an error signal.<br/>
+<td>Check for the accuracy of ROM data retrieved from the camera sensor. This mechanism calculates the ROM CRC during loading and compare it with the stored CRC in the boot mode. Any mismatch between the calculated CRC and the stored ROM CRC will trigger an error signal.<br/>
 <br/>
 <br/>
                 If this fault is reported, it indicates an abnormality in data loading, either no data stream or a stream where image data is not trusted. It is suggested to reset the sensor.</td>
@@ -2271,7 +2278,7 @@ Others only support SNR_VOLTAGE.</p></td>
 <tr class="even">
 <td>SENSOR_ONLINE_PIXEL_ID</td>
 <td>0xC00C</td>
-<td>Check of the integrity of camera sensor's pixel, monitoring the bit line voltage for the output level of each row of pixels and using the region of interest (ROI) to determine the total number of faulty pixels within the ROI. If this number exceeds the configured threshold, an error signal is triggered.<br/>
+<td>Check for the integrity of camera sensor's pixel, monitoring the bit line voltage for the output level of each row of pixels and using the region of interest (ROI) to determine the total number of faulty pixels within the ROI. If this number exceeds the configured threshold, an error signal is triggered.<br/>
                 If this fault is reported, the quality of the single frame image is no longer trusted.</td>
 <td>It is suggested to reset the sensor and restart the initialization process.</td>
 <td>The total number of faulty pixels in the camera sensor's region of interest (ROI) is higher than the configured threshold value.</td>
@@ -2286,7 +2293,7 @@ Others only support SNR_VOLTAGE.</p></td>
 <tr class="odd">
 <td>SENSOR_TEST_PATTERN_ID</td>
 <td>0xC00D</td>
-<td>Check of the integrity of test pattern transmission link of camera sensor, running once after powering on, Sensor-&gt;Serial-&gt; Deserializer-&gt;mipi-&gt;CIM link channel check.<br/>
+<td>Check for the integrity of test pattern transmission link of camera sensor, running once after powering on, Sensor-&gt;Serial-&gt; Deserializer-&gt;mipi-&gt;CIM link channel check.<br/>
 <br/>
                 If this fault is reported, it indicates an abnormality in the data channel configurations.</td>
 <td>It is recommended to check the hardware connection or software configuration file to see if the link connection abnormality leads to sensor boot abnormality or parameter error leads to RAW comparison fail.</td>
@@ -2309,11 +2316,11 @@ Others only support SNR_VOLTAGE.</p></td>
 <td>0xC020</td>
 <td rowspan="8">For output faults:<br/>
                 event_id = rx &lt;&lt; 4 + id[1/2/3/4]<br/>
-                For example, if RX1 is connected to POC output channel 4 and reports a fault, it would be 0x0014.<br/>
+                For example, if RX4 is connected to POC output channel 4 and reports a fault, it would be 0x0044.<br/>
 <br/>
                 For input faults:<br/>
                 event_id = rx &lt;&lt; 4, <br/>
-                For example, if RX1 is connected, it would be 0x0010.</td>
+                For example, if RX4 is connected, it would be 0x0040.</td>
 <td>Under-voltage on the output.</td>
 <td rowspan="8">Turn off the POC output, try restarting it, and if the fault persists, turn off the output and check the hardware connections.</td>
 <td>POC output voltage is low, which could be due to excessive channel load, a short circuit, or being turned off.</td>
@@ -2340,7 +2347,7 @@ Others only support SNR_VOLTAGE.</p></td>
 <tr class="even">
 <td>POC_TS_ERR</td>
 <td>0xC023</td>
-<td>Overheating on the output.</td>
+<td>Thermal shutdown on the output.</td>
 <td>Excessive output load or short circuit, or high ambient temperature/poor heat dissipation.</td>
 <td>Chip temperature returns to normal.</td>
 <td>No fault injection method.</td>
@@ -2382,12 +2389,8 @@ Others only support SNR_VOLTAGE.</p></td>
 </section>
 <section id="test-method">
 <h2 id="test-method"><span class="section-number">1.6.4.6. </span>Test Method<a class="headerlink" href="#test-method" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>View diagnosis information:</p></li>
-</ul>
-<p>Execute: Test method to be supplemented.</p>
 <p>View /tmp/cam_diag_info$PID.csv.</p>
-<p><img alt="image8" src="../../../_images/image981.png"/></p>
+<p><img alt="image8" src="../../../_images/image98.png"/></p>
 <ul class="simple">
 <li><p>Diagnosis Injection Test:</p></li>
 </ul>
@@ -2416,7 +2419,7 @@ Others only support SNR_VOLTAGE.</p></td>
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>Delay from  fault injection to triggering:</p></li>
+<li><p>Delay from  fault injection to triggering.</p></li>
 </ul>
 <p>For DES_MAX_RT_FLAG_0 faults, there is an uncertain delay (from milliseconds to minutes) between injection and actual triggering. Therefore, the time interval from fault injection to diagnosis reporting will be greater than the polling cycle (diag_polling_ms). To avoid the slow effect of hardware fault injection, software simulation of the fault can be used to verify the reporting delay.</p>
 <p>For example, use echo “sdiag_id=0x111033” &gt; cam_diag_test10765 instead of echo “diag_id=0x111033” &gt; cam_diag_test10765  to verify the fault injection.</p>
@@ -2474,7 +2477,7 @@ Others only support SNR_VOLTAGE.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

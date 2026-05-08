@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -38,7 +39,7 @@ extern "C" {
  * @def CAMERA_MODULE_NAME_LEN
  * camera module name string length
  */
-#define CAMERA_MODULE_NAME_LEN			(108)
+#define CAMERA_MODULE_NAME_LEN			(256)
 /**
  * @def CAMERA_DES_PORTDESP_LEN
  * camera deserial port_desp string length

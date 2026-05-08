@@ -52,6 +52,7 @@ CampaignPhaseCheck::CampaignPhaseCheck(ComponentParameterRef& paraRef, Event& ev
 
 PhaseId CampaignPhaseCheck::changeSts(const CampaignPhaseCheck::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Trace(m_paraRef.log) << "CampaignPhaseCheck::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;
@@ -64,6 +65,7 @@ PhaseId CampaignPhaseCheck::changeSts(const CampaignPhaseCheck::StsId stsId)
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -77,6 +79,7 @@ PhaseId CampaignPhaseCheck::proc(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::daUpgradeStart(const Message& msg)
 {
     constexpr StsId stsId{StsId::kChecking};
@@ -92,6 +95,7 @@ PhaseId CampaignPhaseCheck::daUpgradeStart(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::diagUpgradeStart(const Message& msg)
 {
     // no need to check version for DOIP: we support downgrade for DOIP
@@ -113,8 +117,10 @@ PhaseId CampaignPhaseCheck::vehicleStatusCheckReq(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::getVariantInfoRes(Message& msg)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     StsId stsId{StsId::kChecking};
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -146,6 +152,7 @@ PhaseId CampaignPhaseCheck::getVariantInfoRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::securityLifeCycleRes(Message& msg)
 {
     STUB;
@@ -195,6 +202,7 @@ PhaseId CampaignPhaseCheck::securityLifeCycleRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::vehicleStatusCheckRes(Message& msg)
 {
     StsId stsId{StsId::kChecking};
@@ -276,6 +284,7 @@ PhaseId CampaignPhaseCheck::vehicleStatusCheckRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::systemModeChangeRes(const Message& msg)
 {
     StsId stsId{StsId::kDone};
@@ -293,6 +302,7 @@ PhaseId CampaignPhaseCheck::systemModeChangeRes(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::postStatusCheckReq(const Message& msg)
 {
     STUB;
@@ -322,6 +332,7 @@ PhaseId CampaignPhaseCheck::postStatusCheckReq(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::restoreUpdateCampaign(const Message& msg)
 {
     std::ignore = msg;
@@ -351,6 +362,7 @@ PhaseId CampaignPhaseCheck::restoreUpdateCampaign(const Message& msg)
     return changeSts(stsId);
 }*/
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::verifyCheckReq(Message& msg)
 {
     STUB;
@@ -361,7 +373,13 @@ PhaseId CampaignPhaseCheck::verifyCheckReq(Message& msg)
         // ToDo use the securityRequester to verify the signature vaule
         const String sigPath = ota_paths::SIGNATURE_PATH;
 
-        std::fstream fs{sigPath.c_str(), std::ofstream::binary | std::ofstream::out};
+        std::fstream fs;
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+        fs.open(sigPath.c_str(), std::ofstream::binary | std::ofstream::out);
+        if(!fs.is_open()){
+            Log_Error(m_paraRef.log) << "Failed to open signature file";
+            return changeSts(StsId::kIdle);
+        }
         /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
         std::ignore = fs.write(reinterpret_cast<char*>(diagVerifyReq->getSecuritySignatureValue().data()), static_cast<std::streamsize>(diagVerifyReq->getSecuritySignatureValue().size()));
         fs.close();
@@ -385,6 +403,7 @@ PhaseId CampaignPhaseCheck::verifyCheckReq(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::verifyCheckRes(Message& msg)
 {
     STUB;

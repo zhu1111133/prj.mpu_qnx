@@ -47,7 +47,7 @@
   
   
     <title>3.2. ISP Software Functions</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="3.3. Application Scenarios" href="j6_media_debug_isp_application_scenario_scheme_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -404,7 +404,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -439,14 +439,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -519,9 +526,9 @@
 <h2 id="isp-software-system-overall-framework"><span class="section-number">3.2.1. </span>ISP Software System Overall Framework<a class="headerlink" href="#isp-software-system-overall-framework" title="Link to this heading">¶</a></h2>
 <p>As shown in the figure below, the ISP software framework includes:</p>
 <ul class="simple">
-<li><p>ISP driver: Implements hardware access, multi-channel scheduling management, interrupt handling, buffer management, calibration loading, sensor callbacks, FSM processing, tuning tool connection, ISP working threads, ISP data feedback and dump, functional safety, ISP debugging, etc.</p></li>
-<li><p>ISP hal: Implements ISP API, 2A LIB, Calibration LIB, Tuning server, etc.</p></li>
-<li><p>ISP user: Through the use of VPF LIB, enables user applications to call ISP APIs, providing users with control over ISP and data stream initialization.</p></li>
+<li><p>ISP Driver: Implements hardware access, multi-channel scheduling management, interrupt handling, buffer management, Calibration loading, Sensor callbacks, FSM processing, tuning tool connection, ISP working threads, ISP data feedback and dump, functional safety, ISP debugging, etc.</p></li>
+<li><p>ISP HAL: Implements ISP API, 2A Lib, Calibration Lib, Tuning server, etc.</p></li>
+<li><p>ISP User: Through the use of VPF Lib, enables user applications to call ISP APIs, providing users with control over ISP and data stream initialization.</p></li>
 <li><p>Tuning tool: Includes Control Tool, Calibration Tool, and Hobotplayer.</p></li>
 </ul>
 <img alt="../../_images/ISP_IMAGE2.png" src="../../_images/ISP_IMAGE2.png"/>
@@ -544,11 +551,11 @@ The Control Tool accesses the Tuning server via the Tuning package, enabling onl
 <p>As shown in the figure below:</p>
 <ul>
 <li><p>Data flow: Taking a single online data path as an example.</p>
-<p>SENSOR-&gt;MIPI RX-&gt;CIM-&gt;ISP-&gt;PYM.</p>
+<p>Sensor-&gt;MIPI RX-&gt;CIM-&gt;ISP-&gt;PYM.</p>
 </li>
 <li><p>Control flow:</p>
 <ul class="simple">
-<li><p>The Tuning Tool provides access to the sensor and ISP.</p></li>
+<li><p>The Tuning Tool provides access to the Sensor and ISP.</p></li>
 <li><p>The ISP SW handles frame ID &amp; timestamps transmission between CIM and PYM, and synchronizes parameter switching across multiple channels.</p></li>
 <li><p>The ISP SW provides access interfaces for user applications.</p></li>
 </ul>
@@ -602,14 +609,14 @@ The Control Tool accesses the Tuning server via the Tuning package, enabling onl
 <li><dl class="simple">
 <dt>Direct connection from CIM to ISP:</dt><dd><p>hw_id must correspond one-to-one with the rx_index of CIM.
 When sched_mode is configured as 1, the CIM-side online ISP slot_id ranges from 0 to 3, corresponding one-to-one with the cim vc_index.
-When sched_mode is configured as 2, slot_id is fixed at 0, and cim vc_index can be set from 0 to 3 depending on the actual sensor connection.</p>
+When sched_mode is configured as 2, slot_id is fixed at 0, and cim vc_index can be set from 0 to 3 depending on the actual Sensor connection.</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>DDR connection from CIM to ISP:</dt><dd><p>hw_id has no restrictions and can be selected based on the actual sensor connection and project requirements.
+<dt>DDR connection from CIM to ISP:</dt><dd><p>hw_id has no restrictions and can be selected based on the actual Sensor connection and project requirements.
 slot_id only needs to range from 4 to 11.
-Note: In multi-channel stress scenarios using the CIM DDR connection method, high-resolution sensor paths should preferably be connected to ISP channels with smaller slot_id values to ensure real-time control over the sensor.</p>
+Note: In multi-channel stress scenarios using the CIM DDR connection method, high-resolution Sensor paths should preferably be connected to ISP channels with smaller slot_id values to ensure real-time control over the Sensor.</p>
 </dd>
 </dl>
 </li>
@@ -623,7 +630,7 @@ Note: In multi-channel stress scenarios using the CIM DDR connection method, hig
 </dl>
 </li>
 <li><dl class="simple">
-<dt>width/height/frame_rate:</dt><dd><p>Should match the sensor output. The frame_rate parameter has no actual effect.</p>
+<dt>width/height/frame_rate:</dt><dd><p>Should match the Sensor output. The frame_rate parameter has no actual effect.</p>
 </dd>
 </dl>
 </li>
@@ -656,11 +663,11 @@ Note: In multi-channel stress scenarios using the CIM DDR connection method, hig
 <section id="support-for-tuning-parameter-deployment-and-activation">
 <h3 id="support-for-tuning-parameter-deployment-and-activation"><span class="section-number">3.2.5.3. </span>Support for Tuning Parameter Deployment and Activation<a class="headerlink" href="#support-for-tuning-parameter-deployment-and-activation" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Generates *_dynamic.json and *_static.json (calibrated by calibration_tool) parameters during tuning.</p></li>
-<li><p>Compiles and generates a tuning parameter library as a *.so file, placed on the board (usr/hobot/lib/sensor directory).</p></li>
+<li><p>Generates *_dynamic.json and *_static.json (calibrated by Calibration_tool) parameters during tuning.</p></li>
+<li><p>Compiles and generates a tuning parameter library as a *.so file, placed on the board <code class="docutils literal notranslate"><span class="pre">/usr/hobot/lib/sensor</span></code> directory.</p></li>
 <li><p>The camera driver automatically loads the corresponding tuning parameter library file for the module when starting the data stream.</p></li>
 <li><p>If users wish to replace the parameter library, modify the corresponding configuration in the camera configuration file.</p></li>
-<li><p>Users can view the tuning parameter libraries used by different flows via cat /sys/class/misc/ac_isp/param/calib_info.</p></li>
+<li><p>Users can view the tuning parameter libraries used by different flows via <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/misc/ac_isp/param/calib_info</span></code>.</p></li>
 </ul>
 </section>
 <section id="support-for-2a-image-function-adjustment">
@@ -675,7 +682,7 @@ Note: In multi-channel stress scenarios using the CIM DDR connection method, hig
 <h3 id="support-for-auto-manual-2a"><span class="section-number">3.2.5.5. </span>Support for Auto/Manual 2A<a class="headerlink" href="#support-for-auto-manual-2a" title="Link to this heading">¶</a></h3>
 <p>ISP provides two methods for manual 2A:</p>
 <ul>
-<li><p>During tuning development, the Control Tool can be used to manually set 2A parameters and co-debug with the sensor via manual 2A.</p></li>
+<li><p>During tuning development, the Control Tool can be used to manually set 2A parameters and co-debug with the Sensor via manual 2A.</p></li>
 <li><dl>
 <dt>During system development, adjustments can be made using API combinations:</dt><dd><p>First, use hb_isp_pause_algo to disable ISP algorithm 2A updates.</p>
 <p>Use hb_isp_set_ae_info/hb_isp_set_awb_info to set the required 2A parameters.</p>
@@ -706,9 +713,9 @@ Note: In multi-channel stress scenarios using the CIM DDR connection method, hig
 </div></blockquote>
 <ul class="simple">
 <li><p>isp_gain represents the digital gain of the ISP.</p></li>
-<li><p>sensor_again represents the analog gain of the sensor.</p></li>
-<li><p>sensor_dgain represents the digital gain of the sensor.</p></li>
-<li><p>ae_exposure represents the exposure time in microseconds, measured in microseconds;in the driver, it is adapted to convert the sensor into exposure lines.</p></li>
+<li><p>sensor_again represents the analog gain of the Sensor.</p></li>
+<li><p>sensor_dgain represents the digital gain of the Sensor.</p></li>
+<li><p>ae_exposure represents the exposure time in microseconds; in the driver, it is adapted to convert Sensor output values into exposure lines.</p></li>
 <li><p>sys_exposure represents the system exposure, derived from internal conversion of gain and exposure.</p></li>
 <li><p>status_info_exp_log2 represents the EV value.</p></li>
 <li><p>cur_lux is the current illuminance, where lux is obtained based on a pre-calibrated relationship between EV and lux, providing illuminance information under current conditions (cur_lux supports only retrieval, not setting; the cur_lux value in manual 2A mode is unreliable).</p></li>
@@ -726,7 +733,7 @@ Note: In multi-channel stress scenarios using the CIM DDR connection method, hig
 <li><p>awb_red_gain represents rgain.</p></li>
 <li><p>awb_blue_gain represents bgain.</p></li>
 <li><p>awb_cct represents color temperature.</p></li>
-<li><p>Since simultaneously adjusting sensor and ISP parameters in AWB may cause anomalies, other tuning parameters will specify whether sensor AWB parameters or ISP AWB parameters are being adjusted.</p></li>
+<li><p>Since simultaneously adjusting Sensor and ISP parameters in AWB may cause anomalies, other tuning parameters will specify whether Sensor AWB parameters or ISP AWB parameters are being adjusted.</p></li>
 </ul>
 </li>
 </ul>
@@ -744,14 +751,14 @@ Note: In multi-channel stress scenarios using the CIM DDR connection method, hig
 </li>
 <li><p>AE info feedback:</p>
 <ul>
-<li><p>All sensor parameters are set, and 2A is set to Manual mode. Raw data and AE parameters are then continuously injected. After convergence, the scenario can be mostly restored, though not fully.</p></li>
+<li><p>All Sensor parameters are set, and 2A is set to Manual mode. Raw data and AE parameters are then continuously injected. After convergence, the scenario can be mostly restored, though not fully.</p></li>
 <li><p>Advantage: High restoration accuracy, suitable for tuning, does not depend on the first frame.</p></li>
 <li><p>Disadvantage: Cannot achieve full restoration, restoration accuracy is lower within the first 30 frames.</p></li>
 </ul>
 </li>
 <li><p>Context feedback:</p>
 <ul>
-<li><p>Does not rely on any 2A configuration or effect library. During capture, all ISP registers are dumped. After injecting context data, raw images are fed, achieving full restoration in a single frame.</p></li>
+<li><p>Does not rely on any 2A configuration or effect library. During capture, all ISP registers are dumped. After injecting context data, raw images are fed, achieving full restoration in a single frame(passthru mode does not guarantee MD5 hashes).</p></li>
 <li><p>Advantage: Full restoration achievable with single-frame feedback, allows viewing sub-pipeline register states.</p></li>
 <li><p>Disadvantage: Not suitable for tuning; CPU consumption is required during capture for context storage.</p></li>
 </ul>
@@ -819,7 +826,7 @@ Note: In multi-channel stress scenarios using the CIM DDR connection method, hig
 <li><p>Supported configurations are as follows:</p>
 <blockquote>
 <div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">enum_isp_output_mode_e</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_SENSOR_DATA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after companded sensor data, it means the unprocessed raw data from sensor */</span>
+<span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_SENSOR_DATA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after companded Sensor data, it means the unprocessed raw data from Sensor */</span>
 <span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_FRAME_STITCH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after frame stitch */</span>
 <span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_GAMMA_FE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after post gamma fe companding curve*/</span>
 <span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_TONE_MAPPED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after tone mapped*/</span>
@@ -834,7 +841,7 @@ Note: In multi-channel stress scenarios using the CIM DDR connection method, hig
 <li><p>Due to hardware design limitations, ISP_OUTPUT_RAW_LEVEL_FRAME_STITCH is currently not supported.</p></li>
 <li><p>According to the architecture diagram, the bit width at each point varies, so this function must be used together with isp_axi_output_mode_e. Incorrect parameter usage will result in interface errors, causing the program to fail to run.</p>
 <ul class="simple">
-<li><p>When isp_output_raw_level_e = 0, the size follows sensor support without validation.</p></li>
+<li><p>When isp_output_raw_level_e = 0, the size follows Sensor support without validation.</p></li>
 <li><p>When isp_output_raw_level_e = 2/3, only 16-bit raw is supported, so isp_axi_output_mode_e must be set to parameters including raw16.</p></li>
 <li><p>When isp_output_raw_level_e = 4/5, only 24-bit raw is supported, so isp_axi_output_mode_e must be set to parameters including raw24.</p></li>
 </ul>
@@ -878,7 +885,7 @@ Note: In multi-channel stress scenarios using the CIM DDR connection method, hig
 <li><p>hb_isp_run_algo/hb_isp_pause_algo: ISP provides this interface for controlling the on/off of 2A algorithms, allowing users to switch between manual input control and automatic control of 2A parameters via this interface.</p></li>
 <li><p>hb_isp_set_module_control/hb_isp_get_module_control: This set of interfaces is mainly used for debugging, enabling bypass operations on sub-modules of the ISP pipeline via the interface.</p></li>
 <li><p>hb_isp_command: This interface enables functional scheduling of ISP; specific commands can be referenced in the code.</p></li>
-<li><p>hb_isp_get_version: Used to obtain the versions of ISP driver, 2A, and calibration.</p></li>
+<li><p>hb_isp_get_version: Used to obtain the versions of ISP driver, 2A, and Calibration.</p></li>
 <li><p>hb_isp_set_hist_thresh_info/hb_isp_get_hist_thresh_info/hb_isp_get_zone_info: Configuration interfaces related to ae5bin.</p></li>
 <li><p>hb_isp_set_calibration_param/hb_isp_get_calibration_param/hb_isp_set_command_param/hb_isp_get_command_param/
 hb_isp_get_command_range/hb_isp_get_hardware_param/hb_isp_set_hardware_param/hb_isp_get_hardware_range: Interfaces for automated tuning.
@@ -888,7 +895,7 @@ This set of interfaces enables automated tuning.</p></li>
 <section id="support-for-dynamically-acquiring-isp-working-information">
 <h3 id="support-for-dynamically-acquiring-isp-working-information"><span class="section-number">3.2.5.12. </span>Support for Dynamically Acquiring ISP Working Information<a class="headerlink" href="#support-for-dynamically-acquiring-isp-working-information" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>ISP provides rich debugging and debug capabilities, primarily through /proc/hb_isp to dynamically view ISP paths.</p></li>
+<li><p>ISP provides rich debugging and debug capabilities, primarily through <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/hb_isp</span></code> to dynamically view ISP paths.</p></li>
 <li><p>Device node information is as follows:</p></li>
 <li><img alt="../../_images/ISP_IMAGE8.png" src="../../_images/ISP_IMAGE8.png"/>
 </li>
@@ -949,7 +956,7 @@ This set of interfaces enables automated tuning.</p></li>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

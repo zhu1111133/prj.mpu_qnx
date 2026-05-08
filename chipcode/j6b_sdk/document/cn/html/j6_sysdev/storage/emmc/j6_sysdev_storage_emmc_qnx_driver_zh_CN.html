@@ -47,7 +47,7 @@
   
   
     <title>15.2.3. QNX使用eMMC</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,11 +62,11 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="15.2.4. 文件系统支持" href="j6_sysdev_storage_emmc_filesystem_support_zh_CN.html" />
-    <link rel="prev" title="15.2.2. J6X SoC实现" href="j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html" />
+    <link rel="prev" title="15.2.2. J6X SOC实现" href="j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html" />
   
    
 
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -249,7 +249,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -329,7 +329,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html" class="md-nav__link">15.2.2. J6X SoC实现</a>
+      <a href="j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html" class="md-nav__link">15.2.2. J6X SOC实现</a>
       
     
     </li>
@@ -382,7 +382,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../flash/index.html" class="md-nav__link">15.3. 虚拟xSPI NOR Flash使用指南</a>
+      <a href="../norflash/index.html" class="md-nav__link">15.3. flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../flash/index.html" class="md-nav__link">15.4. 虚拟xSPI NOR Flash使用指南</a>
       
     
     </li></ul>
@@ -405,7 +412,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -502,6 +509,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -526,24 +547,15 @@
             
   <section id="qnxemmc">
 <h1 id="j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-qnx-driver-zh-cn--page-root"><span class="section-number">15.2.3. </span>QNX使用eMMC<a class="headerlink" href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-qnx-driver-zh-cn--page-root" title="Link to this heading">¶</a></h1>
-<p>J6X qnx 系统原生支持eMMC驱动，通过以下命令可以初始化eMMC并加载eMMC的分区：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">devb</span><span class="o">-</span><span class="n">sdmmc</span><span class="o">-</span><span class="n">hobotj6x</span> <span class="n">sdio</span> <span class="n">addr</span><span class="o">=</span><span class="mh">0x2500e200</span><span class="p">,</span><span class="n">irq</span><span class="o">=</span><span class="mi">132</span><span class="p">,</span><span class="n">emmc</span> <span class="n">blk</span> <span class="n">naming</span><span class="o">=</span><span class="mi">0</span><span class="c1">#@ &amp;</span>
-
-<span class="c1">##sdio配置</span>
-<span class="n">addr</span><span class="o">=</span><span class="n">addr</span>         <span class="n">The</span> <span class="n">address</span> <span class="n">of</span> <span class="n">the</span> <span class="n">interface</span>
-<span class="n">irq</span><span class="o">=</span><span class="n">req</span>           <span class="n">The</span> <span class="n">interrupt</span> <span class="n">used</span> <span class="n">by</span> <span class="n">the</span> <span class="n">controller</span>
-<span class="n">emmc</span>              <span class="n">eMMC</span> <span class="n">device</span> <span class="ow">is</span> <span class="n">connected</span> <span class="n">to</span> <span class="n">the</span> <span class="n">interface</span>
-<span class="c1">##blk配置</span>
-<span class="n">blk</span>               <span class="n">Open</span> <span class="n">the</span> <span class="n">blk</span> <span class="n">dev</span> <span class="n">support</span>
-<span class="c1">##naming</span>
-<span class="n">naming</span><span class="o">=</span><span class="mi">0</span><span class="c1">#@        Set the partition name with GPT part name</span>
+<p>J6X QNX 系统原生支持eMMC驱动，仅支持工作在HS400es模式，通过以下命令可以初始化eMMC并加载eMMC的分区：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">devb</span><span class="o">-</span><span class="n">sdmmc</span><span class="o">-</span><span class="n">hobotj6x</span> <span class="n">cam</span> <span class="n">cache</span> <span class="k">async</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span><span class="n">maxio</span><span class="o">=</span><span class="mi">512</span><span class="n">k</span><span class="p">:</span><span class="mi">512</span><span class="n">K</span> <span class="n">sdmmc</span> <span class="n">partitions</span><span class="o">=</span><span class="n">on</span><span class="p">,</span><span class="n">priority</span><span class="o">=</span><span class="mi">10</span> <span class="n">sdio</span> <span class="n">pm</span><span class="o">=</span><span class="mi">500</span><span class="p">:</span><span class="mi">10000</span><span class="p">,</span><span class="n">addr</span><span class="o">=</span><span class="mh">0x2500e200</span><span class="p">,</span><span class="n">irq</span><span class="o">=</span><span class="mi">132</span><span class="p">,</span><span class="n">emmc</span><span class="p">,</span><span class="n">hs</span><span class="o">=</span><span class="n">ice_preserve</span><span class="p">:</span><span class="n">v4</span> <span class="n">blk</span> <span class="n">cache</span><span class="o">=</span><span class="mi">42</span><span class="n">m</span><span class="p">,</span><span class="n">maxio</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span><span class="n">naming</span><span class="o">=</span><span class="mi">0</span><span class="c1">#@</span>
 
 </pre></div>
 </div>
-<p>关于devb-sdmmc-hobotj6x程序的使用说明，可以参考qnx源码中的~/hardware/bsp-qnx/src/hardware/devb/sdmmc/devb-sdmmc.use。</p>
+<p>关于devb-sdmmc-hobotj6x程序的使用说明，可以参考QNX源码中的~/hardware/bsp-qnx/src/hardware/devb/sdmmc/devb-sdmmc.use。</p>
 <ul>
 <li><p>驱动能力的修改</p>
-<p>在qnx使用eMMC之前，uboot已经初始化过eMMC并配置过驱动强度。当需要修改驱动强度时可以直接修改uboot mmc pinmux 驱动中涉及驱动强度的部分。</p>
+<p>在QNX使用eMMC之前，uboot已经初始化过eMMC并配置过驱动强度。当需要修改驱动强度时可以直接修改U-Boot eMMC pinmux 驱动中涉及驱动强度的部分。</p>
 <p>代码位置：uboot/drivers/mmc/hobot_mmc_pinmux.h</p>
 <p>驱动强度定义：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DS_0  0</span>
@@ -595,7 +607,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html" title="15.2.2. J6X SoC实现"
+            <a href="j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html" title="15.2.2. J6X SOC实现"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -604,7 +616,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">15.2.2. </span>J6X SoC实现 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">15.2.2. </span>J6X SOC实现 </span>
               </div>
             </a>
           

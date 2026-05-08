@@ -43,6 +43,7 @@
 #endif
 #if defined(IPC_XOS)
 #include "hb_vdsp_log.h"
+#include "rpmsg_lib_internal.h"
 #endif
 
 #include "hb_ipc_interface.h"

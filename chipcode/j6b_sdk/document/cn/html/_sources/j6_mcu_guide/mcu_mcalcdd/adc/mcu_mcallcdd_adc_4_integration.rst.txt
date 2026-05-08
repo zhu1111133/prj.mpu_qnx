@@ -41,6 +41,7 @@ AUTOSARExt
 .. image:: media/EB_03.png
     :align: center
 
+* Adc Voltage Reference：Adc参考电压设置
 * Adc Use Software Injected Groups：是否打开Adc软件触发injected采样功能
 * Adc Enable DMA support：是否打开Adc的DMA的功能（暂不支持）
 * Adc Use Hardware Normal Groups：是否打开Adc硬件触发normal采样功能（暂不支持）
@@ -205,7 +206,8 @@ PublishedInformation 页面
 
 初始化和调度
 ---------------------------------------------------------------------
-通用I/O引脚的初始化不在Adc驱动程序的范围内，应由PORT驱动先完成IO初始化，然后使用Adc驱动。
+* 通用I/O引脚的初始化不在Adc驱动程序的范围内，应由PORT驱动先完成IO初始化，然后使用Adc驱动。
+* 受Ip限制，Adc初始化时会对寄存器进行复位，若在这个动作发生时，Stl自检仍未完成，则会导致自检失败，因此，对于集成了SafetyLib的用户，建议在Stl自检完成之后，再进行Adc初始化。
 
 时序图
 ---------------------------------------------------------------------
@@ -311,4 +313,108 @@ ADC运行于轮询模式时，一个可参考的接口调用流程如下图所�
 
 .. image:: media/Adc_polling2.png
     :align: center
+
+
+Adc自定义通道配置指导
+---------------------------------------------------------------------
+
+通道分配
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media/EB_Channel_Assign.png
+    :align: center
+
+* Channel13 ~ Channel27：Mcu 内部用于电压监控的通道，这 15 路通道须严格按照默认配置，不可删除，阈值、监控模式也都不可更改，若进行修改，可能出现非预期问题，例如 ADC 自检失败，启动异常等
+* Channel0 ~ Channel8：客户自定义通道，根据客户实际使用场景进行配置
+
+自定义通道主要配置流程
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+新增通道
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* 在AdcChannel配置界面中新增通道，配置物理通道名称、逻辑ID、是否需要使能阈值监控、看门狗回调
+* 物理通道名称、逻辑ID可以保持默认值，不能有重复
+* 若使能了阈值监控，需要：在AdcThresholdControl中新增阈值寄存器的配置：
+
+.. image:: media/EB_Threshold_Configure.png
+    :align: center
+
+* 在对应通道中对阈值寄存器进行关联：
+
+.. image:: media/EB_Threshold_Associate.png
+    :align: center
+
+将通道关联至Group
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* 在AdcGroup中新增Group
+
+.. image:: media/EB_Add_Group.png
+    :align: center
+
+* 在AdcGroupDefinition中将新增的Channel关联至该Group
+
+.. image:: media/EB_Associate_Channel.png
+    :align: center
+
+以上以Group默认配置作为演示，其余配置客户可结合MCU指导手册，根据实际情况配置。
+
+注意事项
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* Adc不支持多核部署，内部电压监控通道已部署在核0，不支持客户自定义通道单独再部署在核1
+* 内部电压监控通道的相关调用入口在Core0_OsTask_BSW_20ms任务的Task_SoftAlarm()调用中
+* 客户新增的Channel建议关联到另一个Group上，隔离内部电压监控通道，避免自定义通道中，有不同的触发方式、转换方式等需求，导致相互干扰
+* 如果两个Group都是软件触发，需要保证触发时序可控，避免某一个Group被持续抢占，可参考的线性实现：
+
+.. code-block:: c
+
+    static void TwoSoftTriggerGroupTest(void)
+    {
+        static Adc_ValueGroupType Data0[15] = {0};
+        static Adc_ValueGroupType Data1[6] = {0};
+        uint32 index = 0;
+        Std_ReturnType ReturnValue = E_NOT_OK;
+        uint32 timeoutCnt = 0U; 
+        Adc_StartGroupConversion(AdcGroup_0);
+        while (timeoutCnt < 1000U)
+        {
+            ReturnValue = Adc_ReadGroup(AdcGroup_0, Data0);
+            if (ReturnValue == E_OK)
+            {
+                break;
+            }
+            OsHal_Udelay(1);
+            timeoutCnt++;
+        }
+        Adc_StartGroupConversion(AdcGroup_1);
+        timeoutCnt = 0u;
+        while (timeoutCnt < 1000U)
+        {
+            ReturnValue = Adc_ReadGroup(AdcGroup_1, Data1);
+            if (ReturnValue == E_OK)
+            {
+                break;
+            }
+            OsHal_Udelay(1);
+            timeoutCnt++;
+        }
+    }
+
+* 如果新增的Group为硬件触发，由于当前ADC不支持优先级与队列机制，会导致软件Group被持续抢占，无法触发转换，使得Mcu内部电压监控失效。Mcu对此做了针对性适配，可以支持兼容1个硬件Group+1个软件Group，但更复杂的场景无法保证。
+* 硬件触发配置说明：
+
+  * 需要在OS中配置Adc中断
+  * 需要配置硬件触发源，如Pwm，并对Pwm模块进行初始化
+  * 需要在使能硬件触发源之前，设置Result Buffer，可参考实现如下：
+
+.. code-block:: c
+
+    Adc_ValueGroupType ResultBufferGroup1[6] = {0};
+    Adc_SetupResultBuffer(AdcGroup_1, ResultBufferGroup1);
+    Adc_EnableHardwareTrigger(AdcGroup_1);
+
+* 如果确实需要关联到同一个Group上，需要注意：
+
+  * 保证新增Channel的触发模式与转换模式与内部通道一致（当前版本为软件触发+轮询转换）
+  * Channel的序号严格递增（即将自定义通道放在内部通道的前面，并且手动调整逻辑下标为递增顺序），否则物理Id到逻辑Id的映射会出现错乱
 

@@ -1,7 +1,15 @@
-#ifndef __SECURITY_APP_RPMB_KEYINJECTION_HPP__
-#define __SECURITY_APP_RPMB_KEYINJECTION_HPP__
+#ifndef SECURITY_APP_RPMB_KEYINJECTION_HPP_
+#define SECURITY_APP_RPMB_KEYINJECTION_HPP_
 
 #include <cstdint>
+#ifdef __cplusplus
+extern "C" {
+#endif
+//ipc header files 
+#include "hb_ipcf_hal.h"
+#ifdef __cplusplus
+}
+#endif
 
 namespace security_app {
 
@@ -12,7 +20,7 @@ namespace security_app {
 class KeyInjectHandle {
  public:
     // Return values for RPMB key injection operations
-    enum class E_rpmb_keyinject_ret_value : int
+    enum class E_rpmb_keyinject_ret_value : uint8_t
     {
         E_RESP_OK = 0x00,             // Operation successful
         E_KEYID_INVALID = 0x01,       // Invalid key ID
@@ -36,10 +44,12 @@ class KeyInjectHandle {
         E_RPMB_ERR_CIPHER = 0x13,     // Cipher error
         E_RPMB_ERR_HASH = 0x14,       // Hash error
         E_RESP_PENDING = 0x15,        // Operation pending
-        E_RESP_NOT_OK = 0x16          // Operation not successful
+        E_RESP_NOT_OK = 0x16,        // Operation not successful
+        E_RESP_AES_ENCRYPT_ERR = 0x17   // AES key encryption with KEK error
     };
 
-    E_rpmb_keyinject_ret_value g_respRPMB; // Last response code
+    const uint8_t E_CONST_VALUE_ZERO {0x00}; // Constant for zero value
+    uint8_t g_respRPMB; // Last response code
     uint16_t key_len;                      // Length of the key
     uint8_t keyid;                         // Key identifier
 
@@ -47,17 +57,22 @@ class KeyInjectHandle {
     E_rpmb_keyinject_ret_value InjectKeyResult(int64_t f_key_result);
 
     // Initialize key injection with the provided key payload
-    int InitKeyInjection(uint8_t* f_key_payload);
+    uint8_t InitKeyInjection(uint8_t* f_key_payload);
 
     // Inject the key into RPMB with the given payload and size
-    int InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size);
+    uint8_t InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size);
 
     // Subfunction 01 for key injection 
-    int security_app_subfunc01(uint8_t* f_key_payload);
+    uint8_t security_app_subfunc01(uint8_t* f_key_payload);
+
+    // Main injection function that performs the key injection operation
+    void security_app_injection(uint8_t* f_key_payload);
 
     // Subfunction 03 for key injection 
-    int security_app_subfunc03();
+    uint8_t security_app_subfunc03() const;
+
+    void ipc_send_keyinject(const uint8_t* data, uint32_t len, ipcfhal_chan_t* channel);
 };
 
 } // namespace security_app
-#endif // __SECURITY_APP_RPMB_KEYINJECTION_HPP__
+#endif // SECURITY_APP_RPMB_KEYINJECTION_HPP_

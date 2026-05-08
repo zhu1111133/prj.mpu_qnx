@@ -47,7 +47,7 @@
   
   
     <title>1.4. Security API</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.5. Hbmem API" href="api_basic_hbmem_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -321,6 +321,8 @@
         <li class="md-nav__item"><a href="#hb-st-file-store" class="md-nav__link">1.4.2.18. hb_st_file_store</a>
         </li>
         <li class="md-nav__item"><a href="#hb-st-file-load" class="md-nav__link">1.4.2.19. hb_st_file_load</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-st-get-keyid-by-usage" class="md-nav__link">1.4.2.20. hb_st_get_keyid_by_usage</a>
         </li></ul>
             </nav>
         </li>
@@ -433,7 +435,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -468,14 +470,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -546,6 +555,8 @@
         <li class="md-nav__item"><a href="#hb-st-file-store" class="md-nav__link">1.4.2.18. hb_st_file_store</a>
         </li>
         <li class="md-nav__item"><a href="#hb-st-file-load" class="md-nav__link">1.4.2.19. hb_st_file_load</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-st-get-keyid-by-usage" class="md-nav__link">1.4.2.20. hb_st_get_keyid_by_usage</a>
         </li></ul>
             </nav>
         </li>
@@ -614,12 +625,12 @@ libhb_crypto.so.1 provides interfaces to invoke the following J6X hardware encry
 </pre></div>
 </div>
 <p id="libhb-crypto-data-structure-definition"><strong>Data Structure Definitions</strong></p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define TA_ALGO_AES_GMAC                0x100</span>
-<span class="cp">#define TA_ALGO_SM4_GMAC                0x101</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define TA_ALGO_AES_GMAC                0x100U</span>
+<span class="cp">#define TA_ALGO_SM4_GMAC                0x101U</span>
 
-<span class="cp">#define TA_ALGO_ECIES_P256              0x100</span>
-<span class="cp">#define TA_ALGO_ECIES_P384              0x101</span>
-<span class="cp">#define TA_ALGO_ECIES_P521              0x102</span>
+<span class="cp">#define TA_ALGO_ECIES_P256              0x100U</span>
+<span class="cp">#define TA_ALGO_ECIES_P384              0x101U</span>
+<span class="cp">#define TA_ALGO_ECIES_P521              0x102U</span>
 
 <span class="k">struct</span><span class="w"> </span><span class="nc">hb_crypto_st</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="n">TEEC_Context</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span><span class="w">              </span><span class="cm">/**&lt; represents a connection between CA and TEE */</span>
@@ -685,7 +696,7 @@ libhb_crypto.so.1 provides interfaces to invoke the following J6X hardware encry
 <p>uint8_t *message, size_t msg_len, uint8_t *mac, size_t *mac_len);</p>
 <p>[Parameter Description]</p>
 <p>[IN]
-gmac_config: Parameters for the GMAC algorithm, including algorithm type, IV, key, etc. Refer to <a class="reference internal" href="#libhb-crypto-data-structure-definition"><span class="std std-ref">Data Structure Definitions</span></a>.</p>
+gmac_config: Parameters for the GMAC algorithm, including algorithm type, IV, key, etc. Refer to <a class="reference internal" href="#libhb-crypto-data-structure-definition"><span class="std std-ref">Data Structure Definitions</span></a></p>
 <p>[IN] message: Data address</p>
 <p>[IN] msg_len: Data length, maximum 16384 bytes</p>
 <p>[OUT] mac: Output buffer for the GMAC value</p>
@@ -693,7 +704,7 @@ gmac_config: Parameters for the GMAC algorithm, including algorithm type, IV, ke
 mac_len: On input, the allocated memory size for mac; on output, the actual length of the GMAC value, in bytes</p>
 <p>[Return Value]</p>
 <p>TEEC_SUCCESS: Success</p>
-<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a>.</p>
+<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a></p>
 <p>[Function Description]</p>
 <p>Generates GMAC, supporting AES and SM4 algorithms.</p>
 <p>[Sample Code]</p>
@@ -729,15 +740,15 @@ mac_len: On input, the allocated memory size for mac; on output, the actual leng
 <p>TEEC_Result hb_crypto_ecies_encrypt(hb_ecies_config *ecies_config,</p>
 <p>uint8_t *in, size_t inlen, uint8_t *out, size_t *outlen);</p>
 <p>[Parameter Description]</p>
-<p>ecies_config: ECIES algorithm parameters, including curve type, operation mode, key, etc., refer to <a class="reference internal" href="#libhb-crypto-data-structure-definition"><span class="std std-ref">Data Structure Definition</span></a>.</p>
+<p>ecies_config: ECIES algorithm parameters, including curve type, operation mode, key, etc., refer to <a class="reference internal" href="#libhb-crypto-data-structure-definition"><span class="std std-ref">Data Structure Definition</span></a></p>
 <p>[IN] in: Plaintext address</p>
 <p>[IN] inlen: Length of plaintext, ranging from 1 to 16384 bytes</p>
 <p>[OUT] out: Ciphertext address</p>
 <p>[INOUT]
-outlen: Input is the allocated memory size of out, output is the actual length of the ciphertext in out, in bytes. The output length varies depending on the curve type or HMAC type.</p>
+outlen: Input is the allocated memory size of out, output is the actual length of the ciphertext in out, in bytes. The output length varies depending on the curve type or HMAC type</p>
 <p>[Return Value]</p>
 <p>TEEC_SUCCESS: Success</p>
-<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a>.</p>
+<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a></p>
 <p>[Function Description]</p>
 <p>ECIES encryption interface.</p>
 <p>[Sample Code]</p>
@@ -784,7 +795,7 @@ outlen: Input is the allocated memory size of out, output is the actual length o
 <p>uint8_t *in, size_t inlen, uint8_t *out, size_t *outlen);</p>
 <p>[Parameter Description]</p>
 <p>[IN]
-ecies_config: ECIES algorithm parameters, including curve type, operation mode, key, etc. Refer to <a class="reference internal" href="#libhb-crypto-data-structure-definition"><span class="std std-ref">Data Structure Definitions</span></a>.</p>
+ecies_config: ECIES algorithm parameters, including curve type, operation mode, key, etc. Refer to <a class="reference internal" href="#libhb-crypto-data-structure-definition"><span class="std std-ref">Data Structure Definitions</span></a></p>
 <p>[IN] in: Ciphertext address</p>
 <p>[IN] inlen: Length of ciphertext, maximum length set to 16581 bytes depending on curve type and HMAC type</p>
 <p>[OUT] out: Plaintext address</p>
@@ -792,7 +803,7 @@ ecies_config: ECIES algorithm parameters, including curve type, operation mode, 
 outlen: Input is the allocated memory size of out, output is the actual length of the plaintext in out, in bytes</p>
 <p>[Return Value]</p>
 <p>TEEC_SUCCESS: Success</p>
-<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a>.</p>
+<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a></p>
 <p>[Function Description]</p>
 <p>ECIES decryption interface.</p>
 <p>[Sample Code]</p>
@@ -841,7 +852,7 @@ outlen: Input is the allocated memory size of out, output is the actual length o
 <p>[IN] len: Length of random number to generate, in bytes</p>
 <p>[Return Value]</p>
 <p>TEEC_SUCCESS: Success</p>
-<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a>.</p>
+<p>Others: Refer to <a class="reference internal" href="#libhb-crypto-error-code"><span class="std std-ref">Error Codes</span></a></p>
 <p>[Function Description]</p>
 <p>Interface to obtain true random numbers. The caller must ensure the allocated buffer size is at least as large as the requested random number length len.</p>
 <p>[Sample Code]</p>
@@ -1032,8 +1043,8 @@ outlen: Input is the allocated memory size of out, output is the actual length o
 <span class="cm">   2 After reading from RPMB, inject the secondary KEK ciphertext encryptedAesKey and the secondary KEK plaintext signature aesKeySign into TEE: key_st_type=0xa=0b1010, it needs to be decrypted using the security_pri_key (rsa2048 private key), and the plaintext signature must be verified using the customer public key.</span>
 <span class="cm">   3 After reading from RPMB, inject CMAC_AES_Key: key_st_type=0xc=0b1100, TEE needs to decrypt it using the secondary KEK, and verify the plaintext signature using the customer public key.</span>
 <span class="cm">   4 After reading from RPMB, inject IOT key: key_st_type=0xc=0b1100, TEE needs to decrypt it using the secondary KEK, and verify the plaintext signature using the customer public key.</span>
-<span class="cm">   5 After reading from RPMB, inject TEE newborn key Encrypt_AES_Key: key_st_type==0x1=0b0001, TEE needs to decrypt it using J6X KEK.</span>
-<span class="cm">   6 After reading from RPMB, inject TEE newborn key Reset_AES_Key: key_st_type==0x1=0b0001, TEE needs to decrypt it using J6X KEK.</span>
+<span class="cm">   5 After reading from RPMB, inject TEE newborn key Encrypt_AES_Key: key_st_type=0x1=0b0001, TEE needs to decrypt it using J6X KEK.</span>
+<span class="cm">   6 After reading from RPMB, inject TEE newborn key Reset_AES_Key: key_st_type=0x1=0b0001, TEE needs to decrypt it using J6X KEK.</span>
 <span class="cm">   */</span>
 <span class="w">   </span><span class="kt">uint32_t</span><span class="w">  </span><span class="n">key_st_type</span><span class="p">;</span><span class="w">    </span><span class="cm">/**&lt; key store type, need to decrypt by which key</span>
 <span class="cm">               * range:[0,31]; default:0</span>
@@ -1146,7 +1157,6 @@ outlen: Input is the allocated memory size of out, output is the actual length o
 ringid);</p>
 <p>[Function Description]</p>
 <p>Creates a key of the specified key type using J6 keymaster and returns the key ID of the created key.</p>
-<p>If the option is of type “new”, creates a key of the specified key type on the given keyring, with the key name set to the content specified by description.</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] const char *type: Key type; currently only supports the fixed value “secure-key”</p></li>
@@ -1156,7 +1166,8 @@ ringid);</p>
 <p>The option value is:</p>
 <p>new [keylen] keytype=[type]</p>
 <p>Example: new 1024 keytype=A1000030</p>
-<p>1024 specifies the key length, and keytype specifies the key type. For key type definitions, refer to <a class="reference internal" href="#secure-storage-key-type"><span class="std std-ref">Key Types</span></a>.</p>
+<p>1024 specifies the key length, and keytype specifies the key type. For key type definitions, refer to <a class="reference internal" href="#secure-storage-key-type"><span class="std std-ref">Key Types</span></a></p>
+<p>If the option is of type “new”, creates a key of the specified key type on the given keyring, with the key name set to the content specified by description</p>
 <ul class="simple">
 <li><p>[IN] size_t plen: Length of the input option when creating the key</p></li>
 <li><p>[IN] key_serial_t ringid: ID of the keyring; currently supports user keyring, with this value being -4</p></li>
@@ -1164,7 +1175,7 @@ ringid);</p>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Key ID of the created key</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">key_serial_t</span><span class="w"> </span><span class="n">key_ser</span><span class="p">;</span>
@@ -1195,13 +1206,13 @@ ringid);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t id: Key ID</p></li>
-<li><p>[OUT] char *buffer: Used to return the read key content, which can be imported into the secure key of the same chip via the hb_st_key_import or hb_st_key_update interface</p></li>
+<li><p>[OUT] char *buffer: Used to return the payload content of the read key, which can be imported into the secure key of the same chip via the hb_st_key_import or hb_st_key_update interface</p></li>
 <li><p>[IN] size_t buflen: Length of the buffer, should be the length from buffer to \0</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns the length of data placed in the buffer. If the buffer is too small, returns the required buffer size, and the buffer content is invalid</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">key_ser</span><span class="p">;</span>
@@ -1235,13 +1246,13 @@ buflen);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t id: Key id</p></li>
-<li><p>[OUT] char *buffer: Used to return the read key content</p></li>
+<li><p>[OUT] char *buffer: Used to return the payload content of the read key</p></li>
 <li><p>[IN] size_t buflen: Length of the buffer</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns the length of data placed in the buffer. If the buffer is too small, returns the required buffer size, and the buffer content is invalid</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">key_ser</span><span class="p">;</span>
@@ -1269,12 +1280,12 @@ buflen);</p>
 <p>[Function Declaration]</p>
 <p>int64_t hb_st_key_update(key_serial_t id, const void *payload, size_t plen);</p>
 <p>[Function Description]</p>
-<p>This function updates the information of a secure key in TEE. The key must be a ciphertext key exported using skey_read.</p>
+<p>This function updates the information of a secure key in TEE. The key must be a ciphertext key exported using hb_st_skey_read.</p>
 <p>Note: The caller must have write permission for this key.</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t id: Key ID</p></li>
-<li><p>[OUT] const void *payload: Option for the hb_st_key_update interface</p></li>
+<li><p>[IN] const void *payload: Option for the hb_st_key_update interface</p></li>
 </ul>
 <p>The option value is:</p>
 <p>update [keydata]</p>
@@ -1286,13 +1297,13 @@ buflen);</p>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns HBST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="kt">int64_t</span><span class="w"> </span><span class="n">key_ser1</span><span class="p">,</span><span class="w"> </span><span class="n">key_ser2</span><span class="p">;</span>
 <span class="kt">uint8_t</span><span class="w"> </span><span class="n">read_buf</span><span class="p">[</span><span class="mi">4096</span><span class="p">],</span><span class="w"> </span><span class="n">read_buf2</span><span class="p">[</span><span class="mi">4096</span><span class="p">];</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="n">buflen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span><span class="w"> </span><span class="n">buflen2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+<span class="kt">size_t</span><span class="w"> </span><span class="n">buflen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
 <span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">pload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"new 4096 keytype=0xA1000030"</span><span class="p">;</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">pload_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">pload</span><span class="p">);</span>
 <span class="kt">char</span><span class="w"> </span><span class="n">update_pload</span><span class="p">[</span><span class="mi">8192</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
@@ -1331,14 +1342,14 @@ buflen);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t id: Key ID</p></li>
-<li><p>[OUT] char *buffer: Buffer to return the read key content</p></li>
+<li><p>[OUT] char *buffer: Buffer to return the secure key from the TEE</p></li>
 <li><p>[IN] size_t buflen: Length of the buffer</p></li>
 <li><p>[IN] unsigned char cmd: Special read command; currently only 0 is supported</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: Returns the length of data placed in the buffer. If buffer is NULL, returns the required buffer size.</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Success: Returns the length of data placed in the buffer. If buffer is NULL, returns the required buffer size</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">key_serial_t</span><span class="w"> </span><span class="n">key_id</span><span class="p">;</span><span class="w">  </span><span class="cm">/* Set key_id to the ID of the key to be operated */</span>
@@ -1366,11 +1377,11 @@ buflen);</p>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: HBST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">long</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="kt">int64_t</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="n">key_serial_t</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_invalidate</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
 </pre></div>
 </div>
@@ -1380,16 +1391,15 @@ buflen);</p>
 <p>[Function Declaration]</p>
 <p>int64_t hb_st_key_clear_all(void);</p>
 <p>[Function Description]</p>
-<p>This function clears all keys managed by OPTEE.</p>
-<p>[Parameter Description]</p>
+<p>This function clears all keys managed by OP-TEE.</p>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: Returns HBST_OK.</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Success: Returns HBST_OK</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">long</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_clear_all</span><span class="p">();</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_st_key_clear_all key fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="p">}</span>
 <span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
@@ -1409,8 +1419,8 @@ buflen);</p>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: Returns HBST_OK.</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Success: Returns HBST_OK</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">hobot_km_base_info</span><span class="w"> </span><span class="n">key_list</span><span class="p">[</span><span class="mi">100</span><span class="p">];</span>
@@ -1448,12 +1458,12 @@ buflen);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] char *key_name: Key storage name</p></li>
-<li><p>[IN] key_data: Key data information. The plaintext content in the payload of key_data supports only raw keys for symmetric keys, and only PEM format keys for other types of asymmetric keys.</p></li>
+<li><p>[IN] key_data: Key data information. The plaintext content in the payload of key_data supports only raw keys for symmetric keys, and only PEM format keys for other types of asymmetric keys</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: HBST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">hb_key_meta_data</span><span class="w"> </span><span class="o">*</span><span class="n">key_meta_data</span><span class="p">;</span>
@@ -1491,12 +1501,12 @@ buflen);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] char *key_name: Key storage name</p></li>
-<li><p>[OUT] key_data: Key data information, hb_key_meta_data</p></li>
+<li><p>[INOUT] key_data: Key data information, hb_key_meta_data. The store_made in key_data is used as input to determine which storage medium to query data from</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: HBST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Read HEAD hb_st_key_info_read */</span>
@@ -1504,7 +1514,7 @@ buflen);</p>
 <span class="kt">int64_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_info_read</span><span class="p">(</span><span class="s">"/storage/secure/servicepubsig"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">meta_data</span><span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HBST_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">   </span><span class="n">free</span><span class="p">(</span><span class="n">key_meta_data</span><span class="p">);</span>
+<span class="w">   </span><span class="n">free</span><span class="p">(</span><span class="n">meta_data</span><span class="p">);</span>
 <span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
@@ -1516,7 +1526,7 @@ buflen);</p>
 <p>int64_t hb_st_data_delete(const char *data_name, hb_key_meta_data
 *key_data);</p>
 <p>[Function Description]</p>
-<p>Deletes the file specified by data_name from secure storage.</p>
+<p>The user service program deletes the key data specified in the input parameters.</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] char *data_name: Name under which the key is stored</p></li>
@@ -1525,7 +1535,7 @@ buflen);</p>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: HBST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">long</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
@@ -1541,7 +1551,7 @@ buflen);</p>
 <p>int64_t hb_st_key_delete(const char *key_name, hb_key_meta_data
 *key_data);</p>
 <p>[Function Description]</p>
-<p>Deletes the file specified by key_name.</p>
+<p>The user service program deletes the key specified in the input parameters.</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] char *key_name: Name under which the key is stored</p></li>
@@ -1550,11 +1560,11 @@ buflen);</p>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: HBST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">long</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="n">data_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/storage/secure/servicepubsig"</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">data_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/storage/secure/servicepubsig"</span><span class="p">;</span>
 <span class="n">hb_key_meta_data</span><span class="w"> </span><span class="n">meta_data</span><span class="p">;</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_delete</span><span class="p">(</span><span class="n">data_name</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">meta_data</span><span class="p">);</span>
 </pre></div>
@@ -1569,17 +1579,20 @@ buflen);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] char *key_name: Storage path for the key when key_name != NULL; if key_name == NULL, the key_data must be fully populated</p></li>
-<li><p>[IN] key_data: Key data information. The plaintext payload in key_data supports raw (unformatted) keys for symmetric keys, and PEM format for other types of asymmetric keys.</p></li>
+<li><p>[IN] key_data: Key data information. The plaintext payload in key_data supports raw (unformatted) keys for symmetric keys, and PEM format for other types of asymmetric keys</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Key ID of the imported key</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">key_ser</span><span class="p">;</span>
 <span class="n">hb_key_meta_data</span><span class="w"> </span><span class="o">*</span><span class="n">key_meta_data</span><span class="p">;</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">keydata_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serpublen</span><span class="p">;</span>
+<span class="kt">size_t</span><span class="w"> </span><span class="n">keylen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">size_t</span><span class="w"> </span><span class="n">siglen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">custom_sig_data</span><span class="p">[</span><span class="mi">4096</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="n">hb_st_key_type_test</span><span class="w"> </span><span class="n">key_type_test</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="n">key_meta_data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">hb_key_meta_data</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">keylen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">siglen</span><span class="p">);</span>
 <span class="n">memset</span><span class="p">(</span><span class="n">key_meta_data</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">hb_key_meta_data</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">keylen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">siglen</span><span class="p">);</span>
 
@@ -1612,14 +1625,14 @@ buflen);</p>
 <p>Imports a key read from the secure storage area into TEE.</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] char *key_name: The storage address of the key when key_name != NULL; if key_name == NULL, the key_data must be fully populated.</p></li>
-<li><p>[IN] key_data: Key data information. The plaintext content in the payload of key_data supports raw format keys only for symmetric keys, and PEM format keys only for other types of asymmetric keys.</p></li>
-<li><p>[IN] const char *description: Description of the key.</p></li>
+<li><p>[IN] char *key_name: The storage address of the key when key_name != NULL; if key_name == NULL, the key_data must be fully populated</p></li>
+<li><p>[IN] key_data: Key data information. The plaintext content in the payload of key_data supports raw format keys only for symmetric keys, and PEM format keys only for other types of asymmetric keys</p></li>
+<li><p>[IN] const char *description: Description of the key</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: Returns the key ID of the imported key.</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Success: Returns the key ID of the imported key</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">key_ser</span><span class="p">;</span>
@@ -1643,13 +1656,13 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: HBST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_init</span><span class="p">(</span><span class="nb">NULL</span><span class="p">,</span><span class="nb">NULL</span><span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">   </span><span class="n">ALOGE</span><span class="p">(</span><span class="s">"hb_st_key_init failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">   </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_st_key_init failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
@@ -1660,21 +1673,17 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>[Function Declaration]</p>
 <p>int64_t hb_st_key_deinit(void);</p>
 <p>[Function Description]</p>
-<p>Deinitialization</p>
-<p>[Parameter Description]</p>
-<ul class="simple">
-<li><p>None</p></li>
-</ul>
+<p>Deinitialization.</p>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: HBST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_deinit</span><span class="p">();</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="n">ALOGE</span><span class="p">(</span><span class="s">"hb_st_key_deinit failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">      </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_st_key_deinit failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
@@ -1685,7 +1694,7 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>[Function Declaration]</p>
 <p>int64_t hb_st_key_search(key_serial_t ringid, const char *type, const char *description, key_serial_t destringid);</p>
 <p>[Function Description]</p>
-<p>Search for a specified key</p>
+<p>Search for a specified key.</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t ringid: ID of the keyring; currently supports user keyring, this value should be -4</p></li>
@@ -1696,7 +1705,7 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns keyid</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">key_ser</span><span class="p">,</span><span class="w"> </span><span class="n">key_ser2</span><span class="p">;</span>
@@ -1713,17 +1722,17 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>[Function Declaration]</p>
 <p>int64_t hb_st_file_store(const char *data_name, hb_key_meta_data *file_data, unsigned char **outbuf);</p>
 <p>[Function Description]</p>
-<p>Store sensitive data; certificate files can be stored as sensitive data</p>
+<p>Store sensitive data; certificate files can be stored as sensitive data.</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] const char *data_name: File name</p></li>
 <li><p>[IN] hb_key_meta_data *file_data: File information description</p></li>
-<li><p>[OUT] unsigned char **outbuf: Output data when only encryption is performed</p></li>
+<li><p>[OUT] unsigned char **outbuf: The decrypted output data includes the hb_key_meta_data header</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: Returns the length of encrypted data if outbuf != NULL. Returns HBST_OK if outbuf == NULL.</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Success: Returns the length of encrypted data if outbuf != NULL. Returns HBST_OK if outbuf == NULL</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
@@ -1751,12 +1760,12 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <ul class="simple">
 <li><p>[IN] const char *data_name: File name</p></li>
 <li><p>[IN] hb_key_meta_data *file_data: File information descriptor</p></li>
-<li><p>[OUT] unsigned char **outbuf: Decrypted output data</p></li>
+<li><p>[OUT] unsigned char **outbuf: The decrypted output data includes the hb_key_meta_data header</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns HBST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
@@ -1773,6 +1782,33 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <span class="n">EXPECT_EQ</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_file_load</span><span class="p">(</span><span class="s">"/storage/secure/test"</span><span class="p">,</span><span class="w"> </span><span class="n">key_meta_data</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">decrypt_data</span><span class="p">);</span>
 <span class="n">EXPECT_EQ</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="hb-st-get-keyid-by-usage">
+<h3 id="hb-st-get-keyid-by-usage"><span class="section-number">1.4.2.20. </span>hb_st_get_keyid_by_usage<a class="headerlink" href="#hb-st-get-keyid-by-usage" title="Link to this heading">¶</a></h3>
+<p>[Function Declaration]</p>
+<p>int64_t hb_st_get_keyid_by_usage(uint32_t key_flag, uint32_t key_usage)</p>
+<p>[Function Description]</p>
+<p>Obtain the key ID that meets both the key_flag and key_usage requirements.</p>
+<p>[Parameter Description]</p>
+<ul class="simple">
+<li><p>[IN] uint32_t key_flag: Flags that the queried key must possess. The key satisfies this requirement if at least one bit in its flags matches key_flag</p></li>
+</ul>
+<p>For supported key_flag values, refer to <a class="reference internal" href="../../j6_security/key_manager/j6_key_manager_en.html#keyflag"><span class="std std-ref">Key Permission Flags</span></a></p>
+<ul class="simple">
+<li><p>[IN] uint32_t key_usage: Usage of the key. The key satisfies this requirement if its usage exactly matches key_usage</p></li>
+</ul>
+<p>For supported key_usage values, refer to <a class="reference internal" href="../../j6_security/key_manager/j6_key_manager_en.html#keyusage"><span class="std std-ref">Usage Scenarios</span></a></p>
+<p>[Return Value]</p>
+<ul class="simple">
+<li><p>Success: Returns the key ID</p></li>
+<li><p>Failure: Returns -1, indicating no matching key was found</p></li>
+</ul>
+<p>[Sample Code]</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">key_serial_t</span><span class="w"> </span><span class="n">keyid</span><span class="p">;</span>
+<span class="n">keyid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_get_keyid_by_usage</span><span class="p">(</span><span class="mh">0x1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x11</span><span class="p">);</span>
+<span class="n">EXPECT_GE</span><span class="p">(</span><span class="n">keyid</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
@@ -1815,11 +1851,10 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>int32_t hb_persist_register(void);</p>
 <p>[Function Description]</p>
 <p>Registers with the secure storage service.</p>
-<p>[Parameter Description]</p>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns file descriptor (fd) upon successful registration</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">fd</span><span class="p">;</span>
@@ -1841,7 +1876,7 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns file descriptor (fd) upon successful registration</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">fd</span><span class="p">;</span>
@@ -1865,7 +1900,7 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns HB_PERSIST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">fd</span><span class="p">;</span>
@@ -1890,7 +1925,7 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns HB_PERSIST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">fd</span><span class="p">;</span>
@@ -1910,12 +1945,12 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] fd: Connection established with the secure storage service</p></li>
-<li><p>[INOUT] file_name: Name of the file to be deleted</p></li>
+<li><p>[IN] file_name: Name of the file to be deleted</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns HB_PERSIST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">fd</span><span class="p">;</span>
@@ -1934,14 +1969,14 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>Requests the secure storage service to delete data.</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: Connection established with the secure storage service.</p></li>
-<li><p>[INOUT] file_name: Name of the file to be deleted.</p></li>
-<li><p>[IN] persistdata: Information of the file to be deleted.</p></li>
+<li><p>[IN] fd: Connection established with the secure storage service</p></li>
+<li><p>[IN] file_name: Name of the file to be deleted</p></li>
+<li><p>[IN] persistdata: Information of the file to be deleted</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns HB_PERSIST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">fd</span><span class="p">;</span>
@@ -1961,12 +1996,12 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 <p>Requests the secure storage service to unregister the connection.</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: Connection established with the secure storage service.</p></li>
+<li><p>[IN] fd: Connection established with the secure storage service</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>Success: Returns HB_PERSIST_OK</p></li>
-<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a>.</p></li>
+<li><p>Failure: Returns an error code. Refer to <a class="reference internal" href="#persist-error-code"><span class="std std-ref">Persist error code</span></a></p></li>
 </ul>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">fd</span><span class="p">;</span>
@@ -2026,7 +2061,7 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

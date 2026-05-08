@@ -47,7 +47,7 @@
   
   
     <title>3.8.5. 集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.9. ICU用户手册" href="../icu/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -342,9 +342,9 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.8.5.1. 配置</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#example-gptgeneral" class="md-nav__link">3.8.5.1.1. Example：GptGeneral</a>
+        <li class="md-nav__item"><a href="#gptgeneral" class="md-nav__link">3.8.5.1.1. 举例：GptGeneral</a>
         </li>
-        <li class="md-nav__item"><a href="#example-gptchannelconfiguration" class="md-nav__link">3.8.5.1.2. Example：GptChannelConﬁguration</a>
+        <li class="md-nav__item"><a href="#gptchannelconfiguration" class="md-nav__link">3.8.5.1.2. 举例：GptChannelConﬁguration</a>
         </li></ul>
             </nav>
         </li>
@@ -515,6 +515,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -567,6 +574,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -585,9 +606,9 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.8.5.1. 配置</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#example-gptgeneral" class="md-nav__link">3.8.5.1.1. Example：GptGeneral</a>
+        <li class="md-nav__item"><a href="#gptgeneral" class="md-nav__link">3.8.5.1.1. 举例：GptGeneral</a>
         </li>
-        <li class="md-nav__item"><a href="#example-gptchannelconfiguration" class="md-nav__link">3.8.5.1.2. Example：GptChannelConﬁguration</a>
+        <li class="md-nav__item"><a href="#gptchannelconfiguration" class="md-nav__link">3.8.5.1.2. 举例：GptChannelConﬁguration</a>
         </li></ul>
             </nav>
         </li>
@@ -634,19 +655,20 @@
 <li><p>对于可勾选配置项，通过点击勾选框以决定功能是否在驱动中启用。</p></li>
 <li><p>对于可编辑数值配置项，通过编辑数值以决定参数在驱动中的具体值。</p></li>
 <li><p>对于下拉可选配置项，通过选择某一选项以决定参数在驱动中的生效类型。</p></li>
+<li><p>Gpt使用的Timer的时钟频率参考：<a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration.html#clock-config"><span class="std std-ref">配置</span></a>。</p></li>
 </ul>
-<section id="example-gptgeneral">
-<h3 id="example-gptgeneral"><span class="section-number">3.8.5.1.1. </span>Example：GptGeneral<a class="headerlink" href="#example-gptgeneral" title="Link to this heading">¶</a></h3>
+<section id="gptgeneral">
+<h3 id="gptgeneral"><span class="section-number">3.8.5.1.1. </span>举例：GptGeneral<a class="headerlink" href="#gptgeneral" title="Link to this heading">¶</a></h3>
 <p>GptGeneral配置集为GPT模块不特定于硬件Channel的通用配置，以下为一种参考配置：</p>
 <p>GptGeneral 参考配置</p>
-<img alt="../../../_images/image220.png" class="align-center" src="../../../_images/image220.png"/>
-<img alt="../../../_images/image317.png" class="align-center" src="../../../_images/image317.png"/>
+<img alt="../../../_images/image225.png" class="align-center" src="../../../_images/image225.png"/>
+<img alt="../../../_images/image320.png" class="align-center" src="../../../_images/image320.png"/>
 </section>
-<section id="example-gptchannelconfiguration">
-<h3 id="example-gptchannelconfiguration"><span class="section-number">3.8.5.1.2. </span>Example：GptChannelConﬁguration<a class="headerlink" href="#example-gptchannelconfiguration" title="Link to this heading">¶</a></h3>
+<section id="gptchannelconfiguration">
+<h3 id="gptchannelconfiguration"><span class="section-number">3.8.5.1.2. </span>举例：GptChannelConﬁguration<a class="headerlink" href="#gptchannelconfiguration" title="Link to this heading">¶</a></h3>
 <p>GptChannelConﬁguration配置集为Gpt Channel的相关配置，以下为一种参考配置：</p>
 <p>(其中，逻辑Channel0映射的硬件Channel为Instance2 Channel0，模式为One-Shot，通知回调默认为NULL_PTR)</p>
-<img alt="../../../_images/image415.png" class="align-center" src="../../../_images/image415.png"/>
+<img alt="../../../_images/image416.png" class="align-center" src="../../../_images/image416.png"/>
 </section>
 </section>
 <section id="id3">
@@ -667,11 +689,11 @@
 </section>
 <section id="gpt-one-shot-mode">
 <h3 id="gpt-one-shot-mode"><span class="section-number">3.8.5.3.3. </span>GPT one-shot mode<a class="headerlink" href="#gpt-one-shot-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image611.png" class="align-center" src="../../../_images/image611.png"/>
+<img alt="../../../_images/image610.png" class="align-center" src="../../../_images/image610.png"/>
 </section>
 <section id="disable-enable-notifications">
 <h3 id="disable-enable-notifications"><span class="section-number">3.8.5.3.4. </span>Disable/Enable Notifications<a class="headerlink" href="#disable-enable-notifications" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image711.png" class="align-center" src="../../../_images/image711.png"/>
+<img alt="../../../_images/image710.png" class="align-center" src="../../../_images/image710.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -759,9 +781,9 @@ every reset.</p></td>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.8.5.5.2. </span>多核使用说明<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <p>EB配置多个Channel使用（Channel以实际为准）：</p>
-<img alt="../../../_images/image913.png" class="align-center" src="../../../_images/image913.png"/>
+<img alt="../../../_images/image917.png" class="align-center" src="../../../_images/image917.png"/>
 <p>OS配置Channel中断到需要的Core上（中断号以实际为准），GPT Channel的调用和中断响应是否在同一核心可以由用户自己决定：</p>
-<img alt="../../../_images/image1116.png" class="align-center" src="../../../_images/image1116.png"/>
+<img alt="../../../_images/image1115.png" class="align-center" src="../../../_images/image1115.png"/>
 <img alt="../../../_images/image1212.png" class="align-center" src="../../../_images/image1212.png"/>
 <p>用户根据需求，配置不同Instance的不同Channel，在统一的init之后，通过Gpt_StartTimer接口被绑定核心的Task调用：</p>
 <img alt="../../../_images/image109.png" class="align-center" src="../../../_images/image109.png"/>

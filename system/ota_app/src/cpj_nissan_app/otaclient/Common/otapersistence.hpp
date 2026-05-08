@@ -369,6 +369,18 @@ public:
         std::ignore = per->StoreValue(FLAG, value);
     }
 
+    static String getDidFd01Digest(const Persistence::Ptr& per, const String& defaultValue)
+    {
+        const String FLAG{"DID_FD01"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
+    static void setDidFd01Digest(const Persistence::Ptr& per, const String& value)
+    {
+        const String FLAG{"DID_FD01"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+
     static Bool getEnableOTAAutoReset(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"EnableOTAAutoReset"};
@@ -463,6 +475,34 @@ public:
     static UInt32 getCancelCounter(const Persistence::Ptr& per, UInt32 defaultValue)
     {
         const String FLAG{"CancelCounter"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+    
+    // - test for secure boot mode
+    // enum class SecureBootMode : UInt8
+    // {
+    //     NonSecure = 0,
+    //     Secure = 1,
+    //     kInvalid = 0xFF,
+    // };
+
+    static UInt8 getSecureBootMode(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"SecureBoot"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
+    // - test for Dummy Security Container
+    // enum class DummySecurityContainer : UInt8
+    // {
+    //     SecurityContainer = 0,
+    //     DummySecurityContainer = 1,
+    //     kInvalid = 0xFF,
+    // };
+
+    static UInt8 getDummySecurityContainer(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"DummySecurityContainer"};
         return per->GetValue(FLAG, defaultValue);
     }
 

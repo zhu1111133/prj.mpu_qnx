@@ -93,7 +93,7 @@ static inline int32_t osal_thread_init(osal_thread_t *thread,
 	ret = pthread_attr_init(&pattr);
 	if (ret != 0) {
 		osal_pr_err("failed to init pthread attr, ret %d\n", ret);
-		return ret;
+		return -ret;
 	}
 
 	osal_sema_init(&thread->start_sem, 0);
@@ -114,7 +114,7 @@ static inline int32_t osal_thread_init(osal_thread_t *thread,
 		if ((ret = pthread_attr_setinheritsched(
 			&pattr, PTHREAD_EXPLICIT_SCHED)) != 0) {
 			osal_pr_err("failed to pthread_attr_setinheritsched ret %d\n", ret);
-			return ret;
+			return -ret;
 		}
 		switch (attr->sched_policy ) {
 			case OSAL_SCHED_FIFO:
@@ -130,7 +130,7 @@ static inline int32_t osal_thread_init(osal_thread_t *thread,
 			ret = pthread_attr_setschedpolicy(&pattr, policy);
 		if (ret != 0) {
 			osal_pr_err("failed to set pthread attr ret:%d\n", ret);
-			return ret;
+			return -ret;
 		}
 
 		if (attr->priority > 0U) {
@@ -142,14 +142,14 @@ static inline int32_t osal_thread_init(osal_thread_t *thread,
 			pthread_attr_setstacksize(&pattr, attr->stack_size);
 		} else {
 			/* stack size aligned to linux*/
-			pthread_attr_setstacksize(&pattr, 64 * 1024 * 2);
+			pthread_attr_setstacksize(&pattr, 64 * 1024);
 		}
 	}
 
 	ret = pthread_create(&thread->handle, &pattr, __osal_threadfn_t, thread);
 	if (ret != 0) {
 		osal_pr_err("failed to create pthread, ret %d\n", ret);
-		return ret;
+		return -ret;
 	}
 	if ((attr != NULL) && (0U != strlen(attr->name))) {
 		attr->name[OSAL_THREAD_NAME_MAX_LEN - 1] = '\0';
@@ -158,7 +158,7 @@ static inline int32_t osal_thread_init(osal_thread_t *thread,
 	ret = pthread_attr_destroy(&pattr);
 	if (ret != 0) {
 		osal_pr_err("failed to destroy pthread attr, ret %d\n", ret);
-		return ret;
+		return -ret;
 	}
 
 	return 0;

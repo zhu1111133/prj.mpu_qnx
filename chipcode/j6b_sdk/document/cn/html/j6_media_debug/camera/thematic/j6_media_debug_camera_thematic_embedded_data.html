@@ -47,7 +47,7 @@
   
   
     <title>1.6.2. Camera专题: EMB DATA接收解析</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="1.6.3. Camera专题: 多路Camera同步" href="j6_media_debug_camera_thematic_synchronization.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -505,6 +505,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -606,11 +620,11 @@
 <span id="id2"></span><h2 id="id1"><span class="section-number">1.6.2.1. </span>简述<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>对于部分sensor，除视频流数据输出外，一般还支持EMB DATA数据输出功能，可将当前帧的AE/AWB及诊断相关信息发送给SOC处理。</p>
 <p>此处EMB DATA的概念实际是引用的MIPI CSI协议中的Embedded Data数据格式: 0x12。</p>
-<p><img alt="image10" src="../../../_images/image1114.png"/></p>
+<p><img alt="image10" src="../../../_images/image119.png"/></p>
 <p>其本义为MIPI协议中嵌入在数据行头部或尾部的N(&gt;=0)行的0x12类型的数据，如下：</p>
-<p><img alt="image11" src="../../../_images/image1211.png"/></p>
+<p><img alt="image11" src="../../../_images/image122.png"/></p>
 <p>除上述本义的EMB DATA外，还引申出图像数据内嵌的EMB DATA数据，差异是该几行数据所用的数据格式不是0x12，而是使用与图像数据同样的格式(如: RAW12-0x2C,YUV422-0x1E)，该类数据可以被当做图像数据接入(分辨率会多几行)再解析使用。</p>
-<p>为描述方便并做区分，以下将原生EMB DATA(与图像格式分开，为0x12)称为 <strong>EEMB</strong> (Extra Embedded data)，将内嵌EMB DATA(与图像数据格式相同)成为 <strong>IEMB</strong> (Internal Embedded data)。</p>
+<p>为描述方便并做区分，以下将原生EMB DATA(与图像格式分开，为0x12)称为 <strong>EEMB</strong> (Extra Embedded data)，将内嵌EMB DATA(与图像数据格式相同)称为 <strong>IEMB</strong> (Internal Embedded data)。</p>
 <p>J6要接入EMB DATA数据的场景，对于该原生0x12类型的EEMB，CIM可支持直接接入，对于图像嵌入的IEMB，则需一定的裁剪配置。</p>
 </section>
 <section id="id3">
@@ -623,9 +637,9 @@
 <section id="mipiipiemb">
 <h4 id="mipiipiemb"><span class="section-number">1.6.2.2.1.1. </span>MIPI内IPI的EMB支持<a class="headerlink" href="#mipiipiemb" title="Link to this heading">¶</a></h4>
 <p>对于MIPI RX模块而言，其本身是支持IPI内嵌DATA与EMB DATA的，其内有一个专门的pin ipi_embedded用于指示当前传输的数据是否有EEMB(0x12)类似数据，如下：</p>
-<p><img alt="image15" src="../../../_images/image155.png"/></p>
+<p><img alt="image15" src="../../../_images/image152.png"/></p>
 <p>对于RX的IPI配置，其通过datatype寄存器的bit8使能，如下：</p>
-<p><img alt="image16" src="../../../_images/image165.png"/></p>
+<p><img alt="image16" src="../../../_images/image162.png"/></p>
 <p>对于MIPI RX而言，在使能上述配置(datatype.bit8=1)之后，才会解析0x12数据类型，并将其从指定的IPI通道输出给后级CIM模块内接入。</p>
 <p>对于不同的数据类型，其后级CIM模块内的接收处理有所不同，在接收EEMB时也有所差异。</p>
 </section>
@@ -738,7 +752,7 @@ RAW&amp;EMB</p></td>
 <p>对于YUV+EMB，有如下：需消耗额外的IPI才可接入。</p>
 <p><img alt="image20" src="../../../_images/image20.jpeg"/></p>
 <p>其中EEMB(0x12)部分的数据通路接入如下：最终通过ioctl方式从CIM获取EMB数据帧使用。</p>
-<p><img alt="image21" src="../../../_images/image2111.png"/></p>
+<p><img alt="image21" src="../../../_images/image212.png"/></p>
 <div class="admonition note">
 <p class="admonition-title">备注</p>
 <p>对于EEMB方式，可通过RX接入CIM的EMB通道实现，可通过各RX接入使用。</p>
@@ -749,7 +763,7 @@ RAW&amp;EMB</p></td>
 <p>对于嵌入数据内的IEMB数据，其通路有如下：</p>
 <p><img alt="image22" src="../../../_images/image22.jpeg"/></p>
 <p>此处接入时当作有效数据接入，因此需要下DDR的模块驱动(此处为CIM)进行数据拆解，将指定行的数据单独拷贝出来作为EMB数据使用，之后管理buffer向上提供使用接口。</p>
-<p><img alt="image23" src="../../../_images/image233.png"/></p>
+<p><img alt="image23" src="../../../_images/image231.png"/></p>
 <section id="embdt-0x2c">
 <h5 id="embdt-0x2c"><span class="section-number">1.6.2.3.1.2.1. </span>EMB数据DT: 0x2C<a class="headerlink" href="#embdt-0x2c" title="Link to this heading">¶</a></h5>
 <p>对于RAW类型的DATA，内嵌EMB信息，其RAW数据可直接通过CIM下到DDR后获取，因此理论上可完成截取并组成EMB数据，供统一接口使用。</p>
@@ -759,7 +773,7 @@ RAW&amp;EMB</p></td>
 <h5 id="iembdt-0x1e"><span class="section-number">1.6.2.3.1.2.2. </span>IEMB数据DT: 0x1E<a class="headerlink" href="#iembdt-0x1e" title="Link to this heading">¶</a></h5>
 <p>此IEMB数据类型为0x1E，被当做图像数据接入。</p>
 <p>通过 <strong>RX</strong> 接入，只能进 <strong>CIM</strong> 处理，对于YUV数据，CIM内的处理有如下：</p>
-<p><img alt="image24" src="../../../_images/image244.png"/></p>
+<p><img alt="image24" src="../../../_images/image243.png"/></p>
 <ul class="simple">
 <li><p>环视YUV422进RX/CIM，到DDR已成YUV420SP， <strong>原始UV丢失</strong>。</p></li>
 <li><p>IEMB发送按UYVU排布，部分信息存储在UV内， <strong>信息可能会丢失</strong> 。</p></li>
@@ -856,20 +870,20 @@ RAW&amp;EMB</p></td>
 <span class="o">*</span> <span class="n">hb_cam_get_data</span> <span class="p">:</span> <span class="n">get</span> <span class="n">cam</span> <span class="n">data</span> <span class="n">info</span><span class="o">.</span>
 <span class="o">*</span> <span class="nd">@port</span><span class="p">:</span> <span class="n">cam</span> <span class="n">port</span><span class="p">,</span> <span class="n">which</span> <span class="n">cam</span> <span class="n">you</span> <span class="n">want</span> <span class="n">to</span> <span class="n">choose</span><span class="p">;</span>
 <span class="o">*</span> <span class="nd">@data_type</span><span class="p">:</span> <span class="n">data</span> <span class="nb">type</span><span class="p">,</span> <span class="n">raw</span><span class="o">/</span><span class="n">yuv</span> <span class="n">etc</span><span class="o">.</span>
-<span class="o">*</span> <span class="nd">@data</span><span class="p">:</span> <span class="n">cam</span> <span class="n">image</span><span class="p">(</span><span class="kn">from</span><span class="w"> </span><span class="nn">cim</span><span class="o">/</span><span class="n">CIM</span><span class="p">)</span>
+<span class="o">*</span> <span class="nd">@data</span><span class="p">:</span> <span class="n">cam</span> <span class="n">image</span><span class="p">(</span><span class="kn">from</span> <span class="nn">cim</span><span class="o">/</span><span class="n">CIM</span><span class="p">)</span>
 <span class="o">*/</span>
 <span class="n">int32_t</span> <span class="n">hb_cam_get_data</span><span class="p">(</span><span class="n">uint32_t</span> <span class="n">port</span><span class="p">,</span> <span class="n">CAM_DATA_TYPE_E</span> <span class="n">data_type</span><span class="p">,</span> <span class="n">void</span><span class="o">*</span> <span class="n">data</span><span class="p">);</span>
 <span class="o">/**</span>
 <span class="o">*</span> <span class="n">hb_cam_free_data</span> <span class="p">:</span> <span class="n">free</span> <span class="n">cam</span> <span class="n">data</span> <span class="n">info</span><span class="o">.</span>
 <span class="o">*</span> <span class="nd">@port</span><span class="p">:</span> <span class="n">cam</span> <span class="n">port</span><span class="p">,</span> <span class="n">which</span> <span class="n">cam</span> <span class="n">you</span> <span class="n">want</span> <span class="n">to</span> <span class="n">choose</span><span class="p">;</span>
 <span class="o">*</span> <span class="nd">@data_type</span><span class="p">:</span> <span class="n">data</span> <span class="nb">type</span><span class="p">,</span> <span class="n">raw</span><span class="o">/</span><span class="n">yuv</span> <span class="n">etc</span><span class="o">.</span>
-<span class="o">*</span> <span class="nd">@data</span><span class="p">:</span> <span class="n">cam</span> <span class="n">image</span><span class="p">(</span><span class="kn">from</span><span class="w"> </span><span class="nn">cim</span><span class="o">/</span><span class="n">CIM</span><span class="p">)</span>
+<span class="o">*</span> <span class="nd">@data</span><span class="p">:</span> <span class="n">cam</span> <span class="n">image</span><span class="p">(</span><span class="kn">from</span> <span class="nn">cim</span><span class="o">/</span><span class="n">CIM</span><span class="p">)</span>
 <span class="o">*/</span>
 <span class="n">int32_t</span> <span class="n">hb_cam_free_data</span><span class="p">(</span><span class="n">uint32_t</span> <span class="n">port</span><span class="p">,</span> <span class="n">CAM_DATA_TYPE_E</span> <span class="n">data_type</span><span class="p">,</span> <span class="n">void</span><span class="o">*</span> <span class="n">data</span><span class="p">);</span>
 <span class="o">/**</span>
 <span class="o">*</span> <span class="n">hb_cam_parse_embed_data</span><span class="p">:</span> <span class="n">parse</span> <span class="n">embed</span> <span class="n">raw</span> <span class="n">data</span> <span class="n">to</span> <span class="n">info</span> <span class="n">struct</span><span class="o">.</span>
 <span class="o">*</span> <span class="nd">@port</span><span class="p">:</span> <span class="n">cam</span> <span class="n">port</span><span class="p">,</span> <span class="n">which</span> <span class="n">cam</span> <span class="n">you</span> <span class="n">want</span> <span class="n">to</span> <span class="n">choose</span><span class="p">;</span>
-<span class="o">*</span> <span class="n">param</span><span class="p">[</span><span class="ow">in</span><span class="p">]</span> <span class="n">embed_raw</span><span class="p">:</span> <span class="n">embed</span> <span class="n">raw</span> <span class="n">data</span><span class="p">(</span><span class="kn">from</span><span class="w"> </span><span class="nn">cim</span><span class="o">/</span><span class="n">CIM</span><span class="p">)</span><span class="o">.</span>
+<span class="o">*</span> <span class="n">param</span><span class="p">[</span><span class="ow">in</span><span class="p">]</span> <span class="n">embed_raw</span><span class="p">:</span> <span class="n">embed</span> <span class="n">raw</span> <span class="n">data</span><span class="p">(</span><span class="kn">from</span> <span class="nn">cim</span><span class="o">/</span><span class="n">CIM</span><span class="p">)</span><span class="o">.</span>
 <span class="o">*</span> <span class="n">param</span><span class="p">[</span><span class="n">out</span><span class="p">]</span> <span class="n">embed_info</span><span class="p">:</span> <span class="n">embed</span> <span class="n">info</span> <span class="n">struct</span> <span class="n">to</span> <span class="n">parsed</span>
 <span class="o">*/</span>
 <span class="n">int32_t</span> <span class="n">hb_cam_parse_embed_data</span><span class="p">(</span><span class="n">uint32_t</span> <span class="n">port</span><span class="p">,</span> <span class="n">char</span><span class="o">*</span> <span class="n">embed_raw</span><span class="p">,</span> <span class="n">struct</span> <span class="n">embed_data_info_s</span> <span class="o">*</span><span class="n">embed_info</span><span class="p">);</span>
@@ -892,7 +906,7 @@ RAW&amp;EMB</p></td>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">hb_cam_get_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">HB_CAM_EMB_INFO</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">embed_info</span><span class="p">);</span>
 <span class="k">if</span> <span class="p">(</span><span class="n">ret</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
 <span class="p">{</span>
-    <span class="n">prinf</span><span class="p">(</span><span class="s2">"hb_cam_get_data pipe</span><span class="si">%d</span><span class="s2"> EMB INFO failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
+    <span class="n">printf</span><span class="p">(</span><span class="s2">"hb_cam_get_data pipe</span><span class="si">%d</span><span class="s2"> EMB INFO failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
     <span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
 <span class="o">/*</span> <span class="n">use</span> <span class="n">emb</span> <span class="n">info</span> <span class="o">*/</span>
@@ -923,7 +937,7 @@ RAW&amp;EMB</p></td>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">hb_cam_get_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">HB_CAM_EMB_DATA</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">embed_data</span><span class="p">);</span>
 <span class="k">if</span> <span class="p">(</span><span class="n">ret</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
 <span class="p">{</span>
-    <span class="n">prinf</span><span class="p">(</span><span class="s2">"hb_cam_get_data pipe</span><span class="si">%d</span><span class="s2"> EMB DATA failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
+    <span class="n">printf</span><span class="p">(</span><span class="s2">"hb_cam_get_data pipe</span><span class="si">%d</span><span class="s2"> EMB DATA failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
     <span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
 <span class="o">/*</span> <span class="k">if</span> <span class="n">need</span> <span class="n">emb</span> <span class="n">cust</span> <span class="n">info</span><span class="p">:</span> <span class="n">isx021</span> <span class="o">*/</span>
@@ -934,7 +948,7 @@ RAW&amp;EMB</p></td>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">hb_cam_parse_embed_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">embed_data</span><span class="o">.</span><span class="n">img_addr</span><span class="o">.</span><span class="n">addr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">&amp;</span><span class="n">embed_info</span><span class="p">);</span>
 <span class="k">if</span> <span class="p">(</span><span class="n">ret</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
 <span class="p">{</span>
-    <span class="n">prinf</span><span class="p">(</span><span class="s2">"hb_cam_parse_embed_data pipe</span><span class="si">%d</span><span class="s2"> EMB INFO failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
+    <span class="n">printf</span><span class="p">(</span><span class="s2">"hb_cam_parse_embed_data pipe</span><span class="si">%d</span><span class="s2"> EMB INFO failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
     <span class="n">hb_cam_free_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">HB_CAM_EMB_DATA</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">embed_data</span><span class="p">);</span>
     <span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
 <span class="p">}</span>
@@ -965,9 +979,9 @@ RAW&amp;EMB</p></td>
 <section id="eemb-ar0820-raw12">
 <h3 id="eemb-ar0820-raw12"><span class="section-number">1.6.2.4.1. </span>EEMB: AR0820 RAW12<a class="headerlink" href="#eemb-ar0820-raw12" title="Link to this heading">¶</a></h3>
 <p>关于AR0820的EMB DATA，其有说明如下：</p>
-<p><img alt="image27" src="../../../_images/image274.png"/></p>
+<p><img alt="image27" src="../../../_images/image272.png"/></p>
 <p>EMB DATA信息结构如下：</p>
-<p><img alt="image28" src="../../../_images/image285.png"/></p>
+<p><img alt="image28" src="../../../_images/image283.png"/></p>
 <p>其sensor侧配置如下：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">参见</span><span class="p">:</span> <span class="n">utility</span><span class="o">/</span><span class="n">sensor</span><span class="o">/</span><span class="n">inc</span><span class="o">/</span><span class="n">ar0820_setting</span><span class="o">.</span><span class="n">h</span>
 <span class="n">uint8_t</span> <span class="n">ar0820_enalbe_embedded</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
@@ -982,7 +996,7 @@ RAW&amp;EMB</p></td>
 </pre></div>
 </div>
 <p>对于不同的数据格式，其EMB数据根据输出的数据类型有不同的排布：</p>
-<p><img alt="image29" src="../../../_images/image294.png"/></p>
+<p><img alt="image29" src="../../../_images/image293.png"/></p>
 <p>对于此类EEMB的接入方式，其有独立的EMB(0x12)数据类型，在配置SerDes时注意：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">参见</span><span class="p">:</span> <span class="n">sensor</span><span class="o">/</span><span class="n">ar0820</span><span class="o">/</span><span class="n">inc</span><span class="o">/</span><span class="n">ar0820_setting</span><span class="o">.</span><span class="n">h</span>
 <span class="n">uint8_t</span> <span class="n">weisen_max9296_max9295_init_setting_raw12_emb</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
@@ -999,7 +1013,7 @@ RAW&amp;EMB</p></td>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="mh">0x10</span><span class="p">,</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="mh">0x10</span><span class="p">,</span>
     <span class="o">//</span> <span class="n">MAX9295</span> <span class="o">-</span> <span class="n">Serializer</span> <span class="n">config</span>
-    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x11</span><span class="p">,</span> <span class="mh">0x60</span><span class="p">,</span> <span class="o">//</span> <span class="n">start</span> <span class="n">y</span><span class="o">/</span><span class="n">z</span> <span class="kn">from</span><span class="w"> </span><span class="nn">B</span><span class="p">,</span><span class="mi">60</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x11</span><span class="p">,</span> <span class="mh">0x60</span><span class="p">,</span> <span class="o">//</span> <span class="n">start</span> <span class="n">y</span><span class="o">/</span><span class="n">z</span> <span class="kn">from</span> <span class="nn">B</span><span class="p">,</span><span class="mi">60</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x08</span><span class="p">,</span> <span class="mh">0x66</span><span class="p">,</span> <span class="o">//</span> <span class="n">y</span><span class="o">/</span><span class="n">z</span> <span class="n">selected</span> <span class="n">B</span><span class="p">,</span><span class="mi">66</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="mh">0x63</span><span class="p">,</span> <span class="o">//</span> <span class="n">Video</span> <span class="n">transmit</span> <span class="n">enable</span> <span class="n">Y</span><span class="o">+</span><span class="n">Z</span><span class="p">,</span><span class="mi">63</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x0b</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">y</span><span class="p">:</span> <span class="n">vc0</span>
@@ -1033,7 +1047,7 @@ RAW&amp;EMB</p></td>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x23</span><span class="p">,</span> <span class="mh">0x2c</span><span class="p">,</span> <span class="o">//</span> <span class="n">PortB</span><span class="p">:</span> <span class="mf">1.2</span><span class="n">G</span>
     <span class="o">//</span> <span class="n">y</span> <span class="nb">map</span> <span class="n">to</span> <span class="n">vc0</span> <span class="n">of</span> <span class="n">PortA</span><span class="o">.</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x4B</span><span class="p">,</span> <span class="mh">0x07</span><span class="p">,</span> <span class="o">//</span> <span class="n">Enable</span> <span class="mi">3</span> <span class="n">Mappings</span>
-    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x6D</span><span class="p">,</span> <span class="mh">0x15</span><span class="p">,</span> <span class="o">//</span> <span class="n">Destionation</span> <span class="n">Controller</span> <span class="o">=</span> <span class="n">Controller</span> <span class="mf">1.</span> <span class="n">Controller</span> <span class="mi">1</span> <span class="n">sends</span> <span class="n">data</span> <span class="n">to</span> <span class="n">MIPI</span> <span class="n">Port</span> <span class="n">A</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x6D</span><span class="p">,</span> <span class="mh">0x15</span><span class="p">,</span> <span class="o">//</span> <span class="n">Destination</span> <span class="n">Controller</span> <span class="o">=</span> <span class="n">Controller</span> <span class="mf">1.</span> <span class="n">Controller</span> <span class="mi">1</span> <span class="n">sends</span> <span class="n">data</span> <span class="n">to</span> <span class="n">MIPI</span> <span class="n">Port</span> <span class="n">A</span>
     <span class="o">//</span> <span class="n">For</span> <span class="n">the</span> <span class="n">following</span> <span class="n">MSB</span> <span class="mi">2</span> <span class="n">bits</span> <span class="o">=</span> <span class="n">VC</span><span class="p">,</span> <span class="n">LSB</span> <span class="mi">6</span> <span class="n">bits</span> <span class="o">=</span><span class="n">DT</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x4D</span><span class="p">,</span> <span class="mh">0x2c</span><span class="p">,</span> <span class="o">//</span> <span class="n">SRC</span> <span class="mb">0b00101100</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x2C</span> <span class="n">VC</span><span class="o">=</span><span class="mi">0</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x4E</span><span class="p">,</span> <span class="mh">0x2c</span><span class="p">,</span> <span class="o">//</span> <span class="n">DEST</span> <span class="mb">0b00101100</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x2C</span> <span class="n">VC</span><span class="o">=</span><span class="mi">0</span>
@@ -1043,7 +1057,7 @@ RAW&amp;EMB</p></td>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x52</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">DEST</span> <span class="n">DT</span> <span class="o">=</span> <span class="n">Frame</span> <span class="n">End</span>
     <span class="o">//</span> <span class="n">z</span> <span class="nb">map</span> <span class="n">to</span> <span class="n">vc0</span> <span class="n">of</span> <span class="n">PortA</span><span class="o">.</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x8B</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">Enable</span> <span class="mi">1</span> <span class="n">Mappings</span>
-    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xAD</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">Destionation</span> <span class="n">Controller</span> <span class="o">=</span> <span class="n">Controller</span> <span class="mf">1.</span> <span class="n">Controller</span> <span class="mi">2</span> <span class="n">sends</span> <span class="n">data</span> <span class="n">to</span> <span class="n">MIPI</span> <span class="n">Port</span> <span class="n">A</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xAD</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">Destination</span> <span class="n">Controller</span> <span class="o">=</span> <span class="n">Controller</span> <span class="mf">1.</span> <span class="n">Controller</span> <span class="mi">2</span> <span class="n">sends</span> <span class="n">data</span> <span class="n">to</span> <span class="n">MIPI</span> <span class="n">Port</span> <span class="n">A</span>
     <span class="o">//</span> <span class="n">For</span> <span class="n">the</span> <span class="n">following</span> <span class="n">MSB</span> <span class="mi">2</span> <span class="n">bits</span> <span class="o">=</span> <span class="n">VC</span><span class="p">,</span> <span class="n">LSB</span> <span class="mi">6</span> <span class="n">bits</span> <span class="o">=</span> <span class="n">DT</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x8D</span><span class="p">,</span> <span class="mh">0x52</span><span class="p">,</span> <span class="o">//</span> <span class="n">SRC</span> <span class="mb">0b01010010</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x12</span> <span class="n">VC</span><span class="o">=</span><span class="mi">1</span>
     <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x8E</span><span class="p">,</span> <span class="mh">0x12</span><span class="p">,</span> <span class="o">//</span> <span class="n">DEST</span> <span class="mb">0b00010010</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x12</span> <span class="n">VC</span><span class="o">=</span><span class="mi">0</span>
@@ -1086,7 +1100,7 @@ RAW&amp;EMB</p></td>
 <section id="iemb-isx021-bypass-yuv422">
 <h3 id="iemb-isx021-bypass-yuv422"><span class="section-number">1.6.2.4.2. </span>IEMB: ISX021(bypass) YUV422<a class="headerlink" href="#iemb-isx021-bypass-yuv422" title="Link to this heading">¶</a></h3>
 <p>对于如下接入场景，bypass来的ISX021接入，其图像分辨率为1920x1280，数据类型为YUV422(0x1E)，并嵌有一行同图像数据类型的EMB数据，即YUV422(0x1E)图像类型的数据有1920x1281。</p>
-<p><img alt="image30" src="../../../_images/image302.png"/></p>
+<p><img alt="image30" src="../../../_images/image301.png"/></p>
 <p>此处需将该1920x1281行数据全部接入，并将其首行IEMB数据拆成EMB DATA获取，并进行解析使用。</p>
 <section id="id10">
 <h4 id="id10"><span class="section-number">1.6.2.4.2.1. </span>IEMB数据内容<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
@@ -1172,9 +1186,14 @@ sensor_module_t dummy = {
 <p>sensor输出的EMB DATA信息的接收与解析，涉及以下工作：</p>
 <ul>
 <li><p>硬件设计连接，通过RX接入，通过CIM接收EMB。</p></li>
-<li><p>确认要接入的EMB的类型：IEMB or EEMB?</p></li>
+<li><p>确认要接入的EMB的类型：IEMB or EEMB?</p>
+<blockquote>
+<div><ul class="simple">
 <li><p>IEMB: 嵌入图像数据类型的EMB。</p></li>
 <li><p>EEMB: 原生数据类型(0x12)的EMB。</p></li>
+</ul>
+</div></blockquote>
+</li>
 <li><p>点亮配置，使能EMB接入:</p>
 <blockquote>
 <div><ul class="simple">

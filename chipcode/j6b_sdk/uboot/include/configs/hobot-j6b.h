@@ -81,6 +81,7 @@
 		"stdout=serial\0" 				\
 		"stdin=serial\0" 				\
 		"stderr=serial\0"				\
+		"silent=1\0"  \
 		"scriptaddr=0xA8200000\0"     \
 		"kernel_comp_addr_r=0x8a000000\0"  \
 		"kernel_comp_size=0x6000000\0"   \
@@ -120,6 +121,7 @@
 		"tftpboot_initramfs=tftpboot $ramdisk_addr_r ${tftp_path}/$img_ramfs\0"	\
 		"tftpboot_dtb=tftpboot $fdt_addr_r ${tftp_path}/$img_dtb\0"	\
 		"tftpboot_cmd=run ensure_ip; run tftpboot_kernel; run tftpboot_initramfs; run tftpboot_dtb; run hb_fdt_cmd; run hb_tftpboot\0"     \
+		"bootdelay=0\0" \
 		ENV_AB_SELECT_CMD "=" AB_SELECT "\0"   \
 		ENV_AVB_VERIFY_BOOT_CMD "=hb_avb_helper $bootintf $bootdev ${slot_suffix} \0"                         \
 		ENV_ENTER_SAFETY_CMD "=echo \"enter safety mode\"; btype reboot recovery;\0"		\
@@ -178,18 +180,18 @@
 /**************************************** ******************/
 /********************* SPL memory region  ******************/
 /**************************************** ******************/
- //     CONFIG_SPL_TEXT_BASE                    0x42880000       /* in spl defconfig */   0x61100000 ~old
+ //     CONFIG_SPL_TEXT_BASE                    0x43E01000       /* in spl defconfig */   0x61100000 ~old
 #define CONFIG_SPL_MAX_SIZE                     0x40000         /* spl text size */
 //      DTB size                                < 0x3000        /* attach with the spl image */
-#define CONFIG_SPL_BSS_START_ADDR               0x42980000      /* spl bss start */
+#define CONFIG_SPL_BSS_START_ADDR               0x43F01000      /* spl bss start */
 #define CONFIG_SPL_BSS_MAX_SIZE                 0x2000          /* spl bss size */
-#define CONFIG_SPL_STACK                        0x42990000      /* spl stack_f start */
+#define CONFIG_SPL_STACK                        0x43F11000      /* spl stack_f start */
 #define CONFIG_SPL_STACK_SIZE                   0x4000          /* spl stack_f size */
-#define CONFIG_MALLOC_F_ADDR                    0x429A0000      /* spl malloc_f start */
+#define CONFIG_MALLOC_F_ADDR                    0x43F21000      /* spl malloc_f start */
 //      CONFIG_MALLOC_F_ADDR                    0x4000          /* spl malloc_f size <in spl defconfig> */
-#define CONFIG_SPL_TLB_ADDR                     0x429C0000      /* spl tlb limit,Address aligned to 64KB */
+#define CONFIG_SPL_TLB_ADDR                     0x43F41000      /* spl tlb limit,Address aligned to 64KB */
 //      CONFIG_SPL_STACK_R_ADDR                 0x0D400000      /* spl stack_r addr, grow downward */
-#define CONFIG_SYS_SPL_MALLOC_START             0x429E0000      /* spl malloc_r start , reloc on ddr */
+#define CONFIG_SYS_SPL_MALLOC_START             0x43F61000      /* spl malloc_r start , reloc on ddr */
 #define CONFIG_SYS_SPL_MALLOC_SIZE              0x20000        /* spl malloc_r size */
 #endif
 
@@ -199,10 +201,18 @@
 #define BOOT_FLAGS_ADDR IMAGE_BASE
 #define BL31_IMAGE_ADDR IMAGE_BASE + 0x100000
 #define UBOOT_IMAGE_ADDR IMAGE_BASE + 0xb200000
-#define OPTEE_IMAGE_ADDR 0x43400000
+#define OPTEE_IMAGE_ADDR 0x42A00000
 #define BL31_DTB_ADDR IMAGE_BASE + 0xb000000
 
 #define MAIN_IMG_TRANSIST_ADDR     0xb0000000                 /* the transist addr for can download mode */
 #define MAIN_IMG_MAX_SIZE          SZ_2M                      /* the img max size for transist */
+
+#ifdef CONFIG_SPL_BUILD
+#define BOOTFLAG_BASE 0x43E00000
+#define MMAP_DDR_BANK_ATTR (PTE_BLOCK_MEMTYPE(MT_NORMAL_NC) | PTE_BLOCK_INNER_SHARE)
+#else
+#define BOOTFLAG_BASE BOOT_FLAGS_ADDR
+#define MMAP_DDR_BANK_ATTR (PTE_BLOCK_MEMTYPE(MT_NORMAL) | PTE_BLOCK_INNER_SHARE)
+#endif
 
 #endif

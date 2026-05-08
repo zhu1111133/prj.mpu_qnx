@@ -47,7 +47,7 @@
   
   
     <title>3.2. ISP软件功能</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="3.3. 应用场景" href="j6_media_debug_isp_application_scenario_scheme.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -444,6 +444,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -513,9 +527,9 @@
 <h2 id="id1"><span class="section-number">3.2.1. </span>ISP软件系统整体框架<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>如下图所示，ISP软件框架包括：</p>
 <ul class="simple">
-<li><p>ISP driver：实现对hardware的访问、多路调度管理、中断处理、buffer管理、calibration加载、sensor回调、fsm处理、Tuning tool connection、ISP工作线程、ISP回灌与dump、功能安全、ISP debug等。</p></li>
-<li><p>ISP hal：实现ISP API、2A LIB、Calibration LIB、Tuning server等。</p></li>
-<li><p>ISP user：通过使用VPF LIB，实现user app对ISP API的调用，为用户提供对ISP 的控制与数据流初始化。</p></li>
+<li><p>ISP Driver：实现对hardware的访问、多路调度管理、中断处理、buffer管理、Calibration加载、Sensor回调、fsm处理、Tuning tool connection、ISP工作线程、ISP回灌与dump、功能安全、ISP debug等。</p></li>
+<li><p>ISP HAL：实现ISP API、2A Lib、Calibration Lib、Tuning server等。</p></li>
+<li><p>ISP User：通过使用VPF Lib，实现user app对ISP API的调用，为用户提供对ISP 的控制与数据流初始化。</p></li>
 <li><p>Tuning tool：Tuning tool包括Control Tool、Calibration Tool、Hobotplayer。</p></li>
 </ul>
 <img alt="../../_images/ISP_IMAGE2.png" src="../../_images/ISP_IMAGE2.png"/>
@@ -538,11 +552,11 @@ Control tool通过Tuning package访问Tuning server，实现对ISP的在线调�
 <p>如下图所示：</p>
 <ul>
 <li><p>数据流：以单路online数据举例。</p>
-<p>SENSOR-&gt;MIPI RX-&gt;CIM-&gt;ISP-&gt;PYM。</p>
+<p>Sensor-&gt;MIPI RX-&gt;CIM-&gt;ISP-&gt;PYM。</p>
 </li>
 <li><p>控制流：</p>
 <ul class="simple">
-<li><p>Tuning Tool提供对sensor和ISP的访问。</p></li>
+<li><p>Tuning Tool提供对Sensor和ISP的访问。</p></li>
 <li><p>ISP SW与CIM、PYM提供frame id &amp; timestamps的传递、以及多路对应参数的同步切换。</p></li>
 <li><p>ISP SW为user app提供访问接口。</p></li>
 </ul>
@@ -552,7 +566,7 @@ Control tool通过Tuning package访问Tuning server，实现对ISP的在线调�
 </section>
 <section id="ispapi">
 <h2 id="ispapi"><span class="section-number">3.2.4. </span>ISP软件API使用流程<a class="headerlink" href="#ispapi" title="Link to this heading">¶</a></h2>
-<p>如图下所示：</p>
+<p>如下图所示：</p>
 <ul class="simple">
 <li><p>ISP API为用户应用提供接口，实现用户应用对ISP的访问与控制。</p></li>
 <li><p>对外API的访问与数据流控制进程可以分离，方便用户多进程访问。</p></li>
@@ -595,11 +609,11 @@ Control tool通过Tuning package访问Tuning server，实现对ISP的在线调�
 <dt>hw_id/slot_id：</dt><dd><dl class="simple">
 <dt>（1）CIM直连ISP：</dt><dd><p>hw_id需要与cim的rx_index一一对应。
 在sched_mode配置为1的情况下，CIM online ISP slot_id取值0 ~ 3，与cim vc_index一一对应。
-在sched_mode配置为2的情况下，slot_id固定为0，cim vc_index可视sensor实际接入情况设置为0 ~ 3。</p>
+在sched_mode配置为2的情况下，slot_id固定为0，cim vc_index可视Sensor实际接入情况设置为0 ~ 3。</p>
 </dd>
-<dt>（2）CIM DDR连接ISP：</dt><dd><p>hw_id无限制，可视sensor实际接入情况和项目需要选择hw_id。
+<dt>（2）CIM DDR连接ISP：</dt><dd><p>hw_id无限制，可视Sensor实际接入情况和项目需要选择hw_id。
 slot id只需从4开始到11即可。
-注意：在多路压力场景下，采用CIM DDR的连接方式情况时，大分辨率的sensor通路连接尽量选择slot id取值较小的ISP通道上，可保证对sensor实时控制。</p>
+注意：在多路压力场景下，采用CIM DDR的连接方式情况时，大分辨率的Sensor通路连接尽量选择slot id取值较小的ISP通道上，可保证对Sensor实时控制。</p>
 </dd>
 </dl>
 </dd>
@@ -611,7 +625,7 @@ slot id只需从4开始到11即可。
 </dl>
 </li>
 <li><dl class="simple">
-<dt>width/height/frame_rate：</dt><dd><p>保持跟sensor输出的一致即可，其中frame_rate无实际效果。</p>
+<dt>width/height/frame_rate：</dt><dd><p>保持跟Sensor输出的一致即可，其中frame_rate无实际效果。</p>
 </dd>
 </dl>
 </li>
@@ -644,11 +658,11 @@ slot id只需从4开始到11即可。
 <section id="id5">
 <h3 id="id5"><span class="section-number">3.2.5.3. </span>支持tuning参数部署与生效<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>调试生成*_dynamic.json和*_static.json（calibration_tool标定生成）参数。</p></li>
-<li><p>编译生成tuning参数库*.so文件，放到板端（usr/hobot/lib/sensor目录）。</p></li>
+<li><p>调试生成*_dynamic.json和*_static.json（Calibration_tool标定生成）参数。</p></li>
+<li><p>编译生成tuning参数库*.so文件，放到板端 <code class="docutils literal notranslate"><span class="pre">/usr/hobot/lib/sensor</span></code> 目录。</p></li>
 <li><p>启动数据流时camera驱动会自动加载模组对应的tuning参数库文件。</p></li>
 <li><p>若用户期望替换参数库，在camera配置文件中修改对应的配置即可。</p></li>
-<li><p>用户可以通过cat /sys/class/misc/ac_isp/param/calib_info查看不同flow使用的tuning参数库。</p></li>
+<li><p>用户可以通过 <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/misc/ac_isp/param/calib_info</span></code> 查看不同flow使用的tuning参数库。</p></li>
 </ul>
 </section>
 <section id="a">
@@ -663,7 +677,7 @@ slot id只需从4开始到11即可。
 <h3 id="auto-manual-2a"><span class="section-number">3.2.5.5. </span>支持Auto/manual 2A<a class="headerlink" href="#auto-manual-2a" title="Link to this heading">¶</a></h3>
 <p>ISP提供2种方式进行manual 2A:</p>
 <ul>
-<li><p>Tuning时，可使用Control tool通过manual 2A的方式手动设置2A参数与sensor联调。</p></li>
+<li><p>Tuning时，可使用Control tool通过manual 2A的方式手动设置2A参数与Sensor联调。</p></li>
 <li><dl>
 <dt>系统开发时，可通过组合API的方式进行调节：</dt><dd><p>首先通过hb_isp_pause_algo，将ISP算法2A更新关闭。</p>
 <p>通过hb_isp_set_ae_info/hb_isp_set_awb_info对需要更改的2A参数进行设置。</p>
@@ -694,12 +708,12 @@ slot id只需从4开始到11即可。
 </div></blockquote>
 <ul class="simple">
 <li><p>isp_gain表示isp的数字增益。</p></li>
-<li><p>sensor_again表示sensor的模拟增益。</p></li>
-<li><p>sensor_dgain表示sensor的数字增益。</p></li>
-<li><p>ae_exposure表示曝光时间，单位us，在驱动中会适配sensor转化成曝光行。</p></li>
+<li><p>sensor_again表示Sensor的模拟增益。</p></li>
+<li><p>sensor_dgain表示Sensor的数字增益。</p></li>
+<li><p>ae_exposure表示曝光时间，单位us，在驱动中会适配Sensor转化成曝光行。</p></li>
 <li><p>sys_exposure表示系统曝光量，是gain和exposure经过内部转换所得。</p></li>
 <li><p>status_info_exp_log2表示ev值。</p></li>
-<li><p>cur_lux是当前的照度情况，lux通过根据事先标定的ev与lux的关系，获取当前状态下的照度信息lux(cur_lux只支持获取，不支持设置，在manual2A状态下的cur_lux值不可靠)。</p></li>
+<li><p>cur_lux是当前的照度情况，lux通过根据事先标定的ev与lux的关系，获取当前状态下的照度信息lux(cur_lux只支持获取，不支持设置，在manual 2A状态下的cur_lux值不可靠)。</p></li>
 </ul>
 </li>
 <li><p>AWB控制信息包括awb_red_gain、awb_blue_gain、awb_cct。</p>
@@ -714,7 +728,7 @@ slot id只需从4开始到11即可。
 <li><p>awb_red_gain表示rgain。</p></li>
 <li><p>awb_blue_gain表示bgain。</p></li>
 <li><p>awb_cct表示色温。</p></li>
-<li><p>由于AWB同时调节sensor和isp参数会异常，所以会在其他tuning参数中指定调节的是sensor的awb参数还是isp的awb参数。</p></li>
+<li><p>由于AWB同时调节Sensor和isp参数会异常，所以会在其他tuning参数中指定调节的是Sensor的awb参数还是isp的awb参数。</p></li>
 </ul>
 </li>
 </ul>
@@ -725,21 +739,21 @@ slot id只需从4开始到11即可。
 <li><p>在ISP的调试过程中有各种raw图回灌的需求，根据现有需求，提供了3种回灌方式。</p></li>
 <li><p>Sensor info回灌：</p>
 <ul>
-<li><p>将sensor特性参数下发到ISP驱动，回灌时从采集的第一帧开始连续灌raw，开启2A，之后进行收敛，每一帧都可以完全还原通路场景。</p></li>
+<li><p>将Sensor特性参数下发到ISP驱动，回灌时从采集的第一帧开始连续灌raw，开启2A，之后进行收敛，每一帧都可以完全还原通路场景。</p></li>
 <li><p>优点是可以百分百还原，可以tuning。</p></li>
 <li><p>缺点是需要从采集的第一帧开始回灌。</p></li>
 </ul>
 </li>
 <li><p>Ae info回灌：</p>
 <ul>
-<li><p>将sensor所有参数设置好，把2A设置成Manual模式，开始连续灌raw和AE参数。之后进行收敛，在一段时间后可以基本还原场景，不能达到百分百还原。</p></li>
+<li><p>将Sensor所有参数设置好，把2A设置成Manual模式，开始连续灌raw和AE参数。之后进行收敛，在一段时间后可以基本还原场景，不能达到百分百还原。</p></li>
 <li><p>优点是还原度高，可以tuning，不依赖第一帧。</p></li>
 <li><p>缺点是不能百分百还原，30帧之前还原度较低。</p></li>
 </ul>
 </li>
 <li><p>Context回灌：</p>
 <ul>
-<li><p>不依赖任何2A配置和效果库，在采集时把ISP所有寄存器dump下来，回灌context数据后灌raw图，单帧可以百分百还原。</p></li>
+<li><p>不依赖任何2A配置和效果库，在采集时把ISP所有寄存器dump下来，回灌context数据后灌raw图，单帧可以百分百还原（passthru模式不保证MD5）。</p></li>
 <li><p>优点是单帧回灌就可以实现百分百还原，可以查看子pipeline寄存器状态。</p></li>
 <li><p>缺点是不可tuning；采集时需要消耗CPU来进行context存储。</p></li>
 </ul>
@@ -807,7 +821,7 @@ slot id只需从4开始到11即可。
 <li><p>支持的配置信息如下：</p>
 <blockquote>
 <div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">enum_isp_output_mode_e</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_SENSOR_DATA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after companded sensor data, it means the unprocessed raw data from sensor */</span>
+<span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_SENSOR_DATA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after companded Sensor data, it means the unprocessed raw data from Sensor */</span>
 <span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_FRAME_STITCH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after frame stitch */</span>
 <span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_GAMMA_FE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after post gamma fe companding curve*/</span>
 <span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_TONE_MAPPED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after tone mapped*/</span>
@@ -822,7 +836,7 @@ slot id只需从4开始到11即可。
 <li><p>由于硬件设计的原因，ISP_OUTPUT_RAW_LEVEL_FRAME_STITCH  暂不支持。</p></li>
 <li><p>根据架构图可知，每个点的bit位宽是不一样的，因此该功能结合isp_axi_output_mode_e一同使用，参数使用不对时，接口报错，导致程序无法运行。</p>
 <ul class="simple">
-<li><p>isp_output_raw_level_e = 0的时候，尺寸根据sensor的支持，不做校验。</p></li>
+<li><p>isp_output_raw_level_e = 0的时候，尺寸根据Sensor的支持，不做校验。</p></li>
 <li><p>isp_output_raw_level_e = 2/3的时候，只支持16bit raw的，因此isp_axi_output_mode_e 需要设置为带raw16的参数。</p></li>
 <li><p>isp_output_raw_level_e = 4/5的时候，只支持24bit raw的，因此isp_axi_output_mode_e 需要设置为带raw24的参数。</p></li>
 </ul>
@@ -866,7 +880,7 @@ slot id只需从4开始到11即可。
 <li><p>hb_isp_run_algo/hb_isp_pause_algo，ISP提供该接口进行对2A算法的开关控制，用户可通过该接口实现对2A参数的手动输入控制和自动控制的切换。</p></li>
 <li><p>hb_isp_set_module_control/hb_isp_get_module_control：该组接口主要用于调试，可通过接口实现对ISP pipeline的子模块进行bypass操作。</p></li>
 <li><p>hb_isp_command：该接口可实现对ISP的功能调度，具体的command可参考代码。</p></li>
-<li><p>hb_isp_get_version：用于获取ISP驱动，2a和calibration的版本。</p></li>
+<li><p>hb_isp_get_version：用于获取ISP驱动，2a和Calibration的版本。</p></li>
 <li><p>hb_isp_set_hist_thresh_info/hb_isp_get_hist_thresh_info/hb_isp_get_zone_info：ae5bin相关的接口配置。</p></li>
 <li><p>hb_isp_set_calibration_param/hb_isp_get_calibration_param/hb_isp_set_command_param/hb_isp_get_command_param/
 hb_isp_get_command_range/hb_isp_get_hardware_param/hb_isp_set_hardware_param/hb_isp_get_hardware_range：自动化tuning的接口。
@@ -876,7 +890,7 @@ hb_isp_get_command_range/hb_isp_get_hardware_param/hb_isp_set_hardware_param/hb_
 <section id="id9">
 <h3 id="id9"><span class="section-number">3.2.5.12. </span>支持动态获取ISP工作信息<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>ISP提供丰富的调试和debug能力，其中最主要的是通过/proc/hb_isp查看ISP的通路。</p></li>
+<li><p>ISP提供丰富的调试和debug能力，其中最主要的是通过 <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/hb_isp</span></code> 查看ISP的通路。</p></li>
 <li><p>设备节点的信息如下：</p></li>
 <li><img alt="../../_images/ISP_IMAGE8.png" src="../../_images/ISP_IMAGE8.png"/>
 </li>

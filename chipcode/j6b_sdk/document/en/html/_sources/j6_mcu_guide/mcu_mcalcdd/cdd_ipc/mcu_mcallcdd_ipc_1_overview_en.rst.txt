@@ -40,7 +40,7 @@ File Diagram
 
 Descriptions
 ---------------------------------------------------------------------
-The IPC subsystem modules are of the standard AUTOSAR CDD type. 
+The IPC subsystem conforms to the AUTOSAR standard and uses the CDD (Complex Driver) module type. 
 
 The IPC subsystem is designed based on the J6X Mailbox module to facilitate data transmission between the MCU, Acore, and HSM.
 

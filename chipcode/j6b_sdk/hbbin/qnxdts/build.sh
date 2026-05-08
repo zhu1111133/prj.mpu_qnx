@@ -58,10 +58,28 @@ function build_dtb () {
 }
 
 function build_dtb_all () {
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-1b-b0.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-b0.dts
-	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-b1-b2.dts
+	if [ "${HR_TARGET_MODE}" = "debug" ]; then
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-1b-b0.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-1b-b2.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-1b-c0.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-b0.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-b1.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-b2.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-c0.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-chery.dts
+	elif [ "${HR_TARGET_MODE}" = "release" ]; then
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-1b-b0-release.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-1b-b2-release.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-1b-c0-release.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-b0-release.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-b1-release.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-b2-release.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-c0-release.dts
+		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2b-chery-release.dts
+	fi
+	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-1b-ion-ext.dts
 	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2bb-svc.dts
+	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2bb-b2-svc.dts
 }
 
 function all()

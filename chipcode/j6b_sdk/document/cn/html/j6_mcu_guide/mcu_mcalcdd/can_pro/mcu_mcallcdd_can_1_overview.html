@@ -47,7 +47,7 @@
   
   
     <title>3.2.2. 概览</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.2.3. 配置说明" href="mcu_mcallcdd_can_2_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -497,6 +497,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -549,6 +556,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -596,17 +617,17 @@
 <h2 id="id2"><span class="section-number">3.2.2.1. </span>假设和限制<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>最大可使用CAN controller数量：6。</p></li>
-<li><p>CAN最高传输速率：8M。(受限于transceiver的波特率限制，目前实验室只测试验证到5M波特率。)</p></li>
+<li><p>CAN最高传输速率：8M。（受限于transceiver的波特率限制，目前实验室只测试验证到5M波特率）</p></li>
 <li><dl>
-<dt>一个controller的Ram内划分的Block个数：</dt><dd><p>CAN0~CAN2：4 Block (可变payload);</p>
-<p>CAN3~CAN5：4 Block (可变payload)+ 4 Block(固定payload)。</p>
+<dt>一个controller的Ram内划分的Block个数：</dt><dd><p>CAN0~CAN2：4 Block （可变payload）；</p>
+<p>CAN3~CAN5：4 Block （可变payload）+ 4 Block（固定payload）。</p>
 </dd>
 </dl>
 </li>
 <li><p>一个controller支持的最大Mailbox个数为128。</p></li>
 <li><dl>
-<dt>一个controller支持一路RxFIFO，FIFO深度为：</dt><dd><p>CAN0~CAN2：8 * 64 bytes;</p>
-<p>CAN3~CAN5：32 * 64 bytes;</p>
+<dt>一个controller支持一路RxFIFO，FIFO深度为：</dt><dd><p>CAN0~CAN2：8 * 64 bytes；</p>
+<p>CAN3~CAN5：32 * 64 bytes。</p>
 </dd>
 </dl>
 </li>
@@ -649,17 +670,18 @@
 <li><p>Config\McalCdd\gen_xxx\Can\inc\Can_PBcfg.h</p></li>
 <li><p>Config\McalCdd\gen_xxx\Can\inc\Can_Lld_Ip_Cfg.h</p></li>
 <li><p>Config\McalCdd\gen_xxx\Can\inc\Can_Lld_Ip_PBcfg.h</p></li>
+<li><p>Config\McalCdd\gen_xxx\Can\inc\Can_Externals.h</p></li>
 </ul>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.2.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image07.png" class="align-center" src="../../../_images/image07.png"/>
+<img alt="../../../_images/image09.png" class="align-center" src="../../../_images/image09.png"/>
 </section>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.2.2.4. </span>描述<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
-<img alt="../../../_images/image159.png" class="align-center" src="../../../_images/image159.png"/>
-<p>S01E03 CAN子系统即CAN Driver，它包含两层：底层与硬件交互的是Lowlevel
+<img alt="../../../_images/image149.png" class="align-center" src="../../../_images/image149.png"/>
+<p>CAN子系统即CAN Driver，它包含两层：底层是Lowlevel
 Driver层，负责controller的寄存器操作；上层是Autosar MCAL层，负责与上层的
 AUTOSAR CanIf模块通过标准化API接口进行交互。</p>
 <p><strong>备注</strong></p>

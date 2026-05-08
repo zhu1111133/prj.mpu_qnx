@@ -47,7 +47,7 @@
   
   
     <title>7.2. Software Function</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="7.3. Debugging Method" href="j6_media_debug_codec_debug_dbg_method_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -379,7 +379,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -414,14 +414,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -475,7 +482,7 @@
 <section id="overall-framework">
 <h2 id="overall-framework"><span class="section-number">7.2.1. </span>Overall Framework<a class="headerlink" href="#overall-framework" title="Link to this heading">¶</a></h2>
 <p>The MediaCodec subsystem provides encoding and decoding components for audio and video, as well as functions for raw stream encapsulation and video recording. This system encapsulates lower-level codec hardware resources and software decoding libraries to provide encoding and decoding capabilities to higher-level applications.
-Developers can implement H265 and H264 video encoding and decoding functionality based on the provided codec interface and utilize video recording functionality to record camera data.</p>
+Developers can implement H264/H265 video encoding and decoding functionality based on the provided codec interface and utilize video recording functionality to record camera data.</p>
 <img alt="" class="align-center" src="../../_images/image16_j6b_qnx.png"/>
 </section>
 <section id="api-manual">
@@ -543,7 +550,7 @@ is high but the bitrate fluctuates.</p></td>
 <td><p>[10,3000]</p></td>
 <td><p>10</p></td>
 </tr>
-<tr class="row-even"><td><p>ctu_level_rc_enalbe</p></td>
+<tr class="row-even"><td><p>ctu_level_rc_enable</p></td>
 <td><p>The bitrate control of H264/H265
 can work at the CTU level,
 achieving higher accuracy in
@@ -607,7 +614,7 @@ the QP scaling factor.</p></td>
 <td><p>When hvs_qp_enable is
 enabled, it specifies the
 maximum deviation range for
-HVS QP values.</p></td>
+hvs_qp values.</p></td>
 <td><p>[0,51]</p></td>
 <td><p>10</p></td>
 </tr>
@@ -713,7 +720,7 @@ is high but the bitrate fluctuates.</p></td>
 <td><p>[10,3000]</p></td>
 <td><p>3000</p></td>
 </tr>
-<tr class="row-even"><td><p>ctu_level_rc_enalbe</p></td>
+<tr class="row-even"><td><p>ctu_level_rc_enable</p></td>
 <td><p>The bitrate control of H264/H265
 can work at the CTU level,
 achieving higher accuracy in
@@ -768,7 +775,7 @@ subjective image quality.</p></td>
 </tr>
 <tr class="row-even"><td><p>hvs_qp_scale</p></td>
 <td><p>When hvs_qp_enable is
-hvs_qp_enablenabled, this value represents
+enabled, this value represents
 the QP scaling factor.</p></td>
 <td><p>[0,4]</p></td>
 <td><p>2</p></td>
@@ -777,7 +784,7 @@ the QP scaling factor.</p></td>
 <td><p>When hvs_qp_enable is
 enabled, it specifies the
 maximum deviation range for
-HVS QP values.</p></td>
+hvs_qp values.</p></td>
 <td><p>[0,51]</p></td>
 <td><p>10</p></td>
 </tr>
@@ -862,8 +869,7 @@ the raster scan direction.</p></td>
 <td><p>Pointer address</p></td>
 <td><p>NULL</p></td>
 </tr>
-<tr class="row-odd"><td><p>qp_ma
-p_array_count</p></td>
+<tr class="row-odd"><td><p>qp_map_array_count</p></td>
 <td><p>Size of QP map table</p></td>
 <td><p>[0,
 MC_VIDEO_MAX_SUB_CTU_NUM]&amp;&amp;(ALIGN64(picWidth)&gt;&gt;5)*(ALIGN64(picHeight)&gt;&gt;5)</p></td>
@@ -922,7 +928,7 @@ MC_VIDEO_MAX_SUB_CTU_NUM]&amp;&amp;(ALIGN64(picWidth)&gt;&gt;5)*(ALIGN64(picHeig
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

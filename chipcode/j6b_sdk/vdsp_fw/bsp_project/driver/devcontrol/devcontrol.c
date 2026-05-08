@@ -61,7 +61,7 @@ struct vdsp_boot_data {
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static XosThread trace_thread_tcb;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static uint8_t trace_thread_stack[HB_THREAD_STACK_SIZE_1];/*PRQA S 4532*/
+static uint8_t trace_thread_stack[HB_THREAD_STACK_SIZE_1] __attribute__((aligned(8)));
 static uint32_t running_state = 0;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int32_t g_vdsp_thread_stop = 0;
@@ -75,7 +75,7 @@ struct devcontrol_st
 	char *devcontrol_name;
 	devcontrol_func devcontrol_cb;
 };
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hb_platform_init(void)
 {
 	int32_t ret = 0;
@@ -216,6 +216,7 @@ static int32_t hb_xos_tiny_printf(void * arg, const char * fmt, ...)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void hb_xos_display_threads(void * arg, XosPrintFunc * print_fn)
 {
 	XosThread *    thread;
@@ -380,17 +381,21 @@ static int32_t dsp_sleep(char *recvbuf)
 	xthal_icache_all_invalidate();
 	xthal_dcache_all_writeback_inv();
 
+#if !defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 	//2. trigger a interrupt from host core
 	//change interrupt to nmi
 	xthal_interrupt_make_nmi(CPU_TRIG_VDSP_INTERRUPT0);
+#else
+	// SIGIB trigger vdsp intr type is nmi and no need xthal_interrupt_make_nmi
+#endif
 
 	DSP_INFO("%s trigger an interrupt start.\n", __func__);
 	hb_vdsp_reginter_trig(CPU_TRIG_VDSP_INTERRUPT0);
-	printf("%s trigger an interrupt end.\n", __func__);
+	DSP_UART_OUT("%s trigger an interrupt end.\n", __func__);
 
 	//3. waiti - no used
 	XT_WAITI(VDSP_WAITI_TIME);
-	printf("%s XT_WAITI no used.\n", __func__);
+	DSP_UART_OUT("%s XT_WAITI no used.\n", __func__);
 
 	return ret;
 }
@@ -775,7 +780,7 @@ static int32_t exec_devcontrol(struct devcontrol_cxt *cxt)
 	}
 	return result;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t dev_thread_func(void * arg, int32_t unused)
 {
@@ -812,7 +817,7 @@ int32_t dev_thread_func(void * arg, int32_t unused)
 
 	ret = vdsp_vic_int_to_acore(dsp_id, IPI_REASON_BOOT_SYNC);
 	if(ret) {
-		DSP_ERR("vdsp_vic_int_to_acore failed, ret = %d\n", ret);
+		DSP_WARN("vdsp_vic_int_to_acore, ret = %d\n", ret);
 	}
 	mbox_log_enable();
 
@@ -861,7 +866,7 @@ int32_t devctl_start()
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void __memmap_init()
 {
-	(void)memcpy((void*)&boot_data, (const void*)&_logbuffer_start, sizeof(boot_data));
+	(void)hobot_memcpy((uint8_t*)&boot_data, (const uint8_t*)&_logbuffer_start, sizeof(boot_data));
 }
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01

@@ -66,6 +66,7 @@ private:
     PhaseId startActivating(const Message& msg);
     PhaseId activateRes(Message& msg);
     PhaseId getActiveBootChainRes(Message& msg);
+    PhaseId restoreBootChainRes(Message& msg);
     PhaseId updateFinish(Message& msg);
     StsId finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const;
 
@@ -91,6 +92,7 @@ private:
         {MsgId::kFuncGetCampaignHistory, std::bind(&CampaignPhaseActivate::getCampaignHistoryRes, this, std::placeholders::_1)},
         {MsgId::kFuncActivate, std::bind(&CampaignPhaseActivate::activateRes, this, std::placeholders::_1)},
         {MsgId::kFuncGetActiveBootChain, std::bind(&CampaignPhaseActivate::getActiveBootChainRes, this, std::placeholders::_1)},
+        {MsgId::kFuncRestoreBootChain, std::bind(&CampaignPhaseActivate::restoreBootChainRes, this, std::placeholders::_1)},
     };
 
     Map<StsId, PhaseMap> m_stsMap{
@@ -106,15 +108,33 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseActivate::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseActivate::StsId, String> stsMapStr =
-        {
-            {CampaignPhaseActivate::StsId::kIdle, "kIdle"},
-            {CampaignPhaseActivate::StsId::kWorking, "kWorking"},
-            {CampaignPhaseActivate::StsId::kDone, "kDone"},
-            {CampaignPhaseActivate::StsId::kReverting, "kReverting"},
-            {CampaignPhaseActivate::StsId::kCancelling, "kCancelling"},
-        };
-    out << "StsId::" << stsMapStr[stsId];
+    out << "StsId::";
+    switch (stsId) {
+    case CampaignPhaseActivate::StsId::kIdle: {
+        out << "kIdle";
+        break;
+    }
+    case CampaignPhaseActivate::StsId::kWorking: {
+        out << "kWorking";
+        break;
+    }
+    case CampaignPhaseActivate::StsId::kDone: {
+        out << "kDone";
+        break;
+    }
+    case CampaignPhaseActivate::StsId::kReverting: {
+        out << "kReverting";
+        break;
+    }
+    case CampaignPhaseActivate::StsId::kCancelling: {
+        out << "kCancelling";
+        break;
+    }
+    default: {
+        out << "Unknown";
+        break;
+    }
+    }
     return out;
 }
 

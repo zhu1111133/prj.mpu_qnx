@@ -27,6 +27,7 @@
 #include <fstream>
 
 #include "didmessage.hpp"
+#include <ara/diag/conversation.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -37,6 +38,63 @@ extern "C" {
 
 namespace
 {
+constexpr bosch::bsw::UInt16 kDidFd01ByteSize = bosch::bsw::otaclient::DID_FD01_SIZE;
+constexpr bosch::bsw::UInt16 kDidFd01HexTextSize = bosch::bsw::otaclient::DID_FD01_SIZE * 2U;
+
+inline char nibbleToHexUpper(bosch::bsw::UInt8 nibble)
+{
+    return static_cast<char>((nibble < 10U) ? ('0' + nibble) : ('A' + (nibble - 10U)));
+}
+
+inline bool hexCharToNibble(char in, bosch::bsw::UInt8& out)
+{
+    if (in >= '0' && in <= '9') {
+        out = static_cast<bosch::bsw::UInt8>(in - '0');
+        return true;
+    }
+    if (in >= 'a' && in <= 'f') {
+        out = static_cast<bosch::bsw::UInt8>(in - 'a' + 10);
+        return true;
+    }
+    if (in >= 'A' && in <= 'F') {
+        out = static_cast<bosch::bsw::UInt8>(in - 'A' + 10);
+        return true;
+    }
+    return false;
+}
+
+inline bosch::bsw::String bytesToHexString(const bosch::bsw::Vector<bosch::bsw::UInt8>& data)
+{
+    bosch::bsw::String hexText{};
+    hexText.reserve(data.size() * 2U);
+
+    for (const auto byte : data) {
+        hexText.push_back(nibbleToHexUpper(static_cast<bosch::bsw::UInt8>((byte >> 4U) & 0x0FU)));
+        hexText.push_back(nibbleToHexUpper(static_cast<bosch::bsw::UInt8>(byte & 0x0FU)));
+    }
+    return hexText;
+}
+
+inline bool hexStringToBytes(const bosch::bsw::String& hexText, bosch::bsw::Vector<bosch::bsw::UInt8>& out)
+{
+    if ((hexText.size() % 2U) != 0U) {
+        return false;
+    }
+
+    out.clear();
+    out.reserve(hexText.size() / 2U);
+
+    for (bosch::bsw::String::size_type idx = 0; idx < hexText.size(); idx += 2U) {
+        bosch::bsw::UInt8 highNibble = 0U;
+        bosch::bsw::UInt8 lowNibble = 0U;
+        if (!hexCharToNibble(hexText[idx], highNibble) || !hexCharToNibble(hexText[idx + 1U], lowNibble)) {
+            return false;
+        }
+        out.push_back(static_cast<bosch::bsw::UInt8>((highNibble << 4U) | lowNibble));
+    }
+    return true;
+}
+
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
 {
     std::ostringstream out{};
@@ -160,8 +218,28 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>
 DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     std::ignore = dataIdentifier;
-    std::ignore = metaInfo;
     std::ignore = cancellationHandler;
+
+    auto convRes = ara::diag::Conversation::GetConversation(metaInfo);
+    if (convRes.HasValue()) 
+    {
+        auto& conv = convRes.Value().get();
+        auto sessionRes = conv.GetDiagnosticSession(); 
+        if (sessionRes.HasValue()) 
+        {
+            auto session = sessionRes.Value();
+            m_providerPtr->setDiagSession(static_cast<UInt8>(session));
+        }
+        else 
+        {
+            Log_Debug(m_paraRef.log) << "Can not get session!\n";
+        }
+    }
+    else 
+    {
+        Log_Debug(m_paraRef.log) << "Can not get Conversation!\n";
+    }
+
 
     //    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read, sid: " << std::hex << Int32(dataIdentifier);
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
@@ -327,7 +405,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     case DID_F0A0_FOTA_STATUS: {
         Log_Info(m_paraRef.log) << "Read F0A0";
         if (nullptr != m_providerPtr) {
-            auto l_diagF0A0Read = m_providerPtr->f_diagF0A0Read().get(); /*PRQA S 0469 ++*/
+            auto l_diagF0A0Read = m_providerPtr->diagF0A0Read().get(); /*PRQA S 0469 ++*/
             Vector<UInt8> data{l_diagF0A0Read.getPayload()};
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
@@ -340,15 +418,18 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
     case DID_F0A1_RESUME_FLAG_AND_ADDRESS: {
-
-        Log_Info(m_paraRef.log) << "F0A1 dummy logic";
-
-        DID_F0A1_ResumeFlagAndAddressReadAck l_DID_F0A1_ResumeFlagAndAddressReadAck{};
-        Vector<UInt8> data{l_DID_F0A1_ResumeFlagAndAddressReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Read F0A1";
+        if (nullptr != m_providerPtr) {
+            auto l_diagF0A1Read = m_providerPtr->diagF0A1Read().get();
+            Vector<UInt8> data{l_diagF0A1Read.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            Log_Trace(m_paraRef.log) << toString(data);
+        }
+        else {
+            Log_Error(m_paraRef.log) << "m_providerPtr is Null";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        }
         break;
     }
     case DID_F0A2_FLASH_MEMORY_BANK_NUMBER: {
@@ -389,14 +470,26 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
     case DID_DIGEST_FD01: {
-        Log_Info(m_paraRef.log) << "FD01 dummy logic";
+        String digestHexText = OtaPersistence::getDidFd01Digest(m_paraRef.persistence, "");
+        if (digestHexText.empty()) {
+            std::ignore = digestHexText.assign(kDidFd01HexTextSize, '0');
+            Log_Warn(m_paraRef.log) << "[DiagDownloadDid] DID_FD01 empty in persistence, fallback to 64-char zero digest";
+        }
 
-        DID_FD01_DigestReadAck l_DID_FD01_DigestReadAck{};
-        Vector<UInt8> data{l_DID_FD01_DigestReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
+        Vector<UInt8> digestBytes{};
+        if (!hexStringToBytes(digestHexText, digestBytes) || digestBytes.size() != kDidFd01ByteSize) {
+            Log_Error(m_paraRef.log) << "[DiagDownloadDid] DID_FD01 invalid persisted data (expected 64 hex chars), value: " << digestHexText;
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+            break;
+        }
+
+        // Assign digestBytes directly - avoid DID_FD01_DigestReadAck::getPayload() which uses
+        // setValue(UInt8[32]) (template overload) and would reverse the byte order.
+        operationOutput.responseData.assign(digestBytes.begin(), digestBytes.end());
         promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
+
+        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read DID_FD01 from persistence: " << digestHexText;
+        Log_Trace(m_paraRef.log) << toString(digestBytes);
         break;
     }
     default: {
@@ -488,8 +581,23 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
             break;
         }
         case DID_DIGEST_FD01: {
-            DID_FD01_DigestWriteAck m_DID_FD01_DigestWriteAck{};
-            std::ignore = m_DID_FD01_DigestWriteAck.deserialzeMsg(reqData);
+            // Use reqData directly - avoid DID_FD01_DigestWriteAck::deserialzeMsg() which uses
+            // getValue(UInt8[32]) (template overload) and would reverse the byte order.
+            if (reqData.size() != kDidFd01ByteSize) {
+                Log_Error(m_paraRef.log) << "[DiagDownloadDid] DID_FD01 invalid request size: " << reqData.size();
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+                break;
+            }
+
+            const String digestHexText = bytesToHexString(reqData);
+            if (digestHexText.size() != kDidFd01HexTextSize) {
+                Log_Error(m_paraRef.log) << "[DiagDownloadDid] DID_FD01 hex conversion failed";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+                break;
+            }
+
+            OtaPersistence::setDidFd01Digest(m_paraRef.persistence, digestHexText);
+            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Write DID_FD01 to persistence: " << digestHexText;
 
             promise.set_value();
 

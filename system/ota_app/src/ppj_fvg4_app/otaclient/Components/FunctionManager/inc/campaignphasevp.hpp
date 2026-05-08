@@ -67,6 +67,7 @@ private:
     PhaseId transferVehiclePackageRes(const Message& msg);
     PhaseId transferVehiclePackageDataReq(const Message& msg);
     PhaseId transferVehiclePackageDataRes(const Message& msg);
+    PhaseId updateFinish(Message& msg);
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
@@ -92,6 +93,7 @@ private:
         {MsgId::kFuncTransferVehiclePackage, std::bind(&CampaignPhaseVp::transferVehiclePackageRes, this, std::placeholders::_1)},
         {MsgId::kUcmmVehiclePackageTransfer, std::bind(&CampaignPhaseVp::transferVehiclePackageDataReq, this, std::placeholders::_1)},
         {MsgId::kFuncTransferVehiclePackageData, std::bind(&CampaignPhaseVp::transferVehiclePackageDataRes, this, std::placeholders::_1)},
+        {MsgId::kUcmmUpdateFinish, std::bind(&CampaignPhaseVp::updateFinish, this, std::placeholders::_1)},
     };
 
     Map<StsId, PhaseMap> m_stsMap{
@@ -111,15 +113,33 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseVp::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseVp::StsId, String> stsMapStr =
-        {
-            {CampaignPhaseVp::StsId::kIdle, "kIdle"},
-            {CampaignPhaseVp::StsId::kChecking, "kChecking"},
-            {CampaignPhaseVp::StsId::kWorking, "kWorking"},
-            {CampaignPhaseVp::StsId::kCancelling, "kCancelling"},
-            {CampaignPhaseVp::StsId::kDone, "kDone"},
-        };
-    out << "StsId::" << stsMapStr[stsId];
+    out << "StsId::";
+    switch (stsId) {
+    case CampaignPhaseVp::StsId::kIdle: {
+        out << "kIdle";
+        break;
+    }
+    case CampaignPhaseVp::StsId::kChecking: {
+        out << "kChecking";
+        break;
+    }
+    case CampaignPhaseVp::StsId::kWorking: {
+        out << "kWorking";
+        break;
+    }
+    case CampaignPhaseVp::StsId::kCancelling: {
+        out << "kCancelling";
+        break;
+    }
+    case CampaignPhaseVp::StsId::kDone: {
+        out << "kDone";
+        break;
+    }
+    default: {
+        out << "Unknown";
+        break;
+    }
+    }
     return out;
 }
 

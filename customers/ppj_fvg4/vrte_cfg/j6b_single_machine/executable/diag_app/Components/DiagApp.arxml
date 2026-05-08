@@ -62,11 +62,28 @@
                 </SYMBOL-PROPS>
               </NAMESPACES>
             </DIAGNOSTIC-GENERIC-UDS-INTERFACE>
+            <DIAGNOSTIC-SERVICE-VALIDATION-INTERFACE>
+              <SHORT-NAME>DiagnosticServiceValidationInterface</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+            </DIAGNOSTIC-SERVICE-VALIDATION-INTERFACE>
             <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
               <SHORT-NAME>DiagApp</SHORT-NAME>
               <PORTS>
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>pMyPort</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_OTA_Mode_0459_data</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_Read_Active_Session</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
@@ -96,6 +113,10 @@
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_CustomService_0x85</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>validation</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SERVICE-VALIDATION-INTERFACE">/RB/DiagApp/DiagnosticServiceValidationInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
               </PORTS>
             </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>

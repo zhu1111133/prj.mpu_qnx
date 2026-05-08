@@ -57,6 +57,17 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
     return out.str();
 }
 
+inline bool bcdToDec(bosch::bsw::UInt8 bcd, bosch::bsw::UInt8& dec)
+{
+    const bosch::bsw::UInt8 hi = (bcd >> 4U) & 0x0FU;
+    const bosch::bsw::UInt8 lo = bcd & 0x0FU;
+    if ((hi > 9U) || (lo > 9U)) {
+        return false;
+    }
+    dec = static_cast<bosch::bsw::UInt8>((hi * 10U) + lo);
+    return true;
+}
+
 inline std::string bytesToHex(const bosch::bsw::Vector<bosch::bsw::UInt8>& data)
 {
     std::ostringstream out{};
@@ -79,6 +90,26 @@ inline int hexNibble(const char c)
         return (c - 'A') + 10;
     }
     return -1;
+}
+
+constexpr const char* REBOOT_GAP_FILE_PATH = "/ota/bsw/persist/reboot_gap";
+
+inline int readRebootGapFlag()
+{
+    std::ifstream f(REBOOT_GAP_FILE_PATH);
+    int val = 0;
+    if (f.is_open()) {
+        f >> val;
+    }
+    return val;
+}
+
+inline void writeRebootGapFlag(int val)
+{
+    std::ofstream f(REBOOT_GAP_FILE_PATH, std::ios::trunc);
+    if (f.is_open()) {
+        f << val;
+    }
 }
 
 inline bool hexToBytes(const bosch::bsw::String& hex, bosch::bsw::Vector<bosch::bsw::UInt8>& out)
@@ -232,17 +263,15 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
 }
 
 bool execCpCmd(const std::string& src, const std::string& dst) {
-    //std::string cmd = "cp " + src + " " + dst;
-    //int ret = system(cmd.c_str());
-    //// if (ret != 0) Log_Error(m_paraRef.log) << "cp failed: " << src << " -> " << dst;
-    //return ret == 0;
-    
-    // avoid use of system() for better security and reliability, 
-    // use std::filesystem instead (C++17)
     std::error_code ec;
     const bool ok = std::filesystem::copy_file(src, dst, std::filesystem::copy_options::overwrite_existing, ec);
-    // if (!ok) Log_Error(m_paraRef.log) << "copy failed: " << src << " -> " << dst << ", ec=" << ec.message();
     return ok && !ec;
+}
+
+bool deletesrcFile(const std::string& src)/* PRQA S 2642 # Local helper intentionally kept in source file. */
+{
+    int ret = std::remove(src.c_str());/* PRQA S 4117, 5228 # Cleanup call pattern is intentional in this path. */
+    return (ret == 0);
 }
 
 UInt32 getFileSize(const std::string& filePath) {
@@ -331,19 +360,21 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
 case DID_SW_VERSION_gwm: {
-    String strData{""};
-    handleSwVersionRead(strData);
+    // String strData{""};
+    // handleSwVersionRead(strData);
     const UInt8 fixedHeader[] = {
         0x2A, 0x2F, 0x01, 0x71,
         0x52, 0x42, 0x5F, 0x41, 0x55, 0x54, 0x4F
     };
-    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: " << strData;
+    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: S019A06";
     Vector<UInt8> customData{};
-    customData.push_back(0x02);
+    customData.push_back(0x01);
     customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
     //Node Address
+    constexpr char nodeaddr[] = "AAARX-77A";
     for (int i = 0; i < 9; ++i) {
-        customData.push_back(static_cast<UInt8>('0'));
+        const unsigned char nodeaddrChar = static_cast<unsigned char>(nodeaddr[i]);
+        customData.push_back(static_cast<UInt8>(nodeaddrChar));
     }
     //SWID
     constexpr char swid[] = "S019A04XKN71-FW";
@@ -358,43 +389,41 @@ case DID_SW_VERSION_gwm: {
         customData.push_back(static_cast<UInt8>('0'));
     }
     // SW Version
-    if (strData.length() == 15) {
-        for (const char c : strData) {
-            const unsigned char dataChar = static_cast<unsigned char>(c);
-            customData.push_back(static_cast<UInt8>(dataChar));
-        }
-    }
-    // Stop
-    customData.push_back(0x2F);
-    customData.push_back(0x2A);
-    customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
-    // NodeAddress
-    for (int i = 0; i < 9; ++i) {
-        customData.push_back(static_cast<UInt8>('0'));
-    }
-    // SWID
-    for (size_t i = 0; i < (sizeof(swid) - 1U); ++i) {
-        const unsigned char swidChar = static_cast<unsigned char>(swid[i]);
-        customData.push_back(static_cast<UInt8>(swidChar));
-    }
-    // End
-    customData.push_back(0x2F);
-    customData.push_back(0x2F);
-    // Tool Version
-    for (int i = 0; i < 8; ++i) {
-        customData.push_back(static_cast<UInt8>('0'));
-    }
-    // SW Version 
-    constexpr char strData1[] = "GWM_BL01V6";
+    constexpr char strData1[] = "S019A06XKN71101";
     for (size_t i = 0; i < (sizeof(strData1) - 1U); ++i) {
         const unsigned char dataChar = static_cast<unsigned char>(strData1[i]);
         customData.push_back(static_cast<UInt8>(dataChar));
     }
-    for (int i = 0; i < 5; ++i) {
-        customData.push_back(static_cast<UInt8>(0x20));
-    }
+    // Stop
     customData.push_back(0x2F);
     customData.push_back(0x2A);
+    // customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
+    // // NodeAddress
+    // for (int i = 0; i < 9; ++i) {
+    //     const unsigned char nodeaddrChar = static_cast<unsigned char>(nodeaddr[i]);
+    //     customData.push_back(static_cast<UInt8>(nodeaddrChar));
+    // }
+    // // SWID2
+    // constexpr char swid1[] = "S019C0WXKN71-MW";
+    // for (size_t i = 0; i < (sizeof(swid1) - 1U); ++i) {
+    //     const unsigned char swidChar = static_cast<unsigned char>(swid1[i]);
+    //     customData.push_back(static_cast<UInt8>(swidChar));
+    // }
+    // // End
+    // customData.push_back(0x2F);
+    // customData.push_back(0x2F);
+    // // Tool Version
+    // for (int i = 0; i < 8; ++i) {
+    //     customData.push_back(static_cast<UInt8>('0'));
+    // }
+    // // SW Version2 
+    // constexpr char strData2[] = "S019C01AKN71101";
+    // for (size_t i = 0; i < (sizeof(strData1) - 1U); ++i) {
+    //     const unsigned char dataChar = static_cast<unsigned char>(strData2[i]);
+    //     customData.push_back(static_cast<UInt8>(dataChar));
+    // }
+    // customData.push_back(0x2F);
+    // customData.push_back(0x2A);
 
     DID_198D_SwVersionReadingAck swVersionReading(std::move(customData));
     Vector<UInt8> data{swVersionReading.getPayload()};
@@ -481,46 +510,75 @@ case DID_SW_VERSION_gwm: {
                 }
             };
 
-            UInt8 progressByte = progressValue;
-            if (data.size() > 5) {
-                progressByte = data[5];
-            }
-            
-            // if rebooted, send 100%, only install succeed.
-            if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
-                if (data.size() > 5 && data[4] == 0x00) {
-                    data[5] = 0x64;
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] rebooted, sent 100%.";
-                }
-                //Log_Info(m_paraRef.log) << "[DiagDownloadDid] rebooted, sent 100%.";
+            if (data.size() <= 5) {
+                Log_Error(m_paraRef.log) << "[DiagDownloadDid] Invalid data size: " << data.size();
+                break;
             }
 
-            if (progressByte >= 0x64 && data[4] == 0x00) {
-                // make sure success
-                const Bool rebooted = OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false);
-                if (!rebooted) {
-                    if (data.size() > 5) {
-                        data[4] = 0x02; // make status "installing"
-                        data[5] = 0x62;
-                    }
-                    OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, true);
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Installation complete, triggering reboot first, sent 98%, it will reboot tiwce.";
-                    triggerReboot();
+            const UInt8 actualProgress = data[5];
+            const UInt8 actualStatus = data[4];
+            bool needReboot = false;
+
+            if (OtaPersistence::getInstallCompleted(m_paraRef.persistence, false)) {
+                data[4] = 0x00;
+                data[5] = 0x64;
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Install already completed, sent 0x0064 directly.";
+            }
+            else if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
+                const int rebootGapVal = readRebootGapFlag();
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Rebooted, reboot_gap flag value: " << rebootGapVal;
+                if (rebootGapVal >= 3) {
+                    data[4] = 0x00;
+                    data[5] = 0x64;
+                    writeRebootGapFlag(0);
+                    OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
+                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
+                    OtaPersistence::setInstallCompleted(m_paraRef.persistence, true);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Second reboot done (gap=" << rebootGapVal << "), sent 0x0064, cleared flag, marked completed.";
+                } else {
+                    data[4] = 0x02;
+                    data[5] = 0x62;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] First reboot done (gap=" << rebootGapVal << "), sent 0x0262, waiting for second reboot.";
                 }
-            } else {
-                OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
+            }
+            else if (actualProgress >= 0x64) {
+                if (!OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
+                    data[4] = 0x02;
+                    data[5] = 0x61;
+                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, true);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] First time >=100%, sent 97% (0x61).";
+                } else {
+                    data[4] = 0x02;
+                    data[5] = 0x62;
+                    OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, true);
+                    writeRebootGapFlag(1);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Second time >=100%, sent 98% (0x62), set reboot_gap=1, will trigger reboot.";
+                    needReboot = true;
+                }
+            }
+            else if (actualProgress >= 0x61) {
+                data[4] = 0x02;
+                data[5] = 0x61;
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Progress 97-99%, sent 97% (0x61).";
+            }
+            else {
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Normal progress, sent actual value: "
+                                        << static_cast<int>(actualProgress) << "%.";
             }
 
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
 
             Log_Trace(m_paraRef.log) << toString(data);
+
+            if (needReboot) {
+                triggerReboot();
+            }
         }
         else {
             Log_Error(m_paraRef.log) << "m_providerPtr is Null";
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
         }
-
         break;
     }
     case DID_HW_VERSION: {
@@ -531,8 +589,10 @@ case DID_SW_VERSION_gwm: {
                 data.push_back(0x01); /*PRQA S 3715 EOF*/
                 data.push_back(0x2A);
                 data.push_back(0x2F);
+                constexpr char nodeaddr[] = "AAARX-77A";
                 for (int i = 0; i < 9; ++i) {
-                    data.push_back('0');
+                    const unsigned char nodeaddrChar = static_cast<unsigned char>(nodeaddr[i]);
+                    data.push_back(static_cast<UInt8>(nodeaddrChar));
                 }
                 constexpr char partNumber[] = "3609104XKN71A";
                 for (size_t i = 0; i < (sizeof(partNumber) - 1U); ++i) {
@@ -579,22 +639,25 @@ case DID_SW_VERSION_gwm: {
                 Log_Info(m_paraRef.log) << "Start() DID_LOGFILE_INFORMATION 1";
 
                 Vector<SingleLogFileInfo> logFiles = {
-                    // otaclient.log:151KB=154624 bytes
-                    {0x2A2F, 0x00000000,0, "otaclien.log", 0x2F2A},
-                    // pkg_manager.log:30KB=30720 bytes
-                    {0x2A2F, 0x00010000,0, "pkg_manage.log", 0x2F2A},
-                    // vpkg_manager.log:34KB=34816 bytes
-                    {0x2A2F, 0x00020000,0, "vpkg_manage.log", 0x2F2A}
+                    // otaclient.log
+                    {0x2A2F, 0x00000000,0, "gwmotaclient.log", 0x2F2A},
+                    // pkg_manager.log
+                    {0x2A2F, 0x00010000,0, "gpkg_manager.log", 0x2F2A},
+                    // vpkg_manager.log
+                    {0x2A2F, 0x00020000,0, "vpkg_manager.log", 0x2F2A},
+                    {0x2A2F, 0x00030000,0, "gwmota_rb_dm.log", 0x2F2A}
                 };
                 Vector<std::string> log1Paths = {
                     "/ota/bsw/log/otaclient.log1",
                     "/ota/bsw/log/pkg_manager.log1",
-                    "/ota/bsw/log/vpkg_manager.log1"
+                    "/ota/bsw/log/vpkg_manager.log1",
+                    "/ota/bsw/log/rb_dm.log1"
                 };
                 execCpCmd("/ota/bsw/log/otaclient.log", log1Paths[0]);
                 execCpCmd("/ota/bsw/log/pkg_manager.log", log1Paths[1]);
                 execCpCmd("/ota/bsw/log/vpkg_manager.log", log1Paths[2]);
-
+                execCpCmd("/ota/bsw/log/rb_dm.log", log1Paths[3]);
+                deletesrcFile("/ota/bsw/log/rb_dm.log");// rm rb_dm.log after upload
                 for (size_t i = 0; i < logFiles.size(); ++i) {
                     UInt32 actualSize = getFileSize(log1Paths[i]);
                     if (actualSize > 0) {
@@ -788,11 +851,24 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
             }
             else {
-                if (JudgeFingerPrintF0FFWriteData(fingerPrintDataWriting.month,
-                                                  fingerPrintDataWriting.day,
-                                                  fingerPrintDataWriting.hour,
-                                                  fingerPrintDataWriting.minute,
-                                                  fingerPrintDataWriting.second,
+                UInt8 decMonth = 0;
+                UInt8 decDay = 0;
+                UInt8 decHour = 0;
+                UInt8 decMinute = 0;
+                UInt8 decSecond = 0;
+                if (!bcdToDec(fingerPrintDataWriting.month, decMonth)
+                    || !bcdToDec(fingerPrintDataWriting.day, decDay)
+                    || !bcdToDec(fingerPrintDataWriting.hour, decHour)
+                    || !bcdToDec(fingerPrintDataWriting.minute, decMinute)
+                    || !bcdToDec(fingerPrintDataWriting.second, decSecond)) {
+                    Log_Error(m_paraRef.log) << "Write fingerprint F0FF: BCD decode failed!";
+                    promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+                }
+                else if (JudgeFingerPrintF0FFWriteData(decMonth,
+                                                  decDay,
+                                                  decHour,
+                                                  decMinute,
+                                                  decSecond,
                                                   fingerPrintDataWriting.testerSupplierId,
                                                   fingerPrintDataWriting.testerSerialNumber,
                                                   fingerPrintDataWriting.shopOrGarageCoding,

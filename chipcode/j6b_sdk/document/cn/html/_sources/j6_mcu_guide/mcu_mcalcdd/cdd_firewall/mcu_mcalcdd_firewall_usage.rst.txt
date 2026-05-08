@@ -7,31 +7,34 @@
 
 .. attention::
 
-    Firewall不支持在系统工作过程中变更配置，可能会导致异常。标准做法是在启动流程的早期就配置后，系统运行过程中保持不变。
+    Firewall不支持在系统工作过程中变更配置，可能会导致异常。标准做法是在启动流程的早期配置完，系统运行过程中保持不变。
 
 硬件行为
 ---------
 
 1. MCU上电后，MCU各个Firewall的每个region都默认开放secure master读写权限；non-secure master无读写权限。
 2. MCU这边的Firewall所有的master默认都被remap到ID31。如果要单独控制某个master的访问权限，需要先将其remap到一个新的单独的Remap_ID上。
-3. Acore在启动过程中，在BL31/UBoot阶段是secure master；进入kernel之后会变成non-secure master。
-4. Firewall的region首地址需要4K对齐，同时整个region保护的范围需要是4K整数倍。保护的范围是[start， end+4K)，这里start和end表示从region寄存器读出来的值。
-5. 一个master对一个地址空间的访问，经过的firewall可能有多个，访问链路上任何一个firewall对该master的权限检测不过，访问就会失败。
+3. Acore在启动过程中，在BL31/U-Boot阶段是secure master；进入kernel之后会变成non-secure master。
+4. Firewall的region首地址需要4KB对齐，同时整个region保护的范围需要是4KB整数倍。保护的范围是[start， end+4KB)，这里start和end表示从region寄存器读出来的值。
+5. 一个master对一个地址空间的访问，经过的firewall可能有多个，访问链路上任何一个firewall对该master的权限检测不通过，访问就会失败。
 6. 如果一个master是secure master，那么就只判断该master是否有读写权限；如果一个master是non-secure master，既要判断该master是否有读写权限，也要看该区域non-secure master读写权限是否也检查通过。
 7. 如果firewall配置上两个region重叠了一部分区域，这个重叠部分区域的权限会是按照两者中更严格的权限进行判断；比如可读可写和只读，就会按照只读权限判断。
-8. Firewall上可以锁一个region的寄存器，也可以锁某个firewall的整个寄存器。前者除非reset否则寄存器不可再修改，后面则可通过相关API解锁。
+8. Firewall上可以锁一个region的寄存器，这种情况除非reset，否则该region的寄存器不可再修改。也可以锁某个firewall的整体寄存器，这种情况可通过相关API解锁。
 
-在实际使用的时候，我们通常称访问权限检测不通过的访问为违例访问。当AXI Firewall发现违例访问后，会产生一个fusa中断，但是不会有异常产生；当AHB/APB Firewall发现违例之后，会产生fusa中断，同时产生异常。
+权限检测不通过的访问被称为违例访问。当保护memory的Firewall发现违例访问后，会产生一个fusa中断，但是不会有异常产生；当保护寄存器的Firewall发现违例访问之后，会产生fusa中断，同时产生异常。
 
 软件行为
 ---------
 
 在地平线的软件中，会在OS启动之前配置好Firewall，这部分代码在权限限制如下：
 
-1. MCU的代码、数据所在地址空间，Acore可以读，但是不能写。
+1. MCU的代码、数据所在地址空间，Acore不能写。
 2. MCU和Acore共享数据的地址空间，Acore可读可写。
 3. MCU寄存器地址空间，Acore进入kernel都无法访问。
 4. MCU域内的master对MCU地址空间默认都能读写。
+
+更细节的说明参考 :ref:`MCU镜像layout <MCU镜像layout>`
+
 
 
 API使用
@@ -39,7 +42,7 @@ API使用
 
 一个Firewall的配置，包括各个region配置以及该firewall共有的部分寄存器设置。
 
-对于AXI Firewall来说，要配置region的起止地址，同时还有这段空间对non-secure和secure master的读写权限是什么；对于APB/AHB Firewall，就主要是设置non-secure和secure master的权限，不需要配置起止地址。
+对于一个Firewall来说，要配置region的起止地址，同时还有这段空间对non-secure和secure master的读写权限是什么。
 
 .. attention::
 
@@ -70,15 +73,11 @@ API使用
     Firewall_RegionAddress addr;
     addr.Address_High = 0x0;
 
-    // 注意这个地方是将地址向下取整到4K对齐
-    // 所以是地址/4096*4096
+    // 注意起始地址需要是4KB对齐的
     addr.Address_Low = ((uint32)SRAM_START_ADDR / 4096) * 4096;
     Firewall_SetRegionStartAddr(MCU_APB0_AXI1_FW, REGION0, &addr);
 
-    // 注意，firewall region end地址会4K对齐
-    // 硬件在判断范围时，是用end地址+0x1000，不过最后这一个字节是不包含的
-    // 所以为了保证真实保护范围是我们需要的，软件将需要真实保护结束地址先-4K
-    // 这样硬件+4K算出来的结束地址就是符合我们预期的
+    // 注意region的end和start得到的长度需要是4KB的整数倍
     addr.Address_Low = ((uint32)NON_SECURE_START_ADDR / 4096) * 4096 - 4096;
     Firewall_SetRegionEndAddr(MCU_APB0_AXI1_FW, REGION0, &addr);
 
@@ -114,20 +113,16 @@ API使用
     setting.WriteAttr.ID_Attr[0] = 0x0000000F; 
 
     setting.RegionStartAddr.Address_High = 0x0;
-    // 注意这个地方是将地址向下取整到4K对齐
-    // 所以是地址/4096*4096
+    // 注意起始地址需要是4KB对齐的
     setting.RegionStartAddr.Address_Low = ((uint32)SRAM_START_ADDR / 4096) * 4096;
 
     setting.RegionEndAddr.Address_High = 0x0;
-    // 注意，firewall region end地址会4K对齐
-    // 硬件在判断范围时，是用end地址+0x1000，不过最后这一个字节是不包含的
-    // 所以为了保证真实保护范围是我们需要的，软件将需要真实保护结束地址先-4K
-    // 这样硬件+4K算出来的结束地址就是符合我们预期的
+    // 注意region的end和start得到的长度需要是4KB的整数倍
     setting.RegionEndAddr.Address_Low = ((uint32)NON_SECURE_START_ADDR / 4096) * 4096 - 4096;
 
     // bit0对应non-secure master读的权限配置；bit1对应non-secure master写权限配置
     // bit0为0表示non-secure master有读权限；bit1为1表示non-secure master没有写权限
-    setting.NoneSecureAccessAttr = 0x20; 
+    setting.NoneSecureAccessAttr = 0x02; 
 
     // 这个函数内部会在配置完region，给region上锁
     Firewall_ConfigureRegion(MCU_APB0_AXI1_FW, REGION0, &setting);
@@ -149,8 +144,8 @@ API使用
     - 看看地址空间是否被多个firewall保护，是否都配置了。
     - 如果是单独限制某个master，确认master是不是已经单独remap到某个ID上。
 
-2. Firewall影响导致MCU访问main域的地址空间出现异常
-    - 确定main域对应地址空间上的firewall是否阻止了MCU的访问。
+2. Firewall影响导致MCU访问Main域的地址空间出现异常
+    - 确定Main域对应地址空间上的firewall是否阻止了MCU的访问。
     - 确认是不是访问位置在firewall上配置上有重叠，导致权限变严格。
 
 3. 手动确认Firewall配置

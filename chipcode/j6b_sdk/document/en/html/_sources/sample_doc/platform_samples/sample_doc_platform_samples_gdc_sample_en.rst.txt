@@ -79,7 +79,7 @@ Compilation Command:
     # Compile this sample:
     bdm libvio-gdc-sample
     # Output files:
-    {sdk_dir}/out/debug-qnx-64/build/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_sample
+    {sdk_dir}/out/debug-qnx-64/target/deploy/app/sample/S83_Sample/S83E04_Module/gdc_sample
 
 
 Execution
@@ -301,9 +301,9 @@ execute the following command:
     -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv -p 0 -l 1 -s 1 -d 0
 
 
-- ``-v`` parameter ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json`` specifies the location of the VPM configuration file. The specific configurations inside the JSON file can be referred to in the VPS configuration file documentation.
+- ``-v`` parameter ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json`` specifies the location of the VPM configuration file. The specific configurations inside the JSON file can be referred to in :ref:`VPM Configuration<vps_config_description>` .
 
-- ``-g`` parameter ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json`` specifies the location of the GDC configuration file. The specific configurations inside the JSON file can be referred to in the GDC configuration file documentation.
+- ``-g`` parameter ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json`` specifies the location of the GDC configuration file. The specific configurations inside the JSON file can be referred to in :ref:`Configuration File Description and Effects <config_file_introduct>` .
 
 - ``-p`` parameter set to 0 enables data flow for pipe0.
 

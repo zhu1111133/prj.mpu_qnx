@@ -34,14 +34,16 @@
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_OTAClient</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_VpkgManager</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_PkgManager</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_persistency_manager</CONTAINED-PROCESS-REF>
+                    <!-- <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_persistency_manager</CONTAINED-PROCESS-REF> -->
                   </CONTAINED-PROCESS-REFS>
                   <DIAGNOSTIC-EXTRACT-REF DEST="DIAGNOSTIC-CONTRIBUTION-SET">/Diagnostic_Description/DiagContributionSet</DIAGNOSTIC-EXTRACT-REF>
                   <MODULE-INSTANTIATION-REFS>
                     <MODULE-INSTANTIATION-REF DEST="LOG-AND-TRACE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/FlexibleSafety_LogAndTraceInstantiation</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="CRYPTO-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/PhmModuleInstantiation</MODULE-INSTANTIATION-REF>
-                    <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiation</MODULE-INSTANTIATION-REF>
+                    <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiationFota</MODULE-INSTANTIATION-REF>
+                    <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiationDtool</MODULE-INSTANTIATION-REF>
+                    <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiationGw</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
                   </MODULE-INSTANTIATION-REFS>
                   <VENDOR-ID>1</VENDOR-ID>

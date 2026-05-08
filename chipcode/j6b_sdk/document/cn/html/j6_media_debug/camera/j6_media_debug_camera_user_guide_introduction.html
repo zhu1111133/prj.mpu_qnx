@@ -47,7 +47,7 @@
   
   
     <title>1.1. 前言</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.2. 支持模组列表" href="j6_media_debug_camera_user_guide_sensor_support_list.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -430,6 +430,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -474,13 +488,12 @@
 <section id="id3">
 <h2 id="id3"><span class="section-number">1.1.2. </span>相关模块简介<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>J6B上Camera接入后，进入后级模块处理，其数据流通路主要相关模块有如下</p>
-<p><img alt="image0" src="../../_images/image1_j6b.png"/></p>
+<p><img alt="image0" src="../../_images/image1_j6b1.png"/></p>
 <ul class="simple">
 <li><p>MIPI RX: 2路DPHY，每路为DPHY最大2.5Gbps/lane x 4lane, 每路支持4VC，最多支持6路接入。</p></li>
 <li><p>MIPI TX: 1路DPHY，每路为2.5Gbps/lane x 2lane，支持RX bypass与IDU输出方式。</p></li>
 <li><p>CIM: RX接入，可online输出到ISP(RAW)与PYM0/PYM4(YUV)，也可offline下DDR（cim0 IPI0 main通道除外），之后各模块通过DDR读取使用数据流。</p></li>
 <li><p>ISP: 1个ISP设备，支持2路online+8路offline输入。BASE版本最大支持4K@80fps处理，PLUS版本最大支持4K@90fps处理</p></li>
-<li></li>
 <li><p>PYM: 2个PYM设备，其中PYM0/PYM4为全功能模块支持online/offline，pym0可以达到640M pix/s处理，pym4可以达到320M pix/s</p></li>
 <li><p>GDC: 1个GDC设备，只支持offline方式，4K@30fps处理。</p></li>
 </ul>
@@ -492,7 +505,7 @@
 <section id="camera">
 <h2 id="camera"><span class="section-number">1.1.3. </span>Camera软件架构<a class="headerlink" href="#camera" title="Link to this heading">¶</a></h2>
 <p>J6的Sensor接入属于图像处理子系统中的Camera部分，各模块间有结构如下：</p>
-<p><img alt="image1" src="../../_images/image2.jpeg"/></p>
+<p><img alt="image1" src="../../_images/image2_6b.png"/></p>
 <p>其中Camera部分主要包括: Sensor，Deserial，Poc，Txser设备驱动及MIPI配置操作，系统结构有如下：</p>
 <p><img alt="image2" src="../../_images/image3.jpeg"/></p>
 <p>用户层封装为libcam，其代码仓库位于: hbre/camsys/libcam。</p>
@@ -562,11 +575,7 @@
 <td><p>Video In/Out (VIN+VPM)</p></td>
 <td><p>视频输入/输出模块</p></td>
 </tr>
-<tr class="row-even"><td><p>STITCH</p></td>
-<td><p>Stitch hardware Module</p></td>
-<td><p>图像拼接处理模块</p></td>
-</tr>
-<tr class="row-odd"><td><p>CAMSYS</p></td>
+<tr class="row-even"><td><p>CAMSYS</p></td>
 <td><p>Camera System (Camera+VPF)</p></td>
 <td><p>相机图像系统</p></td>
 </tr>

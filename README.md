@@ -6,6 +6,27 @@ Refer below link for WSL2 setup and Linux configuration,
 
 [Setup_Development_environment](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-%F0%9F%8C%B1Developmentenvironment)
 
+# prj_mpu_qnx
+
+## Documentation
+This section provides an overview of documentation for platform and customer projects:
+
+**Customer Variants:**
+| Project  | Documentation                                                                                      |
+|----------|----------------------------------------------------------------------------------------------------|
+| Nissan   | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_nissan/latest/)          |
+| MSIL     | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_msil/latest/)            |
+| Isuzu    | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_isuzu/latest/)           |
+| Chery    | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_chery/latest/)           |
+| GWM      | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_gwm/latest/)             |
+| Jetour   | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_jetour/latest/)          |
+| BYD      | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_byd/latest/)             |
+
+**Direct Variant:**
+| Project    | Documentation                                                                              |
+|------------|--------------------------------------------------------------------------------------------|
+| PPJ FVG4   | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/ppj_fvg4/latest/)             |
+
 
 Preparing chipcode/j6b_sdk
 ==========================
@@ -80,26 +101,17 @@ No further changes in hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin and hbbin/m
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_bosch_adapter.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissan.patch --whitespace=nowarn
-
-```
-Viper patches were provided in these PRs:
-- https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/257
-- https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261
-
-```sh
-git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_hr0.6.0.patch
-git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/01_mirror_flip_settingfor2box_hr.0.6.0.patch
-git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libvpf_src_vpf_isp_tool_hb_isp_internal_data_hr.0.6.0.patch
-```
+git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/add_calibration_lib_build.patch --whitespace=nowarn
 
 ```
 ## Arch patches
 Arch patches are provided in these PRs:<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/484<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/485<br>
-```
-git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_qnx_hang_fix.patch --whitespace=nowarn
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1265
+
+```sh
+git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_qnx_hang_secpol.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_max_vpu_instance.patch --whitespace=nowarn
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
@@ -108,7 +120,13 @@ https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/260
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_keyimage_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_serial_scriptAdoptive_changes.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_custvar_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes.patch  --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes_v02.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes_v03.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_secpol_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/flash_patchs/security_fpt_recovery_removal_changes.patch --whitespace=nowarn
 ```
 ## BSP V2 patches
 Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/819147757/patchV2.zip?version=1&modificationDate=1763454110000&api=v2 <br>
@@ -129,11 +147,25 @@ git apply --directory=chipcode/j6b_sdk chipcode/j6b_sdk/boschadpter/packages/emm
 ```
 ## ota patches
 ota patches were provided in this PR:<br>
-https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/139
-```
-git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/335
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/991
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1077
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1105
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1158
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1178
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1285
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1373
 
 ```sh
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/02_patch_ota_pkg_generation_script.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/03_patch_ota_script_fix_unsigned_sec.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/04_patch_ota_script_add_kms_config.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/05_patch_ota_adjust_parse_version.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/06_patch_ota_script_grant_access.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/07_patch_ota_pkg_script_sdk_2.0.0.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/08_patch_ota_adjust_parse_version.patch
+```
 
 ## BSP V3 patches
 Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/860724149/V3_patch.zip?version=1&modificationDate=1764317260292&api=v2 <br>
@@ -193,6 +225,13 @@ To build DV_TEST variant add option **-d true** to the build commands. Refer bel
 ./build.sh -P ppj_fvg4 -d true
 ```
 
+#### Build Series variant
+To build Series variant add option **-b true** to the build commands. Refer below as example
+
+```sh
+./build.sh -P ppj_fvg4 -b true
+```
+
 #### cpj_nissan variant
 Compile in devcontainer and build SW from root
 
@@ -209,6 +248,15 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_isuzu
 ```
 
+#### cpj_chery variant
+Compile in devcontainer and build SW from root
+
+```sh
+./build.sh -P cpj_chery -v pf
+./build.sh -P cpj_chery -v e0va
+./build.sh -P cpj_chery -v t18d
+```
+
 # How to switch to conan1 version in MPU:
 
 By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed then use below command to switch the version
@@ -221,14 +269,6 @@ Compile in devcontainer and build SW from root
 
 ```sh
 ./build.sh -P cpj_byd
-```
-
-
-#### cpj_chery variant
-Compile in devcontainer and build SW from root
-
-```sh
-./build.sh -P cpj_chery
 ```
 
 # To build SDK compilation (executing from root of repository)

@@ -1,0 +1,13 @@
+menu "devmem"
+
+config HB_PKG_DEVMEM
+    depends on  HB_COMP_HARDWARE
+    bool "Build devmem driver"
+    default y
+
+config HB_PKG_DEVMEM_PATH
+    depends on HB_PKG_DEVMEM
+    string "Path to devmem driver"
+    default "external/qnx_tools/devmem"
+
+endmenu

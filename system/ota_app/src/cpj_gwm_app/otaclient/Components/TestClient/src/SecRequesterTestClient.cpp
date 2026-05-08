@@ -60,7 +60,7 @@ void test_via_secrequester(SecRequester& secRequester)
     auto msgPtr = std::make_unique<bosch::bsw::otaclient::DiagVerifyReq>(dummySigValue);
 
     // 直接调用回调，模拟EventService触发
-    secRequester.SignatureVerification(*msgPtr);
+    secRequester.SecureVerification(*msgPtr);
 
     std::cout << "[Test] SecRequester callback completed, check logs for result." << std::endl;
 }

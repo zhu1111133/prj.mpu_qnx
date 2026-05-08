@@ -367,7 +367,7 @@ Pvt_ReportPowerOnEventCallback
 |  **Return       |  None                           |                |
 |  value**        |                                 |                |
 +-----------------+---------------------------------+----------------+
-| **Description** |  Pvt power on call back         |                |
+| **Description** |  Pvt power on callback          |                |
 +-----------------+---------------------------------+----------------+
 |  **Available    |  Pvt.c                          |                |
 |  via**          |                                 |                |
@@ -406,7 +406,7 @@ Pvt_ReportPowerOffEventCallback
 |  **Return       |  None                            |                |
 |  value**        |                                  |                |
 +-----------------+----------------------------------+----------------+
-| **Description** | Pvt power off call back          |                |
+| **Description** | Pvt power off callback           |                |
 +-----------------+----------------------------------+----------------+
 |  **Available    |  Pvt.c                           |                |
 |  via**          |                                  |                |
@@ -454,7 +454,7 @@ PVT 驱动程序不处理任何专有区
 DET错误
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +-----------------------------------------+--------------------------------+-------------+--------------+
-|              Type or error              |       Related error code       | Rele vance  | Value\[hex\] |
+|              Type or error              |       Related error code       | Relevance   | Value\[hex\] |
 +=========================================+================================+=============+==============+
 | Passed-in parameter is null pointer     | PVT_E_PARAM_POINTER            | Development | 0x00         |
 +-----------------------------------------+--------------------------------+-------------+--------------+

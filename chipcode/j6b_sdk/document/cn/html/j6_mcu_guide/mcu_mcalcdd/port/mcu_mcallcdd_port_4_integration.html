@@ -47,7 +47,7 @@
   
   
     <title>3.11.5. 集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.12. SPI用户手册" href="../spi/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -525,6 +525,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -574,6 +581,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -661,11 +682,11 @@
 <section id="example-step-to-configure-a-pin">
 <span id="section-port-integration"></span><h3 id="example-step-to-configure-a-pin"><span class="section-number">3.11.5.1.2. </span>Example：Step to configure a pin<a class="headerlink" href="#example-step-to-configure-a-pin" title="Link to this heading">¶</a></h3>
 <p>点击PortContainer界面，在此可建立多个PortContainer，对不同类型的引脚进行分类。</p>
-<img alt="../../../_images/image814.png" class="align-center" src="../../../_images/image814.png"/>
+<img alt="../../../_images/image813.png" class="align-center" src="../../../_images/image813.png"/>
 <p>每个PortContainer可以包含多个PortPin，既可以在该界面对每个PortPin进行设置，也可以通过双击index进入详细配置界面。</p>
-<img alt="../../../_images/image916.png" class="align-center" src="../../../_images/image916.png"/>
+<img alt="../../../_images/image919.png" class="align-center" src="../../../_images/image919.png"/>
 <p>下图界面是PORT最重要的一项PortPin Id的配置，该Id为软件定义Id。该Id可复用的功能可在本章最后一小节的表中查看。</p>
-<img alt="../../../_images/image1012.png" class="align-center" src="../../../_images/image1012.png"/>
+<img alt="../../../_images/image1011.png" class="align-center" src="../../../_images/image1011.png"/>
 <p>PORT模块的主要功能之一就是配置引脚的参数，该功能在PortPin容器中配置:</p>
 <ol class="arabic simple">
 <li><p>可在容器中自定义PortPin Id对应名称，该名称仅作表述，不在代码中起作用；</p></li>
@@ -699,15 +720,15 @@
 </section>
 <section id="set-the-direction-of-a-port-pin">
 <h3 id="set-the-direction-of-a-port-pin"><span class="section-number">3.11.5.3.2. </span>Set the direction of a Port Pin<a class="headerlink" href="#set-the-direction-of-a-port-pin" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image519.png" class="align-center" src="../../../_images/image519.png"/>
+<img alt="../../../_images/image518.png" class="align-center" src="../../../_images/image518.png"/>
 </section>
 <section id="refresh-the-direction-of-all-port-pins">
 <h3 id="refresh-the-direction-of-all-port-pins"><span class="section-number">3.11.5.3.3. </span>Refresh the direction of all Port Pins<a class="headerlink" href="#refresh-the-direction-of-all-port-pins" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image614.png" class="align-center" src="../../../_images/image614.png"/>
+<img alt="../../../_images/image612.png" class="align-center" src="../../../_images/image612.png"/>
 </section>
 <section id="change-the-mode-of-a-port-pin">
 <h3 id="change-the-mode-of-a-port-pin"><span class="section-number">3.11.5.3.4. </span>Change the mode of a Port Pin<a class="headerlink" href="#change-the-mode-of-a-port-pin" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image714.png" class="align-center" src="../../../_images/image714.png"/>
+<img alt="../../../_images/image712.png" class="align-center" src="../../../_images/image712.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -747,7 +768,7 @@ of Code.</p></td>
 structures, arrays.
 These variables are
 initialized with zero
-afte every reset.</p></td>
+after every reset.</p></td>
 </tr>
 <tr class="row-odd"><td><p>PORT_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
@@ -769,7 +790,7 @@ of Constant Data.</p></td>
 structures, arrays.
 These variables are
 initialized with
-certain values afte
+certain values after
 every reset.</p></td>
 </tr>
 <tr class="row-odd"><td><p>PORT_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
@@ -781,7 +802,7 @@ every reset.</p></td>
 </section>
 <section id="multicore">
 <h2 id="multicore"><span class="section-number">3.11.5.5. </span>Multicore<a class="headerlink" href="#multicore" title="Link to this heading">¶</a></h2>
-<p>PORT模块支持多核配置，可通过“PortEcucPartionRef”配置引脚可映射的Ecuc分区。当启用多核时：</p>
+<p>PORT模块支持多核配置，可通过“PortEcucPartitionRef”配置引脚可映射的Ecuc分区。当启用多核时：</p>
 <ul class="simple">
 <li><p>在模块内部，将使用API Port_GetCoreID()返回的CoreId来返回运行核Id；</p></li>
 <li><p>若启用了DET错误上报，模块将检查当前资源是否在核上可用；</p></li>
@@ -792,9 +813,10 @@ every reset.</p></td>
 <li><p>在列表PortEcucPartitionRef中至少引用一个Ecuc分区;</p></li>
 </ul>
 <p>如要配置Ecuc Partition，首先需要在Ecuc模块如下位置添加Partition。</p>
-<img alt="../../../_images/image208.png" class="align-center" src="../../../_images/image208.png"/>
-<p>然后在PORT模块里的PortEcucPartionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。</p>
-<img alt="../../../_images/image2114.png" class="align-center" src="../../../_images/image2114.png"/>
+<img alt="../../../_images/image207.png" class="align-center" src="../../../_images/image207.png"/>
+<p>然后在PORT模块里的PortEcucPartitionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。</p>
+<p>Partition相关具体操作参照： <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html"><span class="doc">Resource/EcuC/Os用户手册-集成指导</span></a> 。</p>
+<img alt="../../../_images/image2113.png" class="align-center" src="../../../_images/image2113.png"/>
 </section>
 <section id="other">
 <h2 id="other"><span class="section-number">3.11.5.6. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
@@ -1513,7 +1535,7 @@ every reset.</p></td>
 <td><p>XSPI_ECC_FAIL</p></td>
 <td><p>Reserved</p></td>
 <td><p>Reserved</p></td>
-<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
 <td><p>GPIO</p></td>
 </tr>
 <tr class="row-even"><td><p>54</p></td>
@@ -1540,7 +1562,7 @@ every reset.</p></td>
 <td><p>WAKEUP_IO</p></td>
 <td><p>Reserved</p></td>
 <td><p>Reserved</p></td>
-<td><p>GPIO_AON</p></td>
+<td><p>Reserved</p></td>
 <td><p>GPIO</p></td>
 </tr>
 <tr class="row-odd"><td><p>57</p></td>
@@ -1585,7 +1607,7 @@ every reset.</p></td>
 <td><p>CAN5_RX</p></td>
 <td><p>Reserved</p></td>
 <td><p>PIN_KEEP</p></td>
-<td><p>Reserved</p></td>
+<td><p>GPIO_AON</p></td>
 <td><p>SDIO</p></td>
 </tr>
 <tr class="row-even"><td><p>62</p></td>
@@ -1594,7 +1616,7 @@ every reset.</p></td>
 <td><p>VDD_MCU_EN</p></td>
 <td><p>Reserved</p></td>
 <td><p>Reserved</p></td>
-<td><p>GPIO_AON</p></td>
+<td><p>Reserved</p></td>
 <td><p>SDIO</p></td>
 </tr>
 <tr class="row-odd"><td><p>63</p></td>

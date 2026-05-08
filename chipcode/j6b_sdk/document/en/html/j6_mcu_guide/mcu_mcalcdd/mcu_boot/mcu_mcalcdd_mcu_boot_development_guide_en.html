@@ -47,7 +47,7 @@
   
   
     <title>3.24.5. MCU Boot Solution Design</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.24.6. API" href="mcu_mcalcdd_mcu_boot_api_guide_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -490,6 +490,8 @@
         <li class="md-nav__item"><a href="#how-to-use-this-framework" class="md-nav__link">3.24.5.16.3. How to Use This Framework</a>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#automatically-disable-the-watchdog-timer-in-time-consuming-ddr-scenarios" class="md-nav__link">3.24.5.17. Automatically disable the watchdog timer in time-consuming DDR scenarios</a>
         </li></ul>
             </nav>
         </li>
@@ -550,6 +552,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -563,7 +572,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -598,14 +607,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -664,6 +680,8 @@
         <li class="md-nav__item"><a href="#how-to-use-this-framework" class="md-nav__link">3.24.5.16.3. How to Use This Framework</a>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#automatically-disable-the-watchdog-timer-in-time-consuming-ddr-scenarios" class="md-nav__link">3.24.5.17. Automatically disable the watchdog timer in time-consuming DDR scenarios</a>
         </li></ul>
             </nav>
         </li>
@@ -685,7 +703,7 @@
 <img alt="../../../_images/bootflow_b_en.png" class="align-center" src="../../../_images/bootflow_b_en.png"/>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>BootROM selects the A/B/R Slot using Aon_reg and IVF, and verifies the IVF image data in HSM_FW to determine if the IVF image data needs to be updated.</p>
+<p>BootROM selects the A/B/R Slot using Aon_reg and IVF, and verifies the IVF image data during the MCU phase to determine whether the IVF image data needs to be updated.</p>
 </div>
 </section>
 <section id="using-flash-to-store-board-id">
@@ -708,7 +726,7 @@
 <h2 id="module-initialization"><span class="section-number">3.24.5.4. </span>Module Initialization<a class="headerlink" href="#module-initialization" title="Link to this heading">¶</a></h2>
 <p>Related modules and initialization functions:</p>
 <ul class="simple">
-<li><p>Syscnt: Initialize system counters.</p></li>
+<li><p>SysCnt: Initialize system counters.</p></li>
 <li><p>UART: Initialize the UART module.</p></li>
 <li><p>MCUSysClk: MCU peripheral clock configuration.</p></li>
 <li><p>ADC: Obtain Board ID via the ADC interface.</p></li>
@@ -724,7 +742,7 @@
 <section id="obtaining-bootinfo">
 <h2 id="obtaining-bootinfo"><span class="section-number">3.24.5.5. </span>Obtaining BootInfo<a class="headerlink" href="#obtaining-bootinfo" title="Link to this heading">¶</a></h2>
 <p>The process to obtain BootInfo in MCU Boot is shown below:</p>
-<img alt="../../../_images/BootInfo_en.png" class="align-center" src="../../../_images/BootInfo_en.png"/>
+<img alt="../../../_images/BootInfo_j6b_en.png" class="align-center" src="../../../_images/BootInfo_j6b_en.png"/>
 <p>BootStrap configures boot parameters based on hardware DIP switches.
 The value of AonBootInfo is stored in Aon_reg, and its default state is invalid.</p>
 <p>When BootMode3 is detected, the boot mode is set to Non-Secure.
@@ -736,7 +754,7 @@ When BootMode1 is detected, the boot mode is set to Secure.</p>
 </section>
 <section id="loading-images">
 <h2 id="loading-images"><span class="section-number">3.24.5.7. </span>Loading Images<a class="headerlink" href="#loading-images" title="Link to this heading">¶</a></h2>
-<p>BootDownloadSrc comes in two types: Flash and Serial:</p>
+<p>BootDownloadSrc comes in two types: Flash and Serial.</p>
 <ul class="simple">
 <li><p>The <cite>BootDownloadSrc</cite> can be Flash or Serial.</p></li>
 <li><p>Serial mode is further divided into UART and CAN based on <cite>BootSrc</cite>.</p></li>
@@ -748,14 +766,14 @@ When BootMode1 is detected, the boot mode is set to Secure.</p>
 <p>Non-Secure Flash mode requires CRC verification of both the image’s header and code.</p>
 <p>In Secure mode:</p>
 <ul class="simple">
-<li><p>First, calculate the hash value of the image header; then, use a signature verification algorithm to verify the signature on this hash value.</p></li>
-<li><p>After the image header verification passes, perform the same operation on the image code: calculate the hash value of the image code and verify the signature using the hash value.</p></li>
-<li><p>After both the image header and code verifications pass, the system will jump to the corresponding image’s execution function.</p></li>
+<li><p>First, the image header is decrypted and verified.</p></li>
+<li><p>After the image header is successfully verified, the same process is performed on the image code: the image code is decrypted and verified.</p></li>
+<li><p>After both the header and code of the image have passed verification, the program jumps to the execution function of the corresponding image.</p></li>
 </ul>
 </section>
 <section id="key-rotation">
 <h2 id="key-rotation"><span class="section-number">3.24.5.9. </span>Key Rotation<a class="headerlink" href="#key-rotation" title="Link to this heading">¶</a></h2>
-<p>Refer to <a class="reference internal" href="../../../j6_security/secure_boot/j6_security_secure_boot_introduction_qnx_en.html#introduction-to-sbl-secure-boot"><span class="std std-ref">Introduction to SBL Secure Boot</span></a> for the key rotation process used by SBL.</p>
+<p>Refer to <a class="reference internal" href="../../../j6_security/secure_boot/j6_security_secure_boot_introduction_en.html#introduction-to-sbl-secure-boot"><span class="std std-ref">Introduction to SBL Secure Boot</span></a> for the key rotation process used by SBL.</p>
 </section>
 <section id="mcu-boot">
 <h2 id="mcu-boot"><span class="section-number">3.24.5.10. </span>MCU Boot<a class="headerlink" href="#mcu-boot" title="Link to this heading">¶</a></h2>
@@ -764,14 +782,14 @@ When BootMode1 is detected, the boot mode is set to Secure.</p>
 <p>In Serial download mode, the SBL phase downloads and verifies the SPL and MCU images, and then runs the MCU image. The SPL image does not run immediately after loading; instead, it runs during the MCU Boot phase.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>In Secure mode, if booting from Flash, make sure that the Crypto module, along with its dependent IPC and interrupts, are functional. Otherwise, the MCU image will fail to verify the signature when verifying the SPL image.</p>
+<p>In Secure mode, during Flash boot, the MCU image must ensure that the Crypto functions, the IPC used by the crypto functions, and related interrupts are working correctly. Otherwise, the MCU image will fail the verification process when checking the SPL image.</p>
 </div>
 </section>
 <section id="main-boot">
 <h2 id="main-boot"><span class="section-number">3.24.5.11. </span>Main Boot<a class="headerlink" href="#main-boot" title="Link to this heading">¶</a></h2>
 <p>After completing DDR initialization, the SPL image writes a flag to the AON SRAM. The MCU image has a task that continuously monitors this flag. Once the flag is detected as set, DDR-dependent modules (such as PwrId and SCMI) will then initialize.
 When the SPL image finishes running and Main Boot enters the BL31 stage, it checks whether the <cite>ScmiProcess</cite> in the MCU image is already running and sets a maximum wait time of 10 seconds.
-Once <cite>Scmi</cite> initialization is complete and <cite>ScmiProcess</cite> is running, <cite>BL31</cite> continues execution.</p>
+Once <cite>SCMI</cite> initialization is complete and <cite>ScmiProcess</cite> is running, <cite>BL31</cite> continues execution.</p>
 </section>
 <section id="abnormal-reboot-description">
 <h2 id="abnormal-reboot-description"><span class="section-number">3.24.5.12. </span>Abnormal Reboot Description<a class="headerlink" href="#abnormal-reboot-description" title="Link to this heading">¶</a></h2>
@@ -781,9 +799,9 @@ Once <cite>Scmi</cite> initialization is complete and <cite>ScmiProcess</cite> i
 2. Image length is abnormal and exceeds the flash address range.</p>
 <p>Image Verification Failure:
 1. Image file is damaged.
-2. An error in the SRAM where the image is stored, such as an error in the VDSP SRAM storing the SPL image or improper initialization, causes the SPL image verification to fail.
-3. Key mismatch causes image signature verification failure.
-4. If the interrupt used by the Crypto module is disabled, calls to Crypto interfaces for Hash calculation or signature verification may fail.</p>
+2. The SRAM storing the image is faulty, for example, the VDSP SRAM storing the SPL image is defective or not properly initialized, leading to SPL image verification failure.
+3. Key replacement caused image verification failure.
+4. The interrupt used by Crypto was disabled, causing calls to the Crypto interface to return a verification failure.</p>
 </section>
 <section id="mcu-boot-recovery-partition-entry-mechanism">
 <h2 id="mcu-boot-recovery-partition-entry-mechanism"><span class="section-number">3.24.5.13. </span>MCU Boot Recovery Partition Entry Mechanism<a class="headerlink" href="#mcu-boot-recovery-partition-entry-mechanism" title="Link to this heading">¶</a></h2>
@@ -823,8 +841,8 @@ For specific usage, please refer to the <cite>Boot_UpdateIVF_Test</cite> functio
 <h3 id="handler-function-interfaces"><span class="section-number">3.24.5.16.2. </span>Handler Function Interfaces<a class="headerlink" href="#handler-function-interfaces" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Handler_General_Init: Perform the initialization of board-level peripheral functions required by SBL, such as I2C, PORT, etc.</p></li>
-<li><p>Handler_Pmic_Init: If you need to initialize the PMIC, implement this callback function. Note: In a software reset scenario, the PMIC WDG may still be running. If you need to perform dog-feeding operations later, you do not need to reinitialize the PMIC here.</p></li>
-<li><p>Handler_p_Feed: The specific dog-feeding logic is implemented in this function.</p></li>
+<li><p>Handler_Pmic_Init: If you need to initialize the PMIC, implement this callback function. Note: In a software reset scenario, the PMIC WDG may still be running. If you need to perform watchdog feeding operations later, you do not need to reinitialize the PMIC here.</p></li>
+<li><p>Handler_p_Feed: The specific watchdog feeding logic is implemented in this function.</p></li>
 <li><p>Handler_p_CloseDog: The specific dog-disabling logic is implemented in this function.</p></li>
 <li><p>Handler_p_PmicGpio: Configure the PMIC-related GPIOs in this function.</p></li>
 <li><p>Handler_Pmic_Deinit: Implement the PMIC Deinit logic in this function.</p></li>
@@ -843,6 +861,16 @@ For specific usage, please refer to the <cite>Boot_UpdateIVF_Test</cite> functio
 <li><p>After the SBL has finished using these peripherals, it must call <cite>Handler_General_Deinit</cite> to unregister the corresponding peripheral resources. Otherwise, unreleased peripheral resources may affect the normal operation of the subsequent AUTOSAR software.</p></li>
 </ul>
 </section>
+</section>
+<section id="automatically-disable-the-watchdog-timer-in-time-consuming-ddr-scenarios">
+<h2 id="automatically-disable-the-watchdog-timer-in-time-consuming-ddr-scenarios"><span class="section-number">3.24.5.17. </span>Automatically disable the watchdog timer in time-consuming DDR scenarios<a class="headerlink" href="#automatically-disable-the-watchdog-timer-in-time-consuming-ddr-scenarios" title="Link to this heading">¶</a></h2>
+<p>In scenarios where the PMIC watchdog is enabled, the DDR initialization during the SBL (Secondary Bootloader) phase can take a long time in some cases, potentially triggering a PMIC watchdog timeout and leading to an abnormal system restart.</p>
+<p>To prevent the PMIC watchdog from being triggered unintentionally, the <cite>Handler_p_CloseDog</cite> function can be implemented and registered based on the <a class="reference internal" href="#id4"><span class="std std-ref">SBL Board-Level Customization Architecture</span></a>.</p>
+<p>Additionally, when compiling SBL, the compilation macro <cite>SBL_PMIC_WDT_ENABLE</cite> must be defined to enable support for PMIC watchdog operations.</p>
+<p>The DDR driver will <strong>automatically disable the watchdog timer</strong> during the following critical time-consuming phases:
+1. DDR initialization during the normal boot process;
+2. DDR eye diagram testing.</p>
+<p>After initialization is complete and the system enters a stable operating phase, the watchdog timer will be re-enabled by the subsequent software stages.</p>
 </section>
 </section>
 
@@ -893,7 +921,7 @@ For specific usage, please refer to the <cite>Boot_UpdateIVF_Test</cite> functio
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

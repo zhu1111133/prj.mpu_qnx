@@ -47,7 +47,7 @@
   
   
     <title>3.4.5. 集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.5. ETH用户手册" href="../eth/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -509,6 +509,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -558,6 +565,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -621,10 +642,10 @@
 <section id="dio-port-channel-and-channel-group">
 <h3 id="dio-port-channel-and-channel-group"><span class="section-number">3.4.5.1.1. </span>示例：配置一个DIO port，channel and channel group的步骤<a class="headerlink" href="#dio-port-channel-and-channel-group" title="Link to this heading">¶</a></h3>
 <p>点击下图右上角“+”按钮，添加一个DioPort子项。可以在下图页面或者子项页面中编辑DioPort的符号名和Id。</p>
-<img alt="../../../_images/image92.png" class="align-center" src="../../../_images/image92.png"/>
+<img alt="../../../_images/image914.png" class="align-center" src="../../../_images/image914.png"/>
 <p>双击DioPort对应的Index，进入该DioPort子页面。</p>
 <p>点击DioChannel选项卡。点击下图右上角“+”按钮，添加一个DioChannel子项。可以在下图页面或者子项页面中编辑DioChannel的符号名和Id。</p>
-<img alt="../../../_images/image102.png" class="align-center" src="../../../_images/image102.png"/>
+<img alt="../../../_images/image106.png" class="align-center" src="../../../_images/image106.png"/>
 <p>点击DioChannelGroup选项卡。点击下图右上角“+”按钮，添加一个DioChannelGroup子项。可以在下图页面或者子项页面中编辑DioChannelGroup的符号名和Id、Offset、Bit
 Number、Mask。</p>
 <p>channel group仅需配置Offset和Bit Number即可。Mask可通过点击配置项右侧“笔”状图标，使其变成“计算器”状图标，再点击该图标自动生成。</p>
@@ -632,14 +653,14 @@ Number、Mask。</p>
 <p class="admonition-title">注意</p>
 <p>根据Autosar官方文档要求和说明，DIO channel group仅支持对同一port中相邻channel进行配置。</p>
 </div>
-<img alt="../../../_images/image113.png" class="align-center" src="../../../_images/image113.png"/>
-<img alt="../../../_images/image122.png" class="align-center" src="../../../_images/image122.png"/>
+<img alt="../../../_images/image1112.png" class="align-center" src="../../../_images/image1112.png"/>
+<img alt="../../../_images/image129.png" class="align-center" src="../../../_images/image129.png"/>
 </section>
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.4.5.2. </span>初始化和调度<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>通用I/O引脚的初始化不在DIO模块中。
-驱动程序的范围内，应由端口驱动程序完成。DIO驱动应该在PORT驱动初始化后使用。
+驱动程序的初始化应由PORT驱动完成。DIO驱动应该在PORT驱动初始化后使用。
 DIO 模块没有需要调度的函数。</p>
 </section>
 <section id="id4">
@@ -648,19 +669,19 @@ DIO 模块没有需要调度的函数。</p>
 <p>如下序列图来自 AUTOSAR_SWS_DIODriver.pdf。</p>
 <section id="i-o-1">
 <h3 id="i-o-1"><span class="section-number">3.4.5.3.1. </span>读I/O通道-1<a class="headerlink" href="#i-o-1" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image36.png" class="align-center" src="../../../_images/image36.png"/>
+<img alt="../../../_images/image318.png" class="align-center" src="../../../_images/image318.png"/>
 </section>
 <section id="i-o-2">
 <h3 id="i-o-2"><span class="section-number">3.4.5.3.2. </span>读I/O通道-2<a class="headerlink" href="#i-o-2" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image42.png" class="align-center" src="../../../_images/image42.png"/>
+<img alt="../../../_images/image412.png" class="align-center" src="../../../_images/image412.png"/>
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">3.4.5.3.3. </span>写I/O通道-1<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image52.png" class="align-center" src="../../../_images/image52.png"/>
+<img alt="../../../_images/image512.png" class="align-center" src="../../../_images/image512.png"/>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.4.5.3.4. </span>写I/O通道-2<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image61.png" class="align-center" src="../../../_images/image61.png"/>
+<img alt="../../../_images/image66.png" class="align-center" src="../../../_images/image66.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -686,12 +707,12 @@ DIO 模块没有需要调度的函数。</p>
 </tr>
 <tr class="row-even"><td><p>DIO_START_SEC_CODE</p></td>
 <td><p>Code</p></td>
-<td><p>Start of memory Sectionfor Code.</p></td>
+<td><p>Start of memory Section for Code.</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>DIO_STOP_SEC_CODE</p></td>
 <td><p>Code</p></td>
-<td><p>End of memory Section forCode.</p></td>
+<td><p>End of memory Section for Code.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>DIO_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
@@ -706,12 +727,12 @@ DIO 模块没有需要调度的函数。</p>
 </tr>
 <tr class="row-even"><td><p>DIO_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
 <td><p>Constant</p></td>
-<td><p>Start of Memory Sectionfor Constant Data.</p></td>
+<td><p>Start of Memory Section for Constant Data.</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>DIO_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
 <td><p>Constant</p></td>
-<td><p>End of Memory Section forConstant Data.</p></td>
+<td><p>End of Memory Section for Constant Data.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>DIO_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
@@ -729,7 +750,7 @@ DIO 模块没有需要调度的函数。</p>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.4.5.5. </span>多核支持<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
-<p>DIO模块支持多核配置，可通过“DioEcucPartionRef”配置引脚可映射的Ecuc分区。当启用多核时：</p>
+<p>DIO模块支持多核配置，可通过“DioEcucPartitionRef”配置引脚可映射的Ecuc分区。当启用多核时：</p>
 <ul class="simple">
 <li><p>在模块内部，将使用API Dio_GetCoreID()返回的CoreId来返回运行核Id；</p></li>
 <li><p>若启用了DET错误上报，模块将检查当前资源是否在核上可用；</p></li>
@@ -739,10 +760,17 @@ DIO 模块没有需要调度的函数。</p>
 <li><p>打开宏DIO_SUPPORT_MULTICORE；</p></li>
 <li><p>在列表DioEcucPartitionRef中至少引用一个Ecuc分区；</p></li>
 </ul>
+<p>当DIO在多核下使用时，需要导入Os模块。
+Os模块下的OsApplication中添加OsApplication，如下图</p>
+<img alt="../../../_images/os11.png" class="align-center" src="../../../_images/os11.png"/>
+<p>并在OsApplication中增加需要部署的Application，如下图</p>
+<img alt="../../../_images/os21.png" class="align-center" src="../../../_images/os21.png"/>
+<p>在Application中配置EcucPartition 和 EcucCore的映射关系，如下图</p>
+<img alt="../../../_images/os31.png" class="align-center" src="../../../_images/os31.png"/>
 <p>如要配置Ecuc Partition，首先需要在Ecuc模块如下位置添加Partition。</p>
-<img alt="../../../_images/image201.png" class="align-center" src="../../../_images/image201.png"/>
-<p>然后在DIO模块里的DioEcucPartionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。</p>
-<img alt="../../../_images/image211.png" class="align-center" src="../../../_images/image211.png"/>
+<img alt="../../../_images/image203.png" class="align-center" src="../../../_images/image203.png"/>
+<p>然后在DIO模块里的DioEcucPartitionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。</p>
+<img alt="../../../_images/image219.png" class="align-center" src="../../../_images/image219.png"/>
 </section>
 <section id="dio">
 <span id="id8"></span><h2 id="dio"><span class="section-number">3.4.5.6. </span>其它<a class="headerlink" href="#dio" title="Link to this heading">¶</a></h2>

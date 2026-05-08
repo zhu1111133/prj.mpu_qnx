@@ -47,7 +47,7 @@
   
   
     <title>1.6. J6X OTA API Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.7. Boardinfo API Introduction" href="api_basic_boardinfo_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -390,7 +390,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -425,14 +425,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -535,63 +542,62 @@
 </section>
 <section id="interface-list">
 <h2 id="interface-list"><span class="section-number">1.6.2. </span>Interface List<a class="headerlink" href="#interface-list" title="Link to this heading">¶</a></h2>
-<table>
+<table id="id1">
+<caption><span class="caption-text">API Function Reference</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 40.0%"/>
+<col style="width: 60.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Interface Prototype</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
 <tbody>
-<tr class="row-odd"><td><p>Interface Prototype</p></td>
-<td><p>Description</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaInitLib(void);</span></code></p></td>
+<td><p>Initialize the dynamic library.</p></td>
 </tr>
-<tr class="row-even"><td><p>int32_t otaInitLib(void);</p></td>
-<td><p>Initialize the dynamic library</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaDeinitLib(void);</span></code></p></td>
+<td><p>Deinitialize the dynamic library.</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaDeinitLib(void);</p></td>
-<td><p>Deinitialize the dynamic library</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetLibVersion(char</span> <span class="pre">*version,</span> <span class="pre">int32_t</span> <span class="pre">len);</span></code></p></td>
+<td><p>Get the version of the dynamic library.</p></td>
 </tr>
-<tr class="row-even"><td><p>int32_t otaGetLibVersion(char *version, int32_t len);</p></td>
-<td><p>Gets the dynamic library version</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaRequestStart(const</span> <span class="pre">char</span> <span class="pre">*image_name,</span> <span class="pre">enum</span> <span class="pre">ota_update_owner</span> <span class="pre">owner);</span></code></p></td>
+<td><p>Start the firmware update thread.</p></td>
 </tr>
-<tr class="row-odd"><td><dl class="simple">
-<dt>int32_t otaRequestStart(const char *image_name,</dt><dd><p>enum ota_update_owner owner);</p>
-</dd>
-</dl>
-</td>
-<td><p>Starts the upgrade thread</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetResult(void);</span></code></p></td>
+<td><p>Get the current update status and result.</p></td>
 </tr>
-<tr class="row-even"><td><p>int32_t otaGetResult(void);</p></td>
-<td><p>Gets upgrade status and result</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetProgress(void);</span></code></p></td>
+<td><p>Get the current update progress.</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaGetProgress(void);</p></td>
-<td><p>Gets upgrade progress</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetUpdatingImageName(char</span> <span class="pre">*image_name,</span> <span class="pre">int32_t</span> <span class="pre">len);</span></code></p></td>
+<td><p>Get the name of the image being updated.</p></td>
 </tr>
-<tr class="row-even"><td><dl class="simple">
-<dt>int32_t otaGetUpdatingImageName(char *image_name ,</dt><dd><p>int32_t len);</p>
-</dd>
-</dl>
-</td>
-<td><p>Gets the package currently being upgraded</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetSysVersion(char</span> <span class="pre">*version,</span> <span class="pre">int32_t</span> <span class="pre">len);</span></code></p></td>
+<td><p>Get the current system version.</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaGetSysVersion(char *version, int32_t len);</p></td>
-<td><p>Gets the current system version</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetPartition(uint8_t</span> <span class="pre">*partition);</span></code></p></td>
+<td><p>Get the currently active AB partition.</p></td>
 </tr>
-<tr class="row-even"><td><p>int32_t otaGetPartition(uint8_t *partition);</p></td>
-<td><p>Gets the currently booted A/B partition</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaSetPartition(uint8_t</span> <span class="pre">partition);</span></code></p></td>
+<td><p>Set the AB partition to boot into on next startup.</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaSetPartition(uint8_t partition);</p></td>
-<td><p>Sets the A/B partition for the next boot</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetOwnerFlag(enum</span> <span class="pre">ota_update_owner</span> <span class="pre">*owner);</span></code></p></td>
+<td><p>Get the OTA update owner. (After reboot, ensure all OTA APIs succeeded before reboot.)</p></td>
 </tr>
-<tr class="row-even"><td><p>int32_t otaGetOwnerFlag(enum ota_update_owner *owner);</p></td>
-<td><p>Gets OTA owner (after reboot)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaMarkOTASuccessful();</span></code></p></td>
+<td><p>Mark the OTA update as successful. (After reboot, ensure all OTA APIs succeeded before reboot.)</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaMarkOTASuccessful();</p></td>
-<td><p>Marks OTA upgrade as successful (after reboot)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaCheckUpdate();</span></code></p></td>
+<td><p>Check whether the update was successful. (After reboot, ensure all OTA APIs succeeded before reboot.)</p></td>
 </tr>
-<tr class="row-even"><td><p>int32_t otaCheckUpdate();</p></td>
-<td><p>Checks if the upgrade succeeded (after reboot)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaPartitionSync(void);</span></code></p></td>
+<td><p>Synchronize AB partitions and backup partition.</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaPartitionSync(void);</p></td>
-<td><p>Synchronizes A/B and backup partitions</p></td>
-</tr>
-<tr class="row-even"><td><p>void otaClearFlags(void);</p></td>
-<td><p>Ends the upgrade and clears OTA flags</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">otaClearFlags(void);</span></code></p></td>
+<td><p>End the update process and clear OTA flags.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1246,7 +1252,7 @@ Any other package name ending with”.img”</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

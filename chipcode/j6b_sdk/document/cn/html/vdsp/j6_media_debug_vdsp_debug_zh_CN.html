@@ -47,7 +47,7 @@
   
   
     <title>3. 调试指南</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="4. FAQ" href="j6_media_debug_vdsp_faq_zh_CN.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -379,6 +379,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -425,17 +439,13 @@
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.1. </span>日志查看<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>VDSP FW的日志默认不输出到串口中，用户可以通过命令行配置启动参数选择是否输出日志到串口。配置命令：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># enabled vdsp fw log to uart</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># enabled VDSP fw log to uart</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"uartlog.state=1"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/hobot_remoteproc/parameters/bootargs
-<span class="c1"># disabled vdsp fw log to uart</span>
+<span class="c1"># disabled VDSP fw log to uart</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"uartlog.state=0"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/hobot_remoteproc/parameters/bootargs
 </pre></div>
 </div>
-<p>需要注意的是VDSP FW与其他模块共用一个串口，如BL31、optee，若VDSP FW输出日志太多，可能会阻塞这些模块的日志输出，引起watchdog。
-另外VDSP FW日志和kernel日志都输出到串口中，存在相互干扰的问题，用户可通过降低kernel日志等级来防止日志干扰：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>&gt;<span class="w"> </span>/proc/sys/kernel/printk
-</pre></div>
-</div>
+<p>需要注意的是VDSP FW与其他模块共用一个串口，如BL31、OP-TEE，若VDSP FW输出日志太多，可能会阻塞这些模块的日志输出，引起watchdog。</p>
 <p>当没有串口可用的情况下，用户可通过ssh登录板子，后台默认会启动hrut_remoteproc_log服务：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#hrut_remoteproc_log --help 可以查看参数含义和使用说明</span>
 <span class="c1">#J6X VDSP0 默认开机执行的启动命令，日志保存路径：/log/dsp0/message</span>
@@ -454,7 +464,7 @@ hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/sys/class/
 <h2 id="id3"><span class="section-number">3.2. </span>线程状态查看<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>通过以下命令可在串口中查看VDSP侧的线程状态。需要注意的是以下数据的统计和输出可能会影响VDSP的性能。</p>
 <p>使用方法：首先需要代码中使能#define THREAD_STACK_CHECK
-(1)，其次需要在新启动的线程前使能栈跟踪，如下所示：</p>
+(1)，其次需要启动的线程前使能栈跟踪，如下所示：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">(</span>void<span class="o">)</span>hb_enable_stack_track<span class="o">(</span>dev_thread_stack,<span class="w"> </span>sizeof<span class="o">(</span>dev_thread_stack<span class="o">)</span>/sizeof<span class="o">(</span>dev_thread_stack<span class="o">[</span><span class="m">0</span><span class="o">]))</span><span class="p">;</span>
 <span class="c1">#J6X VDSP0：</span>
 <span class="nb">echo</span><span class="w"> </span>on<span class="w"> </span>&gt;<span class="w"> </span>/sys/devices/virtual/misc/vdsp0/vdsp_ctrl/dspthread
@@ -494,7 +504,7 @@ hb_enable_coredump<span class="o">()</span><span class="p">;</span>
 /*<span class="w">  </span>Reserved<span class="w"> </span><span class="m">9</span>-15<span class="w">  </span>*/
 </pre></div>
 </div>
-<p>不应在 V130 上为异常原因 4（调试异常）/5（SYSCALL 异常）/8（协处理器异常）注册异常处理程序，为系统预留使用。
+<p>不应在 V130(Vision_130) 上为异常原因 4（调试异常）/5（SYSCALL 异常）/8（协处理器异常）注册异常处理程序，为系统预留使用。
 需要注意的是：9-15 为预留类型，也需要略过不注册。</p>
 <p>离线调试方法如下：
 VDSP发生coredump时，Acore会把VDSP所有可能使用的memory空间(dram0/dram1/reserved
@@ -504,7 +514,7 @@ ddr)全部写入指定的文件系统中，路径如下：（V130 没有iram， 
 </pre></div>
 </div>
 <p>新建restore.script.sh脚本，将memory
-dump文件的路径根据实际项目的存放路径设置，把获得到的CPU寄存器复制到该脚本对应处，如下所示：</p>
+dump文件的路径根据实际项目的存放路径设置，把得到的CPU寄存器复制到该脚本对应处，如下所示：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>import<span class="w"> </span>thread_aware_rtos
 python<span class="w"> </span>thread_aware_rtos.k.rtos_support.dump_analysis_mode<span class="w"> </span><span class="o">=</span><span class="w"> </span>True
 b<span class="w"> </span>main
@@ -554,7 +564,7 @@ restore<span class="w"> </span>vdsp0_dram1_1970-01-07-00-31-06.hex<span class="w
 python<span class="w"> </span>thread_aware_rtos.k.rtos_support.XOS_initialized<span class="w"> </span><span class="o">=</span><span class="w"> </span>True
 </pre></div>
 </div>
-<p>打开xt-gdb命令行(xplorer或者命令行模式均可)，按照顺序执行如下操作：</p>
+<p>打开xt-gdb命令行(xplorer或者命令行模式均可)，如果执行环境缺少依赖，根据报错信息安装依赖。准备完成后，按照顺序执行如下操作：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>xt-gdb<span class="w"> </span>vdsp0<span class="w"> </span><span class="o">(</span>可执行文件的目标文件<span class="o">)</span>
 <span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="nb">source</span><span class="w"> </span>restore.script.sh
 ctrl+c<span class="w"> </span>//取消运行
@@ -567,7 +577,7 @@ ctrl+c<span class="w"> </span>//取消运行
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>bt
 <span class="c1">#0  _RMCDump () at /vdsp/bsp_project/coredump/RegDump.S:90</span>
 <span class="c1">#1  0xf0050192 in Exc_Dump_Regs () at bsp_project/coredump/Exc_Dump_Regs.c:110</span>
-<span class="c1">#2  0xf00502a8 in dafault_exchandler (frame=0xf3fddf10) at bsp_project/coredump/coredump.c:125</span>
+<span class="c1">#2  0xf00502a8 in default_exchandler (frame=0xf3fddf10) at bsp_project/coredump/coredump.c:125</span>
 <span class="c1">#3  0x0808100f in _GeneralException (cause=..., exccause=...) at ./xos_vectors_xea3_v2.S</span>
 <span class="c1">#4  0xf00504b8 in hb_platform_init () at bsp_project/driver/devcontrol/devcontrol.c:152</span>
 <span class="c1">#5  0xf0030306 in main (argc=1, argv=0xf0073704) at main.c:68</span>
@@ -593,7 +603,7 @@ ctrl+c<span class="w"> </span>//取消运行
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.6. </span>算子开发<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>算子开发相关参考: <a class="reference external" href="http://j6.doc.oe.hobot.cc/guide/ucp/plugin/dsp_develop/dsp_intro.html">http://j6.doc.oe.hobot.cc/guide/ucp/plugin/dsp_develop/dsp_intro.html</a>，</p>
-<p>或者参考： <a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_vdsp_sample.html"><span class="doc">vdsp sample</span></a>。</p>
+<p>或者参考： <a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_vdsp_sample.html"><span class="doc">VDSP sample</span></a>。</p>
 </section>
 <section id="cadence">
 <h2 id="cadence"><span class="section-number">3.7. </span>Cadence文档路径位置<a class="headerlink" href="#cadence" title="Link to this heading">¶</a></h2>

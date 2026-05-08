@@ -42,6 +42,19 @@ System
    system/diag_app/doc/index.rst
    system/qnx_bsp/doc/index.rst
    system/aracom_gw/doc/index.rst
+   system/diag_app/ppj_fvg4_app/stm/doc/index.rst
+
+
+Software Test Case Documentation
+--------------------------------
+
+.. toctree::
+   :numbered:
+   :maxdepth: 2
+   :caption: Software Test Case Documentation
+
+   system/diag_app/ppj_fvg4_app/stm/test/test_cases/index.rst
+
 
 .. toctree::
    :numbered:

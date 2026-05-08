@@ -47,7 +47,7 @@
   
   
     <title>3.3.2. 概览</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.3.3. 配置文档" href="mcu_mcallcdd_crypto_2_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -497,6 +497,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -549,6 +556,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -597,11 +618,12 @@
 <ul class="simple">
 <li><p>该软件目前是根据基本场景设计的，可扩展，但不能完全覆盖所有产品需求。</p></li>
 <li><p>符合AUTOSAR4.4.0规范。</p></li>
-<li><p>用户传入crypto接口的地址需要保证是MCU SRAM（0x3FE00000~0x3FFFFFFF）和MCU DRAM（0x40000000~0x7FFFFFFF）中非cache属性、非栈空间的地址，否则可能发生错误。</p></li>
-<li><p>aes/sm4/gcm/ccm: 输入输出地址按4字节对齐，gcm/ccm的aad输入地址按4字节对齐。</p></li>
-<li><p>hash/hmac/cmac/gmac: 输入地址按4字节对齐。</p></li>
+<li><p>用户传入Crypto接口的地址需要保证是MCU SRAM（0x3FE00000~0x3FFFFFFF）或MCU DRAM（0x40000000~0x7FFFFFFF）中非cache属性、非栈空间的地址，否则可能发生错误。</p></li>
+<li><p>AES/SM4/GCM/CCM: 输入输出地址按4字节对齐，GCM/CCM的AAD输入地址按4字节对齐。</p></li>
+<li><p>HASH/HMAC/CMAC/GMAC: 输入地址按4字节对齐。</p></li>
+<li><p>RSA-OAEP加解密: 标签(Label)的存储地址按4字节对齐。</p></li>
 <li><p>Crypto模块内结构体需要按默认pack方式进行编译。</p></li>
-<li><p>不允许多个task同时使用同一个JobId的Job进行Crypto运算。</p></li>
+<li><p>不允许多个Task同时使用同一个Job ID的Job进行Crypto运算。</p></li>
 <li><p>生成RSA密钥耗时可能会达到秒级，请合理安排任务调度。</p></li>
 <li><p>由于篇幅原因，其他限制见 <a class="reference internal" href="mcu_mcallcdd_crypto_4_integration.html"><span class="doc">集成指导</span></a> 的 <a class="reference internal" href="mcu_mcallcdd_crypto_4_integration.html#section-constraints"><span class="std std-ref">算法输入输出限制</span></a> 章节。</p></li>
 <li><p>驱动实现Crypto_CertificateVerify, Crypto_CertificateParse, Crypto_RandomSeed的接口只会返回E_NOT_OK，不支持实际功能。</p></li>
@@ -679,7 +701,7 @@
 <h2 id="id7"><span class="section-number">3.3.2.4. </span>描述<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <p>Crypto子系统包含的模块是标准AUTOSAR的MCAL类型。</p>
 <p>Crypto子系统的总体架构如下图所示:</p>
-<img alt="../../../_images/overview7.png" class="align-center" src="../../../_images/overview7.png"/>
+<img alt="../../../_images/overview8.png" class="align-center" src="../../../_images/overview8.png"/>
 </section>
 </section>
 

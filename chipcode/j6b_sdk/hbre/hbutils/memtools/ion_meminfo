@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 calc_human_readable()
 {
@@ -7,11 +7,11 @@ calc_human_readable()
 	s1M=`expr 1024 \* 1024`
 	s1G=`expr 1024 \* 1024 \* 1024`
 
-	if [ ${size} -ge ${s1G} ]; then
+	if [[ ${size} -ge ${s1G} ]]; then
 		size_h=$(echo "${size} ${s1G}" | awk '{printf ($1/$2>=10 ? "%.1fG" : "%.2fG"), $1/$2}')
-	elif [ ${size} -ge ${s1M} ]; then
+	elif [[ ${size} -ge ${s1M} ]]; then
 		size_h=$(echo "${size} ${s1M}" | awk '{printf ($1/$2>=10 ? "%.1fM" : "%.2fM"), $1/$2}')
-	elif [ ${size} -ge ${s1K} ]; then
+	elif [[ ${size} -ge ${s1K} ]]; then
 		size_h=$(echo "${size} ${s1K}" | awk '{printf ($1/$2>=10 ? "%.1fK" : "%.2fK"), $1/$2}')
 	else
 		size_h=$size
@@ -62,6 +62,8 @@ total_idu=0
 total_bpu=0
 total_other=0
 total=0
+
+setopt KSH_ARRAYS
 for ((i=0; i<${#process_names[@]}; i++)); do
 	process_info=$(echo "$allinfo" | grep ${process_names[$i]})
 

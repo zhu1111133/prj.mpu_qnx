@@ -133,19 +133,45 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseCheck::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseCheck::StsId, String> stsMapStr =
-        {
-            {CampaignPhaseCheck::StsId::kIdle, "kIdle"},
-            {CampaignPhaseCheck::StsId::kSecurityCheck, "kSecurityCheck"},
-            {CampaignPhaseCheck::StsId::kChecking, "kChecking"},
-            {CampaignPhaseCheck::StsId::kModeChange, "kModeChange"},
-            {CampaignPhaseCheck::StsId::kModeRestore, "kModeRestore"},
-            {CampaignPhaseCheck::StsId::kDone, "kDone"},
-            {CampaignPhaseCheck::StsId::kCancelling, "kCancelling"},
-            {CampaignPhaseCheck::StsId::kReverting, "kReverting"},
-        };
-
-    out << "StsId::" << stsMapStr[stsId];
+    out << "StsId::";
+    switch (stsId) {
+    case CampaignPhaseCheck::StsId::kIdle: {
+        out << "kIdle";
+        break;
+    }
+    case CampaignPhaseCheck::StsId::kSecurityCheck: {
+        out << "kSecurityCheck";
+        break;
+    }
+    case CampaignPhaseCheck::StsId::kChecking: {
+        out << "kChecking";
+        break;
+    }
+    case CampaignPhaseCheck::StsId::kModeChange: {
+        out << "kModeChange";
+        break;
+    }
+    case CampaignPhaseCheck::StsId::kModeRestore: {
+        out << "kModeRestore";
+        break;
+    }
+    case CampaignPhaseCheck::StsId::kDone: {
+        out << "kDone";
+        break;
+    }
+    case CampaignPhaseCheck::StsId::kCancelling: {
+        out << "kCancelling";
+        break;
+    }
+    case CampaignPhaseCheck::StsId::kReverting: {
+        out << "kReverting";
+        break;
+    }
+    default: {
+        out << "Unknown";
+        break;
+    }
+    }
     return out;
 }
 

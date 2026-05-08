@@ -57,12 +57,12 @@ Scheme)采用的标准为ANSIX9.63，支持的曲线类型包括NIST-P-256、NIS
 
 .. code:: c
 
-   #define TA_ALGO_AES_GMAC                0x100
-   #define TA_ALGO_SM4_GMAC                0x101
+   #define TA_ALGO_AES_GMAC                0x100U
+   #define TA_ALGO_SM4_GMAC                0x101U
 
-   #define TA_ALGO_ECIES_P256              0x100
-   #define TA_ALGO_ECIES_P384              0x101
-   #define TA_ALGO_ECIES_P521              0x102
+   #define TA_ALGO_ECIES_P256              0x100U
+   #define TA_ALGO_ECIES_P384              0x101U
+   #define TA_ALGO_ECIES_P521              0x102U
 
    struct hb_crypto_st {
       TEEC_Context ctx;              /**< represents a connection between CA and TEE */
@@ -151,7 +151,7 @@ TEEC_SUCCESS：成功
 
 【功能描述】
 
-生成gmac接口，支持aes和sm4算法。
+gmac生成接口，支持aes和sm4算法。
 
 【示例代码】
 
@@ -559,8 +559,8 @@ SecureStorage API
       2 从RPMB读出后，注入二级kek密文encryptedAesKey及二级kek明文签名aesKeySign进入tee :key_st_type= 0xa = 0b1010，需要使用security_pri_key(rsa2048私钥)解密，使用客户公钥验证明文签名.
       3 从RPMB读出后，注入CMAC_AES_Key:key_st_type=0xc=0b1100，需要tee使用二级 KEK解密，使用客户公钥验证明文签名.
       4 从RPMB读出后，注入IOT密钥：key_st_type=0xc=0b1100，需要tee使用二级 KEK解密，使用客户公钥验证明文签名.
-      5 从RPMB读出后，注入TEE新生密钥Encrypt_AES_Key：key_st_type==0x1=0b0001，需要tee使用J6X KEK解密
-      6 从RPMB读出后，注入TEE新生密钥Reset_AES_Key：key_st_type==0x1=0b0001,需要tee使用J6X KEK解密
+      5 从RPMB读出后，注入TEE新生密钥Encrypt_AES_Key：key_st_type=0x1=0b0001，需要tee使用J6X KEK解密
+      6 从RPMB读出后，注入TEE新生密钥Reset_AES_Key：key_st_type=0x1=0b0001,需要tee使用J6X KEK解密
       */
       uint32_t	key_st_type;	/**< key store type, need to decrypt by which key
                   * range:[0,31]; default:0
@@ -682,9 +682,6 @@ ringid);
 使用J6 keymaster创建一个给定key type的密钥，并返回该密钥的key
 id。
 
-若option为new类型，则在给定keyring上，创建一个给定key
-type类型的密钥，且密钥名为description指定的内容。
-
 【参数描述】
 
 - [IN] const char \*type：密钥类型，当前只支持固定值secure-key
@@ -702,6 +699,9 @@ new [keylen] keytype=[type]
 示例：new 1024 keytype= A1000030
 
 1024指定key长度，keytype指定密钥的类型，密钥类型定义参考 :ref:`密钥类型 <secure_storage密钥类型>`
+
+若option为new类型，则在给定keyring上，创建一个给定key
+type类型的密钥，且密钥名为description指定的内容
 
 - [IN] size_t plen：创建密钥时为输入的option长度
 
@@ -763,7 +763,7 @@ key中。调用者需要具有该key的read权限或search权限。
 
 - [IN] key_serial_t id：key id
 
-- [OUT] char \*buffer：用于返回读取的key内容，该内容可通过hb_st_key_import或hb_st_key_update接口导入到同一块芯片的secure key
+- [OUT] char \*buffer：用于返回读取的key密钥的payload内容，该内容可通过hb_st_key_import或hb_st_key_update接口导入到同一块芯片的secure key
 
 - [IN] size_t buflen：buffer的长度，应当是buffer到\\0的长度
 
@@ -825,7 +825,7 @@ key密钥的公钥payload，导出的payload格式为pem格式。
 
 - [IN] key_serial_t id：key id
 
-- [OUT] char \*buffer：用于返回读取的key内容
+- [OUT] char \*buffer：用于返回读取的key密钥的payload内容
 
 - [IN] size_t buflen：buffer的长度
 
@@ -877,7 +877,7 @@ int64_t hb_st_key_update(key_serial_t id, const void \*payload, size_t plen);
 
 【功能描述】
 
-这个函数用于更新TEE中secure key密钥的信息，密钥需要使用skey_read导出的密文密钥
+这个函数用于更新TEE中secure key密钥的信息，密钥需要使用hb_st_skey_read导出的密文密钥。
 
 注意：调用者需要具有该key的write权限。
 
@@ -885,7 +885,7 @@ int64_t hb_st_key_update(key_serial_t id, const void \*payload, size_t plen);
 
 - [IN] key_serial_t id：key id
 
-- [OUT] const void \*payload：hb_st_key_update接口的option
+- [IN] const void \*payload：hb_st_key_update接口的option
 
 ..
 
@@ -922,7 +922,7 @@ keydata为通过hb_st_skey_read读出的密文密钥的16进制形式表达
    int64_t ret;
    int64_t key_ser1, key_ser2;
    uint8_t read_buf[4096], read_buf2[4096];
-   size_t buflen = 4096, buflen2 = 4096;
+   size_t buflen = 4096;
    char *pload = "new 4096 keytype=0xA1000030";
    int pload_len = strlen(pload);
    char update_pload[8192] = "";
@@ -961,13 +961,13 @@ int64_t hb_st_key_spec_read(key_serial_t id, char \*buffer, size_t buflen, unsig
 这个函数用于读取TEE中secure
 key密钥，读出的密钥内容是被客户定制密钥加密过的。
 
-注意：调用者需要具有该key的read权限和search权限，且该密钥必须为对称密钥。客户密钥是客户提前写入在OPTEE的TA中的。
+注意：调用者需要具有该key的read权限和search权限，且该密钥必须为对称密钥。客户密钥是客户提前写入在OP-TEE的TA中的。
 
 【参数描述】
 
 - [IN] key_serial_t id：key id
 
-- [OUT] char \*buffer：用于返回读取的key内容
+- [OUT] char \*buffer：用于返回读取的TEE中secure key密钥
 
 - [IN] size_t buflen：buffer的长度
 
@@ -977,7 +977,7 @@ key密钥，读出的密钥内容是被客户定制密钥加密过的。
 
 【返回值】
 
-- 成功：返回放入缓冲区的数据长度。如果buffer为NULL，则将返回所需缓冲区的大小。
+- 成功：返回放入缓冲区的数据长度。如果buffer为NULL，则将返回所需缓冲区的大小
 
 - 失败：返回错误码，参考 :ref:`SecureStorage error code <secure_error_code>`
 
@@ -1013,7 +1013,7 @@ int64_t hb_st_key_invalidate(key_serial_t id);
 
 【功能描述】
 
-撤销一个TEE的key
+撤销一个TEE的key。
 
 【参数描述】
 
@@ -1040,7 +1040,7 @@ int64_t hb_st_key_invalidate(key_serial_t id);
 .. code:: c
 
    long ret;
-   int64_t id;
+   key_serial_t id;
    ret = hb_st_key_invalidate(id);
 
 
@@ -1053,15 +1053,13 @@ int64_t hb_st_key_clear_all(void);
 
 【功能描述】
 
-这个函数用于清除所有OPTEE中管理的密钥。
-
-【参数描述】
+这个函数用于清除所有OP-TEE中管理的密钥。
 
 ..
 
 【返回值】
 
-- 成功：返回HBST_OK。
+- 成功：返回HBST_OK
 
 - 失败：返回错误码，参考 :ref:`SecureStorage error code <secure_error_code>`
 
@@ -1078,7 +1076,7 @@ int64_t hb_st_key_clear_all(void);
 .. code:: c
 
    long ret = hb_st_key_clear_all();
-   if (ret <= 0) {
+   if (ret < 0) {
       printf("hb_st_key_clear_all key fail\n");
    }
    return ret;
@@ -1106,7 +1104,7 @@ key密钥的信息。
 
 【返回值】
 
-- 成功：返回HBST_OK。
+- 成功：返回HBST_OK
 
 - 失败：返回错误码，参考 :ref:`SecureStorage error code <secure_error_code>`
 
@@ -1225,7 +1223,7 @@ int64_t hb_st_key_info_read (const char \*key_name, hb_key_meta_data
 
 - [IN] char \*key_name：密钥保存名称
 
-- [OUT] key_data：key的数据信息，hb_key_meta_data
+- [INOUT] key_data：key的数据信息，hb_key_meta_data。key_data中的store_mode作为输入决定从哪个存储介质查询数据
 
 ..
 
@@ -1252,7 +1250,7 @@ int64_t hb_st_key_info_read (const char \*key_name, hb_key_meta_data
    int64_t ret;
    ret = hb_st_key_info_read("/storage/secure/servicepubsig", &meta_data);
    if (ret != HBST_OK) {
-      free(key_meta_data);
+      free(meta_data);
       return -1;
    }
 
@@ -1267,7 +1265,7 @@ int64_t hb_st_data_delete(const char \*data_name, hb_key_meta_data
 
 【功能描述】
 
-用户服务程序把data_name指定的文件删除。
+用户服务程序把入参指定的密钥数据删除。
 
 【参数描述】
 
@@ -1311,7 +1309,7 @@ int64_t hb_st_key_delete(const char \*key_name, hb_key_meta_data
 
 【功能描述】
 
-用户服务程序把key_name指定的文件删除。
+用户服务程序把入参指定的密钥删除。
 
 【参数描述】
 
@@ -1340,7 +1338,7 @@ int64_t hb_st_key_delete(const char \*key_name, hb_key_meta_data
 .. code:: c
 
    long ret = 0;
-   uint8_t data_name[] = "/storage/secure/servicepubsig";
+   const char data_name[] = "/storage/secure/servicepubsig";
    hb_key_meta_data meta_data;
    ret = hb_st_key_delete(data_name, &meta_data);
 
@@ -1385,7 +1383,10 @@ int64_t hb_st_key_import(const char \*key_name, hb_key_meta_data \*key_data);
 
    int64_t key_ser;
    hb_key_meta_data *key_meta_data;
-   int keydata_len = serpublen;
+   size_t keylen = 0;
+   size_t siglen = 0;
+   char custom_sig_data[4096] = {0};
+   hb_st_key_type_test key_type_test = 0;
    key_meta_data = malloc(sizeof(hb_key_meta_data) + keylen + siglen);
    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + siglen);
 
@@ -1494,7 +1495,7 @@ int64_t hb_st_key_init(const char \*main_prefix, const char \*backup_prefix);
    int64_t ret;
    ret = hb_st_key_init(NULL,NULL);
    if (ret < 0) {
-      ALOGE("hb_st_key_init failed\n");
+      printf("hb_st_key_init failed\n");
       return -1;
    }
 
@@ -1508,11 +1509,7 @@ int64_t hb_st_key_deinit(void);
 
 【功能描述】
 
-反初始化
-
-【参数描述】
-
-- 无
+反初始化。
 
 ..
 
@@ -1537,7 +1534,7 @@ int64_t hb_st_key_deinit(void);
    int64_t ret;
    ret = hb_st_key_deinit();
    if (ret < 0) {
-         ALOGE("hb_st_key_deinit failed\n");
+         printf("hb_st_key_deinit failed\n");
          return -1;
    }
 
@@ -1551,7 +1548,7 @@ int64_t hb_st_key_search(key_serial_t ringid, const char \*type, const char \*de
 
 【功能描述】
 
-搜索指定密钥
+搜索指定密钥。
 
 【参数描述】
 
@@ -1600,7 +1597,7 @@ int64_t hb_st_file_store(const char \*data_name, hb_key_meta_data \*file_data, u
 
 【功能描述】
 
-对于敏感数据进行存储，可以将证书文件作为敏感数据进行储存
+对于敏感数据进行存储，可以将证书文件作为敏感数据进行储存。
 
 【参数描述】
 
@@ -1608,7 +1605,7 @@ int64_t hb_st_file_store(const char \*data_name, hb_key_meta_data \*file_data, u
 
 - [IN] hb_key_meta_data \*file_data：文件信息描述
 
-- [OUT] unsigned char \*\*outbuf：只进行加密时输出的数据
+- [OUT] unsigned char \*\*outbuf：解密后的输出数据，附带hb_key_meta_data的头
 
 ..
 
@@ -1653,7 +1650,7 @@ int64_t hb_st_file_load(const char \*data_name, hb_key_meta_data \*file_data, un
 
 【功能描述】
 
-对于储存的敏感数据进行读取，读取出的outbuf为一个指向hb_key_meta_data \*的指针，敏感数据明文长度在outbuf的keydata_len当中，敏感数据明文在outbufpayload当中
+对于储存的敏感数据进行读取，读取出的outbuf为一个指向hb_key_meta_data \*的指针，敏感数据明文长度在outbuf的keydata_len当中，敏感数据明文在outbuf->payload当中。
 
 【参数描述】
 
@@ -1661,7 +1658,7 @@ int64_t hb_st_file_load(const char \*data_name, hb_key_meta_data \*file_data, un
 
 - [IN] hb_key_meta_data \*file_data：文件信息描述
 
-- [OUT] unsigned char \*\*outbuf：解密输出的数据
+- [OUT] unsigned char \*\*outbuf：解密后的输出数据，附带hb_key_meta_data的头
 
 ..
 
@@ -1698,6 +1695,41 @@ int64_t hb_st_file_load(const char \*data_name, hb_key_meta_data \*file_data, un
    ret = hb_st_file_load("/storage/secure/test", key_meta_data, &decrypt_data);
    EXPECT_EQ(0, ret);
 
+hb_st_get_keyid_by_usage
++++++++++++++++++++++++++++++++++++
+
+【函数声明】
+
+int64_t hb_st_get_keyid_by_usage(uint32_t key_flag, uint32_t key_usage)
+
+【功能描述】
+
+获取同时满足key_flag与key_usage要求的keyid。
+
+【参数描述】
+
+- [IN] uint32_t key_flag：查询的密钥具有的flag，密钥的flag需要至少有一个bit满足key_flag的要求
+
+key_flag支持的标志，参考 :ref:`密钥权限标志位 <keyflag>`
+
+- [IN] uint32_t key_usage：密钥的usage，密钥的usage与key_usage相同时满足key_usage
+
+key_usage支持的用途，参考 :ref:`使用场景 <keyusage>`
+
+【返回值】
+
+- 成功：返回keyid
+
+- 失败：返回-1，代表没有查询到符合要求的密钥
+
+【示例代码】
+
+.. code:: c
+
+   key_serial_t keyid;
+   keyid = hb_st_get_keyid_by_usage(0x1, 0x11);
+   EXPECT_GE(keyid, 0);
+
 
 SecureStorage Persist API
 -------------------------
@@ -1720,7 +1752,7 @@ SecureStorage Persist API
    #define HB_PERSIST_ERROR_NOACCESS            (-20002)   /**< persist no access error */
 
    #define HB_PERSIST_ERROR_MALLOC              (-20003)   /**< persist malloc error */
-   #define HB_PERSIST_ERROR_SOCKET              (-20004)   /**< persist socket errop */
+   #define HB_PERSIST_ERROR_SOCKET              (-20004)   /**< persist socket error */
    #define HB_PERSIST_ERROR_CONNECT             (-20005)   /**< persist connect error */
    #define HB_PERSIST_ERROR_BIND                (-20006)   /**< persist bind error */
    #define HB_PERSIST_ERROR_LISTEN              (-20007)   /**< persist listen error */
@@ -1750,8 +1782,6 @@ int32_t hb_persist_register(void);
 【功能描述】
 
 向安全存储服务注册。
-
-【参数描述】
 
 ..
 
@@ -1878,7 +1908,7 @@ int64_t hb_persist_decrypt_data(int32_t fd, hb_persist_meta_data \*persistdata);
 
 - [IN] fd：与安全存储服务建立起来的连接
 
-- [INOUT] persistdata：需要解密的文件信息，以及解密结果。
+- [INOUT] persistdata：需要解密的文件信息，以及解密结果
 
 ..
 
@@ -1922,7 +1952,7 @@ int64_t hb_persist_delete_data(int32_t fd, const char \*file_name);
 
 - [IN] fd：与安全存储服务建立起来的连接
 
-- [INOUT] file_name：需要删除的文件名称。
+- [IN] file_name：需要删除的文件名称
 
 ..
 
@@ -1964,11 +1994,11 @@ int64_t hb_persist_delete_data_full(int32_t fd, const char \*file_name, hb_persi
 
 【参数描述】
 
-- [IN] fd：与安全存储服务建立起来的连接。
+- [IN] fd：与安全存储服务建立起来的连接
 
-- [INOUT] file_name：需要删除的文件名称。
+- [IN] file_name：需要删除的文件名称
 
-- [IN] persistdata：需要删除的文件信息。
+- [IN] persistdata：需要删除的文件信息
 
 ..
 

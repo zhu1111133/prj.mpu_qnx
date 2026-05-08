@@ -47,7 +47,7 @@
   
   
     <title>19. Power Management</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,11 +61,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="19.1. J6X Power States" href="j6_sysdev_powerstate_qnx_en.html" />
-    <link rel="prev" title="18.1. J6X Acore Board Id Modification and Adaptation" href="../board_id/j6b_sysdev_boardid_acore_update_qnx_en.html" />
+    <link rel="prev" title="18.2. J6X Acore Board ID Modification and Adaptation" href="../board_id/j6b_sysdev_boardid_acore_update_qnx_en.html" />
   
    
 
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -246,7 +246,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -358,14 +358,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_powerctl_qnx_en.html#j6x-shutdown-reboot-sleep-flow-control" class="md-nav__link">19.3. J6X Shutdown/Reboot/Sleep Flow Control</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_sysdev_pmic_en.html" class="md-nav__link">19.4. J6X PMIC Adaptation</a>
+      <a href="j6_sysdev_pmic_en.html" class="md-nav__link">19.3. J6X PMIC Adaptation</a>
       
     
     </li></ul>
@@ -374,7 +367,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -418,7 +411,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -453,14 +446,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -496,52 +496,53 @@
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_powerstate_qnx_en.html#j6x-power-state-list">19.1.2. J6X Power State List</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_powerstate_qnx_en.html#j6x-power-state-transition-table">19.1.3. J6X Power State Transition Table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_powerstate_qnx_en.html#j6x-power-state-transition-description">19.1.4. J6X Power State Transition Description</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerstate_qnx_en.html#c1-off-mcu-only">19.1.4.1. C1(Off-&gt;MCU only)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerstate_qnx_en.html#c2-mcu-only-off">19.1.4.2. C2(MCU only-&gt;Off)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerstate_qnx_en.html#c4-mcu-only-working">19.1.4.3. C4(MCU only-&gt;Working)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerstate_qnx_en.html#c9-working-mcu-only">19.1.4.4. C9(Working-&gt;MCU only)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerstate_qnx_en.html#c1-off-mcu-only">19.1.4.1. C1 (Off-&gt;MCU only)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerstate_qnx_en.html#c2-mcu-only-off">19.1.4.2. C2 (MCU only-&gt;Off)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerstate_qnx_en.html#c4-mcu-only-working">19.1.4.3. C4 (MCU only-&gt;Working)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerstate_qnx_en.html#c9-working-mcu-only">19.1.4.4. C9 (Working-&gt;MCU only)</a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html">19.2. J6X Power State Control</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#j6x-power-state-control-architecture">19.2.1. J6X Power State Control Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#j6x-shutdown-reboot-flow-control">19.2.2. J6X Shutdown/Reboot Flow Control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#acore">19.2.2.1. Acore</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#acore-applications">19.2.2.1.1. Acore Applications</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#shutdown-and-reboot-callbacks">19.2.2.1.2. Shutdown and Reboot Callbacks</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#j6x-shutdown-reboot-sleep-flow-control">19.3. J6X Shutdown/Reboot/Sleep Flow Control</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#acore">19.3.1. Acore</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#acore-applications">19.3.1.1. Acore Applications</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#shutdown-and-reboot-callbacks">19.3.1.1.1. Shutdown and Reboot Callbacks</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#acore-shutdown">19.3.1.2. Acore shutdown</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#acore-reboot">19.3.1.3. Acore reboot</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#spl-fail">19.3.1.3.1. Spl fail</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#bl31-optee-panic">19.3.1.3.2. Bl31/optee panic</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#uboot-panic">19.3.1.3.3. Uboot panic</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#watchdog-timeout">19.3.1.3.4. Watchdog timeout</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#reboot-mode">19.3.1.3.5. Reboot mode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#kernel-reboot-reason">19.3.1.3.6. Kernel reboot reason</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#mcu">19.3.2. MCU</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#scmi">19.3.2.1. SCMI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#acore-shutdown">19.2.2.2. Acore shutdown</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#acore-reboot">19.2.2.2.1. Acore reboot</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#spl-fail">19.2.2.2.1.1. SPL fail</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#bl31-op-tee-panic">19.2.2.2.1.2. BL31/OP-TEE panic</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#u-boot-panic">19.2.2.2.1.3. U-Boot panic</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#watchdog-timeout">19.2.2.2.1.4. Watchdog timeout</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#reboot-mode">19.2.2.2.1.5. Reboot mode</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#kernel-reboot-reason">19.2.2.2.1.6. Kernel reboot reason</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_pmic_en.html">19.4. J6X PMIC Adaptation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_pmic_en.html#sbl">19.4.1. SBL</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_pmic_en.html#mcu">19.4.2. MCU</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_pmic_en.html#initialization">19.4.2.1. Initialization</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_pmic_en.html#mcu-related-pmic-initialization">19.4.2.1.1. MCU-related PMIC Initialization</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_pmic_en.html#main-related-pmic-initialization">19.4.2.1.2. Main-related PMIC Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#mcu">19.2.2.3. MCU</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_powerctl_qnx_en.html#scmi">19.2.2.3.1. SCMI</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_pmic_en.html#operating-scenarios">19.4.2.2. Operating Scenarios</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_pmic_en.html#shutdown">19.4.2.2.1. Shutdown</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_pmic_en.html">19.3. J6X PMIC Adaptation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_pmic_en.html#sbl">19.3.1. SBL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_pmic_en.html#mcu">19.3.2. MCU</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_pmic_en.html#initialization">19.3.2.1. Initialization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_pmic_en.html#mcu-related-pmic-initialization">19.3.2.1.1. MCU-related PMIC Initialization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_pmic_en.html#main-related-pmic-initialization">19.3.2.1.2. Main-related PMIC Initialization</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_pmic_en.html#parameter-pre-configuration">19.3.2.2. Parameter Pre-configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_pmic_en.html#operating-scenarios">19.3.2.3. Operating Scenarios</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_pmic_en.html#shutdown">19.3.2.3.1. Shutdown</a></li>
 </ul>
 </li>
 </ul>
@@ -562,7 +563,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../board_id/j6b_sysdev_boardid_acore_update_qnx_en.html" title="18.1. J6X Acore Board Id Modification and Adaptation"
+            <a href="../board_id/j6b_sysdev_boardid_acore_update_qnx_en.html" title="18.2. J6X Acore Board ID Modification and Adaptation"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -571,7 +572,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">18.1. </span>J6X Acore Board Id Modification and Adaptation </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">18.2. </span>J6X Acore Board ID Modification and Adaptation </span>
               </div>
             </a>
           
@@ -599,7 +600,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

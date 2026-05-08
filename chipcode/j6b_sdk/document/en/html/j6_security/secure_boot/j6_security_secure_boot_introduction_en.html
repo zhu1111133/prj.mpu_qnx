@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>8.1. Overview</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="9. eFuse" href="../efuse/index.html" />
+    <link rel="prev" title="8. Secure Boot" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_security/secure_boot/j6_security_secure_boot_introduction_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 8.1. Overview </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Information Security Guidance Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">8. </span>Secure Boot</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../security_intergration_en.html" class="md-nav__link">1. Security Feature Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cybersecurity/index.html" class="md-nav__link">2. Information Security overall</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../tee/index.html" class="md-nav__link">3. OP-TEE Development and User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_storage/index.html" class="md-nav__link">4. Secure Storage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fbe/index.html" class="md-nav__link">5. FBE File Encryption</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto_algo/index.html" class="md-nav__link">6. Cryptography Algorithm</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../Security_Policies/index.html" class="md-nav__link">7. Security Policy</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">8. Secure Boot</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.1. Overview </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">8.1. Overview</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-secure-boot-j6-security-secure-boot-introduction-en--page-root" class="md-nav__link">8.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#hsm-secure-boot-introduction" class="md-nav__link">8.2. HSM Secure Boot Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#secure-boot-conditions" class="md-nav__link">8.2.1. Secure Boot Conditions</a>
+        </li>
+        <li class="md-nav__item"><a href="#secure-boot-implementation" class="md-nav__link">8.2.2. Secure Boot Implementation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#boot-flow" class="md-nav__link">8.2.2.1. Boot Flow</a>
+        </li>
+        <li class="md-nav__item"><a href="#verification-algorithm" class="md-nav__link">8.2.2.2. Verification Algorithm</a>
+        </li>
+        <li class="md-nav__item"><a href="#verification-flow" class="md-nav__link">8.2.2.3. Verification Flow</a>
+        </li>
+        <li class="md-nav__item"><a href="#verification-keys" class="md-nav__link">8.2.2.4. Verification Keys</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#introduction-to-sbl-secure-boot" class="md-nav__link">8.3. Introduction to SBL Secure Boot</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.3.1. Secure Boot Conditions</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.3.2. Secure Boot Implementation</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#spl-secure-boot-introduction" class="md-nav__link">8.4. SPL Secure Boot Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overall-secure-boot-flow" class="md-nav__link">8.4.1. Overall Secure Boot Flow</a>
+        </li>
+        <li class="md-nav__item"><a href="#secure-boot-condition-1" class="md-nav__link">8.4.2. Secure Boot Conditions</a>
+        </li>
+        <li class="md-nav__item"><a href="#secure-boot-implementation-1" class="md-nav__link">8.4.3. Secure Boot Implementation</a>
+        </li>
+        <li class="md-nav__item"><a href="#exception-handling" class="md-nav__link">8.4.4. Exception Handling</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#u-boot-secure-boot-introduction" class="md-nav__link">8.5. U-Boot Secure Boot Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#secure-boot-condition-2" class="md-nav__link">8.5.1. Secure Boot Conditions</a>
+        </li>
+        <li class="md-nav__item"><a href="#secure-boot-implementation-2" class="md-nav__link">8.5.2. Secure Boot Implementation</a>
+        </li>
+        <li class="md-nav__item"><a href="#exception-handling-2" class="md-nav__link">8.5.3. Exception Handling</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hsm-secure-boot-introduction" class="md-nav__link">8.2. HSM Secure Boot Introduction</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#secure-boot-conditions" class="md-nav__link">8.2.1. Secure Boot Conditions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#secure-boot-implementation" class="md-nav__link">8.2.2. Secure Boot Implementation</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#introduction-to-sbl-secure-boot" class="md-nav__link">8.3. Introduction to SBL Secure Boot</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">8.3.1. Secure Boot Conditions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">8.3.2. Secure Boot Implementation</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#spl-secure-boot-introduction" class="md-nav__link">8.4. SPL Secure Boot Introduction</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#overall-secure-boot-flow" class="md-nav__link">8.4.1. Overall Secure Boot Flow</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#secure-boot-condition-1" class="md-nav__link">8.4.2. Secure Boot Conditions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#secure-boot-implementation-1" class="md-nav__link">8.4.3. Secure Boot Implementation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#exception-handling" class="md-nav__link">8.4.4. Exception Handling</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#u-boot-secure-boot-introduction" class="md-nav__link">8.5. U-Boot Secure Boot Introduction</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#secure-boot-condition-2" class="md-nav__link">8.5.1. Secure Boot Conditions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#secure-boot-implementation-2" class="md-nav__link">8.5.2. Secure Boot Implementation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#exception-handling-2" class="md-nav__link">8.5.3. Exception Handling</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../efuse/index.html" class="md-nav__link">9. eFuse</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../provision/index.html" class="md-nav__link">10. provision_tool User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lifecycle/index.html" class="md-nav__link">11. Lifecycle</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../key_manager/index.html" class="md-nav__link">12. key manager</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">13. HSM log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">14. OP-TEE log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">15. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">16. Secure Debug</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_app/index.html" class="md-nav__link">17. Secure App Description</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-secure-boot-j6-security-secure-boot-introduction-en--page-root" class="md-nav__link">8.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#hsm-secure-boot-introduction" class="md-nav__link">8.2. HSM Secure Boot Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#secure-boot-conditions" class="md-nav__link">8.2.1. Secure Boot Conditions</a>
+        </li>
+        <li class="md-nav__item"><a href="#secure-boot-implementation" class="md-nav__link">8.2.2. Secure Boot Implementation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#boot-flow" class="md-nav__link">8.2.2.1. Boot Flow</a>
+        </li>
+        <li class="md-nav__item"><a href="#verification-algorithm" class="md-nav__link">8.2.2.2. Verification Algorithm</a>
+        </li>
+        <li class="md-nav__item"><a href="#verification-flow" class="md-nav__link">8.2.2.3. Verification Flow</a>
+        </li>
+        <li class="md-nav__item"><a href="#verification-keys" class="md-nav__link">8.2.2.4. Verification Keys</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#introduction-to-sbl-secure-boot" class="md-nav__link">8.3. Introduction to SBL Secure Boot</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.3.1. Secure Boot Conditions</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.3.2. Secure Boot Implementation</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#spl-secure-boot-introduction" class="md-nav__link">8.4. SPL Secure Boot Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overall-secure-boot-flow" class="md-nav__link">8.4.1. Overall Secure Boot Flow</a>
+        </li>
+        <li class="md-nav__item"><a href="#secure-boot-condition-1" class="md-nav__link">8.4.2. Secure Boot Conditions</a>
+        </li>
+        <li class="md-nav__item"><a href="#secure-boot-implementation-1" class="md-nav__link">8.4.3. Secure Boot Implementation</a>
+        </li>
+        <li class="md-nav__item"><a href="#exception-handling" class="md-nav__link">8.4.4. Exception Handling</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#u-boot-secure-boot-introduction" class="md-nav__link">8.5. U-Boot Secure Boot Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#secure-boot-condition-2" class="md-nav__link">8.5.1. Secure Boot Conditions</a>
+        </li>
+        <li class="md-nav__item"><a href="#secure-boot-implementation-2" class="md-nav__link">8.5.2. Secure Boot Implementation</a>
+        </li>
+        <li class="md-nav__item"><a href="#exception-handling-2" class="md-nav__link">8.5.3. Exception Handling</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="overview">
+<h1 id="j6-security-secure-boot-j6-security-secure-boot-introduction-en--page-root"><span class="section-number">8.1. </span>Overview<a class="headerlink" href="#j6-security-secure-boot-j6-security-secure-boot-introduction-en--page-root" title="Link to this heading">¶</a></h1>
+<p>Secure Boot is designed to ensure that all executed code comes from a trusted source, preventing attacks or corruption. It establishes a complete chain of trust that starts from a hardware-protected root of trust, extends to the boot loader, and then to the boot partition and other verified partitions.</p>
+<p>To achieve information security for the J6X series chips, Horizon Robotics proposes a complete information-security solution based on the J6X SOC security mechanisms and the J6X operating system’s own security policies.</p>
+<p>As a subsystem of the J6X security mechanism, J6X Secure Boot implements the Secure Boot function in the J6X series chips. It involves the boot and verification flows of modules such as HSM, SBL, SPL, and U-Boot, and is the main focus of this document.</p>
+<p>The list of abbreviations used in this document is as follows:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Abbreviation</p></th>
+<th class="head"><p>Full Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SOC</p></td>
+<td><p>System on Chip</p></td>
+</tr>
+<tr class="row-odd"><td><p>BL[x]</p></td>
+<td><p>Boot Loader Stage [x]</p></td>
+</tr>
+<tr class="row-even"><td><p>SPL</p></td>
+<td><p>Secondary Program Loader</p></td>
+</tr>
+<tr class="row-odd"><td><p>LBA</p></td>
+<td><p>Logical Block Address</p></td>
+</tr>
+<tr class="row-even"><td><p>AES</p></td>
+<td><p>Advanced Encryption Standard</p></td>
+</tr>
+<tr class="row-odd"><td><p>SHA</p></td>
+<td><p>Secure HASH Algorithm</p></td>
+</tr>
+<tr class="row-even"><td><p>TEE</p></td>
+<td><p>Trusted Execution Environment</p></td>
+</tr>
+<tr class="row-odd"><td><p>REE</p></td>
+<td><p>Rich Execution Environment</p></td>
+</tr>
+<tr class="row-even"><td><p>RSA</p></td>
+<td><p>Rivest-Shamir-Adleman</p></td>
+</tr>
+<tr class="row-odd"><td><p>BPU</p></td>
+<td><p>Brain Process Unit</p></td>
+</tr>
+<tr class="row-even"><td><p>AVB</p></td>
+<td><p>Android Verified Boot</p></td>
+</tr>
+<tr class="row-odd"><td><p>HSM</p></td>
+<td><p>Hardware Security Module</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># device configuration directory</span>
+<span class="nv">config_Dir</span><span class="o">={</span>sdk_dir<span class="o">}</span>/device/horizon/j6/
+</pre></div>
+</div>
+</section>
+<section id="hsm-secure-boot-introduction">
+<h1 id="hsm-secure-boot-introduction"><span class="section-number">8.2. </span>HSM Secure Boot Introduction<a class="headerlink" href="#hsm-secure-boot-introduction" title="Link to this heading">¶</a></h1>
+<section id="secure-boot-conditions">
+<h2 id="secure-boot-conditions"><span class="section-number">8.2.1. </span>Secure Boot Conditions<a class="headerlink" href="#secure-boot-conditions" title="Link to this heading">¶</a></h2>
+<p>The J6X BootRom determines whether to start HSM by checking the bootmode bits in the boot strap. HSM is only started under bootmode 1.x.</p>
+</section>
+<section id="secure-boot-implementation">
+<h2 id="secure-boot-implementation"><span class="section-number">8.2.2. </span>Secure Boot Implementation<a class="headerlink" href="#secure-boot-implementation" title="Link to this heading">¶</a></h2>
+<p>After the SOC is powered on, BootRom runs first. BootRom decides whether to start HSM; if HSM is required, it jumps to the HSM_FW boot flow.
+After HSM_FW starts, it verifies the subsequent boot images, checking their legitimacy and integrity.</p>
+<p><strong>Protected Partition Images</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Partition Name</p></th>
+<th class="head"><p>Image Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HSM_FW</p></td>
+<td><p>HSM_FW.img: HSM firmware image, provides encryption/decryption and key management for the SOC</p></td>
+</tr>
+<tr class="row-odd"><td><p>keyimage</p></td>
+<td><p>keyimage.img: keyimage image, can store user keys, imported into HSM at boot</p></td>
+</tr>
+<tr class="row-even"><td><p>SBL</p></td>
+<td><p>SBL.img: SBL image, used to start SPL and MCU</p></td>
+</tr>
+</tbody>
+</table>
+<section id="boot-flow">
+<h3 id="boot-flow"><span class="section-number">8.2.2.1. </span>Boot Flow<a class="headerlink" href="#boot-flow" title="Link to this heading">¶</a></h3>
+<img alt="" src="../../_images/j6b_hsm_secureboot.jpeg"/>
+<ol class="arabic simple">
+<li><p>BootRom verifies the HSM_FW image; after passing verification, it starts HSM_FW.</p></li>
+<li><p>HSM_FW verifies the keyimage image; after passing verification, it imports the keys stored in keyimage into HSM SRAM.</p></li>
+<li><p>HSM_FW verifies the SBL image; after passing verification, it starts SBL, which then starts the next-stage image.</p></li>
+</ol>
+</section>
+<section id="verification-algorithm">
+<h3 id="verification-algorithm"><span class="section-number">8.2.2.2. </span>Verification Algorithm<a class="headerlink" href="#verification-algorithm" title="Link to this heading">¶</a></h3>
+<p>The chip uses the international algorithm AES-GCM.</p>
+</section>
+<section id="verification-flow">
+<h3 id="verification-flow"><span class="section-number">8.2.2.3. </span>Verification Flow<a class="headerlink" href="#verification-flow" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>First, decrypt the image Header with GCM and verify its integrity; after passing verification, obtain the Code encryption parameters from the Header.</p></li>
+<li><p>According to the Code encryption parameters, decrypt the image Code with GCM and verify its integrity; after passing verification, jump to the Code execution address.</p></li>
+</ul>
+</section>
+<section id="verification-keys">
+<h3 id="verification-keys"><span class="section-number">8.2.2.4. </span>Verification Keys<a class="headerlink" href="#verification-keys" title="Link to this heading">¶</a></h3>
+<p>According to different life cycles, the keys used by HSM Secure Boot fall into two cases: before Provision (lifecycle less than OHP) and after Provision (lifecycle greater than or equal to OHP). For how to perform Provision, please refer to <a class="reference internal" href="../provision/j6_security_provision-tool_en.html"><span class="doc">provision_tool Function Overview</span></a>.</p>
+<p><strong>Before Provision</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Boot Stage</p></th>
+<th class="head"><p>Key Used</p></th>
+<th class="head"><p>Key Length</p></th>
+<th class="head"><p>Key Source</p></th>
+<th class="head"><p>Replaceable</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>HCK6</p></td>
+<td><p>128</p></td>
+<td><p>HCK-derived key</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>0</p></td>
+<td><p>128</p></td>
+<td><p>Built into image</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>0</p></td>
+<td><p>128/256</p></td>
+<td><p>Built into image</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>HCK6</p></td>
+<td><p>128</p></td>
+<td><p>HCK-derived key</p></td>
+<td><p>No</p></td>
+</tr>
+</tbody>
+</table>
+<p>HCK is burned into eFuse by the customer during ATE in the production line; HCK6 is a key derived from HCK.</p>
+<p><strong>After Provision</strong></p>
+<p>During the Provision stage, the images in flash are re-encrypted, i.e., encrypted with new keys and then written back to flash. The images that need re-encryption include: HSM_FW.img, keyimage.img, SBL.img,</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Boot Stage</p></th>
+<th class="head"><p>Key Used</p></th>
+<th class="head"><p>Key Length</p></th>
+<th class="head"><p>Key Source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1 (flash)</p></td>
+<td><p>HRK2</p></td>
+<td><p>256</p></td>
+<td><p>HRK-derived key</p></td>
+</tr>
+<tr class="row-odd"><td><p>1 (serial)</p></td>
+<td><p>HCK6</p></td>
+<td><p>128</p></td>
+<td><p>HCK-derived key</p></td>
+</tr>
+<tr class="row-even"><td><p>2 (flash)</p></td>
+<td><p>HUK2</p></td>
+<td><p>256</p></td>
+<td><p>HUK-derived key</p></td>
+</tr>
+<tr class="row-odd"><td><p>2 (serial)</p></td>
+<td><p>KTK</p></td>
+<td><p>128</p></td>
+<td><p>eFuse</p></td>
+</tr>
+<tr class="row-even"><td><p>3 (flash)</p></td>
+<td><p>HUK2</p></td>
+<td><p>256</p></td>
+<td><p>HUK-derived key</p></td>
+</tr>
+<tr class="row-odd"><td><p>3 (serial)</p></td>
+<td><p>KTK</p></td>
+<td><p>128</p></td>
+<td><p>eFuse</p></td>
+</tr>
+</tbody>
+</table>
+<p>HRK is burned into eFuse by the customer during ATE in the production line; HRK2 and HRK3 are keys derived from HRK.</p>
+<p>After Provision, in the second boot stage, when HSM decrypts keyimage, there are two cases:</p>
+<ul class="simple">
+<li><p>One is booting from flash, using HUK2 to decrypt keyimage; HUK2 is a key derived from HUK, which the user burns into eFuse during the Provision stage.</p></li>
+<li><p>The other is booting from serial load, using KTK to decrypt keyimage; KTK is burned into eFuse by the user during the Provision stage.</p></li>
+</ul>
+<p>Users need to modify the KTK key in the build system to ensure it matches the KTK burned into eFuse. The path to the KTK key in the build system is: <code class="docutils literal notranslate"><span class="pre">{config_Dir}/secure_keys_files/keyimage/header_keyimage_aes128_ohp.key</span></code>.</p>
+</section>
+</section>
+</section>
+<section id="introduction-to-sbl-secure-boot">
+<span id="id1"></span><h1 id="introduction-to-sbl-secure-boot"><span class="section-number">8.3. </span>Introduction to SBL Secure Boot<a class="headerlink" href="#introduction-to-sbl-secure-boot" title="Link to this heading">¶</a></h1>
+<section id="id2">
+<h2 id="id2"><span class="section-number">8.3.1. </span>Secure Boot Conditions<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>J6X SBL determines whether to apply secure boot by checking the bootmode bits in the boot strap.</p>
+<ul class="simple">
+<li><p>bootmode 1.x : Secure boot</p></li>
+<li><p>bootmode 3.x : Non-secure boot</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since secure boot relies solely on bootmode, disable the 2.s, 3.s, and 3.f boot modes in eFuse for official product release, as these modes are illegal for the bootloader.</p>
+</div>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">8.3.2. </span>Secure Boot Implementation<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>SBL loads different images depending on the boot mode. A brief description follows:</p>
+<ul class="simple">
+<li><p>SerialBoot: SBL implements hash and signature verification of the next-stage boot image to validate its legitimacy and integrity.</p></li>
+<li><p>FlashBoot: SBL implements hash and signature verification of the MCU image, while the MCU implements hash and signature verification of the SPL image to validate their legitimacy and integrity.</p></li>
+</ul>
+<p><strong>Protected Partition Images</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Partition Name</p></th>
+<th class="head"><p>Image Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SPL</p></td>
+<td><p>spl.img, responsible for loading BL31, U-Boot, etc., and booting Acore</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCU</p></td>
+<td><p>MCU image refers to the program running on the MCU, typically built on AUTOSAR</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verification Flow</strong></p>
+<p>The detailed flow is:</p>
+<ul class="simple">
+<li><p>First perform a CRC check on the image Header; then compute the Header’s HASH; finally verify the signature of the Header’s HASH.</p></li>
+<li><p>After the Header passes, repeat the same operations on the image Code.</p></li>
+<li><p>Only after both Header and Code verifications succeed is the corresponding image executed.</p></li>
+</ul>
+<p><strong>Verification Algorithms</strong></p>
+<p>SBL calls the Crypto interface and uses the HSM for hash and signature verification with the following algorithms:</p>
+<ul class="simple">
+<li><p>HASH verification: SHA-256</p></li>
+<li><p>Signature verification: ECDSA-256</p></li>
+</ul>
+<p><strong>Signing Keys</strong></p>
+<p>The SBL reference code uses test keys for secure-boot flow verification. The private key is kept in the build system to sign images during build; SBL obtains the corresponding key from the HSM via the Crypto interface for signature verification. The private keys in these two files must match.</p>
+<p>Replace the private-key file used for keyimage and regenerate the keyimage.</p>
+<ul>
+<li><p>Key generation command</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">### Generate a private key file using OpenSSL</span>
+openssl<span class="w"> </span>ecparam<span class="w"> </span>-name<span class="w"> </span>prime256v1<span class="w"> </span>-genkey<span class="w"> </span>-noout<span class="w"> </span>-out<span class="w"> </span>ecdsa_private_key.pem
+</pre></div>
+</div>
+</li>
+<li><p>Replace the private key files in the following repositories with the newly generated one:</p></li>
+</ul>
+<ol class="arabic simple">
+<li><p>Build private-key path ：<code class="docutils literal notranslate"><span class="pre">{config_Dir}/secure_keys_files/ia_p256_private.pem</span></code>。</p></li>
+<li><p>keyimage private-key path ：<code class="docutils literal notranslate"><span class="pre">{config_Dir}/secure_keys_files/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem</span></code>。</p></li>
+<li><p>mcu repository private-key path：<code class="docutils literal notranslate"><span class="pre">mcu/Build/Autosar/package_tools/app/ia_p256_private.pem</span></code>。</p></li>
+</ol>
+</section>
+</section>
+<section id="spl-secure-boot-introduction">
+<h1 id="spl-secure-boot-introduction"><span class="section-number">8.4. </span>SPL Secure Boot Introduction<a class="headerlink" href="#spl-secure-boot-introduction" title="Link to this heading">¶</a></h1>
+<section id="overall-secure-boot-flow">
+<h2 id="overall-secure-boot-flow"><span class="section-number">8.4.1. </span>Overall Secure Boot Flow<a class="headerlink" href="#overall-secure-boot-flow" title="Link to this heading">¶</a></h2>
+<p>Acore images are verified and loaded by SPL and U-Boot. On verification failure the system triggers an exception reboot.</p>
+<ul class="simple">
+<li><p>If verification fails for the image range from acore_cfg to boot, the whole device reboots.</p></li>
+<li><p>The system image is verified by HASH at runtime; on failure it triggers an error handler and reboots.</p></li>
+</ul>
+<figure class="align-default">
+<img alt="" src="../../_images/j6b_acore_secureboot_overview_qnx.png"/>
+</figure>
+</section>
+<section id="secure-boot-condition-1">
+<span id="id4"></span><h2 id="secure-boot-condition-1"><span class="section-number">8.4.2. </span>Secure Boot Conditions<a class="headerlink" href="#secure-boot-condition-1" title="Link to this heading">¶</a></h2>
+<p>SPL determines whether to apply secure boot by checking the bootmode bits in the boot strap.</p>
+<ul class="simple">
+<li><p>bootmode 1.x : apply secure boot</p></li>
+<li><p>bootmode 3.x : apply non-secure boot</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since secure boot relies solely on bootmode, disable the 2.s, 3.s, and 3.f boot modes in eFuse for official product release, as these modes are illegal for the bootloader.</p>
+</div>
+</section>
+<section id="secure-boot-implementation-1">
+<span id="id5"></span><h2 id="secure-boot-implementation-1"><span class="section-number">8.4.3. </span>Secure Boot Implementation<a class="headerlink" href="#secure-boot-implementation-1" title="Link to this heading">¶</a></h2>
+<p>SPL implements HASH and signature verification of next-stage boot images to validate their legitimacy and integrity.</p>
+<p><strong>Protected Partition Images</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Partition Name</p></th>
+<th class="head"><p>Image Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>acore_cfg</p></td>
+<td><p>acore_cfg.img: Acore configuration image (mainly BL31 dtb)</p></td>
+</tr>
+<tr class="row-odd"><td><p>BL31</p></td>
+<td><p>bl31.img: BL31 image</p></td>
+</tr>
+<tr class="row-even"><td><p>OP-TEE</p></td>
+<td><p>optee.img: OP-TEE image</p></td>
+</tr>
+<tr class="row-odd"><td><p>U-Boot</p></td>
+<td><p>uboot.img: U-Boot image</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verification Algorithms</strong></p>
+<p>The algorithms used are:</p>
+<ul class="simple">
+<li><p>HASH verification: SHA-256</p></li>
+<li><p>Signature verification: RSA-4096</p></li>
+</ul>
+<p><strong>Signature Keys</strong></p>
+<p>SPL
+reference code uses test keys for secure-boot flow verification. The private key is kept in the build system to sign images during build; the public key is embedded in SPL code and used by the CPU to verify signatures at boot.</p>
+<p><strong>Developers may replace these two keys with their own as needed</strong></p>
+<ul>
+<li><p>Private Key</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">### file: {config_Dir}/kconfigs/partition_Kconfig</span>
+config<span class="w"> </span>PART_COMMON_HEADER_PRIV_KEY
+<span class="w">    </span>string<span class="w"> </span><span class="s2">"Partition of uboot header priv Key"</span>
+<span class="w">    </span>default<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PART_CRYPT_KEY_PATH</span><span class="si">}</span><span class="s2">/spl_rsa_common_img_priv.pem"</span>
+
+config<span class="w"> </span>PART_COMMON_HEADER_PUB_KEY
+<span class="w">    </span>string<span class="w"> </span><span class="s2">"Partition of uboot header priv Key"</span>
+<span class="w">    </span>default<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PART_CRYPT_KEY_PATH</span><span class="si">}</span><span class="s2">/spl_rsa_common_img_pub.der.sign"</span>
+</pre></div>
+</div>
+</li>
+<li><p>Public key</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//file: {sdk_dir}/uboot/common/spl/hb_sec_boot.c</span>
+<span class="cm">/* AVB public */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">avb_root_pub</span><span class="p">[</span><span class="mi">1032</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x66</span><span class="p">,</span><span class="w"> </span><span class="mh">0xd2</span><span class="p">,</span><span class="w"> </span><span class="mh">0x50</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9f</span><span class="p">,</span>
+<span class="w">    </span><span class="mh">0xa5</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9e</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1e</span><span class="p">,</span><span class="w"> </span><span class="mh">0x47</span><span class="p">,</span><span class="w"> </span><span class="mh">0xc8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1c</span><span class="p">,</span><span class="w"> </span><span class="mh">0xa5</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1d</span><span class="p">,</span>
+<span class="w">    </span><span class="mh">0x7e</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0c</span><span class="p">,</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="mh">0x55</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3c</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6f</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7a</span><span class="p">,</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span>
+<span class="w">    </span><span class="mh">0x73</span><span class="p">,</span><span class="w"> </span><span class="mh">0x75</span><span class="p">,</span><span class="w"> </span><span class="mh">0xf6</span><span class="p">,</span><span class="w"> </span><span class="mh">0xdf</span><span class="p">,</span><span class="w"> </span><span class="mh">0x13</span><span class="p">,</span><span class="w"> </span><span class="mh">0xd5</span><span class="p">,</span><span class="w"> </span><span class="mh">0xb1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x48</span><span class="p">,</span>
+<span class="w">    </span><span class="mh">0xfc</span><span class="p">,</span><span class="w"> </span><span class="mh">0xb9</span><span class="p">,</span><span class="w"> </span><span class="mh">0xa7</span><span class="p">,</span><span class="w"> </span><span class="mh">0xd1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1d</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7e</span><span class="p">,</span><span class="w"> </span><span class="mh">0x92</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6b</span><span class="p">,</span>
+<span class="w">    </span><span class="mh">0x53</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w"> </span><span class="mh">0xf4</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3e</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6b</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4b</span><span class="p">,</span><span class="w"> </span><span class="mh">0x26</span><span class="p">,</span><span class="w"> </span><span class="mh">0x49</span><span class="p">,</span><span class="w">                                                           </span><span class="p">.........</span>
+<span class="w">    </span><span class="p">.........</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="exception-handling">
+<span id="exception-handling-1"></span><h2 id="exception-handling"><span class="section-number">8.4.4. </span>Exception Handling<a class="headerlink" href="#exception-handling" title="Link to this heading">¶</a></h2>
+<p>When SPL signature verification or HASH verification of the next-stage image fails, SPL triggers a system exception and reboots.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hb_load_image<span class="w"> </span>load<span class="w"> </span>partition<span class="w"> </span>name<span class="w"> </span>optee_b
+hb_load_image<span class="w"> </span>partition<span class="w"> </span>start<span class="w"> </span>0000000000009c00<span class="w"> </span>size<span class="w"> </span><span class="m">16384</span>
+part_info.blksz<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200</span>
+hb_blk_load_image_raw_sector:108<span class="w"> </span><span class="nb">read</span><span class="w"> </span>sector:<span class="w"> </span>00009c00,<span class="w"> </span>blkcnt:<span class="w"> </span><span class="m">2</span><span class="w"> </span>ret:<span class="w"> </span><span class="m">2</span>
+src_addr<span class="w"> </span>a2000000
+load_addr<span class="w"> </span>a2000000<span class="w"> </span>len<span class="w"> </span>ed9a0
+magic<span class="w"> </span>32334c42
+hb_blk_load_image_raw_sector:108<span class="w"> </span><span class="nb">read</span><span class="w"> </span>sector:<span class="w"> </span>00009c00,<span class="w"> </span>blkcnt:<span class="w"> </span><span class="m">1902</span><span class="w"> </span>ret:<span class="w"> </span><span class="m">1902</span>
+rsa<span class="w"> </span>verify<span class="w"> </span>succesd
+hb_load_image<span class="w"> </span>uboot
+hb_load_image<span class="w"> </span>load<span class="w"> </span>partition<span class="w"> </span>name<span class="w"> </span>uboot_b
+hb_load_image<span class="w"> </span>partition<span class="w"> </span>start<span class="w"> </span>0000000000011c00<span class="w"> </span>size<span class="w"> </span><span class="m">16384</span>
+part_info.blksz<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200</span>
+hb_blk_load_image_raw_sector:108<span class="w"> </span><span class="nb">read</span><span class="w"> </span>sector:<span class="w"> </span>00011c00,<span class="w"> </span>blkcnt:<span class="w"> </span><span class="m">2</span><span class="w"> </span>ret:<span class="w"> </span><span class="m">2</span>
+error<span class="w"> </span>magic<span class="w"> </span><span class="m">0</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>33334c42<span class="w">  </span><span class="c1">## Image verification failed</span>
+image<span class="w"> </span>header<span class="w"> </span>error
+load<span class="w"> </span>image<span class="w"> </span><span class="nb">type</span><span class="w"> </span>uboot<span class="w"> </span>failed<span class="w"> </span>SPL:<span class="w"> </span>failed<span class="w"> </span>to<span class="w"> </span>boot<span class="w"> </span>from<span class="w"> </span>all<span class="w"> </span>boot<span class="w"> </span>devices
+<span class="c1">### ERROR ### Please RESET the board ###</span>
+resetting<span class="w"> </span>...
+</pre></div>
+</div>
+</section>
+</section>
+<section id="u-boot-secure-boot-introduction">
+<h1 id="u-boot-secure-boot-introduction"><span class="section-number">8.5. </span>U-Boot Secure Boot Introduction<a class="headerlink" href="#u-boot-secure-boot-introduction" title="Link to this heading">¶</a></h1>
+<p>U-Boot uses Android-AVB technology to verify next-stage boot images. On J6X, U-Boot mainly uses AVB to verify the kernel image. U-Boot AVB-related commands check the legality and integrity of the kernel image before booting it. For AVB technical details, please refer to: <a class="reference external" href="https://source.android.google.cn/docs/security/features/verifiedboot/avb">https://source.android.google.cn/docs/security/features/verifiedboot/avb</a></p>
+<section id="secure-boot-condition-2">
+<span id="id6"></span><h2 id="secure-boot-condition-2"><span class="section-number">8.5.1. </span>Secure Boot Conditions<a class="headerlink" href="#secure-boot-condition-2" title="Link to this heading">¶</a></h2>
+<p>Refer to the SPL secure boot conditions; U-Boot also decides whether to apply secure boot based on bootmode, with the same constraints.</p>
+</section>
+<section id="secure-boot-implementation-2">
+<span id="id7"></span><h2 id="secure-boot-implementation-2"><span class="section-number">8.5.2. </span>Secure Boot Implementation<a class="headerlink" href="#secure-boot-implementation-2" title="Link to this heading">¶</a></h2>
+<p><strong>Protected Partition Images</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Partition Name</p></th>
+<th class="head"><p>Image Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>vbmeta</p></td>
+<td><p>vbmeta.img: signed image for system AVB boot verification</p></td>
+</tr>
+<tr class="row-odd"><td><p>boot</p></td>
+<td><p>boot.img: Kernel image for normal system boot (image+dtb+ramfs)</p></td>
+</tr>
+<tr class="row-even"><td><p>system</p></td>
+<td><p>system.img: system rootfs image</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verification Algorithm</strong></p>
+<p>The build system uses Android’s avbtool to generate the image hash-tree and signature, and produces the corresponding vbmeta verification image. The command used to generate vbmeta is shown below; the algorithm type is <code class="docutils literal notranslate"><span class="pre">SHA256_RSA4096</span></code>. You can specify the signing key with the <code class="docutils literal notranslate"><span class="pre">--key</span></code> parameter; otherwise, the default test key is used.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#### file: {sdk_dir}/build_tools/hobot_tools/core/pack_avb_img.sh</span>
+python3<span class="w"> </span>avbtool<span class="w"> </span>make_vbmeta_image<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--output<span class="w"> </span><span class="si">${</span><span class="nv">vbmeta_img</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--signing_helper_with_files<span class="w"> </span><span class="si">${</span><span class="nv">SRC_SECURE_TOOLS_DIR</span><span class="si">}</span>/avb_pack.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--algorithm<span class="w"> </span>SHA256_RSA4096<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--key<span class="w"> </span><span class="si">${</span><span class="nv">PART_CRYPT_KEY_PATH</span><span class="si">}</span>/avb/shared.priv.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--kernel_cmdline<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cmdline</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span><span class="si">${</span><span class="nv">include_boot</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span><span class="si">${</span><span class="nv">include_system</span><span class="si">}</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Failed! ******************"</span>
+<span class="w">          </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Test key location: <code class="docutils literal notranslate"><span class="pre">${config_Dir}/secure_keys_files/avb/shared.priv.pem</span></code>.</p>
+<p><strong>Replacing the Key</strong></p>
+<p>If you need to replace the AVB-related key, use the following method.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">### Generate key and replace the build system test key</span>
+openssl<span class="w"> </span>genrsa<span class="w"> </span>-f4<span class="w"> </span>-out<span class="w"> </span><span class="o">{</span>config_Dir<span class="o">}</span>/secure_keys_files/avb/shared.priv.pem<span class="w"> </span><span class="m">4096</span>
+<span class="c1">### Generate public key in AVB-recognizable format</span>
+python3<span class="w"> </span>avbtool<span class="w"> </span>extract_public_key<span class="w"> </span>--key<span class="w"> </span><span class="o">{</span>config_Dir<span class="o">}</span>/secure_keys_files/avb/shared.priv.pem<span class="w"> </span>--output<span class="w"> </span>avb_root_pub
+<span class="c1">### Convert public key to header format</span>
+xxd<span class="w"> </span>-i<span class="w"> </span>-c<span class="w"> </span><span class="m">8</span><span class="w"> </span>avb_root_pub
+</pre></div>
+</div>
+<p>The above commands will finally produce an array like:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>0x00,<span class="w"> </span>0x00,<span class="w"> </span>0x10,<span class="w"> </span>0x00,<span class="w"> </span>0xac,<span class="w"> </span>0x16,<span class="w"> </span>0x48,<span class="w"> </span>0x17,
+0xbe,<span class="w"> </span>0x74,<span class="w"> </span>0xd9,<span class="w"> </span>0xa6,<span class="w"> </span>0xb5,<span class="w"> </span>0x4b,<span class="w"> </span>0x03,<span class="w"> </span>0xa1,
+0x60,<span class="w"> </span>0xfc,<span class="w"> </span>0x2b,<span class="w"> </span>0x36,<span class="w"> </span>0x2c,<span class="w"> </span>0x51,<span class="w"> </span>0xad,<span class="w"> </span>0x1c,
+0xfa,<span class="w"> </span>0xa7,<span class="w"> </span>0xec,<span class="w"> </span>0xa4,<span class="w"> </span>0x63,<span class="w"> </span>0xa2,<span class="w"> </span>0xbc,<span class="w"> </span>0x97,
+<span class="w"> </span>......
+<span class="w"> </span>......
+</pre></div>
+</div>
+<p>Replace the AVB verification public key in U-Boot code with the above array:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//file: {sdk_dir}/uboot/common/avb_verify.c</span>
+<span class="cm">/* avb public */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">avb_root_pub</span><span class="p">[</span><span class="mi">1032</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0xac</span><span class="p">,</span><span class="w"> </span><span class="mh">0x16</span><span class="p">,</span><span class="w"> </span><span class="mh">0x48</span><span class="p">,</span><span class="w"> </span><span class="mh">0x17</span><span class="p">,</span>
+<span class="w">    </span><span class="mh">0xbe</span><span class="p">,</span><span class="w"> </span><span class="mh">0x74</span><span class="p">,</span><span class="w"> </span><span class="mh">0xd9</span><span class="p">,</span><span class="w"> </span><span class="mh">0xa6</span><span class="p">,</span><span class="w"> </span><span class="mh">0xb5</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4b</span><span class="p">,</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="mh">0xa1</span><span class="p">,</span>
+<span class="w">    </span><span class="mh">0x60</span><span class="p">,</span><span class="w"> </span><span class="mh">0xfc</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2b</span><span class="p">,</span><span class="w"> </span><span class="mh">0x36</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2c</span><span class="p">,</span><span class="w"> </span><span class="mh">0x51</span><span class="p">,</span><span class="w"> </span><span class="mh">0xad</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1c</span><span class="p">,</span>
+<span class="w">    </span><span class="mh">0xfa</span><span class="p">,</span><span class="w"> </span><span class="mh">0xa7</span><span class="p">,</span><span class="w"> </span><span class="mh">0xec</span><span class="p">,</span><span class="w"> </span><span class="mh">0xa4</span><span class="p">,</span><span class="w"> </span><span class="mh">0x63</span><span class="p">,</span><span class="w"> </span><span class="mh">0xa2</span><span class="p">,</span><span class="w"> </span><span class="mh">0xbc</span><span class="p">,</span><span class="w"> </span><span class="mh">0x97</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.........</span>
+</pre></div>
+</div>
+</section>
+<section id="exception-handling-2">
+<span id="id8"></span><h2 id="exception-handling-2"><span class="section-number">8.5.3. </span>Exception Handling<a class="headerlink" href="#exception-handling-2" title="Link to this heading">¶</a></h2>
+<p>When U-Boot AVB verification of the next-stage image fails, an exception reboot is triggered.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">## Android Verified Boot 2.0 version 1.1.0</span>
+avb_vbmeta_image.c:46:<span class="w"> </span>ERROR:<span class="w"> </span>Magic<span class="w"> </span>is<span class="w"> </span>incorrect.<span class="w"> </span><span class="c1">## vbmeta verification failed</span>
+avb_slot_verify.c:745:<span class="w"> </span>ERROR:<span class="w"> </span>vbmeta_b:<span class="w"> </span>Error<span class="w"> </span>verifying<span class="w"> </span>vbmeta<span class="w"> </span>image:<span class="w"> </span>invalid<span class="w"> </span>vbmeta<span class="w"> </span>header
+Corrupted<span class="w"> </span>dm-verity<span class="w"> </span>metadata<span class="w"> </span>detected
+avb<span class="w"> </span>verify<span class="w"> </span>failed<span class="w"> </span>with<span class="w"> </span>status<span class="w"> </span><span class="m">1</span><span class="w">  </span><span class="c1">## AVB boot failed</span>
+resetting<span class="w"> </span>...
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="8. Secure Boot"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8. </span>Secure Boot </span>
+              </div>
+            </a>
+          
+          
+            <a href="../efuse/index.html" title="9. eFuse"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">9. </span>eFuse </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

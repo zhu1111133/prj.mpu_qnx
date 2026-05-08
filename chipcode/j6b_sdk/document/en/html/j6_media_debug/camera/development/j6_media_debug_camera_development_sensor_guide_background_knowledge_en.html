@@ -47,7 +47,7 @@
   
   
     <title>1.4.2. Background Knowledge</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="1.4.3. Debugging Tools" href="j6_media_debug_camera_development_sensor_guide_debug_tools_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -462,7 +462,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -497,14 +497,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -600,12 +607,12 @@
 <section id="system-architecture">
 <h2 id="system-architecture"><span class="section-number">1.4.2.1. </span>System Architecture<a class="headerlink" href="#system-architecture" title="Link to this heading">¶</a></h2>
 <p>The sensor connection of J6 belongs to the Camera part of the image processing subsystem, and the structure between modules is as follows:</p>
-<p><a class="reference internal" href="../../../_images/image11.jpeg"><img alt="image0" src="../../../_images/image11.jpeg" style="width: 5.90625in; height: 1.45833in;"/></a></p>
+<p><img alt="image0" src="../../../_images/image1_6b.png"/></p>
 <p>The Camera part mainly includes: SENSOR, DESERIAL, POC, and TXSER. The system structure is as follows:</p>
-<p><a class="reference internal" href="../../../_images/image21.jpeg"><img alt="image1" src="../../../_images/image21.jpeg" style="width: 7.16142in; height: 3.20472in;"/></a></p>
+<p><img alt="image1" src="../../../_images/image2.jpeg"/></p>
 <ul>
 <li><p>The user-layer encapsulation is libcam, and its code library is located at: hbre/camsys/libcam.</p></li>
-<li><p>The driver layer is implemented by each submodule driver, and the code is located in the kernel: hobot-drivers/camsys.</p></li>
+<li><p>The driver layer is implemented by each submodule driver, and the code is located at: hardware/camsys.</p></li>
 <li><p>There are multiple so libraries in libcam, which are used to flexibly adapt to various sensor connection scenarios:</p>
 <blockquote>
 <div><ul class="simple">
@@ -628,7 +635,7 @@
 </ul>
 </div>
 <p>A typical VIO process is as follows, where each API is located within the Camera lib:</p>
-<p><a class="reference internal" href="../../../_images/image32.jpeg"><img alt="image2" src="../../../_images/image32.jpeg" style="width: 2.95042in; height: 5.62338in;"/></a></p>
+<p><img alt="image2" src="../../../_images/image32.jpeg"/></p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>The main task of the connection debugging is to implement a standard sensor library, which is embedded in the above process and called to complete the connection.</p>
@@ -639,7 +646,7 @@
 <section id="camera-structure">
 <h3 id="camera-structure"><span class="section-number">1.4.2.2.1. </span>Camera Structure<a class="headerlink" href="#camera-structure" title="Link to this heading">¶</a></h3>
 <p>Here is a simple structure of a typical module used in vehicles:</p>
-<p><a class="reference internal" href="../../../_images/image411.png"><img alt="image3" src="../../../_images/image411.png" style="width: 6.33333in; height: 5.86467in;"/></a></p>
+<p><img alt="image3" src="../../../_images/image413.png"/></p>
 <p>The main components are:</p>
 <ul>
 <li><p>Lens: the module lens directly affects the optical imaging effect, and there are various types of lenses such as long focal length, wide-angle, etc. according to different scenarios.</p></li>
@@ -672,15 +679,15 @@
 <li><p>The larger the sensor size, the larger the allowable viewing angle.</p></li>
 <li><p>The larger the viewing angle, the shorter the focal length.</p></li>
 </ul>
-<p><a class="reference internal" href="../../../_images/image512.png"><img alt="image4" src="../../../_images/image512.png" style="width: 5.1875in; height: 3.88542in;"/></a></p>
+<p><img alt="image4" src="../../../_images/image513.png"/></p>
 <p>The Fov parameter of the module has no effect on the connection debugging, but it does have an effect on the effect. Therefore, it is necessary to confirm the module Fov information when connecting.</p>
 </section>
 <section id="sensor-parameters">
 <h3 id="sensor-parameters"><span class="section-number">1.4.2.2.3. </span>Sensor Parameters<a class="headerlink" href="#sensor-parameters" title="Link to this heading">¶</a></h3>
 <p>Sensor refers to a sensor, which does not specifically refer to an image sensor. It is in the Camera subsystem that camera generally refers to a formed module. The main component of the camera module is the Image Sensor. For the convenience of description, Sensor here specifically refers to the Image Sensor inside the Camera module.</p>
-<p><a class="reference internal" href="../../../_images/image68.png"><img alt="image5" src="../../../_images/image68.png" style="width: 5.90625in; height: 2.58333in;"/></a></p>
+<p><img alt="image5" src="../../../_images/image67.png"/></p>
 <p>The imaging principle of the sensor is described as follows:</p>
-<p><a class="reference internal" href="../../../_images/image78.png"><img alt="image6" src="../../../_images/image78.png" style="width: 5.90625in; height: 2.09375in;"/></a></p>
+<p><img alt="image6" src="../../../_images/image78.png"/></p>
 <p>Before the light enters the sensor, there is a Filter layer to filter the light so that the sensor only responds to the strength of that type of light.</p>
 <p>The sampled values of the above sensor array are output directly, which is RAW data.</p>
 <p>Therefore, different Filter array arrangements directly affect the acquisition and processing of RAW data, as shown in the <a class="reference internal" href="#bayer-pattern"><span class="std std-ref">bayer pattern</span></a>.</p>
@@ -785,14 +792,14 @@
 <ul class="simple">
 <li><p>A single pixel exposure readout process</p></li>
 </ul>
-<p><a class="reference internal" href="../../../_images/image810.png"><img alt="image7" src="../../../_images/image810.png" style="width: 5.90625in; height: 1.64583in;"/></a></p>
+<p><img alt="image7" src="../../../_images/image88.png"/></p>
 <p>The electric charge at each pixel needs to be cleared before being allowed to accumulate charge for exposure. After the exposure is complete, there is a delay before the data can be read.</p>
 <p>By connecting the output of the pixel amplifier to an AD converter, the RAW value can be obtained.</p>
 <ul class="simple">
 <li><p>Rolling Shutter Exposure</p></li>
 </ul>
 <p>Rolling shutter exposure is a common method of exposure used in CMOS sensors, and its exposure reading process is described below.</p>
-<p><a class="reference internal" href="../../../_images/image98.png"><img alt="image8" src="../../../_images/image98.png" style="width: 5.90625in; height: 4.13542in;"/></a></p>
+<p><img alt="image8" src="../../../_images/image915.png"/></p>
 <p>Sensor operation can be divided into two key time periods:</p>
 <ul class="simple">
 <li><p>Row Reset: Resets a row of pixels to zero and begins accumulating charge for exposure.</p></li>
@@ -812,7 +819,7 @@
 <section id="reading-order">
 <h3 id="reading-order"><span class="section-number">1.4.2.2.11. </span>Reading Order<a class="headerlink" href="#reading-order" title="Link to this heading">¶</a></h3>
 <p>The sensor has a default reading order for RAW data that determines the orientation of the output image.</p>
-<p><a class="reference internal" href="../../../_images/image107.png"><img alt="image9" src="../../../_images/image107.png" style="width: 5in; height: 3.52083in;"/></a></p>
+<p><img alt="image9" src="../../../_images/image106.png"/></p>
 <p>Generally, the sensor’s reading direction can be configured to flip the image vertically or horizontally to adapt to different installation scenarios.</p>
 </section>
 <section id="hdr">
@@ -824,7 +831,7 @@
 <li><p>Long-exposure images (long frames) focus on capturing dark details.</p></li>
 </ul>
 <p>After certain algorithm fusion processing, the light and dark information is restored at the same time.</p>
-<p><a class="reference internal" href="../../../_images/image1111.png"><img alt="image10" src="../../../_images/image1111.png" style="width: 5.90625in; height: 5.52083in;"/></a></p>
+<p><img alt="image10" src="../../../_images/image1113.png"/></p>
 <ul>
 <li><p>In order to achieve HDR, the sensor must output images with different exposures, and there are different options for how to output these images:</p>
 <blockquote>
@@ -836,7 +843,7 @@
 </li>
 <li><p>Since HDR data is more bandwidth-efficient after being linearized, it can achieve higher frame rates. Therefore, HDR that uses this type of linearization compression method usually requires the ISP to have a linearization inverse function.</p></li>
 </ul>
-<p><a class="reference internal" href="../../../_images/image127.png"><img alt="image11" src="../../../_images/image127.png" style="width: 5.90625in; height: 3.30208in;"/></a></p>
+<p><img alt="image11" src="../../../_images/image1210.png"/></p>
 <p>In the image above, the 12-bit sampled values from four different exposures are linearized and compressed into a 24-bit data format.</p>
 <p>Note: However, this compressed 24-bit data is not the final output yet. It can still be further compressed and converted, as discussed in the following section on <a class="reference internal" href="#companding"><span class="std std-ref">COMPANDING</span></a>.</p>
 <div class="admonition note">
@@ -853,9 +860,9 @@
 <span id="id3"></span><h3 id="companding"><span class="section-number">1.4.2.2.13. </span>COMPANDING<a class="headerlink" href="#companding" title="Link to this heading">¶</a></h3>
 <p>For the PWL output of HDR (as discussed earlier), although the multi-exposure data has been linearized to 24-bit (as an example), a large amount of bandwidth is still required for transmission. To reduce bandwidth demand, COMPANDING is used to compress the data.</p>
 <p>This compression method uses a set of PWL (piece-wise linear) curves defined by inflection points to achieve compression:</p>
-<p><a class="reference internal" href="../../../_images/image134.png"><img alt="image12" src="../../../_images/image134.png" style="width: 5.90625in; height: 3.88542in;"/></a></p>
+<p><img alt="image12" src="../../../_images/image136.png"/></p>
 <p>The conversion curve is defined by a LUT (Look-Up Table), which consists of a set of inflection points. An example of a 20-12 LUT is shown below:</p>
-<p><a class="reference internal" href="../../../_images/image144.png"><img alt="image13" src="../../../_images/image144.png" style="width: 5.90625in; height: 3.75in;"/></a></p>
+<p><img alt="image13" src="../../../_images/image145.png"/></p>
 <ul class="simple">
 <li><p>There are registers inside the SENSOR that can configure the LUT table.</p></li>
 <li><p>After enabling COMPANDING, the SENSOR will automatically compress the calculation output using the LUT table, such as 20bit-&gt;12bit.</p></li>
@@ -902,7 +909,7 @@
 <section id="test-pattern">
 <h3 id="test-pattern"><span class="section-number">1.4.2.2.16. </span>TEST PATTERN<a class="headerlink" href="#test-pattern" title="Link to this heading">¶</a></h3>
 <p>Most sensors have Test Pattern mode, in which the sensor outputs data according to the predetermined pattern, regardless of the scene and actual shooting conditions. Generally, the Test Pattern includes Color Bar or Gray Scale pattern:</p>
-<p><a class="reference internal" href="../../../_images/image153.png"><img alt="image14" src="../../../_images/image153.png" style="width: 5.90625in; height: 1.98958in;"/></a></p>
+<p><img alt="image14" src="../../../_images/image155.png"/></p>
 <p>This function is mainly used to verify whether MIPI and other output channels are functioning normally, or for other testing purposes.</p>
 <p>During production testing, this mode may be required for testing. Since the output is fixed, image comparison or md5sum can be used to confirm whether the channel is normal. It is recommended to add adaptation support when connecting and debugging cameras.</p>
 </section>
@@ -910,9 +917,9 @@
 <section id="serdes">
 <h2 id="serdes"><span class="section-number">1.4.2.3. </span>SerDes<a class="headerlink" href="#serdes" title="Link to this heading">¶</a></h2>
 <p>SerDes is the combined name of SER (Serializer) and DES (Deserializer), which is a serial/deserializer pair for data transmission, here it refers to the image number serializer/deserializer used on the Camera-SOC channel. The following is the GMSL type SerDes structure of Maxim:</p>
-<p><a class="reference internal" href="../../../_images/image163.png"><img alt="image15" src="../../../_images/image163.png" style="width: 5.90625in; height: 1.16667in;"/></a></p>
+<p><img alt="image15" src="../../../_images/image164.png"/></p>
 <p>The following is an illustration of the structure of SerDes in the system.</p>
-<p><a class="reference internal" href="../../../_images/image17.jpeg"><img alt="image16" src="../../../_images/image17.jpeg" style="width: 5.90625in; height: 2.98958in;"/></a></p>
+<p><img alt="image16" src="../../../_images/image17.jpeg"/></p>
 <p>The main functions of SER (Serializers) are:</p>
 <ul class="simple">
 <li><p>Connecting I2C to the sensor and supporting mapping of new addresses (to support multiple sensors of the same type).</p></li>
@@ -942,7 +949,7 @@
 <section id="protocol-structure">
 <h3 id="protocol-structure"><span class="section-number">1.4.2.4.2. </span>Protocol Structure<a class="headerlink" href="#protocol-structure" title="Link to this heading">¶</a></h3>
 <p>The protocol is designed in layers:</p>
-<p><a class="reference internal" href="../../../_images/image184.png"><img alt="image17" src="../../../_images/image184.png" style="width: 5.90625in; height: 6.03125in;"/></a></p>
+<p><img alt="image17" src="../../../_images/image185.png"/></p>
 <ul class="simple">
 <li><p>The sensor and DES side are both Transmitters, which are the MIPI CSI sending side.</p></li>
 <li><p>SER and J6 are both Receivers, which are the MIPI CSI receiving side.</p></li>
@@ -951,12 +958,12 @@
 <section id="protocol-layer">
 <h3 id="protocol-layer"><span class="section-number">1.4.2.4.3. </span>Protocol Layer<a class="headerlink" href="#protocol-layer" title="Link to this heading">¶</a></h3>
 <p>The protocol layer is used to break down data transmission and defines virtual channels and data types, which meet the requirements of multi-channel unlimited format image transmission.</p>
-<p><a class="reference internal" href="../../../_images/image193.png"><img alt="image18" src="../../../_images/image193.png" style="width: 5.90625in; height: 3.57292in;"/></a></p>
+<p><img alt="image18" src="../../../_images/image192.png"/></p>
 <p>Commonly used data types include:</p>
 <p><strong>RAW12(0x2C)</strong>: 2 pixel data are transmitted by 3 bytes, transmitted in LSB format:</p>
-<p><a class="reference internal" href="../../../_images/image204.png"><img alt="image19" src="../../../_images/image204.png" style="width: 5.90625in; height: 1.46875in;"/></a></p>
+<p><img alt="image19" src="../../../_images/image203.png"/></p>
 <p><strong>YUV422 8bit(0x1E)</strong>: 1 pixel data is transmitted by 2 bytes, byte order is <strong>UYVY</strong>, transmitted in LSB format:</p>
-<p><a class="reference internal" href="../../../_images/image218.png"><img alt="image20" src="../../../_images/image218.png" style="width: 5.90625in; height: 1.03125in;"/></a></p>
+<p><img alt="image20" src="../../../_images/image219.png"/></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For more data types, refer to: <a class="reference internal" href="../../vio_config/j6_media_debug_vio_config_video_scenario_vin_en.html"><span class="doc">VIN Configuration</span></a>.</p>
@@ -971,7 +978,7 @@
 <li><p>Supports multiple pairs of DATA LANES to transmit data, with a maximum total bandwidth of: 2.5G * 4 -&gt; <strong>10Gbps</strong>.</p></li>
 <li><p>Due to the limitations of the deserializer’s performance, the actual maximum speed may be only 2.5 Gbps/lane.</p></li>
 </ul>
-<p><a class="reference internal" href="../../../_images/image223.png"><img alt="image21" src="../../../_images/image223.png" style="width: 5.79167in; height: 3.40164in;"/></a></p>
+<p><img alt="image21" src="../../../_images/image223.png"/></p>
 <p>CPHY consists of a trio of three lines, A, B, and C, with the transmission rate determined by its own flip frequency.</p>
 <ul class="simple">
 <li><p>It supports a maximum of 3 trios, with a total maximum bandwidth of: 2.5G * 2.28 * 3 -&gt; <strong>17.1Gbps</strong>.</p></li>
@@ -983,13 +990,13 @@
 <li><p>HS status: High-speed differential on <strong>HS0 - N &gt; P, HS1 - P&gt;N</strong>.</p></li>
 </ul>
 <p>SOT (tart-of-Transmission) process: <strong>LP11 -&gt; LP01 -&gt; LP00 -&gt; SoT</strong>.</p>
-<p><a class="reference internal" href="../../../_images/image232.png"><img alt="image22" src="../../../_images/image232.png" style="width: 5.90625in; height: 1.95833in;"/></a></p>
+<p><img alt="image22" src="../../../_images/image234.png"/></p>
 <p>For more information about the MIPI-CSI protocol, refer to the MIPI Alliance’s protocol documentation.</p>
 </section>
 <section id="j6-mipi-rx">
 <h3 id="j6-mipi-rx"><span class="section-number">1.4.2.4.5. </span>J6 MIPI RX<a class="headerlink" href="#j6-mipi-rx" title="Link to this heading">¶</a></h3>
-<p>J6 has 3 RX devices, and their internal structure is shown below:</p>
-<p><a class="reference internal" href="../../../_images/image24_j6b.png"><img alt="image23" src="../../../_images/image24_j6b.png" style="width: 5.90625in; height: 4.32292in;"/></a></p>
+<p>J6 has 2 RX devices, and their internal structure is shown below:</p>
+<p><img alt="image23" src="../../../_images/image24_j6b.png"/></p>
 <p>The commonalities and differences of each RX are as follows:</p>
 <table>
 <thead>
@@ -1012,7 +1019,7 @@
 <td><p>yuv can only be single-channel if it is online</p></td>
 <td><p>TX0</p></td>
 <td><p>Independent 4lane</p>
-<p>Up to 4.5Gbps/lane</p>
+<p>Up to 2.5Gbps/lane</p>
 <p>With 2 channel IPI (2VC) connection</p>
 <p>Up to 4096pixel wide</p>
 </td>
@@ -1025,7 +1032,7 @@
 <td><p>yuv can only be multi-channel if it is offline</p></td>
 <td><p>TX0</p></td>
 <td><p>Independent 4lane</p>
-<p>Up to 4.5Gbps/lane</p>
+<p>Up to 2.5Gbps/lane</p>
 <p>With 4 channel IPI (4VC) connection</p>
 </td>
 </tr>
@@ -1061,7 +1068,7 @@
 <span id="exposure-sync"></span><h2 id="exposure-synchronization"><span class="section-number">1.4.2.6. </span>Exposure Synchronization<a class="headerlink" href="#exposure-synchronization" title="Link to this heading">¶</a></h2>
 <p>In a multi-channel camera connection scenario, for subsequent fusion and other image processing needs, each sensor is required to perform exposure synchronization.</p>
 <p>This function is accomplished by multiple devices and modules inside and outside working together in concert, with the following:</p>
-<p><a class="reference internal" href="../../../_images/image25.jpeg"><img alt="image24" src="../../../_images/image25.jpeg" style="width: 6.96132in; height: 5.09375in;"/></a></p>
+<p><img alt="image24" src="../../../_images/image25.jpeg"/></p>
 <p>The modules involved (from the back to the front after triggering):</p>
 <ul class="simple">
 <li><p>GPS: For GPS PPS mode, the GPS device generates a PPS signal and outputs it to J6 and the MCU, triggering synchronization.</p></li>
@@ -1137,7 +1144,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

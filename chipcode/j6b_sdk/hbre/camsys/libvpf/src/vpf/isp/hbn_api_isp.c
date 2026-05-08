@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics, Inc.
@@ -31,6 +32,8 @@ static pthread_mutex_t isp_hbmems_lock = PTHREAD_MUTEX_INITIALIZER;
 */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static const char LIB_VERSION[] = "hobot_j6x_isp_bsp_v0.1.01";
+
+osal_static isp_stat_fd_t g_isp_stat_fd[ISP_IP_MAX][ISP_IP_SENSOR_SLOTS] = {0};
 
 #if 0
 /**
@@ -613,6 +616,118 @@ static int32_t isp_hb_mem_free(uint64_t virt_addr)
 /**
  * @NO{S08E06C02U}
  * @ASIL{B}
+ * @brief get isp stat fd
+ *
+ * @param[in] vnode_entity_t *vnode: vnode
+ * @param[out] None
+ *
+ * @retval isp_stat_fd_t : g_isp_stat_fd
+ * @retval null: Fail，return error code
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static isp_stat_fd_t *get_isp_stat_fd(vnode_entity_t *vnode)
+{
+	if (vnode == NULL) {
+		vpf_err("get_isp_stat_fd vnode is NULL.\n");
+		return NULL;
+	}
+	return &g_isp_stat_fd[vnode->hw_id][vnode->ctx_id];
+}
+
+/**
+ * @NO{S08E06C02U}
+ * @ASIL{B}
+ * @brief clear isp stat fd
+ *
+ * @param[in] vnode_entity_t *vnode: vnode
+ * @param[out] None
+ *
+ * @retval zero: Success
+ * @retval less than zero: Fail，return error code
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+int32_t clear_isp_stat_fd(vnode_entity_t *vnode)
+{
+	int32_t ret = HB_SUCCESS;
+	isp_ae_time_statistics_t *ae_stat_fd;
+	isp_ae5bin_time_statistics_t *ae5bin_stat_fd;
+	isp_awb_time_statistics_t *awb_stat_fd;
+
+	ae_stat_fd = &g_isp_stat_fd[vnode->hw_id][(uint32_t)vnode->ctx_id].ae_stat_fd;
+	ae5bin_stat_fd = &g_isp_stat_fd[vnode->hw_id][(uint32_t)vnode->ctx_id].ae5bin_stat_fd;
+	awb_stat_fd = &g_isp_stat_fd[vnode->hw_id][(uint32_t)vnode->ctx_id].awb_stat_fd;
+
+	// ae_stat_fd
+	if (ae_stat_fd->ion_share_id) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		ret = isp_hb_mem_free((uint64_t)ae_stat_fd->stat_info.virt_addr);
+		if (ret < 0) {
+			vpf_err("[hw%d][ctx_id%d] ae_stat_fd share_id %d, addr %p free failed\n",
+				vnode->hw_id, vnode->ctx_id, ae_stat_fd->ion_share_id,
+				ae_stat_fd->stat_info.virt_addr);
+			ret = HB_FAILURE;
+		}
+		vpf_dbg("[hw%d][ctx_id%d] ae_stat_fd share_id %d, phy 0x%lx virt %p\n",
+			vnode->hw_id, vnode->ctx_id, ae_stat_fd->ion_share_id,
+			ae_stat_fd->stat_info.phy_addr, ae_stat_fd->stat_info.virt_addr);
+	}
+	memset(ae_stat_fd, 0, sizeof(*ae_stat_fd));
+
+	// ae5bin_stat_fd
+	if (ae5bin_stat_fd->ion_share_id) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		ret = isp_hb_mem_free((uint64_t)ae5bin_stat_fd->stat_info.virt_addr);
+		if (ret < 0) {
+			vpf_err("[hw%d][ctx_id%d] ae5bin_stat_fd share_id %d, addr %p free failed\n",
+				vnode->hw_id, vnode->ctx_id, ae5bin_stat_fd->ion_share_id,
+				ae5bin_stat_fd->stat_info.virt_addr);
+			ret = HB_FAILURE;
+		}
+		vpf_dbg("[hw%d][ctx_id%d] ae5bin_stat_fd share_id %d, phy 0x%lx virt %p\n",
+			vnode->hw_id, vnode->ctx_id, ae5bin_stat_fd->ion_share_id,
+			ae5bin_stat_fd->stat_info.phy_addr, ae5bin_stat_fd->stat_info.virt_addr);
+	}
+	memset(ae5bin_stat_fd, 0, sizeof(*ae5bin_stat_fd));
+
+	// awb_stat_fd
+	if (awb_stat_fd->ion_share_id) {
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		ret = isp_hb_mem_free((uint64_t)awb_stat_fd->stat_info.virt_addr);
+		if (ret < 0) {
+			vpf_err("[hw%d][ctx_id%d] awb_stat_fd share_id %d, addr %p free failed\n",
+				vnode->hw_id, vnode->ctx_id, awb_stat_fd->ion_share_id,
+				awb_stat_fd->stat_info.virt_addr);
+			ret = HB_FAILURE;
+		}
+		vpf_dbg("[hw%d][ctx_id%d] awb_stat_fd share_id %d, phy 0x%lx virt %p\n",
+			vnode->hw_id, vnode->ctx_id, awb_stat_fd->ion_share_id,
+			awb_stat_fd->stat_info.phy_addr, awb_stat_fd->stat_info.virt_addr);
+	}
+	memset(awb_stat_fd, 0, sizeof(*awb_stat_fd));
+
+	return ret;
+}
+
+
+/**
+ * @NO{S08E06C02U}
+ * @ASIL{B}
  * @brief check ptx point address valid
  *
  * @param[in] const isp_context_t *ptx: pctx data address
@@ -1052,15 +1167,20 @@ int32_t hbn_isp_get_module_control(hbn_vnode_handle_t vnode_fd, isp_module_ctrl_
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 int32_t hbn_isp_get_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t *ae_statistics, int32_t time_out)
 {
 	int32_t ret;
 	isp_ae_time_statistics_t ae_time_statistics;
-	void *virt_addr;
+	isp_ae_time_statistics_t *ae_stat_fd;
 	hb_mem_common_buf_t hb_mem = { 0 };
 	hb_mem_common_buf_t hb_mem_need = { 0 };
 	vpf_ext_ctrl_t ext_data;
 	vnode_entity_t *vnode;
+	isp_stat_fd_t *p_stat_fd;
+	isp_attr_t isp_attr = {0};
+	uint32_t buf_num = 0u;
 
 	vnode = magic_fd_trans_vnode(vnode_fd);
 	if (vnode == NULL) {
@@ -1074,6 +1194,12 @@ int32_t hbn_isp_get_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t 
 		return ret;
 	}
 
+	p_stat_fd = get_isp_stat_fd(vnode);
+	if (p_stat_fd == NULL) {
+		ret = -HBN_STATUS_ISP_INVALID_NULL_PTR;
+		return ret;
+	}
+
 	ae_time_statistics.time_out = time_out;
 	ext_data.id = (uint32_t)supply_id_get_ae_statistics;
 	ext_data.arg = &ae_time_statistics;
@@ -1084,27 +1210,63 @@ int32_t hbn_isp_get_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		ret = -HBN_STATUS_ISP_GET_CONTROL_FAIL;
+		vpf_err("[hw%d][ctx_id%d]isp get ae stat failed!\n", vnode->hw_id, vnode->ctx_id);
 		return ret;
 	}
 
 	if ((ae_time_statistics.stat_info.phy_addr != 0ul) &&
 	    (ae_time_statistics.stat_info.virt_addr != NULL)) {
-		//virt_addr = phy_vir_pipe(isp_pipe, ae_time_statistics.stat_info.phy_addr, HISTOGRAM_BUFFER_SIZE_BYTES);
-		hb_mem.share_id = ae_time_statistics.ion_share_id;
-		hb_mem.phys_addr = ae_time_statistics.stat_info.phy_addr;
-		hb_mem.size = (uint64_t)HISTOGRAM_BUFFER_SIZE_BYTES;
-		hb_mem.flags = (int64_t)((uint32_t)HB_MEM_USAGE_CPU_READ_OFTEN | (uint32_t)HB_MEM_USAGE_CPU_WRITE_OFTEN);
-		ret = isp_hb_mem_import(&hb_mem, &hb_mem_need);
-		if (ret < 0) {
-			if (vnode->vflow != NULL)
-				vpf_err("[hw%d][flow%d]import_com_buf phys_addr %lx failed ret%d", vnode->hw_id,
-					vnode->vflow->flow_id, hb_mem.phys_addr, ret);
-			else
-				vpf_err("[hw%d][ctx_id%d]import_com_buf phys_addr %lx failed ret%d", vnode->hw_id,
-					vnode->ctx_id, hb_mem.phys_addr, ret);
-			return ret;
+		ae_statistics->buf_idx = ae_time_statistics.stat_info.buf_idx;
+		ae_stat_fd = &p_stat_fd->ae_stat_fd;
+		if (ae_stat_fd->ion_share_id != ae_time_statistics.ion_share_id) {
+			if (ae_stat_fd->ion_share_id != 0) {
+				vpf_warn("[hw%d][ctx_id%d] Unexpected (old:%d new:%d)\n", vnode->hw_id, vnode->ctx_id,
+						ae_stat_fd->ion_share_id, ae_time_statistics.ion_share_id);
+
+				//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+				ret = isp_hb_mem_free((uint64_t)ae_stat_fd->stat_info.virt_addr);
+				if (ret < 0) {
+					hbn_isp_release_ae_statistics(vnode_fd, ae_statistics);
+					vpf_err("[hw%d][ctx_id%d] ae buf%d share_id %d, addr %p free failed\n",
+							vnode->hw_id, vnode->ctx_id, ae_statistics->buf_idx,
+							ae_stat_fd->ion_share_id, ae_stat_fd->stat_info.virt_addr);
+					return ret;
+				}
+				memset(ae_stat_fd, 0, sizeof(*ae_stat_fd));
+			}
+			ret = hbn_vnode_get_attr(vnode_fd, &isp_attr);
+			if (ret != 0) {
+				hbn_isp_release_ae_statistics(vnode_fd, ae_statistics);
+				vpf_err("[hw%d][ctx_id%d] ae get attr failed\n", vnode->hw_id, vnode->ctx_id);
+				return ret;
+			}
+
+			buf_num = isp_attr.isp_sw_ctrl.ae_stat_buf_en >> 16u;
+			hb_mem.share_id = ae_time_statistics.ion_share_id;
+			hb_mem.phys_addr = ae_time_statistics.stat_info.phy_addr - ae_statistics->buf_idx * (uint64_t)HISTOGRAM_BUFFER_SIZE_BYTES;
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+			hb_mem.size = (uint64_t)((uint32_t)HISTOGRAM_BUFFER_SIZE_BYTES * buf_num);
+			hb_mem.flags = (int64_t)((uint32_t)HB_MEM_USAGE_CPU_READ_OFTEN | (uint32_t)HB_MEM_USAGE_CPU_WRITE_OFTEN);
+			ret = isp_hb_mem_import(&hb_mem, &hb_mem_need);
+			if (ret < 0) {
+				if (vnode->vflow != NULL)
+					vpf_err("[hw%d][flow%d]import_com_buf phys_addr %lx failed ret%d", vnode->hw_id,
+						vnode->vflow->flow_id, hb_mem.phys_addr, ret);
+				else
+					vpf_err("[hw%d][ctx_id%d]import_com_buf phys_addr %lx failed ret%d", vnode->hw_id,
+						vnode->ctx_id, hb_mem.phys_addr, ret);
+				hbn_isp_release_ae_statistics(vnode_fd, ae_statistics);
+				return ret;
+			}
+			ae_stat_fd->ion_share_id = hb_mem_need.share_id;
+			ae_stat_fd->stat_info.virt_addr = hb_mem_need.virt_addr;
+			ae_stat_fd->stat_info.phy_addr = hb_mem_need.phys_addr;
 		}
-		virt_addr = hb_mem_need.virt_addr;
+
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		vpf_dbg("[hw%d][ctx_id%d] %s buf%d:%d share_id %d, phy 0x%lx virt %p\n",
+			vnode->hw_id, vnode->ctx_id, hb_mem.flags ? "Import" : "Find", buf_num, ae_statistics->buf_idx,
+			ae_stat_fd->ion_share_id, ae_stat_fd->stat_info.phy_addr, ae_stat_fd->stat_info.virt_addr);
 	} else {
 		if (vnode->vflow != NULL)
 			vpf_err("[hw%d][flow%d]get_ae_statistics:the address is error!\n", vnode->hw_id, vnode->vflow->flow_id);
@@ -1114,10 +1276,11 @@ int32_t hbn_isp_get_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t 
 		return HB_FAILURE;
 	}
 
-	ae_statistics->data = (void *)virt_addr; /*PRQA S 2916*/
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	ae_statistics->data = ae_stat_fd->stat_info.virt_addr + ae_statistics->buf_idx * HISTOGRAM_BUFFER_SIZE_BYTES;
 	ae_statistics->len = (uint32_t)HISTOGRAM_BUFFER_SIZE_BYTES;
 	ae_statistics->frame_id = ae_time_statistics.stat_info.frame_id;
-	ae_statistics->buf_idx = ae_time_statistics.stat_info.buf_idx;
 	ae_statistics->timestamp = ae_time_statistics.stat_info.timestamp;
 
 	if (vnode->vflow != NULL)
@@ -1126,7 +1289,6 @@ int32_t hbn_isp_get_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t 
 	else
 		vpf_dbg("[hw%d][ctx_id%d]ae_statistics->data = %p, ae_statistics->len = %d!\n", vnode->hw_id, vnode->ctx_id,
 			ae_statistics->data, ae_statistics->len);
-
 
 	return ret;
 }
@@ -1172,40 +1334,6 @@ int32_t hbn_isp_release_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistic
 		return ret;
 	}
 
-	if ((void *)HB_NULL != ae_statistics->data && 0u != ae_statistics->len) {
-		if ((uint32_t)HISTOGRAM_BUFFER_SIZE_BYTES != ae_statistics->len) {
-			if (vnode->vflow != NULL)
-				vpf_warn("[hw%d][flow%d]ae_statistics->data = %p, ae_statistics->len = %d, is error!\n",
-					 vnode->hw_id, vnode->vflow->flow_id, ae_statistics->data, ae_statistics->len);
-			else
-				vpf_warn("[hw%d][ctx_id%d]ae_statistics->data = %p, ae_statistics->len = %d, is error!\n",
-					 vnode->hw_id, vnode->ctx_id, ae_statistics->data, ae_statistics->len);
-			ae_statistics->len = (uint32_t)HISTOGRAM_BUFFER_SIZE_BYTES;
-		}
-		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-		ret = isp_hb_mem_free((uint64_t)ae_statistics->data);
-		//ret = munmap(ae_statistics->data, ae_statistics->len);
-		if (ret < 0) {
-			if (vnode->vflow != NULL)
-				vpf_err("[hw%d][flow%d]ae_statistics->data = %p, unmap failed!\n", vnode->hw_id,
-					vnode->vflow->flow_id, ae_statistics->data);
-			else
-				vpf_err("[hw%d][ctx_id%d]ae_statistics->data = %p, unmap failed!\n", vnode->hw_id,
-					vnode->ctx_id, ae_statistics->data);
-
-			return ret;
-		}
-	} else {
-		if (vnode->vflow != NULL)
-			vpf_err("[hw%d][flow%d]ae_statistics->data = %p, ae_statistics->len = %d, is error!\n", vnode->hw_id,
-				vnode->vflow->flow_id, ae_statistics->data, ae_statistics->len);
-		else
-			vpf_err("[hw%d][ctx_id%d]ae_statistics->data = %p, ae_statistics->len = %d, is error!\n", vnode->hw_id,
-				vnode->ctx_id, ae_statistics->data, ae_statistics->len);
-
-		return -HBN_STATUS_ISP_INVALID_NULL_PTR;
-	}
-
 	ae_time_statistics.stat_info.buf_idx = ae_statistics->buf_idx;
 	ext_data.id = (uint32_t)supply_id_release_ae_statistics;
 	ext_data.arg = &ae_time_statistics;
@@ -1242,16 +1370,20 @@ int32_t hbn_isp_release_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistic
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 int32_t hbn_isp_get_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t *awb_statistics, int32_t time_out)
 {
 	int32_t ret;
 	isp_awb_time_statistics_t awb_time_statistics;
-	void *virt_addr;
+	isp_awb_time_statistics_t *awb_stat_fd;
 	hb_mem_common_buf_t hb_mem = { 0 };
 	hb_mem_common_buf_t hb_mem_need = { 0 };
 	vpf_ext_ctrl_t ext_data;
 	vnode_entity_t *vnode;
 	uint32_t path_info;
+	isp_stat_fd_t *p_stat_fd;
+	isp_attr_t isp_attr = {0};
+	uint32_t buf_num = 0u;
 
 	vnode = magic_fd_trans_vnode(vnode_fd);
 	if (vnode == NULL) {
@@ -1270,6 +1402,11 @@ int32_t hbn_isp_get_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t
 		return ret;
 	}
 
+	p_stat_fd = get_isp_stat_fd(vnode);
+	if (p_stat_fd == NULL) {
+		ret = -HBN_STATUS_ISP_INVALID_NULL_PTR;
+		return ret;
+	}
 	awb_time_statistics.time_out = time_out;
 
 	ext_data.id = (uint32_t)supply_id_get_awb_statistics;
@@ -1280,35 +1417,70 @@ int32_t hbn_isp_get_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
+		vpf_err("[hw%d][ctx_id%d]isp get awb stat failed\n", vnode->hw_id, vnode->ctx_id);
 		ret = -HBN_STATUS_ISP_GET_CONTROL_FAIL;
 		return ret;
 	}
 
 	if ((awb_time_statistics.stat_info.phy_addr != 0uL) &&
 	    (awb_time_statistics.stat_info.virt_addr != NULL)) {
-		//virt_addr = (void *)phy_vir_pipe(isp_pipe, awb_time_statistics.stat_info.phy_addr, (uint32_t)AWB_BUFFER_SIZE_BYTES);
-		hb_mem.share_id = awb_time_statistics.ion_share_id;
-		hb_mem.phys_addr = awb_time_statistics.stat_info.phy_addr;
-		hb_mem.size = (uint64_t)AWB_BUFFER_SIZE_BYTES;
-		hb_mem.flags = (int64_t)((uint32_t)HB_MEM_USAGE_CPU_READ_OFTEN | (uint32_t)HB_MEM_USAGE_CPU_WRITE_OFTEN);
-		ret = isp_hb_mem_import(&hb_mem, &hb_mem_need);
-		if (ret < 0) {
-			vpf_err("[hw%d][path_info%d]import_com_buf phys_addr %lx failed ret%d", vnode->hw_id,
-				path_info, hb_mem.phys_addr, ret);
-			return ret;
+		awb_statistics->buf_idx = awb_time_statistics.stat_info.buf_idx;
+		awb_stat_fd = &p_stat_fd->awb_stat_fd;
+		if (awb_stat_fd->ion_share_id != awb_time_statistics.ion_share_id) {
+			if (awb_stat_fd->ion_share_id != 0) {
+				vpf_warn("[hw%d][ctx_id%d] Unexpected (old:%d new:%d)\n", vnode->hw_id, vnode->ctx_id,
+						awb_stat_fd->ion_share_id, awb_time_statistics.ion_share_id);
+
+				//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+				ret = isp_hb_mem_free((uint64_t)awb_stat_fd->stat_info.virt_addr);
+				if (ret < 0) {
+					hbn_isp_release_awb_statistics(vnode_fd, awb_statistics);
+					vpf_err("[hw%d][ctx_id%d] awb buf%d share_id %d, addr %p free failed\n",
+							vnode->hw_id, vnode->ctx_id, awb_statistics->buf_idx,
+							awb_stat_fd->ion_share_id, awb_stat_fd->stat_info.virt_addr);
+					return ret;
+				}
+				memset(awb_stat_fd, 0, sizeof(*awb_stat_fd));
+			}
+			ret = hbn_vnode_get_attr(vnode_fd, &isp_attr);
+			if (ret != 0) {
+				hbn_isp_release_awb_statistics(vnode_fd, awb_statistics);
+				vpf_err("[hw%d][ctx_id%d] awb get attr failed\n", vnode->hw_id, vnode->ctx_id);
+				return ret;
+			}
+
+			buf_num = isp_attr.isp_sw_ctrl.awb_stat_buf_en >> 16u;
+			hb_mem.share_id = awb_time_statistics.ion_share_id;
+			hb_mem.phys_addr = awb_time_statistics.stat_info.phy_addr - awb_statistics->buf_idx * (uint64_t)AWB_BUFFER_SIZE_BYTES;
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+			hb_mem.size = (uint64_t)((uint32_t)AWB_BUFFER_SIZE_BYTES * buf_num);
+			hb_mem.flags = (int64_t)((uint32_t)HB_MEM_USAGE_CPU_READ_OFTEN | (uint32_t)HB_MEM_USAGE_CPU_WRITE_OFTEN);
+			ret = isp_hb_mem_import(&hb_mem, &hb_mem_need);
+			if (ret < 0) {
+				vpf_err("[hw%d][path_info%d]import_com_buf phys_addr %lx failed ret%d", vnode->hw_id,
+					path_info, hb_mem.phys_addr, ret);
+				hbn_isp_release_awb_statistics(vnode_fd, awb_statistics);
+				return ret;
+			}
+			awb_stat_fd->ion_share_id = hb_mem_need.share_id;
+			awb_stat_fd->stat_info.virt_addr = hb_mem_need.virt_addr;
+			awb_stat_fd->stat_info.phy_addr = hb_mem_need.phys_addr;
 		}
-		virt_addr = hb_mem_need.virt_addr;
+
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		vpf_dbg("[hw%d][ctx_id%d] %s buf%d:%d share_id %d, phy 0x%lx virt %p\n",
+			vnode->hw_id, vnode->ctx_id, hb_mem.flags ? "Import" : "Find", buf_num, awb_statistics->buf_idx,
+			awb_stat_fd->ion_share_id, awb_stat_fd->stat_info.phy_addr, awb_stat_fd->stat_info.virt_addr);
 	} else {
 		vpf_err("[hw%d][path_info%d]get_awb_statistics:the address is error!\n", vnode->hw_id,
 			path_info);
 		return -HBN_STATUS_ISP_INVALID_NULL_PTR;
 	}
 
-	awb_statistics->data = (void *)virt_addr; /*PRQA S 2916*/
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	awb_statistics->data = awb_stat_fd->stat_info.virt_addr + awb_statistics->buf_idx * (uint32_t)AWB_BUFFER_SIZE_BYTES;
 	awb_statistics->len = (uint32_t)AWB_BUFFER_SIZE_BYTES;
-	awb_statistics->buf_idx = awb_time_statistics.stat_info.buf_idx;
-	awb_statistics->frame_id =
-		awb_time_statistics.stat_info.frame_id; //((uint32_t *)virt_addr)[AWB_BUFFER_FRAME_COUNTER_OFFSET];
+	awb_statistics->frame_id =awb_time_statistics.stat_info.frame_id;
 	awb_statistics->timestamp = awb_time_statistics.stat_info.timestamp;
 	vpf_dbg("[hw%d][path_info%d]awb_statistics:frame_id = %d,bufindex = %d!\n", vnode->hw_id, path_info,
 		awb_statistics->frame_id, awb_statistics->buf_idx);
@@ -1354,38 +1526,6 @@ int32_t hbn_isp_release_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statisti
 	ret = isp_check_pointer((const HB_VOID *)awb_statistics);
 	if (HB_SUCCESS != ret) {
 		return ret;
-	}
-
-	if ((void *)HB_NULL != awb_statistics->data && 0u != awb_statistics->len) {
-		if ((uint32_t)AWB_BUFFER_SIZE_BYTES != awb_statistics->len) {
-			if (vnode->vflow != NULL)
-				vpf_warn("[hw%d][flow%d]awb_statistics->data = %p, awb_statistics->len = %d, is error!\n",
-					 vnode->hw_id, vnode->vflow->flow_id, awb_statistics->data, awb_statistics->len);
-			else
-				vpf_warn("[hw%d][ctx_id%d]awb_statistics->data = %p, awb_statistics->len = %d, is error!\n",
-					 vnode->hw_id, vnode->ctx_id, awb_statistics->data, awb_statistics->len);
-			awb_statistics->len = (uint32_t)AWB_BUFFER_SIZE_BYTES;
-		}
-		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-		ret = isp_hb_mem_free((uint64_t)awb_statistics->data);
-		if (ret < 0) {
-			if (vnode->vflow != NULL)
-				vpf_err("[hw%d][flow%d]awb_statistics->data = %p, unmap failed!\n", vnode->hw_id,
-					vnode->vflow->flow_id, awb_statistics->data);\
-			else
-				vpf_err("[hw%d][ctx_id%d]awb_statistics->data = %p, unmap failed!\n", vnode->hw_id,
-					vnode->ctx_id, awb_statistics->data);\
-			return ret;
-		}
-	} else {
-		if (vnode->vflow != NULL)
-			vpf_err("[hw%d][flow%d]awb_statistics->data = %p, awb_statistics->len = %d, is error!\n", vnode->hw_id,
-				vnode->vflow->flow_id, awb_statistics->data, awb_statistics->len);
-		else
-			vpf_err("[hw%d][ctx_id%d]awb_statistics->data = %p, awb_statistics->len = %d, is error!\n", vnode->hw_id,
-				vnode->ctx_id, awb_statistics->data, awb_statistics->len);
-
-		return -HBN_STATUS_ISP_INVALID_NULL_PTR;
 	}
 
 	awb_time_statistics.stat_info.buf_idx = awb_statistics->buf_idx;
@@ -1865,15 +2005,20 @@ int32_t hbn_isp_get_awb_info(hbn_vnode_handle_t vnode_fd, awb_info_t *awb_info)
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 int32_t hbn_isp_get_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t *isp_ae5bin_stats, int32_t time_out)
 {
 	int32_t ret;
 	isp_ae5bin_time_statistics_t ae5bin_time_statistics;
-	void *virt_addr;
+	isp_ae5bin_time_statistics_t *ae5bin_stat_fd;
 	hb_mem_common_buf_t hb_mem = { 0 };
 	hb_mem_common_buf_t hb_mem_need = { 0 };
 	vpf_ext_ctrl_t ext_data;
 	vnode_entity_t *vnode;
+	isp_stat_fd_t *p_stat_fd;
+	isp_attr_t isp_attr = {0};
+	uint32_t buf_num = 0u;
 
 	vnode = magic_fd_trans_vnode(vnode_fd);
 	if (vnode == NULL) {
@@ -1884,6 +2029,12 @@ int32_t hbn_isp_get_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_statistic
 
 	ret = isp_check_pointer((const HB_VOID *)isp_ae5bin_stats);
 	if (HB_SUCCESS != ret) {
+		return ret;
+	}
+
+	p_stat_fd = get_isp_stat_fd(vnode);
+	if (p_stat_fd == NULL) {
+		ret = -HBN_STATUS_ISP_INVALID_NULL_PTR;
 		return ret;
 	}
 
@@ -1905,21 +2056,57 @@ int32_t hbn_isp_get_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_statistic
 
 	if ((ae5bin_time_statistics.stat_info.phy_addr != 0ul) &&
 	    (ae5bin_time_statistics.stat_info.virt_addr != NULL)) {
-		hb_mem.share_id = ae5bin_time_statistics.ion_share_id;
-		hb_mem.phys_addr = ae5bin_time_statistics.stat_info.phy_addr;
-		hb_mem.size = (uint64_t)ISP_AE_5BIN_LEN;
-		hb_mem.flags = (int64_t)((uint32_t)HB_MEM_USAGE_CPU_READ_OFTEN | (uint32_t)HB_MEM_USAGE_CPU_WRITE_OFTEN);
-		ret = isp_hb_mem_import(&hb_mem, &hb_mem_need);
-		if (ret < 0) {
-			if (vnode->vflow != NULL)
-				vpf_err("[hw%d][flow%d]import_com_buf phys_addr %lx failed ret%d", vnode->hw_id,
-					vnode->vflow->flow_id, hb_mem.phys_addr, ret);
-			else
-				vpf_err("[hw%d][ctx_id%d]import_com_buf phys_addr %lx failed ret%d", vnode->hw_id,
-					vnode->ctx_id, hb_mem.phys_addr, ret);
-			return ret;
+		isp_ae5bin_stats->buf_idx = ae5bin_time_statistics.stat_info.buf_idx;
+		ae5bin_stat_fd = &p_stat_fd->ae5bin_stat_fd;
+		if (ae5bin_stat_fd->ion_share_id != ae5bin_time_statistics.ion_share_id) {
+			if (ae5bin_stat_fd->ion_share_id != 0) {
+				vpf_warn("[hw%d][ctx_id%d] Unexpected (old:%d new:%d)\n", vnode->hw_id, vnode->ctx_id,
+						ae5bin_stat_fd->ion_share_id, ae5bin_time_statistics.ion_share_id);
+
+				//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+				ret = isp_hb_mem_free((uint64_t)ae5bin_stat_fd->stat_info.virt_addr);
+				if (ret < 0) {
+					hbn_isp_release_ae5bin_statistics(vnode_fd, isp_ae5bin_stats);
+					vpf_err("[hw%d][ctx_id%d] ae5bin buf%d share_id %d, addr %p free failed\n",
+							vnode->hw_id, vnode->ctx_id, isp_ae5bin_stats->buf_idx,
+							ae5bin_stat_fd->ion_share_id, ae5bin_stat_fd->stat_info.virt_addr);
+					return ret;
+				}
+				memset(ae5bin_stat_fd, 0, sizeof(*ae5bin_stat_fd));
+			}
+			ret = hbn_vnode_get_attr(vnode_fd, &isp_attr);
+			if (ret != 0) {
+				hbn_isp_release_ae5bin_statistics(vnode_fd, isp_ae5bin_stats);
+				vpf_err("[hw%d][ctx_id%d] ae5bin get attr failed\n", vnode->hw_id, vnode->ctx_id);
+				return ret;
+			}
+
+			buf_num = isp_attr.isp_sw_ctrl.ae5bin_stat_buf_en >> 16u;
+			hb_mem.share_id = ae5bin_time_statistics.ion_share_id;
+			hb_mem.phys_addr = ae5bin_time_statistics.stat_info.phy_addr - isp_ae5bin_stats->buf_idx * (uint64_t)ISP_AE_5BIN_LEN;
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+			hb_mem.size = (uint64_t)((uint32_t)ISP_AE_5BIN_LEN * buf_num);
+			hb_mem.flags = (int64_t)((uint32_t)HB_MEM_USAGE_CPU_READ_OFTEN | (uint32_t)HB_MEM_USAGE_CPU_WRITE_OFTEN);
+			ret = isp_hb_mem_import(&hb_mem, &hb_mem_need);
+			if (ret < 0) {
+				if (vnode->vflow != NULL)
+					vpf_err("[hw%d][flow%d]import_com_buf phys_addr %lx failed ret%d", vnode->hw_id,
+						vnode->vflow->flow_id, hb_mem.phys_addr, ret);
+				else
+					vpf_err("[hw%d][ctx_id%d]import_com_buf phys_addr %lx failed ret%d", vnode->hw_id,
+						vnode->ctx_id, hb_mem.phys_addr, ret);
+				hbn_isp_release_ae5bin_statistics(vnode_fd, isp_ae5bin_stats);
+				return ret;
+			}
+			ae5bin_stat_fd->ion_share_id = hb_mem_need.share_id;
+			ae5bin_stat_fd->stat_info.virt_addr = hb_mem_need.virt_addr;
+			ae5bin_stat_fd->stat_info.phy_addr = hb_mem_need.phys_addr;
 		}
-		virt_addr = hb_mem_need.virt_addr;
+
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		vpf_dbg("[hw%d][ctx_id%d] %s buf%d:%d share_id %d, phy 0x%lx virt %p\n",
+			vnode->hw_id, vnode->ctx_id, hb_mem.flags ? "Import" : "Find", buf_num, isp_ae5bin_stats->buf_idx,
+			ae5bin_stat_fd->ion_share_id, ae5bin_stat_fd->stat_info.phy_addr, ae5bin_stat_fd->stat_info.virt_addr);
 	} else {
 		if (vnode->vflow != NULL)
 			vpf_err("[hw%d][flow%d]get_ae5bin stats:the address is error!\n", vnode->hw_id, vnode->vflow->flow_id);
@@ -1928,11 +2115,10 @@ int32_t hbn_isp_get_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_statistic
 		return HB_FAILURE;
 	}
 
-	isp_ae5bin_stats->data = (void *)virt_addr; /*PRQA S 2916*/
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	isp_ae5bin_stats->data = ae5bin_stat_fd->stat_info.virt_addr + isp_ae5bin_stats->buf_idx * ISP_AE_5BIN_LEN;
 	isp_ae5bin_stats->len = (uint32_t)ISP_AE_5BIN_LEN;
-
 	isp_ae5bin_stats->frame_id = ae5bin_time_statistics.stat_info.frame_id;
-	isp_ae5bin_stats->buf_idx = ae5bin_time_statistics.stat_info.buf_idx;
 	isp_ae5bin_stats->timestamp = ae5bin_time_statistics.stat_info.timestamp;
 
 	return ret;
@@ -1966,7 +2152,6 @@ int32_t hbn_isp_release_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_stati
 	isp_ae5bin_time_statistics_t ae5bin_time_statistics;
 	vpf_ext_ctrl_t ext_data;
 	vnode_entity_t *vnode;
-	uint32_t path_info;
 
 	vnode = magic_fd_trans_vnode(vnode_fd);
 	if (vnode == NULL) {
@@ -1975,40 +2160,16 @@ int32_t hbn_isp_release_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_stati
 		return ret;
 	}
 
-	if (vnode->vflow != NULL)
-		path_info = vnode->vflow->flow_id;
-	else
-		path_info = (uint32_t)vnode->ctx_id;
-
 	ret = isp_check_pointer((const HB_VOID *)isp_ae5bin_stats);
 	if (HB_SUCCESS != ret) {
 		return ret;
-	}
-
-	if ((void *)HB_NULL != isp_ae5bin_stats->data && 0u != isp_ae5bin_stats->len) {
-		if ((uint32_t)ISP_AE_5BIN_LEN != isp_ae5bin_stats->len) {
-			vpf_warn("[hw%d][path_info%d]isp_ae5bin_stats->data = %p, ae_statistics->len = %d, is error!\n",
-				 vnode->hw_id, path_info, isp_ae5bin_stats->data, isp_ae5bin_stats->len);
-			isp_ae5bin_stats->len = (uint32_t)ISP_AE_5BIN_LEN;
-		}
-		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-		ret = isp_hb_mem_free((uint64_t)isp_ae5bin_stats->data);
-		if (ret < 0) {
-			vpf_err("[hw%d][path_info%d]isp_ae5bin_stats->data = %p, unmap failed!\n", vnode->hw_id,
-				path_info, isp_ae5bin_stats->data);
-			return ret;
-		}
-	} else {
-		vpf_err("[hw%d][path_info%d]isp_ae5bin_stats->data = %p, isp_ae5bin_stats->len = %d, is error!\n", vnode->hw_id,
-			path_info, isp_ae5bin_stats->data, isp_ae5bin_stats->len);
-		return -HBN_STATUS_ISP_INVALID_NULL_PTR;
 	}
 
 	ae5bin_time_statistics.stat_info.buf_idx = isp_ae5bin_stats->buf_idx;
 	ext_data.id = (uint32_t)supply_id_release_ae5bin_statistics;
 	ext_data.arg = &ae5bin_time_statistics;
 #ifdef __QNX__
-	ext_data.data_size = (int32_t)sizeof(isp_statistics_t);
+	ext_data.data_size = (int32_t)sizeof(isp_ae5bin_time_statistics_t);
 #endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {

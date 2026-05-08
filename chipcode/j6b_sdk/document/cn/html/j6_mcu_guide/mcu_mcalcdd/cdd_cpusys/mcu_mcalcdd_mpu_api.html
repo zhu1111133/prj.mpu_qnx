@@ -47,7 +47,7 @@
   
   
     <title>3.14.2. MPU应用程序接口</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.14.3. MPU功能集成指导" href="mcu_mcalcdd_mpu_usage.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -378,6 +378,8 @@
         <li class="md-nav__item"><a href="#mpu-dump-type" class="md-nav__link">3.14.2.1.7. MPU_Dump_Type</a>
         </li>
         <li class="md-nav__item"><a href="#dumpdata" class="md-nav__link">3.14.2.1.8. DumpData</a>
+        </li>
+        <li class="md-nav__item"><a href="#mpu-access-permission" class="md-nav__link">3.14.2.1.9. MPU_Access_Permission</a>
         </li></ul>
             </nav>
         </li>
@@ -517,6 +519,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -569,6 +578,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -602,6 +625,8 @@
         <li class="md-nav__item"><a href="#mpu-dump-type" class="md-nav__link">3.14.2.1.7. MPU_Dump_Type</a>
         </li>
         <li class="md-nav__item"><a href="#dumpdata" class="md-nav__link">3.14.2.1.8. DumpData</a>
+        </li>
+        <li class="md-nav__item"><a href="#mpu-access-permission" class="md-nav__link">3.14.2.1.9. MPU_Access_Permission</a>
         </li></ul>
             </nav>
         </li>
@@ -824,6 +849,28 @@
 </tbody>
 </table>
 </section>
+<section id="mpu-access-permission">
+<h3 id="mpu-access-permission"><span class="section-number">3.14.2.1.9. </span>MPU_Access_Permission<a class="headerlink" href="#mpu-access-permission" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name:</strong></p></td>
+<td><p>MPU_Access_Permission</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Type:</strong></p></td>
+<td><p>struct</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Range:</strong></p></td>
+<td><p>Implementation specific</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description:</strong></p></td>
+<td><p>struct to store  access permission</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Available via:</strong></p></td>
+<td><p>MPU.h</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.14.2.2. </span>函数定义<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
@@ -843,7 +890,7 @@ Instance);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -859,7 +906,7 @@ Instance);</p></td>
 <td><p>Instance</p></td>
 <td><p>represents Which MPU
 controller to
-be configured</p></td>
+be initialized</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
 (inout)</strong></p></td>
@@ -879,7 +926,7 @@ value</strong></p></td>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>just check MPU constroller
+<td colspan="2"><p>just check MPU controller
 is support, with no actual functionality</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
@@ -907,7 +954,7 @@ Instance);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -943,7 +990,7 @@ value</strong></p></td>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>just check MPU constroller
+<td colspan="2"><p>just check MPU controller
 is support, with no actual functionality</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
@@ -971,7 +1018,7 @@ Instance);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1034,7 +1081,7 @@ Instance);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1050,7 +1097,7 @@ Instance);</p></td>
 <td><p>Instance</p></td>
 <td><p>represents Which MPU
 controller to
-be enable</p></td>
+be disabled</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
 (inout)</strong></p></td>
@@ -1098,7 +1145,7 @@ uint8 RegionIndex);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1170,7 +1217,7 @@ uint8 RegionIndex);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1244,7 +1291,7 @@ uint32 EndAddr );</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1328,7 +1375,7 @@ MPU_Access_Permission AP);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1406,7 +1453,7 @@ AttrIndex AttrNum);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1484,7 +1531,7 @@ MPU_Shareability SH);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1562,7 +1609,7 @@ MPU_Execute EX);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1607,7 +1654,7 @@ for the region</p></td>
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: set region executable OK</p>
-<p>E_NOT_OK: set region executable OK failed</p>
+<p>E_NOT_OK: set region executable failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
@@ -1640,7 +1687,7 @@ DumpData *OutData);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1666,14 +1713,14 @@ dump</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters
 (inout)</strong></p></td>
-<td><p>EX</p></td>
+<td><p>OutData</p></td>
 <td><p>store the dump data</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: dump OK</p>
-<p>E_NOT_OK: dump failed failed</p>
+<p>E_NOT_OK: dump failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>

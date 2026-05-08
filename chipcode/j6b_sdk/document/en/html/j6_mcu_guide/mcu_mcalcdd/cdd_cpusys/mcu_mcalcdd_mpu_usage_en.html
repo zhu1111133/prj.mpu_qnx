@@ -47,7 +47,7 @@
   
   
     <title>3.14.3. MPU Function Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.15. Resource/EcuC/Os User Manual" href="../resource_ecuc/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -472,6 +472,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -485,7 +492,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -520,14 +527,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -579,9 +593,8 @@
 <h2 id="mpu-api-instructions"><span class="section-number">3.14.3.2. </span>MPU API Instructions<a class="headerlink" href="#mpu-api-instructions" title="Link to this heading">¶</a></h2>
 <p>The following is an example of how to use the MPU:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Configure the start and end addresses of MPU region 0. Note that the lower 5 bits of the end address must be 0.</span>
-<span class="c1">// The MPU hardware automatically appends 1 when determining the range,</span>
-<span class="c1">// so if the set address is 0xcdfffc0, the actual address used by the hardware for range checking will be 0xcdfffff.0xcdfffff</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MPU_SetRegionAddr</span><span class="p">(</span><span class="n">MPU_R52_EL1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mh">0xc800000</span><span class="p">,</span><span class="w"> </span><span class="mh">0xcdfffc0</span><span class="p">)){</span>
+<span class="c1">// so the set end address is 0x400fffc0, the actual address used by the hardware for range checking will be 0x400fffff</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MPU_SetRegionAddr</span><span class="p">(</span><span class="n">MPU_R52_EL1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mh">0x40000000</span><span class="p">,</span><span class="w"> </span><span class="mh">0x400fffc0</span><span class="p">)){</span>
 <span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 addr failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="p">;</span>
 <span class="p">}</span>
@@ -598,17 +611,17 @@
 
 <span class="c1">// Set **region 0** to **outer shareable**.</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MPU_SetRegionShareability</span><span class="p">(</span><span class="n">MPU_R52_EL1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SH_OUTER_SHAREABLE</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 outer shable failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 outer shareable failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="p">;</span>
 <span class="p">}</span>
-<span class="n">LogSync</span><span class="p">(</span><span class="s">"set region outer shareble success</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="n">LogSync</span><span class="p">(</span><span class="s">"set region outer shareable success</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 
 <span class="c1">// Set **region 0** to be executable, allowing code execution within the corresponding address space.</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MPU_SetRegionExecutable</span><span class="p">(</span><span class="n">MPU_R52_EL1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">EXECUTABLE</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 excutable failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 executable failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="p">;</span>
 <span class="p">}</span>
-<span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 excutable</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 executable</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 
 <span class="c1">// Select the attribute index for **region 0**.</span>
 <span class="c1">// The meaning of each attribute must be referenced from the values in the MAIR0/MAIR1 registers.</span>
@@ -686,7 +699,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

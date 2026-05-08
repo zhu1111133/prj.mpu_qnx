@@ -60,11 +60,4 @@
 #define DIAG_PERIODIC_CHECK_MASK_INVALID      -4
 #define FUSA_QNX_THREAD_STACK_SIZE		(32 * 1024)
 
-/** @brief Autogen:typedef_ModuleId_QNX */
-typedef enum {
-    ModuleDiag_APPStart = 0x1000,        /*4096 Don't change this enum!!!*/
-    ModuleId_APPInitrc = 0x1001,        /*4097 For Initrc */
-    ModuleDiag_APPMax = 0x1FFF,
-}Hobot_ModuleId_QNX;
-
 #endif /*ifndef HOBOT_DIAG_ID_QNX_H_*/

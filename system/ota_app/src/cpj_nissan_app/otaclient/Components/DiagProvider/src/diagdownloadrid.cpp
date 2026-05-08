@@ -75,26 +75,15 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_PROGRAM_DEPENDENCY_CHECK: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-
         Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
-        const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
 
-        if (counter == 3000) {
-            Log_Error(m_paraRef.log) << "Max Programming Dependency check";
-            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
-        }
-        else {
-            // ToDo compatibility check, currently by pass
-            RID_FF01_ProgramDepedenceCheckStartAck ridFf01ProgramDepedenceCheckAck{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
-            Vector<UInt8> data{ridFf01ProgramDepedenceCheckAck.getPayload()};
+        auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
 
-            operationOutput.responseData.assign(data.begin(), data.end());
-            OtaPersistence::setProgrammingDependencyCheckCounter(m_paraRef.persistence, counter + 1);
-
-            promise.set_value(operationOutput);
-            Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
-            Log_Trace(m_paraRef.log) << toString(data);
-        }
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
+        Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
     case RID_SECURITY_SIGNATURE_VERIFY: {
@@ -194,8 +183,15 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
         auto l_diagRid02A2SwitchAbBankStart = m_providerPtr->diagRid02A2SwitchAbBankStart(reqData).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{l_diagRid02A2SwitchAbBankStart.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
 
+        // If DiagProvider/NSM indicated failure, return NRC22
+        if (!data.empty() && data[0] != static_cast<uint8_t>(RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful)) {
+            Log_Error(m_paraRef.log) << "RID_02A2: switch AB bank failed (NSM rejected or ota_tool error), returning NRC22";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            break;
+        }
+
+        operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
         Log_Trace(m_paraRef.log) << toString(data);
         Log_Info(m_paraRef.log) << "Start() for RID_02A2 switch AB bank done";
@@ -213,6 +209,20 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         promise.set_value(operationOutput);
         Log_Trace(m_paraRef.log) << toString(data);
         Log_Info(m_paraRef.log) << "Start() for RID_FF06 self check done";
+        break;
+    }
+    case RID_02A4: {
+        Log_Info(m_paraRef.log) << "Start() for RID_02A4";
+        // Response data of positive response message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+
+        auto l_diagRid02A4Start = m_providerPtr->diag_RID_02A4_Start(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{l_diagRid02A4Start.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Start() for RID_02A4 done";
         break;
     }
     default: {
@@ -240,7 +250,7 @@ DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
         // Dummy response: Successful = 0x20
         operationOutput.responseData.push_back(0x20);
         promise.set_value(operationOutput);
-        Log_Info(m_paraRef.log) << "RequestResults() for RID_C001 Done";
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C000 Done";
         break;
     }
     case RID_C001: {

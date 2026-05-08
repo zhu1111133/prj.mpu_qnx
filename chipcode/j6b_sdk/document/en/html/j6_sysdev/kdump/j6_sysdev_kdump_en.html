@@ -47,7 +47,7 @@
   
   
     <title>21.1. Kdump Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="J6X Bringup Guide" href="../../j6_bringup/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -338,7 +338,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -428,7 +428,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -463,14 +463,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -507,44 +514,22 @@
             
   <section id="kdump-introduction">
 <h1 id="j6-sysdev-kdump-j6-sysdev-kdump-en--page-root"><span class="section-number">21.1. </span>Kdump Introduction<a class="headerlink" href="#j6-sysdev-kdump-j6-sysdev-kdump-en--page-root" title="Link to this heading">¶</a></h1>
-<p>This section mainly introduces how Kdump generates and parses dump information. When a QNX system undergoes a shutdown, we can analyze the shutdown log together with the BlackBerry documentation (see: <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.technotes/topic/proc_dump.html">https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.technotes/topic/proc_dump.html</a>
-).However, the shutdown logs alone are often insufficient to clearly identify the root cause. Therefore, we need to integrate BlackBerry’s kdumper-mem functionality and, together with symbol files, obtain additional information such as call stacks.</p>
+<p>This section mainly introduces how Kdump generates and parses dump information. When a QNX system undergoes a shutdown, we can analyze the shutdown log together with the BlackBerry documentation (see: <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.technotes/topic/proc_dump.html">kdump info</a>).
+However, the shutdown logs alone are often insufficient to clearly identify the root cause. Therefore, we need to integrate BlackBerry’s kdumper-mem functionality and, together with symbol files, obtain additional information such as call stacks.</p>
 </section>
 <section id="preparation">
 <h1 id="preparation"><span class="section-number">21.2. </span>Preparation<a class="headerlink" href="#preparation" title="Link to this heading">¶</a></h1>
 <ol class="arabic simple">
-<li><p>Obtain BlackBerry’s kdumper-mem binary and place it in build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys/kdumper-mem(it must be placed in this exact path).</p></li>
-</ol>
-<p>2. Obtain BlackBerry’s mem-dumper and place it in either the system partition or the boot partition. You can refer to Horizon’s example, which places it in:
-build_tools/Compiler/self/mem-dumper.</p>
-<ol class="arabic simple" start="3">
-<li><p>Uncomment the line “kdumper-mem -b0x480000000 -l384 -v -c” in hobot_j6b.build, and change the address to 0xC0000000.</p></li>
-<li><p>In init_qnx.rc, enable the hobot_qnx_kdump service and add depend service hobot_qnx_kdump to the hb_mem_mgr service.</p></li>
-</ol>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>service hb_mem_mgr /system/sbin/hb_mem_mgr
-    depend service hobot_qnx_kdump
-    waitfor /dev/hbmem
-    type hb_mem_mgr_t
-    id 1001 1001
-
-service hobot_qnx_kdump /system/bin/hobot-qnx-kdump
-    depend service reboot_ipc
-    waitfor /tmp/hb_kdumpflag
-    oneshot
-</pre></div>
-</div>
-<ol class="arabic simple" start="5">
-<li><p>Change the base addresses in hobot-qnx-kdump that are based on 0x480000000 to addresses based on 0xC0000000. Specifically, this includes kdump_addr, kdump_size_addr, and kdump_size_check_addr.</p></li>
-</ol>
-<p>6. Verify DDR information: the current Horizon J6B only supports Samsung ddr chips. When inline ECC is disabled, kdump will trigger a panic. In the current version, inline ECC is enabled by default, so you need to disable it via the A-core serial console by running:
-hrut_ddr_ecc s off. If it is a secure board, you must first run:”echo 0 &gt; /sys/class/vspiflash/secure”  and then execute “hrut_ddr_ecc s off”.</p>
-<ol class="arabic simple" start="7">
-<li><p>Note: If you don’t want to use ION memory as the dump memory, you can modify the -b parameter address of kdumper-mem in hobot_j6b.build, as well as the ion_reg address in hobot-qnx-kdump. However, ensure that this memory region is not cleared before the hobot_qnx_kdump service is executed.</p></li>
+<li><p>Obtain BlackBerry’s <code class="docutils literal notranslate"><span class="pre">kdumper-mem</span></code> binary and place it in <code class="docutils literal notranslate"><span class="pre">build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys/kdumper-mem</span></code> (it must be placed in this exact path).</p></li>
+<li><p>Uncomment the kdumper and kdumper-mem line of dump kernel panic region in hobot_j6b.build.</p></li>
+<li><p>Uncomment the <code class="docutils literal notranslate"><span class="pre">hobot_qnx_kdump</span></code> service in <code class="docutils literal notranslate"><span class="pre">init_qnx.rc</span></code>.</p></li>
+<li><p>Reserve 32MB starting at 0xB0000000 as kdump_region in <code class="docutils literal notranslate"><span class="pre">qnxdts/hobot-j6b-soc.dtsi</span></code> and change the status from disabled to okay.</p></li>
+<li><p>Note: kdump is disabled by default because it requires 32MB of reserved DDR memory. Please enable it manually when debugging is required.</p></li>
 </ol>
 </section>
 <section id="working-principle">
 <h1 id="working-principle"><span class="section-number">21.3. </span>Working Principle<a class="headerlink" href="#working-principle" title="Link to this heading">¶</a></h1>
-<p>After completing the above preparations, when a QNX panic is triggered, kdumper-mem writes the dump information to the designated memory region. After the system restarts, the hobot_qnx_kdump service detects that the previous reboot was caused by a kpanic, retrieves and parses the dump data from memory, and saves the resulting dump file to the /log/kdump directory.</p>
+<p>After completing the above preparations, when a QNX panic is triggered, <code class="docutils literal notranslate"><span class="pre">kdumper-mem</span></code> writes the dump information to the designated memory region. After the system restarts, the hobot_qnx_kdump service detects that the previous reboot was caused by a kpanic, retrieves and parses the dump data from memory, and saves the resulting dump file to the /log/kdump directory.</p>
 </section>
 <section id="dump-analysis">
 <h1 id="dump-analysis"><span class="section-number">21.4. </span>Dump Analysis<a class="headerlink" href="#dump-analysis" title="Link to this heading">¶</a></h1>
@@ -553,8 +538,7 @@ hrut_ddr_ecc s off. If it is a secure board, you must first run:”echo 0 &gt; /
 gunzip  kdump.elf.gz
 </pre></div>
 </div>
-<p>ChatGPT 说：</p>
-<p>Use the kernel symbol table procnto-smp-instr.sym for GDB debugging (adjust the tool path according to your project directory).</p>
+<p>Use the kernel symbol table <code class="docutils literal notranslate"><span class="pre">procnto-smp-instr.sym</span></code> for GDB debugging (adjust the tool path according to your project directory).</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-nto-qnx8.0.0-gdb-14.2 hardware/minsys-qnx/images/procnto-smp-instr.sym
 
 target remote | build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/kdserver kdump.elf
@@ -609,7 +593,7 @@ target remote | build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/kdserver k
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -47,7 +47,7 @@
   
   
     <title>5.2. U-Boot Development Manual</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="6. OTA" href="../ota/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -266,7 +266,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#introduction-to-u-boot-development" class="md-nav__link">5.2.3. Introduction to U-Boot Development</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#introduction-to-u-boot-development" class="md-nav__link">5.2.3. Introduction To U-Boot Development</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#u-boot-compilation-and-packaging" class="md-nav__link">5.2.3.1. U-Boot Compilation and Packaging</a>
         </li>
@@ -312,7 +312,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#introduction-to-u-boot-development" class="md-nav__link">5.2.3. Introduction to U-Boot Development</a>
+      <a href="#introduction-to-u-boot-development" class="md-nav__link">5.2.3. Introduction To U-Boot Development</a>
       
     
     </li>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -428,7 +428,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -472,7 +472,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -507,14 +507,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -544,7 +551,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#introduction-to-u-boot-development" class="md-nav__link">5.2.3. Introduction to U-Boot Development</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#introduction-to-u-boot-development" class="md-nav__link">5.2.3. Introduction To U-Boot Development</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#u-boot-compilation-and-packaging" class="md-nav__link">5.2.3.1. U-Boot Compilation and Packaging</a>
         </li>
@@ -596,60 +603,19 @@
 <section id="download">
 <h3 id="download"><span class="section-number">5.2.2.2. </span>Download<a class="headerlink" href="#download" title="Link to this heading">¶</a></h3>
 <p>U-Boot needs to support firmware flashing over Ethernet. The current approach uses the fastboot protocol via Ethernet connection.</p>
-<p><img alt="image2" src="../../_images/fastboot-uboot_qnx.png"/></p>
+<p><img alt="image2" src="../../_images/fastboot-uboot_j6b_qnx.png"/></p>
 </section>
 </section>
 <section id="introduction-to-u-boot-development">
-<h2 id="introduction-to-u-boot-development"><span class="section-number">5.2.3. </span>Introduction to U-Boot Development<a class="headerlink" href="#introduction-to-u-boot-development" title="Link to this heading">¶</a></h2>
+<h2 id="introduction-to-u-boot-development"><span class="section-number">5.2.3. </span>Introduction To U-Boot Development<a class="headerlink" href="#introduction-to-u-boot-development" title="Link to this heading">¶</a></h2>
 <section id="u-boot-compilation-and-packaging">
 <h3 id="u-boot-compilation-and-packaging"><span class="section-number">5.2.3.1. </span>U-Boot Compilation and Packaging<a class="headerlink" href="#u-boot-compilation-and-packaging" title="Link to this heading">¶</a></h3>
 <p>For development environment setup, refer to: <a class="reference internal" href="../j6_sysdev_development_environment_en.html"><span class="doc">Development Environment Preparation</span></a>.</p>
-<p>For build environment setup, refer to: <a class="reference internal" href="../build/index.html"><span class="doc">Build and Generate Images</span></a></p>
+<p>For build environment setup, refer to: <a class="reference internal" href="../build/index.html"><span class="doc">Build and Generate Images</span></a>.</p>
 <p>Refer to the following commands for compilation and packaging:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span># Initialize environment variables related to compilation
 user.name@hz-server-1:~/work/J6/soc$ source build_tools/Compiler/qnx800/qnxsdp-env.sh
-QNX_HOST=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/host/linux/x86_64
-QNX_TARGET=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/target/qnx
-MAKEFLAGS=-I/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/target/qnx/usr/include
-
 user.name@hz-server-1:~/work/J6/soc$ make lunch
-make -C /home/user.name/work/J6/soc/build_tools/kbuild_tools/src O=/home/user.name/work/J6/soc/out/host/kbuild_tools config
-make[3]: Nothing to be done for 'config'.
-You're in configuration
-Lunch menu...pick a combo:
-
-J6
-        1 ---&gt; j6x_debug_defconfig
-        2 ---&gt; j6x_release_defconfig
-
-Which would you like?  1
-
-You select CHIP=j6x Config=j6x_debug_defconfig
-#
-# configuration written to .config
-#
-
-user.name@hz-server-1:~/work/J6/soc$ make lunch
-=========================================
-BOARD_CONFIG="j6x_debug_defconfig"
-ARCH="arm64"
-CROSS_COMPILE="/home/user.name/work/J6/soc/out/host/toolchain//arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-"
-HR_TARGET_VENDOR="horizon"
-HR_TARGET_PROJECT="j6x"
-HR_TARGET_MODE="debug"
-HR_TARGET_BIT="64"
-=========================================
-Shortcut commands:
-    build.sh docker: bd, bdall, bdm, bdkmhb, bdkmk
-    kernel menuconfig: bkmc
-    kernel targets: build.sh k_modules bkt &lt;kernel-target&gt;
-        kenrel-target:
-                all           - Build all targets marked with [*]
-                vmlinux       - Build the bare kernel
-                modules       - Build all modules
-                modules_install - Install all modules to INSTALL_MOD_PATH (default: /)
-                dir/            - Build all files in dir and below
-                dir/file.[ois]  - Build specified target only
 
 # Compile U-Boot
 bdm uboot
@@ -669,7 +635,7 @@ bd img uboot_b
 <p>In the J6X system software, one of the main functions in U-Boot—flashing images—relies on the network. Therefore, network adaptation and debugging are key concerns during U-Boot development.</p>
 <section id="phy-configuration">
 <h4 id="phy-configuration"><span class="section-number">5.2.3.2.1. </span>PHY Configuration<a class="headerlink" href="#phy-configuration" title="Link to this heading">¶</a></h4>
-<p>For PHY-related adaptation, in addition to the PHY chip’s own driver, the main focus should be on the PHY address and pin configuration under the gmac node in the DTS, as shown below:</p>
+<p>For PHY-related adaptation, in addition to the PHY chip’s own driver, the main focus should be on the PHY address and pin configuration under the gmac node in the DTS, the following is for reference only:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>eth0:<span class="w"> </span>eth0<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">;</span>
 <span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
@@ -721,7 +687,7 @@ peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span cl
 </section>
 <section id="fix-link-configuration">
 <h4 id="fix-link-configuration"><span class="section-number">5.2.3.2.3. </span>Fix-link Configuration<a class="headerlink" href="#fix-link-configuration" title="Link to this heading">¶</a></h4>
-<p>When J6X connects directly to a switch without going through a PHY chip, this is referred to as fix-link mode. Refer to the eth1 node configuration in the device tree $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts, as shown below:</p>
+<p>When J6X connects directly to a switch without going through a PHY chip, this is referred to as fix-link mode. Refer to the eth1 node configuration in the device tree $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts, the following is for reference only:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>eth1:<span class="w"> </span>eth1<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">;</span>
 <span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
@@ -751,8 +717,8 @@ peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span cl
 <p><img alt="image7" src="../../_images/image82.png"/></p>
 <p><img alt="image8" src="../../_images/image92.png"/></p>
 <p>To enable debug output across all U-Boot source code, first add CONFIG_LOGLEVEL=8 to $HR_TOP_DIR/uboot/configs/*defconfig, then add KBUILD_CFLAGS += -DDEBUG=1 to the top-level Makefile, as shown below:</p>
-<p><img alt="image9" src="../../_images/image101.png"/></p>
-<p><img alt="image10" src="../../_images/image113.png"/></p>
+<p><img alt="image9" src="../../_images/image102.png"/></p>
+<p><img alt="image10" src="../../_images/image114.png"/></p>
 </section>
 <section id="common-commands">
 <h3 id="common-commands"><span class="section-number">5.2.4.2. </span>Common Commands<a class="headerlink" href="#common-commands" title="Link to this heading">¶</a></h3>
@@ -766,7 +732,7 @@ setenv<span class="w"> </span>ipaddr<span class="w"> </span>xx.xx.xx.xx<span cla
 setenv<span class="w"> </span>serverip<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#Set server IP</span>
 setenv<span class="w"> </span>ethaddr/eth1addr<span class="w"> </span>x.x.x.x.x.x<span class="w"> </span><span class="c1">#Set MAC address</span>
 setenv<span class="w"> </span>netmask<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#Set gateway</span>
-setenv<span class="w"> </span>ethact<span class="w"> </span>ethernet@59110000/59120000<span class="w"> </span><span class="c1">#Set target network interface</span>
+setenv<span class="w"> </span>ethact<span class="w"> </span>gmac1<span class="w"> </span><span class="c1">#Set target network interface</span>
 <span class="c1">#Add parameters to kernel cmdline</span>
 setenv<span class="w"> </span>bootargs<span class="w"> </span><span class="si">${</span><span class="nv">bootargs</span><span class="si">}</span><span class="w"> </span>&lt;items<span class="w"> </span>to<span class="w"> </span>add&gt;
 <span class="c1">#Enable kernel debug output</span>
@@ -828,7 +794,7 @@ fastboot<span class="w"> </span>udp<span class="w"> </span><span class="c1">#Fas
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -47,7 +47,7 @@
   
   
     <title>3. VDSP Cadence Tool</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="3.1. Xplorer Project Import Guide" href="j6_media_debug_vdsp_xplorer_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -234,7 +234,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -306,14 +306,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -346,39 +353,28 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html">3.1. Xplorer Project Import Guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#xplorer-installation-take-windows-as-an-example">3.1.1. Xplorer Installation (Take Windows as an example)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#creating-a-new-project">3.1.2. Creating a New Project</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#open-xplorer-and-create-a-new-project-in-the-blank-area-of-the-project-explorer">3.1.2.1. Open Xplorer and Create a New Project in the Blank Area of the Project Explorer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#select-xtense-c-c-project-and-click-next">3.1.2.2. Select <strong>Xtense C/C++ Project</strong> and Click <strong>Next</strong>.</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#enter-the-project-name-and-click-finish-to-complete-the-project-creation">3.1.2.3. Enter the Project Name and Click <strong>Finish</strong> to Complete the Project Creation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#license-installation">3.1.2. License Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#creating-a-new-project">3.1.3. Creating a New Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#import-the-existing-project">3.1.4. Import the Existing Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#add-project-files">3.1.5. Add Project Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#property-settings">3.1.6. Property Settings</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#linker-property-settings">3.1.6.1. Linker Property Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#librarys-property-settings">3.1.6.2. Librarys Property Settings</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#add-project-files">3.1.3. Add Project Files</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#click-on-the-advanced-option">3.1.3.1. Click on the <strong>Advanced</strong> Option</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#select-link-to-alternate-location-and-click-browse-to-add-the-project-folder">3.1.3.2. Select <strong>Link to alternate location</strong> and Click <strong>Browse</strong> to Add the Project Folder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#cores-installation-take-vision-q8-as-an-example">3.1.7. Cores Installation (Take Vision_Q8 as an example)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#tools-installation">3.1.7.1. Tools Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#builds-installation">3.1.7.2. Builds Installation</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#property-settings">3.1.4. Property Settings</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#linker-property-settings">3.1.4.1. Linker Property Settings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#right-click-on-the-project-in-the-left-pane-and-select-build-properties">3.1.4.2. Right-click on the Project in the Left Pane and Select <strong>Build Properties</strong></a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#select-the-symbol-then-choose-linker-in-the-custom-lsp-path-field-click-browse-to-add-the-path-of-the-q8-min-rt-folder-in-the-vdsp-code">3.1.4.3. Select the <strong>&gt;&gt;</strong> Symbol, then Choose <strong>Linker</strong>. In the <strong>Custom LSP path</strong> Field, Click <strong>Browse</strong> to Add the Path of the <strong>q8-min-rt</strong> Folder in the VDSP Code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#library-property-settings">3.1.4.4. Library Property Settings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#click-on-the-symbol-and-select-libraries">3.1.4.5. Click on the <strong>&gt;&gt;</strong> Symbol and Select <strong>Libraries</strong></a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#click-on-the-add-button-and-select-the-idma-os-xos-and-xtutil-libraries-pay-attention-to-the-order-of-the-libraries-with-idma-os-at-the-top-click-apply-and-ok">3.1.4.6. Click on the <strong>Add</strong> Button and Select the IDMA-OS, XOS, and XTUTIL Libraries. Pay Attention to the Order of the Libraries, with IDMA-OS at the Top. Click <strong>Apply</strong> and <strong>OK</strong></a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#compilation">3.1.8. Compilation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#select-the-project-to-be-compiled">3.1.8.1. Select the Project to Be Compiled</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#select-the-supported-packages">3.1.8.2. Select the Supported Packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#license-registration">3.1.8.3. License Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#id1">3.1.8.4. Compilation</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#core-installation-take-vision-q8-as-an-example">3.1.5. Core Installation (Take Vision_Q8 as an example)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#tool-installation">3.1.5.1. Tool Installation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#build-installation">3.1.5.2. Build Installation</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#compilation">3.1.6. Compilation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#select-the-project-to-be-compiled">3.1.6.1. Select the Project to Be Compiled</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#select-the-supported-packages">3.1.6.2. Select the Supported Packages</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#license-registration">3.1.6.3. License Registration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#id1">3.1.6.4. Compilation</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#q-a">3.1.7. Q &amp; A</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_xplorer_en.html#q-a">3.1.9. Q &amp; A</a></li>
 </ul>
 </li>
 </ul>
@@ -432,7 +428,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

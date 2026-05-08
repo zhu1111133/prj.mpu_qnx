@@ -47,7 +47,7 @@
   
   
     <title>1.3. tuning参数编译</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.4. 工具功能介绍" href="pc_tools_tuning_tool_function_zh_CN.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -267,7 +267,7 @@
     <li class="md-nav__item">
     
     
-      <a href="pc_tools_tuning_tool_start_up_zh_CN.html" class="md-nav__link">1.1. 启动tuning工具</a>
+      <a href="pc_tools_tuning_tool_start_up_zh_CN.html" class="md-nav__link">1.1. 启动Tuning工具</a>
       
     
     </li>
@@ -294,7 +294,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.3.1. 参数保存</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.3.2. 参数编译</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.3.2. 编译流程</a>
         </li>
         <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.3.3. 参数部署</a>
         </li></ul>
@@ -313,7 +313,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#id2" class="md-nav__link">1.3.2. 参数编译</a>
+      <a href="#id2" class="md-nav__link">1.3.2. 编译流程</a>
       
     
     </li>
@@ -365,6 +365,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -383,7 +397,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.3.1. 参数保存</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.3.2. 参数编译</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.3.2. 编译流程</a>
         </li>
         <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.3.3. 参数部署</a>
         </li></ul>
@@ -406,25 +420,24 @@
 <h2 id="id1"><span class="section-number">1.3.1. </span>参数保存<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>打开control-tool工具，点击save static/dynamic
 calibration参数，保存json文件。保存示意如图所示。</p>
-<p><img alt="image9" src="../../_images/image99.png"/></p>
-<p>保存的json参数默认命名为static-calibrations.json和dynamic-calibrations.json。由于该名称不利于识别，故需要对命名进行修改。eg.
-可以按照模组名称+pattern个数+出图模式+模组厂家+dynamic/static.json
-方式命名，客户亦可根据自己喜好命名。但是需要注意的是需要是*_dynamic.json和*_static.json方式。</p>
+<p><img alt="image9" src="../../_images/image94.png"/></p>
+<p>保存的json参数默认命名为static-calibrations.json和dynamic-calibrations.json。由于默认名称不易识别，建议按照模组名称+pattern个数+出图模式+模组厂家+dynamic/static.json的格式重命名。
+客户也可以根据自己喜好命名，需要以_dynamic.json或_static.json结尾。</p>
 </section>
 <section id="id2">
-<h2 id="id2"><span class="section-number">1.3.2. </span>参数编译<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2 id="id2"><span class="section-number">1.3.2. </span>编译流程<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>每个版本的sdk都提供了完整的编译工具。在hbre/camsys/libcam/src/tools/host_calibration/json2c中执行make编译出j2cf工具,
 并复制到目录hbre/camsys/libcam/src/tools/host_calibration/generate_lib中。
 配置好环境变量后执行编译命令即可生成动态链接库*.so，中间过程文件*.c及备份文件*.tar.gz。编译命令为:
 bd sys “cd hbre/camsys/libcam/src/tools/host_calibration/generate_lib; make all”。
 编译后文件内容示意如图所示。</p>
-<p><img alt="image10" src="../../_images/image107.png"/></p>
+<p><img alt="image10" src="../../_images/image103.png"/></p>
 <p>编译后文件示意图</p>
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">1.3.3. </span>参数部署<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>编译后将动态链接库*.so放入开发板中。当calib_lname不设置或者设置空，系统默认索引tuning参数库。当用户需要使用自定义tuning参数库，修改示意如图所示，修改calib_lname字段。</p>
-<p><img alt="image11" src="../../_images/image1112.png"/></p>
+<p>编译后将动态链接库*.so放入开发板中。当calib_lname不设置或者设置空，系统默认索引tuning参数库。若用户需要使用自定义tuning参数库，可以修改hb_j6dev.json中的calib_lname字段，修改示意如图所示。</p>
+<p><img alt="image11" src="../../_images/image118.png"/></p>
 <p>参数部署修改示意图</p>
 </section>
 </section>

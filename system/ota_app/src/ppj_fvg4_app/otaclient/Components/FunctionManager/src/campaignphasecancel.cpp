@@ -23,6 +23,8 @@
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -75,8 +77,7 @@ PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
     if (rmsg == nullptr) {
-        Log_Error(m_paraRef.log) << "not UcmmUpdateFinishReq message";
-        return getPhaseId();
+        return failAndIdle("CampaignPhaseCancel::updateFinish");
     }
 
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
@@ -94,8 +95,7 @@ PhaseId CampaignPhaseCancel::updateResult(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncUpdateResultInd* const rmsg = dynamic_cast<FuncUpdateResultInd*>(&msg);
     if (rmsg == nullptr) {
-        Log_Error(m_paraRef.log) << "not FuncUpdateResultInd message";
-        return getPhaseId();
+        return failAndIdle("CampaignPhaseCancel::updateResult");
     }
 
     m_paraRef.dataMgr->setUpgradeResult(rmsg->getResult());

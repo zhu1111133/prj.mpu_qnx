@@ -1,6 +1,6 @@
 # Makefile build
 
-OUTPUT_DIR := $(if $(OUTPUT_BUILD_DIR)/vdsp_fw,$(OUTPUT_BUILD_DIR)/vdsp_fw,$(TOP_PATH)/output)
+OUTPUT_DIR := $(if $(OUTPUT_BUILD_DIR),$(OUTPUT_BUILD_DIR)/vdsp_fw,$(TOP_PATH)/output)
 TARGET_DIRNAME=$(VDSP_TARGET_NAME)-$(VDSP_TARGET_BUILD_TYPE)/$(PLATFORM_TYPE)
 LIBDIR=$(OUTPUT_DIR)/$(TARGET_DIRNAME)
 OBJDIR=$(LIBDIR)/obj
@@ -28,7 +28,11 @@ else ifeq ("$(VDSP_TARGET_BUILD_TYPE)","release")
 CFLAGS += -O2
 else ifeq ("$(VDSP_TARGET_BUILD_TYPE)","releaseO3")
 CFLAGS += -O3
+ifeq ("$(HR_TARGET_PROJECT)", "j6b")
+# CFLAGS += -LNO:simd
+else
 CFLAGS += -LNO:simd
+endif
 else
 $(error "unsupport target build type:${VDSP_TARGET_BUILD_TYPE}, support-list:$(VDSP_TARGET_BUILD_TYPES)")
 endif
@@ -79,6 +83,11 @@ else # default is SIGIE
 CFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIE=1
 endif
 
+ifeq ("$(HR_TARGET_PROJECT)", "j6b")
+CFLAGS += -safety
+LDFLAGS += -safety
+endif
+
 LDFLAGS += -mlsp=$(MLSP)
 LDFLAGS += -L$(DIST_LIBDIR)
 LDFLAGS += -L$(TOP_PATH)/bsp_project/stllib/lib
@@ -102,10 +111,9 @@ lib: $(LIBDIR)/$(SNAME) ln_lib
 bin: $(BINDIR)/$(BNAME) ln_bin
 
 ln_lib:
-	ln -sfv $(TARGET_DIRNAME)/$(SNAME) $(DIST_LIBDIR)/../../
-
+	ln -sfv $(TOP_PATH)/library/$(TARGET_DIRNAME)/$(SNAME) $(OUTPUT_DIR)/
 ln_bin:
-	ln -sfv $(TARGET_DIRNAME)/$(BNAME) $(BINDIR)/../../
+	ln -sfv $(SRC_PATH)/$(TARGET_DIRNAME)/$(BNAME) $(OUTPUT_DIR)/
 
 $(LIBDIR)/$(SNAME): $(OBJECTS)
 	@echo AR $@

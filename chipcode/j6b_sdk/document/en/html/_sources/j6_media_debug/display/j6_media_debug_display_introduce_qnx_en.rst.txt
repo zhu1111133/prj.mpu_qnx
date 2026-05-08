@@ -1,11 +1,10 @@
-
 IDE Introduction
 ================
 
 J6 IDE Architecture Diagram
 ---------------------------
 
-The IDE (Image Display Engine) consists of the Image Display Unit (IDU) and the image data output module (MIPI CSI2 Device). The IDU reads image data from memory and processes it. Within the IDE, pixel format conversion and pixel structure conversion are supported, enabling the output data from the IDU to be transmitted via the MIPI CSI2 Device.
+The IDE (Image Display Engine) consists of the Image Display Unit (IDU) and the image data output module (MIPI CSI-2 Device). The IDU reads image data from memory for processing, and within the IDE, pixel format conversion and pixel structure conversion are supported, enabling the output data from the IDU to be transmitted via the MIPI CSI-2 Device.
 
 .. image:: ./media_en/j6b_image1_zh_CN.png
    :align: center
@@ -14,25 +13,26 @@ The IDE (Image Display Engine) consists of the Image Display Unit (IDU) and the 
 IDU Supported Features
 ----------------------
 
--  The IDU module supports 1 YUV channel.
+-  The IDU module supports one YUV channel.
 
--  Each channel supports a maximum input resolution of 3840x2160.
+-  The input channel supports a maximum resolution of 3840x2160.
 
--  Supports input cropping, including configurable crop width and height, and configurable crop vertex coordinates.
+-  Supports input cropping functionality, including configurable crop width and height, as well as configurable crop vertex coordinates.
 
 -  YUV layers support UYVY Interleaved YUV422, VYUY Interleaved YUV422, YUYV Interleaved YUV422, YVYU Interleaved YUV422, UV Semi-planar YUV422, VU Semi-planar YUV422, UV Semi-planar YUV420, VU Semi-planar YUV420, Planar YUV422 (YU YV), Planar YUV422 (YV YU), Planar YUV420 (YU YV), Planar YUV420 (YV YU).
 
--  Output method supports MIPI CSI TX, the output Frame Number accumulates from 1 and will be reset to 1 periodically.
+-  Output supports MIPI CSI, with Frame Number incrementing from 1 and periodically resetting back to 1.
 
 -  IDU output supports YUV422 format.
 
--  Maximum pixel rate: 400MHz or 450MHz (fixed), maximum output resolution: 3840x2160.
+-  Maximum pixel rate: 400MHz for BASE version, 450MHz for PLUS version, both fixed values that cannot be adjusted. Maximum output resolution: 3840x2160.
 
 MIPI TX Supported Features
 --------------------------
 
--  The MIPI CSI TX controller is MIPI CSI-2 v4.0.
+-  The MIPI CSI TX controller complies with MIPI CSI-2 v4.0.
 
--  MIPI TX output is supported in IDE, supporting MIPI D-PHY.
+-  MIPI TX output is supported in IDE, along with MIPI D-PHY support.
 
--  MIPI D-PHY supports up to 2 lanes at 2.5Gbps per lane.
+-  MIPI D-PHY supports up to 2 lanes at a maximum rate of 2.5Gbps per lane.
+

@@ -47,7 +47,7 @@
   
   
     <title>1. Quick Deployment Guide</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,11 +61,11 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="2. ﻿Image Burning Tool Usage" href="j6_dvb_user_image_burning/index.html" />
-    <link rel="prev" title="﻿J6X Development Board System Software User Manual" href="index.html" />
+    <link rel="prev" title="﻿J6X Development Board User Manual" href="index.html" />
   
    
 
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -160,7 +160,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">﻿J6X Development Board System Software User Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">﻿J6X Development Board User Manual</a></li>
       </ul>
     </div>
   </nav>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -248,9 +248,11 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#software-directory-structure" class="md-nav__link">1.2.2.1. Software Directory Structure</a>
         </li>
-        <li class="md-nav__item"><a href="#acore-image-compilation-environment-setup" class="md-nav__link">1.2.2.2. Acore Image Compilation Environment Setup</a>
+        <li class="md-nav__item"><a href="#mcu-image-compilation-environment-setup" class="md-nav__link">1.2.2.2. MCU Image Compilation Environment Setup</a>
         </li>
-        <li class="md-nav__item"><a href="#vdsp-image-compilation-environment-setup" class="md-nav__link">1.2.2.3. VDSP Image Compilation Environment Setup</a>
+        <li class="md-nav__item"><a href="#acore-image-compilation-environment-setup" class="md-nav__link">1.2.2.3. ACORE Image Compilation Environment Setup</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-image-compilation-environment-setup" class="md-nav__link">1.2.2.4. VDSP Image Compilation Environment Setup</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -346,13 +348,6 @@
       <a href="j6_dvb_user_camera_usage_en.html" class="md-nav__link">5. Camera Usage</a>
       
     
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_dvb_bench_tools_qnx_en.html" class="md-nav__link">6. Introduction to Static Metrics Tools</a>
-      
-    
     </li></ul>
     
     </li>
@@ -394,7 +389,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -429,14 +424,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -496,9 +498,11 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#software-directory-structure" class="md-nav__link">1.2.2.1. Software Directory Structure</a>
         </li>
-        <li class="md-nav__item"><a href="#acore-image-compilation-environment-setup" class="md-nav__link">1.2.2.2. Acore Image Compilation Environment Setup</a>
+        <li class="md-nav__item"><a href="#mcu-image-compilation-environment-setup" class="md-nav__link">1.2.2.2. MCU Image Compilation Environment Setup</a>
         </li>
-        <li class="md-nav__item"><a href="#vdsp-image-compilation-environment-setup" class="md-nav__link">1.2.2.3. VDSP Image Compilation Environment Setup</a>
+        <li class="md-nav__item"><a href="#acore-image-compilation-environment-setup" class="md-nav__link">1.2.2.3. ACORE Image Compilation Environment Setup</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-image-compilation-environment-setup" class="md-nav__link">1.2.2.4. VDSP Image Compilation Environment Setup</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -522,16 +526,16 @@
 <h2 id="pc-environment-setup"><span class="section-number">1.1. </span>PC Environment Setup<a class="headerlink" href="#pc-environment-setup" title="Link to this heading">¶</a></h2>
 <section id="serial-port-network-port-connection-software">
 <h3 id="serial-port-network-port-connection-software"><span class="section-number">1.1.1. </span>Serial Port / Network Port Connection Software<a class="headerlink" href="#serial-port-network-port-connection-software" title="Link to this heading">¶</a></h3>
-<p>The PC connected to the development board needs to be equipped with software that can communicate with the board:</p>
-<ul class="simple">
-<li><p>via USB through the serial port;</p></li>
-<li><p>via the network port using the SSH protocol.</p></li>
-</ul>
-<p>When using Windows to connect to the J6X, Please note the following matters:</p>
+<p>The PC needs to be equipped with software that supports the following two communication methods to achieve connection with the development board:</p>
+<ol class="arabic simple">
+<li><p>Communicate with the development board through USB serial port.</p></li>
+<li><p>Communicate with the development board via SSH protocol through the network port.</p></li>
+</ol>
+<p>When using Windows to connect J6X development board via serial port, Please note the following matters:</p>
 <ol class="arabic simple">
 <li><p>Need to install the corresponding driver, driver download link: <a class="reference external" href="http://www.ftdichip.cn/Drivers/VCP.htm">http://www.ftdichip.cn/Drivers/VCP.htm</a>.</p></li>
-<li><p>the correshe COM ports are numbered starting from one, the third one is used for acore, the last one is used for mcu.</p></li>
-<li><p>serial port baudrate: 921600.</p></li>
+<li><p>Four COM ports identified after driver installation, the corresponding COM ports are numbered starting from one, the third one is used for ACORE, the last one is used for MCU.</p></li>
+<li><p>Serial port baudrate: 921600.</p></li>
 </ol>
 </section>
 <section id="horizon-burning-tool">
@@ -564,7 +568,7 @@ sudo<span class="w"> </span>mkdir<span class="w"> </span>/tftpboot
 </pre></div>
 </div>
 <p>Configure the PC’s IP address as xx.xx.xx.xx, preferably in the same subnet as the board:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span>xx.xx.xx.xx
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span><span class="o">{</span>eth_device<span class="o">}</span><span class="w"> </span>xx.xx.xx.xx
 </pre></div>
 </div>
 <p>Restart the TFTP server and apply the configuration:</p>
@@ -584,8 +588,8 @@ tftpboot<span class="w"> </span>&lt;target<span class="w"> </span>addr&gt;<span 
 </pre></div>
 </div>
 <p>In some network environments, the MAC address needs to be set. You can use the following commands:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>env<span class="w"> </span>del<span class="w"> </span>-f<span class="w"> </span>ethaddr
-setenv<span class="w"> </span>ethaddr<span class="w"> </span>xx:xx:xx:xx:xx:xx
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>env<span class="w"> </span>del<span class="w"> </span>-f<span class="w"> </span>ethaddr<span class="w">  </span><span class="c1"># del ethaddr env</span>
+setenv<span class="w"> </span>ethaddr<span class="w"> </span>xx:xx:xx:xx:xx:xx<span class="w">  </span><span class="c1"># set ethaddr env</span>
 </pre></div>
 </div>
 </section>
@@ -637,7 +641,7 @@ ifconfig<span class="w"> </span>dwceqos1<span class="w"> </span>up
 fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/nfs<span class="w"> </span>/map/nfs
 </pre></div>
 </div>
-<p>After a successful mount, the files in the NFS folder on the PC can be directly read, written, and executed on the board (after permission configuration).</p>
+<p>After a successful mount, the files in the nfs folder on the PC can be directly read, written, and executed on the board (after permission configuration).</p>
 </section>
 </section>
 </section>
@@ -670,7 +674,7 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 </section>
 <section id="software-environment">
 <h3 id="software-environment"><span class="section-number">1.2.2. </span>Software Environment<a class="headerlink" href="#software-environment" title="Link to this heading">¶</a></h3>
-<p>The following three sections respectively introduce the software directory structure and the setup of the compilation environments for Acore and VDSP. For detailed compilation methods, please refer to: <a class="reference internal" href="../j6_sysdev/build/index.html"><span class="doc">Building and Image Generation</span></a>.</p>
+<p>The following three sections respectively introduce the software directory structure and the setup of the compilation environments for ACORE and VDSP. For detailed compilation methods, please refer to: <a class="reference internal" href="../j6_sysdev/build/index.html"><span class="doc">Building and Image Generation</span></a>.</p>
 <section id="software-directory-structure">
 <h4 id="software-directory-structure"><span class="section-number">1.2.2.1. </span>Software Directory Structure<a class="headerlink" href="#software-directory-structure" title="Link to this heading">¶</a></h4>
 <table>
@@ -729,8 +733,11 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 </tbody>
 </table>
 </section>
+<section id="mcu-image-compilation-environment-setup">
+<h4 id="mcu-image-compilation-environment-setup"><span class="section-number">1.2.2.2. </span>MCU Image Compilation Environment Setup<a class="headerlink" href="#mcu-image-compilation-environment-setup" title="Link to this heading">¶</a></h4>
+</section>
 <section id="acore-image-compilation-environment-setup">
-<h4 id="acore-image-compilation-environment-setup"><span class="section-number">1.2.2.2. </span>Acore Image Compilation Environment Setup<a class="headerlink" href="#acore-image-compilation-environment-setup" title="Link to this heading">¶</a></h4>
+<h4 id="acore-image-compilation-environment-setup"><span class="section-number">1.2.2.3. </span>ACORE Image Compilation Environment Setup<a class="headerlink" href="#acore-image-compilation-environment-setup" title="Link to this heading">¶</a></h4>
 <p>Before starting the compilation, you need to configure the QNX license and toolchain, for example, by executing: source build_tools/Compiler/qnx800/qnxsdp-env.sh.</p>
 <p>Go to the root directory of the code, run the make lunch command to select the appropriate option, and afterward run the source envsetup.sh command.</p>
 <p>Docker compilation</p>
@@ -743,7 +750,7 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 </div>
 </section>
 <section id="vdsp-image-compilation-environment-setup">
-<h4 id="vdsp-image-compilation-environment-setup"><span class="section-number">1.2.2.3. </span>VDSP Image Compilation Environment Setup<a class="headerlink" href="#vdsp-image-compilation-environment-setup" title="Link to this heading">¶</a></h4>
+<h4 id="vdsp-image-compilation-environment-setup"><span class="section-number">1.2.2.4. </span>VDSP Image Compilation Environment Setup<a class="headerlink" href="#vdsp-image-compilation-environment-setup" title="Link to this heading">¶</a></h4>
 <p>VDSP needs to be compiled on a PC with Cadence VDSP License, xplorer, and VDSP configuration cores installed. The specific compilation commands are as follows:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>vdsp_fw
 bash<span class="w"> </span>make.sh
@@ -764,7 +771,7 @@ bash<span class="w"> </span>make.sh
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="﻿J6X Development Board System Software User Manual"
+            <a href="index.html" title="﻿J6X Development Board User Manual"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -773,7 +780,7 @@ bash<span class="w"> </span>make.sh
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> ﻿J6X Development Board System Software User Manual </span>
+                      class="md-footer-nav__direction"> "Previous" </span> ﻿J6X Development Board User Manual </span>
               </div>
             </a>
           
@@ -801,7 +808,7 @@ bash<span class="w"> </span>make.sh
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

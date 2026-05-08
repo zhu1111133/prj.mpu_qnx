@@ -47,7 +47,7 @@
   
   
     <title>3.7.1. Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.7.2. Overview" href="mcu_mcallcdd_fls_1_overview_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -488,6 +488,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -501,7 +508,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -536,14 +543,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -583,14 +597,14 @@
   <section id="introduction">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-fls-mcu-mcallcdd-fls-0-introduction-en--page-root"><span class="section-number">3.7.1. </span>Introduction<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-fls-mcu-mcallcdd-fls-0-introduction-en--page-root" title="Link to this heading">¶</a></h1>
 <p>The purpose of this user document is to provide information about the flash driver, including features, configuration parameters, APIs, and integration guidance.</p>
-<p>The flash driver is implemented according to the AUTOSAR standard and is suitable for Horizon J6X chips.</p>
+<p>The flash driver is implemented according to the AUTOSAR standard and is designed for Horizon J6X SoCs.</p>
 <section id="scope">
 <h2 id="scope"><span class="section-number">3.7.1.1. </span>Scope<a class="headerlink" href="#scope" title="Link to this heading">¶</a></h2>
 <p>This document focuses on the following FLS implementations:</p>
 <ul class="simple">
 <li><p>J6X chip peripherals related to FLS</p></li>
 <li><p>The file structure of FLS</p></li>
-<li><p>Configure FLS parameters</p></li>
+<li><p>Configuration of FLS parameters</p></li>
 <li><p>Description of the FLS API</p></li>
 <li><p>Integration guidance</p></li>
 </ul>
@@ -608,7 +622,7 @@
 <td><p>Flash Driver</p></td>
 </tr>
 <tr class="row-odd"><td><p>ECU</p></td>
-<td><p>Electric Control Unit</p></td>
+<td><p>Electronic Control Unit</p></td>
 </tr>
 <tr class="row-even"><td><p>MCU</p></td>
 <td><p>Microcontroller Unit</p></td>
@@ -711,7 +725,7 @@ AUTOSAR_TR_BSWModuleList.pdf</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

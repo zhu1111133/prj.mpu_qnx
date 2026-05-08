@@ -1,22 +1,20 @@
-crypto sample
+Crypto Sample
 ==============
 
 功能概述
 ~~~~~~~~~
 
-本文的demo sample实现从用户层调用HSM中的硬件加解密引擎，完成对称算法、HASH算法、MAC算法、AEAD算法、非对称算法、密钥协商算法的计算。
+本demo sample通过用户层调用HSM硬件引擎，完成对称、HASH、MAC、AEAD、非对称、密钥协商算法的计算。
 
 
 软件架构说明
 -------------
-libhb_crypto调用TA进入OP-TEE，OP-TEE通过IPC将请求发送给HSM执行；
-具体支持算法参考: :doc:`支持算法 <../../j6_security/crypto_algo/j6_security_crypto_algo_interface_zh_CN_qnx>`。
+libhb_crypto和openssl provider均通过调用TA进入OP-TEE，OP-TEE再通过IPC将请求转发至HSM执行。
+具体支持算法参考: :doc:`支持算法 <../../j6_security/crypto_algo/j6_security_crypto_algo_interface_zh_CN>`。
 
 libhb_crypto软件架构框图如下图所示 ：
 
 .. image:: ./media/libhb_crypto_sample.png
-
-openssl provider调用TA进入OP-TEE，OP-TEE通过IPC将请求发送给HSM执行；
 
 openssl provider软件架构框图如下图所示 ：
 
@@ -38,37 +36,37 @@ openssl provider软件架构框图如下图所示 ：
 	.
     ├── Kconfig
     ├── libhb_crypto_sample
-        ├── Kconfig.qnx                 #sample编译框架
-        ├── Makefile                    #sample编译框架
-        ├── libhb_crypto_sample.use     #sample编译框架
-        ├── Makefile.in                 #sample编译框架
-        ├── Makefile.lnx                #sample编译框架
-        ├── common.mk                   #sample编译框架
-        ├── extra.mk                    #sample编译框架
-        ├── aarch64                     #sample编译框架
-            ├── le                      #sample编译框架
-                ├── Makefile            #sample编译框架
-            ├── Makefile                #sample编译框架
+        ├── Kconfig.qnx                 #编译框架配置
+        ├── Makefile                    #编译框架配置
+        ├── libhb_crypto_sample.use     #编译框架配置
+        ├── Makefile.in                 #编译框架配置
+        ├── Makefile.lnx                #编译框架配置
+        ├── common.mk                   #编译框架配置
+        ├── extra.mk                    #编译框架配置
+        ├── aarch64                     #编译框架配置
+            ├── le                      #编译框架配置
+                ├── Makefile            #编译框架配置
+            ├── Makefile                #编译框架配置
         └── src
             ├── ecies_sample.c          #ecies sample
             ├── gmac_sample.c           #gmac sample
             ├── libhb_crypto_sample.h   #公共头文件
             ├── main.c                  #sample main函数
-            └── Makefile.lnx            #sample编译框架
+            └── Makefile.lnx            #编译框架配置
     ├── openssl_provider_sample
-        ├── aarch64                     #sample编译框架
-            ├── le                      #sample编译框架
-                ├── Makefile            #sample编译框架
-            ├── Makefile                #sample编译框架
-        ├── common.mk                   #sample编译框架
-        ├── extra.mk                    #sample编译框架
-        ├── Kconfig                     #sample编译框架
-        ├── Kconfig.qnx                 #sample编译框架
-        ├── Makefile                    #sample编译框架
-        ├── Makefile.in                 #sample编译框架
-        ├── Makefile.lnx                #sample编译框架
-        ├── Makefile.qnx                #sample编译框架
-        ├── openssl_provider_sample.use #sample编译框架
+        ├── aarch64                     #编译框架配置
+            ├── le                      #编译框架配置
+                ├── Makefile            #编译框架配置
+            ├── Makefile                #编译框架配置
+        ├── common.mk                   #编译框架配置
+        ├── extra.mk                    #编译框架配置
+        ├── Kconfig                     #编译框架配置
+        ├── Kconfig.qnx                 #编译框架配置
+        ├── Makefile                    #编译框架配置
+        ├── Makefile.in                 #编译框架配置
+        ├── Makefile.lnx                #编译框架配置
+        ├── Makefile.qnx                #编译框架配置
+        ├── openssl_provider_sample.use #编译框架配置
         └── src
             ├── ccm_sample.c            #ccm sample
             ├── curve25519_sample.c     #curve25519 sample
@@ -76,7 +74,7 @@ openssl provider软件架构框图如下图所示 ：
             ├── hmac_sample.c           #hmac sample
             ├── load_provider_sample.c  #provider load函数
             ├── main.c                  #sample main函数
-            ├── Makefile.lnx            #sample编译框架
+            ├── Makefile.lnx            #编译框架配置
             ├── openssl_provider_sample.h #公共头文件
             ├── rsa_sample.c            #rsa sample
             └── skcipher_sample.c       #skcipher sample
@@ -93,7 +91,7 @@ openssl provider软件架构框图如下图所示 ：
 
 .. code:: bash
 
-        # 进入SDK所有目录{sdk_dir}，并source构建环境（参见上）。
+        # 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。
         # 编译本sample:
         bdm libhb-crypto-sample
         bdm openssl_provider_sample

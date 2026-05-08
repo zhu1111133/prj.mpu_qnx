@@ -12,17 +12,13 @@ The logs of VDSP FW are not output to the serial port by default. Users can conf
 
 .. code:: shell
 
-   # enabled vdsp fw log to uart
+   # enabled VDSP fw log to uart
    echo "uartlog.state=1" > /sys/module/hobot_remoteproc/parameters/bootargs
-   # disabled vdsp fw log to uart
+   # disabled VDSP fw log to uart
    echo "uartlog.state=0" > /sys/module/hobot_remoteproc/parameters/bootargs
 
-It should be noted that the VDSP FW shares a serial port with other modules, such as BL31 and optee.
-If the VDSP FW outputs too many logs, it may block the log output of these modules and cause a watchdog. In addition, both the VDSP FW log and the kernel log are output to the serial port, which causes mutual interference. Users can prevent log interference by reducing the kernel log level:
-
-.. code:: shell
-
-   echo 0 > /proc/sys/kernel/printk
+It should be noted that the VDSP FW shares a serial port with other modules, such as BL31 and OP-TEE.
+If the VDSP FW outputs too many logs, it may block the log output of these modules and cause a watchdog.
 
 If there is no available serial port, users can log in to the board via SSH and the hrut_remoteproc_log service will be started by default in the background:
 
@@ -94,7 +90,7 @@ Currently, XOS can handle the following types of exceptions:
 	#define EXCCAUSE_CP_DISABLED            UINT32_C(8)
 	/*  Reserved 9-15  */
 
-Exception handlers should not be registered on V130 for exception reasons 4 (Debug Exception), 5 (SYSCALL Exception), or 8 (Coprocessor Exception), as these are reserved for system use.
+Exception handlers should not be registered on V130(Vision_130) for exception reasons 4 (Debug Exception), 5 (SYSCALL Exception), or 8 (Coprocessor Exception), as these are reserved for system use.
 It should be noted that: 9-15 are reserved types and should also be skipped.
 
 Offline debugging method:
@@ -160,7 +156,8 @@ Create a new restore.script.sh script, and set the paths of the memory dump file
 
 	python thread_aware_rtos.k.rtos_support.XOS_initialized = True
 
-Open the xt-gdb command line (either using Xplorer or command line mode), and perform the following operations in order:
+Open the xt-gdb command line (either using Xplorer or command line mode).
+If the execution environment lacks dependencies, install the dependencies based on the error message. After the preparation is completed, perform the following operations in order:
 
 .. code:: shell
 
@@ -178,7 +175,7 @@ The backtrace debugging information will be displayed as follows:
 	(xt-gdb) bt
 	#0  _RMCDump () at /vdsp/bsp_project/coredump/RegDump.S:90
 	#1  0xf0050192 in Exc_Dump_Regs () at bsp_project/coredump/Exc_Dump_Regs.c:110
-	#2  0xf00502a8 in dafault_exchandler (frame=0xf3fddf10) at bsp_project/coredump/coredump.c:125
+	#2  0xf00502a8 in default_exchandler (frame=0xf3fddf10) at bsp_project/coredump/coredump.c:125
 	#3  0x0808100f in _GeneralException (cause=..., exccause=...) at ./xos_vectors_xea3_v2.S
 	#4  0xf00504b8 in hb_platform_init () at bsp_project/driver/devcontrol/devcontrol.c:152
 	#5  0xf0030306 in main (argc=1, argv=0xf0073704) at main.c:68
@@ -221,7 +218,7 @@ Currently, the VDSP address attribute configuration mainly consists of three par
 Operator Development
 -------------------------------------------------------
 
-For operator development, please refer to the following link: http://j6.doc.oe.hobot.cc/guide/ucp/plugin/dsp_develop/dsp_intro.html
+For operator development, please refer to the following link: http://j6.doc.oe.hobot.cc/en/guide/ucp/plugin/dsp_develop/dsp_intro.html
 
 Alternatively, refer to: :doc:`VDSP Sample <../sample_doc/platform_samples/sample_doc_platform_samples_vdsp_sample_en>`
 

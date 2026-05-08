@@ -47,7 +47,7 @@
   
   
     <title>2.3. Fastboot(UDP)</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="2.4. 使用建议和常见问题" href="faq.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -161,7 +161,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X开发板系统软件用户手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X开发板用户手册</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">2. </span>镜像烧写工具使用</a></li>
       </ul>
     </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../index.html" class="md-nav__link">J6X开发板用户手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -238,9 +238,9 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">2.3.1. 进入方式</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">2.3.1.1. Kernel内</a>
+        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">2.3.1.1. Kernel</a>
         </li>
-        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">2.3.1.2. UBoot内</a>
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">2.3.1.2. U-Boot</a>
         </li></ul>
             </nav>
         </li>
@@ -312,13 +312,6 @@
     
     
       <a href="../j6_dvb_user_camera_usage.html" class="md-nav__link">5. 摄像头使用方法</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../j6_dvb_bench_tools_qnx.html" class="md-nav__link">6. 静态指标工具介绍</a>
       
     
     </li></ul>
@@ -401,6 +394,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -419,9 +426,9 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">2.3.1. 进入方式</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">2.3.1.1. Kernel内</a>
+        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">2.3.1.1. Kernel</a>
         </li>
-        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">2.3.1.2. UBoot内</a>
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">2.3.1.2. U-Boot</a>
         </li></ul>
             </nav>
         </li>
@@ -447,14 +454,14 @@
 <section id="id1">
 <h2 id="id1"><span class="section-number">2.3.1. </span>进入方式<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <section id="kernel">
-<span id="kernel-1"></span><h3 id="kernel"><span class="section-number">2.3.1.1. </span>Kernel内<a class="headerlink" href="#kernel" title="Link to this heading">¶</a></h3>
+<span id="kernel-1"></span><h3 id="kernel"><span class="section-number">2.3.1.1. </span>Kernel<a class="headerlink" href="#kernel" title="Link to this heading">¶</a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>reboot
 </pre></div>
 </div>
-<p>按回车进入uboot</p>
+<p>按回车进入U-Boot</p>
 </section>
-<section id="uboot">
-<span id="uboot-1"></span><h3 id="uboot"><span class="section-number">2.3.1.2. </span>UBoot内<a class="headerlink" href="#uboot" title="Link to this heading">¶</a></h3>
+<section id="u-boot">
+<span id="uboot-1"></span><h3 id="u-boot"><span class="section-number">2.3.1.2. </span>U-Boot<a class="headerlink" href="#u-boot" title="Link to this heading">¶</a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>udp
 </pre></div>
 </div>
@@ -462,7 +469,7 @@
 </section>
 <section id="id2">
 <h2 id="id2"><span class="section-number">2.3.2. </span>使用方法<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<p>开发板通过上述方法进入Fastboot模式，并通过ethernet连接至PC；使用Fastboot烧写镜像。</p>
+<p>开发板通过上述方法进入Fastboot模式，并通过ethernet连接至PC，使用Fastboot烧写镜像。</p>
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">2.3.3. </span>单板端命令<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
@@ -473,11 +480,11 @@ setenv<span class="w"> </span>netmask<span class="w"> </span>xx.xx.xx.x
 saveenv
 </pre></div>
 </div>
-<p>查看mmc分区表：</p>
+<p>查看eMMC分区表：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mmc<span class="w"> </span>part
 </pre></div>
 </div>
-<p>查看mtd分区表：</p>
+<p>查看NOR Flash分区表：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mtd<span class="w"> </span>list
 </pre></div>
 </div>
@@ -485,11 +492,11 @@ saveenv
 <section id="pc">
 <h2 id="pc"><span class="section-number">2.3.4. </span>PC端命令<a class="headerlink" href="#pc" title="Link to this heading">¶</a></h2>
 <p>可以单独操作某一分区。下面命令中的”xx.xx.xx.xx”为板端IP。</p>
-<p>更新norflash相关分区：</p>
+<p>更新NOR Flash相关分区：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<span class="w"> </span>oem<span class="w"> </span>interface:mtd
 </pre></div>
 </div>
-<p>更新emmc相关分区：</p>
+<p>更新eMMC相关分区：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<span class="w"> </span>oem<span class="w"> </span>interface:blk
 fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<span class="w"> </span>oem<span class="w"> </span>bootdevice:mmc
 </pre></div>
@@ -498,7 +505,7 @@ fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<s
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<span class="w"> </span>flash<span class="w"> </span>-S<span class="w"> </span>32M<span class="w"> </span><span class="o">[</span>part<span class="o">]</span><span class="w"> </span><span class="o">[</span>file<span class="o">]</span>
 </pre></div>
 </div>
-<p>其中part为分区名，file为要烧录的文件，如下：</p>
+<p>其中 <code class="docutils literal notranslate"><span class="pre">part</span></code> 为分区名， <code class="docutils literal notranslate"><span class="pre">file</span></code> 为要烧录的文件：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<span class="w"> </span>flash<span class="w"> </span>-S<span class="w"> </span>32M<span class="w"> </span>system_a<span class="w"> </span>system.img
 </pre></div>
 </div>

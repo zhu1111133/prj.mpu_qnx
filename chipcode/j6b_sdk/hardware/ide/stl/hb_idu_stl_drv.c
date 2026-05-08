@@ -885,8 +885,8 @@ static void idu_stl_write_ide_reg(struct idu_stl_priv_s *stl, enum ide_reg_name 
 	osal_raw_spin_lock_irqsave(ide_hw_lock, &flags);
 	reg_base = ide_get_ioreg_addr();
 	if (reg_base == NULL) {
-		IDU_ERR("[IDU STL]IDE base addr is NULL\n");
 		osal_raw_spin_unlock_irqrestore(ide_hw_lock, &flags);
+		IDU_ERR("[IDU STL]IDE base addr is NULL\n");
 		return;
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -1338,7 +1338,10 @@ static int32_t hobot_idu_stl_fault_injection(void *dev, struct diag_cb_info* cb_
 				return -EFAULT;
 			}
 
-			(void)osal_sema_down_timeout(&stl->fusa_sem, IDU_INT_WAIT_MS);
+			ret = osal_sema_down_timeout(&stl->fusa_sem, IDU_INT_WAIT_MS);
+			if (ret < 0) {
+				IDU_ERR("[P%d] %s inject timeout\n", stl->port, desp->name);
+			}
 
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			(void)idu_hw_disable_fusa(stl->port);
@@ -1572,6 +1575,7 @@ static int32_t idu_hw_enable_fusa(int32_t port)
 		}
 
 	}
+	idu_stl_write_ide_reg(stl, IDE_R_FUSA_CTRL, 0x1);
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	for (i = (uint32_t)IDE_REG_PARITY_ERR; i < stl->err_cnt; i++) {
 #else
@@ -1636,6 +1640,7 @@ static int32_t idu_hw_disable_fusa(int32_t port)
 	idu_stl_write_idu_reg(stl, IDU_R_MISSIONINTMASK8, 0xffffffff);
 #endif
 	idu_stl_write_idu_reg(stl, IDU_R_MISSIONINTMASK9, 0xffffffff);
+	idu_stl_write_ide_reg(stl, IDE_R_FUSA_CTRL, 0x0);
 
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	for (i = (uint32_t)IDE_REG_PARITY_ERR; i < stl->err_cnt; i++) {
@@ -1652,7 +1657,6 @@ static int32_t idu_hw_disable_fusa(int32_t port)
 #ifdef __QNX__
 	osal_spin_unlock(&stl->fusa_lock);
 #endif
-	idu_stl_write_idu_reg(stl, IDU_R_PASSWORD, 0);
 
 	return 0;
 }
@@ -2135,7 +2139,11 @@ int hobot_idu_stl_drv_init(void)
 	struct dc_hw *hw = NULL;
 	struct idu_stl_priv_s *stl = NULL;
 	int32_t ret = 0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t i, j;
+#else
+	uint32_t i;
+#endif
 
 	for (i = 0; i < IDU_DEV_NUM; i++) {
 		stl = &g_idu_stl[i];
@@ -2148,10 +2156,12 @@ int hobot_idu_stl_drv_init(void)
 		ret = hobot_idu_stl_init(stl, i, hw->reg_base);
 		if (ret) {
 			IDU_ERR("[P%d]Failed to init idu stl", i);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 			for (j = 0; j < i; j++) {
 				stl = &g_idu_stl[j];
 				hobot_idu_stl_deinit(stl);
 			}
+#endif
 
 			return ret;
 		}

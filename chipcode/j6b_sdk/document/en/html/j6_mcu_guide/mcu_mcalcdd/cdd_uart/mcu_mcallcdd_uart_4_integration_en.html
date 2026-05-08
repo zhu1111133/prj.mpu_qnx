@@ -47,7 +47,7 @@
   
   
     <title>3.19.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.20. RTC User Manual" href="../cdd_rtc/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -532,6 +532,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -545,7 +552,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -580,14 +587,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -686,20 +700,20 @@
 <ul class="simple">
 <li><p>The following figure shows an example:</p></li>
 </ul>
-<img alt="../../../_images/EB_011.png" class="align-center" src="../../../_images/EB_011.png"/>
+<img alt="../../../_images/EB_01.png" class="align-center" src="../../../_images/EB_01.png"/>
 </section>
 <section id="generalconfiguration">
 <h4 id="generalconfiguration"><span class="section-number">3.19.5.1.1.2. </span>GeneralConfiguration<a class="headerlink" href="#generalconfiguration" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_021.png" class="align-center" src="../../../_images/EB_021.png"/>
+<img alt="../../../_images/EB_02.png" class="align-center" src="../../../_images/EB_02.png"/>
 <ul class="simple">
 <li><p>UART Timeout Duration (0 -&gt; 4294967295): Represents the range for UART timeout.</p></li>
-<li><p>UART System Clk (0 -&gt; 4294967295): Specifies the clock frequency passed to the UART for baud rate calculation.</p></li>
+<li><p>UART System Clk (0 -&gt; 4294967295): Specifies the clock frequency passed to the UART for baud rate calculation(The Uart module’s reference clock frequency is: <a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration_en.html#clock-config"><span class="std std-ref">Reference Clock Frequency</span></a>).</p></li>
 <li><p>UART DMA Enable: Enables or disables DMA functionality, affecting whether DMA-related functions are compiled.</p></li>
 <li><p>UART Enable User Mode Support: Enables user mode (reserved macro).</p></li>
 <li><p>UART Multicore Support: Enables multicore support.</p></li>
 <li><p>UART Development Error Detection: Enables error detection support.</p></li>
 <li><p>Disable UART Runtime Error Detection: Disables runtime error detection.</p></li>
-<li><p>Provide UART Versionlnfo Api: Specifies whether to provide the UART version API.</p></li>
+<li><p>Provide UART VersionInfo Api: Specifies whether to provide the UART version Api.</p></li>
 <li><p>UART Callback Capability: Enables or disables callback functionality.</p></li>
 <li><p>UART Callback: Sets the name of the callback function.</p></li>
 </ul>
@@ -711,25 +725,25 @@
 <ul class="simple">
 <li><p>Use the default configurations. The following figure shows an example:</p></li>
 </ul>
-<img alt="../../../_images/EB_031.png" class="align-center" src="../../../_images/EB_031.png"/>
+<img alt="../../../_images/EB_03.png" class="align-center" src="../../../_images/EB_03.png"/>
 </section>
 </section>
 <section id="uartecucpartitionref-page">
 <h3 id="uartecucpartitionref-page"><span class="section-number">3.19.5.1.2. </span>UartEcucPartitionRef Page<a class="headerlink" href="#uartecucpartitionref-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_041.png" class="align-center" src="../../../_images/EB_041.png"/>
+<img alt="../../../_images/EB_04.png" class="align-center" src="../../../_images/EB_04.png"/>
 <ul class="simple">
 <li><p>UartEcucPartitionRef: Partition-related, multicore configuration needs, reference: <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en.html"><span class="doc">Resource/EcuC/Os User Manual</span></a>.</p></li>
 </ul>
 </section>
 <section id="uartchannel-page">
 <h3 id="uartchannel-page"><span class="section-number">3.19.5.1.3. </span>UartChannel Page<a class="headerlink" href="#uartchannel-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_051.png" class="align-center" src="../../../_images/EB_051.png"/>
+<img alt="../../../_images/EB_05.png" class="align-center" src="../../../_images/EB_05.png"/>
 <ul class="simple">
 <li><p>Name: UART configuration name.</p></li>
 <li><p>UART Channel ID: Identifier for the UART channel.</p></li>
 <li><p>UART Hardware channel: Represents the physical channel corresponding to a specific UART.</p></li>
 <li><p>UART Stop Bit Number: Configures the stop bits.</p></li>
-<li><p>UART World Length: Configures the data bit.</p></li>
+<li><p>UART Word Length: Configures the data bit.</p></li>
 <li><p>DesireBaudrate: Configures the baud rate.</p></li>
 <li><p>UART Parity Type:  Configures parity.</p></li>
 <li><p>UART Asynchronous Method: Selects between interrupt mode and DMA mode.</p></li>
@@ -737,7 +751,7 @@
 </section>
 <section id="publishedinformation-page">
 <h3 id="publishedinformation-page"><span class="section-number">3.19.5.1.4. </span>PublishedInformation Page<a class="headerlink" href="#publishedinformation-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_061.png" class="align-center" src="../../../_images/EB_061.png"/>
+<img alt="../../../_images/EB_06.png" class="align-center" src="../../../_images/EB_06.png"/>
 <ul class="simple">
 <li><p>UART version information descriptions.</p></li>
 </ul>
@@ -753,7 +767,7 @@
 <p>The figures below illustrate the transfer timing for UART tasks.</p>
 <section id="uart-task-timing">
 <h3 id="uart-task-timing"><span class="section-number">3.19.5.3.1. </span>UART Task Timing<a class="headerlink" href="#uart-task-timing" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_071.png" class="align-center" src="../../../_images/EB_071.png"/>
+<img alt="../../../_images/EB_07.png" class="align-center" src="../../../_images/EB_07.png"/>
 </section>
 <section id="transfer-task-timing">
 <h3 id="transfer-task-timing"><span class="section-number">3.19.5.3.2. </span>Transfer Task Timing<a class="headerlink" href="#transfer-task-timing" title="Link to this heading">¶</a></h3>
@@ -838,14 +852,13 @@ every reset.</p></td>
 <li><p>The initialization function must be called only once, initializing all UART channels.</p></li>
 <li><p>A single UART channel can only be used on one core and cannot span across multiple cores.</p></li>
 <li><p>Different UART channels can be used independently on different cores.</p></li>
-<li><p>When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to the section <cite>UART Interrupt Core Binding</cite> for details.</p></li>
+<li><p>When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to: <a class="reference internal" href="#uart-interrupt-core-binding"><span class="std std-ref">UART Interrupt Core Binding</span></a>。</p></li>
 <li><p>UART supports multi-core configuration under the AUTOSAR specification through the EcuC and Os modules of the EB tool.</p></li>
 </ul>
 </section>
 <section id="uart-interrupt-core-binding">
-<h3 id="uart-interrupt-core-binding"><span class="section-number">3.19.5.5.2. </span>UART Interrupt Core Binding<a class="headerlink" href="#uart-interrupt-core-binding" title="Link to this heading">¶</a></h3>
-<p>The UART asynchronous mode is divided into interrupt mode and DMA mode.
-The core binding methods for each are as follows: UART Asynchronous Interrupt Mode Core Binding and UART Asynchronous DMA Mode Core Binding.</p>
+<span id="id1"></span><h3 id="uart-interrupt-core-binding"><span class="section-number">3.19.5.5.2. </span>UART Interrupt Core Binding<a class="headerlink" href="#uart-interrupt-core-binding" title="Link to this heading">¶</a></h3>
+<p>The UART asynchronous mode is divided into two modes: interrupt mode and DMA mode. The description of the core connection is as follows:</p>
 <section id="uart-asynchronous-interrupt-mode-core-binding">
 <h4 id="uart-asynchronous-interrupt-mode-core-binding"><span class="section-number">3.19.5.5.2.1. </span>UART Asynchronous Interrupt Mode Core Binding<a class="headerlink" href="#uart-asynchronous-interrupt-mode-core-binding" title="Link to this heading">¶</a></h4>
 <p>In interrupt mode, the UART channel interrupts must be bound to a core in the OS configuration. For example:</p>
@@ -867,13 +880,13 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
 </div>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>UART0 is by default used by the Shell and Log functions of the Service in the Horizon reference project, and has been bound to a core.</p>
+<p>In the reference project, UART0 is by default used by the Shell and Log functions of the Service, and core binding has been added.</p>
 </div>
 </section>
 <section id="uart-asynchronous-dma-mode-core-binding">
 <h4 id="uart-asynchronous-dma-mode-core-binding"><span class="section-number">3.19.5.5.2.2. </span>UART Asynchronous DMA Mode Core Binding<a class="headerlink" href="#uart-asynchronous-dma-mode-core-binding" title="Link to this heading">¶</a></h4>
-<p>In DMA mode, all UART channels are fixed to use <cite>pdmach0</cite>. Thus, <cite>pdmach0_isr</cite> only needs to be bound to any core.</p>
-<p>Additionally, integrate the DMA interrupt processing function into the <cite>pdmach0</cite> interrupt handler:</p>
+<p>In DMA mode, all UART channels are fixed to use <cite>pdmach0</cite>. Thus, <cite>PDMA0_Ch0Isr</cite> only needs to be bound to any core.</p>
+<p>Additionally, integrate the DMA interrupt processing function into the <cite>PDMA0_Ch0Isr</cite> interrupt handler:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch0Isr</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">MCU_PDMA_UARTx</span><span class="p">);</span><span class="w"> </span><span class="c1">// Replace 'x' with the actual UART interface number being used</span>
@@ -887,7 +900,7 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
 <section id="asynchronous-data-receive-notes">
 <h2 id="asynchronous-data-receive-notes"><span class="section-number">3.19.5.6. </span>Asynchronous Data Receive Notes<a class="headerlink" href="#asynchronous-data-receive-notes" title="Link to this heading">¶</a></h2>
 <img alt="../../../_images/Uart_AsyncDataReceive.png" class="align-center" src="../../../_images/Uart_AsyncDataReceive.png"/>
-<p>Refer to Horizon sample code: mcu/samples/Uart_Async_Receive.</p>
+<p>For sample code reference, please refer to <code class="docutils literal notranslate"><span class="pre">mcu/samples/Uart_Async_Receive</span></code>.</p>
 <ol class="arabic simple">
 <li><p>Uart_AsyncDataReceive() enables the UART receive interrupt and waits for data input.</p></li>
 <li><p>After receiving a segment of data continuously on the Rx signal line, if no new data arrives within 4 bits of communication duration, a Timeout interrupt is triggered, then executing the callback function.</p></li>
@@ -899,14 +912,14 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
 <p>Since the execution occurs in an interrupt context, the system also expects the internal design of the callback function to consume as little time as possible.</p>
 </div>
 <ol class="arabic simple" start="5">
-<li><p>The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length, i.e., BufferSize &gt; max(n, m). Otherwise, data truncation may occur.</p></li>
+<li><p>The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length. Otherwise, data truncation may occur.</p></li>
 </ol>
 </section>
 <section id="asynchronous-data-transmit-notes">
 <h2 id="asynchronous-data-transmit-notes"><span class="section-number">3.19.5.7. </span>Asynchronous Data Transmit Notes<a class="headerlink" href="#asynchronous-data-transmit-notes" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Uart_AsyncDataTrans() enables the UART transmission empty interrupt and waits for data output.</p></li>
-<li><p>None data wrote to the Tx signal line triggers an idle interrupt, then data will be wrote in the interrupt handling function.</p></li>
+<li><p>An idle interrupt is generated when the Tx line has no data to transmit. Subsequent data is written within the interrupt service routine.</p></li>
 </ol>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
@@ -963,7 +976,7 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

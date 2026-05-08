@@ -1,65 +1,65 @@
-J6X Efuse 整体介绍
+J6X eFuse 整体介绍
 ===================
 
-Efuse整体分布
+eFuse整体分布
 -------------------
 
 .. csv-table::
-    :header: "Bank Number", "Size(bit)", "Description", "烧录责任人", "烧录方式"
-    :widths: 15, 10, 30, 30, 30
+    :header: "Bank编号", "大小(bit)", "描述", "烧录责任人", "烧录方式", "bank权限说明"
+    :widths: 15, 10, 30, 30, 30, 30
 
-    "0-31", 1024, "地平线区域：客户可以不关心", "地平线负责烧写", "产线ATE阶段烧写"
-    "32-60", 928, "客户区域: 详细描述见provision-tool使用说明文档:efuse烧写介绍章节", "客户负责烧写", "客户在产线使用地平线提供的provision-tool工具烧录"
-    "61-63", 96, "生命周期和防回滚号区域", "不需要提前烧录", "客户可以调用地平线接口，完成生命周期、防回滚号的演进"
+    "0-32", 1056, "地平线区域：客户可以不关心", "地平线负责烧写", "产线ATE阶段烧写", "0-8：可读；9-32：无权限"
+    "33-60", 896, "客户区域：详细描述见provision_tool使用说明文档：eFuse烧写介绍章节", "客户负责烧写", "客户在产线使用地平线提供的provision_tool工具烧录", "33-48：可写；49-58：可读可写；59-60：可读"
+    "61-63", 96, "生命周期和防回滚号区域", "不需要提前烧录", "客户可以调用地平线接口，完成生命周期、防回滚号的演进", "61：可读；62-63：无权限"
 
-注1. J6X Efuse总大小为2048bit，即64个bank。一个bank包含32个bit。
+注1. J6X eFuse总大小为2048bit，即64个bank。一个bank包含32个bit。
 
-注2. 客户区域总大小928bit，其中真正可作为用户定制使用的大小为256bit.
+注2. 客户区域总大小896bit，其中真正可作为用户定制使用的大小为256bit.
 
 
-客户区域efuse的详细介绍及烧写方法，可以参考 :doc:`Provision-tool使用说明 <../provision/index>`。
+客户区域eFuse的详细介绍及烧写方法，可以参考 :doc:`provision_tool使用说明 <../provision/index>`。
 
-Efuse ChipId 示例
+eFuse ChipId 示例
 -------------------
 
-以ChipId在EFUSE上的分布进行举例。
+以ChipId在eFuse上的分布进行举例。
 
 .. table::
 
     +--------------+---------------+------------+-----------------+------------+
     | **Bank No.** | **Size(bit)** | **Name**   | **Description** | **Default**|
     +--------------+---------------+------------+-----------------+------------+
-    |          0   | 32            | Unique Id  |UniqueId[31:0]   |    0       |
+    |          0   | 32            | Unique Id  |UniqueId[31:0]   | 0          |
     +--------------+---------------+------------+-----------------+------------+
-    |          1   | 32            |  Unique Id |UniqueId[31:0]   |     0      |
+    |          1   | 32            |  Unique Id |UniqueId[31:0]   | 0          |
     +--------------+---------------+------------+-----------------+------------+
     |          2   | 32            |  Unique Id |UniqueId[31:0]   | 0          |
     +--------------+---------------+------------+-----------------+------------+
-    |          3   | 32            |  Unique Id | UniqueId[31:0]  |  0         |
+    |          3   | 32            |  Unique Id | UniqueId[31:0]  | 0          |
     +--------------+---------------+------------+-----------------+------------+
-    |              |               |            |ChipId0[3:0]     |       0    |
+    |              |               |            |ChipId0[3:0]     | 0          |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId1[7:4]     |      0     |
+    |              |               |            |ChipId1[7:4]     | 0          |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId2[11:8]    |      0     |
+    |              |               |            |ChipId2[11:8]    | 0          |
     +              +               +            +-----------------+------------+
-    |     4        |   32          |  Chip Id   |ChipId3[15:12]   |4=M;5=E;7=B |
+    |     4        |   32          |  Chip Id   |ChipId3[15:12]   | 7=B        |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId4[19:16]   |      0     |
+    |              |               |            |ChipId4[19:16]   | 0          |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId5[23:20]   |      0     |
+    |              |               |            |ChipId5[23:20]   | 0          |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId6[27:24]   |      0     |
+    |              |               |            |ChipId6[27:24]   | 0          |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId7[31:28]   |      0     |    
+    |              |               |            |ChipId7[31:28]   | 0          |
     +--------------+---------------+------------+-----------------+------------+
 
-J6X Efuse 使用方法
+J6X eFuse 使用方法
 ===================
 
-1. Efuse的写、lock等操作都具有不可恢复性，请谨慎使用相关API接口。
+1. eFuse的写、lock等操作都具有不可恢复性，请谨慎使用相关API接口。
 
-2. Efuse中1个bank对应32bit(4bytes)，小端字节序存储，如下示例：
+2. eFuse中1个bank对应32bit(4bytes)，小端字节序存储，如下示例：
 
 .. code:: c
 
@@ -67,16 +67,16 @@ J6X Efuse 使用方法
 
     uint32_t debug_key32[] ={0x4783eb94, 0x154c9fb8,0x19920aed,0xca974eb7};
 
-Efuse库
+eFuse库
 ----------------
 
 头文件：hb_efuse.h
 
 链接库：libefuse.so.1
 
-链接库说明：libefuse.so.1提供efuse客户区域的读写等接口。
+链接库说明：libefuse.so.1提供eFuse客户区域的读写等接口。
 
-Efuse API
+eFuse API
 ----------------
 
 hb_efuse_read
@@ -100,15 +100,15 @@ uint32_t hb_efuse_read(const uint32_t bank, uint32_t \*value);
 
 - Other：读取失败，如下。
 
-- 0xFFFF0009（TEE_ERROR_NOT_IMPLEMENTED）：读失败，efuse not ready。
+- 0xFFFF0009（TEE_ERROR_NOT_IMPLEMENTED）：读失败，eFuse not ready。
 
 - 0xFFFF0001（TEE_ERROR_ACCESS_DENIED）：读失败，没有读权限。
 
-- 0xFFFF0006（TEE_ERROR_BAD_PARAMETERS）：读失败，没有真正到读efuse阶段，如IPC通信失败。
+- 0xFFFF0006（TEE_ERROR_BAD_PARAMETERS）：读失败，没有真正到读eFuse阶段，如IPC通信失败。
 
 【功能描述】
 
-读取Efuse对应Bank的值。因为Efuse读写寿命的限制，系统启动时硬件会自动同步Efuse上的值到Autosense，所以软件可以直接读取Autosense的值。
+读取eFuse对应Bank的值。因为eFuse读写寿命的限制，系统启动时硬件会自动同步eFuse上的值到Autosense，所以软件可以直接读取Autosense的值。
 
 【示例代码】
 
@@ -125,10 +125,10 @@ uint32_t hb_efuse_read(const uint32_t bank, uint32_t \*value);
         res = hb_efuse_read(bank_num, &bank_value);
         if(res != 0)
         {
-            printf("efuse rd  fail,res=0x%x\n",res);
+            printf("eFuse rd  fail,res=0x%x\n",res);
             return res;
         }
-        printf("efuse rd=0x%x success\n",bank_value);
+        printf("eFuse rd=0x%x success\n",bank_value);
         return res;
     }
 
@@ -153,15 +153,15 @@ uint32_t hb_efuse_write(const uint32_t bank, const uint32_t value);
 
 - Other：写入失败，如下。
 
-- 0xFFFF0009（TEE_ERROR_NOT_IMPLEMENTED）：写失败，efuse not ready。
+- 0xFFFF0009（TEE_ERROR_NOT_IMPLEMENTED）：写失败，eFuse not ready。
 
 - 0xFFFF0001（TEE_ERROR_ACCESS_DENIED）：写失败，没有写权限。
 
-- 0xFFFF0006（TEE_ERROR_BAD_PARAMETERS）：写失败，没有真正到写efuse阶段，如IPC通信失败。
+- 0xFFFF0006（TEE_ERROR_BAD_PARAMETERS）：写失败，没有真正到写eFuse阶段，如IPC通信失败。
 
 【功能描述】
 
-写Efuse对应的Bank。因为Efuse写后不可恢复，所以请在非常清楚的前提下，才使用该接口。
+写eFuse对应的Bank。因为eFuse写后不可恢复，所以请在非常清楚的前提下，才使用该接口。
 
 【示例代码】
 
@@ -178,10 +178,10 @@ uint32_t hb_efuse_write(const uint32_t bank, const uint32_t value);
         res = hb_efuse_write(bank_num, bank_value);
         if(res != 0)
         {
-            printf("efuse wr bank(%d) fail,res=0x%x\n",bank_num,res);
+            printf("eFuse wr bank(%d) fail,res=0x%x\n",bank_num,res);
             return res;
         }
-        printf("efuse wr bank(%d) val=0x%x success\n",bank_num,bank_value);
+        printf("eFuse wr bank(%d) val=0x%x success\n",bank_num,bank_value);
         return res;
     }
 
@@ -223,10 +223,10 @@ uint32_t hb_efuse_lock(const uint32_t bank);
         res = hb_efuse_lock(bank_num);
         if(res != 0)
         {
-            printf("efuse lock bank(%d) fail,res=0x%x\n",bank_num,res);
+            printf("eFuse lock bank(%d) fail,res=0x%x\n",bank_num,res);
             return res;
         }
-        printf("efuse lock bank(%d) success\n",bank_num);
+        printf("eFuse lock bank(%d) success\n",bank_num);
         return res;
     }
 
@@ -239,9 +239,9 @@ uint32_t hb_efuse_get_lock_status(const uint32_t bank, uint32_t \*status);
 
 【参数描述】
 
-- [IN] bank：efuse bank号。
+- [IN] bank：eFuse bank号。
 
-- [OUT] status: lock状态的保存地址。
+- [OUT] status：lock状态的保存地址。
 
 ..
 
@@ -271,10 +271,10 @@ uint32_t hb_efuse_get_lock_status(const uint32_t bank, uint32_t \*status);
         res = hb_efuse_get_lock_status(bank_num, &value);
         if(res != 0)
         {
-            printf("efuse get lockstatus bank(%d) fail,res=0x%x\n",bank_num,res);
+            printf("eFuse get lockstatus bank(%d) fail,res=0x%x\n",bank_num,res);
             return res;
         }
-        printf("efuse get lockstatus bank(%d)=(0x%x) success\n",bank_num,value);
+        printf("eFuse get lockstatus bank(%d)=(0x%x) success\n",bank_num,value);
 
         return res;
     }
@@ -284,8 +284,8 @@ hb_efuse_host_anti_write
 
 【函数声明】
 
-uint32_t hb_efuse_host_anti_write(const uint32_t anti_num, uint8_t \*nouce,
-				  uint32_t nouce_size, uint8_t \*iv,
+uint32_t hb_efuse_host_anti_write(const uint32_t anti_num, uint8_t \*nonce,
+				  uint32_t nonce_size, uint8_t \*iv,
 				  uint32_t iv_size, uint8_t \*gmac,
 				  uint32_t gmac_size);
 
@@ -293,9 +293,9 @@ uint32_t hb_efuse_host_anti_write(const uint32_t anti_num, uint8_t \*nouce,
 
 - [IN] anti_num： 要写入的防回滚号。
 
-- [IN] nouce： 保存随机数的地址。
+- [IN] nonce： 保存随机数的地址。
 
-- [IN] nouce_size： 随机数的长度。
+- [IN] nonce_size： 随机数的长度。
 
 - [IN] iv： 对随机数进行gmac计算所需iv值的保存地址。
 
@@ -324,9 +324,8 @@ uint32_t hb_efuse_host_anti_write(const uint32_t anti_num, uint8_t \*nouce,
 
     #include <hb_efuse.h>
 
-    uint8_t hsm_debug_ktk_key[] = {0x94,0xeb,0x83,0x47,0xb8,0x9f,0x4c,0x15,0xed,0x0a,0x92,0x19,0xb7,0x4e,0x97,0xca};
     uint8_t hsm_debug_ktk_iv[] = {0xd6,0x9b,0xca,0xee,0xc3,0x92,0xaf,0x9a,0x54,0x86,0xde,0xee};
-    uint8_t hsm_debug_nouce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,
+    uint8_t hsm_debug_nonce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,
 				0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44};
     uint8_t hsm_debug_gmac[] = { 0x93, 0x27, 0x4e, 0xd0, 0x47, 0x75, 0xa8, 0x27, 0x20, 0xa0, 0x7b, 0xcb, 0xc3, 0xe8, 0xe9, 0xb2 };
 
@@ -335,7 +334,7 @@ uint32_t hb_efuse_host_anti_write(const uint32_t anti_num, uint8_t \*nouce,
         uint32_t anti_num = 0;
         uint32_t res;
 
-        res = hb_efuse_host_anti_write(anti_num, hsm_debug_nouce,32,
+        res = hb_efuse_host_anti_write(anti_num, hsm_debug_nonce,32,
 								hsm_debug_ktk_iv,12,hsm_debug_gmac,16);
         if(res != 0)
         {
@@ -402,7 +401,7 @@ uint32_t hb_efuse_get_permissions(const uint32_t bank, uint32_t \*permission);
 
 【参数描述】
 
-- [IN] bank： efuse bank号。
+- [IN] bank： eFuse bank号。
 
 - [OUT] permission： 对应bank权限的保存地址。
 
@@ -434,10 +433,10 @@ uint32_t hb_efuse_get_permissions(const uint32_t bank, uint32_t \*permission);
         res = hb_efuse_get_permissions(bank_num, &value);
         if(res != 0)
         {
-            printf("efuse get perm bank(%d) fail,res=0x%x\n",bank_num,res);
+            printf("eFuse get perm bank(%d) fail,res=0x%x\n",bank_num,res);
             return res;
         }
-        printf("efuse get perm bank(%d)=(0x%x) success\n",bank_num,value);
+        printf("eFuse get perm bank(%d)=(0x%x) success\n",bank_num,value);
 
         return res;
     }
@@ -447,15 +446,15 @@ hb_efuse_destroy_key
 
 【函数声明】
 
-uint32_t hb_efuse_destroy_key(uint8_t \*nouce, uint32_t nouce_size,
+uint32_t hb_efuse_destroy_key(uint8_t \*nonce, uint32_t nonce_size,
 			    uint8_t \*iv, uint32_t iv_size,
 			    uint8_t \*gmac, uint32_t gmac_size);
 
 【参数描述】
 
-- [IN] nouce： 保存随机数的地址。
+- [IN] nonce： 保存随机数的地址。
 
-- [IN] nouce_size： 随机数的长度。
+- [IN] nonce_size： 随机数的长度。
 
 - [IN] iv： 对随机数进行gmac计算所需iv值的保存地址。
 
@@ -471,12 +470,12 @@ uint32_t hb_efuse_destroy_key(uint8_t \*nouce, uint32_t nouce_size,
 
 - 0：成功。
 
-- Other：销毁efuse 密钥失败。
+- Other：销毁eFuse 密钥失败。
 
 
 【功能描述】
 
-销毁efuse上的密钥，该接口的使用需要鉴权。一旦使用，软件无法启动，设备变砖，所以请在非常清楚的前提下，才使用该接口。
+销毁eFuse上的密钥，该接口的使用需要鉴权。一旦使用，软件无法启动，设备变砖，所以请在非常清楚的前提下，才使用该接口。
 
 【示例代码】
 
@@ -484,9 +483,8 @@ uint32_t hb_efuse_destroy_key(uint8_t \*nouce, uint32_t nouce_size,
 
     #include <hb_efuse.h>
     
-    uint8_t hsm_debug_ktk_key[] = {0x94,0xeb,0x83,0x47,0xb8,0x9f,0x4c,0x15,0xed,0x0a,0x92,0x19,0xb7,0x4e,0x97,0xca};
     uint8_t hsm_debug_ktk_iv[] = {0xd6,0x9b,0xca,0xee,0xc3,0x92,0xaf,0x9a,0x54,0x86,0xde,0xee};
-    uint8_t hsm_debug_nouce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,
+    uint8_t hsm_debug_nonce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,
 				0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44};
     uint8_t hsm_debug_gmac[] = { 0x93, 0x27, 0x4e, 0xd0, 0x47, 0x75, 0xa8, 0x27, 0x20, 0xa0, 0x7b, 0xcb, 0xc3, 0xe8, 0xe9, 0xb2 };
 
@@ -494,7 +492,7 @@ uint32_t hb_efuse_destroy_key(uint8_t \*nouce, uint32_t nouce_size,
     {
         uint32_t res;
 
-        res = hb_efuse_destroy_key(hsm_debug_nouce, 32,
+        res = hb_efuse_destroy_key(hsm_debug_nonce, 32,
                         hsm_debug_ktk_iv, 12,
                         hsm_debug_gmac, 16);
         if(res != 0)
@@ -506,6 +504,62 @@ uint32_t hb_efuse_destroy_key(uint8_t \*nouce, uint32_t nouce_size,
 
         return res;
     }
+
+hb_efuse_get_uid
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+uint32_t hb_efuse_get_uid(uint8_t \*uid_buf, uint8_t uid_buf_len);
+
+【参数描述】
+
+- [OUT] uid_buf： 用于返回获取的unique id的buffer。
+
+- [IN] uid_buf_len： 用于传入获取unique id的buffer的长度。
+
+..
+
+【返回值】
+
+- 0：成功。
+
+- Other：获取unique id失败。
+
+
+【功能描述】
+
+读取设备的unique id。
+
+【示例代码】
+
+.. code:: c
+
+    #include <stdbool.h>
+    #include <stdio.h>
+    #include <hb_efuse.h>
+
+    int main(int32_t argc, char *argv[])
+    {
+        uint32_t res;
+        uint32_t buf[4];
+        int i;
+
+        res = hb_efuse_get_uid((uint8_t *)buf, 16);
+        if(res != 0)
+        {
+            printf("hb_efuse_get_uid fail,res=0x%x\n",res);
+            return res;
+        }
+        printf("hb_efuse_get_uid success uid: 0x");
+        for (i = 0; i < 4; i++) {
+            printf("%08x", buf[i]);
+        }
+        printf("\n");
+
+        return res;
+    }
+
 
 Autosense库
 ----------------
@@ -543,7 +597,7 @@ uint32_t hb_autosense_read(const uint32_t bank, uint32_t \*value);
 
 【功能描述】
 
-读取Autosense对应Bank的值。因为Efuse读写寿命的限制，系统启动时硬件会自动同步Efuse上的值到Autosense，所以软件可以直接读取Autosense的值。
+读取Autosense对应Bank的值。因为eFuse读写寿命的限制，系统启动时硬件会自动同步eFuse上的值到Autosense，所以软件可以直接读取Autosense的值。
 
 【示例代码】
 

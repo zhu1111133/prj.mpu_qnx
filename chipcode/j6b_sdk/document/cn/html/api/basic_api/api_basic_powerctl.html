@@ -47,7 +47,7 @@
   
   
     <title>1.8. Powerctl介绍</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.9. TimesyncHal API" href="api_basic_timesynchal.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -389,6 +389,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -420,10 +434,10 @@
             
   <section id="powerctl">
 <h1 id="api-basic-api-api-basic-powerctl--page-root"><span class="section-number">1.8. </span>Powerctl介绍<a class="headerlink" href="#api-basic-api-api-basic-powerctl--page-root" title="Link to this heading">¶</a></h1>
-<p>Powerctl提供hb_powerctl_reboot接口，用于实现设备的安全重启或下电功能，安全下电前，实现对重要信息落盘，及根文件系统read only的保护。</p>
-<p>该模块生成的链接库是libpowerctl.so。
-需要的头文件是：hb_powerctl.h。</p>
-<p>头文件包含了对hb_powerctl_reboot的声明，对cmd的定义如下：</p>
+<p>Powerctl提供 <code class="docutils literal notranslate"><span class="pre">hb_powerctl_reboot</span></code> 接口，用于实现设备的安全重启或下电功能，安全下电前，实现对重要信息落盘，及根文件系统read only的保护。</p>
+<p>该模块生成的链接库是 <code class="docutils literal notranslate"><span class="pre">libpowerctl.so</span></code>。
+需要的头文件是： <code class="docutils literal notranslate"><span class="pre">hb_powerctl.h</span></code>。</p>
+<p>头文件包含了对 <code class="docutils literal notranslate"><span class="pre">hb_powerctl_reboot</span></code> 的声明，对 cmd 的定义如下：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define RESTART         0   </span><span class="cm">/* CMD  RESTART */</span>
 <span class="cp">#define POWEROFF        1   </span><span class="cm">/* CMD  POWEROFF */</span>
 </pre></div>

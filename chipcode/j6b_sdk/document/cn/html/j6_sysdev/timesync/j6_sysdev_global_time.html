@@ -47,7 +47,7 @@
   
   
     <title>12.3. 全局时间源配置</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="12.4. MCU时间同步说明" href="j6_mcu_timesync.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -376,7 +376,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -473,6 +473,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -497,9 +511,9 @@
             
   <section id="id1">
 <h1 id="j6-sysdev-timesync-j6-sysdev-global-time--page-root"><span class="section-number">12.3. </span>全局时间源配置<a class="headerlink" href="#j6-sysdev-timesync-j6-sysdev-global-time--page-root" title="Link to this heading">¶</a></h1>
-<p id="global-time">由于当前系统中存在多个timeline，比如systime、phc、rtc 等，而各个模块支持选择不同的timeline来打印各自的时间戳。为了统一各个模块的日志中时间戳的timeline，添加了一个hb_systime的模块，来统一系统各个模块的timeline的选择。该模块实现的具体功能如下：</p>
+<p id="global-time">由于当前系统中存在多个 <code class="docutils literal notranslate"><span class="pre">timeline</span></code>，比如SYSTIME、PHC、RTC等，而各个模块支持选择不同的 <code class="docutils literal notranslate"><span class="pre">timeline</span></code> 来打印各自的时间戳。为了统一各个模块的日志中时间戳的 <code class="docutils literal notranslate"><span class="pre">timeline</span></code>，添加了一个 <code class="docutils literal notranslate"><span class="pre">hb_systime</span></code> 的模块，来统一系统各个模块的 <code class="docutils literal notranslate"><span class="pre">timeline</span></code> 的选择。该模块实现的具体功能如下：</p>
 <ol class="arabic simple">
-<li><p>解析dts里默认的timeline的配置，如下：</p></li>
+<li><p>解析DTS里默认的 <code class="docutils literal notranslate"><span class="pre">timeline</span></code> 的配置，如下：</p></li>
 </ol>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">globaltime</span><span class="p">:</span> <span class="n">globaltime</span> <span class="p">{</span>
                     <span class="n">compatible</span> <span class="o">=</span> <span class="s2">"hobot,globaltime"</span><span class="p">;</span>
@@ -509,25 +523,25 @@
     <span class="p">};</span>
 </pre></div>
 </div>
-<p>其中dts中 globaltime 属性表示系统默认用的全局timeline，对应关系如下：</p>
+<p>其中DTS中 <code class="docutils literal notranslate"><span class="pre">globaltime</span></code> 属性表示系统默认用的全局 <code class="docutils literal notranslate"><span class="pre">timeline</span></code>，对应关系如下：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">0</span><span class="p">:</span><span class="n">systime</span>
 <span class="mi">1</span><span class="p">:</span><span class="n">phc</span>
 <span class="mi">2</span><span class="p">:</span><span class="n">rtc</span>
 </pre></div>
 </div>
-<p>如果timeline选中网卡phc时间， 则通过phc-index 属性进一步判断当前使用哪个网卡phc的时间。对应关系例举如下，如有其他网卡，则以此类推：</p>
+<p>如果 <code class="docutils literal notranslate"><span class="pre">timeline</span></code> 选中网卡PHC时间， 则通过 <code class="docutils literal notranslate"><span class="pre">phc-index</span></code> 属性进一步判断当前使用哪个网卡PHC的时间。对应关系例举如下，如有其他网卡，则以此类推：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">0</span><span class="p">:</span><span class="n">phc0</span>
 <span class="mi">1</span><span class="p">:</span><span class="n">phc1</span>
 </pre></div>
 </div>
 <ol class="arabic simple" start="2">
-<li><p>向应用层提供/sys接口用来设置或者获取当前系统全局的timeline的选择，命令如下：</p></li>
+<li><p>向应用层提供 <code class="docutils literal notranslate"><span class="pre">/sys</span></code> 接口用来设置或者获取当前系统全局的 <code class="docutils literal notranslate"><span class="pre">timeline</span></code> 的选择，命令如下：</p></li>
 </ol>
-<p>查看当前系统全局的timeline的配置：</p>
+<p>查看当前系统全局的 <code class="docutils literal notranslate"><span class="pre">timeline</span></code> 的配置：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">globaltime</span>
 </pre></div>
 </div>
-<p>设置系统全局timeline的选项：</p>
+<p>设置系统全局 <code class="docutils literal notranslate"><span class="pre">timeline</span></code> 的选项：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">echo</span> <span class="mi">0</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">globaltime</span>
 <span class="n">或</span>
 <span class="n">echo</span> <span class="mi">1</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">globaltime</span>
@@ -536,28 +550,28 @@
 </pre></div>
 </div>
 <ol class="arabic simple" start="3">
-<li><p>向应用层提供/sys接口用来设置或者获取当前选中的phc编号</p></li>
+<li><p>向应用层提供 <code class="docutils literal notranslate"><span class="pre">/sys</span></code> 接口用来设置或者获取当前选中的PHC编号</p></li>
 </ol>
-<p>查看当前选中的phc编号：</p>
+<p>查看当前选中的PHC编号：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">phcindex</span>
 </pre></div>
 </div>
-<p>设置phc编号：</p>
+<p>设置PHC编号：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">echo</span> <span class="mi">0</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">phcindex</span>
 <span class="n">或</span>
 <span class="n">echo</span> <span class="mi">1</span> <span class="o">&gt;/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">soc</span><span class="o">/</span><span class="n">soc</span><span class="p">:</span><span class="n">globaltime</span><span class="o">/</span><span class="n">phcindex</span>
 </pre></div>
 </div>
-<p>注意，phcindex设置不要超过网卡实际数量。</p>
+<p>注意， <code class="docutils literal notranslate"><span class="pre">phcindex</span></code> 设置不要超过网卡实际数量。</p>
 <ol class="arabic simple" start="4">
-<li><p>向内核其他模块提供接口，查看当前系统用的哪个timeline，以及使用的是哪个phc，如下：</p></li>
+<li><p>向内核其他模块提供接口，查看当前系统用的哪个 <code class="docutils literal notranslate"><span class="pre">timeline</span></code>，以及使用的是哪个PHC，如下：</p></li>
 </ol>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">int32_t</span> <span class="n">hobot_get_global_time_type</span><span class="p">(</span><span class="n">uint32_t</span> <span class="o">*</span><span class="n">global_time_type</span><span class="p">);</span>
 
 <span class="n">int32_t</span> <span class="n">hobot_get_phc_index</span><span class="p">(</span><span class="n">uint32_t</span> <span class="o">*</span><span class="n">phc_index</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>源码目录位于：hardware/basesys-qnx/global_time。</p>
+<p>源码目录位于： <code class="docutils literal notranslate"><span class="pre">hardware/basesys-qnx/global_time</span></code>。</p>
 </section>
 
 

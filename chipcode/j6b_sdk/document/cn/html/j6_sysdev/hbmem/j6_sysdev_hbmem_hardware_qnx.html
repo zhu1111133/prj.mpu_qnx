@@ -47,7 +47,7 @@
   
   
     <title>10.2. 硬件信息</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="10.3. 软件说明" href="j6_sysdev_hbmem_software.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -336,7 +336,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_hbmem_debug_qnx.html" class="md-nav__link">10.4. debug信息</a>
+      <a href="j6_sysdev_hbmem_debug_qnx.html" class="md-nav__link">10.4. Debug信息</a>
       
     
     </li>
@@ -401,7 +401,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -498,6 +498,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -533,9 +547,14 @@
             
   <section id="id1">
 <h1 id="j6-sysdev-hbmem-j6-sysdev-hbmem-hardware-qnx--page-root"><span class="section-number">10.2. </span>硬件信息<a class="headerlink" href="#j6-sysdev-hbmem-j6-sysdev-hbmem-hardware-qnx--page-root" title="Link to this heading">¶</a></h1>
-<p>Hbmem所有的heap大小都可以在dts中对其进行修改配置，但是需要给系统保留足够的内存。
+<p>Hbmem所有的heap大小都可以在dts中配置，但是需要给系统保留足够的内存。
 需要注意，各个heap修改之后不能出现预留空间overlap的问题。</p>
-<p>J6B-Plus EVM套件Hbmem预留内存修改时，请联系地平线相关工作人员协助。</p>
+<p>J6B-Plus EVM套件Hbmem预留内存修改时，请联系地平线技术支持团队协助。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>由于目前使用了firewall功能，控制BPU只允许读写BPU Firmware、ION cma&amp;carveout和只允许读ION cma_reserved区域。
+在修改OS dts中ION的预留内存时，需要一并适配BL31 dts，请联系地平线技术支持团队协助。</p>
+</div>
 <section id="j6b">
 <h2 id="j6b"><span class="section-number">10.2.1. </span>J6B支持的内存大小和模式<a class="headerlink" href="#j6b" title="Link to this heading">¶</a></h2>
 <p>目前J6B支持2G/4G内存大小。如下所示为地址空间：</p>
@@ -572,11 +591,11 @@
 <td><p>ION_HEAP_TYPE_DMA(cma)</p></td>
 </tr>
 <tr class="row-even"><td><p>2G</p></td>
-<td><p>0x0000000C0000000..
+<td><p>0x0000000C0000000~
 0x0000000CFFFFFFF(256M)</p></td>
-<td><p>0x0000000D0000000..
+<td><p>0x0000000D0000000~
 0x0000000DFFFFFFF(256M)</p></td>
-<td><p>0x0000000E0000000..
+<td><p>0x0000000E0000000~
 0x0000000EFFFFFFF(256M)</p></td>
 </tr>
 </tbody>
@@ -589,12 +608,12 @@
 <td><p>ION_HEAP_TYPE_DMA(cma)</p></td>
 </tr>
 <tr class="row-even"><td><p>4G</p></td>
-<td><p>0x000000280000000..
-0x00000029FFFFFFF(512M)</p></td>
-<td><p>0x0000002A0000000..
-0x0000002AFFFFFFF(256M)</p></td>
-<td><p>0x0000002C0000000..
+<td><p>0x0000002C0000000~
 0x0000002CFFFFFFF(256M)</p></td>
+<td><p>0x0000002A0000000~
+0x0000002AFFFFFFF(256M)</p></td>
+<td><p>0x000000280000000~
+0x00000029FFFFFFF(512M)</p></td>
 </tr>
 </tbody>
 </table>
@@ -603,6 +622,7 @@
 <h2 id="id2"><span class="section-number">10.2.3. </span>注意点<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>每个heap最后256KB被专门预留，不会用于内存分配。</p></li>
+<li><p>BPU需要指定从carveout heap或者cma heap上分配内存，在调用libhbmem的内存申请接口时，flags的入参中需要添加HB_MEM_USAGE_PRIV_HEAP_RESERVERD。</p></li>
 </ol>
 </section>
 </section>

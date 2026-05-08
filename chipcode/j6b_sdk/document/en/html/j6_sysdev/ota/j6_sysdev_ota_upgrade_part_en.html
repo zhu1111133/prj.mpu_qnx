@@ -47,7 +47,7 @@
   
   
     <title>6.6. J6X OTA Upgrade Endpoint Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,10 +61,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="7. SoC" href="../soc/index.html" />
+    <link rel="next" title="7. SOC" href="../soc/index.html" />
     <link rel="prev" title="6.5. J6X OTA Implementation Details" href="j6_sysdev_ota_implementation_detail_en.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -298,6 +298,8 @@
         <li class="md-nav__item"><a href="#ota-update-all-img" class="md-nav__link">6.6.2.1. ota_update_all_img</a>
         </li>
         <li class="md-nav__item"><a href="#ota-boot-check" class="md-nav__link">6.6.2.2. ota_boot_check</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-abnormal-scenarios-such-as-power-loss-and-restart" class="md-nav__link">6.6.2.3. OTA Abnormal Scenarios such as Power Loss and Restart</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -327,7 +329,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -418,7 +420,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -462,7 +464,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -497,14 +499,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -531,6 +540,8 @@
         <li class="md-nav__item"><a href="#ota-update-all-img" class="md-nav__link">6.6.2.1. ota_update_all_img</a>
         </li>
         <li class="md-nav__item"><a href="#ota-boot-check" class="md-nav__link">6.6.2.2. ota_boot_check</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-abnormal-scenarios-such-as-power-loss-and-restart" class="md-nav__link">6.6.2.3. OTA Abnormal Scenarios such as Power Loss and Restart</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -547,14 +558,13 @@
             
   <section id="j6x-ota-upgrade-endpoint-introduction">
 <h1 id="j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root"><span class="section-number">6.6. </span>J6X OTA Upgrade Endpoint Introduction<a class="headerlink" href="#j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root" title="Link to this heading">¶</a></h1>
-<p>J6X provides libupdate.so externally, which contains the APIs required for upgrades. For API definitions, please refer to <a class="reference internal" href="../../api/basic_api/api_basic_ota_en.html"><span class="doc">OTA api</span></a>.</p>
+<p>J6X provides libupdate.so externally, which contains the APIs required for upgrades. For API definitions, please refer to <a class="reference internal" href="../../api/basic_api/api_basic_ota_en.html"><span class="doc">J6X OTA API Introduction</span></a>.</p>
 <section id="ota-tool-usage">
 <h2 id="ota-tool-usage"><span class="section-number">6.6.1. </span>ota_tool Usage<a class="headerlink" href="#ota-tool-usage" title="Link to this heading">¶</a></h2>
 <p><cite>ota_tool</cite> is a utility that implements the <cite>libupdate.so</cite> API, used to manually initiate OTA upgrades on the board. ota_tool can serve as a sample reference during OTA Service development. The code is located at hbre/otaupdate/src/ota_tool.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ota_tool Usage:
    -v, --version                      get this library's version,
                                           system version,
-                                          antirollback version
    -b, --boot                         check ota update status when boot.
    -s, --setpartition [partition]     set A/B slot partition, 0--A; 1--B.
    -g, --getpartition                 get A/B slot partition, 0--A; 1--B.
@@ -570,7 +580,7 @@
 <p>Parameter descriptions:</p>
 <ul class="simple">
 <li><p>-h displays help information</p></li>
-<li><p>-v retrieves the libupdate.so version, current system software version, and antirollback version</p></li>
+<li><p>-v retrieves the libupdate.so version, current system software version</p></li>
 <li><p>-b checks the OTA update status upon boot (this is automatically triggered after system startup; users need not concern themselves with it)</p></li>
 <li><p>-s sets the next boot A/B slot</p></li>
 <li><p>-g retrieves the current A/B slot</p></li>
@@ -668,7 +678,7 @@ It implements functions such as retrieving the system software version, checking
 <li><p>Call <cite>otaInitLib</cite> to initialize libupdate.so</p></li>
 <li><p>Call <cite>otaRequestStart</cite> with the upgrade package and owner (OTA_TOOL) to start the upgrade</p></li>
 <li><p>Wait until <cite>otaGetResult</cite> returns <cite>OTA_UPGRADE_SUCCESS</cite> or <cite>OTA_UPGRADE_FAILED</cite>. During the wait, call <cite>otaGetProgress</cite>, <cite>otaGetResult</cite>, and <cite>otaGetUpdatingImageName</cite> to obtain upgrade progress, result, and the image being upgraded, and call <cite>OTA_show_Process_Bar</cite> to display this information on the console</p></li>
-<li><p>If the upgrade result <cite>otaGetResult</cite> is <cite>OTA_UPGRADE_SUCCESS</cite>, consider the upgrade successful, call <cite>otaSetPartition</cite> to set the ab slot to the opposite slot, then reboot the SoC</p></li>
+<li><p>If the upgrade result <cite>otaGetResult</cite> is <cite>OTA_UPGRADE_SUCCESS</cite>, consider the upgrade successful, call <cite>otaSetPartition</cite> to set the ab slot to the opposite slot, then reboot the SOC</p></li>
 </ol>
 <img alt="Framework" class="align-center" src="../../_images/otatool-ota_update_all_img.png"/>
 <p>After the upgrade process completes and the system reboots, <cite>ota_tool -b</cite> should be executed to verify the upgrade result and perform subsequent operations.</p>
@@ -734,9 +744,13 @@ It implements functions such as retrieving the system software version, checking
 <li><p>If the owner is not <cite>OTA_TOOL</cite>, exit normally</p></li>
 <li><p>Call <cite>otaCheckUpdate</cite> to retrieve the upgrade result. If the upgrade result is abnormal, call <cite>otaClearFlags</cite> to clear the OTA flag and terminate the OTA process</p></li>
 <li><p>Call <cite>otaMarkOTASuccessful</cite> to mark boot success</p></li>
-<li><p>Call <cite>otaPartitionSync</cite> to synchronize AB partitions and BAK partitions</p></li>
+<li><p>Call <cite>otaPartitionSync</cite> to synchronize AB partitions</p></li>
 </ol>
 <img alt="Framework" class="align-center" src="../../_images/otatool-ota_boot_check.png"/>
+</section>
+<section id="ota-abnormal-scenarios-such-as-power-loss-and-restart">
+<h3 id="ota-abnormal-scenarios-such-as-power-loss-and-restart"><span class="section-number">6.6.2.3. </span>OTA Abnormal Scenarios such as Power Loss and Restart<a class="headerlink" href="#ota-abnormal-scenarios-such-as-power-loss-and-restart" title="Link to this heading">¶</a></h3>
+<p>Only normal booting is guaranteed; OTA must be restarted from the beginning.</p>
 </section>
 </section>
 </section>
@@ -765,12 +779,12 @@ It implements functions such as retrieving the system software version, checking
             </a>
           
           
-            <a href="../soc/index.html" title="7. SoC"
+            <a href="../soc/index.html" title="7. SOC"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">7. </span>SoC </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">7. </span>SOC </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -788,7 +802,7 @@ It implements functions such as retrieving the system software version, checking
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -46,8 +46,8 @@
   
   
   
-    <title>18. Board Id</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <title>18. Board ID</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,10 +62,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="18.1. J6X Acore Board Id 修改适配" href="j6b_sysdev_boardid_acore_update_qnx.html" />
+    <link rel="next" title="18.1. J6X MCU Board ID 修改适配" href="j6b_sysdev_boardid_mcu_update_qnx.html" />
     <link rel="prev" title="17.1. 功能介绍" href="../initrc/j6_sysdev_initrc.html" />
   
    
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 18. Board Id </span>
+          <span class="md-header-nav__topic"> 18. Board ID </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -325,9 +325,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 18. Board Id </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 18. Board ID </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">18. Board Id</a>
+      <a href="#" class="md-nav__link md-nav__link--active">18. Board ID</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -338,7 +338,14 @@
     <li class="md-nav__item">
     
     
-      <a href="j6b_sysdev_boardid_acore_update_qnx.html" class="md-nav__link">18.1. J6X Acore Board Id 修改适配</a>
+      <a href="j6b_sysdev_boardid_mcu_update_qnx.html" class="md-nav__link">18.1. J6X MCU Board ID 修改适配</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6b_sysdev_boardid_acore_update_qnx.html" class="md-nav__link">18.2. J6X Acore Board ID 修改适配</a>
       
     
     </li></ul>
@@ -437,6 +444,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -460,14 +481,24 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="board-id">
-<h1 id="j6-sysdev-board-id-index--page-root"><span class="section-number">18. </span>Board Id<a class="headerlink" href="#j6-sysdev-board-id-index--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-board-id-index--page-root"><span class="section-number">18. </span>Board ID<a class="headerlink" href="#j6-sysdev-board-id-index--page-root" title="Link to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx.html">18.1. J6X Acore Board Id 修改适配</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx.html#acore-uboot">18.1.1. Acore UBOOT 修改适配</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx.html#acore-build">18.1.2. Acore Build系统修改适配</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx.html#qnx-dts">18.1.3. QNX Dts修改适配</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6b_sysdev_boardid_mcu_update_qnx.html">18.1. J6X MCU Board ID 修改适配</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_mcu_update_qnx.html#sbl">18.1.1. SBL修改适配</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_mcu_update_qnx.html#autosar">18.1.2. AUTOSAR修改适配</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6b_sysdev_boardid_mcu_update_qnx.html#version">18.1.2.1. version检查</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6b_sysdev_boardid_mcu_update_qnx.html#id1">18.1.2.2. 函数调用</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx.html">18.2. J6X Acore Board ID 修改适配</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx.html#acore-u-boot">18.2.1. Acore U-Boot 修改适配</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx.html#acore-build">18.2.2. Acore Build系统修改适配</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx.html#qnx-dts">18.2.3. QNX DTS修改适配</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx.html#acore-buildmcu">18.2.4. Acore Build系统增加MCU镜像</a></li>
 </ul>
 </li>
 </ul>
@@ -498,12 +529,12 @@
             </a>
           
           
-            <a href="j6b_sysdev_boardid_acore_update_qnx.html" title="18.1. J6X Acore Board Id 修改适配"
+            <a href="j6b_sysdev_boardid_mcu_update_qnx.html" title="18.1. J6X MCU Board ID 修改适配"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">18.1. </span>J6X Acore Board Id 修改适配 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">18.1. </span>J6X MCU Board ID 修改适配 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

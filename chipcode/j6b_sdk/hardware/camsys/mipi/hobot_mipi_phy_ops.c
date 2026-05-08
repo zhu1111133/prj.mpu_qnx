@@ -872,10 +872,16 @@ static int32_t mipi_host_cdphy_cphy_initialize(uint16_t mipiclk, uint16_t lane, 
 {
 
 	struct mipi_phy_s *phy = mipi_dphy_get_phy(MIPI_DPHY_TYPE_HOST, iomem);
-	struct os_dev *dev = mipi_dphy_osdev(phy);
+	struct os_dev *dev;
 	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	int8_t port, real_port;
 	int32_t ret;
+
+	if (phy == NULL) {
+		mipi_err(NULL, "%s: mipi_dphy_get_phy(MIPI_DPHY_TYPE_HOST, %pK) error\n", __func__, iomem);
+		return -ENODEV;
+	}
+	dev = mipi_dphy_osdev(phy);
 
 	if (phy_iomem == NULL) {
 		mipi_err(dev, "cphy mem NULL not support\n");
@@ -1209,7 +1215,7 @@ static int32_t x3vio_mipi_set_ctl(int32_t type, int32_t port, int32_t region, in
 	osal_spin_unlock_irqrestore(&dphy->lock, &flags); /* PRQA S 2996 */ /* osal_spin_unlock_irqrestore macro */
 
 	mipi_dbg(param, dev, "set mipi%s%d ctl region %d value %d, regv 0x%x, %d\n",
-			g_mp_type[type], port, region, value, val, ret);
+			g_mp_type[(uint32_t)type], port, region, value, val, ret);
 	return ret;
 }
 
@@ -1354,7 +1360,7 @@ static int32_t x3vio_mipi_set_freqrange(int32_t type, int32_t port, int32_t regi
 	}
 
 	mipi_dbg(param, dev, "set mipi%s%d freq region %d range %d, regv 0x%x, %d\n",
-			g_mp_type[type], port, region, value, val, ret);
+			g_mp_type[(uint32_t)type], port, region, value, val, ret);
 	return ret;
 }
 
@@ -1431,7 +1437,7 @@ static int32_t x3vio_mipi_set_lanemode(int32_t type, int32_t port, int32_t lanem
 	}
 
 	mipi_dbg(param, dev, "set mipi%s%d lanemode %d, regv 0x%x, %d\n",
-			g_mp_type[type], port, lanemode, val, ret);
+			g_mp_type[(uint32_t)type], port, lanemode, val, ret);
 	return ret;
 }
 
@@ -1659,14 +1665,14 @@ static int32_t dummy_mipi_get_ctl(int32_t type, int32_t port, int32_t region)
 
 	if ((type == MIPI_DPHY_TYPE_HOST) && (port < MIPI_HOST_MAX_NUM) &&
 		(region < DUMMY_REGION_SIZE)) {
-		val = region_host_dummy[port][DUMMY_TYPE_CTRL].region[region];
+		val = region_host_dummy[(uint32_t)port][DUMMY_TYPE_CTRL].region[region];
 	} else {
 		val = -1;
 	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mipi_dbg(param, dev, "get mipi%s%d ctl region %d value %d, dummy\n",
-			g_mp_type[type], port, region, val);
+			g_mp_type[(uint32_t)type], port, region, val);
 	return val;
 }
 
@@ -1680,7 +1686,7 @@ static int32_t dummy_mipi_set_ctl(int32_t type, int32_t port, int32_t region, in
 
 	if ((type == MIPI_DPHY_TYPE_HOST) && (port < MIPI_HOST_MAX_NUM) &&
 		(region < DUMMY_REGION_SIZE)) {
-		region_host_dummy[port][DUMMY_TYPE_CTRL].region[region] = value;
+		region_host_dummy[(uint32_t)port][DUMMY_TYPE_CTRL].region[region] = value;
 	} else {
 		ret = -1;
 	}
@@ -1688,7 +1694,7 @@ static int32_t dummy_mipi_set_ctl(int32_t type, int32_t port, int32_t region, in
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mipi_dbg(param, dev, "set mipi%s%d ctl region %d value %d, dummy %d\n",
-			g_mp_type[type], port, region, value, ret);
+			g_mp_type[(uint32_t)type], port, region, value, ret);
 	return ret;
 }
 
@@ -1702,7 +1708,7 @@ static int32_t dummy_mipi_get_freqrange(int32_t type, int32_t port, int32_t regi
 
 	if ((type == MIPI_DPHY_TYPE_HOST) && (port < MIPI_HOST_MAX_NUM) &&
 		(region < DUMMY_REGION_SIZE)) {
-		val = region_host_dummy[port][DUMMY_TYPE_FREQRANGE].region[region];
+		val = region_host_dummy[(uint32_t)port][DUMMY_TYPE_FREQRANGE].region[region];
 	} else {
 		val = -1;
 	}
@@ -1711,7 +1717,7 @@ static int32_t dummy_mipi_get_freqrange(int32_t type, int32_t port, int32_t regi
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mipi_dbg(param, dev, "get mipi%s%d freq region %d value %d, dummy\n",
-			g_mp_type[type], port, region, val);
+			g_mp_type[(uint32_t)type], port, region, val);
 	return val;
 }
 
@@ -1726,7 +1732,7 @@ static int32_t dummy_mipi_set_freqrange(int32_t type, int32_t port, int32_t regi
 
 	if ((type == MIPI_DPHY_TYPE_HOST) && (port < MIPI_HOST_MAX_NUM) &&
 		(region < DUMMY_REGION_SIZE)) {
-		region_host_dummy[port][DUMMY_TYPE_FREQRANGE].region[region] = value;
+		region_host_dummy[(uint32_t)port][DUMMY_TYPE_FREQRANGE].region[region] = value;
 	} else {
 		ret = -1;
 	}
@@ -1735,7 +1741,7 @@ static int32_t dummy_mipi_set_freqrange(int32_t type, int32_t port, int32_t regi
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mipi_dbg(param, dev, "set mipi%s%d freq region %d value %d, dummy %d\n",
-			g_mp_type[type], port, region, value, ret);
+			g_mp_type[(uint32_t)type], port, region, value, ret);
 	return ret;
 }
 
@@ -1748,7 +1754,7 @@ static int32_t dummy_mipi_get_lanemode(int32_t type, int32_t port)
 	int32_t val;
 
 	if ((type == MIPI_DPHY_TYPE_HOST) && (port < MIPI_HOST_MAX_NUM)) {
-		val = region_host_dummy[port][DUMMY_TYPE_LANEMODE].region[0];
+		val = region_host_dummy[(uint32_t)port][DUMMY_TYPE_LANEMODE].region[0];
 	} else {
 		val = -1;
 	}
@@ -1757,7 +1763,7 @@ static int32_t dummy_mipi_get_lanemode(int32_t type, int32_t port)
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mipi_dbg(param, dev, "get mipi%s%d lanemode region %d value %d, dummy\n",
-			g_mp_type[type], port, DUMMY_TYPE_LANEMODE, val);
+			g_mp_type[(uint32_t)type], port, DUMMY_TYPE_LANEMODE, val);
 	return val;
 }
 
@@ -1770,7 +1776,7 @@ static int32_t dummy_mipi_set_lanemode(int32_t type, int32_t port, int32_t lanem
 	int32_t ret = 0;
 
 	if ((type == MIPI_DPHY_TYPE_HOST) && (port < MIPI_HOST_MAX_NUM)) {
-		region_host_dummy[port][DUMMY_TYPE_LANEMODE].region[0] = lanemode;
+		region_host_dummy[(uint32_t)port][DUMMY_TYPE_LANEMODE].region[0] = lanemode;
 	} else {
 		ret = -1;
 	}
@@ -1779,7 +1785,7 @@ static int32_t dummy_mipi_set_lanemode(int32_t type, int32_t port, int32_t lanem
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mipi_dbg(param, dev, "set mipi%s%d lanemode region %d value %d, dummy %d\n",
-			g_mp_type[type], port, DUMMY_TYPE_LANEMODE, lanemode, ret);
+			g_mp_type[(uint32_t)type], port, DUMMY_TYPE_LANEMODE, lanemode, ret);
 	return ret;
 }
 
@@ -2278,6 +2284,7 @@ static int32_t mipi_phy_status_info_show_do(struct mipi_pdev_s *pdev,
 		return -EFAULT;
 	}
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	l = sprintf(&s[l], "%-15s: %d\n", "host", host_num);
 	for (i = 0; i < MIPI_HOST_MAX_NUM; i++) {
 		phy = &pdev->phy_host[i];
@@ -2369,6 +2376,7 @@ static int32_t mipi_phy_status_regs_show_do(struct mipi_pdev_s *pdev,
 		return l;
 	}
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	l = snprintf(&s[l], (size_t)count - (size_t)l, "%s regs:\n", pdev->ops->name);
 	l += mipi_dumpregs(iomem, regs, s, (uint32_t)count - (uint32_t)l);
 
@@ -2415,10 +2423,10 @@ int32_t hobot_mipi_phy_sys_do(int32_t type, int32_t sub, struct mipi_pdev_s *pde
 			       const char *name, char *buf, int32_t count)
 {
 	if ((type >= MIPI_PHY_SYS_NUM) || (sub >= MIPI_SYS_INVALID) ||
-	    (mipi_phy_sys[type].sys_do[sub] == NULL)) {
+	    (mipi_phy_sys[(uint32_t)type].sys_do[(uint32_t)sub] == NULL)) {
 		return -EINVAL;
 	}
-	return mipi_phy_sys[type].sys_do[sub](pdev, name, buf, count);
+	return mipi_phy_sys[(uint32_t)type].sys_do[(uint32_t)sub](pdev, name, buf, count);
 }
 
 /**

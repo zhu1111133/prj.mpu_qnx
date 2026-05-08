@@ -47,7 +47,7 @@
   
   
     <title>3.16.3. Application Programming Interface (API)</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.16.4. Integration Guide" href="mcu_mcalcdd_firewall_usage_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -403,7 +403,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#function-definitionsefinition" class="md-nav__link">3.16.3.2. Function Definitionsefinition</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#function-definitions" class="md-nav__link">3.16.3.2. Function Definitions</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#firewall-getversioninfo" class="md-nav__link">3.16.3.2.1. Firewall_GetVersionInfo</a>
         </li>
@@ -527,6 +527,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -540,7 +547,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -575,14 +582,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -624,7 +638,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#function-definitionsefinition" class="md-nav__link">3.16.3.2. Function Definitionsefinition</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#function-definitions" class="md-nav__link">3.16.3.2. Function Definitions</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#firewall-getversioninfo" class="md-nav__link">3.16.3.2.1. Firewall_GetVersionInfo</a>
         </li>
@@ -683,7 +697,7 @@
 <td><p>Implementation specific</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description:</strong></p></td>
-<td><p>struct to store dump data when use DUMP API</p></td>
+<td><p>struct to store dump data when using DUMP API</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via:</strong></p></td>
 <td><p>Firewall.h</p></td>
@@ -868,8 +882,8 @@
 </table>
 </section>
 </section>
-<section id="function-definitionsefinition">
-<h2 id="function-definitionsefinition"><span class="section-number">3.16.3.2. </span>Function Definitionsefinition<a class="headerlink" href="#function-definitionsefinition" title="Link to this heading">¶</a></h2>
+<section id="function-definitions">
+<h2 id="function-definitions"><span class="section-number">3.16.3.2. </span>Function Definitions<a class="headerlink" href="#function-definitions" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When defining APIs, follow the naming rule <cite>Firewall_[Verb][Operation Domain]</cite>. The <cite>Operation Domain</cite> indicates whether the API affects an entire firewall instance or just a specific region.</p>
@@ -970,7 +984,7 @@ Firewall_Index Index)</p></td>
 (in)</strong></p></td>
 <td><p>Index</p></td>
 <td><p>which Firewall Instance
-to be inited</p></td>
+to be initialized</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
 (inout)</strong></p></td>
@@ -985,12 +999,12 @@ to be inited</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td><p>E_OK: init OK</p>
-<p>E_NOT_OK: init failed</p>
+<td><p>E_OK: initialize OK</p>
+<p>E_NOT_OK: initialize failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>init a firewall</p></td>
+<td><p>initialize a firewall</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
@@ -1032,7 +1046,7 @@ Firewall_Index Index)</p></td>
 (in)</strong></p></td>
 <td><p>Index</p></td>
 <td><p>which Firewall Instance
-to be deinit</p></td>
+to be deinitialized</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
 (inout)</strong></p></td>
@@ -1047,12 +1061,12 @@ to be deinit</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td><p>E_OK: deinit OK</p>
-<p>E_NOT_OK: deinit failed</p>
+<td><p>E_OK: deinitialize  OK</p>
+<p>E_NOT_OK: deinitialize  failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>deinit a firewall</p></td>
+<td><p>deinitialize a firewall</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
@@ -1123,12 +1137,12 @@ region</p></td>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td><p>E_OK: config OK</p>
-<p>E_NOT_OK: config failed</p>
+<td><p>E_OK: configure OK</p>
+<p>E_NOT_OK: configure failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>config a firewall’s region
+<td><p>configure a firewall’s region
 will <strong>LOCK region</strong> if OK</p></td>
 <td></td>
 </tr>
@@ -1206,7 +1220,7 @@ failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>config a firewall’s region
+<td><p>configure a firewall’s region
 start addr</p></td>
 <td></td>
 </tr>
@@ -1284,7 +1298,7 @@ failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>config a firewall’s region
+<td><p>configure a firewall’s region
 end addr</p></td>
 <td></td>
 </tr>
@@ -1366,7 +1380,7 @@ failed</p>
 </td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td><p>config a master’s permission
+<td><p>configure a master’s permission
 in a region</p></td>
 <td></td>
 </tr>
@@ -1444,7 +1458,7 @@ failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>config a firewall’s region
+<td><p>configure a firewall’s region
 non-secure master permission</p></td>
 <td></td>
 </tr>
@@ -1493,12 +1507,12 @@ Firewall_RemapID Remap_ID)</p></td>
 <tr class="row-odd"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>ID</p></td>
-<td><p>which master to be remaped</p></td>
+<td><p>which master to be remapped</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>Remap_ID</p></td>
-<td><p>master remaped to ID</p></td>
+<td><p>master remapped to ID</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
 (inout)</strong></p></td>
@@ -1518,8 +1532,9 @@ value</strong></p></td>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>remap a master id to a specific
-remap_id, remap_id alias to master</p></td>
+<td><p>maps a master id to a specific
+remap_id. the remap_id serves as
+an alias to the master id</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
@@ -1581,7 +1596,7 @@ failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>lock a firewall and then it’s
+<td><p>lock a firewall and then its
 registers can’t be changed</p></td>
 <td></td>
 </tr>
@@ -1644,7 +1659,7 @@ failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>unlock a firewall and then it’s
+<td><p>unlock a firewall and then its
 registers can be changed</p></td>
 <td></td>
 </tr>
@@ -1786,8 +1801,8 @@ value</strong></p></td>
 </td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td><p>dump firewall’s reigsters
-for debug</p></td>
+<td><p>dump firewall’s registers
+for debugging purposes</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available
@@ -1848,7 +1863,7 @@ via</strong></p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

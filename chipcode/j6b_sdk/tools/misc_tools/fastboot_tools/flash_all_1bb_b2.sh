@@ -37,6 +37,10 @@ fastboot_flash_recovery() {
 		return
 	fi
 
+	if [ $lifecycle -ge 4 ]; then
+		return
+	fi
+
 	echo "this will flash recovery img to target device"
 	fastboot oem runcommand:setenv fastboot.recoverymode yes
 
@@ -401,6 +405,15 @@ case $flash_mode in
 		mode_mtd="false"
 		mode_blk="true"
 		mode_app="false"
+		mode_calib="true"
+		mode_recovery="true"
+        ;;
+	"nball")
+		echo "fastboot flash mode [$flash_mode]"
+		mode_disk="true"
+		mode_mtd="false"
+		mode_blk="true"
+		mode_app="true"
 		mode_calib="true"
 		mode_recovery="true"
         ;;

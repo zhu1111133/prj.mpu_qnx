@@ -47,7 +47,7 @@
   
   
     <title>15.1.11. DDR Traffic Monitoring Tool</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="15.2. eMMC" href="../emmc/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -434,7 +434,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../flash/index.html" class="md-nav__link">15.3. User Guide for Virtual xSPI NOR Flash</a>
+      <a href="../norflash/index.html" class="md-nav__link">15.3. Flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../flash/index.html" class="md-nav__link">15.4. User Guide for Virtual xSPI NOR Flash</a>
       
     
     </li></ul>
@@ -471,7 +478,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -515,7 +522,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -550,14 +557,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -612,25 +626,15 @@
 <h1 id="j6-sysdev-storage-ddr-j6-sysdev-storage-ddr-ddr-perf-monitor-en--page-root"><span class="section-number">15.1.11. </span>DDR Traffic Monitoring Tool<a class="headerlink" href="#j6-sysdev-storage-ddr-j6-sysdev-storage-ddr-ddr-perf-monitor-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="overview">
 <h2 id="overview"><span class="section-number">15.1.11.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">ddr_perf_monitor</span></code> leverages the AXI protocol to monitor DDR traffic from different subsystems, such as <code class="docutils literal notranslate"><span class="pre">CpuSys</span></code>, <code class="docutils literal notranslate"><span class="pre">McuSys</span></code>, and <code class="docutils literal notranslate"><span class="pre">CamSys</span></code>.</p>
+<p>ddr_perf_monitor leverages the AXI protocol to monitor DDR traffic from different subsystems, such as CpuSys, McuSys, and CamSys.</p>
 </section>
 <section id="components">
 <h2 id="components"><span class="section-number">15.1.11.2. </span>Components<a class="headerlink" href="#components" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p><strong>Driver</strong>: <code class="docutils literal notranslate"><span class="pre">ddr_monitor</span></code>.
+<li><p>Driver: ddr_monitor.
 It periodically samples the configured monitoring ranges for a specified duration, stores the data into an internal buffer, and waits for user‑space tools to fetch it.</p></li>
-<li><p><strong>User‑space tool</strong>: <code class="docutils literal notranslate"><span class="pre">hrut_ddr</span></code></p>
-<ul class="simple">
-<li><p>Reads user input (sampling period, monitoring ranges, etc.).</p></li>
-<li><p>Programs the DDR perf monitor registers accordingly.</p></li>
-<li><p>Outputs results in plain text on the console or as CSV files, which can be further processed with Excel or Python.</p></li>
-</ul>
-</li>
-<li><p><strong>Post‑processing</strong></p>
-<ul class="simple">
-<li><p>Use Excel or Python for offline analysis and visualization.</p></li>
-</ul>
-</li>
+<li><p>User‑space tool hrut_ddr reads user input (such as sampling period and monitoring ranges), configures the DDR performance monitor registers accordingly, and outputs the results either as plain text on the console or as CSV files for further processing with Excel or Python.</p></li>
+<li><p>Post-processing is performed using Excel or Python for offline analysis and visualization.</p></li>
 </ol>
 </section>
 <section id="basic-usage">
@@ -647,24 +651,25 @@ Show and calculate memory throughput through AXI bus in each period.
 Mandatory arguments to long options are mandatory for short options too.
    -t, --type     The type of monitoring range.    Supported
                   values for type are(case-insensitive)
-                  when multiple type specified, Enclose in quotation marks
-                  e.g. -t "mcu cpu"
+                  when multiple types are specified, Enclose in quotation marks
+                  e.g. -t "cpu bpu"
                   If the types exceeds 1, a RoundRobin method is used.
-                       For accuracy, set as less types as possible
+                       For accuracy, set as few types as possible
                   e.g. In the first period the mcu data is read, second period the cpu data is read.
-                  The elapsed time get averaged, and each type result in one round put into one table
-                     vdo  vdsp  peri  noc  bpu  cpu  hsm
+                  The elapsed time gets averaged, and each type result in one round put into one table
+                     vdsp  peri  noc  bpu  cpu  hsm
                   cpu        only monitor the throughput of CPU master range
                   bpu        only monitor the throughput of BPU master range
-                  J6B Note: vision(contains cam and video) and mcu are measured by default by fixed port\n
+                  J6B Note: vision(contains cam and video) and mcu are measured by default by fixed port
                   rr_all     RoundRobin between all range types
    -p, --period   The sample period for monitored range. (unit: us, default: 1000, range:[1000, 2000000])
    -d, --device   The char device of DDR Perf Monitor.
                   J6B: [0~1]
-                    all (default). DDR sys is in interleaving mode by default,                    the DDR bandwidth is evenly distributed across each DDR performance device.
+                    all (default). DDR sys is in interleaving mode by default,
+                    the DDR bandwidth is evenly distributed across each DDR performance device.
    -n, --number   The sampling period times for monitored range before copying to userspace. (0~400] default: 100
                   !!!When in roundrobin mode, this is forcely set to 1
-   -N, --over_all Over_all read times. i.e. Approximately how much tables you get in commands line
+   -N, --over_all Overall read times. i.e. Approximately how much tables you get in commands line
    -f, --filename the csv output filename
    -r, --raw      Output raw data, hexadecimal format, without conversion. Decimal by default
    -c, --csv      Output csv format data
@@ -687,14 +692,14 @@ hrut_ddr -d "0" -p 1000
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hrut_ddr -t "cpu"
 </pre></div>
 </div>
-<p><img alt="avatar" src="../../../_images/cam_mcu_cpu.png"/></p>
+<p><img alt="avatar" src="../../../_images/vision_mcu_cpu.jpg"/></p>
 </section>
 <section id="csv-output-analysis">
 <h3 id="csv-output-analysis"><span class="section-number">15.1.11.4.2. </span>CSV Output Analysis<a class="headerlink" href="#csv-output-analysis" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Preview</strong>:
+<li><p>Preview:
 You can open CSV files with Excel or with VS Code using the “Excel Viewer” extension.</p></li>
-<li><p><strong>Format</strong>:
+<li><p>Format:
 The CSV is structured so that overall monitor information comes first, followed by per‑port information.</p></li>
 </ul>
 <p><img alt="avatar" src="../../../_images/csv1.png"/></p>
@@ -703,10 +708,10 @@ The CSV is structured so that overall monitor information comes first, followed 
 <section id="meaning-of-important-csv-columns">
 <h3 id="meaning-of-important-csv-columns"><span class="section-number">15.1.11.4.3. </span>Meaning of Important CSV Columns<a class="headerlink" href="#meaning-of-important-csv-columns" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">raddr_tx_num</span></code></strong>: Read bandwidth for the DDR range specified by <code class="docutils literal notranslate"><span class="pre">-t</span></code>, in MB/s.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">rdata_tx_num</span></code></strong>: Total DDR read bandwidth, in MB/s.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">waddr_tx_num</span></code></strong>: Write bandwidth for the DDR range specified by <code class="docutils literal notranslate"><span class="pre">-t</span></code>, in MB/s.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">wdata_tx_num</span></code></strong>: Total DDR write bandwidth, in MB/s.</p></li>
+<li><p>raddr_tx_num: Read bandwidth for the DDR range specified by -t, in MB/s.</p></li>
+<li><p>rdata_tx_num: Total DDR read bandwidth, in MB/s.</p></li>
+<li><p>waddr_tx_num: Write bandwidth for the DDR range specified by -t, in MB/s.</p></li>
+<li><p>wdata_tx_num: Total DDR write bandwidth, in MB/s.</p></li>
 </ul>
 </section>
 </section>
@@ -759,7 +764,7 @@ The CSV is structured so that overall monitor information comes first, followed 
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

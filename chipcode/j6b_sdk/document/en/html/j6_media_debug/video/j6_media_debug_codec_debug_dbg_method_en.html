@@ -47,7 +47,7 @@
   
   
     <title>7.3. Debugging Method</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="7.4. Application Scenario" href="j6_media_debug_codec_debug_scene_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -377,7 +377,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -412,14 +412,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -515,7 +522,7 @@ The meanings of each element in the structure table are described below:</p>
 </tr>
 <tr class="row-odd"><td><p>POC</p></td>
 <td><p>Display order of the frame within a
-GOP,ranging from 1 to GOP size</p></td>
+GOP, ranging from 1 to GOP size</p></td>
 </tr>
 <tr class="row-even"><td><p>QPoffset</p></td>
 <td><p>A quantization parameter of the picture in the
@@ -534,11 +541,11 @@ id(0~6).</p></td>
 <td><p>The POC of the 1st reference picture of L0</p></td>
 </tr>
 <tr class="row-even"><td><p>2nd_ref_POC</p></td>
-<td><p>The POC of 1st reference picture of L1 in case that Type is equal to B
-The POC of 2nd reference picture of L0 in case that Type is equal to P
+<td><p>The POC of 1st reference picture of L1 in case that Type is equal to B.
+The POC of 2nd reference picture of L0 in case that Type is equal to P.
 Note that reference_L1can have the same POC as reference in B slice. But for
 compression efficiency it is recommended that reference_L1 have
-a different POCfrom reference_L0</p></td>
+a different POC from reference_L0.</p></td>
 </tr>
 </tbody>
 </table>
@@ -549,8 +556,7 @@ a different POCfrom reference_L0</p></td>
 <tbody>
 <tr class="row-odd"><td><p>Index</p></td>
 <td><p>GOP
-Stru
-cture</p></td>
+Structure</p></td>
 <td><p>Low
 Delay
 (encoding
@@ -629,7 +635,7 @@ enc_idx<span class="w">  </span>enc_id<span class="w">     </span>profile<span c
 <span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">        </span>Main<span class="w"> </span>unspecified<span class="w">  </span><span class="m">4096</span><span class="w">   </span><span class="m">2160</span><span class="w">       </span><span class="m">0</span><span class="w">          </span><span class="m">5</span><span class="w">               </span><span class="m">1</span><span class="w">           </span><span class="m">5</span><span class="w">   </span><span class="m">13271040</span><span class="w">      </span><span class="m">0</span><span class="w">      </span><span class="m">0</span>
 
 ----encode<span class="w"> </span>h265cbr<span class="w"> </span>param----
-enc_idx<span class="w"> </span>rc_mode<span class="w"> </span>intra_period<span class="w"> </span>intra_qp<span class="w"> </span>bit_rate<span class="w"> </span>frame_rate<span class="w"> </span>initial_rc_qp<span class="w"> </span>vbv_buffer_size<span class="w"> </span>ctu_level_rc_enalbe<span class="w"> </span>min_qp_I<span class="w"> </span>max_qp_I<span class="w"> </span>min_qp_P<span class="w"> </span>max_qp_P<span class="w"> </span>min_qp_B<span class="w"> </span>max_qp_B<span class="w"> </span>hvs_qp_enable<span class="w"> </span>hvs_qp_scale<span class="w"> </span>qp_map_enable<span class="w"> </span>max_delta_qp
+enc_idx<span class="w"> </span>rc_mode<span class="w"> </span>intra_period<span class="w"> </span>intra_qp<span class="w"> </span>bit_rate<span class="w"> </span>frame_rate<span class="w"> </span>initial_rc_qp<span class="w"> </span>vbv_buffer_size<span class="w"> </span>ctu_level_rc_enable<span class="w"> </span>min_qp_I<span class="w"> </span>max_qp_I<span class="w"> </span>min_qp_P<span class="w"> </span>max_qp_P<span class="w"> </span>min_qp_B<span class="w"> </span>max_qp_B<span class="w"> </span>hvs_qp_enable<span class="w"> </span>hvs_qp_scale<span class="w"> </span>qp_map_enable<span class="w"> </span>max_delta_qp
 <span class="w">      </span><span class="m">0</span><span class="w"> </span>h265cbr<span class="w">           </span><span class="m">20</span><span class="w">       </span><span class="m">30</span><span class="w">     </span><span class="m">5000</span><span class="w">         </span><span class="m">30</span><span class="w">            </span><span class="m">30</span><span class="w">            </span><span class="m">3000</span><span class="w">                   </span><span class="m">1</span><span class="w">        </span><span class="m">8</span><span class="w">       </span><span class="m">50</span><span class="w">        </span><span class="m">8</span><span class="w">       </span><span class="m">50</span><span class="w">        </span><span class="m">8</span><span class="w">       </span><span class="m">50</span><span class="w">             </span><span class="m">1</span><span class="w">            </span><span class="m">2</span><span class="w">             </span><span class="m">0</span><span class="w">           </span><span class="m">10</span>
 ----encode<span class="w"> </span>gop<span class="w"> </span>param----
 enc_idx<span class="w">  </span>enc_id<span class="w"> </span>gop_preset_idx<span class="w"> </span>custom_gop_size<span class="w"> </span>decoding_refresh_type
@@ -710,7 +716,7 @@ enc_idx<span class="w">  </span>enc_id<span class="w"> </span>cur_input_buf_cnt<
 <p>frame_rate: frame rate</p>
 <p>initial_rc_qp: initial QP value</p>
 <p>vbv_buffer_size: VBV buffer size</p>
-<p>ctu_level_rc_enalbe: whether bitrate control works at CTU level</p>
+<p>ctu_level_rc_enable: whether bitrate control works at CTU level</p>
 <p>min_qp_I: minimum QP value for I-frame</p>
 <p>max_qp_I: maximum QP value for I-frame</p>
 <p>min_qp_P: minimum QP value for P-frame</p>
@@ -964,7 +970,7 @@ dec_idx<span class="w"> </span>dec_id<span class="w"> </span>cur_input_buf_cnt<s
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

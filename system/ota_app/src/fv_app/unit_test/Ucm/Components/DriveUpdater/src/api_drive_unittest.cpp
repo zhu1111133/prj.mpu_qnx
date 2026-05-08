@@ -128,4 +128,61 @@ TEST_F(ApiDriveTest, ReturnsFalseWhenSyncBackupPartitionFails)
     EXPECT_EQ(g_stubState.syncBackPartCallCount, 1);
 }
 
+TEST_F(ApiDriveTest, ReturnsTrueEvenWhenPutFileLockFails)
+{
+    g_stubState.putFileLockResult = -1;
+    auto paraRef = CreateParaRef();
+
+    EXPECT_TRUE(updateHsmBak(paraRef));
+}
+
+TEST_F(ApiDriveTest, SkipsNonBakOrNonNorPartitions)
+{
+    g_stubState.updatePart.num = 2;
+    g_stubState.updatePart.type[0] = 0;
+    g_stubState.updatePart.medium[0] = OTA_NOR;
+    g_stubState.updatePart.type[1] = BAK;
+    g_stubState.updatePart.medium[1] = 0;
+    auto paraRef = CreateParaRef();
+
+    EXPECT_TRUE(updateHsmBak(paraRef));
+    EXPECT_EQ(g_stubState.syncBackPartCallCount, 0);
+}
+
+TEST_F(ApiDriveTest, SyncSucceedsButPutFileLockFails)
+{
+    g_stubState.updatePart.num = 1;
+    g_stubState.updatePart.type[0] = BAK;
+    g_stubState.updatePart.medium[0] = OTA_NOR;
+    g_stubState.putFileLockResult = -1;
+    auto paraRef = CreateParaRef();
+
+    EXPECT_TRUE(updateHsmBak(paraRef));
+    EXPECT_EQ(g_stubState.syncBackPartCallCount, 1);
+}
+
+TEST_F(ApiDriveTest, FindsBakNorAmongMultiplePartitions)
+{
+    g_stubState.updatePart.num = 3;
+    g_stubState.updatePart.type[0] = 0;
+    g_stubState.updatePart.medium[0] = 0;
+    g_stubState.updatePart.type[1] = BAK;
+    g_stubState.updatePart.medium[1] = OTA_NOR;
+    g_stubState.updatePart.type[2] = 0;
+    g_stubState.updatePart.medium[2] = OTA_NOR;
+    auto paraRef = CreateParaRef();
+
+    EXPECT_TRUE(updateHsmBak(paraRef));
+    EXPECT_EQ(g_stubState.syncBackPartCallCount, 1);
+}
+
+TEST_F(ApiDriveTest, EmptyPartitionArraySyncsNothing)
+{
+    g_stubState.updatePart.num = 0;
+    auto paraRef = CreateParaRef();
+
+    EXPECT_TRUE(updateHsmBak(paraRef));
+    EXPECT_EQ(g_stubState.syncBackPartCallCount, 0);
+}
+
 }  // namespace

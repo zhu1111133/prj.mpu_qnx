@@ -47,7 +47,7 @@
   
   
     <title>7.2.3. 开发指南</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="7.2.4. 注意事项" href="j6_sysdev_soc_watchdog_note.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -162,8 +162,8 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SoC</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.2. </span>watchdog</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SOC</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.2. </span>Watchdog</a></li>
       </ul>
     </div>
   </nav>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -249,7 +249,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">7. SoC</a>
+      <a href="../index.html" class="md-nav__link">7. SOC</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -261,7 +261,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">7.2. watchdog</a>
+      <a href="index.html" class="md-nav__link">7.2. Watchdog</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -407,7 +407,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -501,6 +501,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -664,8 +678,8 @@
 </section>
 <section id="hb-wdt-settimeout">
 <span id="id7"></span><h3 id="hb-wdt-settimeout"><span class="section-number">7.2.3.1.5. </span>HB_WDT_SETTIMEOUT<a class="headerlink" href="#hb-wdt-settimeout" title="Link to this heading">¶</a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>int flags = 50;//50表示要设置的timeout值，单位为ms
-ret = ioctl(fd, HB_WDT_SETTIMEOUT, &amp;flags);
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">int</span> <span class="n">flags</span> <span class="o">=</span> <span class="mi">50</span><span class="p">;</span><span class="o">//</span> <span class="n">Input</span><span class="p">:</span> <span class="n">timeout</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">milliseconds</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">ret</span> <span class="o">=</span> <span class="n">ioctl</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="n">HB_WDT_SETTIMEOUT</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">flags</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>【功能描述】</p>

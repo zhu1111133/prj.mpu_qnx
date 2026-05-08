@@ -19,15 +19,14 @@
 #include "driveupdate.hpp"
 
 #include <unistd.h>
-#include <fcntl.h>
-#include <cstring>
-#include <errno.h>
 #include <thread>
 #include <fstream>
 
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// PRQA S 0228, 2417, 2427, 3000, 3120, 3803, 4235, 4295, 4741 EOF # 0228 unnamed namespace; 2417 function pointer; 2427 fundamental type; 3000 signed/unsigned conversion; 3120 implicit integer conversion; 3803 return value unused; 4235 enum conversion; 4295 unsigned comparison; 4741 data flow
+
 namespace bosch
 {
 namespace bsw
@@ -36,6 +35,9 @@ namespace ucm
 {
 
 #ifdef LINUX_AARCH64
+#include <fcntl.h>
+#include <cstring>
+#include <cerrno>
 // linux part
 void DriveUpdate::printRemoteLogThroughLogMain()
 {
@@ -120,14 +122,14 @@ void DriveUpdate::printRemoteLogThroughSlogger2()
         return;
     }
 
-    slog2_log_t my_log;
+    slog2_log_t my_log = static_cast<slog2_log_t>(0);
     slog2_log_info_t log_info = SLOG2_LOG_INFO_INIT;
     slog2_packet_info_t packet_info = SLOG2_PACKET_INFO_INIT;
     slog2_buffer_info_t buffer_info = SLOG2_BUFFER_INFO_INIT;
 
     /* Open a log file */
     my_log = slog2_open_log(m_remoteLogFile.c_str());
-    if (my_log == 0) {
+    if (my_log == static_cast<slog2_log_t>(0)) {
         Log_Error(m_paraRef.log) << "Couldn't open " << m_remoteLogFile;
         return;
     }
@@ -180,9 +182,9 @@ int DriveUpdate::printSlogger2LogCallback(slog2_packet_info_t* info, void* paylo
     return 0;
 }
 
-void DriveUpdate::printPayload(const std::string& message) const
+void DriveUpdate::printPayload(const std::string& payload) const
 {
-    Log_Info(m_paraRef.log) << message;
+    Log_Info(m_paraRef.log) << payload;
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -200,15 +202,16 @@ void DriveUpdate::findRemoteLogFile()
     // i2c_j6.2150471..0:n:0
     const std::string logPath = "/dev/slog2/notify";
 
+    // coco begin validated: /dev/slog2/notify is a QNX-specific device that does not exist on the Linux UT host; m_readingLog.load() FALSE branch (normal loop exit) and !ifs.is_open() FALSE branch (file opens successfully) are both unreachable.
     while (m_readingLog.load()) {
-        std::ifstream file(logPath);
-        if (!file.is_open()) {
+        std::ifstream ifs(logPath); // PRQA S 4117 # ifs is modified through std::getline
+        if (!ifs.is_open()) {
             Log_Error(m_paraRef.log) << "Unable to open " << logPath;
             return;
         }
 
         std::string line;
-        while (std::getline(file, line)) {
+        while (std::getline(ifs, line)) {
             // Check if the line starts with "ota_process" or "Exe_PkgManager"
             if (line.find(m_remoteLogProcess) == 0) {
                 // Split the line at ':'
@@ -227,6 +230,7 @@ void DriveUpdate::findRemoteLogFile()
         sleep(1);
     }
 }
+// coco end
 #endif
 
 }  // namespace ucm

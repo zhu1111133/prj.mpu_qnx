@@ -23,6 +23,7 @@
 #define MESSAGEID_HPP
 #include "eventinfo.hpp"
 #include "typesdefine.hpp"
+/* coverity[include_recursion] Circular include guarded by header guards; messageinfo.hpp and messageid.hpp are co-dependent. */
 #include "messageinfo.hpp"
 
 namespace bosch
@@ -90,6 +91,7 @@ enum class MsgId : UInt16
     kFuncStartQueryVehicleStatus = 0x002f,
     kFuncStartReverting = 0x0030,
     kFuncStartRollbacking = 0x0031,
+    kFuncRestoreBootChain = 0x0032,
 
     // UCMM Requester Message id
     kUcmmVehiclePackageTransfer = 0x0040,
@@ -127,8 +129,12 @@ enum class MsgId : UInt16
 
     kDiagGetActiveBootChain = 0x006c,
     kDiagVehicleStatusCheck = 0x006d,
+    
 
     kDiagMd5Check = 0x006e,
+    kDiagSecurityVerify = 0x006f,
+
+    kDiagChangeBootChain = 0x0553,
     
     // EsmRequester message id
     kEthFWStartUpdate = 0x0070,
@@ -270,7 +276,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
 {
     const std::ios::fmtflags ostFlag(out.flags());
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<MsgId, String> msgidStr =
+    const Map<MsgId, String> msgidStr =
         {
             {MsgId::kError, "kError"},
             {MsgId::kIdTest1, "kIdTest1"},
@@ -319,6 +325,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kFuncStartQueryVehicleStatus, "kFuncStartQueryVehicleStatus"},
             {MsgId::kFuncStartReverting, "kFuncStartReverting"},
             {MsgId::kFuncStartRollbacking, "kFuncStartRollbacking"},
+            {MsgId::kFuncRestoreBootChain, "kFuncRestoreBootChain"},
             {MsgId::kUcmmVehiclePackageTransfer, "kUcmmVehiclePackageTransfer"},
             {MsgId::kUcmmSoftwarePackageTransfer, "kUcmmSoftwarePackageTransfer"},
             {MsgId::kUcmmStartUpdating, "kUcmmStartUpdating"},
@@ -403,7 +410,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kActivateDone, "kActivateDone"},
             {MsgId::kVehicleCheckDone, "kVehicleCheckDone"},
             {MsgId::kDiagUpgradeStart, "kDiagUpgradeStart"},
-            {MsgId::kDiagVerifyCheck, "kDiagVerifyCheck"},
+            {MsgId::kDiagSecurityVerify, "kDiagSecurityVerify"},
             {MsgId::kDiagRequestDownload, "kDiagRequestDownload"},
             {MsgId::kDiagRequestFile, "kDiagRequestFile"},
             {MsgId::kDiagRequestFileResume, "kDiagRequestFileResume"},
@@ -412,6 +419,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kDiagGetResultInd, "kDiagGetResultInd"},
             {MsgId::kDiagGetActiveBootChain, "kDiagGetActiveBootChain"},
             {MsgId::kDiagVehicleStatusCheck, "kDiagVehicleStatusCheck"},
+            {MsgId::kDiagChangeBootChain, "kDiagChangeBootChain"},
             {MsgId::kSecurityCheck, "kSecurityCheck"},
             {MsgId::kSecurityLifeCycle, "kSecurityLifeCycle"},
             {MsgId::kPmIndSwProcessProgress, "kPmIndSwProcessProgress"},
@@ -442,14 +450,16 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kParameterFuncInstall, "kParameterFuncInstall"},
             {MsgId::kParameterFuncRollback, "kParameterFuncRollback"},
             {MsgId::kParameterFuncFinish, "kParameterFuncFinish"},
-
         };
 
-    if (msgidStr.count(msgId) != 0) {
-        out << msgidStr[msgId];
-    }
-    else {
-        out << std::hex << UInt32(msgId) << " :need defined in " << __builtin_FILE(); /* PRQA S 3082 EOF #RB_DEVIATION_PJ-W3_qacpp_3082 */
+    {
+        const auto it = msgidStr.find(msgId);
+        if (it != msgidStr.end()) {
+            out << it->second;
+        }
+        else {
+            out << std::hex << UInt32(msgId) << " :need defined in " << __builtin_FILE(); /* PRQA S 3082 EOF #RB_DEVIATION_PJ-W3_qacpp_3082 */
+        }
     }
 
     std::ignore = out.flags(ostFlag);

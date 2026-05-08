@@ -55,7 +55,10 @@ steps:
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
-      ITEM_PATTERN: "out.zip"
+      ITEM_PATTERN: |
+        out.zip
+        startup.zip
+        install.zip
 
 - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
   - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_release_artifacts.yml
@@ -77,6 +80,7 @@ steps:
     source /opt/python/sofa-cli/bin/activate
     # Replace placeholder for .conan2 folder for whitelisting
     sed -i "s|AGENT_HOME_DIR|$HOME|g" $(Build.Repository.LocalPath)/.std_tools_config/sca/qac/qac_config_common.json
+    sed -i "s|AGENT_CONAN2_DIR|$(dirname ${CONAN_HOME:-$HOME/.conan2})|g" $(Build.Repository.LocalPath)/.std_tools_config/sca/qac/qac_config_common.json
     $(cli_command) qac full ${{parameters.QAC_VARIANT}} --cli-config-path $(cli_config_path) --no-use-baseline --output-folder $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
   displayName: QAC full check ${{parameters.QAC_VARIANT}}
   env:

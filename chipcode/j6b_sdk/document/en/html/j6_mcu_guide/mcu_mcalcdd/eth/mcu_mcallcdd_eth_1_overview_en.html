@@ -47,7 +47,7 @@
   
   
     <title>3.5.2. Overview</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.5.3. Configuration Description" href="mcu_mcallcdd_eth_2_configuration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -496,6 +496,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -509,7 +516,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -544,14 +551,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -604,9 +618,9 @@
 <li><p>A maximum of 4 FIFOs are supported in each direction of TX and RX.</p></li>
 <li><p>It is not supported to transmit data which exceeds the available buffer size of the used controller. Longer data has to be transmitted using the IP (Internet Protocol) and TCP (Transmission Control Protocol).</p></li>
 <li><p>The length of a single received frame (including the 14-byte Ethernet frame header and the 4-byte FCS) must be less than or equal to the configured length of the RX buffer.</p></li>
-<li><p>The module clock frequency is set to 300M and the PTP clock period is 20ns.</p></li>
-<li><p>In the MCU sleep scenario, the SW and PHY peripherals will be powered off. Therefore, you need to stop ETH transmission before powering off.</p></li>
+<li><p>The module clock frequency is set to 250M and the PTP clock period is 20ns.</p></li>
 <li><p>The initialization of the ETH module depends on the clock input from external devices, such as a PHY or SWITCH. If this clock signal is absent, the initialization process will fail and report a DET error. It is recommended to enable DET error logging to facilitate troubleshooting.</p></li>
+<li><p>Regarding VLAN processing, all VLAN tag encapsulation, parsing, and filtering logic is handled by the upper-layer protocol stack software.</p></li>
 </ul>
 </section>
 <section id="dependencies">
@@ -643,13 +657,13 @@
 </section>
 <section id="file-relationship-diagram">
 <h3 id="file-relationship-diagram"><span class="section-number">3.5.2.3.2. </span>File Relationship Diagram<a class="headerlink" href="#file-relationship-diagram" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image03.png" class="align-center" src="../../../_images/image03.png"/>
+<img alt="../../../_images/image010.png" class="align-center" src="../../../_images/image010.png"/>
 </section>
 </section>
 <section id="description">
 <h2 id="description"><span class="section-number">3.5.2.4. </span>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>The main function of the Eth driver is to provide a hardware-independent interface for the upper layer (Ethernet Interface) that can contain multiple controllers according to the AUTOSAR specification. The interface is uniform across all controllers. The upper layer (Ethernet Interface) can access the underlying bus system in a uniform manner. This interface provides initialization, configuration, and data transmission functions.</p>
-<img alt="../../../_images/image118.png" class="align-center" src="../../../_images/image118.png"/>
+<img alt="../../../_images/image150.png" class="align-center" src="../../../_images/image150.png"/>
 </section>
 </section>
 
@@ -700,7 +714,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

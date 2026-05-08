@@ -16,15 +16,15 @@ class SecurityAccessAppl
    : public ara::diag::SecurityAccess
 {
 public:
-   SecurityAccessAppl( ara::core::String context );
+   explicit SecurityAccessAppl( const ara::core::String& context );
 
-   ~SecurityAccessAppl() override;
+   ~SecurityAccessAppl() override = default;
 
-   virtual ara::core::Future<ara::core::Span<std::uint8_t>> GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
+   ara::core::Future<ara::core::Span<std::uint8_t>> GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
                                                                      const ara::diag::MetaInfo&          meta_info,
                                                                      ara::diag::CancellationHandler      cancellation_handler ) override;
 
-   virtual ara::core::Future<KeyCompareResultType> CompareKey( ara::core::Span<const std::uint8_t> key, const ara::diag::MetaInfo& meta_info,
+   ara::core::Future<KeyCompareResultType> CompareKey( ara::core::Span<const std::uint8_t> key, const ara::diag::MetaInfo& meta_info,
                                                                ara::diag::CancellationHandler cancellation_handler ) override;
 
    //! To record the CancellationHandler status for BT
@@ -42,13 +42,6 @@ private:
    // Those variables will be set and defined in constructor
    std::vector<uint8_t> m_OEMSeed;
    std::vector<uint8_t> m_OEMKey;
-
-   /*
-    * Used to track if the method getSeed has been successfully called.
-    * This to avoid to call CompareKey without having sent a Seed
-    * state = 0 NOT_CALLED, state = 1 CALLED
-    */
-   uint16_t m_getSeedCalled;
 };
 
 } // namespace swc1

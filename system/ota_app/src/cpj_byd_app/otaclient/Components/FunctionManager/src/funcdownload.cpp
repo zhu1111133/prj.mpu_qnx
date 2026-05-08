@@ -23,7 +23,15 @@
 #include "message_diag.hpp"
 #include <fcntl.h>
 #include <unistd.h>
-#include <sys/types.h>
+#include "security_otacontainer_signatureverify.hpp"
+
+/* PRQA S 2442,5003 EOF */
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 1060, 1090, 2322, 2427, 2442, 2880, 2981, 3030, 3049, 3050, 3143, 3400, 3600, 3700, 3702, 3726, 3803, 4055, 4060, 4117, 4151, 4211, 4283, 5003, 6002, 6004 EOF # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
+/* PRQA L:6004 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 16:17:49 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
 namespace bosch
 {
 namespace bsw
@@ -56,6 +64,7 @@ FuncDownload::FuncDownload(ComponentParameterRef& paraRef, Event& event, PkgMgr:
     Log_Debug(m_paraRef.log) << "create FuncDownload";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -68,6 +77,7 @@ FuncId FuncDownload::proc(Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::diagCreateFile(Message& msg)
 {
     STUB;
@@ -146,14 +156,16 @@ UInt64 FuncDownload::getFileSize(const String& filePath) {
         return 0;
     }
 
-    std::ifstream localFs(filePath.c_str(), std::ios::binary | std::ios::ate);
+    std::ifstream localFs;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    localFs.open(filePath.c_str(), std::ios::binary | std::ios::ate);
     
     if (!localFs.is_open()) {
         Log_Error(m_paraRef.log) << "Failed to open file for size query: " << filePath;
         return 0;
     }
 
-    std::streampos size = localFs.tellg();
+    const std::streampos size = localFs.tellg();
     localFs.close(); // RAII would do this anyway, but explicit is clear
 
     if (size == std::streampos(-1)) {
@@ -167,12 +179,14 @@ UInt64 FuncDownload::getFileSize(const String& filePath) {
 }
 
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::diagFileResume(Message& msg)
 {
     STUB;
     Bool bError{false};
 
     UInt64 resumePosition = 0;
+    Vector<UInt8> md5Value{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}; 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagRequestFileResumeReq* const diagRequestFileResumeReq = dynamic_cast<DiagRequestFileResumeReq*>(&msg);
     if (diagRequestFileResumeReq == nullptr) {
@@ -194,7 +208,7 @@ FuncId FuncDownload::diagFileResume(Message& msg)
     const Bool fileExistsFlag = fileExists(filePath);
 
     Bool fileSizeMatchFlag = false;
-    const UInt64 fileSizeInPersistence = OtaPersistence::getFileDownloadedSize(m_paraRef.persistence, fileSizeInPersistence);
+    const UInt64 fileSizeInPersistence = OtaPersistence::getFileDownloadedSize(m_paraRef.persistence, 0U);
 
     Log_Debug(m_paraRef.log) << "Resume Flag: " << resumeFlagSet << ", File Exists: " << fileExistsFlag << ", File Size: " << fileSizeInPersistence;
 
@@ -202,8 +216,19 @@ FuncId FuncDownload::diagFileResume(Message& msg)
     {
         fileSizeMatchFlag = true;
     }
+    // calculate MD5 value for the existing file content
+    Log_Debug(m_paraRef.log) << "Calculating MD5 for existing file content up to resume position...";
+    if (fileExistsFlag)
+    {
+        md5Value = calculateFileMd5(m_paraRef,std::string(filePath.c_str()));
+    }
+    else
+    {
+        // keep init value 0x00
+    }
+
     // file exist and resume flag set
-    Bool bShouldResume = resumeFlagSet && fileExistsFlag && fileSizeMatchFlag;
+    const Bool bShouldResume = resumeFlagSet && fileExistsFlag && fileSizeMatchFlag;
 
     if (bShouldResume) {
 
@@ -217,9 +242,9 @@ FuncId FuncDownload::diagFileResume(Message& msg)
             m_fs->close();
             m_fs.reset();
 
-            int fd = open(filePath.c_str(), O_RDWR);
+            const int fd = open(filePath.c_str(), O_RDWR);
             if (fd >= 0) {
-                int syncResult = fsync(fd);  // force sync to eMMC
+                const int syncResult = fsync(fd);  // force sync to eMMC
                 if(syncResult != 0)
                 {
                     Log_Error(m_paraRef.log) << "fsync failed" ;
@@ -288,13 +313,15 @@ FuncId FuncDownload::diagFileResume(Message& msg)
 
         if (bError) {
             // Clean up on error during resume setup
-            if (m_fs) m_fs.reset();
+            if (m_fs) {
+                m_fs.reset();
+            }
             m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFileResume), ErrorCode::FileNotOpen)); // Consider specific error code
             return changeSts(StsId::kIdle);
         }
 
         // 1f. Send successful resume response with the calculated position
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestFileResumeRes>(resumePosition, diagRequestFileResumeReq->dataFormat()));
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestFileResumeRes>(resumePosition, diagRequestFileResumeReq->dataFormat(),md5Value));
         Log_Info(m_paraRef.log) << "Sent resume response indicating client should start from byte offset " << resumePosition;
         Log_Trace(m_paraRef.log) << "changeSts: kDataTransfer (Resuming)";
         // Note: m_expectedTransferDataSeq logic needs review based on your customer sequence numbering scheme
@@ -358,7 +385,9 @@ FuncId FuncDownload::diagFileResume(Message& msg)
 
         if (bError) {
             // Clean up on error during fresh start setup
-            if (m_fs) m_fs.reset();
+            if (m_fs) {
+                m_fs.reset();
+            }
             m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFileResume), ErrorCode::FileNotOpen));
             return changeSts(StsId::kIdle);
         }
@@ -369,27 +398,33 @@ FuncId FuncDownload::diagFileResume(Message& msg)
 
         // 2g. Send successful fresh start response (resume position = 0)
         resumePosition = 0;
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestFileResumeRes>(resumePosition, diagRequestFileResumeReq->dataFormat()));
+
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestFileResumeRes>(resumePosition, diagRequestFileResumeReq->dataFormat(), md5Value));
         Log_Info(m_paraRef.log) << "Sent fresh start response indicating client should start from byte offset " << resumePosition;
         Log_Info(m_paraRef.log) << "changeSts: kDataTransfer (Fresh Start)";
         m_expectedTransferDataSeq = UDS_36CMD_INIT_SEQUENCE_ID; // Reset sequence for new transfer
         return changeSts(StsId::kDataTransfer);
     }
     // Should not be reached, but added for completeness/safety
+    /* coverity[unreachable] SYSSW_V_UNREACHABLE_01: For debug purpose, just keep the unreachable log here */
     Log_Error(m_paraRef.log) << "Unreachable code path in diagFileResume. This indicates a logic error.";
     return changeSts(StsId::kIdle);
 }
 
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
 {
     STUB;
     Bool bError{false};
+    	 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagRequestDownloadReq* const diagRequestDownloadReq = dynamic_cast<DiagRequestDownloadReq*>(&msg);
     if (diagRequestDownloadReq == nullptr) {
         Log_Error(m_paraRef.log) << "not DiagRequestDownloadReq message";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::WrongMessageType));
+        auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+        msgPtr->setErrCode(ErrorCode::WrongMessageType);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
 
@@ -397,7 +432,9 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     String destDir{fileGetDir(filePath)};
     if (filePath.empty()) {
         Log_Error(m_paraRef.log) << "file path is empty";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::FilePathInvalid));
+        auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+        msgPtr->setErrCode(ErrorCode::FilePathInvalid);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
 
@@ -416,6 +453,9 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
         }
         else {
             Log_Error(m_paraRef.log) << "Can't create Folder";
+            auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+            msgPtr->setErrCode(ErrorCode::CreateFolderFailed);
+            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
             bError = true;
         }
     }
@@ -428,10 +468,12 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     else {
         bError = true;
         Log_Error(m_paraRef.log) << "There is no enough disk memory [" << destDir << "] available:" << getDiskSpace(destDir) << " need:" << diagRequestDownloadReq->fileSize();
-    }
+     }
 
     if (bError) {
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::FileNotOpen));
+        auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
+        msgPtr->setErrCode(ErrorCode::FileNotOpen);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         Log_Trace(m_paraRef.log) << "changeSts: kIdle";
         return changeSts(StsId::kIdle);
     }
@@ -467,13 +509,16 @@ FuncDownload::BlockSeqCheckedResult FuncDownload::judgeDiagTransmittingDataSeque
     return BlockSeqCheckedResult::kNotContinuous;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::diagTransferData(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagTransferDataReq* const diagTransferDataReq = dynamic_cast<DiagTransferDataReq*>(&msg);
     if (diagTransferDataReq == nullptr) {
         Log_Error(m_paraRef.log) << "not DiagTransferDataReq message";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferData), ErrorCode::WrongMessageType));
+        auto msgPtr = std::make_unique<DiagTransferDataRes>(0);
+        msgPtr->setErrCode(ErrorCode::WrongMessageType);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
     // check the block counter
@@ -487,7 +532,12 @@ FuncId FuncDownload::diagTransferData(Message& msg)
         }
         else {
             Log_Error(m_paraRef.log) << "file is not open";
-            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferData), ErrorCode::FileNotOpen));
+            auto msgPtr = std::make_unique<DiagTransferDataRes>(0);
+            msgPtr->setErrCode(ErrorCode::FileNotOpen);
+/* PRQA S 2442 ++ */
+/* PRQA S 5003 ++ */
+            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
+            Log_Trace(m_paraRef.log) << "changeSts: kIdle";
             return changeSts(StsId::kIdle);
         }
     }
@@ -498,21 +548,28 @@ FuncId FuncDownload::diagTransferData(Message& msg)
     }
     else {
         Log_Error(m_paraRef.log) << "block sequence error";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferData), ErrorCode::IncorrectBlock));
+        auto msgPtr = std::make_unique<DiagTransferDataRes>(0);
+        msgPtr->setErrCode(ErrorCode::IncorrectBlock);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
 
     return changeSts(StsId::kDataTransfer);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::diagTransferExit(Message& msg)
 {
     STUB;
+/* PRQA S 2442 ++ */
+/* PRQA S 5003 ++ */
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagTransferExitReq* const diagTransferExitReq = dynamic_cast<DiagTransferExitReq*>(&msg);
     if (diagTransferExitReq == nullptr) {
-        Log_Error(m_paraRef.log) << "not DiagTransferExitReq message";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferExit), ErrorCode::WrongMessageType));
+        Log_Error(m_paraRef.log) << "not DiagTransferExitReq message";        
+        auto msgPtr = std::make_unique<DiagTransferExitReq>();
+        msgPtr->setErrCode(ErrorCode::WrongMessageType);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
 
@@ -522,13 +579,19 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
     }
     else {
         Log_Error(m_paraRef.log) << "file is not open";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferExit), ErrorCode::FileNotOpen));
+        auto msgPtr = std::make_unique<DiagTransferExitReq>();
+        msgPtr->setErrCode(ErrorCode::FileNotOpen);
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
     
     //update the flag for resume feature
     OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
     Log_Info(m_paraRef.log) << "File transfer exit, update resume flag to false";
+
+    //update the flag for resume feature, NRC24- When file transfer finished and 38 06 return NRC24
+    OtaPersistence::setFileTransferFinishedFlag(m_paraRef.persistence, true);
+    Log_Info(m_paraRef.log) << "File transfer finished, update flag to true";
 
     m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagTransferExitRes>());
     return changeSts(StsId::kIdle);

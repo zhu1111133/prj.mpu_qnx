@@ -47,7 +47,7 @@
   
   
     <title>1.5. Hbmem API</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.6. J6X OTA API Introduction" href="api_basic_ota_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -462,12 +462,6 @@
         <li class="md-nav__item"><a href="#hb-mem-set-buf-rw-permission" class="md-nav__link">1.5.3.80. hb_mem_set_buf_rw_permission</a>
         </li>
         <li class="md-nav__item"><a href="#hb-mem-set-buf-gid" class="md-nav__link">1.5.3.81. hb_mem_set_buf_gid</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-heap-size" class="md-nav__link">1.5.3.82. hb_mem_get_heap_size</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-scatter-alloc-com-buf-with-label" class="md-nav__link">1.5.3.83. hb_mem_scatter_alloc_com_buf_with_label</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-cons-info-with-share-id" class="md-nav__link">1.5.3.84. hb_mem_get_buffer_process_cons_info_with_share_id</a>
         </li></ul>
             </nav>
         </li>
@@ -476,6 +470,8 @@
         <li class="md-nav__item"><a href="#hbmem-memory-allocation-attributes" class="md-nav__link">1.5.5. Hbmem Memory Allocation Attributes</a>
         </li>
         <li class="md-nav__item"><a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.5.6. Hbmem Graphic Buffer Format</a>
+        </li>
+        <li class="md-nav__item"><a href="#attention" class="md-nav__link">1.5.7. Attention</a>
         </li></ul>
             </nav>
         </li>
@@ -521,6 +517,13 @@
     
     
       <a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.5.6. Hbmem Graphic Buffer Format</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#attention" class="md-nav__link">1.5.7. Attention</a>
       
     
     </li></ul>
@@ -582,7 +585,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -617,14 +620,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -829,12 +839,6 @@
         <li class="md-nav__item"><a href="#hb-mem-set-buf-rw-permission" class="md-nav__link">1.5.3.80. hb_mem_set_buf_rw_permission</a>
         </li>
         <li class="md-nav__item"><a href="#hb-mem-set-buf-gid" class="md-nav__link">1.5.3.81. hb_mem_set_buf_gid</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-heap-size" class="md-nav__link">1.5.3.82. hb_mem_get_heap_size</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-scatter-alloc-com-buf-with-label" class="md-nav__link">1.5.3.83. hb_mem_scatter_alloc_com_buf_with_label</a>
-        </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-cons-info-with-share-id" class="md-nav__link">1.5.3.84. hb_mem_get_buffer_process_cons_info_with_share_id</a>
         </li></ul>
             </nav>
         </li>
@@ -843,6 +847,8 @@
         <li class="md-nav__item"><a href="#hbmem-memory-allocation-attributes" class="md-nav__link">1.5.5. Hbmem Memory Allocation Attributes</a>
         </li>
         <li class="md-nav__item"><a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.5.6. Hbmem Graphic Buffer Format</a>
+        </li>
+        <li class="md-nav__item"><a href="#attention" class="md-nav__link">1.5.7. Attention</a>
         </li></ul>
             </nav>
         </li>
@@ -859,9 +865,9 @@
 <h1 id="api-basic-api-api-basic-hbmem-en--page-root"><span class="section-number">1.5. </span>Hbmem API<a class="headerlink" href="#api-basic-api-api-basic-hbmem-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="hbmem-interface-description">
 <h2 id="hbmem-interface-description"><span class="section-number">1.5.1. </span>Hbmem Interface Description<a class="headerlink" href="#hbmem-interface-description" title="Link to this heading">¶</a></h2>
-<p>Hbmem is mainly used to implement features such as system memory allocation, memory sharing, memory queue management, memory pool, shared memory pool, and shared memory permission control, facilitating user operations on physical system memory.</p>
+<p>Hbmem is mainly used to implement features such as system memory allocation, memory sharing, memory queue management, memory pool, shared memory pool, and shared memory permission control, facilitating user operations on system’s physical memory.</p>
 <p>The memory allocation feature provides users with an interface to allocate continuous physical memory from the built-in Heap; the memory sharing feature supports users to share memory space between different threads or processes using memory handles, and automatically manages memory reference counts to ensure that the memory in use is not accidentally released; the memory queue management feature provides input and output queue management, where the memory allocation end sends memory to the input queue for memory consumption end to use, and the memory consumption end sends unused memory to the output queue for the allocation end to release; the memory pool feature supports users to create a local memory pool through the memory allocation feature, and then allocate and release small blocks of memory from this memory pool.</p>
-<p>The shared memory permission control allows users to manage access permissions for other processes using that buffer.</p>
+<p>The shared memory permission control allows the owner process of the buffer to manage access permissions for other processes using that buffer.</p>
 <p>The generated link library of this module is libhbmem.so, and the required header files are: hb_mem_mgr.h, hbmem.h, and hb_mem_err.h.</p>
 <section id="hbmem-limitations">
 <h3 id="hbmem-limitations"><span class="section-number">1.5.1.1. </span>Hbmem Limitations<a class="headerlink" href="#hbmem-limitations" title="Link to this heading">¶</a></h3>
@@ -949,7 +955,7 @@
 <span class="cm">* Define the descriptor of buffer queue.</span>
 <span class="cm">*/</span>
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_mem_buf_queue_t</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">unique_id</span><span class="p">;</span><span class="w">     </span><span class="cm">/**&lt; Uinque id specified by memory manager. Should no be modified.*/</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">unique_id</span><span class="p">;</span><span class="w">     </span><span class="cm">/**&lt; Unique id specified by memory manager. Should no be modified.*/</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w">         </span><span class="cm">/**&lt; Total items of the buffer queue.*/</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">item_size</span><span class="p">;</span><span class="w">     </span><span class="cm">/**&lt; Size of each item.*/</span>
 <span class="p">}</span><span class="w"> </span><span class="n">hb_mem_buf_queue_t</span><span class="p">;</span>
@@ -1001,17 +1007,17 @@
 <h3 id="hb-mem-get-version"><span class="section-number">1.5.3.1. </span>hb_mem_get_version<a class="headerlink" href="#hb-mem-get-version" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t hb_mem_get_version(uint32_t *major, uint32_t *minor,
-uint32_t *patch);</p>
+uint32_t *patch_version);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[OUT] major: Major version number.</p></li>
 <li><p>[OUT] minor: Minor version number.</p></li>
-<li><p>[OUT] patch: Patch version number.</p></li>
+<li><p>[OUT] patch_version: Patch version number.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Get the module version number.</p>
@@ -1084,7 +1090,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD: The file descriptor limit has been exceeded. No additional descriptors can be allocated. It is recommended to increase the maximum number of open file descriptors for the user by using ulimit.</p></li>
@@ -1114,7 +1120,7 @@ hb_mem_common_buf_t * buf);</p>
 <span class="w">    </span><span class="c1">// test cached common buffer</span>
 <span class="w">    </span><span class="n">hb_mem_alloc_com_buf</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">);</span>
 <span class="w">    </span><span class="n">offset_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">;</span>
-<span class="w">    </span><span class="n">hb_mem_get_com_buf</span><span class="p">(</span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf_info</span><span class="p">);</span>
+<span class="w">    </span><span class="n">hb_mem_get_com_buf</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf_info</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hb_mem_invalidate_buf</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="n">offset</span><span class="p">,</span><span class="w"> </span><span class="n">offset_size</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
@@ -1136,7 +1142,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1152,19 +1158,19 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 * buf);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] w: Image width, with a value range of (0, ).</p></li>
-<li><p>[IN] h: Image height, with a value range of (0, ).</p></li>
+<li><p>[IN] w: Image width, with a value range &gt;0.</p></li>
+<li><p>[IN] h: Image height, with a value range &gt;0.</p></li>
 <li><p>[IN] format: Image format. Refer to <a class="reference internal" href="#hbmem-alloc-format"><span class="std std-ref">Hbmem Graphic Buffer Format</span></a>.</p></li>
 <li><p>[IN] flags: Buffer attributes. Refer to <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem Memory Allocation Attributes</span></a>.</p></li>
-<li><p>[IN] stride: Image horizontal stride. Valid values: 0 or [w, ). A value of 0 indicates internal decision.</p></li>
-<li><p>[IN] vstride: Image vertical stride. Valid values: 0 or [h, ). A value of 0 indicates internal decision.</p></li>
+<li><p>[IN] stride: Image horizontal stride. Valid values: 0 or &gt;=w. A value of 0 indicates internal decision.</p></li>
+<li><p>[IN] vstride: Image vertical stride. Valid values: 0 or &gt;=h. A value of 0 indicates internal decision.</p></li>
 <li><p>[OUT] buf: Graphic buffer.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD: The file descriptor limit has been exceeded. No additional descriptors can be allocated. It is recommended to increase the maximum number of open file descriptors for the user by using ulimit.</p></li>
@@ -1195,14 +1201,14 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 <p>int32_t hb_mem_get_graph_buf(int32_t fd, hb_mem_graphic_buf_t *buf);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor related to the buffer, with a value range of [0, ).</p></li>
+<li><p>[IN] fd: File descriptor related to the buffer, with a value range &gt;=0.</p></li>
 <li><p>[OUT] buf: Graphic buffer.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1216,13 +1222,13 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 <p>int32_t hb_mem_free_buf(int32_t fd);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor related to the buffer, with a value range of [0, ).</p></li>
+<li><p>[IN] fd: File descriptor related to the buffer, with a value range &gt;=0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1237,20 +1243,20 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 size);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor related to the buffer, with a value range of [0, ).</p></li>
-<li><p>[IN] offset: Buffer address offset that needs to be invalidated, with a value range of [0, ).</p></li>
-<li><p>[IN] size: Size of the buffer that needs to be invalidated, with a value range of (0, ).</p></li>
+<li><p>[IN] fd: File descriptor related to the buffer, with a value range &gt;=0.</p></li>
+<li><p>[IN] offset: Buffer address offset that needs to be invalidated, with a value range &gt;=0.</p></li>
+<li><p>[IN] size: Size of the buffer that needs to be invalidated, with a value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Invalidate the buffer corresponding to the fd. When the buffer attributes allocated by the user, as seen in <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem Memory Allocation Attributes</span></a>, include HB_MEM_USAGE_CACHED, it indicates that the buffer is cacheable. If there is data interaction between the CPU and IO for this buffer, the user needs to perform this operation before reading the buffer.
-It should also be noted that, due to the influence of the ARM instruction set, the interface actually performs the clean + invalid operation.</p>
+It should also be noted that, due to the influence of the ARM instruction set, the interface actually performs the clean + invalid operation, rather than simply invalid.</p>
 <p>[Sample Code]</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mem_alloc_com_buf</span></a>.</p>
 </section>
@@ -1260,19 +1266,19 @@ It should also be noted that, due to the influence of the ARM instruction set, t
 <p>int32_t hb_mem_flush_buf(int32_t fd, uint64_t offset, uint64_t size);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor related to the buffer, with a value range of [0, ).</p></li>
-<li><p>[IN] offset: Buffer address offset that needs to be flushed, with a value range of [0, ).</p></li>
-<li><p>[IN] size: Size of the buffer that needs to be flushed, with a value range of (0, ).</p></li>
+<li><p>[IN] fd: File descriptor related to the buffer, with a value range &gt;=0.</p></li>
+<li><p>[IN] offset: Buffer address offset that needs to be flushed, with a value range &gt;=0.</p></li>
+<li><p>[IN] size: Size of the buffer that needs to be flushed, with a value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Flush the buffer corresponding to fd. When the buffer attributes allocated by the user, as seen in <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem Memory Allocation Attributes</span></a>, include HB_MEM_USAGE_CACHED, it indicates that the buffer is cacheable. If there is data interaction between the CPU and IO for this buffer, the user needs to perform this operation after writing to the buffer.</p>
+<p>Flush the buffer corresponding to file descriptor(fd). When the buffer attributes allocated by the user, as seen in <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem Memory Allocation Attributes</span></a>, include HB_MEM_USAGE_CACHED, it indicates that the buffer is cacheable. If there is data interaction between the CPU and IO for this buffer, the user needs to perform this operation after writing to the buffer.</p>
 <p id="id5">[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
 <span class="p">{</span>
@@ -1307,15 +1313,15 @@ It should also be noted that, due to the influence of the ARM instruction set, t
 int32_t *valid);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
-<li><p>[IN] size: Buffer size, with a value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
+<li><p>[IN] size: Buffer size, with a value range &gt;0.</p></li>
 <li><p>[OUT] valid: Whether the virtual address is valid, 0: invalid, 1: valid.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Check whether the input virtual address is a valid address allocated by the memory module.</p>
@@ -1329,14 +1335,14 @@ int32_t *valid);</p>
 phys_addr);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
-<li><p>[OUT] phys_addr: Corresponding physical address, with a value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
+<li><p>[OUT] phys_addr: Corresponding physical address, with a value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1351,16 +1357,16 @@ phys_addr);</p>
 uint64_t *size, int64_t *flags);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
-<li><p>[OUT] start Corresponding start virtual address, with a value range of (0, ).</p></li>
-<li><p>[OUT] siz: Corresponding buffer size, with a value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
+<li><p>[OUT] start: Corresponding start virtual address, with a value range &gt;0.</p></li>
+<li><p>[OUT] size: Corresponding buffer size, with a value range &gt;0.</p></li>
 <li><p>[OUT] flags: Corresponding buffer attribute. Refer to <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem Memory Allocation Attributes</span></a>.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1375,19 +1381,19 @@ uint64_t *size, int64_t *flags);</p>
 size);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
-<li><p>[IN] size: Buffer size to invalidate, with a value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
+<li><p>[IN] size: Buffer size to invalidate, with a value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Invalidate the buffer corresponding to the virtual address. When the buffer attributes allocated by the user, as seen in <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem Memory Allocation Attributes</span></a>, include HB_MEM_USAGE_CACHED, it indicates that the buffer is cacheable. If there is data interaction between the CPU and IO for this buffer, the user needs to perform this operation before reading the buffer.
-It should also be noted that, due to the influence of the ARM instruction set, the interface actually performs the clean + invalid operation.</p>
+It should also be noted that, due to the influence of the ARM instruction set, the interface actually performs the clean + invalid operation, rather than simply invalid.</p>
 <p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
 <span class="p">{</span>
@@ -1412,14 +1418,14 @@ It should also be noted that, due to the influence of the ARM instruction set, t
 size);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
-<li><p>[IN] size: Size of the buffer to be flushed, with a value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
+<li><p>[IN] size: Size of the buffer to be flushed, with a value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1450,14 +1456,14 @@ size);</p>
 hb_mem_common_buf_t *buf);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
 <li><p>[OUT] buf: Common buffer.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1472,14 +1478,14 @@ hb_mem_common_buf_t *buf);</p>
 hb_mem_graphic_buf_t *buf);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
 <li><p>[OUT] buf: Graphic buffer.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1513,13 +1519,13 @@ hb_mem_graphic_buf_t *buf);</p>
 <p>int32_t hb_mem_free_buf_with_vaddr(uint64_t virt_addr);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1541,7 +1547,7 @@ hb_mem_common_buf_t * out_buf);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD: The file descriptor limit has been exceeded. No additional descriptors can be allocated. It is recommended to increase the maximum number of open file descriptors for the user by using ulimit.</p></li>
 </ul>
@@ -1642,7 +1648,7 @@ hb_mem_graphic_buf_t * out_buf);</p>
 <li><p>0: Operation successful.</p></li>
 <li><p>HB_MEM_ERR_UNKNOWN: Unknown error.</p></li>
 <li><p>HB_MEM_ERR_NOT_ALLOW: Operation not allowed.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Import shared memory of graphic buffer and obtain information of the new graphic buffer.</p>
@@ -1751,14 +1757,14 @@ hb_mem_graphic_buf_t * out_buf);</p>
 share_client_cnt);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor related to the buffer, with a value range of [0, ).</p></li>
-<li><p>[OUT] share_client_cnt: The number of shared clients for the buffer associated with the fd, with a value range of [0, ).</p></li>
+<li><p>[IN] fd: File descriptor related to the buffer, with a value range &gt;=0.</p></li>
+<li><p>[OUT] share_client_cnt: The number of shared clients for the buffer associated with the fd, with a value range &gt;=0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1811,14 +1817,14 @@ share_client_cnt);</p>
 * share_client_cnt);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
-<li><p>[OUT] share_client_cnt: The number of shared clients for the buffer associated with the fd, with a value range of [0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
+<li><p>[OUT] share_client_cnt: The number of shared clients for the buffer associated with the fd, with a value range &gt;=0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1850,15 +1856,15 @@ share_client_cnt);</p>
 share_client_cnt, int64_t timeout);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor related to the buffer, with a value range of [0, ).</p></li>
-<li><p>[IN] share_client_cnt: Number of target shared clients, with a value range of [0, ).</p></li>
+<li><p>[IN] fd: File descriptor related to the buffer, with a value range &gt;=0.</p></li>
+<li><p>[IN] share_client_cnt: Number of target shared clients, with a value range &gt;=0.</p></li>
 <li><p>[IN] timeout: Timeout duration (ms). &lt;0: Block and wait; =0: Return immediately; &gt;0: Timeout duration.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 <li><p>HB_MEM_ERR_TIMEOUT: Timeout occurred when the number of shared clients failed to reach the target value within the preset time.</p></li>
 <li><p>HB_MEM_ERR_WAIT_SHARE_FAILURE: Failed to wait for the share client status.</p></li>
@@ -1875,15 +1881,15 @@ share_client_cnt, int64_t timeout);</p>
 int32_t share_client_cnt, int64_t timeout);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
-<li><p>[IN] share_client_cnt: Number of target shared clients, with a value range of [0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
+<li><p>[IN] share_client_cnt: Number of target shared clients, with a value range &gt;=0.</p></li>
 <li><p>[IN] timeout: Timeout duration (ms). &lt;0: Block and wait; =0: Return immediately; &gt;0: Timeout duration.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 <li><p>HB_MEM_ERR_TIMEOUT: Timeout occurred when the number of shared clients failed to reach the target value within the preset time.</p></li>
 <li><p>HB_MEM_ERR_WAIT_SHARE_FAILURE: Failed to wait for the share client status.</p></li>
@@ -1899,15 +1905,15 @@ int32_t share_client_cnt, int64_t timeout);</p>
 <p>int32_t hb_mem_create_buf_queue(hb_mem_buf_queue_t *queue);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] queue-&gt;count: Number of memory queue elements, with a value range of (0, ].</p></li>
-<li><p>[IN] queue-&gt;item_size: Size of memory queue elements, with a value range of (0, ].</p></li>
+<li><p>[IN] queue-&gt;count: Number of memory queue elements, with a value range &gt;0.</p></li>
+<li><p>[IN] queue-&gt;item_size: Size of memory queue elements, with a value range &gt;0.</p></li>
 <li><p>[OUT] queue-&gt;unique_id: Memory queue identifier.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_ALREADY_EXIST: Memory queue has already been created.</p></li>
 </ul>
@@ -1969,7 +1975,7 @@ int32_t share_client_cnt, int64_t timeout);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NOT_FOUND: The specified queue cannot be found. Please check if the queue parameters are normal.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1993,8 +1999,8 @@ int32_t share_client_cnt, int64_t timeout);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
-<li><p>HB_MEM_ERR_QUEUE_NOT_FOUN: The specified queue cannot be found. Please check if the queue parameters are normal.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
+<li><p>HB_MEM_ERR_QUEUE_NOT_FOUND: The specified queue cannot be found. Please check if the queue parameters are normal.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_DESTROYED: The queue has been destroyed. It is recommended to check the code logic.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NO_AVAILABLE_SLOT: There are no available slots. It is recommended to continue dequeuing.</p></li>
 <li><p>HB_MEM_ERR_TIMEOUT: Dequeue timeout. Possible reason: No available slots in the free queue. It is recommended to continue dequeuing.</p></li>
@@ -2012,14 +2018,14 @@ const void * buf);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] queue: Memory queue. Parameters should not be empty.</p></li>
-<li><p>[IN] slot: Index of the memory queue element, with a value range of [0, ).</p></li>
+<li><p>[IN] slot: Index of the memory queue element, with a value range &gt;=0.</p></li>
 <li><p>[IN] buf: Element data with size equal to the item_size specified when creating the memory queue. The parameter should not be empty.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NOT_FOUND: The specified queue cannot be found. Please check if the queue parameters are normal.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_DESTROYED: The queue has been destroyed. It is recommended to check the code logic.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_WRONG_SLOT: Invalid slot. It is recommended to check whether the slot was obtained through a dequeue operation.</p></li>
@@ -2045,7 +2051,7 @@ const void * buf);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NOT_FOUND: The specified queue cannot be found. Please check if the queue parameters are normal.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_DESTROYED: The queue has been destroyed. It is recommended to check the code logic.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NO_AVAILABLE_SLOT: There are no available slots. It is recommended to continue the request.</p></li>
@@ -2070,7 +2076,7 @@ slot);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_NOT_FOUND: The specified queue cannot be found. Please check if the queue parameters are normal.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_DESTROYED: The queue has been destroyed. It is recommended to check the code logic.</p></li>
 <li><p>HB_MEM_ERR_QUEUE_WRONG_SLOT: Invalid slot. Please check whether the slot was obtained through a request operation.</p></li>
@@ -2093,7 +2099,7 @@ slot);</p>
 <ul class="simple">
 <li><p>0: Operation successful.</p></li>
 <li><p>HB_MEM_ERR_UNKNOWN: Unknown error.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>The producer cancels a slot obtained via dequeue, or the consumer cancels a slot obtained via request.</p>
@@ -2107,7 +2113,7 @@ slot);</p>
 hb_mem_pool_t * pool);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] size: Size of the memory pool, with a value range of (0, ].</p></li>
+<li><p>[IN] size: Size of the memory pool, with a value range &gt;0.</p></li>
 <li><p>[IN] flags: Buffer attributes for the memory pool. Refer to <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem Memory Allocation Attributes</span></a>.</p></li>
 <li><p>[OUT] pool: Exported memory pool.</p></li>
 </ul>
@@ -2115,7 +2121,7 @@ hb_mem_pool_t * pool);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD: The file descriptor limit has been exceeded. No additional descriptors can be allocated. It is recommended to increase the maximum number of open file descriptors for the user by using ulimit.</p></li>
@@ -2161,13 +2167,13 @@ hb_mem_pool_t * pool);</p>
 <p>int32_t hb_mem_pool_destroy(int32_t fd);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor of the memory pool, with a value range of [0, ).</p></li>
+<li><p>[IN] fd: File descriptor of the memory pool, with a value range &gt;=0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED: The memory pool has been destroyed. It is recommended to check the code logic.</p></li>
 <li><p>HB_MEM_ERR_POOL_BUSY: The memory pool cannot be destroyed as there are unreleased memory blocks in the memory pool. It is recommended to release the allocated memory blocks from the memory pool before destroying it.</p></li>
@@ -2184,15 +2190,15 @@ hb_mem_pool_t * pool);</p>
 hb_mem_common_buf_t * buf);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor of the memory pool, with a value range of [0, ).</p></li>
-<li><p>[IN] size: Buffer size, with a value range of [0, ).</p></li>
+<li><p>[IN] fd: File descriptor of the memory pool, with a value range &gt;=0.</p></li>
+<li><p>[IN] size: Buffer size, with a value range &gt;=0.</p></li>
 <li><p>[OUT] buf: Common buffer.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND: The specified memory pool cannot be found. Please check if the parameters are normal.</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED: The memory pool has been destroyed. It is recommended to check the code logic.</p></li>
@@ -2208,13 +2214,13 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_pool_free_buf(uint64_t virt_addr);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Vitural address, with a value range of (0, ].</p></li>
+<li><p>[IN] virt_addr: Virtual address, with a value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED: The memory pool has been destroyed. It is recommended to check the code logic.</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND: The specified memory pool cannot be found. Please check if the parameters are normal.</p></li>
@@ -2230,14 +2236,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_pool_get_info(int32_t fd, hb_mem_pool_t * pool);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor of the memory pool, with a value range of [0, ).</p></li>
+<li><p>[IN] fd: File descriptor of the memory pool, with a value range &gt;=0.</p></li>
 <li><p>[OUT] pool: Memory pool information.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED: The memory pool has been destroyed. It is recommended to check the code logic.</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND: The specified memory pool cannot be found. Please check if the parameters are normal.</p></li>
 </ul>
@@ -2253,8 +2259,8 @@ hb_mem_common_buf_t * buf);</p>
 hb_mem_share_pool_t * pool);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] num: Number of buffers allocated by the memory share pool, with a value range of (0, ].</p></li>
-<li><p>[IN] size: Buffer size allocated by the memory share pool, with a value range of (0, ].</p></li>
+<li><p>[IN] num: Number of buffers allocated by the memory share pool, with a value range &gt;0.</p></li>
+<li><p>[IN] size: Buffer size allocated by the memory share pool, with a value range &gt;0.</p></li>
 <li><p>[IN] flags: Buffer attributes of the memory share pool. Refer to <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem Memory Allocation Attributes</span></a>.</p></li>
 <li><p>[OUT] pool: Exported memory share pool.</p></li>
 </ul>
@@ -2262,7 +2268,7 @@ hb_mem_share_pool_t * pool);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD: The file descriptor limit has been exceeded. No additional descriptors can be allocated. It is recommended to increase the maximum number of open file descriptors for the user by using ulimit.</p></li>
@@ -2301,13 +2307,13 @@ hb_mem_share_pool_t * pool);</p>
 <p>int32_t hb_mem_share_pool_destroy(int32_t fd);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor of the memory share pool, with a value range of [0, ).</p></li>
+<li><p>[IN] fd: File descriptor of the memory share pool, with a value range &gt;=0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED: The memory pool has been destroyed. It is recommended to check the code logic.</p></li>
 <li><p>HB_MEM_ERR_POOL_BUSY: The memory pool cannot be destroyed as there are unreleased memory blocks in the memory pool. It is recommended to release the allocated memory blocks from the memory pool before destroying it.</p></li>
@@ -2324,14 +2330,14 @@ hb_mem_share_pool_t * pool);</p>
 hb_mem_common_buf_t * buf);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor of the memory share pool, with a value range of [0, ).</p></li>
+<li><p>[IN] fd: File descriptor of the memory share pool, with a value range &gt;=0.</p></li>
 <li><p>[OUT] buf: Common buffer.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND: The specified memory share pool cannot be found. Please check if the parameters are normal.</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED: The memory pool has been destroyed. It is recommended to check the code logic.</p></li>
@@ -2347,13 +2353,13 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_share_pool_free_buf(uint64_t virt_addr);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Vitural address, with a value range of (0, ].</p></li>
+<li><p>[IN] virt_addr: Virtual address, with a value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED: The memory pool has been destroyed. It is recommended to check the code logic.</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND: The specified memory share pool cannot be found. Please check if the parameters are normal.</p></li>
@@ -2369,14 +2375,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_share_pool_get_info(int32_t fd, hb_mem_share_pool_t * pool);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: File descriptor of the memory share pool, with a value range of [0, ).</p></li>
+<li><p>[IN] fd: File descriptor of the memory share pool, with a value range &gt;=0.</p></li>
 <li><p>[OUT] pool: Memory share pool information.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_POOL_DESTROYED: The memory pool has been destroyed. It is recommended to check the code logic.</p></li>
 <li><p>HB_MEM_ERR_POOL_NOT_FOUND: The specified memory share pool cannot be found. Please check if the parameters are normal.</p></li>
 </ul>
@@ -2391,14 +2397,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_buf_type_with_vaddr(uint64_t virt_addr, hb_mem_buffer_type_t * type);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
 <li><p>[OUT] type: Buffer type.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -2429,7 +2435,7 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_buf_type_and_buf_with_vaddr(uint64_t virt_addr, hb_mem_buffer_type_t * type, hb_mem_common_buf_t * com_buf, hb_mem_graphic_buf_t * graph_buf);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
 <li><p>[OUT] type: Buffer type.</p></li>
 <li><p>[OUT] com_buf: Common buffer.</p></li>
 <li><p>[OUT] graph_buf: Graph buffer.</p></li>
@@ -2438,7 +2444,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -2471,16 +2477,16 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_buffer_process_info(uint64_t virt_addr, int32_t * pid, int32_t num, int32_t * ret_num);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
 <li><p>[IN] pid: Array of process PIDs used to store returned PIDs.</p></li>
-<li><p>[IN] num: Size of the process PID array, with a value range of (0, ).</p></li>
-<li><p>[OUT] ret_num: The number of processes holding the buffer corresponding to the virt_addr, with a value range of [0, ).</p></li>
+<li><p>[IN] num: Size of the process PID array, with a value range &gt;0.</p></li>
+<li><p>[OUT] ret_num: The number of processes holding the buffer corresponding to the virt_addr, with a value range &gt;=0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -2512,16 +2518,16 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_buffer_process_info_with_share_id(int32_t share_id, int32_t * pid, int32_t num, int32_t * ret_num);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] share_id: The value range is (0, ).</p></li>
+<li><p>[IN] share_id: The value range &gt;0.</p></li>
 <li><p>[IN] pid: Array of process PIDs used to store returned PIDs.</p></li>
-<li><p>[IN] num: Size of the process PID array, with a value range of (0, ).</p></li>
-<li><p>[OUT] ret_num: Number of processes holding the buffer corresponding to share_id, with a value range of [0, ).</p></li>
+<li><p>[IN] num: Size of the process PID array, with a value range &gt;0.</p></li>
+<li><p>[OUT] ret_num: Number of processes holding the buffer corresponding to share_id, with a value range &gt;=0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Obtain the PIDs of processes holding the buffer through share_id.</p>
@@ -2552,14 +2558,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_consume_info(int32_t fd, int32_t * share_consume_cnt);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: Buffer fd, with a value range of (0, ).</p></li>
-<li><p>[OUT] share_consume_cnt: Buffer consume count, with a value range of [0, ).</p></li>
+<li><p>[IN] fd: Buffer fd, with a value range &gt;0.</p></li>
+<li><p>[OUT] share_consume_cnt: Buffer consume count, with a value range &gt;=0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -2590,14 +2596,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_get_consume_info_with_vaddr(uint64_t virt_addr, int32_t * share_consume_cnt);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
-<li><p>[OUT] share_consume_cnt: Buffer consume count, with a value range of [0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
+<li><p>[OUT] share_consume_cnt: Buffer consume count, with a value range &gt;=0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -2628,15 +2634,15 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_wait_consume_status(int32_t fd, int32_t share_consume_cnt, int64_t timeout);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: Buffer fd, with a value range of (0, ).</p></li>
-<li><p>[IN] share_consume_cnt: Buffer consume count, with a value range of [0, ).</p></li>
-<li><p>[IN] timeout: Timeout duration, with a value range o [0, ).</p></li>
+<li><p>[IN] fd: Buffer fd, with a value range &gt;0.</p></li>
+<li><p>[IN] share_consume_cnt: Buffer consume count, with a value range &gt;=0.</p></li>
+<li><p>[IN] timeout: Timeout duration, with a value range &gt;=0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 <li><p>HB_MEM_ERR_WAIT_SHARE_FAILURE: Failed to wait for the share client status.</p></li>
 </ul>
@@ -2669,15 +2675,15 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_wait_consume_status_with_vaddr(uint64_t virt_addr, int32_t share_consume_cnt, int64_t timeout);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
-<li><p>[IN] share_consume_cnt: Consume count, with a value range of [0, ).</p></li>
-<li><p>[IN] timeout: Timeout duration, with a value range of [0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
+<li><p>[IN] share_consume_cnt: Consume count, with a value range &gt;=0.</p></li>
+<li><p>[IN] timeout: Timeout duration, with a value range &gt;=0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 <li><p>HB_MEM_ERR_WAIT_SHARE_FAILURE: Failed to wait for the share client status.</p></li>
 </ul>
@@ -2716,7 +2722,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Increase the consume count of the corresponding common buffer.</p>
@@ -2753,7 +2759,7 @@ hb_mem_common_buf_t * buf);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Increase the consume count of the corresponding graphic buffer.</p>
@@ -2784,13 +2790,13 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_dec_consume_cnt(int32_t fd);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: Buffer fd, with a value range of (0, ).</p></li>
+<li><p>[IN] fd: Buffer fd, with a value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -2804,13 +2810,13 @@ hb_mem_common_buf_t * buf);</p>
 <p>int32_t hb_mem_dec_consume_cnt_with_vaddr(uint64_t virt_addr);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -2845,16 +2851,16 @@ hb_mem_common_buf_t * buf);</p>
 </dl>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] phys_addr: The address of the buffer that needs to be imported can have an offset, with a value range of (0, ).</p></li>
-<li><p>[IN] size: Size of the buffer to import, must be aligned to PAGE_SIZE, with a value range of (0, ).</p></li>
-<li><p>[IN] flags: Flags for the buffer to import, with a value range of [0, ).</p></li>
+<li><p>[IN] phys_addr: The address of the buffer that needs to be imported can have an offset, with a value range &gt;0.</p></li>
+<li><p>[IN] size: Size of the buffer to import, must be aligned to PAGE_SIZE, with a value range &gt;0.</p></li>
+<li><p>[IN] flags: Flags for the buffer to import, with a value range &gt;=0.</p></li>
 <li><p>[OUT] buf: The common buffer returned after import.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD: The file descriptor limit has been exceeded. No additional descriptors can be allocated. It is recommended to increase the maximum number of open file descriptors for the user by using ulimit.</p></li>
@@ -2867,14 +2873,14 @@ Since the upper layer cannot directly obtain the physical address, the sample co
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">out_size</span><span class="p">;</span><span class="w"> </span><span class="c1">// 8k</span>
 <span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">flags</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
 <span class="w">    </span><span class="n">hbmem_addr_t</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">vaddr</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">paddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">com_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
 <span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">out_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
 
 <span class="w">    </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BACKEND_TYPE</span><span class="p">(</span><span class="n">BACKEND_ION_CMA</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">MEM_CACHEABLE</span><span class="p">;</span>
-<span class="w">    </span><span class="n">vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">lable</span><span class="p">);</span>
+<span class="w">    </span><span class="n">vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hbmem_info</span><span class="p">(</span><span class="n">vaddr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out_size</span><span class="p">);</span>
 <span class="w">    </span><span class="n">paddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_phyaddr</span><span class="p">(</span><span class="n">vaddr</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hb_mem_get_com_buf_with_vaddr</span><span class="p">(</span><span class="n">vaddr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">);</span>
@@ -2892,15 +2898,15 @@ Since the upper layer cannot directly obtain the physical address, the sample co
 <p>int32_t hb_mem_dma_copy(uint64_t dst_vaddr, uint64_t src_vaddr, uint64_t size);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] dst_vaddr: The destination virtual address, which can be the offset virtual address, with a value range of (0, ).</p></li>
-<li><p>[IN] src_vaddr: Source virtual address, which can be the offset virtual address, with a value range of (0, ).</p></li>
-<li><p>[IN] size: Size of memory for DMA, with a value range of (0, ).</p></li>
+<li><p>[IN] dst_vaddr: The destination virtual address, which can be the offset virtual address, with a value range &gt;0.</p></li>
+<li><p>[IN] src_vaddr: Source virtual address, which can be the offset virtual address, with a value range &gt;0.</p></li>
+<li><p>[IN] size: Size of memory for DMA, with a value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -2949,13 +2955,13 @@ Since the upper layer cannot directly obtain the physical address, the sample co
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD: The file descriptor limit has been exceeded. No additional descriptors can be allocated. It is recommended to increase the maximum number of open file descriptors for the user by using ulimit.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Request a group of graphic buffers.</p>
+<p>Allocate a group of graphic buffers.</p>
 <p id="id14">[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
 <span class="p">{</span>
@@ -3017,7 +3023,7 @@ Since the upper layer cannot directly obtain the physical address, the sample co
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
 <li><p>HB_MEM_ERR_TOO_MANY_FD: The file descriptor limit has been exceeded. No additional descriptors can be allocated. It is recommended to increase the maximum number of open file descriptors for the user by using ulimit.</p></li>
 </ul>
@@ -3154,14 +3160,14 @@ Since the upper layer cannot directly obtain the physical address, the sample co
 <p>int32_t hb_mem_get_graph_buf_group(int32_t fd, hb_mem_graphic_buf_group_t * buf_group);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: Buffer fd, any fd within the graphic buffer group, with a value range of (0, ).</p></li>
+<li><p>[IN] fd: Buffer fd, any fd within the graphic buffer group, with a value range &gt;0.</p></li>
 <li><p>[OUT] buf_group: The graphic buffer group obtained using the fd.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -3175,14 +3181,14 @@ Since the upper layer cannot directly obtain the physical address, the sample co
 <p>int32_t hb_mem_get_graph_buf_group_with_vaddr(uint64_t virt_addr, hb_mem_graphic_buf_group_t * buf_group);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Vitural address, any vitural address in graphic buffer group, which may be an offset virtual address, with a value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address, any virtual address in graphic buffer group, which may be an offset virtual address, with a value range &gt;0.</p></li>
 <li><p>[OUT] buf_group: The graphic buffer group obtained through the virtual address.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -3202,7 +3208,7 @@ Since the upper layer cannot directly obtain the physical address, the sample co
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Increase the consume count of all buffers in the graphic buffer group.</p>
@@ -3216,7 +3222,7 @@ Since the upper layer cannot directly obtain the physical address, the sample co
 hb_mem_graphic_buf_t * graph_buf, hb_mem_graphic_buf_group_t * graph_group);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
 <li><p>[OUT] type: Buffer type.</p></li>
 <li><p>[OUT] com_buf: Common buffer.</p></li>
 <li><p>[OUT] graph_buf: Graphic buffer.</p></li>
@@ -3226,7 +3232,7 @@ hb_mem_graphic_buf_t * graph_buf, hb_mem_graphic_buf_group_t * graph_group);</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -3258,7 +3264,7 @@ label);</p>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="n">patch</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">out_size</span><span class="p">,</span><span class="w"> </span><span class="n">size2</span><span class="p">;</span><span class="w"> </span><span class="c1">// 8k</span>
 <span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BACKEND_ION_CMA</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
 <span class="w">    </span><span class="n">hbmem_addr_t</span><span class="w"> </span><span class="n">dst_vaddr</span><span class="p">,</span><span class="w"> </span><span class="n">src_vaddr</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">vaddr</span><span class="p">,</span><span class="w"> </span><span class="n">vaddr2</span><span class="p">,</span><span class="w"> </span><span class="n">vaddr_out</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">paddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">tmp_vaddr</span><span class="p">;</span>
@@ -3267,7 +3273,7 @@ label);</p>
 <span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">com_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
 <span class="w">    </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BACKEND_TYPE</span><span class="p">(</span><span class="n">BACKEND_ION_CMA</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">MEM_CACHEABLE</span><span class="p">;</span>
 <span class="w">    </span><span class="n">hbmem_version</span><span class="p">(</span><span class="o">&amp;</span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">patch</span><span class="p">);</span>
-<span class="w">    </span><span class="n">vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">lable</span><span class="p">);</span>
+<span class="w">    </span><span class="n">vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hbmem_info</span><span class="p">(</span><span class="n">vaddr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out_size</span><span class="p">);</span>
 <span class="w">    </span><span class="n">paddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_phyaddr</span><span class="p">(</span><span class="n">vaddr</span><span class="p">);</span>
 <span class="w">    </span><span class="n">vaddr_out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_virtaddr</span><span class="p">(</span><span class="n">vaddr</span><span class="p">);</span>
@@ -3283,8 +3289,8 @@ label);</p>
 <span class="w">    </span><span class="n">vaddr2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_mmap</span><span class="p">(</span><span class="n">paddr</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hbmem_munmap</span><span class="p">(</span><span class="n">vaddr2</span><span class="p">);</span>
 <span class="w">    </span><span class="n">hbmem_free</span><span class="p">(</span><span class="n">vaddr</span><span class="p">);</span>
-<span class="w">    </span><span class="n">dst_vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">lable</span><span class="p">);</span>
-<span class="w">    </span><span class="n">src_vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">lable</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dst_vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
+<span class="w">    </span><span class="n">src_vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hbmem_alloc</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
 <span class="w">    </span><span class="n">tmp_vaddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">src_vaddr</span><span class="p">;</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">tmp_vaddr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
@@ -3333,7 +3339,7 @@ flag);</p>
 <li><p>Non-0: Mapping successful. The value of hbmem_addr_t can be used directly as a virtual address by the user.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Map a memory space with a known physical address to hbmem. This interface is only allowed for memory located within the ion heap (compatibility interface, not recommended for use in new feature development).</p>
+<p>Map a memory space with a known physical address to hbmem. This interface is only allowed for memory located within the ION heap (compatibility interface, not recommended for use in new feature development).</p>
 <p>[Sample Code]</p>
 <p>Refer to <a class="reference internal" href="#id15"><span class="std std-ref">hbmem_alloc</span></a>.</p>
 </section>
@@ -3381,7 +3387,7 @@ size);</p>
 <ul class="simple">
 <li><p>[IN] dst: Starting address of the destination Hbmem space.</p></li>
 <li><p>[IN] src: Starting address of the source Hbmem space.</p></li>
-<li><p>[IN] sizee: Size of the memory space to be copied.</p></li>
+<li><p>[IN] size: Size of the memory space to be copied.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
@@ -3436,12 +3442,12 @@ size);</p>
 <h3 id="hbmem-version"><span class="section-number">1.5.3.70. </span>hbmem_version<a class="headerlink" href="#hbmem-version" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>int32_t hbmem_version(uint32_t *major, uint32_t *minor, uint32_t
-*patch);</p>
+*patch_version);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[OUT] major: Major value of version.</p></li>
 <li><p>[OUT] minor: Minor value of version.</p></li>
-<li><p>[OUT] patch: Patch value of version.</p></li>
+<li><p>[OUT] patch_version: Patch value of version.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
@@ -3494,7 +3500,7 @@ size);</p>
 <p>void hbmem_cache_clean(hbmem_addr_t addr, uint32_t size);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] add: Valid hbmem_addr_t.</p></li>
+<li><p>[IN] addr: Valid hbmem_addr_t.</p></li>
 <li><p>[IN] size: Size of the operation space.</p></li>
 </ul>
 <p>[Return Value]</p>
@@ -3558,7 +3564,7 @@ size,</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -3645,7 +3651,7 @@ size,</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -3659,13 +3665,13 @@ size,</p>
 <p>int32_t hb_mem_inc_user_consume_cnt_with_vaddr(uint64_t virt_addr);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -3679,13 +3685,13 @@ size,</p>
 <p>int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).</p></li>
+<li><p>[IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range &gt;0.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -3708,7 +3714,7 @@ size,</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -3767,14 +3773,14 @@ size,</p>
 <p>int32_t hb_mem_set_buf_gid(int32_t fd, gid_t hb_gid);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
-<li><p>[IN] fd: file descriptor related to the buffer.</p></li>
+<li><p>[IN] fd: File descriptor related to the buffer.</p></li>
 <li><p>[IN] hb_gid: Group ID that the current process is expected to switch to.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success.</p></li>
 <li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.</p></li>
 <li><p>HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -3822,214 +3828,6 @@ size,</p>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
-<section id="hb-mem-get-heap-size">
-<h3 id="hb-mem-get-heap-size"><span class="section-number">1.5.3.82. </span>hb_mem_get_heap_size<a class="headerlink" href="#hb-mem-get-heap-size" title="Link to this heading">¶</a></h3>
-<p>[Function Declaration]</p>
-<p>int32_t hb_mem_get_heap_size(uint64_t flag, uint64_t *size);</p>
-<p>[Parameter Description]</p>
-<ul class="simple">
-<li><p>[IN] flag: heap flag</p></li>
-<li><p>[OUT] size: the heap total size</p></li>
-</ul>
-<p>[Return Value]</p>
-<ul class="simple">
-<li><p>0: Success.</p></li>
-<li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
-</ul>
-<p>[Feature Description]</p>
-<p>Get heap total size by heap flag.</p>
-<p id="id19">[Sample Code]</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_PRIV_HEAP_DMA</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">size</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_open</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_open failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_get_heap_size</span><span class="p">(</span><span class="n">flag</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">size</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_get_heap_size failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_close failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
-<section id="hb-mem-scatter-alloc-com-buf-with-label">
-<h3 id="hb-mem-scatter-alloc-com-buf-with-label"><span class="section-number">1.5.3.83. </span>hb_mem_scatter_alloc_com_buf_with_label<a class="headerlink" href="#hb-mem-scatter-alloc-com-buf-with-label" title="Link to this heading">¶</a></h3>
-<p>[Function Declaration]</p>
-<p>int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags, uint32_t num, const char* label, bool shared, hb_mem_common_buf_t * buf);</p>
-<p>[Parameter Description]</p>
-<ul class="simple">
-<li><p>[IN] sizes: the alloc size array ptr</p></li>
-<li><p>[IN] flags: the heap flag array ptr. Refer to <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem Memory Allocation Attributes</span></a>.</p></li>
-<li><p>[IN] num: the scatter buffer num, range [1,1]</p></li>
-<li><p>[IN] label: Label to identify the memory space</p></li>
-<li><p>[IN] shared: Whether shared</p></li>
-<li><p>[OUT] buf: the output common buffer</p></li>
-</ul>
-<p>[Return Value]</p>
-<ul class="simple">
-<li><p>0: Success.</p></li>
-<li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
-<li><p>HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.</p></li>
-<li><p>HB_MEM_ERR_TOO_MANY_FD: The file descriptor limit has been exceeded. No additional descriptors can be allocated. It is recommended to increase the maximum number of open file descriptors for the user by using ulimit.</p></li>
-</ul>
-<p>[Feature Description]</p>
-<p>Alloc for memory of a specified size, or import the corresponding buffer. When shared is false, only memory is applied; when shared is true, if a buffer associated with the corresponding label already exists, memory sharing is performed, otherwise memory application is performed.</p>
-<p id="id20">[Sample Code]</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">sizes</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">flags</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">num</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">test_label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"horizon"</span><span class="p">;</span>
-<span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
-<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">shared</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_open</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_open failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">shared</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
-<span class="w">    </span><span class="n">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="w">    </span><span class="n">sizes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
-<span class="w">    </span><span class="n">flags</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_READ_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_WRITE_OFTEN</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_scatter_alloc_com_buf_with_label</span><span class="p">(</span><span class="n">sizes</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="n">test_label</span><span class="p">,</span><span class="w"> </span><span class="n">shared</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_scatter_alloc_com_buf_with_label failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_free_buf failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_close failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
-<section id="hb-mem-get-buffer-process-cons-info-with-share-id">
-<h3 id="hb-mem-get-buffer-process-cons-info-with-share-id"><span class="section-number">1.5.3.84. </span>hb_mem_get_buffer_process_cons_info_with_share_id<a class="headerlink" href="#hb-mem-get-buffer-process-cons-info-with-share-id" title="Link to this heading">¶</a></h3>
-<p>[Function Declaration]</p>
-<p>int32_t hb_mem_get_buffer_process_cons_info_with_share_id(int32_t share_id, int32_t * hb_pid, int32_t * cnt, int32_t num, int32_t * ret_num);</p>
-<p>[Parameter Description]</p>
-<ul class="simple">
-<li><p>[IN] share_id: The shared ID of the buffer has a value range of (0, ).</p></li>
-<li><p>[OUT] hb_pid: The process ID holding the specified buffer consume cnt</p></li>
-<li><p>[OUT] cnt: Holds the value of the specified buffer consume cnt</p></li>
-<li><p>[IN] num: The expected number of processes to be acquired, with a value range of [1:16].</p></li>
-<li><p>[OUT] ret_num: The actual number of processes holding consume cnt</p></li>
-</ul>
-<p>[Return Value]</p>
-<ul class="simple">
-<li><p>0: Success.</p></li>
-<li><p>HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.</p></li>
-<li><p>HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.</p></li>
-</ul>
-<p>[Feature Description]</p>
-<p>Based on the share id of the input buffer, obtain the process information and corresponding count value of the consume cnt that holds the buffer.</p>
-<p id="id21">[Sample Code]</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_READ_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_WRITE_OFTEN</span><span class="p">;</span>
-<span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">com_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
-<span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">out_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
-<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">hb_pid</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">cnt</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_open</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_open failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_alloc_com_buf</span><span class="p">(</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_alloc_com_buf failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_import_com_buf</span><span class="p">(</span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out_buf</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_import_com_buf failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_inc_com_buf_consume_cnt</span><span class="p">(</span><span class="o">&amp;</span><span class="n">com_buf</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_inc_com_buf_consume_cnt failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_get_buffer_process_cons_info_with_share_id</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">share_id</span><span class="p">,</span><span class="w"> </span><span class="n">hb_pid</span><span class="p">,</span><span class="w"> </span><span class="n">cnt</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ret_num</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_get_buffer_process_cons_info_with_share_id failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_dec_consume_cnt</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_dec_consume_cnt failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">out_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_free_buf import buffer failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_free_buf alloca buffer failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_close failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -4186,7 +3984,8 @@ size,</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>HB_MEM_USAGE_HW_STITCH</p></td>
-<td><p>Indicates the memory is used for stitch-related modules. It does not affect memory allocation, used for debugging purposes.</p></td>
+<td><p>Indicates the memory is used for stitch-related modules. It does not affect memory allocation, used for debugging purposes.
+The J6B does not support Stitch functions; this attribute is included for compatibility purposes only.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_OPTICAL_FLOW</p></td>
 <td><p>Indicates the memory is used for optical flow-related modules. It does not affect memory allocation, used for debugging purposes.</p></td>
@@ -4213,10 +4012,12 @@ size,</p>
 <td><p>Indicates the memory is used for IPC-related modules. It does not affect memory allocation, used for debugging purposes.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_PCIE</p></td>
-<td><p>Indicates the memory is used for PCIe-related modules. It does not affect memory allocation, used for debugging purposes.</p></td>
+<td><p>Indicates the memory is used for PCIe-related modules. It does not affect memory allocation, used for debugging purposes.
+The J6B does not support PCIe  functions; this attribute is included for compatibility purposes only.</p></td>
 </tr>
 <tr class="row-even"><td><p>HB_MEM_USAGE_HW_YNR</p></td>
-<td><p>Indicates the memory is used for YNR-related modules. It does not affect memory allocation, used for debugging purposes.</p></td>
+<td><p>Indicates the memory is used for YNR-related modules. It does not affect memory allocation, used for debugging purposes.
+The J6B does not support YNR   functions; this attribute is included for compatibility purposes only.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_MASK</p></td>
 <td><p>A mask for obtaining hardware-related attributes. The attributes under this mask are mutually exclusive, and priority decreases from top to bottom.</p>
@@ -4449,6 +4250,12 @@ Used to obtain the mask for miscellaneous-related attributes. Attributes under t
 </tbody>
 </table>
 </section>
+<section id="attention">
+<h2 id="attention"><span class="section-number">1.5.7. </span>Attention<a class="headerlink" href="#attention" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>The BPU needs to specify that memory should be allocated from either the carveout heap or the CMA heap. When calling the memory allocation interface of libhbmem, the flags parameter must include HB_MEM_USAGE_PRIV_HEAP_RESERVERD.</p></li>
+</ol>
+</section>
 </section>
 
 
@@ -4498,7 +4305,7 @@ Used to obtain the mask for miscellaneous-related attributes. Attributes under t
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -29,6 +29,7 @@
 #include "message_fun.hpp"
 #include "requesterbase.hpp"
 #include "hb_ipcf_hal.h"
+// PRQA S 2427 EOF # 2427 direct use of fundamental type required by HAL interface
 namespace bosch
 {
 namespace bsw
@@ -48,25 +49,26 @@ enum class IPCRequesID : UInt8
 {
     NotRequest = 0x00,
     VehicleSpeed = 0x01,
-    PowerMode = 0x02, 
+    GearPosition = 0x02, 
     McuSoftwareVersion = 0x03,
 };
 
 using ActualGearEnum = enum class ActualGearEnumType : UInt8 {
-    NotRequest = 0x00,
-    GearP = 0x01,
-    GearR = 0x02,
-    GearN = 0x03,
-    GearD = 0x04,
-    Invalid = 0x07,
+    UNDEFINED = 0x00, ///< Undefined position
+    GearP = 0x01,     ///< Park
+    GearN = 0x02,     ///< Neutral
+    GearR = 0x03,     ///< Reverse
+    GearD = 0x04,     ///< Drive
+    GearE = 0x06,     ///< Eco
+    GearS = 0x07      ///< Sport
 };
 
 /// Constant expressions to handle Error value
 /// Constant expression to hold the factor required to compute the Vehicle Speed from physical value to raw value
-const FLoat g_vehicleSpeed_factor_f32 = 0.01;
+constexpr Double g_vehicleSpeed_factor_f32 = 0.01;
 /// Constant expressions to handle Error value
-const UInt32 g_signal_ErrorValue_u32 = 0xFFFFFFFE;
-const UInt8 g_signal_ErrorValue_u8 = 0xFE;
+constexpr UInt32 g_signal_ErrorValue_u32 = 0xFFFFFFFEU;
+constexpr UInt8 g_signal_ErrorValue_u8 = 0xFE;
 
 /* PRQA S 1040 EOF #RB_DEVIATION_PJ-W3_qacpp_1040 */
 #pragma pack(push)
@@ -101,9 +103,8 @@ private:
 
     void queryMcuVehicleData();
     UInt32 reqVehicleSpeed();
-    UInt8 reqPowerMode();
+    UInt8 reqGearPosition();
     void reqMcuSoftwareVersion();
-    void processVehicleData(const Vector<UInt8>& data);
 
     // Initialize IPC channel
     Bool initialize_ipc();

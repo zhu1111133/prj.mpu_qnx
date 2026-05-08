@@ -29,6 +29,7 @@
 #include "message_fun.hpp"
 #include "requesterbase.hpp"
 #include "hb_ipcf_hal.h"
+// PRQA S 2427 EOF # 2427 direct use of fundamental type required by HAL interface
 namespace bosch
 {
 namespace bsw
@@ -54,7 +55,7 @@ enum class IPCRequesID : UInt8
 };
 
 using ActualGearEnum = enum class ActualGearEnumType : UInt8 {
-    NotRequest = 0x00,
+    UNDEFINED = 0x00,
     GearP = 0x01,
     GearN = 0x02,
     GearR = 0x03,
@@ -63,11 +64,11 @@ using ActualGearEnum = enum class ActualGearEnumType : UInt8 {
 
 /// Constant expressions to handle Error value
 /// Constant expression to hold the factor required to compute the Vehicle Speed from physical value to raw value
-const FLoat g_vehicleSpeed_factor_f32 = 0.01;
+constexpr FLoat g_vehicleSpeed_factor_f32 = 0.01F;
 /// Constant expressions to handle Error value
-const UInt32 g_signal_ErrorValue_u32 = 0xFFFFFFFE;
-const UInt16 g_signal_ErrorValue_u16 = 0xFFFE;
-const UInt8 g_signal_ErrorValue_u8 = 0xFE;
+constexpr UInt32 g_signal_ErrorValue_u32 = 0xFFFFFFFEU;
+constexpr UInt16 g_signal_ErrorValue_u16 = static_cast<UInt16>(0xFFFEU);
+constexpr UInt8 g_signal_ErrorValue_u8 = static_cast<UInt8>(0xFEU);
 
 /* PRQA S 1040 EOF #RB_DEVIATION_PJ-W3_qacpp_1040 */
 #pragma pack(push)

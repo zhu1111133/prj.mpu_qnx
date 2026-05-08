@@ -49,7 +49,7 @@ steps:
       CLEAN_BASE_PATH="${BASE_PATH_INPUT%/}"
       echo "Cleaned Base Path: $CLEAN_BASE_PATH"
 
-      ARTIFACTORY_WILDCARD_PATH="${CLEAN_BASE_PATH}/$(RELEASE_VERSION)/output_*/ppj_fvg4_$(RELEASE_VERSION)_output.tar.gz"
+      ARTIFACTORY_WILDCARD_PATH="${CLEAN_BASE_PATH}/$(RELEASE_VERSION)/output_*/${{ parameters.VARIANT.name }}_$(RELEASE_VERSION)_output.tar.gz"
       echo "Target: ${ARTIFACTORY_WILDCARD_PATH}"
 
       DOWNLOAD_DIR="$(System.DefaultWorkingDirectory)/downloaded-artifacts"
@@ -67,7 +67,7 @@ steps:
         --flat=true \
         "$ARTIFACTORY_WILDCARD_PATH" "$DOWNLOAD_DIR/"
 
-      TARGET_ZIP_PATH="$DOWNLOAD_DIR/ppj_fvg4_$(RELEASE_VERSION)_output.tar.gz"
+      TARGET_ZIP_PATH="$DOWNLOAD_DIR/${{ parameters.VARIANT.name }}_$(RELEASE_VERSION)_output.tar.gz"
 
       if [ ! -f "$TARGET_ZIP_PATH" ]; then
           echo "##vso[task.logissue type=error]🛑 ERROR: Download failed. File not found: $TARGET_ZIP_PATH"
@@ -122,7 +122,7 @@ steps:
       find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f | while read -r file; do
         echo "Processing file: $file"
         sed -i "s|AGENT_LOCALPATH|$(Build.Repository.LocalPath)|g" "$file"
-        sed -i "s|AGENT_CONTAINER_HOME|$HOME|g" "$file"
+        sed -i "s|AGENT_CONAN_HOME|${CONAN_HOME}|g" "$file"
       done
     displayName: Align all compile_commands*.json paths with current agent working directory
     condition: eq(${{ parameters.USE_BUILD_ARTIFACTS }}, true)

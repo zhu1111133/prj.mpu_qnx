@@ -195,6 +195,17 @@ Info: 对应的Flash一些ID硬件信息。下面会介绍新增一个FlsMemInfo
 
 XspiDsCfg: 该参数暂不使用，可以随便选择一个节点。
 
+
+Fls EB 提供 WRSR 操作，Status Register的配置需要严格按照对应Flash手册进行配置，如部分flash可通过 Status Register配置FLASH颗粒驱动能力等。
+
+WrsrCmd只能顺序配置，即可配置WrsrCmd0 或 WrsrCmd0 & WrsrCmd1 或 WrsrCmd0&WrsrCmd1&WrsrCmd2；
+
+每组SrVal只能顺序配置，如可以配置Sr0Val0 或 Sr0Val0&Sr0Val1 或 Sr0Val0&Sr0Val1&Sr0Val2；
+
+.. image:: media/wrsr.png
+    :align: center
+
+
 新增一个FlsMemInfo节点
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -227,11 +238,6 @@ Flags: 该标志如果为1，则对应切4地址模式，会使用通用指令�
 
 选择指定Flash颗粒
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-如下图，如果FlashConfigUsed没有选中，代码会自动读取外部Flash Id与已配置的Flash列表进行逐一匹配，如果匹配成功就使用该Flash的参数。
-
-.. image:: media/image25.png
-    :align: center
-
 如果选中指定的Flash，则代码只会匹配这个Flash信息，如果配成功就使用该参数，否则失败。不会再去匹配其他Flash信息。
 
 .. image:: media/image26.png
@@ -266,7 +272,7 @@ Example：如何配置Flash兼容。
 
 Example：如何配置 NoDqs Flash。
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-如下图，将DqsSel配置为 LPBK_DQS，即不使用外部Flash Dqs，并将DqsDropEn是能去掉，将 UserDlyEn是能去掉 ，不在使用下方配置的RxDly。
+如下图，将DqsSel配置为 LPBK_DQS，即不使用外部Flash Dqs，并将DqsDropEn使能去掉，将 UserDlyEn使能去掉 ，不在使用下方配置的RxDly。
 
 .. image:: media/nodqs.png
     :align: center
@@ -274,10 +280,37 @@ Example：如何配置 NoDqs Flash。
 
 Example：如何配置 Qspi Flash。
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-如下图，将Current Proto 配置选择FLASH_PROTO_4_4_4。一般 Qspi Flash只有read支持双边触发传输，如果Flash read 支持双边触发传输，可以使能 Fls Only Read In Double Transfer Rate，并将对应ReadOpCode以及ReadDummy配置为和Dtr Read匹配的cmd & dummy。
+如下图，将Current Proto 配置选择FLASH_PROTO_4_4_4。一般 Qspi Flash只有read支持双边触发传输，如果Flash read 支持双边触发传输（4s-4d-4d），可以使能 Fls Only Read In Double Transfer Rate，并将对应ReadOpCode以及ReadDummy配置为和Dtr Read匹配的cmd & dummy。
 
 .. image:: media/qspi.png
     :align: center
+
+
+由于Qspi Flash读FlashId、Qspi使能等操作存在差异，为了兼容不同Qspi Flash，在McalCdd\\Fls\\src\\flash\\Fls_Lld_NorCore.c中添加Fls_FlashTable，通过FlashId匹配对应操作进行兼容，因此对于Qspi Flash除了需要适配EB，还需要增加Fls_FlashTable的适配。
+对于MXIC的Qspi Flash可以参考MX25U25645G，其他Qspi Flash可以参考GD25LF256FBARR。
+
+例如增加一颗GD25LF128J Flash适配，由于GD25LF128J和GD25LF256FBARR读FlashId以及使能Qspi方式相同，所以在Fls_FlashTable中增加GD25LF128J FlashId并将Fls_Index设置和GD25LF256FBARR相同即可。
+
+适配前：
+
+.. code:: c
+
+	static Fls_FlashTable_t Fls_FlashTable[] =
+	{
+		{{0xc8, 0x63, 0x19, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},   // GD25LF256FBARR
+		{{0xC2, 0x25, 0x39, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, MX25U25645G_FLASH_INDEX},   // MX25U25645G
+	};
+
+适配后：
+
+.. code:: c
+
+	static Fls_FlashTable_t Fls_FlashTable[] =
+	{
+		{{0xc8, 0x63, 0x19, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},  // GD25LF256FBARR
+		{{0xC2, 0x25, 0x39, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, MX25U25645G_FLASH_INDEX},     // MX25U25645G
+		{{0xc8, 0x63, 0x18, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},  // GD25LF128J
+	};
 
 
 
@@ -385,16 +418,6 @@ Memmap
 多核支持
 ---------------------------------------------------------------------
 Fls 相关操作只支持部署在同一个核上。
-
-FLS 写保护
----------------------------------------------------------------------
-Fls 提供 Flash 写保护接口 Fls_BpLock/Fls_BpUnLock 以及 Fls_ReadSr接口。
-
-用户可通过查看所用 Nor Flash 手册确认写保护命令、写保护参数以及 Read Status 寄存器，通过适配 SPINOR_OP_WRSR 配置对应 Cmd 以及入参 BpStatus 配置block protection 区域， 通过Fls_BpUnLock解除block的写保护，通过适配SPINOR_OP_RDSR配置对应cmd，读取 Flash Status。 
-
-如果用户需要再次擦写已经配置为写保护的区域， 需要通过 Fls_ReadSr 读出当前写保护状态并解除保护后再进行擦写操作， 擦写操作结束需要将读出的写保护状态再通过Fls_BpLock配置回原状态。
-
-例如用户配置的写保护区域包含了ota相关区域，需要在ota Flash模块提供的VirtXspi_Fls_BpLock_callback & VirtXspi_Fls_BpUnLock_callback 中实现对应解保护操作。
 
 
 其他

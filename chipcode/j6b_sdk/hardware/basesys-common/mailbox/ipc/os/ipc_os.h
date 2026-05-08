@@ -121,6 +121,18 @@ struct ipc_platform_device {
 #endif
 
 #define MBOX_TX_QUEUE_LEN	(20U)
+#define enable_irq(irq)						\
+	do {							\
+		if (find_irq_param(irq) != NULL) {		\
+			osal_enable_irq(irq);			\
+		}						\
+	} while(0)
+#define disable_irq(irq)					\
+	do {							\
+		if (find_irq_param(irq) != NULL) {		\
+			osal_disable_irq(irq);			\
+		}						\
+	} while(0)
 
 struct mbox_client {
 	struct device *dev;

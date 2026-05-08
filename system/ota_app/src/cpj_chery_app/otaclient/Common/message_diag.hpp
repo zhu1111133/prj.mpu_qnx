@@ -495,7 +495,7 @@ class DiagVerifyReq : public MessageDiag
 {
 public:
     explicit DiagVerifyReq(const Vector<UInt8>& securitySignatureValue)
-        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagVerifyCheck)}
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSecurityVerify)}
         , m_securitySignatureValue{securitySignatureValue}
     {
     }
@@ -526,6 +526,46 @@ public:
 
 public:
     Bool m_verifyResult{false};
+};
+
+class DiagSecurityVerifyReq : public MessageDiag
+{
+public:
+    DiagSecurityVerifyReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSecurityVerify)}
+    {
+    }
+    ~DiagSecurityVerifyReq() override = default;
+};
+
+class DiagSecurityVerifyRes : public MessageDiag
+{
+public:
+    enum class SecurityVerifyResult : uint8_t {
+        E_SUCCESS = 0,
+        E_ProcessSecureContainerHeader_FAIL,
+        E_VerifySecureHeaderCrc_FAIL,
+        E_ExtractSecureHeaderEcdsa_FAIL,
+        E_ExtractIvFromSecureHeader_FAIL,
+        E_ExtractContainerHashFromSecureHeader_FAIL,
+        E_SignatureVerifyResult_FAIL,
+        E_AesDecryptResult_FAIL
+    };
+    explicit DiagSecurityVerifyRes(SecurityVerifyResult securityVerifyResult)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSecurityVerify)}
+        , m_securityVerifyResult{securityVerifyResult}
+    {
+    }
+    SecurityVerifyResult getSecurityVerifyResult() const
+    {
+        return m_securityVerifyResult;
+    }
+    void setSecurityVerifyResult(const SecurityVerifyResult& verifyResult)
+    {
+        m_securityVerifyResult = verifyResult;
+    }
+private:
+    SecurityVerifyResult m_securityVerifyResult{SecurityVerifyResult::E_SUCCESS};
 };
 
 class DiagFileTransferUploadReq : public MessageDiag
@@ -706,6 +746,77 @@ public:
 
 private:
     String m_activeBootChain;
+};
+
+class DiagReadDidByMcuReq : public MessageDiag
+{
+public:
+    explicit DiagReadDidByMcuReq(UInt16 did)
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagReadDidByMcu)}
+        , m_did{did}
+    {
+    }
+
+    UInt16 did() const
+    {
+        return m_did;
+    }
+
+private:
+    UInt16 m_did{0};
+};
+
+class DiagReadDidByMcuRes : public MessageDiag
+{
+public:
+    DiagReadDidByMcuRes(UInt16 did, const Vector<UInt8>& data)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagReadDidByMcu)}
+        , m_did{did}
+        , m_data{data}
+    {
+    }
+
+    UInt16 did() const
+    {
+        return m_did;
+    }
+
+    void data() && = delete;
+    const Vector<UInt8>& data() const&
+    {
+        return m_data;
+    }
+
+private:
+    UInt16 m_did{0};
+    Vector<UInt8> m_data{};
+};
+
+class DiagChangeBootChainReq : public MessageDiag
+{
+public:
+    explicit DiagChangeBootChainReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagChangeBootChain)}
+    {
+    }
+};
+
+class DiagChangeBootChainRes : public MessageDiag
+{
+public:
+    explicit DiagChangeBootChainRes(Bool switchResult)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagChangeBootChain)}
+        , m_switchResult{switchResult}
+    {
+    }
+
+    Bool getSwitchResult() const
+    {
+        return m_switchResult;
+    }
+
+private:
+    Bool m_switchResult{false};
 };
 
 }  // namespace otaclient

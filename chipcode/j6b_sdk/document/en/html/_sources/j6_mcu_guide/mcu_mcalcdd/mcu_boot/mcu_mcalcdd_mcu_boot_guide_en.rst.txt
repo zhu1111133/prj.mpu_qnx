@@ -9,14 +9,14 @@ This user document is intended to provide information about MCU Boot. The MCU Bo
 **SBL**\ :Second BootLoader. Serial Boot: SBL is responsible for loading the SPL image, loading and starting the MCU image, with the MCU image starting the SPL image.
 Flash Boot: SBL is responsible for loading and starting the MCU image, with the MCU image loading and starting the SPL image.
 
-- SPL image: The SPL image is responsible for loading the bl31, optee, and uboot images to boot the Acore.
+- SPL image: The SPL image is responsible for loading the bl31, OP-TEE, and uboot images to boot the Acore.
 - MCU image: The MCU image refers to the program running on the MCU, typically built based on AUTOSAR.
 
 Abbreviation
 ---------------------------
 
 +-------+---------------------------+
-| Abbr. | Full Name                 | 
+| Abbr. | Full Name                 |
 +-------+---------------------------+
 | SBL   | Second BootLoader         |
 +-------+---------------------------+
@@ -29,6 +29,6 @@ External Dependencies and Description
 ------------------------------------------------------
 
 - Fls: When using the Flash boot method, the Flash module needs to be initialized, and both Flash read and write operations must be normal.
-- In Uart startup mode, the PC serial port download tool supports the xmodem protocol.
+- In UART startup mode, the PC serial port download tool supports the XModem protocol.
 - SBL and MCU images share the same set of boot drivers.
 - SBL runs in the EL2 stage.

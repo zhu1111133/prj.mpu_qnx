@@ -46,8 +46,8 @@
   
   
   
-    <title>19.4. J6X PMIC Adaptation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <title>19.3. J6X PMIC Adaptation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,10 +61,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="&lt;no title&gt;" href="../recovery_mode/index.html" />
+    <link rel="next" title="20. Recovery Function" href="../recovery_mode/index.html" />
     <link rel="prev" title="19.2. J6X Power State Control" href="j6_sysdev_powerctl_qnx_en.html" />
   
    
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 19.4. J6X PMIC Adaptation </span>
+          <span class="md-header-nav__topic"> 19.3. J6X PMIC Adaptation </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -350,39 +350,34 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_powerctl_qnx_en.html#j6x-shutdown-reboot-sleep-flow-control" class="md-nav__link">19.3. J6X Shutdown/Reboot/Sleep Flow Control</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 19.4. J6X PMIC Adaptation </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 19.3. J6X PMIC Adaptation </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">19.4. J6X PMIC Adaptation</a>
+      <a href="#" class="md-nav__link md-nav__link--active">19.3. J6X PMIC Adaptation</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-pmic-en--page-root" class="md-nav__link">19.4. J6X PMIC Adaptation</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-pmic-en--page-root" class="md-nav__link">19.3. J6X PMIC Adaptation</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">19.4.1. SBL</a>
+        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">19.3.1. SBL</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.4.2. MCU</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.3.2. MCU</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#initialization" class="md-nav__link">19.4.2.1. Initialization</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#initialization" class="md-nav__link">19.3.2.1. Initialization</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#mcu-related-pmic-initialization" class="md-nav__link">19.4.2.1.1. MCU-related PMIC Initialization</a>
+        <li class="md-nav__item"><a href="#mcu-related-pmic-initialization" class="md-nav__link">19.3.2.1.1. MCU-related PMIC Initialization</a>
         </li>
-        <li class="md-nav__item"><a href="#main-related-pmic-initialization" class="md-nav__link">19.4.2.1.2. Main-related PMIC Initialization</a>
+        <li class="md-nav__item"><a href="#main-related-pmic-initialization" class="md-nav__link">19.3.2.1.2. Main-related PMIC Initialization</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#operating-scenarios" class="md-nav__link">19.4.2.2. Operating Scenarios</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#parameter-pre-configuration" class="md-nav__link">19.3.2.2. Parameter Pre-configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#operating-scenarios" class="md-nav__link">19.3.2.3. Operating Scenarios</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#shutdown" class="md-nav__link">19.4.2.2.1. Shutdown</a>
+        <li class="md-nav__item"><a href="#shutdown" class="md-nav__link">19.3.2.3.1. Shutdown</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -396,14 +391,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#sbl" class="md-nav__link">19.4.1. SBL</a>
+      <a href="#sbl" class="md-nav__link">19.3.1. SBL</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#mcu" class="md-nav__link">19.4.2. MCU</a>
+      <a href="#mcu" class="md-nav__link">19.3.2. MCU</a>
       
     
     </li></ul>
@@ -414,7 +409,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -458,7 +453,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -493,14 +488,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -518,23 +520,25 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-pmic-en--page-root" class="md-nav__link">19.4. J6X PMIC Adaptation</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-pmic-en--page-root" class="md-nav__link">19.3. J6X PMIC Adaptation</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">19.4.1. SBL</a>
+        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">19.3.1. SBL</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.4.2. MCU</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.3.2. MCU</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#initialization" class="md-nav__link">19.4.2.1. Initialization</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#initialization" class="md-nav__link">19.3.2.1. Initialization</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#mcu-related-pmic-initialization" class="md-nav__link">19.4.2.1.1. MCU-related PMIC Initialization</a>
+        <li class="md-nav__item"><a href="#mcu-related-pmic-initialization" class="md-nav__link">19.3.2.1.1. MCU-related PMIC Initialization</a>
         </li>
-        <li class="md-nav__item"><a href="#main-related-pmic-initialization" class="md-nav__link">19.4.2.1.2. Main-related PMIC Initialization</a>
+        <li class="md-nav__item"><a href="#main-related-pmic-initialization" class="md-nav__link">19.3.2.1.2. Main-related PMIC Initialization</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#operating-scenarios" class="md-nav__link">19.4.2.2. Operating Scenarios</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#parameter-pre-configuration" class="md-nav__link">19.3.2.2. Parameter Pre-configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#operating-scenarios" class="md-nav__link">19.3.2.3. Operating Scenarios</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#shutdown" class="md-nav__link">19.4.2.2.1. Shutdown</a>
+        <li class="md-nav__item"><a href="#shutdown" class="md-nav__link">19.3.2.3.1. Shutdown</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -552,15 +556,15 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="j6x-pmic-adaptation">
-<h1 id="j6-sysdev-power-j6-sysdev-pmic-en--page-root"><span class="section-number">19.4. </span>J6X PMIC Adaptation<a class="headerlink" href="#j6-sysdev-power-j6-sysdev-pmic-en--page-root" title="Link to this heading">¶</a></h1>
-<p>In certain scenarios, the PMIC driver accompanying J6X is provided for reference only. Under this premise, it becomes necessary to add respective implementation code to the PMIC driver. The following sections describe the content and locations that require adaptation and implementation related to the PMIC.</p>
+<h1 id="j6-sysdev-power-j6-sysdev-pmic-en--page-root"><span class="section-number">19.3. </span>J6X PMIC Adaptation<a class="headerlink" href="#j6-sysdev-power-j6-sysdev-pmic-en--page-root" title="Link to this heading">¶</a></h1>
+<p>In certain scenarios, the PMIC driver accompanying J6X is provided for reference only. Therefore, custom implementation code must be added to the PMIC driver. The following sections describe the content and locations that require adaptation and implementation related to the PMIC.</p>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
 <p>Note that specific implementations in the following sections may vary slightly across different versions; consistency in key information is sufficient.</p>
 </div>
 <section id="sbl">
-<h2 id="sbl"><span class="section-number">19.4.1. </span>SBL<a class="headerlink" href="#sbl" title="Link to this heading">¶</a></h2>
-<p>According to the hardware design, if powering the main domain is required during DFU boot, the SBL must implement power-on control for the main PMIC (by pulling the GPIO high) as shown below:</p>
+<h2 id="sbl"><span class="section-number">19.3.1. </span>SBL<a class="headerlink" href="#sbl" title="Link to this heading">¶</a></h2>
+<p>According to the hardware design, if powering the Main domain is required during DFU boot, the SBL must implement power-on control for the Main PMIC (by pulling the GPIO high) as shown below:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mcu/BootLoader/Sys/src/Sys_InitSocEarly.c
 </pre></div>
 </div>
@@ -570,7 +574,7 @@
 <span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">boardid</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">0</span><span class="no">xXX</span><span class="p">:</span>
-<span class="w">                </span><span class="cm">/** control pmic en*/</span>
+<span class="w">                </span><span class="cm">/** control PMIC EN*/</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">                </span><span class="p">...</span>
 <span class="w">        </span><span class="p">}</span>
@@ -594,7 +598,7 @@
 </pre></div>
 </div>
 <p>The corresponding driver functions need to be implemented according to the specific PMIC device. The provided file offers reference implementation code for PMIC70170.</p>
-<p>This feature is controlled by the macro “SBL_PMIC_WDT_ENABLE”. To enable it, define this macro in the build configuration. Reference usage locations:</p>
+<p>This feature is controlled by the macro <code class="docutils literal notranslate"><span class="pre">SBL_PMIC_WDT_ENABLE</span></code>. To enable it, define this macro in the build configuration. Reference usage locations:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Handler_EVM_OneBox_Init</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">        </span><span class="p">...</span>
@@ -623,12 +627,12 @@
 </div>
 </section>
 <section id="mcu">
-<h2 id="mcu"><span class="section-number">19.4.2. </span>MCU<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h2>
+<h2 id="mcu"><span class="section-number">19.3.2. </span>MCU<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h2>
 <section id="initialization">
-<h3 id="initialization"><span class="section-number">19.4.2.1. </span>Initialization<a class="headerlink" href="#initialization" title="Link to this heading">¶</a></h3>
+<h3 id="initialization"><span class="section-number">19.3.2.1. </span>Initialization<a class="headerlink" href="#initialization" title="Link to this heading">¶</a></h3>
 <p>During MCU initialization, PMIC initialization is currently divided into two steps: MCU-related and Main-related.</p>
 <section id="mcu-related-pmic-initialization">
-<h4 id="mcu-related-pmic-initialization"><span class="section-number">19.4.2.1.1. </span>MCU-related PMIC Initialization<a class="headerlink" href="#mcu-related-pmic-initialization" title="Link to this heading">¶</a></h4>
+<h4 id="mcu-related-pmic-initialization"><span class="section-number">19.3.2.1.1. </span>MCU-related PMIC Initialization<a class="headerlink" href="#mcu-related-pmic-initialization" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p>Call timing: Early in MCU core0 initialization, after I2C initialization and before initialization of peripherals such as CAN or ETH switch that depend on PMIC power.</p></li>
 <li><p>Call content:</p>
@@ -641,14 +645,109 @@
 </ul>
 </section>
 <section id="main-related-pmic-initialization">
-<h4 id="main-related-pmic-initialization"><span class="section-number">19.4.2.1.2. </span>Main-related PMIC Initialization<a class="headerlink" href="#main-related-pmic-initialization" title="Link to this heading">¶</a></h4>
+<h4 id="main-related-pmic-initialization"><span class="section-number">19.3.2.1.2. </span>Main-related PMIC Initialization<a class="headerlink" href="#main-related-pmic-initialization" title="Link to this heading">¶</a></h4>
 </section>
+</section>
+<section id="parameter-pre-configuration">
+<h3 id="parameter-pre-configuration"><span class="section-number">19.3.2.2. </span>Parameter Pre-configuration<a class="headerlink" href="#parameter-pre-configuration" title="Link to this heading">¶</a></h3>
+<p>To meet system hardware design requirements, pre-configuration of onboard PMIC register parameters is supported. Configuration file paths are as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Config/McalCdd/gen_boardname/PwrIf/inc/PwrM_Cfg.h<span class="w"> </span><span class="c1"># Header file (configuration declaration)</span>
+Config/McalCdd/gen_boardname/PwrIf/src/PwrM_Cfg.c<span class="w"> </span><span class="c1"># Source file (configuration implementation)</span>
+</pre></div>
+</div>
+<p>Header file configuration <code class="docutils literal notranslate"><span class="pre">PwrM_Cfg.h</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Pre-configuration enable switch:</span>
+<span class="cm"> * - STD_ON:            Enable</span>
+<span class="cm"> * - STD_OFF/Undefined: Disable</span>
+<span class="cm"> */</span>
+<span class="cp">#define PMIC_PRECONFIG_SUPPORT            (STD_ON)</span>
+
+<span class="cm">/* Pre-configuration version identifiers (extend as needed) */</span>
+<span class="cp">#define PMIC_PRECONFIG_ID_SETTING0        ((uint32)0)</span>
+<span class="cp">#define PMIC_PRECONFIG_ID_SETTING1        ((uint32)1)</span>
+
+<span class="cm">/* Maximum supported versions */</span>
+<span class="cp">#define PMIC_PRECONFIG_SETTING_MAX_NUM    ((uint32)2)</span>
+
+<span class="cm">/* Actual active configuration version */</span>
+<span class="cp">#define PMIC_PRECONFIG_SETTING_USED       PMIC_PRECONFIG_ID_SETTING0</span>
+</pre></div>
+</div>
+<p>Source file configuration <code class="docutils literal notranslate"><span class="pre">PwrM_Cfg.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#if (STD_ON == PMIC_PRECONFIG_SUPPORT)</span>
+
+<span class="cm">/* Version 0 register configuration table:</span>
+<span class="cm"> * Site - PMIC device ID registered in PmicDevConfig0 array</span>
+<span class="cm"> * DevAddr - PMIC device I2C address</span>
+<span class="cm"> * RegAddr - Target register address</span>
+<span class="cm"> * RegData - Target register write data</span>
+<span class="cm"> * Size - Write data length in bytes</span>
+<span class="cm"> */</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Pmic_PreConfigType</span><span class="w"> </span><span class="n">PmicPreConfig_Setting0</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/*                        Site DevAddr RegAddr RegData Size*/</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x13</span><span class="p">,</span><span class="w">   </span><span class="mh">0x409U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x19U</span><span class="p">,</span><span class="w">  </span><span class="mh">0x3U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x1bU</span><span class="p">,</span><span class="w">  </span><span class="mh">0x3U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="p">};</span>
+
+<span class="cm">/* Version 1 register configuration table */</span>
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Pmic_PreConfigType</span><span class="w"> </span><span class="n">PmicPreConfig_Setting1</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/*                        Site DevAddr RegAddr RegData Size*/</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x18U</span><span class="p">,</span><span class="w">  </span><span class="mh">0x2U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x19U</span><span class="p">,</span><span class="w">  </span><span class="mh">0x2U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x1aU</span><span class="p">,</span><span class="w">  </span><span class="mh">0x2U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x1bU</span><span class="p">,</span><span class="w">  </span><span class="mh">0x2U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="p">};</span>
+
+<span class="cm">/* Pre-configuration version mapping table (version count must match PMIC_PRECONFIG_SETTING_MAX_NUM) */</span>
+<span class="k">const</span><span class="w"> </span><span class="n">Pmic_PreConfigSettingType</span><span class="w"> </span><span class="n">Pmic_PreConfig</span><span class="p">[</span><span class="n">PMIC_PRECONFIG_SETTING_MAX_NUM</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">PMIC_PRECONFIG_ID_SETTING0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="p">.</span><span class="n">PreConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PmicPreConfig_Setting0</span><span class="p">,</span>
+<span class="w">                </span><span class="p">.</span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">PmicPreConfig_Setting0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Pmic_PreConfigType</span><span class="p">),</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">[</span><span class="n">PMIC_PRECONFIG_ID_SETTING1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="p">.</span><span class="n">PreConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PmicPreConfig_Setting1</span><span class="p">,</span>
+<span class="w">                </span><span class="p">.</span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">PmicPreConfig_Setting1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Pmic_PreConfigType</span><span class="p">),</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="p">};</span>
+
+<span class="cp">#endif </span><span class="cm">/* PMIC_PRECONFIG_SUPPORT */</span>
+</pre></div>
+</div>
+<p>Register pre-configuration is executed during the <code class="docutils literal notranslate"><span class="pre">Pmic_Init</span></code> initialization process. Call hierarchy:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Pmic_Init()
+        └──Pmic_Lld_Init()
+                └──Pmic_PreConfigSet()  // Pre-configuration implementation point
+</pre></div>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>Pre-configuration is controlled by macro <code class="docutils literal notranslate"><span class="pre">PMIC_PRECONFIG_SUPPORT</span></code>:</dt><dd><ul>
+<li><p>Enable: Define as <code class="docutils literal notranslate"><span class="pre">STD_ON</span></code></p></li>
+<li><p>Disable: Define as <code class="docutils literal notranslate"><span class="pre">STD_OFF</span></code> or remove definition</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>When enabled, ensure:</dt><dd><ol class="arabic simple">
+<li><p>Version identifiers are consecutively defined (e.g., SETTING0, SETTING1)</p></li>
+<li><p>Configuration table size matches <code class="docutils literal notranslate"><span class="pre">PMIC_PRECONFIG_SETTING_MAX_NUM</span></code></p></li>
+</ol>
+</dd>
+</dl>
+</li>
+</ul>
+</div>
 </section>
 <section id="operating-scenarios">
-<h3 id="operating-scenarios"><span class="section-number">19.4.2.2. </span>Operating Scenarios<a class="headerlink" href="#operating-scenarios" title="Link to this heading">¶</a></h3>
+<h3 id="operating-scenarios"><span class="section-number">19.3.2.3. </span>Operating Scenarios<a class="headerlink" href="#operating-scenarios" title="Link to this heading">¶</a></h3>
 <p>In the current scenario design, PMIC-related operations are mainly performed in the following scenarios:</p>
 <section id="shutdown">
-<h4 id="shutdown"><span class="section-number">19.4.2.2.1. </span>Shutdown<a class="headerlink" href="#shutdown" title="Link to this heading">¶</a></h4>
+<h4 id="shutdown"><span class="section-number">19.3.2.3.1. </span>Shutdown<a class="headerlink" href="#shutdown" title="Link to this heading">¶</a></h4>
 <p>During system shutdown, it is necessary to sequentially power down the J6X chip and related peripheral PMICs according to the hardware-required timing, and finally control the primary power supply to power off.
 Involved interface:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Pmic_PowerModeEnter</span><span class="p">(</span><span class="n">PWR_CTL_DEV_DISABLE</span><span class="p">);</span>
@@ -686,12 +785,12 @@ Perform power-off operations for all board-level PMICs according to the hardware
             </a>
           
           
-            <a href="../recovery_mode/index.html" title="&lt;no title&gt;"
+            <a href="../recovery_mode/index.html" title="20. Recovery Function"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> &lt;no title&gt; </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">20. </span>Recovery Function </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -709,7 +808,7 @@ Perform power-off operations for all board-level PMICs according to the hardware
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

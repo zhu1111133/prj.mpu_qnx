@@ -29,6 +29,8 @@
 #include "componentParameterRef.hpp"
 #include "pkgmgr.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -84,6 +86,7 @@ private:
     FuncId clearDtcRes(const Message& msg) const;
     FuncId daNotifyResult(Message& msg) const;
     FuncId diagVehicleStatusCheck(Message& msg) const;
+    FuncId abortUnexpectedRelaunch(const char* detail, swupdate::com::ErrorCode errorCode) const;
 
     void resetResource() const;
     void updateFinish() const;

@@ -47,7 +47,7 @@
   
   
     <title>3.21.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.22. CRC User Manual" href="../cdd_crc/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -512,6 +512,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -525,7 +532,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -560,14 +567,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -646,15 +660,14 @@
 <ul class="simple">
 <li><p>The following figure shows an example:</p></li>
 </ul>
-<img alt="../../../_images/EB_012.png" class="align-center" src="../../../_images/EB_012.png"/>
+<img alt="../../../_images/EB_011.png" class="align-center" src="../../../_images/EB_011.png"/>
 <ol class="arabic simple" start="2">
 <li><p>GeneralConfiguration</p></li>
 </ol>
-<img alt="../../../_images/EB_022.png" class="align-center" src="../../../_images/EB_022.png"/>
+<img alt="../../../_images/EB_021.png" class="align-center" src="../../../_images/EB_021.png"/>
 <ul class="simple">
 <li><p>Provide I2c VersionInfo API: Specifies whether to provide the I2c version API.</p></li>
 <li><p>I2c Development Error Detection: Error detection support.</p></li>
-<li><p>I2c Enable User Mode Support: Enables user mode (reserved macro).</p></li>
 <li><p>I2c Multicore Support: Support for multicore environments.</p></li>
 <li><p>I2c DMA Support：Support for DMA.</p></li>
 <li><p>I2c Deadlock Inside Recovery Support：Automatic recovery support in case of bus deadlock.</p></li>
@@ -669,22 +682,22 @@
 <ul class="simple">
 <li><p>Use the default configurations. The following figure shows an example:</p></li>
 </ul>
-<img alt="../../../_images/EB_032.png" class="align-center" src="../../../_images/EB_032.png"/>
+<img alt="../../../_images/EB_031.png" class="align-center" src="../../../_images/EB_031.png"/>
 </section>
 <section id="i2cecucpartitionref-page">
 <h3 id="i2cecucpartitionref-page"><span class="section-number">3.21.5.1.2. </span>I2cEcucPartitionRef Page<a class="headerlink" href="#i2cecucpartitionref-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_042.png" class="align-center" src="../../../_images/EB_042.png"/>
+<img alt="../../../_images/EB_041.png" class="align-center" src="../../../_images/EB_041.png"/>
 <ul class="simple">
 <li><p>I2cEcucPartitionRef: Related to multi-core configuration, refer to <a class="reference internal" href="#section-i2c-multicore"><span class="std std-ref">I2c Multicore set</span></a>.</p></li>
 </ul>
 </section>
 <section id="i2cchannel-page">
 <h3 id="i2cchannel-page"><span class="section-number">3.21.5.1.3. </span>I2cChannel Page<a class="headerlink" href="#i2cchannel-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_052.png" class="align-center" src="../../../_images/EB_052.png"/>
+<img alt="../../../_images/EB_051.png" class="align-center" src="../../../_images/EB_051.png"/>
 <ul class="simple">
 <li><p>I2c Channel ID: Identification ID.</p></li>
 <li><p>I2c Hardware channel: Physical channel corresponding to each specific I2c instance.</p></li>
-<li><p>I2c Master/Slave configuration: Selection between Master or Slave mode.</p></li>
+<li><p>I2c Master/Slave configuration: Mode Selection (Currently Only Master Mode Supported).</p></li>
 <li><p>I2c Address Mode: Selection of I2c address mode, either 7-bit or 10-bit addressing.</p></li>
 <li><p>I2C Speed Mode: Three speed modes are available for selection (the current driver does not support the HIGH SPEED mode).</p></li>
 <li><p>I2c Slave Address: In Slave mode, a Slave address must be configured for communication with other Masters.</p></li>
@@ -692,7 +705,7 @@
 </section>
 <section id="publishedinformation-page">
 <h3 id="publishedinformation-page"><span class="section-number">3.21.5.1.4. </span>PublishedInformation Page<a class="headerlink" href="#publishedinformation-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_062.png" class="align-center" src="../../../_images/EB_062.png"/>
+<img alt="../../../_images/EB_061.png" class="align-center" src="../../../_images/EB_061.png"/>
 <ul class="simple">
 <li><p>I2c version information descriptions.</p></li>
 </ul>
@@ -707,7 +720,7 @@
 <p>The figures below illustrate the timing for I2c tasks, synchronous transfers, and asynchronous transfers.</p>
 <section id="task-timing">
 <h3 id="task-timing"><span class="section-number">3.21.5.3.1. </span>Task Timing<a class="headerlink" href="#task-timing" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_072.png" class="align-center" src="../../../_images/EB_072.png"/>
+<img alt="../../../_images/EB_071.png" class="align-center" src="../../../_images/EB_071.png"/>
 </section>
 <section id="synchronous-transfer-task-timing">
 <h3 id="synchronous-transfer-task-timing"><span class="section-number">3.21.5.3.2. </span>Synchronous Transfer Task Timing<a class="headerlink" href="#synchronous-transfer-task-timing" title="Link to this heading">¶</a></h3>
@@ -790,7 +803,7 @@ every reset.</p></td>
 <section id="multicore-support">
 <span id="section-i2c-multicore"></span><h2 id="multicore-support"><span class="section-number">3.21.5.5. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
 <p>This feature relies on the EcuC module, please refer to <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_0_introduction_en.html#section-resource-ecuc"><span class="std std-ref">Resource and EcuC User Manual</span></a> to configure the module first.</p>
-<p>The I2c module supports multi-core configuration and allows pin mapping to an Ecuc partition through the <cite>I2cEcucPartionRef</cite> configuration. When multi-core is enabled:</p>
+<p>The I2c module supports multi-core configuration and allows pin mapping to an Ecuc partition through the <cite>I2cEcucPartitionRef</cite> configuration. When multi-core is enabled:</p>
 <ul class="simple">
 <li><p>Within the module, the API function I2c_GetCoreID() is used to return the CoreID of the running core.</p></li>
 <li><p>If DET error reporting is enabled, the module will check whether the current resource is available on the core.</p></li>
@@ -799,9 +812,9 @@ every reset.</p></td>
 - Enable the macro <cite>I2C_MULTICORE_SUPPORT</cite>.
 - Reference at least one Ecuc partition in the <cite>I2cEcucPartitionRef</cite> list.</p>
 <p>To configure the Ecuc Partition, first, a Partition needs to be added in the Ecuc module.</p>
-<p>Then, in the I2c module’s I2cEcucPartionRef, add the corresponding Partition. The following figure shows an example where Partition 0 and Partition 1 are added, meaning that the initialization function of I2c can be executed on core 0 or core 1.</p>
+<p>Then, in the I2c module’s I2cEcucPartitionRef, add the corresponding Partition. The following figure shows an example where Partition 0 and Partition 1 are added, meaning that the initialization function of I2c can be executed on core 0 or core 1.</p>
 <img alt="../../../_images/i2c_multicore_0.png" class="align-center" src="../../../_images/i2c_multicore_0.png"/>
-<p>Finally, add the corresponding Partition in the I2cChannelEcucPartionRef section of the I2c module. The example in the figure adds Partition 0, meaning that the communication interface of this I2c bus can only be accessed on core 0.</p>
+<p>Finally, add the corresponding Partition in the I2cChannelEcucPartitionRef section of the I2c module. The example in the figure adds Partition 0, meaning that the communication interface of this I2c bus can only be accessed on core 0.</p>
 <img alt="../../../_images/i2c_multicore_1.png" class="align-center" src="../../../_images/i2c_multicore_1.png"/>
 <p>If the asynchronous interface of a certain bus is to be used on other cores, the interrupt of that bus also needs to be assigned to the core that uses it.
 The I2C asynchronous interface is only recommended to be used on one core.</p>
@@ -859,7 +872,7 @@ The I2C asynchronous interface is only recommended to be used on one core.</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -47,7 +47,7 @@
   
   
     <title>3.11.2. 概览</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.11.3. 配置说明" href="mcu_mcallcdd_port_2_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -497,6 +497,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -546,6 +553,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -602,7 +623,7 @@
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.11.2.2. </span>依赖<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>DET：DET 模块DIO模块错误的监测与上报。</p></li>
+<li><p>DET：DET模块用于DIO模块错误的监测与上报。</p></li>
 <li><p>OS：操作系统模块用于获取模块所在运行核等信息。</p></li>
 <li><p>RESOURCE：通过RESOURCE模块获取芯片资源信息。</p></li>
 </ul>
@@ -621,13 +642,13 @@
 <li><p>McalCdd\Common\Register\inc\Port_Register.h</p></li>
 <li><p>Config\McalCdd\gen\Port\inc\Port_Cfg.h</p></li>
 <li><p>Config\McalCdd\gen\Port\inc\Port_PBcfg.h</p></li>
-<li><p>Config\McalCdd\gen\Port\inc\Port_PBcfg.c</p></li>
+<li><p>Config\McalCdd\gen\Port\src\Port_PBcfg.c</p></li>
 </ul>
 <p>gen目录名称会根据实际调整</p>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.11.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image01.png" class="align-center" src="../../../_images/image01.png"/>
+<img alt="../../../_images/image08.png" class="align-center" src="../../../_images/image08.png"/>
 </section>
 </section>
 <section id="id7">
@@ -642,7 +663,7 @@
 <li><p>PORT需要完成DIO驱动模块中使用的端口结构的总体配置和初始化。DIO驱动程序的工作将依赖PORT驱动程序配置的引脚和端口。</p></li>
 </ol>
 <p>下图说明了PORT驱动程序功能以及PORT驱动和DIO驱动程序的结构，来自 AUTOSAR_SWS_PortDriver 文档。</p>
-<img alt="../../../_images/image112.png" class="align-center" src="../../../_images/image112.png"/>
+<img alt="../../../_images/image148.png" class="align-center" src="../../../_images/image148.png"/>
 </section>
 </section>
 

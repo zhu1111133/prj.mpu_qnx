@@ -523,11 +523,12 @@ int ft_board_setup(void *blob, struct bd_info *bd)
 	 * Add a subnode(membuff) under the soc node
 	 */
 #ifdef CONFIG_CONSOLE_RECORD
-	struct fdt_memory console_tables;
-	console_tables.start = (u64)(gd->console_out.start);
-	console_tables.end = (u64)(gd->console_out.start) + CONFIG_CONSOLE_RECORD_OUT_SIZE - 1;
-	fdtdec_add_reserved_memory(blob, "bootloader-recoder", &console_tables, NULL, 0, NULL, 0);
 	membuff_setup(blob);
+#if defined(CONFIG_HOBOT_CONSOLE_RECORD) && (CONFIG_CONSOLE_RECORD_OUT_ADDR > 0)
+	debug("Kernel dts to reserve this region\n");
+#else
+	fdt_add_mem_rsv(blob, (uintptr_t) gd->console_out.start, (uint64_t)CONFIG_CONSOLE_RECORD_OUT_SIZE);
+#endif
 #endif
 	bonding_setup(blob);
 	hb_fdt_setup_board_info(blob);

@@ -47,7 +47,7 @@
   
   
     <title>4. FAQ</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="J6X平台PC工具使用手册" href="../pc_tools/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -317,6 +317,16 @@
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">4.15. VDSP编译注意事项</a>
         </li>
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">4.16. 安全下电和休眠流程</a>
+        </li>
+        <li class="md-nav__item"><a href="#ddrinline-eccvdsp" class="md-nav__link">4.17. DDR开启Inline-ECC时VDSP使用限制</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">4.18. VDSP 内存申请使用建议</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">4.19. VDSP 退出、重启情况下的异常日志说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-safety" class="md-nav__link">4.20. VDSP -safety编译选项使用说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-memcpy" class="md-nav__link">4.21. VDSP memcpy性能说明</a>
         </li></ul>
             </nav>
         </li>
@@ -434,6 +444,41 @@
       <a href="#id6" class="md-nav__link">4.16. 安全下电和休眠流程</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ddrinline-eccvdsp" class="md-nav__link">4.17. DDR开启Inline-ECC时VDSP使用限制</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id7" class="md-nav__link">4.18. VDSP 内存申请使用建议</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id8" class="md-nav__link">4.19. VDSP 退出、重启情况下的异常日志说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vdsp-safety" class="md-nav__link">4.20. VDSP -safety编译选项使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vdsp-memcpy" class="md-nav__link">4.21. VDSP memcpy性能说明</a>
+      
+    
     </li></ul>
     
     </li></ul>
@@ -457,6 +502,20 @@
     
     
       <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -507,6 +566,16 @@
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">4.15. VDSP编译注意事项</a>
         </li>
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">4.16. 安全下电和休眠流程</a>
+        </li>
+        <li class="md-nav__item"><a href="#ddrinline-eccvdsp" class="md-nav__link">4.17. DDR开启Inline-ECC时VDSP使用限制</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">4.18. VDSP 内存申请使用建议</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">4.19. VDSP 退出、重启情况下的异常日志说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-safety" class="md-nav__link">4.20. VDSP -safety编译选项使用说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-memcpy" class="md-nav__link">4.21. VDSP memcpy性能说明</a>
         </li></ul>
             </nav>
         </li>
@@ -525,7 +594,10 @@
 <h2 id="vdsp"><span class="section-number">4.1. </span>VDSP侧耗时统计方式有哪些？<a class="headerlink" href="#vdsp" title="Link to this heading">¶</a></h2>
 <p>用户可使用gettimeofday()直接获取时间，也可通过XT_RSR_CCOUNT()获取count个数来换算时间，前者需要包含#include
 &lt;sys/time.h&gt;头文件。建议使用后者来统计时间，更精确，且不建议在耗时要求较高的场景下打印日志。</p>
-<p>此外用户还可参考Xtensa® Software Development Toolkit User’s Guide：&lt;VDSP安装路径&gt;/xtensa/XtDevTools/downloads/&lt;version&gt;/docs/sw_dev_toolkit_ug.pdf。</p>
+<p>此外用户还可参考Xtensa® Software Development Toolkit User’s Guide：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VDSP安装路径&gt;/xtensa/XtDevTools/downloads/&lt;version&gt;/docs/sw_dev_toolkit_ug.pdf
+</pre></div>
+</div>
 </section>
 <section id="lsp">
 <h2 id="lsp"><span class="section-number">4.2. </span>LSP如何修改？<a class="headerlink" href="#lsp" title="Link to this heading">¶</a></h2>
@@ -544,7 +616,7 @@
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xos_thread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stl_thread_tcb</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">stl_thread_func</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"stl_poll"</span><span class="p">,</span><span class="w"> </span><span class="n">stl_thread_stack</span><span class="p">,</span><span class="w"> </span><span class="n">STACK_SIZE_1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>其中dev_thread_func用于vdsp的默认初始化和用户信息交互，用户信息交互包括日志等级设置、注入测试、休眠等，stl_thread_func用于功能安全的监测，该线程会轮询硬件状态，并在异常时上报给acore信息，因此用户可保留目前线程，并启动所需的业务线程，如下所示：</p>
+<p>其中dev_thread_func用于vdsp的默认初始化和用户信息交互，用户信息交互包括日志等级设置、注入测试、休眠等，stl_thread_func用于功能安全的监测，该线程会轮询硬件状态，并在异常时上报给acore信息，因此用户可保留这两个线程，并启动所需的业务线程，如下所示：</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xos_thread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">work_thread_tcb</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">thread_work_start</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"start_work"</span><span class="p">,</span><span class="w"> </span><span class="n">thread_stack</span><span class="p">,</span><span class="w"> </span><span class="n">STACK_SIZE_1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 </pre></div>
 </div>
@@ -574,7 +646,7 @@
 </section>
 <section id="simseg-vq8">
 <h2 id="simseg-vq8"><span class="section-number">4.9. </span>使用sim软仿时出现seg段溢出问题（以VQ8为例）<a class="headerlink" href="#simseg-vq8" title="Link to this heading">¶</a></h2>
-<p>需要更改sim的xmm文件，路径：xtensa/xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm，
+<p>需要更改sim的xmm文件，路径：xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm，
 将相应的溢出段的值改大，在xplorer下打开cmd：</p>
 <img alt="" class="align-center" src="../_images/image_6.png"/>
 <p>进到xtensa-elf/lib路径下：</p>
@@ -601,6 +673,7 @@
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">cycle_check</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">arg</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">unused</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">countMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span>
+<span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -622,6 +695,32 @@
 <section id="id6">
 <h2 id="id6"><span class="section-number">4.16. </span>安全下电和休眠流程<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <p>（1）在安全下电和休眠流程的处理流程中，驱动会检查VDSP Firmware状态并确保已经进入停止状态后才继续相应的动作；同时建议在APP中实现VDSP退出流程</p>
+<p>（2）VDSP停止时如果业务还在交互，可能会有残留中断通知到Acore，Acore若检测到非预期中断会报错并上报FuSa。</p>
+</section>
+<section id="ddrinline-eccvdsp">
+<h2 id="ddrinline-eccvdsp"><span class="section-number">4.17. </span>DDR开启Inline-ECC时VDSP使用限制<a class="headerlink" href="#ddrinline-eccvdsp" title="Link to this heading">¶</a></h2>
+<p>（1）VDSP高频大量的打印日志会增大DDR访问压力，建议单条日志不要太长。</p>
+<p>（2）VDSP访问DDR地址空间，建议开启Data-Cached。</p>
+<p>（3）VDSP若需要访问DDR Non-Cached地址空间，不要有大量数据连续访问，会增大DDR访问压力，若访问DDR Non-Cached数据量较大，建议使用Cadence提供的64位指令。具体可参考Xtensa® All Instructions：&lt;VDSP安装路径&gt;/xtensa/XtDevTools/downloads/RJ-2025.5/builds/v130_real_config_linux_with_stl/RJ-2025.5-linux/v130_real_config/html/ISA/OldISAhtml/all.html。</p>
+</section>
+<section id="id7">
+<h2 id="id7"><span class="section-number">4.18. </span>VDSP 内存申请使用建议<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<p>（1）当前用户可以通过libhbmem的对外接口申请内存，然后利用VDSP的map接口映射之后给vdsp fw使用。但是在该场景下APP异常退出时可能会出现import失败的log，但不影响VDSP正常的功能。主要原因为：APP退出时通过libhbmem的内存回收可能先于import操作。</p>
+<p>（2）建议用户通过Libvdsp的对外接口申请内存使用。</p>
+</section>
+<section id="id8">
+<h2 id="id8"><span class="section-number">4.19. </span>VDSP 退出、重启情况下的异常日志说明<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<p>（1）在重启或者退出流程中，可能有非预期的资源行为会导致出现异常打印，在没有影响到业务流程的情况下这种异常打印可以不用关注。</p>
+</section>
+<section id="vdsp-safety">
+<h2 id="vdsp-safety"><span class="section-number">4.20. </span>VDSP -safety编译选项使用说明<a class="headerlink" href="#vdsp-safety" title="Link to this heading">¶</a></h2>
+<p>（1）VDSP功能安全手册要求VDSP编译FuSa版本时带上-safety选项。开启-safety选项后有多项限制，详细信息请参考：XT-CLANG_SafetyManual_RJ_2025_5.pdf。</p>
+</section>
+<section id="vdsp-memcpy">
+<h2 id="vdsp-memcpy"><span class="section-number">4.21. </span>VDSP memcpy性能说明<a class="headerlink" href="#vdsp-memcpy" title="Link to this heading">¶</a></h2>
+<p>由于-safety mode不支持-LNO:simd选项，当开启-safety选项时，就不能开启-LNO:simd选项。因此关闭SIMD后，原本被SIMD优化的操作会退回原来的方式。比如影响非常明显的一个函数就是memcpy函数。simd对memcpy的影响如下：</p>
+<p>（1）优化等级为O3且开启-LNO:simd编译选项时，VDSP memcpy函数会优化成__vec_memcpy函数，其在DRAM之间搬运数据的带宽性能与__vec_memcpy一致。</p>
+<p>（2）优化等级为O3且不开启-LNO:simd编译选项时，VDSP memcpy函数在DRAM之间搬运数据的带宽性能远小于__vec_memcpy函数。用户若编译safety版本，且需要在DRAM之间搬运大量数据，则推荐使用__vec_memcpy函数。</p>
 </section>
 </section>
 

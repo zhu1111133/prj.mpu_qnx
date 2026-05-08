@@ -47,7 +47,7 @@
   
   
     <title>1.9. MCU SRAM Adjustment Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.10. J6X Flash Usage Summary" href="j6_sysdev_mcu_8_flash_usage_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -302,7 +302,7 @@
         </li>
         <li class="md-nav__item"><a href="#sram-region-adjustment" class="md-nav__link">1.9.2. SRAM Region Adjustment</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#linker-script-and-yaml-special-address" class="md-nav__link">1.9.2.1. Linker script and YAML special address</a>
+        <li class="md-nav__item"><a href="#linker-script-and-yaml-special-address" class="md-nav__link">1.9.2.1. Linker script and yaml special address</a>
         </li>
         <li class="md-nav__item"><a href="#sbl-region-adjustment" class="md-nav__link">1.9.2.2. SBL Region Adjustment</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -372,6 +372,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -385,7 +392,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -420,14 +427,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -451,7 +465,7 @@
         </li>
         <li class="md-nav__item"><a href="#sram-region-adjustment" class="md-nav__link">1.9.2. SRAM Region Adjustment</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#linker-script-and-yaml-special-address" class="md-nav__link">1.9.2.1. Linker script and YAML special address</a>
+        <li class="md-nav__item"><a href="#linker-script-and-yaml-special-address" class="md-nav__link">1.9.2.1. Linker script and yaml special address</a>
         </li>
         <li class="md-nav__item"><a href="#sbl-region-adjustment" class="md-nav__link">1.9.2.2. SBL Region Adjustment</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -495,7 +509,7 @@
 <p>This document only lists the regions that Horizon considers adjustable. Do not modify regions not mentioned in this document, as address changes may cause system exceptions.</p>
 </div>
 <section id="linker-script-and-yaml-special-address">
-<span id="id1"></span><h3 id="linker-script-and-yaml-special-address"><span class="section-number">1.9.2.1. </span>Linker script and YAML special address<a class="headerlink" href="#linker-script-and-yaml-special-address" title="Link to this heading">¶</a></h3>
+<span id="id1"></span><h3 id="linker-script-and-yaml-special-address"><span class="section-number">1.9.2.1. </span>Linker script and yaml special address<a class="headerlink" href="#linker-script-and-yaml-special-address" title="Link to this heading">¶</a></h3>
 <p>on J6B, Bin_StartAddr in yaml files under directory mcu/Build/Autosar/build_config/J6B must be proceed with extreme caution.</p>
 <p>Bin_StartAddr represents the starting address of the actual data in the mcu image layout.</p>
 <p>this address must be consistent with MCU_DATA memory block address in mcu/Build/Autosar/Linker/ghs/J6B/link.ld, As shown in the image below:</p>
@@ -545,7 +559,7 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 <p class="admonition-title">Attention</p>
 <p>If the LOG area needs to be expanded, then the SBL area should also be adjusted simultaneously. For the modifications to the SBL, please refer to <a class="reference internal" href="#sbl-region-adjustment"><span class="std std-ref">SBL Region Adjustment</span></a>.</p>
 </div>
-<p>The 8K LOG region is planned as follows: the first 6K is used to store logs, 1K is used to store the index, and the remaining 1K is reserved for shell input commands. Therefore, this involves modifying code files related to logs and the shell.</p>
+<p>The 8KB LOG region is planned as follows: the first 6KB is used to store logs, 1KB is used to store the index, and the remaining 1KB is reserved for shell input commands. Therefore, this involves modifying code files related to logs and the shell.</p>
 <section id="log-code-modification">
 <h4 id="log-code-modification"><span class="section-number">1.9.2.3.1. </span>Log Code Modification<a class="headerlink" href="#log-code-modification" title="Link to this heading">¶</a></h4>
 <p>Modify the <cite>MCU_LOG_ADDR</cite> macro definition address in <cite>mcu/Service/Log/Common/inc/Log_Acore.h</cite> to the new address:</p>
@@ -616,7 +630,7 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

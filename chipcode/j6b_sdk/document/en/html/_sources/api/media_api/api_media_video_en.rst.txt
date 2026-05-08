@@ -30,7 +30,7 @@ int32_t hb_vio_init(const char \*cfg_file);
 
 [Feature Description]
 
-Initialize the VIO module, including CIM, ISP, PYM, GDC, and YNR. It initializes all pipelines as specified in the configuration file. For multi-channel scenarios, the configuration file must contain corresponding multi-channel configurations. vio init must be called first, followed by hb_cam_init. This API is not thread-safe. If used in a multi-threaded environment, appropriate lock protection must be implemented by the user.
+Initialize the VIO module, including CIM, ISP, PYM and GDC. It initializes all pipelines as specified in the configuration file. For multi-channel scenarios, the configuration file must contain corresponding multi-channel configurations. The vio init must be called first, followed by hb_cam_init. This API is not thread-safe. If used in a multi-threaded environment, appropriate lock protection must be implemented by the user.
 
 The configuration file is not backward compatible.
 
@@ -242,19 +242,19 @@ HB_VIO_PYM_DATA_V3: Retrieve the PYM processing result. This is the most commonl
 
 HB_VIO_PYM_DATA_V2: Not supported on J6X.
 
-HB_VIO_PYM_COMMON_DAT: Not supported on J6X.
+HB_VIO_PYM_COMMON_DATA: Not supported on J6X.
 
-HB_VIO_PYM_FEEDBACK_SRC_DATA: Retrieve the PYM filldback address, used to write the data (nv12) that needs to be filled back for use by hb_vio_run_pym.
+HB_VIO_PYM_FEEDBACK_SRC_DATA: Retrieve the PYM filled-back address, used to write the data (nv12) that needs to be filled-back for use by hb_vio_run_pym.
 
 HB_VIO_GDC_DATA: Retrieve the GDC processing result.
 
-HB_VIO_GDC_FEEDBACK_SRC_DATA: Retrieve the GDC filldback address, used to write the data that needs to be filled back for distortion correction by GDC.
+HB_VIO_GDC_FEEDBACK_SRC_DATA: Retrieve the GDC filled-back address, used to write the data that needs to be filled-back for distortion correction by GDC.
 
 HB_VIO_ISP_YUV_DATA: Retrieve the ISP output YUV data. The ISP output must be configured as YUV in the configuration file.
 
 HB_VIO_ISP_RAW_DATA: Retrieve the ISP output RAW data. The ISP output must be configured as RAW in the configuration file.
 
-HB_VIO_SIF_FEEDBACK_SRC_DATA: Retrieve the ISP RAW fillback address, used to write the raw data that needs to be filled back for use by hb_vio_run_raw.
+HB_VIO_SIF_FEEDBACK_SRC_DATA: Retrieve the ISP RAW filled-back address, used to write the raw data that needs to be filled-back for use by hb_vio_run_raw.
 
 
 
@@ -316,7 +316,7 @@ The code for retrieving ISP 2A information is shown below:
 			TestContext[id].work_info.running = 1;
 			TestContext[id].work_info.work_count = 0;
 			TestContext[id].error[TestContext[id].work_info.data_type] = 0;
-			ret = pthread_create(&TestContext[id].work_info.thid, NULL, pym_gdc_data_worker_thread,
+			(void)pthread_create(&TestContext[id].work_info.thid, NULL, pym_gdc_data_worker_thread,
 						 (void *)(&TestContext[id]));
 			vio_gtest_dbg("pipe(%d)Test pym work thread %lu---running.\n", id, TestContext[id].work_info.thid);
 		}
@@ -610,7 +610,7 @@ Detailed Description of ISP BUF Format Output:
 +----------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
 | 16 (AXI\_OUTPUT\_MODE\_YUV420\_RAW16\_LSB)   | Outputs YUV420 and RAW16 data simultaneously, with RAW16 data zero-padded at high bits and valid data aligned to the low bits.                 |
 +----------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
-| 17 (AXI\_OUTPUT\_MODE\_YUV422\_RAW16\_LSB)   | Outputs YUV422 abd RAW16 data simultaneously, with RAW16 data zero-padded at high bits and valid data aligned to the low bits.                 |
+| 17 (AXI\_OUTPUT\_MODE\_YUV422\_RAW16\_LSB)   | Outputs YUV422 and RAW16 data simultaneously, with RAW16 data zero-padded at high bits and valid data aligned to the low bits.                 |
 +----------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
 
 hb_vio_get_data_conditional
@@ -878,12 +878,12 @@ Obtain PYM and ISP data simultaneously:
 			TestContext[id].work_info.running = 1;
 			TestContext[id].work_info.work_count = 0;
 			TestContext[id].error[TestContext[id].work_info.data_type] = 0;
-			ret = pthread_create(&TestContext[id].work_info.thid, NULL, pym_data_cond_worker_thread,
+			(void)pthread_create(&TestContext[id].work_info.thid, NULL, pym_data_cond_worker_thread,
 						 (void *)(&TestContext[id]));
 			vio_gtest_info("pipe(%d)Test pym work thread %lu---running.\n", id, TestContext[id].work_info.thid);
 
 			if (TestContext[id].isp_show > 0 && id == 0) {
-				ret = pthread_create(&TestContext[id].work_info.thid_second, NULL,
+				(void)pthread_create(&TestContext[id].work_info.thid_second, NULL,
 							 isp_data_condition_worker_thread, (void *)(&TestContext[id]));
 				vio_gtest_info("pipe(%d)Test isp work thread %lu---running.\n", id,
 						   TestContext[id].work_info.thid_second);
@@ -1455,7 +1455,7 @@ Release the output buffer of the ISP module, used in conjunction with hb_vio_get
 			return -1;
 		}
 
-		//time out now is invaild param
+		//time out now is invalid param
 		ret = hb_vio_run_raw(info->pipe_id, &fb_buf, 1000);
 		if (ret < 0) {
 			vio_gtest_err("Get pipe(%u) raw feedback failed. !\n", info->pipe_id);
@@ -1852,6 +1852,7 @@ Generate the configuration binary file required for GDC module operation.
 			vio_gtest_err("ERROR: Can't process json\n");
 			gdc_parse_json_clean(&windows, wnd_num);
 			return -1;
+			free(json);
 		}
 
 		free(json);
@@ -2064,7 +2065,7 @@ int32_t rotate);
 
 [Feature Description]
 
-Enable GDC processing (used in GDC offline mode; the corresponding GDC configuration binary must be set before running. J6E/M only supports GDC ID 0). This API is not recommended and can be replaced with hb_vio_run_gdc.
+Enable GDC processing (used in GDC offline mode; the corresponding GDC configuration binary must be set before running. J6B only supports GDC ID 0). This API is not recommended and can be replaced with hb_vio_run_gdc.
 
 
 [Sample Code] Refer to :ref:`Sample Code <gdc_sample1_code>`.
@@ -2293,15 +2294,15 @@ hb_vio_buffer_t \*feedback_src, int32_t timeout);
 
 - [IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.
 
-- [IN] hb_vio_buffer_t \* feedback_src: Pointer to the buffer that needs to be filld back. For data structure, refer to :ref:`hb_vio_buffer_t <hb_vio_buffer_t>`.
+- [IN] hb_vio_buffer_t \* feedback_src: Pointer to the buffer that needs to be filled-back. For data structure, refer to :ref:`hb_vio_buffer_t <hb_vio_buffer_t>`.
 
 - [IN] int32_t timeout:
 
-  When timeout = -1, it is non-blocking, allowing multiple frames to be filled back continuously.
+  When timeout = -1, it is non-blocking, allowing multiple frames to be filled-back continuously.
 
-  When timeout = 0, the next frame is filled back after one frame is processed. If fillback is not possible, it will wait indefinitely.
+  When timeout = 0, the next frame is filled-back after one frame is processed. If filled-back is not possible, it will wait indefinitely.
 
-  When timeout > 0, the next frame is filled back after one frame is processed, and it will return after waiting for the timeout period. The timeout represents the processing time for a single frame.
+  When timeout > 0, the next frame is filled-back after one frame is processed, and it will return after waiting for the timeout period. The timeout represents the processing time for a single frame.
 
   The timeout parameter is not used in the J6X series.
 
@@ -2313,7 +2314,7 @@ hb_vio_buffer_t \*feedback_src, int32_t timeout);
 
 [Feature Description]
 
-After the video system is initialized, obtain ISP raw data fillback address through hb_vio_get_data, fill back the external RAW images into the obtained address, and enable ISP to process the fillback data.
+After the video system is initialized, obtain ISP raw data filled-back address through hb_vio_get_data, filled-back the external RAW images into the obtained address, and enable ISP to process the filled-back data.
 
 
 [Sample Code] Refer to :ref:`Sample Code <isp_sample_code>`.
@@ -2497,7 +2498,8 @@ int32_t rotate);
 
 - [IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.
 
-- [IN] uint32_t gdc_id: The ID of the corresponding GDC module, with valid values 0 or 1 (J6E/M supports only 0).
+
+- [IN] uint32_t gdc_id: The ID of the corresponding GDC module, with valid values 0 (J6B supports only 0).
 
 - [IN] const gdc_config_t \*gdc_cfg: User-defined GDC configuration. The layout JSON file's input and output do not require 16-bit alignment, but here the input and output widths must be aligned to 16 bits. For data structure, refer to :ref:`gdc_config_t <gdc_config_t>`.
 
@@ -2515,7 +2517,8 @@ int32_t rotate);
 
 [Feature Description]
 
-Enable GDC processing (used in GDC offline mode with the configuration binary parameter input; J6E/M only supports GDC ID 0). Users need to obtain the write address src_img_info for the data to be processed through the hb_mem related interface or hb_vio_get_data corresponding to HB_VIO_GDC_FEEDBACK_SRC_DATA.  The address for the processed results, dst_img_info, should be obtained via the hb_mem related interface. The GDC processed results will be stored in dst_img_info.
+
+Enable GDC processing (used in GDC offline mode with the configuration binary parameter input; J6B only supports GDC ID 0). Users need to obtain the write address src_img_info for the data to be processed through the hb_mem related interface or hb_vio_get_data corresponding to HB_VIO_GDC_FEEDBACK_SRC_DATA.  The address for the processed results, dst_img_info, should be obtained via the hb_mem related interface. The GDC processed results will be stored in dst_img_info.
 
 
 [Sample Code]
@@ -2766,7 +2769,7 @@ Initialize the sensor and MIPI RX (MIPI TX) in the cam module. This API is not t
 	int32_t fps = 0;
 	int32_t enable = 0;
 	CAM_DATA_TYPE_E cim_type = HB_VIO_CIM_RAW_DATA;
-	void *pget;
+	hb_vio_buffer_t pget;
 	char *cam_cfg_file = "/etc/cam/hb_j6dev.json";
 	char *vio_cfg_file = "./vpm_config.json";
 	ret = hb_vio_init(vio_cfg_file);
@@ -2806,13 +2809,13 @@ Initialize the sensor and MIPI RX (MIPI TX) in the cam module. This API is not t
 		hb_vio_deinit();
 		return -1;
 	}
-	ret = hb_cam_get_data(port, cim_type, pget);
+	ret = hb_cam_get_data(port, cim_type, &pget);
 	if (ret < 0) {
 	  printf("cam get data fail\n");
 	  hb_cam_deinit(cam_index);
 	  return -1;
 	}
-	ret = hb_cam_free_data(port, cim_type, pget);
+	ret = hb_cam_free_data(port, cim_type, &pget);
 	if (ret < 0) {
 		printf("cam free data fail\n");
 		hb_cam_deinit(cam_index);
@@ -3197,10 +3200,9 @@ int32_t hb_cam_dynamic_switch_fps(uint32_t port, uint32_t fps);
 
 [Feature Description]
 
-Frame rate switching interface, requires corresponding support from the sensor library.
+ This feature is not yet developed and only the interface is available.
 
-Note: When dynamically switching to a lower frame rate, if the frame interval exceeds the CIM stream interruption monitoring time (150 ms), the CIM's reported stream interruption diagnosis is expected and can be ignored.
-[Sample Code] Refer to :ref:`hb_cam_i2c_read <hb_cam_i2c_read>`.
+[Sample Code] None.
 
 hb_cam_dynamic_switch_mode
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -4413,7 +4415,7 @@ int32_t hb_isp_set_context(uint32_t pipeline_id, const isp_context_t
 
 [Feature Description]
 
-Set the ISP context data and uses a single-frame RAW image to fill back the context data for scene restoration.
+Set the ISP context data and uses a single-frame RAW image to filled-back the context data for scene restoration.
 This interface must be called after hb_vio_start_pipeline. Otherwise, an error will be reported.
 
 
@@ -4891,7 +4893,7 @@ hb_isp_get_command_range
 
 [Function Declaration]
 
-hb_isp_get_command_range(uint32_t pipeline, uint32_t section, uint32_t
+int32_t hb_isp_get_command_range(uint32_t pipeline, uint32_t section, uint32_t
 command, uint32_t \*max, uint32_t \*min);
 
 [Parameter Description]
@@ -4959,7 +4961,7 @@ uint32_t command, uint32_t data);
 
 - [IN] uint32_t command: Fixed value, referring to the command in the related command JSON file, with a value range from 0 to 4294967295.
 
-- [IN] uint32_t\* data: Address where the parameter is stored.
+- [IN] uint32_t data: Address where the parameter is stored.
 
 [Return Value]
 
@@ -4985,7 +4987,7 @@ hb_isp_get_command_param
 
 [Function Declaration]
 
-hb_isp_get_command_param(uint32_t pipeline, uint32_t section, uint32_t
+int32_t hb_isp_get_command_param(uint32_t pipeline, uint32_t section, uint32_t
 command, uint32_t \*data);
 
 [Parameter Description]
@@ -5187,7 +5189,7 @@ algo_ver, char\* calib_ver);
 
 - [IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.
 
-- [OUT] char\* isp_ve: ISP driver version of the system. The allocated size should be ≥ 100 bytes.
+- [OUT] char\* isp_ver: ISP driver version of the system. The allocated size should be ≥ 100 bytes.
 
 - [OUT] char \*algo_ver: Algorithm version of the system. The allocated size should be ≥ 100 bytes.
 
@@ -5447,7 +5449,7 @@ VIO Data Structures and Descriptions
       struct timeval trig_tv;//Records the lpwm trigger time. The time domain and units are the same as the tv member above.
    } image_info_t;
 
-For details on clock source selection, refer to :ref:`Global Time Source Configuration <global_time>`.
+For details on clock source selection, refer to :ref:`Global Time Source Configurations <global_time>`.
 
 For more information about trig_tv, refer to :ref:`LPWM Trigger Time <LPWM_trigger_time>`.
 
@@ -5474,17 +5476,17 @@ For more information about trig_tv, refer to :ref:`LPWM Trigger Time <LPWM_trigg
 	  HB_VIO_IPU_DS3_DATA,//IPU DS3 channel data type, compatible with XJ3, not supported by J6X.
 	  HB_VIO_IPU_DS4_DATA,//IPU DS4 channel data type, compatible with XJ3, not supported by J6X.
 	  HB_VIO_IPU_US_DATA,//IPU US channel data type, compatible with XJ3, not supported by J6X.
-	  HB_VIO_PYM_FEEDBACK_SRC_DATA,//Pyramid fillback source data type, compatible with xj2 & xj3 & J6X.
+	  HB_VIO_PYM_FEEDBACK_SRC_DATA,//Pyramid filled-back source data type, compatible with xj2 & xj3 & J6X.
 	  HB_VIO_PYM_DATA,//Pyramid output data (complete data), compatible with XJ3, not supported by J6X.
-	  HB_VIO_SIF_FEEDBACK_SRC_DATA, //J6X ISP RAW fillback source data type.
+	  HB_VIO_SIF_FEEDBACK_SRC_DATA, //J6X ISP RAW filled-back source data type.
 	  HB_VIO_SIF_RAW_DATA,//Internal definition of SIF RAW data, compatible with XJ3, not supported by J6X.
 	  HB_VIO_SIF_YUV_DATA,//Internal definition of SIF YUV data, compatible with XJ3, not supported by J6X.
-	  HB_VIO_ISP_YUV_DATA,//Internal definition of ISP YUV data, obtained after fillback, compatible with XJ3.
+	  HB_VIO_ISP_YUV_DATA,//Internal definition of ISP YUV data, obtained after filled-back, compatible with XJ3.
 	  HB_VIO_GDC_DATA,//GDC output data type.
 	  HB_VIO_GDC1_DATA,//GDC1 output data type, currently unsupported.
 	  HB_VIO_IARWB_DATA, //IAR display data type, compatible with XJ3, not supported by J6X.
-	  HB_VIO_GDC_FEEDBACK_SRC_DATA,//Fillback source buffer for GDC processing, can be filled after obtaining.
-	  HB_VIO_GDC1_FEEDBACK_SRC_DATA,//Fillback source buffer for GDC1 processing, currently not supported.
+	  HB_VIO_GDC_FEEDBACK_SRC_DATA,//filled-back source buffer for GDC processing, can be filled after obtaining.
+	  HB_VIO_GDC1_FEEDBACK_SRC_DATA,//filled-back source buffer for GDC1 processing, currently not supported.
 	  HB_VIO_PYM_LAYER_DATA,//PYM sub-layer data type, compatible with XJ3, J6X temporarily supports MD data information.
 	  HB_VIO_MD_DATA,//Compatible with XJ3, J6X temporarily does not support MD data information.
 	  HB_VIO_ISP_RAW_DATA,//J6X ISP RAW data.
@@ -5524,29 +5526,7 @@ For more information about trig_tv, refer to :ref:`LPWM Trigger Time <LPWM_trigg
       address_info_t img_addr//Image address-related information.
    } hb_vio_buffer_t;
 
-**pym_buffer_common_t**
-
-.. code:: c
-
-   //use in j3 j5
-   typedef struct pym_buffer_common_s {
-      image_info_t pym_img_info;//PYM image information.
-      address_info_t pym[HB_VIO_PYM_MAX_BASE_LAYER];//Only for base layers (either Gaussian or bilinear).
-   } pym_buffer_common_t;
-
-**pym_buffer_v2_s**
-
-.. code:: c
-
-   //use in j5
-   typedef struct pym_buffer_v2_s {
-      image_info_t pym_img_info;//PYM information output.
-      address_info_t src_out;//Address information of PYM original image output.
-      address_info_t us_roi;//Address information of PYM up scale output.
-      address_info_t ds_roi[6];//Address information of PYM downscale layer output.
-      address_info_t gs[5];//Address information of PYM Gaussian base layer output.
-      address_info_t bl[5];//Address information of PYM bilinear base layer output.
-   } pym_buffer_v2_t;
+**pym_buffer_v3_t**
 
 .. code:: c
 
@@ -5670,7 +5650,6 @@ ISP Context Data Structure Definition:
       uint32_t len;//Length of context data.
    } isp_context_t;
 
-Pipes Property:
 
 .. code:: c
 
@@ -5952,7 +5931,7 @@ VIO Return Value Descriptions
 	#define HB_VIO_VIN_INVALID_CONFIG (3514) //Invalid configuration.
 	#define HB_VIO_VIN_NULL_POINT (3515) //Null pointer.
 	#define HB_VIO_VIN_BUF_MGR_FAIL (3516) //Buffer manager is null.
-	#define HB_VIO_VIN_ALLOC_FEEDBACK_BUF_FAIL (3517) //Failed to allocate fillback buffer.
+	#define HB_VIO_VIN_ALLOC_FEEDBACK_BUF_FAIL (3517) //Failed to allocate filled-back buffer.
 	#define HB_VIO_VIN_FREE_BUF_FAIL (3518) //Failed to release buffer.
 	#define HB_VIO_VIN_NULL_POINTER (3519) //Null pointer.
 	#define HB_VIO_VIN_BUF_NULL (3520) //Buffer pointer is null.
@@ -5975,7 +5954,7 @@ VIO Return Value Descriptions
 	#define HB_VIO_ISP_INVALID_DATATYPE (5001) //Invalid data type.
 	#define HB_VIO_ISP_FREE_DATA_INPUT_BUF_NULL (5002) //Input buffer is null pointer when releasing data.
 	#define HB_VIO_ISP_GET_DATA_INPUT_BUF_NULL (5003) //Input buffer is null pointer when retrieving data.
-	#define HB_VIO_ISP_FEEDBACK_BUF_NULL (5004) //Fillback buffer is null pointer.
+	#define HB_VIO_ISP_FEEDBACK_BUF_NULL (5004) //filled-back buffer is null pointer.
 	#define HB_VIO_ISP_GET_BUF_FAIL (5006) //Failed to get buffer.
 	#define HB_VIO_ISP_FREE_BUF_FAIL (5007) //Failed to release buffer.
 	#define HB_VIO_ISP_BAD_HW_ID (5008) //Invalid hardware ID.
@@ -6015,7 +5994,7 @@ VIO Return Value Descriptions
 	#define HB_VIO_ISP_BUF_MANAGER_NULL (5044) //Buffer manager is null pointer.
 	#define HB_VIO_ISP_RPOCESS_FAIL (5045) //Processing failed.
 	#define HB_VIO_ISP_LOOP_BACK (5300) //Loopback.
-	#define HB_VIO_ISP_ALLOC_FEEDBACK_BUF_FAIL (5301) //Failed to allocate fillback buffer.
+	#define HB_VIO_ISP_ALLOC_FEEDBACK_BUF_FAIL (5301) //Failed to allocate filled-back buffer.
 	#define HB_VIO_ISP_BUF_MGR_NULL (5302) //Buffer manager is null.
 	#define HB_VIO_ISP_GET_VNODE_NULL (5303) //Failed to get node (node is null).
 	#define HB_VIO_ISP_GET_VNODE_MGR_NULL (5304) //Node manager is null.
@@ -6123,7 +6102,7 @@ VIO Return Value Descriptions
 	#define HB_VIO_GDC_JSON_ROOT_NULL_POINTER (7054) //JSON root node is null.
 	#define HB_VIO_GDC_CFG_NULL_POINTER (7055) //Configuration is null pointer.
 	#define HB_VIO_GDC_ALLOC_BINARY_FAIL (7056) //Failed to allocate bin.
-	#define HB_VIO_GDC_ALLOC_FEEDBACK_BUF_FAIL (7057) //Failed to allocate fillback buffer.
+	#define HB_VIO_GDC_ALLOC_FEEDBACK_BUF_FAIL (7057) //Failed to allocate filled-back buffer.
 	#define HB_VIO_GDC_INVALID_USEER_MODE (7059) //Invalid user mode.
 	#define HB_VIO_GDC_SRC_BIND_GROUP_FAIL (7060) //Binding failed.
 	#define HB_VIO_GDC_GET_VNODE_NULL (7061) /Failed to get vnode.
@@ -6565,7 +6544,7 @@ Required libraries to link:
 			}
 
 			pipe_id[id] = id;
-			ret = pthread_create(&thid[id], NULL, vio_worker_thread,
+			(void)pthread_create(&thid[id], NULL, vio_worker_thread,
 						 (void *)(&pipe_id[id]));
 
 			vio_print_dbg("pipe(%d)Test vio work thread---running.\n", id);
@@ -6622,9 +6601,10 @@ VIO API Process
 
 VPM provides channel control, information, and data retrieval for managing related hardware IPs. The final data and information are transmitted through the upper-layer image module to user's BPU and MEDIA for further processing.
 
-he hardware IP input/output under VPM can have different working modes. Some IPs support both OTF (online) and DMA (offline) modes, some only support online mode, while others can operate in either mode. For overall data channel, refer to :ref:`Video Channel Hardware Diagram <vio_scenario_hardware>`. By selecting different module connection methods, various application scenarios can be constructed to support different input data processing.
+he hardware IP input/output under VPM can have different working modes. Some IPs support both OTF (online) and DMA (offline) modes, some only support online mode, while others can operate in either mode. For overall data channel, refer to :ref:`Video Channel Hardware Illustration <vio_scenario_hardware>`. By selecting different module connection methods, various application scenarios can be constructed to support different input data processing.
 
-J6E/M chips have two sets of ISP->PYM, with consistent hardware attributes.
+
+J6B chips have two sets of ISP->PYM, with consistent hardware attributes.
 
 The following table shows the modes supported by each hardware IP:
 
@@ -6634,8 +6614,8 @@ IP                Input Mode          Output Mode
 ================= =================== ===========
 MIPI              OTF                 OTF
 CIM               OTF                 OTF/DMA
-ISP (0,1)         OTF/DMA             OTF/DMA
-PYM (0,1)         OTF/DMA             DMA
+ISP (0)           OTF/DMA             OTF/DMA
+PYM (0)           OTF/DMA             DMA
 PYM 4             DMA                 DMA
 GDC               DMA                 DMA
 ================= =================== ===========
@@ -6684,7 +6664,7 @@ The diagram is shown below:
 
 More software channels follow the same process as the single-channel mode, distinguished by pipe_id in API calls.
 
-Single-Channel Video Stream Mode + Single Channel Fillback
+Single-Channel Video Stream Mode + Single Channel Filled-back
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Typical channel:
@@ -6701,35 +6681,34 @@ The diagram is shown below:
 
 
 .. |image1| image:: ./media_en/image1.png
-   :width: 6.15903in
-   :height: 3.40764in
+   
+   
 .. |image2| image:: ./media_en/image2.png
-   :width: 6.15903in
-   :height: 5.50764in
+   
+   
 .. |image3| image:: ./media_en/image3.png
-   :width: 6.15903in
-   :height: 5.50764in
+   
+   
 .. |image4| image:: ./media_en/image4.png
-   :width: 6.15903in
-   :height: 5.50764in
+   
+   
 .. |image5| image:: ./media_en/image5.png
-   :width: 6.15903in
-   :height: 5.50764in
+   
+   
 .. |image6| image:: ./media_en/image6.png
-   :width: 6.15903in
-   :height: 5.50764in
+   
+   
 .. |image7| image:: ./media_en/image7.png
-   :width: 6.15903in
-   :height: 5.50764in
+   
+   
 .. |image8| image:: ./media_en/image8.png
-   :width: 7.15903in
-   :height: 9.50764in
+   
+   
 .. |image9| image:: ./media_en/image9.png
-   :width: 7.15903in
-   :height: 9.50764in
+   
+   
 .. |image10| image:: ./media_en/image10.png
-   :width: 7.15903in
-   :height: 9.50764in
+   
+   
 .. |image11| image:: ./media_en/image11.png
-   :width: 8.55903in
-   :height: 12.50764in
+   

@@ -1,0 +1,3 @@
+export LD_LIBRARY_PATH=./:$LD_LIBRARY_PATH
+
+./camera_sample -c hb_j6dev.json -v vpm_config.json -r 10000 -t b25 -s 1

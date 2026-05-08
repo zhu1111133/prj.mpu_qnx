@@ -23,6 +23,8 @@
 #include <mutex>
 #include <condition_variable>
 
+// PRQA S 2872 EOF # 2872 data flow analysis: variable value may not be used
+
 namespace bosch
 {
 namespace bsw

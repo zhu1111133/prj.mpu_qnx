@@ -22,6 +22,7 @@
 #define WDT_THREAD_KICK_PERIOD			(30U)
 #endif
 #define WDT_KICK_RETRY_CNT			(33U)
+#define WDT_KICK_RETRY_INTERVAL			(50000U) //unit: count
 
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 // wwdt of v130(j6b) is nmi interrupt no need register with xos_register_interrupt_handler
@@ -32,7 +33,7 @@
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static XosThread wtd_thread_tcb;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static uint8_t wtd_thread_stack[HB_THREAD_STACK_SIZE_1];
+static uint8_t wtd_thread_stack[HB_THREAD_STACK_SIZE_1] __attribute__((aligned(8)));
 
 static int8_t g_wwdt_injected = 0;
 static int8_t g_wwdt_inited = 0;
@@ -55,8 +56,14 @@ int32_t hb_wwdt_is_injected(void)
 
 /* just for gtest end */
 
+static inline void hb_delay_count(uint32_t count)
+{
+	uint32_t start_count = XT_RSR_CCOUNT();
+	while (XT_RSR_CCOUNT() <= count + start_count);
+}
 
 /* wwdt inject & clear only run once before wwdt inited */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t wdt_inject_test(void)
 {
 	int32_t ret = WWDT_TEST_OK;
@@ -131,7 +138,7 @@ static void wwdt_timeout_handler(void *arg)
 	// do nothing, wwdt need a custom handler otherwise will report pfatal error
 }
 #endif
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t wdt_init(void)
 {
 	int32_t result = 0;
@@ -179,7 +186,13 @@ static int32_t wdt_init(void)
 		if (WWDT_TEST_OUTOFWINDOW == result) {
 			//xos_thread_sleep_msec cannot be run here
 			DSP_INFO("%s-%d: hb_wwdt_kick outofwindow, will retry cnt=%d.\n", __func__, __LINE__, retrycnt);
+			hb_delay_count(WDT_KICK_RETRY_INTERVAL);
 		}
+	}
+
+	if (WWDT_TEST_OK != result) {
+		DSP_ERR("%s-%d: hb_wwdt_kick fail, retry cnt=%d, reult=%d.\n", __func__, __LINE__, retrycnt, result);
+		return result;
 	}
 
 #if defined CONFIG_WWDT_INTR_HANDLER_REGISTER

@@ -6,6 +6,7 @@ config HB_PKG_VSPIFLASH
     select HB_PKG_LIBOF
     select HB_PKG_LIBFUSA
     select HB_PKG_LIBREGMAP
+    select HB_PKG_LIBHBPOWERCTL
     bool "Build vspiflash driver"
     default y
 

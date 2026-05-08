@@ -9,7 +9,7 @@ crypted file sample
 软件架构说明
 -------------------------
 
-本demo调用了secure storage api，与optee进行交互，实现密钥管理。并且调用了OpenSSL provider接口，进行数据加解密。
+本demo调用了secure storage api，与OP-TEE进行交互，实现密钥管理。并且调用了OpenSSL provider接口，进行数据加解密。
 
 软件架构框图如下图所示 ：
 
@@ -55,7 +55,7 @@ crypted file sample
 
 .. code:: bash
 
-        # 进入SDK所有目录{sdk_dir}，并source构建环境（参见上）。
+        # 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。
         # 编译本sample:
         bdm crypted_file_sample
         # 输出文件:

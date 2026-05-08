@@ -47,7 +47,7 @@
   
   
     <title>3.15.2. 概览</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.15.3. 配置说明" href="mcu_mcallcdd_resource_ecuc_2_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -499,6 +499,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -548,6 +555,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -605,17 +626,20 @@
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.15.2.2. </span>依赖<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>无。</p>
+<p>EB独立配置，无其他依赖项。</p>
 </section>
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.15.2.3. </span>文件结构<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<p>无。</p>
+<p>ConfigMcalCddgenResourceincResource_Cfg.h
+gen目录名称会根据实际调整。</p>
 </section>
 <section id="id5">
 <h2 id="id5"><span class="section-number">3.15.2.4. </span>描述<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <section id="resource">
 <h3 id="resource"><span class="section-number">3.15.2.4.1. </span>Resource<a class="headerlink" href="#resource" title="Link to this heading">¶</a></h3>
-<p>由于IP唯一，所以每个外设模块的EB工具框架及驱动代码都是同一套，但为了适配不同型号资源数量的差异，于是就有了Resource模块，所有外设模块通过target的定义，可以引用不同的resource资源定义文件。</p>
+<p>芯片同系列存在不同的型号，例如 Horizon 的 J6B。而不同型号的芯片。</p>
+<p>虽然外设IP唯一，但其外设资源配置有差异，比如部分外设channel数目不同。</p>
+<p>Resource模块下定义了对应芯片类型的资源描述文件———properties文件，不同型号的芯片外设共用同一套EB配置框架及驱动代码，通过Resource模块区分资源差异。</p>
 </section>
 <section id="ecuc">
 <h3 id="ecuc"><span class="section-number">3.15.2.4.2. </span>EcuC<a class="headerlink" href="#ecuc" title="Link to this heading">¶</a></h3>
@@ -628,7 +652,7 @@
 </section>
 <section id="os">
 <h3 id="os"><span class="section-number">3.15.2.4.3. </span>Os<a class="headerlink" href="#os" title="Link to this heading">¶</a></h3>
-<p>针对多核分配使用，外设模块如：DIO I2C UART WDG SPI CAN ETH等，除了EcuC模块需要配置，还必须在Os模块中将CoreId与EcuC配置项关联起来。</p>
+<p>针对多核分配使用，外设模块如：DIO、I2C、UART、WDG、SPI、CAN、ETH等，除了EcuC模块需要配置，还必须在Os模块中将CoreId与EcuC配置项关联起来。</p>
 </section>
 </section>
 </section>

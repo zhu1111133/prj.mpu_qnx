@@ -47,7 +47,7 @@
   
   
     <title>3.12.2. Overview</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.12.3. Configuration Description" href="mcu_mcallcdd_spi_2_configuration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -496,6 +496,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -509,7 +516,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -544,14 +551,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -612,12 +626,6 @@
 <li><p>Support SPI as a slave</p></li>
 <li><p>When the MCU side SPI is used as a slave, the rate is greater than 9M and only DMA mode can be used. It is recommended to use DMA mode.</p></li>
 <li><p>When an MCU operates as an SPI slave device, the communication clock is provided by the master device. Consequently, the slave must respond immediately to every data transfer request from the master. If using interrupt handling mode, it is necessary to ensure that the execution time of the SPI interrupt service program is sufficiently short. If the interrupt is blocked for too long and fails to process the data register in a timely manner, it will cause the receive buffer to overflow. Therefore, it is highly recommended to use the DMA transfer mode. This allows data to be moved automatically by hardware, thereby ensuring real-time communication and reliability.</p></li>
-<li><p>When the MCU’s SPI operates in 8-bit mode, it has the following limitations:</p>
-<ol class="arabic simple">
-<li><p>Maximum speed of 1 SPI parallel transceiver: 50M;</p></li>
-<li><p>Maximum speed of 2 SPI parallel transceivers: 33.3M;</p></li>
-</ol>
-</li>
 <li><p>The J6X SPI peripheral supports only MSB;</p></li>
 <li><p>The SPI SpiCsPolarity and spitimeclk2c configurations are not supported. SpiCsPolarity defaults to active-low.</p></li>
 <li><p>After enabling the SPI SpiCsToggleEnable configuration,the CS pin will be pulled up after transferring a frame, and only the TRAILING mode is supported, not the LEADING mode.</p></li>
@@ -629,7 +637,7 @@
 <section id="dependencies">
 <h2 id="dependencies"><span class="section-number">3.12.2.2. </span>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>DET: Monitoring and reporting of DET module DIO module errors.</p></li>
+<li><p>DET: The DET module monitors and reports errors in the SPI module.</p></li>
 <li><p>COMMON: The COMMON module contains the common files/definitions required for all MCAL modules.</p></li>
 <li><p>MCU: The MCU driver provides services for basic microcontroller initialization, shutdown, reset, and microcontroller specific functions required by other MCAL software modules.</p></li>
 <li><p>DMA: DMA driver provides data transfer function.</p></li>
@@ -664,13 +672,13 @@
 </section>
 <section id="file-relationship-diagram">
 <h3 id="file-relationship-diagram"><span class="section-number">3.12.2.3.2. </span>File Relationship Diagram<a class="headerlink" href="#file-relationship-diagram" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/FileDiagram2.png" class="align-center" src="../../../_images/FileDiagram2.png"/>
+<img alt="../../../_images/FileDiagram4.png" class="align-center" src="../../../_images/FileDiagram4.png"/>
 </section>
 </section>
 <section id="description">
 <h2 id="description"><span class="section-number">3.12.2.4. </span>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p>The SPI subsystem, also known as the SPI Driver, abstracts the differences in SPI hardware and provides a unified SPI API to the upper layer.</p>
-<img alt="../../../_images/overview4.png" class="align-center" src="../../../_images/overview4.png"/>
+<img alt="../../../_images/overview7.png" class="align-center" src="../../../_images/overview7.png"/>
 </section>
 </section>
 
@@ -721,7 +729,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -47,7 +47,7 @@
   
   
     <title>3.3.4. 应用程序接口</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.3.5. 集成指导" href="mcu_mcallcdd_crypto_4_integration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -425,8 +425,6 @@
         <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.3.4.7. 错误分类</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#det" class="md-nav__link">3.3.4.7.1. DET错误</a>
-        </li>
-        <li class="md-nav__item"><a href="#dem" class="md-nav__link">3.3.4.7.2. DEM错误</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -615,6 +613,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -664,6 +669,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -810,8 +829,6 @@
         <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.3.4.7. 错误分类</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#det" class="md-nav__link">3.3.4.7.1. DET错误</a>
-        </li>
-        <li class="md-nav__item"><a href="#dem" class="md-nav__link">3.3.4.7.2. DEM错误</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -1142,7 +1159,7 @@
 <tr class="row-even"><td></td>
 <td><p>uint32</p></td>
 <td><p>NextJob</p></td>
-<td><p>Next Job Id</p></td>
+<td><p>Next Job ID</p></td>
 </tr>
 <tr class="row-odd"><td><p>Description</p></td>
 <td colspan="3"><p>Structure storing information about QueueJobNode</p></td>
@@ -1535,7 +1552,7 @@ uint32 keyLength)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Reentrancy</strong></p></td>
-<td colspan="2"><p>Non Reentran</p></td>
+<td colspan="2"><p>Non Reentrant</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
 <td><p>cryptoKeyId</p></td>
@@ -1551,9 +1568,9 @@ shall be set.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>keyPtr</p></td>
-<td><p>Holds the identifier of
-the key element which
-shall be set.</p></td>
+<td><p>Holds the pointer to the
+key data which shall be set
+as key element.</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>keyLength</p></td>
@@ -1604,13 +1621,7 @@ provided data</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Sets the given key element bytes to the key
-identified by cryptoKeyId. Support multiple calls
-with the same cryptoKeyId and keyElementId for
-import sram key. When calling this interface
-multiple times with the same cryptoKeyId and
-keyElementId, the set value from the subsequent
-call will overwrite the value from the previous
-call.</p></td>
+identified by cryptoKeyId.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>Crypto.h</p></td>
@@ -3315,7 +3326,7 @@ keyid with the first input parameter of this function.
 Please note the keyid is determined by KeyFlags and
 KeyUsage.  After this API, users can directly use the
 first input parameter of this function to access the
-key stored in hsm sram.</p></td>
+key stored in HSM sram.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>Crypto.h</p></td>
@@ -3365,10 +3376,10 @@ Name</strong></p></td>
 <tr class="row-even"><td><p><strong>Return value</strong></p></td>
 <td><p>const char *</p></td>
 <td><p>the memory which contains
-hsm version</p></td>
+HSM version</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Get hsm version</p></td>
+<td colspan="2"><p>Get HSM version</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>Crypto.h</p></td>
@@ -4357,10 +4368,6 @@ least one parameter is invalid.</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="dem">
-<h3 id="dem"><span class="section-number">3.3.4.7.2. </span>DEM错误<a class="headerlink" href="#dem" title="Link to this heading">¶</a></h3>
-<p>None</p>
 </section>
 </section>
 </section>

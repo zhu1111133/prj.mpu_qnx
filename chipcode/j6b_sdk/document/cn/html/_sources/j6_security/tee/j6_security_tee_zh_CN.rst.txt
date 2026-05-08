@@ -1,0 +1,378 @@
+ARM TrustZone
+==========================
+
+ARM TrustZone技术是所有Cortex-A类处理器的基本功能，是通过ARM架构安全扩展引入的。这些扩展可在供应商、平台和应用程序中提供一致的程序员模型，同时提供真实的硬件支持的安全环境。
+
+ARM TrustZone技术是系统范围的安全方法，针对高性能计算平台上的大量应用，包括安全支付、数字版权管理(DRM)、企业服务和基于Web的服务。TrustZone技术与Cortex-A处理器紧密集成，并通过AMBA AXI总线和特定的TrustZone系统IP块在系统中进行扩展，所以ARM TrustZone技术是从硬件层次上提供的安全机制。此系统方法意味着可以保护安全内存、加密块、键盘和屏幕等外设，从而可确保它们免遭软件攻击。
+
+OP-TEE总体架构
+==========================
+
+从系统架构角度看，如下是启用了ARM TrustZone技术后的64位平台系统架构图。整个系统被分成了两个世界：左边是非安全世界，右边是安全世界。安全世界可以访问两个世界的所有资源，非安全世界只能访问非安全世界的资源，如果非安全世界访问安全世界的资源，则将产生系统硬件总线报错等异常，是无法获取到资源的。
+
+这两个世界之间的往来需要通过ARM Trusted Firmware作为桥梁。当CPU处于非安全世界时，如果想进入安全世界则需要先进入ARM Trusted Firmware（通过ARM的SMC硬件指令），在ARM Trusted Firmware里的Secure Monitor代码会把CPU从非安全身份切换成安全的身份，然后再以安全身份进入安全世界。反之亦然。这个是完全从硬件级别上进行的安全和非安全身份转变。
+
+.. image:: media/image01.png
+   :align: center
+   :alt:
+
+目前用于ARM TrustZone技术的开源项目中，使用比较广泛的是OP-TEE。OP-TEE是一个开源工程，完整的实现了一个可信执行环境（TEE），可以配合非安全的OS运行。OP-TEE包含optee_os、optee_client、optee_driver三部分。总体架构图如下图所示：
+
+.. image:: media/image02_qnx.png
+   :align: center
+   :alt:
+
+关于 OP-TEE
+==========================
+
+SOC采用的TEE方案为OP-TEE。Horizon基于OP-TEE v3.19版本开发，为SOC提供安全执行环境。
+
+.. _编译OP-TEE:
+
+编译OP-TEE
+-----------------
+
+OP-TEE源代码路径为\ ``{sdk_dir}/optee/``\ ，编译前先建立编译环境，参考: :ref:`Build环境建立 <Build 环境建立>`。
+
+编译命令:
+
+.. code:: console
+
+        # 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。
+        # 编译:
+        bdm optee
+        # 输出elf:
+        ${OUTPUT_BUILD_DIR}/optee/core/tee.elf
+        # 打包:
+        bd img optee_a
+        # 输出img:
+        ${TARGET_PRODUCT_DIR}/img_packages/optee.img
+
+运行内存和生命周期
+---------------------
+
+OP-TEE OS运行在memory中，地址为0x4200_0000~0x43E0_0000与0xA200_0000~0xA200_8000。
+
+.. attention::
+    注意在OS DTS中需要将这一部分内存保留，否则会出现不可预知的错误，比如系统崩溃。
+
+OP-TEE OS使用的内存分布如下图所示，包含以下几部分：
+
+IPC：预留64KB，HSM和TEE都可以访问，用于TEE和HSM进行IPC通信。
+
+share memory：预留10176KB，REE和TEE都可以访问，可用于在REE和TEE之间传递数据。
+
+TEE core：为OP-TEE内核运行空间，总大小6MB，其中heap段为2MB，用于在运行时使用malloc分配内存。
+
+TA：预留14MB，为TA的运行空间。每个TA都有自己的独立地址空间，分配某一个TA的内存只能由该TA和OP-TEE内核访问，其他TA无法访问。
+
+Log：预留32KB，TEE可以访问，用于TEE保存日志。
+
+.. image:: media/image03_j6bqnx.png
+   :align: center
+   :alt:
+
+OP-TEE OS启动后，会一直常驻于内存中运行。
+
+开启Log示例
+-----------------
+
+.. code:: text
+
+   I/TC: OP-TEE version: 8850482 (gcc version 12.2.1 20221205 (Arm GNU Toolchain 12.2.Rel1 (Build arm-12.24))) #2 Mon Jul 29 14:25:07 UTC 2024 aarch64
+   I/TC: Primary CPU initializing
+   I/TC: Primary CPU switching to normal world boot
+
+
+固件版本号识别
+-----------------
+
+OP-TEE OS的版本号可以通过下面几种方法获取：
+
+-  从上述开机log中获取:
+
+.. code:: text
+
+   I/TC: OP-TEE version: 8850482
+
+
+-  \ ``cat /proc/version_optee``
+
+.. code:: console
+
+   root@hobot:~# cat /proc/version_optee
+   optee revision 3.19 (8850482b)
+
+（注：如上打印仅供参考，版本号及日期可能随着SDK发布有变化）
+
+TA开发
+==========================
+
+OP-TEE OS支持动态加载和运行可信应用程序(TA)，TA是运行在安全世界的应用程序，可以访问安全世界的资源。
+
+为了TA的安全运行，通常需要对TA进行签名和加密，签名保证TA完整性，加密保证TA的机密性。其中，TA签名为强制开启，TA加密用户可根据自身需求选择是否开启。
+
+为了开发方便，当前SDK中内置了一组密钥，在实际开发中，用户需要将签名密钥替换为自己的密钥。
+
+
+密钥
+-----------------
+
+TA签名和加密功能需要配合keyimage使用。在keyimage中，预留了两个slot，用于存放TA签名和加密的密钥。secureboot启动过程中，HSM会解析keyimage并将密钥导入到HSM中保存，OP-TEE加载TA时，通过IPC从HSM中获取TA加密和签名密钥，对TA进行解析。
+
+.. image:: media/image04.png
+   :align: center
+   :alt:
+
+关于keyimage的详细使用介绍，参考  :ref:`keyimage <keyimage>`。
+
+签名
+-----------------
+
+OP-TEE编译TA时默认对TA进行签名，OP-TEE在加载TA时会对TA进行验签，保证TA完整性。签名算法默认为RSA，密钥长度支持2048、3072、4096，单位为bits。
+
+.. _替换密钥-1:
+
+替换密钥
+~~~~~~~~~~~~
+
+-  利用openssl生成一组密钥对，并保存在\ ``default_ta.pem``\ 中。
+
+.. code:: console
+
+   openssl genrsa -out default_ta.pem 2048
+
+-  替换OP-TEE签名TA的密钥：将生成的\ ``default_ta.pem``\ 拷贝到\ ``{sdk_dir}/device/horizon/${HR_CHIP_DIR}/secure_keys_files/optee/``\ 覆盖原文件。
+
+-  替换keyimage中TA验签密钥：将\ ``default_ta.pem``\ 的公钥重命名为\ ``RSA_2048_pub_for_ta_verify.pem``\ ，并拷贝到keyimage密钥目录下面，路径为：\ ``{sdk_dir}/device/horizon/${HR_CHIP_DIR}/secure_keys_files/keyimage/rsa/``\ 。
+-  重新生成\ ``keyimage.bin``\ ，打包生成\ ``keyimage.img``\ 。
+
+
+加密
+-----------------
+
+OP-TEE编译TA时可以配置是否对TA进行加密，OP-TEE在加载TA时能够自动识别TA是否加密，如果是加密TA会先对TA验签再解密。加密算法默认为AES-GCM，密钥默认长度为256bits。
+
+加密配置
+~~~~~~~~~~~~
+
+OP-TEE已默认打开TA加密选项，如不加密，需要关闭此功能，修改\ ``{sdk_dir}/optee/core/arch/arm/plat-hobot/conf.mk``\ 文件，删除\ ``CFG_ENCRYPT_TA ?= y``\ 。
+
+
+.. _替换密钥-2:
+
+替换密钥
+~~~~~~~~~~~~
+
+如果需要TA加密，按照下面的步骤替换密钥：
+
+-  生成32字节密钥，hex格式表示，例如：
+
+.. code:: text
+
+   1b481a093c12bd74d1dfc99d62026706f8e5d4c2bf59273e000ad4823ed207bd
+
+-  替换OP-TEE加密TA的密钥：打开\ ``{sdk_dir}/optee/ta/arch/arm/link.mk``\ ，将CFG_USE_MINI_HSM不为'y'情况下的TA_ENC_KEY后面的密钥替换。
+
+.. image:: media/image05.png
+   :align: center
+   :alt:
+
+-  替换keyimage中TA验签密钥：打开\ ``{sdk_dir}/device/horizon/${HR_CHIP_DIR}/secure_keys_files/keyimage/sym/AES_256_for_loadta_in_keyimage.txt``\ ，将里面的内容替换为自己密钥。
+
+-  重新生成\ ``keyimage.bin``\ ，打包生成\ ``keyimage.img``\ 。
+
+
+
+SDK准备
+-----------------
+
+按照上述步骤替换完密钥之后，需要重新编译OP-TEE，编译步骤参考  :ref:`编译OP-TEE <编译OP-TEE>`。
+
+编译完成之后，会在\ ``${TARGET_PRODUCT_DIR}``\ 路径下生成\ ``hobot_tee_devkit.7z``\ 。基于此TEE SDK，用户可以开发自己的可信应用程序(TA)。
+
+解压\ ``hobot_tee_devkit.7z``\ 后，在\ ``ta/test``\ 目录下面已经包含一些demo，可作为参考。
+
+
+编译
+-----------------
+
+获取到\ ``hobot_tee_devkit.7z``\ 并解压缩，切换到目录\ ``hobot_tee_devkit``\ 下按照以下步骤进行编译:
+
+-  将TA源代码放在\ ``ta/customer``\ 目录中。
+
+-  打开位于\ ``ta/customer``\ 目录中的\ ``Makefile``\ 。
+
+-  在\ ``Makefile``\ 文件中将新建的目录名添加到TA_SUBDIRS变量中。
+
+-  检查\ ``build.sh``\ 文件中环境变量CROSS_COMPILE是否为当前编译工具链所在路径，确保路径正确。
+
+-  执行\ ``./build.sh all``\ 编译TA。
+
+-  编译完成后，在\ ``hobot_tee_devkit/out/ta/customer``\ 目录中可以看到与TA源代码同名目录，里面就是对应的TA程序，以.ta为后缀的二进制文件。
+
+-  如果您需要清理构建并重新开始，您可以切换到\ ``hobot_tee_devkit``\ 目录使用以下命令：\ ``./build.sh clean``\ 。
+
+-  将编译完成的TA程序放置到板端\ ``/system/lib/optee_armtz``\ 目录中，在CA中通过uuid可以调用到此TA。
+
+
+
+调试方法
+-----------------
+
+错误码
+~~~~~~~~~~~~
+出现异常时，通过查看错误码可以知道错误类型，OP-TEE常见错误码如下：
+
+.. code:: c
+
+   #define TEE_SUCCESS                       0x00000000
+   #define TEE_ERROR_CORRUPT_OBJECT          0xF0100001
+   #define TEE_ERROR_CORRUPT_OBJECT_2        0xF0100002
+   #define TEE_ERROR_STORAGE_NOT_AVAILABLE   0xF0100003
+   #define TEE_ERROR_STORAGE_NOT_AVAILABLE_2 0xF0100004
+   #define TEE_ERROR_CIPHERTEXT_INVALID      0xF0100006
+   #define TEE_ERROR_GENERIC                 0xFFFF0000
+   #define TEE_ERROR_ACCESS_DENIED           0xFFFF0001
+   #define TEE_ERROR_CANCEL                  0xFFFF0002
+   #define TEE_ERROR_ACCESS_CONFLICT         0xFFFF0003
+   #define TEE_ERROR_EXCESS_DATA             0xFFFF0004
+   #define TEE_ERROR_BAD_FORMAT              0xFFFF0005
+   #define TEE_ERROR_BAD_PARAMETERS          0xFFFF0006
+   #define TEE_ERROR_BAD_STATE               0xFFFF0007
+   #define TEE_ERROR_ITEM_NOT_FOUND          0xFFFF0008
+   #define TEE_ERROR_NOT_IMPLEMENTED         0xFFFF0009
+   #define TEE_ERROR_NOT_SUPPORTED           0xFFFF000A
+   #define TEE_ERROR_NO_DATA                 0xFFFF000B
+   #define TEE_ERROR_OUT_OF_MEMORY           0xFFFF000C
+   #define TEE_ERROR_BUSY                    0xFFFF000D
+   #define TEE_ERROR_COMMUNICATION           0xFFFF000E
+   #define TEE_ERROR_SECURITY                0xFFFF000F
+   #define TEE_ERROR_SHORT_BUFFER            0xFFFF0010
+   #define TEE_ERROR_EXTERNAL_CANCEL         0xFFFF0011
+   #define TEE_ERROR_OVERFLOW                0xFFFF300F
+   #define TEE_ERROR_TARGET_DEAD             0xFFFF3024
+   #define TEE_ERROR_STORAGE_NO_SPACE        0xFFFF3041
+   #define TEE_ERROR_MAC_INVALID             0xFFFF3071
+   #define TEE_ERROR_SIGNATURE_INVALID       0xFFFF3072
+   #define TEE_ERROR_TIME_NOT_SET            0xFFFF5000
+   #define TEE_ERROR_TIME_NEEDS_RESET        0xFFFF5001
+
+调用栈
+~~~~~~~~~~~~
+
+当TEE core或者TA出现异常时，通常会打印panic信息，利用SDK中提供的脚本，可以将panic的调用栈显示出来。脚本路径为\ ``{sdk_dir}/optee/scripts/symbolize.py``\ ，脚本在编译环境中运行。
+
+使用步骤如下：
+
+-  板端出现panic信息，例如：
+
+.. code:: text
+
+   E/TC:? 0
+   E/TC:? 0 TA panicked with code 0xffff0006
+   E/LD:  Status of TA e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304
+   E/LD:   arch: aarch64
+   E/LD:  region  0: va 0x40004000 pa 0xa2600000 size 0x002000 flags rw-s (ldelf)
+   E/LD:  region  1: va 0x40006000 pa 0xa2602000 size 0x011000 flags r-xs (ldelf)
+   E/LD:  region  2: va 0x40017000 pa 0xa2613000 size 0x001000 flags rw-s (ldelf)
+   E/LD:  region  3: va 0x40018000 pa 0xa2614000 size 0x004000 flags rw-s (ldelf)
+   E/LD:  region  4: va 0x4001c000 pa 0xa2618000 size 0x001000 flags r--s
+   E/LD:  region  5: va 0x4001d000 pa 0xa2646000 size 0x001000 flags rw-s (stack)
+   E/LD:  region  6: va 0x4001e000 pa 0xa5e30000 size 0x001000 flags rw-- (param)
+   E/LD:  region  7: va 0x4001f000 pa 0xa5e40000 size 0x001000 flags rw-- (param)
+   E/LD:  region  8: va 0x40028000 pa 0x00001000 size 0x021000 flags r-xs [0]
+   E/LD:  region  9: va 0x40049000 pa 0x00022000 size 0x00c000 flags rw-s [0]
+   E/LD:   [0] e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304 @ 0x40028000
+   E/LD:  Call stack:
+   E/LD:   0x40034518
+   E/LD:   0x40029030
+   E/LD:   0x40028510
+   E/LD:   0x40028644
+   E/LD:   0x40035c78
+   E/LD:   0x40035d2c
+   E/LD:   0x4002910c
+
+-  在编译环境下执行脚本，其中-d参数后面跟二进制文件的路径，分为两种：TEE core panic时为tee.elf的路径；TA panic时为对应TA elf的路径：
+
+.. code:: console
+
+   core: {sdk_dir}/optee/scripts/symbolize.py -d path/to/tee.elf
+   或
+   TA: {sdk_dir}/optee/scripts/symbolize.py -d path/to/ta.elf
+
+-  将panic信息复制到脚本终端下，得到调用栈：
+
+.. code:: console
+
+   :~/root$ {sdk_dir}/optee/scripts/symbolize.py -d path/to/ta.elf
+   E/TC:? 0
+   E/TC:? 0 TA panicked with code 0xffff0006 (TEE_ERROR_BAD_PARAMETERS)
+   E/LD:  Status of TA e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304
+   E/LD:   arch: aarch64
+   E/LD:  region  0: va 0x40004000 pa 0xa2600000 size 0x002000 flags rw-s (ldelf)
+   E/LD:  region  1: va 0x40006000 pa 0xa2602000 size 0x011000 flags r-xs (ldelf)
+   E/LD:  region  2: va 0x40017000 pa 0xa2613000 size 0x001000 flags rw-s (ldelf)
+   E/LD:  region  3: va 0x40018000 pa 0xa2614000 size 0x004000 flags rw-s (ldelf)
+   E/LD:  region  4: va 0x4001c000 pa 0xa2618000 size 0x001000 flags r--s
+   E/LD:  region  5: va 0x4001d000 pa 0xa2646000 size 0x001000 flags rw-s (stack)
+   E/LD:  region  6: va 0x4001e000 pa 0xa5e30000 size 0x001000 flags rw-- (param)
+   E/LD:  region  7: va 0x4001f000 pa 0xa5e40000 size 0x001000 flags rw-- (param)
+   E/LD:  region  8: va 0x40028000 pa 0x00001000 size 0x021000 flags r-xs [0] .ta_head .text .rodata .gnu.hash .dynsym .dynstr .hash .rela.dyn
+   E/LD:  region  9: va 0x40049000 pa 0x00022000 size 0x00c000 flags rw-s [0] .dynamic .got .rela.got .data .bss
+   E/LD:   [0] e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304 @ 0x40028000 (bin/debug/ta/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.elf)
+   E/LD:  Call stack:
+   E/LD:   0x40034518 TEE_Panic at optee/lib/libutee/tee_api_panic.c:24
+   E/LD:   0x40029030 crypto_skcipher_update at optee/ta/skcipher/skcipher_ta_api.c:322
+   E/LD:   0x40028510 TA_skcipher_update at optee/ta/skcipher/skcipher_ta.c:300
+   E/LD:   0x40028644 TA_InvokeCommandEntryPoint at optee/ta/skcipher/skcipher_ta.c:384
+   E/LD:   0x40035c78 entry_invoke_command at optee/lib/libutee/arch/arm/user_ta_entry.c:370
+   E/LD:   0x40035d2c __utee_entry at optee/lib/libutee/arch/arm/user_ta_entry.c:390
+
+Hobot TA
+-----------------
+
+在\ ``{sdk_dir}/optee/ta/``\ 目录下，地平线已经开发了多个HSM加解密和安全存储相关的TA，用户可以参考来开发用户自己的TA，也可以直接在自己的TA中调用地平线的TA，实现在TA中使用安全存储以及调用HSM进行加解密。
+
+.. attention::
+   如果用户需要在TEE使用基于HSM实现的密码学算法，建议直接使用地平线提供的TA。如果用户需要自研基于HSM加解密的TA，GP接口的使用方式必须按地平线定义的规则进行使用，使用示例可参考地平线提供的TA（见Hobot TA）的实现方式。
+
+Hobot TA：
+
++-------------------+-------------------------------------------------+
+| TA                | description                                     |
++===================+=================================================+
+| aead              | 认证加密算法TA，支持算法：ccm、gcm              |
++-------------------+-------------------------------------------------+
+| akcipher          | 非对称算法TA，                                  |
+|                   | 包含签名验签、加解密，支持算法：rsa、ecdsa、sm2 |
++-------------------+-------------------------------------------------+
+| hb_secure_save    | 安全存储TA，提供密钥管理功能                    |
++-------------------+-------------------------------------------------+
+| hb_secure_storage | 安全存储TA，提供REE FS和RPMB的读写功能          |
++-------------------+-------------------------------------------------+
+| kpp               | 密钥协商TA，支持算法：ecdh、x25519、x448、sm2   |
++-------------------+-------------------------------------------------+
+| md                | 摘要算法TA，支持算法：HASH、hmac、cmac          |
++-------------------+-------------------------------------------------+
+| skcipher          | 对称加密算法TA，支持算法：aes、sm4              |
++-------------------+-------------------------------------------------+
+
+在编译OP-TEE时，会同步编译上述TA，并将编译后的.ta文件拷贝到根文件系统中，镜像烧录之后，用户可以在板端\ ``/system/lib/optee_armtz/``\ 找到此类TA。
+
+Pkcs11 TA
+-----------------
+
+TEE底层加解密算法有2种实现方式：一种是基于HSM实现，如Hobot TA中使用的密码学算法；另一种是基于OP-TEE OS内部算法库实现，即本节介绍的Pkcs11 TA中使用的密码学算法。
+
+- TEE基于OP-TEE OS算法库实现的TA，支持的算法类型包括：AES/RSA/ECDSA/SHA224/SHA256/SHA384/SHA512/HMAC。
+
+- TEE基于OP-TEE OS算法库实现的TA，GP接口的使用方式符合GP标准。
+
+- 用户使用Pkcs11 TA，需要在REE侧自研（或移植）上层用户库，地平线不提供上层库的支持。
+
+- 移植开源pkcs11_tool工具，作为Pkcs11 TA的调试Sample，客户可以使用该工具进行功能调试，且其使用方式遵循开源标准。使用示例如下：\ ``/app/sample/S83_Sample/S83E08_Crypto/optee_pkcs11_sample/bin/pkcs11-tool --module /system/lib/libckteec.so --slot-index 0 --init-token --label softtoken0 --so-pin 123456 --init-pin --pin 654321``\ 。
+
+.. attention::
+    如果有服务需要访问OP-TEE，比如使用加解密、安全存储等，需要在tee-supplicant之后启动。
+

@@ -3392,6 +3392,7 @@ static Int32 mc_video_setup_videoenc_openParams(media_codec_context_t * ctx,
 		len = (int32_t)read(fd, buf, sizeof(buf));
 		if (len > 0) {
 			errno = 0;
+			//coverity[cert_str32_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str32_01
 			debug_level = (int32_t)strtol(buf, &endptr, 10);
 			if (errno != 0) {
 				VLOG(ERR, "%s [ERROR] String is not an invalid integer.\n", FILE_TAG);
@@ -3404,10 +3405,10 @@ static Int32 mc_video_setup_videoenc_openParams(media_codec_context_t * ctx,
 			__FUNCTION__, __LINE__, g_vpu_debug_path);
 	}
 
-	snprintf(config->cfgFileName, MAX_FILE_PATH, DEFAULT_CFG_FILE_NAME);
+	(void)snprintf(config->cfgFileName, sizeof(config->cfgFileName), DEFAULT_CFG_FILE_NAME);
 	if (strlen(config->cfgFileName) != 0U) {
 		if (GetEncOpenParam(params, config, NULL) == 0) {
-			snprintf(config->cfgFileName, MAX_FILE_PATH, "");
+			(void)snprintf(config->cfgFileName, sizeof(config->cfgFileName), "");
 			if (GetEncOpenParamDefault(params, config) == 0) {
 				VLOG(ERR, "%s [ERROR] Fail to parse CFG file "
 					"(GetEncOpenParamDefault)\n", FILE_TAG);
@@ -4323,10 +4324,10 @@ static Int32 mc_video_setup_videoenc_openParams(media_codec_context_t * ctx,
 			params->lineBufIntEn = 0;
 		}
 	}
-	snprintf(config->cfgFileName, MAX_FILE_PATH, USER_CFG_FILE_NAME);
+	(void)snprintf(config->cfgFileName, sizeof(config->cfgFileName), USER_CFG_FILE_NAME);
 	if (strlen(config->cfgFileName) != 0U) {
 		if (GetEncOpenParam(params, config, NULL) == 0) {
-			snprintf(config->cfgFileName, MAX_FILE_PATH, "");
+			(void)snprintf(config->cfgFileName, sizeof(config->cfgFileName), "");
 		} else {
 			if (params->bitstreamFormat == STD_HEVC) {
 				params->encodeVuiRbsp = 1;
@@ -4531,6 +4532,7 @@ Int32 mc_video_setup_videoenc_params(media_codec_context_t * ctx,
 		}
 
 		if ((extended_sequential ==  (int32_t)FORMAT_P10_16BIT_LSB)
+			|| (extended_sequential == (int32_t)FORMAT_P10_16BIT_MSB)
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 			|| (enc_params->pix_fmt >= MC_PIXEL_FORMAT_NV12_Y10C8 &&
 		enc_params->pix_fmt <= MC_PIXEL_FORMAT_NV21_Y10C8_LSB)
@@ -4593,6 +4595,7 @@ static Int32 mc_video_setup_videoDec_openParams(media_codec_context_t * ctx,
 		len = (int32_t)read(fd, buf, sizeof(buf));
 		if (len > 0) {
 			errno = 0;
+			//coverity[cert_str32_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str32_01
 			debug_level = (int32_t)strtol(buf, &endptr, 10);
 			if (errno != 0) {
 				VLOG(ERR, "%s [ERROR] String is not an invalid integer.\n", FILE_TAG);

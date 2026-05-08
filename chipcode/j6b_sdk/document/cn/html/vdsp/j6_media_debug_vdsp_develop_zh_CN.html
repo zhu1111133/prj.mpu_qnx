@@ -47,7 +47,7 @@
   
   
     <title>1. 开发指南</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="2. 仿真环境和硬件性能" href="j6_media_debug_vdsp_sim_CN.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -383,6 +383,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -434,7 +448,7 @@
 <h2 id="cpu"><span class="section-number">1.1. </span>CPU侧开发<a class="headerlink" href="#cpu" title="Link to this heading">¶</a></h2>
 <section id="id2">
 <h3 id="id2"><span class="section-number">1.1.1. </span>镜像加载卸载<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
-<p>J6X VDSP Core0和VDSP Core1共用一个Firmware，默认名字为vdsp0。
+<p>J6X VDSP 所有core共用一个Firmware，默认名字为vdsp0。
 J6X系统在启动时默认不启动VDSP
 FW（Firmware），需要用户通过命令的形式手动加载和卸载FW，命令如下所示：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span>&lt;firmware路径&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/firmware_class/parameters/path
@@ -477,7 +491,7 @@ cat<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state<span class="w
 </pre></div>
 </div>
 <p id="vdsp-develop-heartbeat-usage">心跳监控</p>
-<p>默认处于关闭状态，可通过下列命令打开或关闭；心跳监控、发送周期为100ms，监控到连续7次心跳被丢失就会上报诊断并reset VDSP</p>
+<p>默认处于关闭状态，可通过下列命令打开或关闭；心跳监控、发送周期为100ms，监控到连续7次心跳丢失就会上报诊断并reset VDSP</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># 打开心跳监控</span>
 <span class="nb">echo</span><span class="w"> </span>Y<span class="w"> </span>&gt;<span class="w"> </span>/sys/module/hobot_remoteproc/parameters/heartbeat_enable
 <span class="c1"># 关闭心跳监控</span>
@@ -487,7 +501,7 @@ cat<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state<span class="w
 </section>
 <section id="vdsp">
 <span id="vdsp-func-so"></span><h3 id="vdsp"><span class="section-number">1.1.2. </span>通过函数接口形式操作vdsp<a class="headerlink" href="#vdsp" title="Link to this heading">¶</a></h3>
-<p>通过libvdsp.so动态链接库加载DSP程序，实现加载、启动、停止、复位、获取DSP状态等功能，具体可参考对外API文档 <a class="reference internal" href="../api/basic_api/api_basic_VDSP.html"><span class="doc">VDSP接口说明</span></a>。</p>
+<p>通过libvdsp.so动态链接库加载DSP程序，实现加载、启动、停止、复位、获取DSP状态等功能，具体可参考对外API文档 <a class="reference internal" href="../api/basic_api/api_basic_VDSP.html"><span class="doc">VDSP API</span></a>。</p>
 <p>用户可使用的API可参考下表：</p>
 <table>
 <thead>
@@ -514,12 +528,12 @@ cat<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state<span class="w
 <td><p>libvdsp.so</p></td>
 </tr>
 <tr class="row-odd"><td><p>hb_vdsp_start</p></td>
-<td><p>加载并启动vdsp</p></td>
+<td><p>加载并启动VDSP</p></td>
 <td><p>hb_vdsp_mgr.h</p></td>
 <td><p>libvdsp.so</p></td>
 </tr>
 <tr class="row-even"><td><p>hb_vdsp_stop</p></td>
-<td><p>停止vdsp</p></td>
+<td><p>停止VDSP</p></td>
 <td><p>hb_vdsp_mgr.h</p></td>
 <td><p>libvdsp.so</p></td>
 </tr>
@@ -529,7 +543,7 @@ cat<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state<span class="w
 <td><p>libvdsp.so</p></td>
 </tr>
 <tr class="row-even"><td><p>hb_vdsp_reset</p></td>
-<td><p>复位vdsp</p></td>
+<td><p>复位VDSP</p></td>
 <td><p>hb_vdsp_mgr.h</p></td>
 <td><p>libvdsp.so</p></td>
 </tr>
@@ -658,11 +672,11 @@ cat<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state<span class="w
 </thead>
 <tbody>
 <tr class="row-even"><td><p>hb_mem_heap_initialize</p></td>
-<td><p>初始化mem alloctor接口</p></td>
+<td><p>初始化mem allocator接口</p></td>
 <td><p>hb_mem_allocator.h</p></td>
 </tr>
 <tr class="row-odd"><td><p>hb_mem_heap_deinitialize</p></td>
-<td><p>解初始化mem alloctor接口</p></td>
+<td><p>解初始化mem allocator接口</p></td>
 <td><p>hb_mem_allocator.h</p></td>
 </tr>
 <tr class="row-even"><td><p>hb_mem_heap_alloc</p></td>
@@ -697,7 +711,7 @@ cat<span class="w"> </span>/sys/class/remoteproc/remoteproc1/state<span class="w
 </pre></div>
 </div>
 <p>Xtensa Xplorer是由cadence提供的VDSP集成开发环境，用户可使用该IDE实现代码开发、编译、调试、软件分析、性能分析等功能。
-Xtensa Xplorer支持Window和linux的开发环境，用户可根据需求选择。环境搭建步骤可参考 <a class="reference internal" href="../pc_tools/vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#xplorer-guide"><span class="std std-ref">Xplorer安装</span></a> ，对外API文档可参考 <a class="reference internal" href="../api/basic_api/api_basic_VDSP.html"><span class="doc">VDSP接口说明</span></a> 。</p>
+Xtensa Xplorer支持Window和linux的开发环境，用户可根据需求选择。环境搭建步骤可参考 <a class="reference internal" href="../pc_tools/vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#xplorer-guide"><span class="std std-ref">Xplorer工程导入指导</span></a> ，对外API文档可参考 <a class="reference internal" href="../api/basic_api/api_basic_VDSP.html"><span class="doc">VDSP API</span></a> 。</p>
 <p>同样支持在linux环境下开发，获取代码后编译步骤如下：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>（1）cd vdsp_fw
 （2）bash make.sh

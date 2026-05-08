@@ -465,6 +465,7 @@ dwceqos_transmit_locked(struct dwceqos_softc *sc)
 	uint32_t	mss;
 	struct dwceqos_hwdesc	hwdesc;
 	static uint64_t netmap_va_pa_offset = 0;
+	int		netmap_fast_path = 0;  // Flag: using netmap fast path (skip dmamap operations)
 
 	mtx_assert(&(sc)->tx_mtx, MA_OWNED);
 	if (((if_getdrvflags(sc->ifp) & IFF_DRV_RUNNING) == 0) ||
@@ -483,6 +484,7 @@ dwceqos_transmit_locked(struct dwceqos_softc *sc)
 		m0 = drbr_peek(sc->ifp, sc->br);
 		remap = 0;
 		tq_pkt_xbytes = 0;
+		netmap_fast_path = 0;  // Reset flag for each packet
 		if (m0 == NULL) {
 			break;
 		}
@@ -510,11 +512,14 @@ retry:
 								sc->txbuf_map[sc->txbuf_idx_head].map, m0, sc->seg, &nsegs, 0);
 				netmap_va_pa_offset = (uint64_t)m0->m_data - (uint64_t)sc->seg[0].ds_addr;
 			} else {
+				// Netmap fast path: use pre-calculated VA-PA offset
+				// Skip bus_dmamap_load to avoid stale slist issue
 				assert(m0->m_next == NULL);
 				nsegs = 1;
 				sc->seg[0].ds_addr = (uint64_t)m0->m_data - netmap_va_pa_offset;
 				sc->seg[0].ds_len = m0->m_len;
 				error = 0;
+				netmap_fast_path = 1;  // Mark as fast path
 			}
 		} else {
 			if (netmap_va_pa_offset != 0) {
@@ -559,8 +564,11 @@ retry:
 			drbr_putback(sc->ifp, sc->br, m0);
 			break;
 		}
-		bus_dmamap_sync(sc->txbuf_tag,
-		    sc->txbuf_map[sc->txbuf_idx_head].map, BUS_DMASYNC_PREWRITE);
+		// Skip bus_dmamap_sync in netmap fast path to avoid stale slist issue
+		if (!netmap_fast_path) {
+			bus_dmamap_sync(sc->txbuf_tag,
+			    sc->txbuf_map[sc->txbuf_idx_head].map, BUS_DMASYNC_PREWRITE);
+		}
 		sc->txbuf_map[sc->txbuf_idx_head].mbuf = m0;
 		BPF_MTAP(ifp, m0);
 		++enqueued;
@@ -615,7 +623,7 @@ retry:
 					}
 				}
 				hwdesc.des3 |= TDES3_FD;
-
+				//coverity[FORWARD_NULL:SUPPRESS], ## false alarm
 				/* check if this packet needs PTP processing */
 				if (PTP_TX_TIMESTAMP(m_temp)) {
 					is_ptp_packet = 1;
@@ -627,6 +635,7 @@ retry:
 				hwdesc.des2 = sc->seg[i].ds_len & TDES2_HL_B1L_MASK;
 				hwdesc.des3 = m0->m_pkthdr.len & TDES3_FL_TPL_MASK;
 			}
+			//coverity[FORWARD_NULL:SUPPRESS], ## false alarm
 			tq_pkt_xbytes += m_temp->m_len;
 
 			/* Last Descriptor of the packet */
@@ -1059,8 +1068,12 @@ dwceqos_rxprocess_one(struct dwceqos_softc *sc, struct dwceqos_hwdesc *desc,
 	 */
 	context_idx = next_rxidx(sc->rx_idx);
 	rdesc_next = &sc->rxdesc_ring[context_idx];
-	if (dwceqos_ptp_rx_timestamp(rdesc_next)) {
-		dwceqos_ptp_rx(sc, rdesc_next, m);
+	for (int try = 0; try < 10; try++) {
+		bus_dmamap_sync(sc->rxdesc_tag, sc->rxdesc_map, BUS_DMASYNC_POSTREAD);
+		if (dwceqos_ptp_rx_timestamp(rdesc_next)) {
+			dwceqos_ptp_rx(sc, rdesc_next, m);
+			break;
+		}
 	}
 
 	m->m_nextpkt = NULL;
@@ -2294,7 +2307,7 @@ dwceqos_set_pinctrl(device_t dev)
 	}
 	OF_getencprop(node, "index", &index, sizeof(int));
 	device_printf(dev, "Eth index %d\n", index);
-	dwceqos_gpio_rest_by_index(index);
+	// dwceqos_gpio_rest_by_index(index);
 	dwceqos_set_pinctrl_by_index(index);
 }
 
@@ -2326,7 +2339,7 @@ dwceqos_attach(device_t dev)
 
 	DWCEQOS_SET_DEVICE_TYPE(dev);
 
-	sc->mii_clk = GMAC_MII_CLK_250_300M_DIV124;
+	sc->mii_clk = GMAC_MII_CLK_500_800M_DIV324;
 
 	sc->is_attached = false;
 
@@ -2353,65 +2366,6 @@ dwceqos_attach(device_t dev)
 		goto fail;
 	}
 	sc->vco = DWCEQOS_GET_CLK_FREQ(dev, DWCEQOS_MAC_CLK);
-
-	// if (dwceqos_reset(dev) != 0) {
-	// 	device_printf(dev, "Can't reset the dwceqos MAC\n");
-	// 	dump_mac_regs(dev);
-	// 	error = ENXIO;
-	// 	goto fail;
-	// }
-
-	// /* CRC */
-	// WRITE4(sc, MAC_CFG, ACS | CST);
-
-	// /* Clear interrupts, make sure there is no interrupt */
-	// WRITE4(sc, DMA_CHi_INTR_EN(0), 0);
-	// WRITE4(sc, MAC_INTR_ENABLE, 0);
-
-	// sc->br = buf_ring_alloc(4096, M_DEVBUF, M_NOWAIT, &sc->tx_mtx);
-	// if (sc->br == NULL) {
-	// 	device_printf(dev, "buf_ring_alloc failed");
-	// 	error = ENOMEM;
-	// 	goto fail;
-	// }
-
-	// TASK_INIT(&sc->tx, 0, dwceqos_tq_tx, sc);
-	// sc->tq = taskqueue_create(td_name, M_NOWAIT, taskqueue_thread_enqueue,
-	// 	&sc->tq);
-	// if (sc->tq == NULL) {
-	// 	device_printf(dev, "taskqueue_create failed");
-	// 	error = ENOMEM;
-	// 	goto fail;
-	// }
-	// taskqueue_start_threads(&sc->tq, 1, PI_NET, td_name);
-
-	// TASK_INIT(&sc->rx, 0, dwceqos_rq_rx, sc);
-	// sc->rq = taskqueue_create(td_name_rx, M_NOWAIT, taskqueue_thread_enqueue,
-	// 	&sc->rq);
-	// if (sc->rq == NULL) {
-	// 	device_printf(dev, "taskqueue_create failed");
-	// 	error = ENOMEM;
-	// 	goto fail;
-	// }
-	// taskqueue_start_threads(&sc->rq, 1, PI_NET, td_name_rx);
-
-	// if (setup_dma(sc)) {
-	// 	error = ENXIO;
-	// 	goto fail;
-	// }
-
-	// /* counters setup */
-	// WRITE4(sc, MMC_CONTROL, CNTRST | RSTONRD);
-	// WRITE4(sc, MMC_RX_INTR_MASK, RXGOCTIM | RXBCGPIM | RXMCGPIM);
-
-	// callout_init_mtx(&sc->dwceqos_callout, &sc->mtx, 0);
-
-	// /* Setup interrupt handler. */
-	// error = DWCEQOS_SETUP_INTR(sc->dev);
-	// if (error != 0) {
-	// 	device_printf(dev, "could not setup interrupt handler.\n");
-	// 	goto fail;
-	// }
 
 	/* Set up the ethernet interface. */
 	ifp = if_alloc(IFT_ETHER);

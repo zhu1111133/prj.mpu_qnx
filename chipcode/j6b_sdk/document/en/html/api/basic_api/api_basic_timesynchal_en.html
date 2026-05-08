@@ -47,7 +47,7 @@
   
   
     <title>1.9. TimesyncHal API</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.10. IPC API" href="api_basic_ipcf/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -417,7 +417,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -452,14 +452,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -550,7 +557,7 @@ In certain scenarios, standard gPTP cannot be used for time synchronization-for 
 </ul>
 <p>Note: Due to the presence of multiple PPS signals, to prevent confusion, the PPS signal for the current time synchronization
 software is uniformly sourced from the MCU-side PHC or RTC. Therefore, the function to configure the Acore network card to output PPS
-in Timesynchal is temporarily disabled. Users may refer to the PPS documentation section to configure network card PPS output for functions
+in Timesynchal is temporarily disabled. Users may refer to <a class="reference internal" href="../../j6_sysdev/timesync/j6_pps_en.html"><span class="doc">PPS Description</span></a> to configure network card PPS output for functions
 such as exposure synchronization.</p>
 </section>
 <section id="timesynchal-userspace-api-introduction">
@@ -669,8 +676,7 @@ such as exposure synchronization.</p>
 <p>[Feature Description]</p>
 <p>Fine-tunes the current time of the clock.</p>
 <p>[Sample Code]</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">freq</span><span class="p">;</span>
-<span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
 <span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
 <span class="n">timesyncOpenClock</span><span class="p">(</span><span class="n">phc_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">);</span>
 <span class="n">timesyncAdjClockTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">,</span><span class="w"> </span><span class="n">offset</span><span class="p">);</span>
@@ -937,7 +943,6 @@ such as exposure synchronization.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">timesynClockType</span><span class="w"> </span><span class="p">{</span>
 <span class="w"> </span><span class="n">CLOCK_SYS</span><span class="p">,</span>
 <span class="w"> </span><span class="n">CLOCK_PHC</span><span class="p">,</span>
-<span class="w"> </span><span class="n">CLOCK_PCIE</span><span class="p">,</span>
 <span class="w"> </span><span class="n">CLOCK_EXRTC_32000</span><span class="p">,</span>
 <span class="w"> </span><span class="n">CLOCK_EXRTC_32768</span><span class="p">,</span>
 <span class="w"> </span><span class="n">CLOCK_TYPE_RESERVED</span>
@@ -948,8 +953,6 @@ such as exposure synchronization.</p>
 <span class="w">   </span><span class="n">CLOCK_SYS_ID</span><span class="p">,</span>
 <span class="w">   </span><span class="n">CLOCK_PHC0_ID</span><span class="p">,</span>
 <span class="w">   </span><span class="n">CLOCK_PHC1_ID</span><span class="p">,</span>
-<span class="w">   </span><span class="n">CLOCK_PCIE0_ID</span><span class="p">,</span>
-<span class="w">   </span><span class="n">CLOCK_PCIE1_ID</span><span class="p">,</span>
 <span class="w">   </span><span class="n">CLOCK_EXRTC_32000_ID</span><span class="p">,</span>
 <span class="w">   </span><span class="n">CLOCK_EXRTC_32768_ID</span><span class="p">,</span>
 <span class="w">   </span><span class="n">CLOCK_ID_RESERVED</span>
@@ -978,8 +981,8 @@ such as exposure synchronization.</p>
 <span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">get_clock_freq</span><span class="p">;</span>
 <span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">get_max_clock_freq</span><span class="p">;</span>
 <span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">set_clock_snapshot_source</span><span class="p">;</span>
-<span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">hb_get_snapshot_time</span><span class="p">;</span>
-<span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">timesyncClockGeneratePPS</span><span class="p">;</span>
+<span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">get_snapshort_time</span><span class="p">;</span>
+<span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="n">generate_pps</span><span class="p">;</span>
 <span class="p">}</span><span class="w"> </span><span class="n">timesynCapability</span><span class="p">;</span>
 
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_timesyncPPS</span><span class="w"> </span><span class="p">{</span>
@@ -999,6 +1002,7 @@ such as exposure synchronization.</p>
 <span class="cp">#define HB_TSYNC_ERR_UNSUPPORT_TYPE  -6     </span><span class="cm">/* invalid clock type or clock type is not support this attribute */</span>
 <span class="cp">#define HB_TSYNC_ERR_FETCH_PPS       -7     </span><span class="cm">/* fetch pps failed */</span>
 <span class="cp">#define HB_TSYNC_ERR_ENABLE          -8     </span><span class="cm">/* enable failed */</span>
+<span class="cp">#define HB_TSYNC_ERR_PTR_NULL        -9     </span><span class="cm">/* input parameter error */</span>
 </pre></div>
 </div>
 </section>
@@ -1055,7 +1059,7 @@ such as exposure synchronization.</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

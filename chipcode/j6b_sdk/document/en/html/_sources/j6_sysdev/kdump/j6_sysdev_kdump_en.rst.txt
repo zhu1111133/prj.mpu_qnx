@@ -1,45 +1,26 @@
 Kdump Introduction
 ====================
 
-This section mainly introduces how Kdump generates and parses dump information. When a QNX system undergoes a shutdown, we can analyze the shutdown log together with the BlackBerry documentation (see: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.technotes/topic/proc_dump.html
-).However, the shutdown logs alone are often insufficient to clearly identify the root cause. Therefore, we need to integrate BlackBerry’s kdumper-mem functionality and, together with symbol files, obtain additional information such as call stacks.
+This section mainly introduces how Kdump generates and parses dump information. When a QNX system undergoes a shutdown, we can analyze the shutdown log together with the BlackBerry documentation (see: `kdump info <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.technotes/topic/proc_dump.html>`_).
+However, the shutdown logs alone are often insufficient to clearly identify the root cause. Therefore, we need to integrate BlackBerry’s kdumper-mem functionality and, together with symbol files, obtain additional information such as call stacks.
 
 Preparation
 ===============
 
-1. Obtain BlackBerry’s kdumper-mem binary and place it in build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys/kdumper-mem(it must be placed in this exact path).
+1. Obtain BlackBerry’s ``kdumper-mem`` binary and place it in ``build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys/kdumper-mem`` (it must be placed in this exact path).
 
-2. Obtain BlackBerry’s mem-dumper and place it in either the system partition or the boot partition. You can refer to Horizon’s example, which places it in:
-build_tools/Compiler/self/mem-dumper.
+2. Uncomment the kdumper and kdumper-mem line of dump kernel panic region in hobot_j6b.build.
 
-3. Uncomment the line "kdumper-mem -b0x480000000 -l384 -v -c" in hobot_j6b.build, and change the address to 0xC0000000.
+3. Uncomment the ``hobot_qnx_kdump`` service in ``init_qnx.rc``.
 
-4. In init_qnx.rc, enable the hobot_qnx_kdump service and add depend service hobot_qnx_kdump to the hb_mem_mgr service.
+4. Reserve 32MB starting at 0xB0000000 as kdump_region in ``qnxdts/hobot-j6b-soc.dtsi`` and change the status from disabled to okay.
 
-.. code:: text
-
-        service hb_mem_mgr /system/sbin/hb_mem_mgr
-            depend service hobot_qnx_kdump
-            waitfor /dev/hbmem
-            type hb_mem_mgr_t
-            id 1001 1001
-
-        service hobot_qnx_kdump /system/bin/hobot-qnx-kdump
-            depend service reboot_ipc
-            waitfor /tmp/hb_kdumpflag
-            oneshot
-
-5. Change the base addresses in hobot-qnx-kdump that are based on 0x480000000 to addresses based on 0xC0000000. Specifically, this includes kdump_addr, kdump_size_addr, and kdump_size_check_addr.
-
-6. Verify DDR information: the current Horizon J6B only supports Samsung ddr chips. When inline ECC is disabled, kdump will trigger a panic. In the current version, inline ECC is enabled by default, so you need to disable it via the A-core serial console by running:
-hrut_ddr_ecc s off. If it is a secure board, you must first run:"echo 0 > /sys/class/vspiflash/secure"  and then execute "hrut_ddr_ecc s off".
-
-7. Note: If you don’t want to use ION memory as the dump memory, you can modify the -b parameter address of kdumper-mem in hobot_j6b.build, as well as the ion_reg address in hobot-qnx-kdump. However, ensure that this memory region is not cleared before the hobot_qnx_kdump service is executed.
+5. Note: kdump is disabled by default because it requires 32MB of reserved DDR memory. Please enable it manually when debugging is required.
 
 Working Principle
 ===================
 
-After completing the above preparations, when a QNX panic is triggered, kdumper-mem writes the dump information to the designated memory region. After the system restarts, the hobot_qnx_kdump service detects that the previous reboot was caused by a kpanic, retrieves and parses the dump data from memory, and saves the resulting dump file to the /log/kdump directory.
+After completing the above preparations, when a QNX panic is triggered, ``kdumper-mem`` writes the dump information to the designated memory region. After the system restarts, the hobot_qnx_kdump service detects that the previous reboot was caused by a kpanic, retrieves and parses the dump data from memory, and saves the resulting dump file to the /log/kdump directory.
 
 Dump Analysis
 ===============
@@ -51,9 +32,8 @@ First, decode the uuencoded Kdump file to obtain kdump.elf
     uudecode kdump.uuencoded
     gunzip  kdump.elf.gz
 
-ChatGPT 说：
 
-Use the kernel symbol table procnto-smp-instr.sym for GDB debugging (adjust the tool path according to your project directory).
+Use the kernel symbol table ``procnto-smp-instr.sym`` for GDB debugging (adjust the tool path according to your project directory).
 
 .. code:: text
 

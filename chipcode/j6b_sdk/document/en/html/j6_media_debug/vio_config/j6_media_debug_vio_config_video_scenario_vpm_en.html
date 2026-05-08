@@ -47,7 +47,7 @@
   
   
     <title>8.3. VPM Configuration</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="8.4. IDU Configuration" href="j6_media_debug_vio_config_video_scenario_idu_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -273,7 +273,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_media_debug_vio_config_video_scenario_overview_en.html" class="md-nav__link">8.1. Video Channel</a>
+      <a href="j6_media_debug_vio_config_video_scenario_overview_en.html" class="md-nav__link">8.1. Video Channel Overview</a>
       
     
     </li>
@@ -306,7 +306,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#vpm-channel-configuration" class="md-nav__link">8.3.2. VPM Channel Configuration</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#vps-channel-configuration" class="md-nav__link">8.3.2. VPS Channel Configuration</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#key-parameters" class="md-nav__link">8.3.2.1. Key Parameters</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -347,7 +347,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#vpm-channel-configuration" class="md-nav__link">8.3.2. VPM Channel Configuration</a>
+      <a href="#vps-channel-configuration" class="md-nav__link">8.3.2. VPS Channel Configuration</a>
       
     
     </li>
@@ -388,7 +388,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -423,14 +423,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -458,7 +465,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#vpm-channel-configuration" class="md-nav__link">8.3.2. VPM Channel Configuration</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#vps-channel-configuration" class="md-nav__link">8.3.2. VPS Channel Configuration</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#key-parameters" class="md-nav__link">8.3.2.1. Key Parameters</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -560,9 +567,6 @@
 <span class="w">      </span><span class="nt">"isp_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="s2">"..."</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"ynr_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">         </span><span class="s2">"..."</span>
-<span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"pym_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="s2">"..."</span>
 <span class="w">      </span><span class="p">},</span>
@@ -573,19 +577,12 @@
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The modules within the channel are represented as nodes, including vin, isp, ynr, pym, gdc, etc.</p>
+<p>The modules within the channel are represented as nodes, including vin, isp, pym, gdc, etc.</p>
 <p>If binding is needed between nodes, it must be described in the bind configuration. The bind function indicates a strong connection between modules. If modules are connected offline, their buffers are not visible at the user layer.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Camsys supports up to 64 software pipeline IDs. According to the scene and module characteristics, they can usually be divided and used. The suggestions are as follows:</p>
-<p>Pipeline [0-23] is used for the path configuration with VIN and ISP modules. When the path has VIN and ISP, only the pipeline IDs within this range can be used.</p>
-<p>It is recommended to use pipeline [24-55] when in feedback scenarios for GDC and PYM modules.</p>
-<p>Pipeline [56-63] is only for automatic allocation by stitch and idu. Users are not aware of it. It is recommended to keep it.</p>
-</div>
 </section>
 </section>
-<section id="vpm-channel-configuration">
-<span id="id1"></span><h2 id="vpm-channel-configuration"><span class="section-number">8.3.2. </span>VPM Channel Configuration<a class="headerlink" href="#vpm-channel-configuration" title="Link to this heading">¶</a></h2>
+<section id="vps-channel-configuration">
+<span id="id1"></span><h2 id="vps-channel-configuration"><span class="section-number">8.3.2. </span>VPS Channel Configuration<a class="headerlink" href="#vps-channel-configuration" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Main VPM configuration, e.g., vpm_config.json</p>
 <ul>
@@ -596,7 +593,7 @@
 <li><p>Pipeline configuration: This configuration specifies a particular data pipeline#. It includes settings for ISP, PYM, YNR, and GDC modules. For multi-channel data configurations, use multiple pipeline# configurations with different pipe IDs.</p></li>
 </ul>
 <p>The following provides an example configuration:</p>
-<p>The channel is cim-&gt;online-&gt;isp-&gt;online-&gt;ynr-&gt;online-&gt;pym:</p>
+<p>The channel is cim-&gt;online-&gt;isp-&gt;online-&gt;pym:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"pipeline0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"bind"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">                           </span><span class="c1">// Define data binding relationships between modules in the pipeline.</span>
@@ -610,18 +607,12 @@
 <span class="w">            </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">        </span><span class="c1">// Input channel of the target node to be bound, currently all are 0.</span>
 <span class="w">         </span><span class="p">},</span>
 <span class="w">         </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isp_node0"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ynr_node0"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
-<span class="w">         </span><span class="p">},</span>
-<span class="w">         </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ynr_node0"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pym_node0"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">             </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isp_node0"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pym_node0"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
 <span class="w">         </span><span class="p">}</span>
-<span class="w">      </span><span class="p">],</span><span class="w">                                  </span><span class="c1">// pipeline0 runs with vflow data stream: cim-&gt;online-&gt;isp-&gt;online-&gt;ynr-&gt;online-&gt;pym.</span>
+<span class="w">      </span><span class="p">],</span><span class="w">                                  </span><span class="c1">// pipeline0 runs with vflow data stream: cim-&gt;online-&gt;isp-&gt;online-&gt;pym.</span>
 <span class="w">      </span><span class="nt">"vin_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1">// CIM module configuration.</span>
 <span class="w">         </span><span class="nt">"cim"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                    </span><span class="c1">// Input configuration, two types: MIPI and DDR feedback.</span>
@@ -630,8 +621,8 @@
 <span class="w">                  </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">           </span><span class="c1">// Image width.</span>
 <span class="w">                  </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">          </span><span class="c1">// Image height.</span>
 <span class="w">                  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">44</span><span class="p">,</span><span class="w">           </span><span class="c1">// Image input format, 44: RAW, 30: YUV.</span>
-<span class="w">                  </span><span class="nt">"vc_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// CIM virtual channel, IPI index (0 ~ 3).</span>
-<span class="w">                  </span><span class="nt">"rx_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">          </span><span class="c1">// CIM hardware ID, CPE0 is 0, CPE1 is 1, CPELite is 4.</span>
+<span class="w">                  </span><span class="nt">"vc_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// CIM virtual channel, CIM0 IPI index (0 ~ 1), CIM4 IPI index (0 ~ 3).</span>
+<span class="w">                  </span><span class="nt">"rx_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// CIM hardware ID, CPE0 is 0, CPELite is 4.</span>
 <span class="w">                  </span><span class="nt">"y_uv_swap"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// Y, UV swap format.</span>
 <span class="w">                  </span><span class="nt">"function"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                     </span><span class="nt">"enable_frame_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="c1">// Enable frame ID control count, 1: Enable, 0: Disable. The frame ID is enabled by default.</span>
@@ -655,7 +646,7 @@
 <span class="w">            </span><span class="nt">"output"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// Output configuration, can output to DDR, ISP, PYM.</span>
 <span class="w">               </span><span class="nt">"cim_isp"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">               </span><span class="c1">// DDR main channel configuration.</span>
 <span class="w">                  </span><span class="nt">"cim_isp_flyby"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">     </span><span class="c1">// Direct connection to ISP, 1: CIM online to ISP, 0: DDR to ISP.</span>
-<span class="w">                  </span><span class="nt">"ddr_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// DDR to ISP, 1: DDR to ISP.</span>
+<span class="w">                  </span><span class="nt">"ddr_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// DDR to ISP, 1: DDR to ISP; J6B CIM0 IPI0 (other IPIs work) main channel cannot write to DDR, ROI channel can be used to write to DDR</span>
 <span class="w">                  </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">           </span><span class="c1">// Number of output buffers.</span>
 <span class="w">                  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">44</span><span class="p">,</span><span class="w">           </span><span class="c1">// Image output format, e.g., 44: RAW12, 30: YUV-8b.</span>
 <span class="w">                  </span><span class="nt">"wstride"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">         </span><span class="c1">// Output image stride (set to 0 for automatic 16-alignment, configure 32-alignment if bound to ISP).</span>
@@ -677,7 +668,7 @@
 <span class="w">               </span><span class="p">},</span>
 <span class="w">               </span><span class="nt">"roi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1">// ROI channel configuration, if needed.</span>
 <span class="w">                  </span><span class="nt">"roi_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// Enable ROI data, 0: Disable, 1: Enable.</span>
-<span class="w">                  </span><span class="nt">"roi_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">               </span><span class="c1">// Starting x coordinate of ROI output crop.</span>
+<span class="w">                  </span><span class="nt">"roi_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">               </span><span class="c1">// Starting x coordinate of ROI output crop. (4-byte aligned）</span>
 <span class="w">                  </span><span class="nt">"roi_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">               </span><span class="c1">// Starting y coordinate of ROI output crop.</span>
 <span class="w">                  </span><span class="nt">"roi_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">          </span><span class="c1">// ROI output width.</span>
 <span class="w">                  </span><span class="nt">"roi_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">         </span><span class="c1">// ROI output height.</span>
@@ -702,10 +693,12 @@
 <span class="w">                  </span><span class="nt">"pack_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">            </span><span class="c1">// Enable pack, defaults to pack if not configured.</span>
 <span class="w">               </span><span class="p">}</span>
 <span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="nt">"vcon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/app/testcase/S09_VPS/testsuite/cfg/j6x_cfg/1v_cpe0_tp_cim0_ddr_roi_4k/vcon.json"</span><span class="p">,</span><span class="w">  </span><span class="c1">// When the file name length is less than 256 characters, a relative path may be used, and it will be resolved relative to the directory of the main JSON file.</span>
+<span class="w">            </span><span class="nt">"lpwm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/app/testcase/S09_VPS/testsuite/cfg/j6x_cfg/1v_cpe0_tp_cim0_ddr_roi_4k/lpwm.json"</span><span class="w">   </span><span class="c1">// When the file name length is less than 256 characters, a relative path may be used, and it will be resolved relative to the directory of the main JSON file.</span>
 <span class="w">         </span><span class="p">}</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"isp_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">         </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                      </span><span class="c1">// ISP hardware module ID: Matrix 6E/M (0 ~ 1).</span>
+<span class="w">         </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                      </span><span class="c1">// ISP hardware module ID：J6B (0)</span>
 <span class="w">         </span><span class="nt">"slot_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// ISP hardware channel ID, range:</span>
 <span class="w">                                                </span><span class="c1">// When `sched_mode` is set to 1: CIM online ISP (0 ~ 3) corresponds one-to-one with CIM `vc_index`. CIM DDR ISP (4 ~ 11).</span>
 <span class="w">                                                </span><span class="c1">// When `sched_mode` is set to 2: `slot_id` is fixed at 0, CIM `vc_index` can be set from 0 ~ 3 based on actual sensor connection.</span>
@@ -713,8 +706,8 @@
 <span class="w">                                                </span><span class="c1">// 1: Manual mode (multi-channel input requires ISP manual mode).</span>
 <span class="w">                                                </span><span class="c1">// 2: Passthrough mode (only single-channel CIM input is supported).</span>
 <span class="w">         </span><span class="nt">"hdr_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                   </span><span class="c1">// Enable HDR mode: 0 - linear, 1 - native (PWL).</span>
-<span class="w">         </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">                    </span><span class="c1">// ISP input width, with a maximum of 4096 (Matrix 6E/M).</span>
-<span class="w">         </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">                   </span><span class="c1">// ISP input height, with a maximum of 2160 (Matrix 6E/M).</span>
+<span class="w">         </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">                    </span><span class="c1">// ISP input width.</span>
+<span class="w">         </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">                   </span><span class="c1">// ISP input height.</span>
 <span class="w">         </span><span class="nt">"frame_rate"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">                </span><span class="c1">// Expected sensor frame rate, used for ISP proc information debugging.</span>
 <span class="w">         </span><span class="nt">"input_crop_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// Enable ISP input crop.</span>
 <span class="w">         </span><span class="nt">"input_crop_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// Starting x coordinate of ISP input crop.</span>
@@ -727,8 +720,8 @@
 <span class="w">         </span><span class="nt">"output_crop_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// Width of ISP output crop.</span>
 <span class="w">         </span><span class="nt">"output_crop_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// Height of ISP output crop.</span>
 <span class="w">         </span><span class="nt">"in_buf_noclean"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">              </span><span class="c1">// Default value is 1. 0: The input buffer will perform a flush cache operation. 1: The input buffer will not perform a flush cache operation.</span>
-<span class="w">         </span><span class="nt">"out_buf_noinvalid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">           </span><span class="c1">// Default value is 0. 0: The output buffer will perform an invalid cache operation. 1: The output buffer will not perform an invalid cache operation.</span>
-<span class="w">         </span><span class="nt">"out_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">           </span><span class="c1">// Default value is 1. 0: Output buffer does not enable non-cache memory allocation, actual type is cache. 1: Output buffer enables non-cache memory allocation, actual type is non-cache.</span>
+<span class="w">         </span><span class="nt">"out_buf_noinvalid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">           </span><span class="c1">// Default value is 1. 0: The output buffer will perform an invalid cache operation. 1: The output buffer will not perform an invalid cache operation.</span>
+<span class="w">         </span><span class="nt">"out_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">           </span><span class="c1">// Default value is 0. 0: Output buffer does not enable non-cache memory allocation, actual type is cache. 1: Output buffer enables non-cache memory allocation, actual type is non-cache.</span>
 <span class="w">         </span><span class="nt">"in_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">            </span><span class="c1">// Default value is 0; 0: Input buffer (generally feedback buffer) does not enable non-cache memory allocation, actual type is cache. 1: Input buffer enables non-cache memory allocation, actual type is non-cache.</span>
 <span class="w">         </span><span class="nt">"isp_stream_output"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">          </span><span class="c1">// Enable ISP online output to PYM (in J5 it's called isp_stream_output_format):</span>
 <span class="w">                                                </span><span class="c1">// 0: Disable, not online to PYM.</span>
@@ -741,7 +734,11 @@
 <span class="w">         </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// Number of ISP DMA output buffers.</span>
 <span class="w">                                             </span><span class="c1">// Configured when isp_dma_output_format is not 0. Generally, 6 buffers are recommended.</span>
 <span class="w">         </span><span class="nt">"fb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// Hidden attribute, default value is 3, number of ISP input buffers for feedback scenarios.This is only valid when slot_id&gt;=4.</span>
-<span class="w">         </span><span class="nt">"isp_sw_ctrl"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">                </span><span class="c1">// Hidden attribute, default value is 3, bit0-ae_stat_buf_en, bit1-awb_stat_buf_en, bit2-ae5bin_stat_buf_en, bit3-ctx_buf_en.</span>
+<span class="w">         </span><span class="nt">"isp_sw_ctrl"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">                </span><span class="c1">// Hidden attribute, default value is 7, bit0-ae_stat_buf_en, bit1-awb_stat_buf_en, bit2-ae5bin_stat_buf_en, bit3-ctx_buf_en.</span>
+<span class="w">         </span><span class="nt">"ae_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                 </span><span class="c1">// Hidden attribufe，default value is 4，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.</span>
+<span class="w">         </span><span class="nt">"awb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                </span><span class="c1">// Hidden attribufe，default value is 4，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.</span>
+<span class="w">         </span><span class="nt">"ae5bin_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">             </span><span class="c1">// Hidden attribufe，default value is 4，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.</span>
+<span class="w">         </span><span class="nt">"ctx_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">               </span><span class="c1">// Hidden attribufe，default value is 12，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.</span>
 <span class="w">         </span><span class="nt">"output_raw_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// Hidden attribute, default value is 0. Configure to choose the position of RAW output based on the output format. Different positions correspond to different bit widths.</span>
 <span class="w">         </span><span class="nt">"work_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// ISP working mode, hidden attribute, 0 by default:</span>
 <span class="w">                                                </span><span class="c1">// 0: Normal mode, used in sensor scenarios, ISP feedback scenarios, and dummy sensor scenarios.</span>
@@ -757,45 +754,41 @@
 <span class="w">                                             </span><span class="c1">// When isp_combine_mode=1, "isp_bind_hw_id" and "isp_bind_slot_id" means the hw_id and slot_id of the slave device.</span>
 <span class="w">                                             </span><span class="c1">// When isp_combine_mode=2, "isp_bind_hw_id" and "isp_bind_slot_id" means hw_id and slot_id of the master device.</span>
 <span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"ynr_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">         </span><span class="nt">"config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                   </span><span class="c1">// YNR hardware module ID: Matrix 6E/M (1).</span>
-<span class="w">            </span><span class="nt">"link_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">               </span><span class="c1">// Link mode: 1 - ISP manual, 2 - Single-channel online, 3 - Offline mode.</span>
-<span class="w">            </span><span class="nt">"slot_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// Must match the ISP slot id.</span>
-<span class="w">            </span><span class="nt">"ch_img_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">          </span><span class="c1">// Image width: Matrix 6E/M-[8-2048].</span>
-<span class="w">            </span><span class="nt">"ch_img_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">         </span><span class="c1">// Image height: Matrix 6E/M-[8-2048].</span>
-<span class="w">             </span><span class="nt">"nr2d_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="c1">// Enable 2D noise reduction.</span>
-<span class="w">             </span><span class="nt">"nr3d_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="c1">// Enable 3D noise reduction.</span>
-<span class="w">         </span><span class="p">}</span>
-<span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"pym_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="nt">"common"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                   </span><span class="c1">// PYM hardware module ID: Matrix 6E/M (0, 1, 4).</span>
+<span class="w">            </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// PYM hardware module ID：J6B (0, 4).</span>
 <span class="w">            </span><span class="nt">"pym_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">                </span><span class="c1">// PYM working mode,</span>
 <span class="w">                                                </span><span class="c1">// 1: Manual mode, online link, the previous module is software-triggered.</span>
 <span class="w">                                                </span><span class="c1">// 2: Single-channel online (hardware direct connection from previous module to PYM) mode.</span>
 <span class="w">                                                </span><span class="c1">// 3: Offline mode (Input: YUV420SP, Output: YUV420SP).</span>
-<span class="w">            </span><span class="nt">"slot_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// PYM hardware channel ID [0-7]. If in TDMF mode, must match ISP slot ID. otherwise, it can be left unconfigured.</span>
+<span class="w">            </span><span class="nt">"slot_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">//PYM hardware channel ID [0–7]. In TDMF mode, it must be consistent with the ISP slot ID. For other modes, this field is optional; however, TDMF mode is currently not supported.</span>
 <span class="w">            </span><span class="nt">"output_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">          </span><span class="c1">// Number of output buffers. In PYM offline mode, the number of feedback buffers is allocated according to this number by default.</span>
 <span class="w">            </span><span class="nt">"in_buf_noclean"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// Default value is 1. 0: The input buffer will perform a flush cache operation. 1: The input buffer will not perform a flush cache operation.</span>
-<span class="w">            </span><span class="nt">"out_buf_noinvalid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">       </span><span class="c1">// Default value is 0. 0: The output buffer will perform an invalid cache operation. 1: The output buffer will not perform an invalid cache operation.</span>
-<span class="w">            </span><span class="nt">"out_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">       </span><span class="c1">// Default value is 1. 0: Output buffer does not enable non-cache memory allocation, actual type is cache. 1: Output buffer enables non-cache memory allocation, actual type is non-cache.</span>
+<span class="w">            </span><span class="nt">"out_buf_noinvalid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">       </span><span class="c1">// Default value is 1. 0: The output buffer will perform an invalid cache operation. 1: The output buffer will not perform an invalid cache operation.</span>
+<span class="w">            </span><span class="nt">"out_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">       </span><span class="c1">// Default value is 0. 0: Output buffer does not enable non-cache memory allocation, actual type is cache. 1: Output buffer enables non-cache memory allocation, actual type is non-cache.</span>
 <span class="w">            </span><span class="nt">"in_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// Default value is 0; 0: Input buffer (generally feedback buffer) does not enable non-cache memory allocation, actual type is cache. 1: Input buffer enables non-cache memory allocation, actual type is non-cache.</span>
 <span class="w">            </span><span class="nt">"pingpong_ring"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// Default value is 0. 0: The underlying buffer will not be reserved and it will pause output after use. 1: The underlying buffer will reserve 2 buffers for rotation.</span>
 <span class="w">            </span><span class="nt">"layer_num_trans_next"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">     </span><span class="c1">// The layer index transmitted to the subsequent module. For example, 0 represents the 0th layer of DS, and 1 represents the 1st layer of DS.</span>
 <span class="w">            </span><span class="nt">"timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="w">               </span><span class="c1">// The timeout for retrieving PYM data, in milliseconds. If not configured, the default is 4000ms.</span>
 <span class="w">         </span><span class="p">},</span>
 <span class="w">         </span><span class="nt">"chn"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"src_in_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">         </span><span class="c1">// Input width (Max 4096, Min 32), must be an even number, and this requirement applies to the following dimensions as well.</span>
-<span class="w">            </span><span class="nt">"src_in_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span><span class="w">        </span><span class="c1">// Height of original image input (Max 4096, Min 32).</span>
+<span class="w">            </span><span class="nt">"src_in_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">         </span><span class="c1">// Input width ( Min 32), must be an even number, and this requirement applies to the following dimensions as well.</span>
+<span class="w">            </span><span class="nt">"src_in_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span><span class="w">        </span><span class="c1">// Height of original image input (Min 32).</span>
+<span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// PYM layer format, default is 0</span>
+<span class="w">                                          </span><span class="c1">// 0: yuv_8bit</span>
+<span class="w">                                          </span><span class="c1">// 1: yuv_10bit</span>
+<span class="w">                                          </span><span class="c1">// 2: yuv_12bit</span>
+<span class="w">                                          </span><span class="c1">// When set to 1 or 2, ensure that the y_stride of both input and output is at least twice the width.</span>
 <span class="w">            </span><span class="nt">"src_in_stride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">      </span><span class="c1">// Input stride, must be 16-bit aligned.</span>
 <span class="w">            </span><span class="nt">"src_in_stride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">     </span><span class="c1">// Input stride, must be 16-bit aligned.</span>
 <span class="w">            </span><span class="nt">"bl_max_layer_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">         </span><span class="c1">// When selecting BL layers in DS, this value must be greater than the selected layer number.</span>
+<span class="w">                                          </span><span class="c1">// pym0: 4 bl layers，5 ds layers</span>
+<span class="w">                                          </span><span class="c1">// pym4：3 bl layers, 3 ds layers</span>
 <span class="w">            </span><span class="nt">"ds_roi_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span><span class="w">              </span><span class="c1">// Enable DS layer output, a total of 6 layers. Enabled by bit position.</span>
 <span class="w">            </span><span class="nt">"ds_roi_uv_bypass"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// Enable DS layer UV plane output bypass, and enabled by bit position.</span>
 <span class="w">            </span><span class="nt">"ds_roi"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">               </span><span class="p">{</span>
-<span class="w">                  </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// When selecting the source layer, it can only be set to 0. When selecting BL layers, it can be set to layers 0~4.</span>
+<span class="w">                  </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// When selecting the source layer, it can only be set to 0. When selecting BL layers, pym0 supports layers 0~3.</span>
 <span class="w">                  </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// Select the data source of the source layer: 0 - source layer, 1 - BL layer.</span>
 <span class="w">                  </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">     </span><span class="c1">// Limited to the maximum width of the selected input layer.</span>
 <span class="w">                  </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">// Limited to the maximum height of the selected input layer.</span>
@@ -870,10 +863,15 @@
 <span class="w">         </span><span class="p">}</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"gdc_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                      </span><span class="c1">// GDC hardware module ID, default is 0</span>
 <span class="w">         </span><span class="nt">"input_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">              </span><span class="c1">// Width of GDC input image, must be 16-bit aligned.</span>
 <span class="w">         </span><span class="nt">"input_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">             </span><span class="c1">// height of GDC input image.</span>
 <span class="w">         </span><span class="nt">"output_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">             </span><span class="c1">// Width of GDC output image.</span>
 <span class="w">         </span><span class="nt">"output_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">            </span><span class="c1">// height of GDC output image.</span>
+<span class="w">          </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// GDC image format, default is 0.</span>
+<span class="w">                                          </span><span class="c1">// 0 yuv_8bit,</span>
+<span class="w">                                          </span><span class="c1">// 1 yuv_10bit,</span>
+<span class="w">                                          </span><span class="c1">// 2 yuv_12bit;</span>
 <span class="w">         </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">                    </span><span class="c1">// Number of GDC output buffers.</span>
 <span class="w">         </span><span class="nt">"fb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="w">                  </span><span class="c1">// Number of GDC input buffers.</span>
 <span class="w">      </span><span class="p">}</span>
@@ -916,13 +914,13 @@
 <span class="w">   </span><span class="nt">"pipeline1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"bind"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">         </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gdc_node1"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gdc_node0"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idu_node0"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">         </span><span class="c1">// IDU input channel 1</span>
 <span class="w">         </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="nt">"gdc_node1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"gdc_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="nt">"input_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
 <span class="w">         </span><span class="nt">"input_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span>
 <span class="w">         </span><span class="nt">"output_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
@@ -959,17 +957,10 @@
 </tr>
 <tr class="row-even"><td rowspan="2"><p>ISP</p></td>
 <td><p>online</p></td>
-<td><p>YNR/PYM</p></td>
-</tr>
-<tr class="row-odd"><td><p>offline</p></td>
-<td><p>PYM/GDC</p></td>
-</tr>
-<tr class="row-even"><td rowspan="2"><p>YNR</p></td>
-<td><p>online</p></td>
 <td><p>PYM</p></td>
 </tr>
 <tr class="row-odd"><td><p>offline</p></td>
-<td><p>NA</p></td>
+<td><p>PYM/GDC</p></td>
 </tr>
 <tr class="row-even"><td rowspan="2"><p>PYM</p></td>
 <td><p>online</p></td>
@@ -1003,7 +994,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Hardware Module ID (“hw_id”)</p></td>
-<td><p>ISP hardware module ID: Matrix 6E/M (0 ~ 1).</p></td>
+<td><p>ISP hardware module ID: J6B (0).</p></td>
 </tr>
 <tr class="row-odd"><td><p>Software Module ID (“slot_id”)</p></td>
 <td><p>ISP channel ID: CIM online ISP (0 ~ 3), CIM DDR ISP (4 ~ 11).</p></td>
@@ -1092,7 +1083,7 @@
 <td><p>Disables hardware direct connection output of ISP next module (data sent to DDR).</p></td>
 </tr>
 <tr class="row-odd"><td><p>1 (STREAM_OUTPUT_MODE_ENABLE)</p></td>
-<td><p>Enables hardware direct connection output of ISP next module (OTF), which affects DDR output. HW0 can only output YUV422, HW1 can only output YUV420, RAW data format is unaffected.</p></td>
+<td><p>Enables hardware direct connection output of ISP next module (OTF), can only output YUV422 formats.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1157,6 +1148,18 @@
 <tr class="row-odd"><td><p>17 (AXI_OUTPUT_MODE_YUV422_RAW16_LSB)</p></td>
 <td><p>Simultaneously output YUV422 and RAW16, where the RAW16 data format is zero-padded with high bits and aligned with low bits for valid data.</p></td>
 </tr>
+<tr class="row-even"><td><p>18 (AXI_OUTPUT_MODE_YUV420_10_8_8)</p></td>
+<td><p>Output in YUV420_10_8_8 format.</p></td>
+</tr>
+<tr class="row-odd"><td><p>19 (AXI_OUTPUT_MODE_YUV420_12_8_8)</p></td>
+<td><p>Output in YUV420_12_8_8 format.</p></td>
+</tr>
+<tr class="row-even"><td><p>20 (AXI_OUTPUT_MODE_YUV422_10_8_8)</p></td>
+<td><p>Output in YUV422_10_8_8 format.</p></td>
+</tr>
+<tr class="row-odd"><td><p>21 (AXI_OUTPUT_MODE_YUV422_12_8_8)</p></td>
+<td><p>Output in YUV422_12_8_8 format.</p></td>
+</tr>
 </tbody>
 </table>
 <div class="admonition note">
@@ -1206,7 +1209,7 @@
 </section>
 <section id="appendix">
 <h2 id="appendix"><span class="section-number">8.3.3. </span>Appendix<a class="headerlink" href="#appendix" title="Link to this heading">¶</a></h2>
-<p>For J6X camera related configuration file parameters, see <a class="reference internal" href="j6_media_debug_vio_config_video_scenario_vin_en.html#vin-config-description"><span class="std std-ref">VIN config description</span></a>.</p>
+<p>For J6X camera related configuration file parameters, see <a class="reference internal" href="j6_media_debug_vio_config_video_scenario_vin_en.html#vin-config-description"><span class="std std-ref">VIN Configuration</span></a>.</p>
 </section>
 </section>
 
@@ -1257,7 +1260,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

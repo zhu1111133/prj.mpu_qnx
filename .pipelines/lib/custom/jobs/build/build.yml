@@ -38,7 +38,7 @@ steps:
 - ${{ if eq(parameters.VARIANT.build.smt, true) }}:
   - bash: |
       echo "Applying SDK patch for variant: ${{ parameters.VARIANT.name }}"
-      git apply --directory=chipcode/j6b_sdk chipcode/j6b_sdk/boschadpter/packages/emmcdvtestapp/patches/supplier_memory_changes.patch --whitespace=nowarn
+      git apply --directory=boschadpter/packages/emmcdvtestapp/patches/supplier_memory_changes.patch --whitespace=nowarn
       echo "Patch applied successfully."
     displayName: "Apply PDM Patch"
   - bash: |
@@ -49,10 +49,15 @@ steps:
 
 - bash: |
     set -exo pipefail
-    DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
+    echo "QNX_SHARED_LICENSE_FILE: $QNX_SHARED_LICENSE_FILE"
+    echo "Contents of QNX_SHARED_LICENSE_FILE:"
+    cat $QNX_SHARED_LICENSE_FILE
+    DV_VARIANT=$(echo "${{ coalesce(parameters.VARIANT.build.dv, 'false') }}" | tr '[:upper:]' '[:lower:]')
+    SMT_VARIANT=$(echo "${{ coalesce(parameters.VARIANT.build.smt, 'false') }}" | tr '[:upper:]' '[:lower:]')
+    SERIES=$(echo "${{ coalesce(parameters.VARIANT.build.series, 'false') }}" | tr '[:upper:]' '[:lower:]')
 
     # Use parameter if provided, otherwise use Build.BuildNumber
-    SW_RELEASE_VERSION="${{ parameters.SW_RELEASE_VERSION }}"
+    SW_RELEASE_VERSION="${{ coalesce(parameters.SW_RELEASE_VERSION, '') }}"
     
     if [ -z "$SW_RELEASE_VERSION" ]; then
       SW_RELEASE_VERSION="$(Build.BuildNumber)"
@@ -60,7 +65,23 @@ steps:
     fi
 
     if [ "$DV_VARIANT" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $SW_RELEASE_VERSION
+      VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
+      VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
+      if [ -n "${VARIANT_name_suffix}" ] && [ "${VARIANT_name_prefix}" != "ppj_fvg4" ]; then
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -d true -v ${VARIANT_name_suffix} -s $SW_RELEASE_VERSION
+      else
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -d true -s $SW_RELEASE_VERSION
+      fi
+      
+      echo "Removing files containing b0, b1, B0, B1 from img_packages..."
+      find "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages" \
+        -maxdepth 1 -type f \( -iname "*b0*" -o -iname "*b1*" \) \
+        -exec echo "Deleting: {}" \; -delete
+      echo "Removal complete."
+
+    elif [ "$SERIES" = "true" ]; then
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -b true -s $SW_RELEASE_VERSION
+
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
       VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
@@ -77,12 +98,109 @@ steps:
 
 - bash: |
     set -exo pipefail
+    echo "[INFO] CCACHE_DIR: ${CCACHE_DIR}"
+    echo "[INFO] CCACHE_BASEDIR: ${CCACHE_BASEDIR:-<not set>}"
+    echo "[INFO] CCACHE_SLOPPINESS: ${CCACHE_SLOPPINESS:-<not set>}"
+    echo "[INFO] CCACHE_NOHASHDIR: ${CCACHE_NOHASHDIR:-<not set>}"
+    echo "[INFO] CCACHE_MAXSIZE: ${CCACHE_MAXSIZE:-<not set>}"
+    if command -v ccache &> /dev/null; then
+      ccache -p | grep -E "base_dir|hash_dir|max_size|compression" || true
+      ccache -s -v
+    else
+      echo "[WARN] ccache not found in PATH"
+    fi
+  displayName: Print ccache statistics
+  continueOnError: true
+
+# Pre-save cache maintenance: enforce size caps via native LRU eviction.
+# Runs before the Cache@2 save step at job completion so the uploaded cache
+# is bounded in size and stays fast to download on the next run.
+- bash: |
+    set -eo pipefail
+    echo "===== ccache: enforce size cap via LRU ====="
+    if command -v ccache &> /dev/null; then
+      ccache --cleanup || true
+      ccache -s -v || true
+      echo "[INFO] ccache size: $(du -sh ${CCACHE_DIR} 2>/dev/null | cut -f1)"
+    fi
+
+    echo "===== conan: drop transient artifacts (sources, build dirs, downloads, temp) ====="
+    if command -v conan &> /dev/null; then
+      conan cache clean "*" --source --build --download --temp || true
+    fi
+
+    # Extracted-package storage now lives at the Conan default ${CONAN_HOME}/p
+    # (we no longer override core.cache:storage_path). It's job-local and NOT
+    # cached by Azure -- only the content-addressed tgz download cache below
+    # is persisted across jobs (see tools/conan/bench_cache.sh). Size is logged
+    # for ops visibility only.
+    STORAGE_DIR="${CONAN_HOME}/p"
+    if [ -d "${STORAGE_DIR}" ]; then
+      echo "[INFO] ${STORAGE_DIR} size: $(du -sh ${STORAGE_DIR} 2>/dev/null | cut -f1) (job-local, not cached)"
+    fi
+
+    # Only the download cache is persisted across jobs; its size is the one
+    # that drives Cache@2 upload/restore cost.
+    DL_DIR="$(CONAN_DOWNLOAD_CACHE_DIR)"
+    if [ -d "${DL_DIR}" ]; then
+      DL_SIZE_GB=$(du -sBG "${DL_DIR}" 2>/dev/null | awk '{sub("G","",$1); print $1+0}')
+      echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR size: ${DL_SIZE_GB}G (soft cap 10G)"
+      if [ "${DL_SIZE_GB:-0}" -gt 10 ]; then
+        echo "##vso[task.logissue type=warning]Conan download cache exceeds 10G (${DL_SIZE_GB}G)"
+      fi
+    fi
+
+    # Debug dump: human-readable breakdown of CONAN_DOWNLOAD_CACHE_DIR contents
+    # so cache hit/miss issues are diagnosable from the pipeline log alone
+    # (no need to SSH into an agent). The cache holds at most a few hundred
+    # tgz files at a few GiB total, so a full listing is bounded in size.
+    echo "===== CONAN_DOWNLOAD_CACHE_DIR contents (debug) ====="
+    if [ -d "${DL_DIR}" ]; then
+      echo "[DEBUG] Path        : ${DL_DIR}"
+      echo "[DEBUG] Total size  : $(du -sh "${DL_DIR}" 2>/dev/null | cut -f1)"
+      echo "[DEBUG] Total bytes : $(du -sb "${DL_DIR}" 2>/dev/null | cut -f1)"
+      DL_FILE_COUNT=$(find "${DL_DIR}" -type f 2>/dev/null | wc -l)
+      DL_DIR_COUNT=$(find "${DL_DIR}" -mindepth 1 -type d 2>/dev/null | wc -l)
+      echo "[DEBUG] File count  : ${DL_FILE_COUNT}"
+      echo "[DEBUG] Subdir count: ${DL_DIR_COUNT}"
+      echo "[DEBUG] Top-level layout:"
+      ls -lah "${DL_DIR}" 2>/dev/null | sed 's/^/  /' || true
+      if [ "${DL_FILE_COUNT}" -gt 0 ]; then
+        echo "[DEBUG] Per-file sizes (largest first):"
+        find "${DL_DIR}" -type f -exec du -h {} + 2>/dev/null \
+          | sort -hr \
+          | sed 's|'"${DL_DIR}"'/||' \
+          | awk '{printf "  %-10s %s\n", $1, $2}'
+      else
+        echo "[DEBUG] (no files in cache directory)"
+      fi
+    else
+      echo "[DEBUG] ${DL_DIR} does not exist"
+    fi
+    echo "===== end CONAN_DOWNLOAD_CACHE_DIR debug ====="
+
+    # Sanity floor: refuse to save a tiny / empty download cache, which would
+    # otherwise poison the Cache@2 key for every later run (the key is
+    # immutable once written, and Post-job save short-circuits with
+    # "already exists" -> permanent 0-byte cache hit). A real warm tgz cache
+    # is multi-GiB; <1 MiB means conan install never ran, wrote elsewhere,
+    # or failed early. See docs/pipeline-caching.md Section 10.6.
+    DL_SIZE_BYTES=$(du -sb "${DL_DIR}" 2>/dev/null | awk '{print $1+0}')
+    if [ "${DL_SIZE_BYTES:-0}" -lt 1048576 ]; then
+      echo "##vso[task.logissue type=warning]Conan download cache is ${DL_SIZE_BYTES}B (<1MiB); skipping Cache@2 save to avoid poisoning the key"
+      echo "##vso[task.setvariable variable=Cache.SkipSave]true"
+    fi
+  displayName: Pre-save cache cleanup (LRU + transients)
+  condition: eq(variables.USE_CACHE, 'true')
+  continueOnError: true
+
+- bash: |
+    set -exo pipefail
     # Search and replace in all compile_commands.json files in the chipcode directory
-    container_user=$(whoami)
     find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
       echo "Processing: $file"
       sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
-      sed -i "s|/home/${container_user}|AGENT_CONTAINER_HOME|g" "$file"
+      sed -i "s|${CONAN_HOME}|AGENT_CONAN_HOME|g" "$file"
     done
   displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
   continueOnError: true
@@ -138,6 +256,7 @@ steps:
     tarCompression: 'gz'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/img_packages.tar.gz'
     replaceExistingArchive: true
+    verbose: true
 
 - task: ArchiveFiles@2
   displayName: Archive xmodem_tools
@@ -147,6 +266,7 @@ steps:
     tarCompression: 'gz'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/xmodem_tools.tar.gz'
     replaceExistingArchive: true
+    verbose: true
 
 - bash: |
     set -exo pipefail
@@ -157,10 +277,35 @@ steps:
       --include='*.c' \
       --include='*.cpp' \
       --include='*.inl' \
+      --include='*.log' \
       --exclude='*' \
       "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/" \
       "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out/"
-  displayName: Copy out folder structure with source files only
+    
+    rsync -av \
+      --include='*/' \
+      --include='*.h' \
+      --include='*.hpp' \
+      --include='*.c' \
+      --include='*.cpp' \
+      --include='*.inl' \
+      --exclude='*' \
+      "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/install/" \
+      "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install/"
+
+    rsync -av \
+      --include='*/' \
+      --include='*.h' \
+      --include='*.hpp' \
+      --include='*.c' \
+      --include='*.cpp' \
+      --include='*.inl' \
+      --include='*.S' \
+      --include='*.s' \
+      --exclude='*' \
+      "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/hardware/minsys-qnx/startup/" \
+      "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup/"
+  displayName: Copy neccessary folder structure with source files only
 
 - task: ArchiveFiles@2
   displayName: Archive out folder with source files
@@ -170,10 +315,28 @@ steps:
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out.zip'
     replaceExistingArchive: true
 
+- task: ArchiveFiles@2
+  displayName: Archive install folder with source files
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install'
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install.zip'
+    replaceExistingArchive: true
+
+- task: ArchiveFiles@2
+  displayName: Archive startup folder with source files
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup'
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup.zip'
+    replaceExistingArchive: true
+
 - bash: |
     set -exo pipefail
     rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out"
-  displayName: Remove temporary out folder
+    rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install"
+    rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup"
+  displayName: Remove temporary folder
 
 - task: CopyFiles@2
   displayName: Copy build artifacts

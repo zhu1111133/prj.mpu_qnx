@@ -10,126 +10,151 @@
 #include <fdt_support.h>
 #include <init.h>
 #include <cpu_func.h>
+#include <linux/kernel.h>
+#include <mach/hobot_mmap.h>
 
 DECLARE_GLOBAL_DATA_PTR;
 
-typedef enum mmap_region_type {
-	MMAP_DEVICE_MMIO,
-	MMAP_LOW_DDR_0,
-	MMAP_LOW_DDR_1,
-	MMAP_LOW_DDR_2,
-	MMAP_LOW_DDR_3,
-	MMAP_LOW_DDR_4,
-	MMAP_LOW_DDR_5,
-	MMAP_END,
-} mmap_region_t;
-
 #define MMAP_DEVICE_BASE	0x10000000UL
-#define MMAP_DEVICE_SIZE	0x40000000UL
+#define MMAP_DEVICE_SIZE	0x30000000UL
+/**
+ * Low ddr mmap
+ * from 0x89000000 to 0x100000000, 0x77000000 in total.
+ *
+ * +------------------------+  0x100000000
+ * |                        |
+ * |                        |
+ * |                        |
+ * +       mmap             +
+ * |                        |
+ * +                        +
+ * |                        |
+ * +------------------------+  0xA2008000
+ * |       optee log        |
+ * +------------------------+  0xA2000000
+ * |       mmap             |
+ * +------------------------+  0xA0280000
+ * |       bl31 runtime     |
+ * +------------------------+  0xA0100000
+ * |       mmap             |
+ * +------------------------+  0x89000000
+ *
+ */
 
-/*** mempry map uboot ***/
-#define MMAP_LOW_DDR_BASE0	0x89000000UL
-#define MMAP_LOW_DDR_SIZE0	0x17100000UL
+#ifdef CONFIG_SPL_BUILD
+struct mm_region hb_secure_region[0];
+uint32_t hb_secure_region_num = ARRAY_SIZE(hb_secure_region);
 
-#define MMAP_LOW_DDR_BASE1	0xA0200000UL
-#define MMAP_LOW_DDR_SIZE1	0x1E00000UL
-
-#define MMAP_LOW_DDR_BASE2	0xA5E00000UL
-#define MMAP_LOW_DDR_SIZE2	0x4000000UL
-
-#define MMAP_LOW_DDR_BASE3	0xAA000000UL
-#define MMAP_LOW_DDR_SIZE3	0x56000000UL
-
-/*** mempry map SPL ***/
-#define MMAP_SPL_LOW_DDR_BASE0	0x4287F000UL
-#define MMAP_SPL_LOW_DDR_SIZE0	0x00181000UL
-
-#define MMAP_SPL_LOW_DDR_BASE1	0x43400000UL
-#define MMAP_SPL_LOW_DDR_SIZE1	0x00200000UL
-
-#define MMAP_SPL_LOW_DDR_BASE2	0x89000000UL
-#define MMAP_SPL_LOW_DDR_SIZE2	0x77000000UL
-
-#ifndef CONFIG_SPL_BUILD
-static struct mm_region j6b_mem_map[] = {
-	[MMAP_DEVICE_MMIO] = {
-		.virt = MMAP_DEVICE_BASE,
-		.phys = MMAP_DEVICE_BASE,
-		.size = MMAP_DEVICE_SIZE,
-		.attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
-			PTE_BLOCK_NON_SHARE | PTE_BLOCK_PXN |
-			PTE_BLOCK_UXN
-	},
-	[MMAP_LOW_DDR_0] = {
-		.virt = MMAP_LOW_DDR_BASE0,
-		.phys = MMAP_LOW_DDR_BASE0,
-		.size = MMAP_LOW_DDR_SIZE0,
-		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
-			PTE_BLOCK_INNER_SHARE
-	},
-	[MMAP_LOW_DDR_1] = {
-		.virt = MMAP_LOW_DDR_BASE1,
-		.phys = MMAP_LOW_DDR_BASE1,
-		.size = MMAP_LOW_DDR_SIZE1,
-		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
-			PTE_BLOCK_INNER_SHARE
-	},
-	[MMAP_LOW_DDR_2] = {
-		.virt = MMAP_LOW_DDR_BASE2,
-		.phys = MMAP_LOW_DDR_BASE2,
-		.size = MMAP_LOW_DDR_SIZE2,
-		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
-			PTE_BLOCK_INNER_SHARE
-	},
-	[MMAP_LOW_DDR_3] = {
-		.virt = MMAP_LOW_DDR_BASE3,
-		.phys = MMAP_LOW_DDR_BASE3,
-		.size = MMAP_LOW_DDR_SIZE3,
-		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
-			PTE_BLOCK_INNER_SHARE
-	},{
-		/* List terminator */
-		0,
-	}
-};
-#else
-static struct mm_region j6b_mem_map[] = {
-	[MMAP_DEVICE_MMIO] = {
-		.virt = MMAP_DEVICE_BASE,
-		.phys = MMAP_DEVICE_BASE,
-		.size = MMAP_DEVICE_SIZE,
-		.attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
-			PTE_BLOCK_NON_SHARE | PTE_BLOCK_PXN |
-			PTE_BLOCK_UXN
-	},
-	[MMAP_LOW_DDR_0] = {
-		.virt = MMAP_SPL_LOW_DDR_BASE0,
-		.phys = MMAP_SPL_LOW_DDR_BASE0,
-		.size = MMAP_SPL_LOW_DDR_SIZE0,
+struct mm_region hb_extern_region[] = {
+	/* ASIL-D DDR bootinfo */
+	[0] = {
+		.virt = 0x43E00000UL,
+		.phys = 0x43E00000UL,
+		.size = 0x00181000UL,
 		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL_NC) |
 			PTE_BLOCK_INNER_SHARE
 	},
-	[MMAP_LOW_DDR_1] = {
-		.virt = MMAP_SPL_LOW_DDR_BASE1 - SZ_4K,
-		.phys = MMAP_SPL_LOW_DDR_BASE1 - SZ_4K,
-		.size = MMAP_SPL_LOW_DDR_SIZE1 + SZ_4K,
+	/* OP-TEE runtime */
+	[1] = {
+		.virt = OPTEE_IMAGE_ADDR - SZ_4K,
+		.phys = OPTEE_IMAGE_ADDR - SZ_4K,
+		.size = 0x00200000UL + SZ_4K,
 		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
 			PTE_BLOCK_INNER_SHARE
 	},
-	[MMAP_LOW_DDR_2] = {
-		.virt = MMAP_SPL_LOW_DDR_BASE2,
-		.phys = MMAP_SPL_LOW_DDR_BASE2,
-		.size = MMAP_SPL_LOW_DDR_SIZE2,
+	/* ASIL-D DDR Acore cfg image */
+	[2] = {
+		.virt = ((BL31_DTB_ADDR) / 2),
+		.phys = ((BL31_DTB_ADDR) / 2),
+		.size = MAIN_IMG_MAX_SIZE,
+		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL_NC) |
+			PTE_BLOCK_INNER_SHARE
+	},
+	/* ASIL-D DDR BL31 image */
+	[3] = {
+		.virt = ((BL31_IMAGE_ADDR) / 2),
+		.phys = ((BL31_IMAGE_ADDR) / 2),
+		.size = MAIN_IMG_MAX_SIZE,
+		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL_NC) |
+			PTE_BLOCK_INNER_SHARE
+	},
+	/* ASIL-D DDR U-Boot image */
+	[4] = {
+		.virt = ((UBOOT_IMAGE_ADDR) / 2),
+		.phys = ((UBOOT_IMAGE_ADDR) / 2),
+		.size = MAIN_IMG_MAX_SIZE,
+		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL_NC) |
+			PTE_BLOCK_INNER_SHARE
+	},
+	/* Register region */
+	[5] = {
+		.virt = MMAP_DEVICE_BASE,
+		.phys = MMAP_DEVICE_BASE,
+		.size = MMAP_DEVICE_SIZE,
+		.attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
+			PTE_BLOCK_NON_SHARE | PTE_BLOCK_PXN |
+			PTE_BLOCK_UXN
+	},
+};
+uint32_t hb_extern_region_num = ARRAY_SIZE(hb_extern_region);
+#else
+struct mm_region hb_secure_region[] = {
+	/* BL31 runtime */
+	[0] = {
+		.virt = 0xA0100000UL,
+		.phys = 0xA0100000UL,
+		.size = 0x00180000UL,
 		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
 			PTE_BLOCK_INNER_SHARE
-	},{
-		/* List terminator */
-		0,
-	}
+	},
+	/* OP-TEE log */
+	[1] = {
+		.virt = 0xA2000000UL,
+		.phys = 0xA2000000UL,
+		.size = 0x00008000UL,
+		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
+			PTE_BLOCK_INNER_SHARE
+	},
+	/* ASIL-D DDR */
+	[2] = {
+		.virt = 0x40000000UL,
+		.phys = 0x40000000UL,
+		.size = 0x04800000UL,
+		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
+			PTE_BLOCK_INNER_SHARE
+	},
 };
-#endif
 
-struct mm_region *mem_map = j6b_mem_map;
+uint32_t hb_secure_region_num = ARRAY_SIZE(hb_secure_region);
+
+struct mm_region hb_extern_region[] = {
+	/* Register region */
+	[0] = {
+		.virt = MMAP_DEVICE_BASE,
+		.phys = MMAP_DEVICE_BASE,
+		.size = MMAP_DEVICE_SIZE,
+		.attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
+			PTE_BLOCK_NON_SHARE | PTE_BLOCK_PXN |
+			PTE_BLOCK_UXN
+	},
+	/* IPC between Acore and MCU, for fastboot */
+	[1] = {
+		.virt = 0x40600000UL,
+		.phys = 0x40600000UL,
+		.size = 0x01000000UL,
+		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL_NC) |
+			PTE_BLOCK_INNER_SHARE
+	},
+	[2] = {
+		.virt = 0x44300000UL,
+		.phys = 0x44300000UL,
+		.size = 0x00500000UL,
+		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL_NC) |
+			PTE_BLOCK_INNER_SHARE
+	},
+};
+uint32_t hb_extern_region_num = ARRAY_SIZE(hb_extern_region);
+#endif
 
 void enable_caches(void)
 {

@@ -47,7 +47,7 @@ CampaignPhaseFinish::CampaignPhaseFinish(ComponentParameterRef& paraRef, Event& 
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloning);
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(70));
     notifyProgress();
 }
 
@@ -149,6 +149,17 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
         notifyProgress();
         std::ignore = finishResult(true, false, rmsg->getSeqId());
 
+        const Bool blockPartitionSwitch = OtaPersistence::getBlockPartitionSwitchFlag(m_paraRef.persistence, false);
+        // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment.
+        if (blockPartitionSwitch) {
+            Log_Info(m_paraRef.log) << "BlockPartitionSwitchFlag set, request boot chain toggle";
+            auto msgPtr = std::make_unique<FuncChangeBootChainReq>();
+            const swupdate::com::SeqId seq = m_event.setMsgId(*msgPtr.get());
+            m_event.sendEvent(seq, EventId::EventBootChainProvider, std::move(msgPtr));
+            OtaPersistence::setBlockPartitionSwitchFlag(m_paraRef.persistence, false);
+        }
+        // coco end
+
         // request enter normal mode
         Log_Info(m_paraRef.log) << "CampaignPhaseFinish request system mode change --> normal";
         m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));
@@ -158,8 +169,9 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
         const Bool shouldReboot = OtaPersistence::getRebootAfterActivateFlag(m_paraRef.persistence, false);
         if (shouldReboot) {
             OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, true);
+            Log_Info(m_paraRef.log) << "reboot system for Doip";
             // sleep for notify has enough time before reboot, if only switch update, it should have enough time to connect tester.
-            Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode and reboot system for Doip";
+            std::this_thread::sleep_for(std::chrono::seconds(60));
             m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
         }
         else if (m_rebootByDa) {

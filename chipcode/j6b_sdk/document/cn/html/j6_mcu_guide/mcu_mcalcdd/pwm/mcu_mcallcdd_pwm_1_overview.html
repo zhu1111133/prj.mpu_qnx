@@ -47,7 +47,7 @@
   
   
     <title>3.6.2. 概览</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.6.3. 配置说明" href="mcu_mcallcdd_pwm_2_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -497,6 +497,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -546,6 +553,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -670,14 +691,14 @@
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.6.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/File1.png" class="align-center" src="../../../_images/File1.png"/>
+<img alt="../../../_images/File.png" class="align-center" src="../../../_images/File.png"/>
 </section>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.6.2.4. </span>描述<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <p>为PWM用户提供通用API接口定义，底层实现硬件操作API，驱动程序提供了初始化和控制微控制器内部PWM(脉宽调制)的功能。
 PWM模块产生可变脉冲宽度的脉冲，它允许选择占空比和信号周期时间。</p>
-<img alt="../../../_images/overview8.png" class="align-center" src="../../../_images/overview8.png"/>
+<img alt="../../../_images/overview6.png" class="align-center" src="../../../_images/overview6.png"/>
 <p><strong>硬件</strong></p>
 <p>PWM 通道通过软件配置为PWM generation mode时，具有以下的主要feature：</p>
 <p>J6X 有1个PWM，每个PWM IP 有2个通道。</p>
@@ -687,7 +708,7 @@ PWM模块产生可变脉冲宽度的脉冲，它允许选择占空比和信号�
 <li><p>每个通道有自己独立的时钟分频寄存器</p></li>
 <li><p>每个IP所有通道共享一个中断</p></li>
 <li><p>当目标边沿或者脉冲类型到来的时候，会触发中断或者DMA request</p></li>
-<li><p>支持DMA更新 period和duty</p></li>
+<li><p>支持DMA更新period和duty</p></li>
 <li><p>支持周期边沿对齐方式设置，可以设置为边沿对齐或者中心对齐</p></li>
 </ul>
 <p><strong>软件驱动</strong></p>

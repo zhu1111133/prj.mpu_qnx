@@ -740,12 +740,8 @@ static inline void hobot_ynr_cdc_enable(struct hobot_ynr_stl *stl, uint32_t enab
  */
 static void hobot_ynr_framecrc_enable(struct hobot_ynr_stl *stl, uint32_t enable)
 {
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	hobot_ynr_write_register(stl->base_reg, &ynr_fusa_register_table[YNR_FRAME_CRC_EN], enable);
 	vio_dbg("%s %d framecrc_en = %d", __func__, __LINE__, enable);
-#else
-	vio_dbg("%s %d empty interface", __func__, __LINE__);
-#endif
 }
 
 /**

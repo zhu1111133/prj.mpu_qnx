@@ -47,7 +47,7 @@
   
   
     <title>4.1. IDE介绍</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="4.2. 显示应用场景" href="j6_media_debug_display_display_application_scenario_zh_CN.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -421,6 +421,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -458,15 +472,15 @@
 <h1 id="j6-media-debug-display-j6-media-debug-display-introduce-qnx-zh-cn--page-root"><span class="section-number">4.1. </span>IDE介绍<a class="headerlink" href="#j6-media-debug-display-j6-media-debug-display-introduce-qnx-zh-cn--page-root" title="Link to this heading">¶</a></h1>
 <section id="j6-ide">
 <h2 id="j6-ide"><span class="section-number">4.1.1. </span>J6 IDE架构图<a class="headerlink" href="#j6-ide" title="Link to this heading">¶</a></h2>
-<p>IDE（Image Display Engine）包含图像显示单元（Image Display Unit）、图像数据输出模块（MIPI CSI2 Device）。通过IDU从内存中读取图像数据进行处理，在IDE内部支持像素格式转换和像素结构转换，使IDU的输出数据能够通过MIPI CSI2 Device输出。</p>
+<p>IDE（Image Display Engine）包含图像显示单元（Image Display Unit）、图像数据输出模块（MIPI CSI-2 Device）。通过IDU从内存中读取图像数据进行处理，在IDE内部支持像素格式转换和像素结构转换，使IDU的输出数据能够通过MIPI CSI-2 Device输出。</p>
 <img alt="" class="align-center" src="../../_images/j6b_image1_zh_CN.png"/>
 </section>
 <section id="idu">
 <h2 id="idu"><span class="section-number">4.1.2. </span>IDU支持的功能<a class="headerlink" href="#idu" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>IDU模块支持1个YUV通道。</p></li>
-<li><p>每个通道支持最大输入分辨率为3840x2160。</p></li>
-<li><p>支持输入Crop功能，支持Crop宽高配置，支持crop顶点坐标配置。</p></li>
+<li><p>输入通道支持最大分辨率为3840x2160。</p></li>
+<li><p>支持输入Crop功能，支持Crop宽高配置，支持Crop顶点坐标配置。</p></li>
 <li><p>YUV图层支持UYVY Interleaved YUV422、VYUY Interleaved
 YUV422、YUYV Interleaved YUV422、YVYU Interleaved YUV422、UV
 Semi-planar YUV422、VU Semi-planar YUV422、UV Semi-planar YUV420、VU
@@ -475,7 +489,7 @@ YU)、Planar YUV420(YU YV)、Planar YUV420(YV
 YU)。</p></li>
 <li><p>输出方式支持MIPI CSI，输出Frame Number从1累加，并会定期重置为1。</p></li>
 <li><p>IDU输出支持格式YUV422。</p></li>
-<li><p>最大pixel rate: 400MHz或450MHz，不可调，最大输出分辨率: 3840x2160。</p></li>
+<li><p>最大pixel rate: BASE版本400MHz，PLUS版本450MHz，均为固定值，不可调整，最大输出分辨率: 3840x2160。</p></li>
 </ul>
 </section>
 <section id="mipi-tx">

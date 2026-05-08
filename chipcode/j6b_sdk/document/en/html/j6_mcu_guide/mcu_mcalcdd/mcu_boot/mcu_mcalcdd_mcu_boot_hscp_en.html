@@ -47,7 +47,7 @@
   
   
     <title>3.24.9. MCU Boot Configuration HSCP Description</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.25. Power Management User Manual" href="../power_management/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -512,6 +512,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -525,7 +532,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -560,14 +567,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -602,18 +616,18 @@
             
   <section id="mcu-boot-configuration-hscp-description">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-hscp-en--page-root"><span class="section-number">3.24.9. </span>MCU Boot Configuration HSCP Description<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-hscp-en--page-root" title="Link to this heading">¶</a></h1>
-<p>The HSCP partition of J6B EVM is updated by SBL configuration. The HSCP partition provides flash high-speed parameters for RomCode. When new flash particles are added, the HSCP parameters need to be updated synchronously in SBL.</p>
+<p>The HSCP partition of J6B is updated by SBL configuration. The HSCP partition provides flash high-speed parameters for RomCode. When new flash particles are added, the HSCP parameters need to be updated synchronously in SBL.</p>
 <section id="added-flash-configuration-hscp-steps">
 <h2 id="added-flash-configuration-hscp-steps"><span class="section-number">3.24.9.1. </span>Added FLASH configuration HSCP steps<a class="headerlink" href="#added-flash-configuration-hscp-steps" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>Generate the hscp.pkg file for the newly added flash. For the generation method, refer to <a class="reference internal" href="../../../j6_security/ivt_xspicp/j6_ivt_xspicp_qnx_en.html"><span class="doc">IVT and HSCP Packaging Tool Usage Steps</span></a> .</p></li>
+<li><p>Generate the hscp.pkg file for the newly added flash. For the generation method, refer to <a class="reference internal" href="../../../j6_security/ivt_xspicp/j6_ivt_xspicp_en.html"><span class="doc">IVT and HSCP Packaging Tool Usage Steps</span></a> .</p></li>
 <li><p>Extract the HSCP Cfg Param and HSCP Pattern from the generated hscp.pkg file. Refer to the following script.</p></li>
 </ol>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span> <span class="nn">struct</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">bin_to_c_uint32_array</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">array_name</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">bin_to_c_uint32_array</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">array_name</span><span class="p">):</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">data</span> <span class="o">+=</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\x00</span><span class="s1">'</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">-</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span><span class="p">))</span>
 
@@ -797,7 +811,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -1,0 +1,64 @@
+cmake_minimum_required(VERSION 3.12)
+project(VRTE)
+set(PROJ_ROOT ${CMAKE_CURRENT_LIST_DIR})
+
+message("CCache fix - clear CMAKE_DEPFILE_FLAGS_C (original value: ${CMAKE_DEPFILE_FLAGS_C})")
+set(CMAKE_DEPFILE_FLAGS_C "")
+message("CCache fix - clear CMAKE_DEPFILE_FLAGS_C (original value: ${CMAKE_DEPFILE_FLAGS_CXX})")
+set(CMAKE_DEPFILE_FLAGS_CXX "")
+
+message(STATUS ">>>> ------------------------------------------")
+message(STATUS ">>>>              PROJECT: ${PROJECT_NAME}")
+message(STATUS ">>>> ------------------------------------------")
+message(STATUS ">>>> CMAKE_C_COMPILER:   ${CMAKE_C_COMPILER}")
+message(STATUS ">>>> CMAKE_CXX_COMPILER: ${CMAKE_CXX_COMPILER}")
+message(STATUS ">>>> CMAKE_AR:           ${CMAKE_AR}")
+message(STATUS ">>>> CMAKE_RANLIB:       ${CMAKE_RANLIB}")
+message(STATUS ">>>> CMAKE_LINKER:       ${CMAKE_LINKER}")
+message(STATUS ">>>> ------------------------------------------")
+message(STATUS ">>>> CMAKE_MINIMUM_REQUIRED_VERSION:    ${CMAKE_MINIMUM_REQUIRED_VERSION}")
+message(STATUS ">>>> CMAKE_VERSION:                     ${CMAKE_VERSION}")
+message(STATUS ">>>> ------------------------------------------")
+message(STATUS ">>>>                                           ")
+
+
+set(DEBUG_SYMBOLS_POSTFIX "")
+set(STRIPPED_TARGET_POSTFIX "")
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+
+add_compile_options(-Wl,-z,defs)
+add_compile_options(-D_FORTIFY_SOURCE=2 -O2)
+
+#set(ARCHITECTURE "aarch64")
+set(ROOT_PROJECT_PATH "$ENV{ROOT_PROJECT_PATH}")
+set(VRTE_SDK_ROOT "$ENV{VRTE_SDK_ROOT}")
+set(RB_CFG_PATH "$ENV{RB_CFG_PATH}")
+set(RB_INSTALL_PATH "$ENV{RB_INSTALL_PATH}")
+set(CUSTOMER_VARIANT "$ENV{RB_CUSTOMER_NAME}")
+#set(VRTE_TYPE "VRTE_QNX")
+
+include(${VRTE_SDK_ROOT}/lib/cmake/com-communication-manager/VrteComApi.cmake)
+include(vrteb_strip_debug)
+include(vrteb_strip_debug RESULT_VARIABLE STRIP_DEBUG)
+if(${STRIP_DEBUG} STREQUAL "NOTFOUND") # checking if strip debug information cmake file is present.
+    message(FATAL_ERROR "!!!! vrteb_strip_debug.cmake could not be found! - stripping is not possible")
+endif ()
+
+#set(CMAKE_INSTALL_PREFIX "${RB_INSTALL_PATH}")
+set(INSTALL_PATH ".")
+
+message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
+message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
+
+add_subdirectory(${ROOT_PROJECT_PATH}/system/ota_app ota_app_prj)
+
+# if(${CUSTOMER_VARIANT} STREQUAL "jetour")
+
+# add_subdirectory(${ROOT_PROJECT_PATH}/system/swupdate swupdate)
+
+# elseif(${CUSTOMER_VARIANT} STREQUAL "bjev")
+
+# add_subdirectory(${ROOT_PROJECT_PATH}/system/swupdate swupdate)
+
+# endif()

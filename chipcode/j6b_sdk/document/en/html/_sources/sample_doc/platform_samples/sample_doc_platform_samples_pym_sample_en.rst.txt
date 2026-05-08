@@ -1,8 +1,8 @@
 pym sample
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Overview
---------------
+Function Overview
+-------------------
 This sample demonstrates the implementation of the PYM module feedback function, with single-layer input and multiple-layer output.
 
 
@@ -22,21 +22,6 @@ Code Location and Directory Structure
 
 The code for this sample is located in the project directory:
 ``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/pym_sample``;
-
-Directory structure is as follows:
-
-.. code-block:: bash
-
-    pym_sample/
-        ├── Kconfig
-        ├── Makefile
-        ├── Makefile.in
-        ├── cfg
-        ├── res
-        └── src
-            ├── Makefile
-            └── pym_sample.c
-
 
 The root directory contains ``Kconfig`` and ``Makefile`` for external interfaces.
 ``Kconfig`` is used to control whether this sample is included in the overall compilation.
@@ -119,7 +104,7 @@ Compilation
 Compilation Environment
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-The compilation environment for this sample uses the build tool in the SDK. Please refer to: :doc:`Build Environment Setup <../../j6_sysdev/build/j6_sysdev_build_qnx_en>`。
+The compilation environment for this sample uses the build tool in the SDK. Please refer to: :doc:`Build Environment Setup <../../j6_sysdev/build/j6_sysdev_build_qnx_en>`.
 
 
 Compilation Instruction
@@ -141,6 +126,7 @@ The following libraries are required for compilation:
 
 Compilation Command:
 
+
 .. code:: bash
 
     # Navigate to the SDK directory {sdk_dir} and source the build environment (refer to above).
@@ -148,7 +134,6 @@ Compilation Command:
     bdm libvio-pym-sample
     # Output files:
     {sdk_dir}/install/aarch64le/sample/S83_Sample/S83E04_Module/pym_sample
-
 
 
 Execution
@@ -163,7 +148,7 @@ Deployment and Configuration on the Board
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 After flashing the system software image, the executable file of this sample is located at:
-``/app/sample/S83_Sample/S83E04_Module/pym_sample/bin/pym_sample``；
+``/app/sample/S83_Sample/S83E04_Module/pym_sample/bin/pym_sample``;
 
 Resources that may be needed:
 

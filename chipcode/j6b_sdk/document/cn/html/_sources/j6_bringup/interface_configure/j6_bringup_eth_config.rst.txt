@@ -79,7 +79,7 @@ pinctrl-0：PINCTRL的引用节点；
 
 phy-handle：选中的PHY设备节点；
 
-phy-reset-gpios： PHY硬件复位的gpio引脚；
+phy-reset-gpios： PHY硬件复位的GPIO引脚；
 
 
 compatible: PHY的匹配类型，支持C22/C45；
@@ -114,9 +114,9 @@ phy-mode：PHY interface模式；
 
 phy-handle：选中的PHY设备节点；
 
-phy-reset：PHY硬件复位的gpio引脚；
+phy-reset：PHY硬件复位的GPIO引脚；
 
-index：eth的编号，用于匹配对应的PINCTRL function；
+index：以太网接口的编号，用于匹配对应的PINCTRL function；
 
 
 pinctrl-names：PINCTRL选择的配置组名，此处表示使用默认配置；

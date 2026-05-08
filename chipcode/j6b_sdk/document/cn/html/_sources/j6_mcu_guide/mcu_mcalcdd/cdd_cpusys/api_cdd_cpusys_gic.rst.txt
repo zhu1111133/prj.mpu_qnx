@@ -19,7 +19,7 @@ Gic_SetIrqEdgeTriggered
 |                 |IrqNum_t Int_Id         |                         |
 |                 |);                      |                         |
 +-----------------+------------------------+-------------------------+
-| **Source**      | Autosar                |                         |
+| **Source**      | AUTOSAR                |                         |
 +-----------------+------------------------+-------------------------+
 |                 | Synchronous            |                         |
 | **Sync/Async**  |                        |                         |
@@ -27,9 +27,9 @@ Gic_SetIrqEdgeTriggered
 |                 | Non Reentrant          |                         |
 | **Reentrancy**  |                        |                         |
 +-----------------+------------------------+-------------------------+
-| **Parameters    | Int_Id                 |The Srcidx of the IRQ in |
-| (in)**          |                        |the MCU system, see the  |
-|                 |                        |enumeration              |
+| **Parameters    | Int_Id                 |The source index of the  |
+| (in)**          |                        |IRQ in the MCU system,   |
+|                 |                        |see the enumeration      |
 |                 |                        |MCUSYS_IRQ_SRCIDX_ENUM.  |
 +-----------------+------------------------+-------------------------+
 | **Parameters    | None                   |                         |

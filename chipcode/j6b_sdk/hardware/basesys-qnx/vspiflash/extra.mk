@@ -19,6 +19,7 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../sysfs/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-common/mailbox/mbox/platform/cpusys/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-common/mailbox/ipc/common/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-common/mailbox/ipc/os/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../install/usr/include/
 
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../basesys-common/mailbox/ipc/common/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../basesys-common/mailbox/ipc/os/

@@ -47,7 +47,7 @@
   
   
     <title>3.26.2. OTA 主要功能流程介绍</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.26.3. 集成指导" href="mcu_service_ota_2_integration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -491,6 +491,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -543,6 +550,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -584,7 +605,7 @@
 <section id="id1">
 <h2 id="id1"><span class="section-number">3.26.2.1. </span>获取分区表操作<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>获取分区表的流程如下图所示：MCU根据是否需要重新加载分区，决定是否从Flash中重新读取分区信息。</p>
-<img alt="../../../_images/image111.png" class="align-center" src="../../../_images/image111.png"/>
+<img alt="../../../_images/image11.png" class="align-center" src="../../../_images/image11.png"/>
 <ul class="simple">
 <li><ol class="arabic simple">
 <li><p>A核通过IPC发送获取分区表命令给到MCU。</p></li>
@@ -607,7 +628,7 @@
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.26.2.2. </span>写镜像操作<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>写镜像操作会根据是否需要验签以及板子的类型进行不同的操作，流程如下图所示。</p>
-<img alt="../../../_images/image26.png" class="align-center" src="../../../_images/image26.png"/>
+<img alt="../../../_images/image21.png" class="align-center" src="../../../_images/image21.png"/>
 <ul class="simple">
 <li><ol class="arabic simple">
 <li><p>A核通过IPC发送写镜像命令给到MCU。</p></li>
@@ -638,7 +659,7 @@
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.26.2.3. </span>写命令操作<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>A核侧除了写镜像，还有写命令的操作，主要包括主备分区同步、misc写操作、Boot counter的清零等操作。</p>
-<img alt="../../../_images/image33.png" class="align-center" src="../../../_images/image33.png"/>
+<img alt="../../../_images/image31.png" class="align-center" src="../../../_images/image31.png"/>
 <ul class="simple">
 <li><ol class="arabic simple">
 <li><p>A核通过IPC发送写命令给到MCU。</p></li>
@@ -665,7 +686,7 @@
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.26.2.4. </span>读镜像操作<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>MCU读镜像操作主要根据A核传入的偏移以及长度去对应的分区位置读镜像，并将数据通过IPC返回A核。</p>
-<img alt="../../../_images/image41.png" class="align-center" src="../../../_images/image41.png"/>
+<img alt="../../../_images/image4.png" class="align-center" src="../../../_images/image4.png"/>
 <ul class="simple">
 <li><ol class="arabic simple">
 <li><p>A核通过IPC发送读镜像命令给到MCU。</p></li>

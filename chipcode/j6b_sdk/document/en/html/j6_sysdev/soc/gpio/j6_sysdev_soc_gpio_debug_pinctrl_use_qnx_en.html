@@ -47,7 +47,7 @@
   
   
     <title>7.1.2. Pinctrl User Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="7.1.3. FAQ" href="j6_sysdev_soc_gpio_debug_gpio_pinctrl_FAQ_qnx_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SoC</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SOC</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.1. </span>GPIO &amp; PinCtrl</a></li>
       </ul>
     </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">7. SoC</a>
+      <a href="../index.html" class="md-nav__link">7. SOC</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -309,7 +309,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../watchdog/index.html" class="md-nav__link">7.2. watchdog</a>
+      <a href="../watchdog/index.html" class="md-nav__link">7.2. Watchdog</a>
       
     
     </li></ul>
@@ -402,7 +402,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -446,7 +446,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -481,14 +481,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -537,9 +544,9 @@
 <span id="header-pinctrl-use"></span><h1 id="j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-pinctrl-use-qnx-en--page-root"><span class="section-number">7.1.2. </span>Pinctrl User Guide<a class="headerlink" href="#j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-pinctrl-use-qnx-en--page-root" title="Link to this heading">¶</a></h1>
 <p>The J6B chip contains 2 sys modules with software-controllable pins. According to user requirements, these pins can be configured for function multiplexing, attribute settings, and voltage domain configuration.</p>
 <p><strong>Pinmux Function</strong></p>
-<p>Pins in the SoC can be set to different functions. Through pinmux configuration, each pin can be assigned the required function as needed. Each pin supports four selectable multiplexing functions.</p>
+<p>Pins in the SOC can be set to different functions. Through pinmux configuration, each pin can be assigned the required function as needed. Each pin supports four selectable multiplexing functions.</p>
 <p><strong>Pinconf Function</strong></p>
-<p>Pins in the SoC can be set to different states, supporting the following attributes:</p>
+<p>Pins in the SOC can be set to different states, supporting the following attributes:</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute Name</p></th>
@@ -565,14 +572,14 @@
 <section id="source-code-description">
 <h2 id="source-code-description"><span class="section-number">7.1.2.1. </span>Source Code Description<a class="headerlink" href="#source-code-description" title="Link to this heading">¶</a></h2>
 <p>The file pinctrl-hobot.c contains the main logic code for all J6X series pinctrl, registers the J6X pinctrl device with the pinctrl subsystem, and provides registration for the J6X pinctrl device.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/*<span class="w"> </span>Path<span class="w"> </span>*/
-hardware/basesys-qnx/pinctrl/resmgr/src/pinctrl-hobot.c<span class="w">     </span><span class="c1">#Pinctrl driver source code.</span>
-hardware/basesys-qnx/pinctrl/resmgr/include/pinctrl-hobot.h<span class="w">     </span><span class="c1">#Pinctrl driver header file.</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/* Path */
+hardware/basesys-qnx/pinctrl/resmgr/src/pinctrl-hobot.c     #Pinctrl driver source code.
+hardware/basesys-qnx/pinctrl/resmgr/include/pinctrl-hobot.h     #Pinctrl driver header file.
 </pre></div>
 </div>
 <p>The file pinctrl-hobot-j6b.c contains all pin, pin group, and pin function information for J6B.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/*<span class="w"> </span>Path<span class="w"> </span>*/
-hardware/basesys-qnx/pinctrl/resmgr/src/pinctrl-hobot-j6b.c<span class="w">     </span><span class="c1"># J6B driver data code</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/* Path */
+hardware/basesys-qnx/pinctrl/resmgr/src/pinctrl-hobot-j6b.c     # J6B driver data code
 </pre></div>
 </div>
 </section>
@@ -744,546 +751,390 @@ In the pinctrl node, a group of pins is combined together. Each node’s configu
 <p><strong>Pin Information Query</strong></p>
 <p><strong>/sys/kernel/debug/pinctrl-devices</strong>
 View which pinctrl devices exist in the system and whether the pinmux and pinconf modules are used.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/pinctrl/pinctrl-devices
-name<span class="w"> </span><span class="o">[</span>pinmux<span class="o">]</span><span class="w"> </span><span class="o">[</span>pinconf<span class="o">]</span>
-peri<span class="w"> </span>yes<span class="w"> </span>yes
-cam<span class="w"> </span>yes<span class="w"> </span>yes
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:~# cat /sys/kernel/debug/pinctrl/pinctrl-devices
+name [pinmux] [pinconf]
+peri yes yes
+cam yes yes
 </pre></div>
 </div>
 <p><strong>/sys/kernel/debug/pinctrl/pinctrl-handles</strong></p>
 <p>View pin configuration mappings that have been requested.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/pinctrl/pinctrl-handles
-Requested<span class="w"> </span>pin<span class="w"> </span>control<span class="w"> </span>handlers<span class="w"> </span>their<span class="w"> </span>pinmux<span class="w"> </span>maps:
-device:<span class="w"> </span>i2c0<span class="w"> </span>current<span class="w"> </span>state:<span class="w"> </span>default
-<span class="w">  </span>state:<span class="w"> </span>default
-<span class="w">    </span>type:<span class="w"> </span>MUX_GROUP<span class="w"> </span>controller<span class="w"> </span>peri<span class="w"> </span>group:<span class="w"> </span>peri_i2c0_scl<span class="w"> </span><span class="o">(</span><span class="m">3</span><span class="o">)</span><span class="w"> </span><span class="k">function</span>:<span class="w"> </span>peri_i2c0<span class="w"> </span><span class="o">(</span><span class="m">6</span><span class="o">)</span>
-<span class="w">    </span>type:<span class="w"> </span>MUX_GROUP<span class="w"> </span>controller<span class="w"> </span>peri<span class="w"> </span>group:<span class="w"> </span>peri_i2c0_sda<span class="w"> </span><span class="o">(</span><span class="m">4</span><span class="o">)</span><span class="w"> </span><span class="k">function</span>:<span class="w"> </span>peri_i2c0<span class="w"> </span><span class="o">(</span><span class="m">6</span><span class="o">)</span>
-<span class="w">    </span>type:<span class="w"> </span>CONFIGS_GROUP<span class="w"> </span>controller<span class="w"> </span>peri<span class="w"> </span>group<span class="w"> </span>peri_i2c0_scl<span class="w"> </span><span class="o">(</span><span class="m">3</span><span class="o">)</span>config<span class="w"> </span><span class="m">00000109</span>
-<span class="w">    </span>type:<span class="w"> </span>CONFIGS_GROUP<span class="w"> </span>controller<span class="w"> </span>peri<span class="w"> </span>group<span class="w"> </span>peri_i2c0_sda<span class="w"> </span><span class="o">(</span><span class="m">4</span><span class="o">)</span>config<span class="w"> </span><span class="m">00000109</span>
-<span class="w">  </span>state:<span class="w"> </span>gpio
-<span class="w">    </span>type:<span class="w"> </span>MUX_GROUP<span class="w"> </span>controller<span class="w"> </span>peri<span class="w"> </span>group:<span class="w"> </span>peri_i2c0_scl<span class="w"> </span><span class="o">(</span><span class="m">3</span><span class="o">)</span><span class="w"> </span><span class="k">function</span>:<span class="w"> </span>peri_gpio<span class="w"> </span><span class="o">(</span><span class="m">1</span><span class="o">)</span>
-<span class="w">    </span>type:<span class="w"> </span>MUX_GROUP<span class="w"> </span>controller<span class="w"> </span>peri<span class="w"> </span>group:<span class="w"> </span>peri_i2c0_sda<span class="w"> </span><span class="o">(</span><span class="m">4</span><span class="o">)</span><span class="w"> </span><span class="k">function</span>:<span class="w"> </span>peri_gpio<span class="w"> </span><span class="o">(</span><span class="m">1</span><span class="o">)</span>
-<span class="w">    </span>type:<span class="w"> </span>CONFIGS_GROUP<span class="w"> </span>controller<span class="w"> </span>peri<span class="w"> </span>group<span class="w"> </span>peri_i2c0_scl<span class="w"> </span><span class="o">(</span><span class="m">3</span><span class="o">)</span>config<span class="w"> </span><span class="m">00000109</span>
-<span class="w">    </span>type:<span class="w"> </span>CONFIGS_GROUP<span class="w"> </span>controller<span class="w"> </span>peri<span class="w"> </span>group<span class="w"> </span>peri_i2c0_sda<span class="w"> </span><span class="o">(</span><span class="m">4</span><span class="o">)</span>config<span class="w"> </span><span class="m">00000109</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:~# cat /sys/kernel/debug/pinctrl/pinctrl-handles
+Requested pin control handlers their pinmux maps:
+device: i2c0 current state: default
+  state: default
+    type: MUX_GROUP controller peri group: peri_i2c0_scl (3) function: peri_i2c0 (6)
+    type: MUX_GROUP controller peri group: peri_i2c0_sda (4) function: peri_i2c0 (6)
+    type: CONFIGS_GROUP controller peri group peri_i2c0_scl (3)config 00000109
+    type: CONFIGS_GROUP controller peri group peri_i2c0_sda (4)config 00000109
+  state: gpio
+    type: MUX_GROUP controller peri group: peri_i2c0_scl (3) function: peri_gpio (1)
+    type: MUX_GROUP controller peri group: peri_i2c0_sda (4) function: peri_gpio (1)
+    type: CONFIGS_GROUP controller peri group peri_i2c0_scl (3)config 00000109
+    type: CONFIGS_GROUP controller peri group peri_i2c0_sda (4)config 00000109
 
 ...
 </pre></div>
 </div>
 <p><strong>/sys/kernel/debug/pinctrl/pinctrl-maps</strong></p>
 <p>View used pin maps, including the controller each used pin belongs to, which devices are using it, its pinctrl state, pin group, and its multiplexed function.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/pinctrl/pinctrl-maps
-Pinctrl<span class="w"> </span>maps:
-device<span class="w"> </span>i2c0
-state<span class="w"> </span>default
-<span class="nb">type</span><span class="w"> </span>MUX_GROUP<span class="w"> </span><span class="o">(</span><span class="m">2</span><span class="o">)</span>
-controlling<span class="w"> </span>device<span class="w"> </span>pinctrl@25009000
-group<span class="w"> </span>peri_i2c0_scl
-<span class="k">function</span><span class="w"> </span>peri_i2c0
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:~# cat /sys/kernel/debug/pinctrl/pinctrl-maps
+Pinctrl maps:
+device i2c0
+state default
+type MUX_GROUP (2)
+controlling device pinctrl@25009000
+group peri_i2c0_scl
+function peri_i2c0
 
-device<span class="w"> </span>i2c0
-state<span class="w"> </span>default
-<span class="nb">type</span><span class="w"> </span>MUX_GROUP<span class="w"> </span><span class="o">(</span><span class="m">2</span><span class="o">)</span>
-controlling<span class="w"> </span>device<span class="w"> </span>pinctrl@25009000
-group<span class="w"> </span>peri_i2c0_sda
-<span class="k">function</span><span class="w"> </span>peri_i2c0
+device i2c0
+state default
+type MUX_GROUP (2)
+controlling device pinctrl@25009000
+group peri_i2c0_sda
+function peri_i2c0
 
-device<span class="w"> </span>i2c0
-state<span class="w"> </span>default
-<span class="nb">type</span><span class="w"> </span>CONFIGS_GROUP<span class="w"> </span><span class="o">(</span><span class="m">4</span><span class="o">)</span>
-controlling<span class="w"> </span>device<span class="w"> </span>pinctrl@25009000
-group<span class="w"> </span>peri_i2c0_scl
-config<span class="w"> </span><span class="m">00000109</span>
+device i2c0
+state default
+type CONFIGS_GROUP (4)
+controlling device pinctrl@25009000
+group peri_i2c0_scl
+config 00000109
 
-device<span class="w"> </span>i2c0
-state<span class="w"> </span>default
-<span class="nb">type</span><span class="w"> </span>CONFIGS_GROUP<span class="w"> </span><span class="o">(</span><span class="m">4</span><span class="o">)</span>
-controlling<span class="w"> </span>device<span class="w"> </span>pinctrl@25009000
-group<span class="w"> </span>peri_i2c0_sda
-config<span class="w"> </span><span class="m">00000109</span>
+device i2c0
+state default
+type CONFIGS_GROUP (4)
+controlling device pinctrl@25009000
+group peri_i2c0_sda
+config 00000109
 
 ...
 </pre></div>
 </div>
 <p><strong>/sys/kernel/debug/&lt;pinctrl_dev&gt;/pinconf-pins</strong></p>
 <p>View information for each pin, including register address and value for pinmux, register address and value for pinconf, whether voltage conversion is supported, and voltage value.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins
-Pin<span class="w"> </span>config<span class="w"> </span>settings<span class="w"> </span>per<span class="w"> </span>pin
-Format:<span class="w"> </span>pin<span class="w"> </span><span class="o">(</span>name<span class="o">)</span>:<span class="w"> </span>configs
-pin<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>CAM_PINT<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">2</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">0</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009060</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008010</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SENSOR4_ERR<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">2</span>,8,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009064</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008014</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">(</span>SENSOR5_ERR<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">4</span>,8,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009068</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008018</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="o">(</span>I2C0_SCL<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">6</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>2500906c:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>2500801c:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="o">(</span>I2C0_SDA<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">6</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009070</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008020</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="o">(</span>I2C1_SCL<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">7</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009074</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008024</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="o">(</span>I2C1_SDA<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">7</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009078</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008028</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">(</span>SPI0_CSN0<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">2</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">9</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>2500907c:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>2500802c:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="o">(</span>SPI0_CSN1<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">10</span>,11,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009080</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008030</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">9</span><span class="w"> </span><span class="o">(</span>SPI0_SCLK<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">2</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">12</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009084</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008034</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="o">(</span>SPI0_MOSI<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">13</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009088</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008038</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">11</span><span class="w"> </span><span class="o">(</span>SPI0_MISO<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">14</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>2500908c:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>2500803c:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="o">(</span>I2C3_SCL<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">2</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">15</span>,16,17,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009090</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008040</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">13</span><span class="w"> </span><span class="o">(</span>I2C3_SDA<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">15</span>,18,19,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009094</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008044</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">14</span><span class="w"> </span><span class="o">(</span>SPI1_CSN0<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">20</span>,53,21,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009098</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008048</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="o">(</span>SPI1_CSN1<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">22</span>,23,24,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>2500909c:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>2500804c:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="o">(</span>SPI1_SCLK<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">25</span>,53,26,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090a0:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008050</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="o">(</span>SPI1_MOSI<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">27</span>,53,28,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090a4:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008054</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">18</span><span class="w"> </span><span class="o">(</span>SPI1_MISO<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">29</span>,53,30,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090a8:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008058</span>:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="o">(</span>QSPI_HOLD_IO3<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">31</span>,53,32,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090ac:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>2500805c:<span class="w"> </span><span class="m">38</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="o">(</span>QSPI_SCK<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">31</span>,53,21,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090b0:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008060</span>:<span class="w"> </span><span class="m">38</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">21</span><span class="w"> </span><span class="o">(</span>QSPI_SO_IO1<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">31</span>,53,28,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090b4:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008064</span>:<span class="w"> </span><span class="m">38</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="o">(</span>QSPI_SI_IO0<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">31</span>,53,32,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090b8:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008068</span>:<span class="w"> </span><span class="m">38</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">23</span><span class="w"> </span><span class="o">(</span>QSPI_CSN<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">31</span>,53,24,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090bc:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>2500806c:<span class="w"> </span><span class="m">38</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="o">(</span>QSPI_WP_IO2<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">31</span>,53,30,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090c0:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008070</span>:<span class="w"> </span><span class="m">38</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">25</span><span class="w"> </span><span class="o">(</span>XTALO1_25M<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">33</span>,53,34,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090c4:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008074</span>:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="o">(</span>EMMC_DATA4<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">35</span>,36,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090c8:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008078</span>:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">27</span><span class="w"> </span><span class="o">(</span>EMMC_DATA5<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">35</span>,37,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090cc:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>2500807c:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="o">(</span>EMMC_DATA6<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">35</span>,38,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090d0:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008080</span>:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">29</span><span class="w"> </span><span class="o">(</span>EMMC_DATA7<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">35</span>,39,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090d4:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008084</span>:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">30</span><span class="w"> </span><span class="o">(</span>EMMC_STRB<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">35</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090d8:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008088</span>:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">31</span><span class="w"> </span><span class="o">(</span>EMMC_CLK<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">35</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090dc:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>2500808c:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">32</span><span class="w"> </span><span class="o">(</span>EMMC_CMD<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">35</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090e0:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008090</span>:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">33</span><span class="w"> </span><span class="o">(</span>EMMC_DATA0<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">35</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090e4:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008094</span>:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">34</span><span class="w"> </span><span class="o">(</span>EMMC_DATA1<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">35</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090e8:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span><span class="m">25008098</span>:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">35</span><span class="w"> </span><span class="o">(</span>EMMC_DATA2<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">35</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090ec:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>2500809c:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">36</span><span class="w"> </span><span class="o">(</span>EMMC_DATA3<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">35</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090f0:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080a0:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">37</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_EN<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">40</span>,34,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090f4:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080a4:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">38</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D3<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">41</span>,21,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090f8:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080a8:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">39</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D2<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">42</span>,24,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>250090fc:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080ac:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_CLK<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">43</span>,32,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009100</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080b0:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">41</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D1<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">44</span>,28,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009104</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080b4:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D0<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">45</span>,30,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009108</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080b8:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">43</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_CLK<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">4</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">43</span>,32,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>2500910c:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080bc:<span class="w"> </span><span class="m">31</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">44</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_DV<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">2</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">46</span>,26,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009110</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080c0:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">45</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D3<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">41</span>,21,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009114</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080c4:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">46</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D2<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">42</span>,24,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009118</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080c8:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">47</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D1<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">44</span>,28,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>2500911c:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080cc:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D0<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">45</span>,30,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009120</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080d0:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">49</span><span class="w"> </span><span class="o">(</span>EMAC0_MDC<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">2</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">47</span>,19,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009124</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080d4:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="o">(</span>EMAC0_MDIO<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">48</span>,17,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009128</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080d8:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">51</span><span class="w"> </span><span class="o">(</span>UART0_TXD<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">2</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">49</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span>2500912c:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080dc:<span class="w"> </span><span class="m">51</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">52</span><span class="w"> </span><span class="o">(</span>UART0_RXD<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">50</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009130</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080e0:<span class="w"> </span><span class="m">51</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">53</span><span class="w"> </span><span class="o">(</span>PERI_RSTO<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">51</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009134</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080e4:<span class="w"> </span><span class="m">52</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
-pin<span class="w"> </span><span class="m">54</span><span class="w"> </span><span class="o">(</span>GNSS_INT<span class="o">)</span>:<span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="m">3</span>,<span class="w"> </span>pwr<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>funs:<span class="o">(</span><span class="m">52</span>,53,53,1,<span class="o">)</span>,<span class="w"> </span>mux<span class="o">(</span><span class="m">25009138</span>:<span class="w"> </span><span class="m">3</span><span class="o">)</span>,<span class="w"> </span>cfg<span class="o">(</span>250080e8:<span class="w"> </span><span class="m">32</span><span class="o">)</span>,<span class="w"> </span>pwr<span class="o">(</span><span class="m">25009040</span>:<span class="w"> </span><span class="m">0</span><span class="o">)</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:/# cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins
+Pin config settings per pin
+Format: pin (name): configs
+pin 0 (CAM_PINT): type 2, pwr 0, funs:(0,53,53,1,), mux(25009060: 3), cfg(25008010: 32), pwr(25009040: 0)
+pin 1 (SENSOR4_ERR): type 3, pwr 0, funs:(2,8,53,1,), mux(25009064: 3), cfg(25008014: 32), pwr(25009040: 0)
+pin 2 (SENSOR5_ERR): type 3, pwr 0, funs:(4,8,53,1,), mux(25009068: 3), cfg(25008018: 32), pwr(25009040: 0)
+pin 3 (I2C0_SCL): type 3, pwr 0, funs:(6,53,53,1,), mux(2500906c: 0), cfg(2500801c: 32), pwr(25009040: 0)
+pin 4 (I2C0_SDA): type 3, pwr 0, funs:(6,53,53,1,), mux(25009070: 0), cfg(25008020: 32), pwr(25009040: 0)
+pin 5 (I2C1_SCL): type 3, pwr 0, funs:(7,53,53,1,), mux(25009074: 3), cfg(25008024: 32), pwr(25009040: 0)
+pin 6 (I2C1_SDA): type 3, pwr 0, funs:(7,53,53,1,), mux(25009078: 3), cfg(25008028: 32), pwr(25009040: 0)
+pin 7 (SPI0_CSN0): type 2, pwr 0, funs:(9,53,53,1,), mux(2500907c: 3), cfg(2500802c: 32), pwr(25009040: 0)
+pin 8 (SPI0_CSN1): type 3, pwr 0, funs:(10,11,53,1,), mux(25009080: 3), cfg(25008030: 32), pwr(25009040: 0)
+pin 9 (SPI0_SCLK): type 2, pwr 0, funs:(12,53,53,1,), mux(25009084: 3), cfg(25008034: 32), pwr(25009040: 0)
+pin 10 (SPI0_MOSI): type 3, pwr 0, funs:(13,53,53,1,), mux(25009088: 3), cfg(25008038: 32), pwr(25009040: 0)
+pin 11 (SPI0_MISO): type 3, pwr 0, funs:(14,53,53,1,), mux(2500908c: 3), cfg(2500803c: 32), pwr(25009040: 0)
+pin 12 (I2C3_SCL): type 2, pwr 0, funs:(15,16,17,1,), mux(25009090: 3), cfg(25008040: 32), pwr(25009040: 0)
+pin 13 (I2C3_SDA): type 3, pwr 0, funs:(15,18,19,1,), mux(25009094: 3), cfg(25008044: 32), pwr(25009040: 0)
+pin 14 (SPI1_CSN0): type 3, pwr 0, funs:(20,53,21,1,), mux(25009098: 3), cfg(25008048: 32), pwr(25009040: 0)
+pin 15 (SPI1_CSN1): type 3, pwr 0, funs:(22,23,24,1,), mux(2500909c: 3), cfg(2500804c: 32), pwr(25009040: 0)
+pin 16 (SPI1_SCLK): type 3, pwr 0, funs:(25,53,26,1,), mux(250090a0: 3), cfg(25008050: 32), pwr(25009040: 0)
+pin 17 (SPI1_MOSI): type 3, pwr 0, funs:(27,53,28,1,), mux(250090a4: 3), cfg(25008054: 32), pwr(25009040: 0)
+pin 18 (SPI1_MISO): type 3, pwr 0, funs:(29,53,30,1,), mux(250090a8: 3), cfg(25008058: 32), pwr(25009040: 0)
+pin 19 (QSPI_HOLD_IO3): type 1, pwr 1, funs:(31,53,32,1,), mux(250090ac: 3), cfg(2500805c: 38), pwr(25009040: 0)
+pin 20 (QSPI_SCK): type 1, pwr 1, funs:(31,53,21,1,), mux(250090b0: 3), cfg(25008060: 38), pwr(25009040: 0)
+pin 21 (QSPI_SO_IO1): type 4, pwr 1, funs:(31,53,28,1,), mux(250090b4: 3), cfg(25008064: 38), pwr(25009040: 0)
+pin 22 (QSPI_SI_IO0): type 1, pwr 1, funs:(31,53,32,1,), mux(250090b8: 3), cfg(25008068: 38), pwr(25009040: 0)
+pin 23 (QSPI_CSN): type 4, pwr 1, funs:(31,53,24,1,), mux(250090bc: 3), cfg(2500806c: 38), pwr(25009040: 0)
+pin 24 (QSPI_WP_IO2): type 4, pwr 1, funs:(31,53,30,1,), mux(250090c0: 3), cfg(25008070: 38), pwr(25009040: 0)
+pin 25 (XTALO1_25M): type 1, pwr 0, funs:(33,53,34,1,), mux(250090c4: 3), cfg(25008074: 31), pwr(25009040: 0)
+pin 26 (EMMC_DATA4): type 1, pwr 0, funs:(35,36,53,1,), mux(250090c8: 3), cfg(25008078: 31), pwr(25009040: 0)
+pin 27 (EMMC_DATA5): type 4, pwr 0, funs:(35,37,53,1,), mux(250090cc: 3), cfg(2500807c: 31), pwr(25009040: 0)
+pin 28 (EMMC_DATA6): type 4, pwr 0, funs:(35,38,53,1,), mux(250090d0: 3), cfg(25008080: 31), pwr(25009040: 0)
+pin 29 (EMMC_DATA7): type 4, pwr 0, funs:(35,39,53,1,), mux(250090d4: 3), cfg(25008084: 31), pwr(25009040: 0)
+pin 30 (EMMC_STRB): type 1, pwr 0, funs:(35,53,53,1,), mux(250090d8: 3), cfg(25008088: 31), pwr(25009040: 0)
+pin 31 (EMMC_CLK): type 4, pwr 1, funs:(35,53,53,1,), mux(250090dc: 3), cfg(2500808c: 31), pwr(25009040: 0)
+pin 32 (EMMC_CMD): type 1, pwr 1, funs:(35,53,53,1,), mux(250090e0: 3), cfg(25008090: 31), pwr(25009040: 0)
+pin 33 (EMMC_DATA0): type 4, pwr 1, funs:(35,53,53,1,), mux(250090e4: 3), cfg(25008094: 31), pwr(25009040: 0)
+pin 34 (EMMC_DATA1): type 4, pwr 1, funs:(35,53,53,1,), mux(250090e8: 3), cfg(25008098: 31), pwr(25009040: 0)
+pin 35 (EMMC_DATA2): type 4, pwr 1, funs:(35,53,53,1,), mux(250090ec: 3), cfg(2500809c: 31), pwr(25009040: 0)
+pin 36 (EMMC_DATA3): type 4, pwr 1, funs:(35,53,53,1,), mux(250090f0: 3), cfg(250080a0: 31), pwr(25009040: 0)
+pin 37 (EMAC0_TX_EN): type 1, pwr 0, funs:(40,34,53,1,), mux(250090f4: 0), cfg(250080a4: 31), pwr(25009040: 0)
+pin 38 (EMAC0_TX_D3): type 4, pwr 0, funs:(41,21,53,1,), mux(250090f8: 0), cfg(250080a8: 31), pwr(25009040: 0)
+pin 39 (EMAC0_TX_D2): type 4, pwr 0, funs:(42,24,53,1,), mux(250090fc: 0), cfg(250080ac: 31), pwr(25009040: 0)
+pin 40 (EMAC0_TX_CLK): type 1, pwr 0, funs:(43,32,53,1,), mux(25009100: 0), cfg(250080b0: 31), pwr(25009040: 0)
+pin 41 (EMAC0_TX_D1): type 4, pwr 0, funs:(44,28,53,1,), mux(25009104: 0), cfg(250080b4: 31), pwr(25009040: 0)
+pin 42 (EMAC0_TX_D0): type 4, pwr 0, funs:(45,30,53,1,), mux(25009108: 0), cfg(250080b8: 31), pwr(25009040: 0)
+pin 43 (EMAC0_RX_CLK): type 4, pwr 0, funs:(43,32,53,1,), mux(2500910c: 0), cfg(250080bc: 31), pwr(25009040: 0)
+pin 44 (EMAC0_RX_DV): type 2, pwr 0, funs:(46,26,53,1,), mux(25009110: 0), cfg(250080c0: 32), pwr(25009040: 0)
+pin 45 (EMAC0_RX_D3): type 3, pwr 0, funs:(41,21,53,1,), mux(25009114: 0), cfg(250080c4: 32), pwr(25009040: 0)
+pin 46 (EMAC0_RX_D2): type 3, pwr 0, funs:(42,24,53,1,), mux(25009118: 0), cfg(250080c8: 32), pwr(25009040: 0)
+pin 47 (EMAC0_RX_D1): type 3, pwr 0, funs:(44,28,53,1,), mux(2500911c: 0), cfg(250080cc: 32), pwr(25009040: 0)
+pin 48 (EMAC0_RX_D0): type 3, pwr 0, funs:(45,30,53,1,), mux(25009120: 0), cfg(250080d0: 32), pwr(25009040: 0)
+pin 49 (EMAC0_MDC): type 2, pwr 0, funs:(47,19,53,1,), mux(25009124: 0), cfg(250080d4: 32), pwr(25009040: 0)
+pin 50 (EMAC0_MDIO): type 3, pwr 0, funs:(48,17,53,1,), mux(25009128: 0), cfg(250080d8: 32), pwr(25009040: 0)
+pin 51 (UART0_TXD): type 2, pwr 0, funs:(49,53,53,1,), mux(2500912c: 0), cfg(250080dc: 51), pwr(25009040: 0)
+pin 52 (UART0_RXD): type 3, pwr 0, funs:(50,53,53,1,), mux(25009130: 0), cfg(250080e0: 51), pwr(25009040: 0)
+pin 53 (PERI_RSTO): type 3, pwr 0, funs:(51,53,53,1,), mux(25009134: 3), cfg(250080e4: 52), pwr(25009040: 0)
+pin 54 (GNSS_INT): type 3, pwr 0, funs:(52,53,53,1,), mux(25009138: 3), cfg(250080e8: 32), pwr(25009040: 0)
 </pre></div>
 </div>
 <p><strong>/sys/kernel/debug/&lt;pinctrl_dev&gt;/pinconf-groups</strong></p>
 <p>View electrical attribute configurations for each pin group, such as pull-up/down, input enable, Schmitt trigger, slew rate, etc.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/kernel/debug/pinctrl@25009000-peri/pinconf-groups
-Pin<span class="w"> </span>config<span class="w"> </span>settings<span class="w"> </span>per<span class="w"> </span>pin<span class="w"> </span>group
-Format:<span class="w"> </span>group<span class="w"> </span><span class="o">(</span>name<span class="o">)</span>:<span class="w"> </span>configs
-<span class="m">0</span><span class="w"> </span><span class="o">(</span>peri_cam_pint<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>output<span class="w"> </span>drive<span class="w"> </span>strength<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mA<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONF
-<span class="m">1</span><span class="w"> </span><span class="o">(</span>peri_sensor4_err<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">2</span><span class="w"> </span><span class="o">(</span>peri_sensor5_err<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">3</span><span class="w"> </span><span class="o">(</span>peri_i2c0_scl<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">4</span><span class="w"> </span><span class="o">(</span>peri_i2c0_sda<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">5</span><span class="w"> </span><span class="o">(</span>peri_i2c1_scl<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">6</span><span class="w"> </span><span class="o">(</span>peri_i2c1_sda<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">7</span><span class="w"> </span><span class="o">(</span>peri_spi0_csn0<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>output<span class="w"> </span>drive<span class="w"> </span>strength<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mA<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CON
-<span class="m">8</span><span class="w"> </span><span class="o">(</span>peri_spi0_csn1<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">9</span><span class="w"> </span><span class="o">(</span>peri_spi0_sclk<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>output<span class="w"> </span>drive<span class="w"> </span>strength<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mA<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CON
-<span class="m">10</span><span class="w"> </span><span class="o">(</span>peri_spi0_mosi<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">11</span><span class="w"> </span><span class="o">(</span>peri_spi0_miso<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">12</span><span class="w"> </span><span class="o">(</span>peri_i2c3_scl<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>output<span class="w"> </span>drive<span class="w"> </span>strength<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mA<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CON
-<span class="m">13</span><span class="w"> </span><span class="o">(</span>peri_i2c3_sda<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">14</span><span class="w"> </span><span class="o">(</span>peri_spi1_csn0<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">15</span><span class="w"> </span><span class="o">(</span>peri_spi1_csn1<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">16</span><span class="w"> </span><span class="o">(</span>peri_spi1_sclk<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">17</span><span class="w"> </span><span class="o">(</span>peri_spi1_mosi<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">18</span><span class="w"> </span><span class="o">(</span>peri_spi1_miso<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">19</span><span class="w"> </span><span class="o">(</span>peri_qspi_hold_io3<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>output<span class="w"> </span>drive<span class="w"> </span>strength<span class="w"> </span><span class="o">(</span><span class="m">3</span><span class="w"> </span>mA<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>po<span class="o">)</span>
-<span class="m">20</span><span class="w"> </span><span class="o">(</span>peri_qspi_sck<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>output<span class="w"> </span>drive<span class="w"> </span>strength<span class="w"> </span><span class="o">(</span><span class="m">3</span><span class="w"> </span>mA<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>power<span class="w"> </span><span class="o">()</span>
-<span class="m">21</span><span class="w"> </span><span class="o">(</span>peri_qspi_so_io1<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>power<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mode<span class="o">)</span>
-<span class="m">22</span><span class="w"> </span><span class="o">(</span>peri_qspi_si_io0<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>output<span class="w"> </span>drive<span class="w"> </span>strength<span class="w"> </span><span class="o">(</span><span class="m">3</span><span class="w"> </span>mA<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>powe<span class="o">)</span>
-<span class="m">23</span><span class="w"> </span><span class="o">(</span>peri_qspi_csn<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>power<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mode<span class="o">)</span>
-<span class="m">24</span><span class="w"> </span><span class="o">(</span>peri_qspi_wp_io2<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>power<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mode<span class="o">)</span>
-<span class="m">25</span><span class="w"> </span><span class="o">(</span>peri_xtalo1_25m<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">9</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span>
-<span class="m">26</span><span class="w"> </span><span class="o">(</span>peri_emmc_data4<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">9</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span>
-<span class="m">27</span><span class="w"> </span><span class="o">(</span>peri_emmc_data5<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">28</span><span class="w"> </span><span class="o">(</span>peri_emmc_data6<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">29</span><span class="w"> </span><span class="o">(</span>peri_emmc_data7<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">30</span><span class="w"> </span><span class="o">(</span>peri_emmc_strb<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">9</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span>
-<span class="m">31</span><span class="w"> </span><span class="o">(</span>peri_emmc_clk<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>power<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mode<span class="o">)</span>
-<span class="m">32</span><span class="w"> </span><span class="o">(</span>peri_emmc_cmd<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">9</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>power<span class="w"> </span><span class="o">)</span>
-<span class="m">33</span><span class="w"> </span><span class="o">(</span>peri_emmc_data0<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>power<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mode<span class="o">)</span>
-<span class="m">34</span><span class="w"> </span><span class="o">(</span>peri_emmc_data1<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>power<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mode<span class="o">)</span>
-<span class="m">35</span><span class="w"> </span><span class="o">(</span>peri_emmc_data2<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>power<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mode<span class="o">)</span>
-<span class="m">36</span><span class="w"> </span><span class="o">(</span>peri_emmc_data3<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>,<span class="w"> </span>pin<span class="w"> </span>low<span class="w"> </span>power<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mode<span class="o">)</span>
-<span class="m">37</span><span class="w"> </span><span class="o">(</span>peri_emac0_tx_en<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">9</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span>
-<span class="m">38</span><span class="w"> </span><span class="o">(</span>peri_emac0_tx_d3<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">39</span><span class="w"> </span><span class="o">(</span>peri_emac0_tx_d2<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">40</span><span class="w"> </span><span class="o">(</span>peri_emac0_tx_clk<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">9</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span>
-<span class="m">41</span><span class="w"> </span><span class="o">(</span>peri_emac0_tx_d1<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">42</span><span class="w"> </span><span class="o">(</span>peri_emac0_tx_d0<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">43</span><span class="w"> </span><span class="o">(</span>peri_emac0_rx_clk<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">44</span><span class="w"> </span><span class="o">(</span>peri_emac0_rx_dv<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>output<span class="w"> </span>drive<span class="w"> </span>strength<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mA<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span><span class="w"> </span>ERROR<span class="w"> </span>READING
-<span class="m">45</span><span class="w"> </span><span class="o">(</span>peri_emac0_rx_d3<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">46</span><span class="w"> </span><span class="o">(</span>peri_emac0_rx_d2<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">47</span><span class="w"> </span><span class="o">(</span>peri_emac0_rx_d1<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">48</span><span class="w"> </span><span class="o">(</span>peri_emac0_rx_d0<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">49</span><span class="w"> </span><span class="o">(</span>peri_emac0_mdc<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>output<span class="w"> </span>drive<span class="w"> </span>strength<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>mA<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CO
-<span class="m">50</span><span class="w"> </span><span class="o">(</span>peri_emac0_mdio<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">51</span><span class="w"> </span><span class="o">(</span>peri_uart0_txd<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">9</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">14</span><span class="w"> </span>ERROR<span class="w"> </span>READING<span class="w"> </span>C
-<span class="m">52</span><span class="w"> </span><span class="o">(</span>peri_uart0_rxd<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">53</span><span class="w"> </span><span class="o">(</span>peri_peri_rsto<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
-<span class="m">54</span><span class="w"> </span><span class="o">(</span>peri_gnss_int<span class="o">)</span>:<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>disabled,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>down<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>,<span class="w"> </span>input<span class="w"> </span>bias<span class="w"> </span>pull<span class="w"> </span>up<span class="w"> </span><span class="o">(</span><span class="m">0</span><span class="w"> </span>ohms<span class="o">)</span>ERROR<span class="w"> </span>READING<span class="w"> </span>CONFIG<span class="w"> </span>SETTING<span class="w"> </span><span class="m">12</span>
+<p>For example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-groups
+Pin config settings per pin group
+Format: group (name): configs
+0 (peri_cam_pint): input bias disabled, output drive strength (2 mA)
+...
 </pre></div>
 </div>
 <p><strong>/sys/kernel/debug/&lt;pinctrl_dev&gt;/pingroups</strong></p>
 <p>View pin configurations within each pin group. In J6X, each pin forms its own group.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/pinctrl@25009000-peri/pingroups
-registered<span class="w"> </span>pin<span class="w"> </span>groups:
-group:<span class="w"> </span>peri_cam_pint
-pin<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>CAM_PINT<span class="o">)</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:/# cat /sys/kernel/debug/pinctrl@25009000-peri/pingroups
+registered pin groups:
+group: peri_cam_pint
+pin 0 (CAM_PINT)
 
-group:<span class="w"> </span>peri_sensor4_err
-pin<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SENSOR4_ERR<span class="o">)</span>
+group: peri_sensor4_err
+pin 1 (SENSOR4_ERR)
 
-group:<span class="w"> </span>peri_sensor5_err
-pin<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">(</span>SENSOR5_ERR<span class="o">)</span>
+group: peri_sensor5_err
+pin 2 (SENSOR5_ERR)
 
-group:<span class="w"> </span>peri_i2c0_scl
-pin<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="o">(</span>I2C0_SCL<span class="o">)</span>
+group: peri_i2c0_scl
+pin 3 (I2C0_SCL)
 
-group:<span class="w"> </span>peri_i2c0_sda
-pin<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="o">(</span>I2C0_SDA<span class="o">)</span>
+group: peri_i2c0_sda
+pin 4 (I2C0_SDA)
 
-group:<span class="w"> </span>peri_i2c1_scl
-pin<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="o">(</span>I2C1_SCL<span class="o">)</span>
+group: peri_i2c1_scl
+pin 5 (I2C1_SCL)
 
-group:<span class="w"> </span>peri_i2c1_sda
-pin<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="o">(</span>I2C1_SDA<span class="o">)</span>
+group: peri_i2c1_sda
+pin 6 (I2C1_SDA)
 
-group:<span class="w"> </span>peri_spi0_csn0
-pin<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">(</span>SPI0_CSN0<span class="o">)</span>
+group: peri_spi0_csn0
+pin 7 (SPI0_CSN0)
 
-group:<span class="w"> </span>peri_spi0_csn1
-pin<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="o">(</span>SPI0_CSN1<span class="o">)</span>
+group: peri_spi0_csn1
+pin 8 (SPI0_CSN1)
 
-group:<span class="w"> </span>peri_spi0_sclk
-pin<span class="w"> </span><span class="m">9</span><span class="w"> </span><span class="o">(</span>SPI0_SCLK<span class="o">)</span>
+group: peri_spi0_sclk
+pin 9 (SPI0_SCLK)
 
-group:<span class="w"> </span>peri_spi0_mosi
-pin<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="o">(</span>SPI0_MOSI<span class="o">)</span>
+group: peri_spi0_mosi
+pin 10 (SPI0_MOSI)
 
-group:<span class="w"> </span>peri_spi0_miso
-pin<span class="w"> </span><span class="m">11</span><span class="w"> </span><span class="o">(</span>SPI0_MISO<span class="o">)</span>
+group: peri_spi0_miso
+pin 11 (SPI0_MISO)
 
-group:<span class="w"> </span>peri_i2c3_scl
-pin<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="o">(</span>I2C3_SCL<span class="o">)</span>
+group: peri_i2c3_scl
+pin 12 (I2C3_SCL)
 
-group:<span class="w"> </span>peri_i2c3_sda
-pin<span class="w"> </span><span class="m">13</span><span class="w"> </span><span class="o">(</span>I2C3_SDA<span class="o">)</span>
+group: peri_i2c3_sda
+pin 13 (I2C3_SDA)
 
-group:<span class="w"> </span>peri_spi1_csn0
-pin<span class="w"> </span><span class="m">14</span><span class="w"> </span><span class="o">(</span>SPI1_CSN0<span class="o">)</span>
+group: peri_spi1_csn0
+pin 14 (SPI1_CSN0)
 
-group:<span class="w"> </span>peri_spi1_csn1
-pin<span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="o">(</span>SPI1_CSN1<span class="o">)</span>
+group: peri_spi1_csn1
+pin 15 (SPI1_CSN1)
 
-group:<span class="w"> </span>peri_spi1_sclk
-pin<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="o">(</span>SPI1_SCLK<span class="o">)</span>
+group: peri_spi1_sclk
+pin 16 (SPI1_SCLK)
 
-group:<span class="w"> </span>peri_spi1_mosi
-pin<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="o">(</span>SPI1_MOSI<span class="o">)</span>
+group: peri_spi1_mosi
+pin 17 (SPI1_MOSI)
 
-group:<span class="w"> </span>peri_spi1_miso
-pin<span class="w"> </span><span class="m">18</span><span class="w"> </span><span class="o">(</span>SPI1_MISO<span class="o">)</span>
+group: peri_spi1_miso
+pin 18 (SPI1_MISO)
 
-group:<span class="w"> </span>peri_qspi_hold_io3
-pin<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="o">(</span>QSPI_HOLD_IO3<span class="o">)</span>
+group: peri_qspi_hold_io3
+pin 19 (QSPI_HOLD_IO3)
 
-group:<span class="w"> </span>peri_qspi_sck
-pin<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="o">(</span>QSPI_SCK<span class="o">)</span>
+group: peri_qspi_sck
+pin 20 (QSPI_SCK)
 
-group:<span class="w"> </span>peri_qspi_so_io1
-pin<span class="w"> </span><span class="m">21</span><span class="w"> </span><span class="o">(</span>QSPI_SO_IO1<span class="o">)</span>
+group: peri_qspi_so_io1
+pin 21 (QSPI_SO_IO1)
 
-group:<span class="w"> </span>peri_qspi_si_io0
-pin<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="o">(</span>QSPI_SI_IO0<span class="o">)</span>
+group: peri_qspi_si_io0
+pin 22 (QSPI_SI_IO0)
 
-group:<span class="w"> </span>peri_qspi_csn
-pin<span class="w"> </span><span class="m">23</span><span class="w"> </span><span class="o">(</span>QSPI_CSN<span class="o">)</span>
+group: peri_qspi_csn
+pin 23 (QSPI_CSN)
 
-group:<span class="w"> </span>peri_qspi_wp_io2
-pin<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="o">(</span>QSPI_WP_IO2<span class="o">)</span>
+group: peri_qspi_wp_io2
+pin 24 (QSPI_WP_IO2)
 
-group:<span class="w"> </span>peri_xtalo1_25m
-pin<span class="w"> </span><span class="m">25</span><span class="w"> </span><span class="o">(</span>XTALO1_25M<span class="o">)</span>
+group: peri_xtalo1_25m
+pin 25 (XTALO1_25M)
 
-group:<span class="w"> </span>peri_emmc_data4
-pin<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="o">(</span>EMMC_DATA4<span class="o">)</span>
+group: peri_emmc_data4
+pin 26 (EMMC_DATA4)
 
-group:<span class="w"> </span>peri_emmc_data5
-pin<span class="w"> </span><span class="m">27</span><span class="w"> </span><span class="o">(</span>EMMC_DATA5<span class="o">)</span>
+group: peri_emmc_data5
+pin 27 (EMMC_DATA5)
 
-group:<span class="w"> </span>peri_emmc_data6
-pin<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="o">(</span>EMMC_DATA6<span class="o">)</span>
+group: peri_emmc_data6
+pin 28 (EMMC_DATA6)
 
-group:<span class="w"> </span>peri_emmc_data7
-pin<span class="w"> </span><span class="m">29</span><span class="w"> </span><span class="o">(</span>EMMC_DATA7<span class="o">)</span>
+group: peri_emmc_data7
+pin 29 (EMMC_DATA7)
 
-group:<span class="w"> </span>peri_emmc_strb
-pin<span class="w"> </span><span class="m">30</span><span class="w"> </span><span class="o">(</span>EMMC_STRB<span class="o">)</span>
+group: peri_emmc_strb
+pin 30 (EMMC_STRB)
 
-group:<span class="w"> </span>peri_emmc_clk
-pin<span class="w"> </span><span class="m">31</span><span class="w"> </span><span class="o">(</span>EMMC_CLK<span class="o">)</span>
+group: peri_emmc_clk
+pin 31 (EMMC_CLK)
 
-group:<span class="w"> </span>peri_emmc_cmd
-pin<span class="w"> </span><span class="m">32</span><span class="w"> </span><span class="o">(</span>EMMC_CMD<span class="o">)</span>
+group: peri_emmc_cmd
+pin 32 (EMMC_CMD)
 
-group:<span class="w"> </span>peri_emmc_data0
-pin<span class="w"> </span><span class="m">33</span><span class="w"> </span><span class="o">(</span>EMMC_DATA0<span class="o">)</span>
+group: peri_emmc_data0
+pin 33 (EMMC_DATA0)
 
-group:<span class="w"> </span>peri_emmc_data1
-pin<span class="w"> </span><span class="m">34</span><span class="w"> </span><span class="o">(</span>EMMC_DATA1<span class="o">)</span>
+group: peri_emmc_data1
+pin 34 (EMMC_DATA1)
 
-group:<span class="w"> </span>peri_emmc_data2
-pin<span class="w"> </span><span class="m">35</span><span class="w"> </span><span class="o">(</span>EMMC_DATA2<span class="o">)</span>
+group: peri_emmc_data2
+pin 35 (EMMC_DATA2)
 
-group:<span class="w"> </span>peri_emmc_data3
-pin<span class="w"> </span><span class="m">36</span><span class="w"> </span><span class="o">(</span>EMMC_DATA3<span class="o">)</span>
+group: peri_emmc_data3
+pin 36 (EMMC_DATA3)
 
-group:<span class="w"> </span>peri_emac0_tx_en
-pin<span class="w"> </span><span class="m">37</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_EN<span class="o">)</span>
+group: peri_emac0_tx_en
+pin 37 (EMAC0_TX_EN)
 
-group:<span class="w"> </span>peri_emac0_tx_d3
-pin<span class="w"> </span><span class="m">38</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D3<span class="o">)</span>
+group: peri_emac0_tx_d3
+pin 38 (EMAC0_TX_D3)
 
-group:<span class="w"> </span>peri_emac0_tx_d2
-pin<span class="w"> </span><span class="m">39</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D2<span class="o">)</span>
+group: peri_emac0_tx_d2
+pin 39 (EMAC0_TX_D2)
 
-group:<span class="w"> </span>peri_emac0_tx_clk
-pin<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_CLK<span class="o">)</span>
+group: peri_emac0_tx_clk
+pin 40 (EMAC0_TX_CLK)
 
-group:<span class="w"> </span>peri_emac0_tx_d1
-pin<span class="w"> </span><span class="m">41</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D1<span class="o">)</span>
+group: peri_emac0_tx_d1
+pin 41 (EMAC0_TX_D1)
 
-group:<span class="w"> </span>peri_emac0_tx_d0
-pin<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D0<span class="o">)</span>
+group: peri_emac0_tx_d0
+pin 42 (EMAC0_TX_D0)
 
-group:<span class="w"> </span>peri_emac0_rx_clk
-pin<span class="w"> </span><span class="m">43</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_CLK<span class="o">)</span>
+group: peri_emac0_rx_clk
+pin 43 (EMAC0_RX_CLK)
 
-group:<span class="w"> </span>peri_emac0_rx_dv
-pin<span class="w"> </span><span class="m">44</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_DV<span class="o">)</span>
+group: peri_emac0_rx_dv
+pin 44 (EMAC0_RX_DV)
 
-group:<span class="w"> </span>peri_emac0_rx_d3
-pin<span class="w"> </span><span class="m">45</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D3<span class="o">)</span>
+group: peri_emac0_rx_d3
+pin 45 (EMAC0_RX_D3)
 
-group:<span class="w"> </span>peri_emac0_rx_d2
-pin<span class="w"> </span><span class="m">46</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D2<span class="o">)</span>
+group: peri_emac0_rx_d2
+pin 46 (EMAC0_RX_D2)
 
-group:<span class="w"> </span>peri_emac0_rx_d1
-pin<span class="w"> </span><span class="m">47</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D1<span class="o">)</span>
+group: peri_emac0_rx_d1
+pin 47 (EMAC0_RX_D1)
 
-group:<span class="w"> </span>peri_emac0_rx_d0
-pin<span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D0<span class="o">)</span>
+group: peri_emac0_rx_d0
+pin 48 (EMAC0_RX_D0)
 
-group:<span class="w"> </span>peri_emac0_mdc
-pin<span class="w"> </span><span class="m">49</span><span class="w"> </span><span class="o">(</span>EMAC0_MDC<span class="o">)</span>
+group: peri_emac0_mdc
+pin 49 (EMAC0_MDC)
 
-group:<span class="w"> </span>peri_emac0_mdio
-pin<span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="o">(</span>EMAC0_MDIO<span class="o">)</span>
+group: peri_emac0_mdio
+pin 50 (EMAC0_MDIO)
 
-group:<span class="w"> </span>peri_uart0_txd
-pin<span class="w"> </span><span class="m">51</span><span class="w"> </span><span class="o">(</span>UART0_TXD<span class="o">)</span>
+group: peri_uart0_txd
+pin 51 (UART0_TXD)
 
-group:<span class="w"> </span>peri_uart0_rxd
-pin<span class="w"> </span><span class="m">52</span><span class="w"> </span><span class="o">(</span>UART0_RXD<span class="o">)</span>
+group: peri_uart0_rxd
+pin 52 (UART0_RXD)
 
-group:<span class="w"> </span>peri_peri_rsto
-pin<span class="w"> </span><span class="m">53</span><span class="w"> </span><span class="o">(</span>PERI_RSTO<span class="o">)</span>
+group: peri_peri_rsto
+pin 53 (PERI_RSTO)
 
-group:<span class="w"> </span>peri_gnss_int
-pin<span class="w"> </span><span class="m">54</span><span class="w"> </span><span class="o">(</span>GNSS_INT<span class="o">)</span>
+group: peri_gnss_int
+pin 54 (GNSS_INT)
 </pre></div>
 </div>
-<p><strong>/sys/kernel/debug//&lt;pinctrl_dev&gt;/pinmux-functions</strong></p>
-<p>Group pins by function.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/kernel/debug/pinctrl@25009000-peri/pinmux-functions
-<span class="k">function</span><span class="w"> </span><span class="m">0</span>:<span class="w"> </span>peri_cam_pint,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_cam_pint<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">1</span>:<span class="w"> </span>peri_gpio,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_cam_pint<span class="w"> </span>peri_sensor4_err<span class="w"> </span>peri_sensor5_err<span class="w"> </span>peri_i2c0_scl<span class="w"> </span>peri_i2c0_sda<span class="w"> </span>peri_i2c1_scl<span class="w"> </span>peri_i2c1_sda<span class="w"> </span>peri_spi0_csn0<span class="w"> </span>peri_spi0_csn1<span class="w"> </span>peri_spi0_sclk<span class="w"> </span>peri_spi0_mosi<span class="w"> </span>peri_spi0_mi<span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">2</span>:<span class="w"> </span>peri_sensor4_err,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_sensor4_err<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">3</span>:<span class="w"> </span>peri_i2c2_scl,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_sensor4_err<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">4</span>:<span class="w"> </span>peri_sensor5_err,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_sensor5_err<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">5</span>:<span class="w"> </span>peri_i2c2_sda,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_sensor5_err<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">6</span>:<span class="w"> </span>peri_i2c0,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_i2c0_scl<span class="w"> </span>peri_i2c0_sda<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">7</span>:<span class="w"> </span>peri_i2c1,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_i2c1_scl<span class="w"> </span>peri_i2c1_sda<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">8</span>:<span class="w"> </span>peri_i2c2,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_sensor4_err<span class="w"> </span>peri_sensor5_err<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">9</span>:<span class="w"> </span>peri_spi0_csn0_spi0_csn0,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi0_csn0<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">10</span>:<span class="w"> </span>peri_spi0_csn1_spi0_csn1,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi0_csn1<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">11</span>:<span class="w"> </span>peri_xtalo2_25m,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi0_csn1<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">12</span>:<span class="w"> </span>peri_spi0_sclk_spi0_sclk,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi0_sclk<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">13</span>:<span class="w"> </span>peri_spi0_mosi_spi0_mosi,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi0_mosi<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">14</span>:<span class="w"> </span>peri_spi0_miso_spi0_miso,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi0_miso<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">15</span>:<span class="w"> </span>peri_i2c3,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_i2c3_scl<span class="w"> </span>peri_i2c3_sda<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">16</span>:<span class="w"> </span>peri_xtalo4_25m,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_i2c3_scl<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">17</span>:<span class="w"> </span>peri_emac1_o,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_i2c3_scl<span class="w"> </span>peri_emac0_mdio<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">18</span>:<span class="w"> </span>peri_xtalo0_25m,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_i2c3_sda<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">19</span>:<span class="w"> </span>peri_emac1_c,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_i2c3_sda<span class="w"> </span>peri_emac0_mdc<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">20</span>:<span class="w"> </span>peri_spi1_csn0_spi1_csn0,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi1_csn0<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">21</span>:<span class="w"> </span>peri_emac1_3,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi1_csn0<span class="w"> </span>peri_qspi_sck<span class="w"> </span>peri_emac0_tx_d3<span class="w"> </span>peri_emac0_rx_d3<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">22</span>:<span class="w"> </span>peri_spi1_csn1_spi1_csn1,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi1_csn1<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">23</span>:<span class="w"> </span>peri_xtalo3_25m,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi1_csn1<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">24</span>:<span class="w"> </span>peri_emac1_2,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi1_csn1<span class="w"> </span>peri_qspi_csn<span class="w"> </span>peri_emac0_tx_d2<span class="w"> </span>peri_emac0_rx_d2<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">25</span>:<span class="w"> </span>peri_spi1_sclk_spi1_sclk,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi1_sclk<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">26</span>:<span class="w"> </span>peri_emac1_v,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi1_sclk<span class="w"> </span>peri_emac0_rx_dv<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">27</span>:<span class="w"> </span>peri_spi1_mosi_spi1_mosi,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi1_mosi<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">28</span>:<span class="w"> </span>peri_emac1_1,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi1_mosi<span class="w"> </span>peri_qspi_so_io1<span class="w"> </span>peri_emac0_tx_d1<span class="w"> </span>peri_emac0_rx_d1<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">29</span>:<span class="w"> </span>peri_spi1_miso_spi1_miso,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi1_miso<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">30</span>:<span class="w"> </span>peri_emac1_0,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_spi1_miso<span class="w"> </span>peri_qspi_wp_io2<span class="w"> </span>peri_emac0_tx_d0<span class="w"> </span>peri_emac0_rx_d0<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">31</span>:<span class="w"> </span>peri_qspi,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_qspi_hold_io3<span class="w"> </span>peri_qspi_sck<span class="w"> </span>peri_qspi_so_io1<span class="w"> </span>peri_qspi_si_io0<span class="w"> </span>peri_qspi_csn<span class="w"> </span>peri_qspi_wp_io2<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">32</span>:<span class="w"> </span>peri_emac1_k,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_qspi_hold_io3<span class="w"> </span>peri_qspi_si_io0<span class="w"> </span>peri_emac0_tx_clk<span class="w"> </span>peri_emac0_rx_clk<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">33</span>:<span class="w"> </span>peri_xtalo1_25m,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_xtalo1_25m<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">34</span>:<span class="w"> </span>peri_emac1_n,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_xtalo1_25m<span class="w"> </span>peri_emac0_tx_en<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">35</span>:<span class="w"> </span>peri_emmc,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emmc_data4<span class="w"> </span>peri_emmc_data5<span class="w"> </span>peri_emmc_data6<span class="w"> </span>peri_emmc_data7<span class="w"> </span>peri_emmc_strb<span class="w"> </span>peri_emmc_clk<span class="w"> </span>peri_emmc_cmd<span class="w"> </span>peri_emmc_data0<span class="w"> </span>peri_emmc_data1<span class="w"> </span>peri_emmc_data2<span class="w"> </span>peri_emmc_data3<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">36</span>:<span class="w"> </span>peri_sd_det_n,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emmc_data4<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">37</span>:<span class="w"> </span>peri_sd_wprot,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emmc_data5<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">38</span>:<span class="w"> </span>peri_sd_1v8,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emmc_data6<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">39</span>:<span class="w"> </span>peri_sd_bus_pow,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emmc_data7<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">40</span>:<span class="w"> </span>peri_emac0_n,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emac0_tx_en<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">41</span>:<span class="w"> </span>peri_emac0_3,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emac0_tx_d3<span class="w"> </span>peri_emac0_rx_d3<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">42</span>:<span class="w"> </span>peri_emac0_2,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emac0_tx_d2<span class="w"> </span>peri_emac0_rx_d2<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">43</span>:<span class="w"> </span>peri_emac0_k,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emac0_tx_clk<span class="w"> </span>peri_emac0_rx_clk<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">44</span>:<span class="w"> </span>peri_emac0_1,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emac0_tx_d1<span class="w"> </span>peri_emac0_rx_d1<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">45</span>:<span class="w"> </span>peri_emac0_0,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emac0_tx_d0<span class="w"> </span>peri_emac0_rx_d0<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">46</span>:<span class="w"> </span>peri_emac0_v,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emac0_rx_dv<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">47</span>:<span class="w"> </span>peri_emac0_c,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emac0_mdc<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">48</span>:<span class="w"> </span>peri_emac0_o,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_emac0_mdio<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">49</span>:<span class="w"> </span>peri_uart0_txd_uart0_txd,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_uart0_txd<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">50</span>:<span class="w"> </span>peri_uart0_rxd_uart0_rxd,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_uart0_rxd<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">51</span>:<span class="w"> </span>peri_peri_rsto,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_peri_rsto<span class="w"> </span><span class="o">]</span>
-<span class="k">function</span><span class="w"> </span><span class="m">52</span>:<span class="w"> </span>peri_gnssdetection,<span class="w"> </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>peri_gnss_int<span class="w"> </span><span class="o">]</span>
+<p><strong>/sys/kernel/debug/&lt;pinctrl_dev&gt;/pinmux-functions</strong></p>
+<p>Group pins by function. Sample output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cat /sys/kernel/debug/pinctrl@25009000-peri/pinmux-functions
+function 0: peri_cam_pint, groups = [ peri_cam_pint ]
+...
 </pre></div>
 </div>
-<p><strong>/sys/kernel/debug//&lt;pinctrl_dev&gt;/pinmux-pins</strong></p>
-<p>View which pins are occupied, whether occupied by MUX or GPIO.</p>
-<blockquote>
-<div><p>cat <a class="reference external" href="mailto:/sys/kernel/debug/pinctrl%4025009000-peri/pinmux-pins">/sys/kernel/debug/pinctrl<span>@</span>25009000-peri/pinmux-pins</a>
+<p><strong>/sys/kernel/debug/&lt;pinctrl_dev&gt;/pinmux-pins</strong></p>
+<p>View which pins are occupied, whether occupied by MUX or GPIO. Sample output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cat /sys/kernel/debug/pinctrl@25009000-peri/pinmux-pins
 Pinmux settings per pin
 Format: pin (name): mux_owner gpio_owner hog?
 pin 0 (CAM_PINT): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 1 (SENSOR4_ERR): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 2 (SENSOR5_ERR): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 3 (I2C0_SCL): i2c0 (GPIO UNCLAIMED) function peri_i2c0 group peri_i2c0_scl
-pin 4 (I2C0_SDA): i2c0 (GPIO UNCLAIMED) function peri_i2c0 group peri_i2c0_sda
-pin 5 (I2C1_SCL): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 6 (I2C1_SDA): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 7 (SPI0_CSN0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 8 (SPI0_CSN1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 9 (SPI0_SCLK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 10 (SPI0_MOSI): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 11 (SPI0_MISO): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 12 (I2C3_SCL): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 13 (I2C3_SDA): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 14 (SPI1_CSN0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 15 (SPI1_CSN1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 16 (SPI1_SCLK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 17 (SPI1_MOSI): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 18 (SPI1_MISO): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 19 (QSPI_HOLD_IO3): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 20 (QSPI_SCK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 21 (QSPI_SO_IO1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 22 (QSPI_SI_IO0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 23 (QSPI_CSN): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 24 (QSPI_WP_IO2): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 25 (XTALO1_25M): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 26 (EMMC_DATA4): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 27 (EMMC_DATA5): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 28 (EMMC_DATA6): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 29 (EMMC_DATA7): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 30 (EMMC_STRB): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 31 (EMMC_CLK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 32 (EMMC_CMD): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 33 (EMMC_DATA0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 34 (EMMC_DATA1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 35 (EMMC_DATA2): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 36 (EMMC_DATA3): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 37 (EMAC0_TX_EN): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 38 (EMAC0_TX_D3): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 39 (EMAC0_TX_D2): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 40 (EMAC0_TX_CLK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 41 (EMAC0_TX_D1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 42 (EMAC0_TX_D0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 43 (EMAC0_RX_CLK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 44 (EMAC0_RX_DV): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 45 (EMAC0_RX_D3): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 46 (EMAC0_RX_D2): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 47 (EMAC0_RX_D1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 48 (EMAC0_RX_D0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 49 (EMAC0_MDC): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 50 (EMAC0_MDIO): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 51 (UART0_TXD): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 52 (UART0_RXD): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 53 (PERI_RSTO): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-pin 54 (GNSS_INT): (MUX UNCLAIMED) (GPIO UNCLAIMED)</p>
-</div></blockquote>
-<p><strong>/sys/kernel/debug/&lt;pinctrl_dev&gt;/pinmux-select</strong></p>
-<p>Query the group and function of each pin via the pinmux-functions node, and set pinmux through the pinmux-select node using parameters group name and func name.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w">  </span><span class="s2">"peri_spi0_csn0  peri_gpio"</span><span class="w">  </span>&gt;<span class="w"> </span>pinmux-select
-<span class="nb">echo</span><span class="w">  </span><span class="s2">"peri_i2c0_scl peri_i2c0"</span><span class="w">  </span>&gt;<span class="w"> </span>pinmux-select
-<span class="nb">echo</span><span class="w">  </span><span class="s2">"peri_i2c0_sda peri_i2c0"</span><span class="w">  </span>&gt;<span class="w"> </span>pinmux-select
+...
 </pre></div>
 </div>
-<p><strong>/sys/kernel/debug//&lt;pinctrl_dev&gt;/pins</strong></p>
+<p><strong>/sys/kernel/debug/&lt;pinctrl_dev&gt;/pinmux-select</strong></p>
+<p>Query the group and function of each pin via the pinmux-functions node, and set pinmux through the pinmux-select node using parameters group name and func name.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>echo  "peri_spi0_csn0  peri_gpio"  &gt; pinmux-select
+echo  "peri_i2c0_scl peri_i2c0"  &gt; pinmux-select
+echo  "peri_i2c0_sda peri_i2c0"  &gt; pinmux-select
+</pre></div>
+</div>
+<p><strong>/sys/kernel/debug/&lt;pinctrl_dev&gt;/pins</strong></p>
 <p>View information for each pin, including pin name and corresponding GPIO pin.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/pinctrl@25009000-peri/pins
-registered<span class="w"> </span>pins:<span class="w"> </span><span class="m">55</span>
-pin<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>CAM_PINT<span class="o">)</span>
-pin<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>SENSOR4_ERR<span class="o">)</span>
-pin<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">(</span>SENSOR5_ERR<span class="o">)</span>
-pin<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="o">(</span>I2C0_SCL<span class="o">)</span>
-pin<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="o">(</span>I2C0_SDA<span class="o">)</span>
-pin<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="o">(</span>I2C1_SCL<span class="o">)</span>
-pin<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="o">(</span>I2C1_SDA<span class="o">)</span>
-pin<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">(</span>SPI0_CSN0<span class="o">)</span>
-pin<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="o">(</span>SPI0_CSN1<span class="o">)</span>
-pin<span class="w"> </span><span class="m">9</span><span class="w"> </span><span class="o">(</span>SPI0_SCLK<span class="o">)</span>
-pin<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="o">(</span>SPI0_MOSI<span class="o">)</span>
-pin<span class="w"> </span><span class="m">11</span><span class="w"> </span><span class="o">(</span>SPI0_MISO<span class="o">)</span>
-pin<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="o">(</span>I2C3_SCL<span class="o">)</span>
-pin<span class="w"> </span><span class="m">13</span><span class="w"> </span><span class="o">(</span>I2C3_SDA<span class="o">)</span>
-pin<span class="w"> </span><span class="m">14</span><span class="w"> </span><span class="o">(</span>SPI1_CSN0<span class="o">)</span>
-pin<span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="o">(</span>SPI1_CSN1<span class="o">)</span>
-pin<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="o">(</span>SPI1_SCLK<span class="o">)</span>
-pin<span class="w"> </span><span class="m">17</span><span class="w"> </span><span class="o">(</span>SPI1_MOSI<span class="o">)</span>
-pin<span class="w"> </span><span class="m">18</span><span class="w"> </span><span class="o">(</span>SPI1_MISO<span class="o">)</span>
-pin<span class="w"> </span><span class="m">19</span><span class="w"> </span><span class="o">(</span>QSPI_HOLD_IO3<span class="o">)</span>
-pin<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="o">(</span>QSPI_SCK<span class="o">)</span>
-pin<span class="w"> </span><span class="m">21</span><span class="w"> </span><span class="o">(</span>QSPI_SO_IO1<span class="o">)</span>
-pin<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="o">(</span>QSPI_SI_IO0<span class="o">)</span>
-pin<span class="w"> </span><span class="m">23</span><span class="w"> </span><span class="o">(</span>QSPI_CSN<span class="o">)</span>
-pin<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="o">(</span>QSPI_WP_IO2<span class="o">)</span>
-pin<span class="w"> </span><span class="m">25</span><span class="w"> </span><span class="o">(</span>XTALO1_25M<span class="o">)</span>
-pin<span class="w"> </span><span class="m">26</span><span class="w"> </span><span class="o">(</span>EMMC_DATA4<span class="o">)</span>
-pin<span class="w"> </span><span class="m">27</span><span class="w"> </span><span class="o">(</span>EMMC_DATA5<span class="o">)</span>
-pin<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="o">(</span>EMMC_DATA6<span class="o">)</span>
-pin<span class="w"> </span><span class="m">29</span><span class="w"> </span><span class="o">(</span>EMMC_DATA7<span class="o">)</span>
-pin<span class="w"> </span><span class="m">30</span><span class="w"> </span><span class="o">(</span>EMMC_STRB<span class="o">)</span>
-pin<span class="w"> </span><span class="m">31</span><span class="w"> </span><span class="o">(</span>EMMC_CLK<span class="o">)</span>
-pin<span class="w"> </span><span class="m">32</span><span class="w"> </span><span class="o">(</span>EMMC_CMD<span class="o">)</span>
-pin<span class="w"> </span><span class="m">33</span><span class="w"> </span><span class="o">(</span>EMMC_DATA0<span class="o">)</span>
-pin<span class="w"> </span><span class="m">34</span><span class="w"> </span><span class="o">(</span>EMMC_DATA1<span class="o">)</span>
-pin<span class="w"> </span><span class="m">35</span><span class="w"> </span><span class="o">(</span>EMMC_DATA2<span class="o">)</span>
-pin<span class="w"> </span><span class="m">36</span><span class="w"> </span><span class="o">(</span>EMMC_DATA3<span class="o">)</span>
-pin<span class="w"> </span><span class="m">37</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_EN<span class="o">)</span>
-pin<span class="w"> </span><span class="m">38</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D3<span class="o">)</span>
-pin<span class="w"> </span><span class="m">39</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D2<span class="o">)</span>
-pin<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_CLK<span class="o">)</span>
-pin<span class="w"> </span><span class="m">41</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D1<span class="o">)</span>
-pin<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="o">(</span>EMAC0_TX_D0<span class="o">)</span>
-pin<span class="w"> </span><span class="m">43</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_CLK<span class="o">)</span>
-pin<span class="w"> </span><span class="m">44</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_DV<span class="o">)</span>
-pin<span class="w"> </span><span class="m">45</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D3<span class="o">)</span>
-pin<span class="w"> </span><span class="m">46</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D2<span class="o">)</span>
-pin<span class="w"> </span><span class="m">47</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D1<span class="o">)</span>
-pin<span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="o">(</span>EMAC0_RX_D0<span class="o">)</span>
-pin<span class="w"> </span><span class="m">49</span><span class="w"> </span><span class="o">(</span>EMAC0_MDC<span class="o">)</span>
-pin<span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="o">(</span>EMAC0_MDIO<span class="o">)</span>
-pin<span class="w"> </span><span class="m">51</span><span class="w"> </span><span class="o">(</span>UART0_TXD<span class="o">)</span>
-pin<span class="w"> </span><span class="m">52</span><span class="w"> </span><span class="o">(</span>UART0_RXD<span class="o">)</span>
-pin<span class="w"> </span><span class="m">53</span><span class="w"> </span><span class="o">(</span>PERI_RSTO<span class="o">)</span>
-pin<span class="w"> </span><span class="m">54</span><span class="w"> </span><span class="o">(</span>GNSS_INT<span class="o">)</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:/# cat /sys/kernel/debug/pinctrl@25009000-peri/pins
+registered pins: 55
+pin 0 (CAM_PINT)
+pin 1 (SENSOR4_ERR)
+pin 2 (SENSOR5_ERR)
+pin 3 (I2C0_SCL)
+pin 4 (I2C0_SDA)
+pin 5 (I2C1_SCL)
+pin 6 (I2C1_SDA)
+pin 7 (SPI0_CSN0)
+pin 8 (SPI0_CSN1)
+pin 9 (SPI0_SCLK)
+pin 10 (SPI0_MOSI)
+pin 11 (SPI0_MISO)
+pin 12 (I2C3_SCL)
+pin 13 (I2C3_SDA)
+pin 14 (SPI1_CSN0)
+pin 15 (SPI1_CSN1)
+pin 16 (SPI1_SCLK)
+pin 17 (SPI1_MOSI)
+pin 18 (SPI1_MISO)
+pin 19 (QSPI_HOLD_IO3)
+pin 20 (QSPI_SCK)
+pin 21 (QSPI_SO_IO1)
+pin 22 (QSPI_SI_IO0)
+pin 23 (QSPI_CSN)
+pin 24 (QSPI_WP_IO2)
+pin 25 (XTALO1_25M)
+pin 26 (EMMC_DATA4)
+pin 27 (EMMC_DATA5)
+pin 28 (EMMC_DATA6)
+pin 29 (EMMC_DATA7)
+pin 30 (EMMC_STRB)
+pin 31 (EMMC_CLK)
+pin 32 (EMMC_CMD)
+pin 33 (EMMC_DATA0)
+pin 34 (EMMC_DATA1)
+pin 35 (EMMC_DATA2)
+pin 36 (EMMC_DATA3)
+pin 37 (EMAC0_TX_EN)
+pin 38 (EMAC0_TX_D3)
+pin 39 (EMAC0_TX_D2)
+pin 40 (EMAC0_TX_CLK)
+pin 41 (EMAC0_TX_D1)
+pin 42 (EMAC0_TX_D0)
+pin 43 (EMAC0_RX_CLK)
+pin 44 (EMAC0_RX_DV)
+pin 45 (EMAC0_RX_D3)
+pin 46 (EMAC0_RX_D2)
+pin 47 (EMAC0_RX_D1)
+pin 48 (EMAC0_RX_D0)
+pin 49 (EMAC0_MDC)
+pin 50 (EMAC0_MDIO)
+pin 51 (UART0_TXD)
+pin 52 (UART0_RXD)
+pin 53 (PERI_RSTO)
+pin 54 (GNSS_INT)
 </pre></div>
 </div>
 <table id="id1">
@@ -1604,7 +1455,7 @@ pin<span class="w"> </span><span class="m">54</span><span class="w"> </span><spa
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -47,7 +47,7 @@
   
   
     <title>8.1.1. I2C使用说明</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="8.2. UART" href="../uart/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -249,7 +249,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -383,7 +383,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -480,6 +480,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -546,12 +560,12 @@ J6X芯片提供了标准的I2C总线，I2C总线控制器通过串行数据线�
 <li><p>支持7位寻址模式</p></li>
 </ul>
 <p><strong>代码路径</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hardware/basesys-qnx/i2c/devctl.c  #QNX i2c-master 驱动接口注册
-hardware/basesys-qnx/i2c/options.c #QNX i2c-master 驱动参数解析
-hardware/basesys-qnx/i2c/wait.c    #QNX i2c-master 中断处理
-hardware/basesys-qnx/i2c/hobot-j6i2c.c        #i2c 初始化以及接口定义
-hardware/basesys-qnx/i2c/hobot-j6i2c-common.c #i2c 通用接口
-hardware/basesys-qnx/i2c/hobot-j6i2c-master.c #i2c master control代码
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hardware/basesys-qnx/i2c/j6/devctl.c  #QNX i2c-master 驱动接口注册
+hardware/basesys-qnx/i2c/j6/options.c #QNX i2c-master 驱动参数解析
+hardware/basesys-qnx/i2c/j6/wait.c    #QNX i2c-master 中断处理
+hardware/basesys-qnx/i2c/j6/hobot-j6i2c.c        #i2c 初始化以及接口定义
+hardware/basesys-qnx/i2c/j6/hobot-j6i2c-common.c #i2c 通用接口
+hardware/basesys-qnx/i2c/j6/hobot-j6i2c-master.c #i2c master control代码
 </pre></div>
 </div>
 <p><strong>DTS设备节点配置</strong></p>
@@ -562,16 +576,17 @@ hardware/basesys-qnx/i2c/hobot-j6i2c-master.c #i2c master control代码
       #address-cells = &lt;1&gt;;
       #size-cells = &lt;0&gt;;
       reg = &lt;0x0 0x25001000 0x0 0x1000&gt;;
-      interrupts = &lt;0 94 4&gt;;
-      clocks = &lt;&amp;clk_18m&gt;, &lt;&amp;clk_18m&gt;;
-      clock-names = "i2c", "pclk";
-      clock-frequency = &lt;100000&gt;;
+      interrupts = &lt;GIC_SPI PERISYS_I2C_INTR_0 PERISYS_I2C_INTR_0_TRIG_TYPE&gt;;
+      clocks = &lt;&amp;scmi_smc_clk CLK_IDX_I2C_CLK&gt;;
+      clock-names = "apb_pclk";
+      clock-frequency = &lt;400000&gt;;
       pinctrl-names = "default", "gpio";
       pinctrl-0 = &lt;&amp;peri_i2c0&gt;;
       pinctrl-1 = &lt;&amp;peri_i2c0_gpio&gt;;
       scl-gpios = &lt;&amp;peri_gpio0 3 GPIO_ACTIVE_HIGH&gt;;
       sda-gpios = &lt;&amp;peri_gpio0 4 GPIO_ACTIVE_HIGH&gt;;
       i2c-gpios = &lt;483 484&gt;;
+      module-id = &lt;ModuleId_I2c0&gt;;
       //i2c-sda-hold-time-ns = &lt;300&gt;;
    };
 </pre></div>

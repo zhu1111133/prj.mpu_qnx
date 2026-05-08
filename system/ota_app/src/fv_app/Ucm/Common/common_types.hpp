@@ -61,7 +61,7 @@ struct ArtifactProcessResult
 inline std::ostringstream& operator<<(std::ostringstream& out, ArtifactType type)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static const Map<ArtifactType, String> artifactTypeToStrMap{
+    const Map<ArtifactType, String> artifactTypeToStrMap{
         {ArtifactType::kMasterSoc, "MasterSoc"},
         {ArtifactType::kSlaveSoc, "SlaveSoc"},
         {ArtifactType::kMasterSocParameter, "MasterSoc_Param"},
@@ -80,7 +80,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, ArtifactType type
 inline ArtifactType str2ArtifactType(const String& str)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static const Map<String, ArtifactType> strToArtifactTypeMap{
+    const Map<String, ArtifactType> strToArtifactTypeMap{
         {"MasterSoc", ArtifactType::kMasterSoc},
         {"SlaveSoc", ArtifactType::kSlaveSoc},
         {"MasterSoc_Param", ArtifactType::kMasterSocParameter},
@@ -96,7 +96,7 @@ inline ArtifactType str2ArtifactType(const String& str)
 inline std::ostringstream& operator<<(std::ostringstream& out, ProcessResult result)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static const Map<ProcessResult, String> processResultToStrMap{
+    const Map<ProcessResult, String> processResultToStrMap{
         {ProcessResult::kProcessing, "Processing"},
         {ProcessResult::kSucceed, "Succeed"},
         {ProcessResult::kFailed, "Failed"},

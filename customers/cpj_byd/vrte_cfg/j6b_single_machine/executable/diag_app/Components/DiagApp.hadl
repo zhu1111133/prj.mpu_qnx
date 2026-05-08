@@ -1,20 +1,37 @@
 import AUTOSAR.StdTypes.uint8_t
 
 package RB.DiagApp namespace DiagApp {
-    
-    interface<DiagnosticDataIdentifierInterface> DataIdentifier_MyPort 
+    interface <DiagnosticDataIdentifierInterface> DataIdentifier_MyPort 
+    {
+    	read(value of uint8_t)
+    }
+
+    interface<DiagnosticDataIdentifierInterface> DataIdentifier_F18C
     {
     	read(value of uint8_t)
     }
     
     interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
     interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface
+    interface<DiagnosticGenericUdsInterface> DiagnosticGenericUdsInterface
+    /* doip customer rid interface */
+    interface <DiagnosticRoutineGenericInterface> DiagnosticRoutineInterface
+    
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
-	provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
+        provide PPortPrototype_DID_F18C for DataIdentifier_F18C
+	    provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
         provide PPortPrototype_EcuSoftReset for DiagnosticEcuResetInterface
-        provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
+        provide PPortPrototype_SecaLvl2 for DiagnosticSecurityLevelInterface
+        provide PPortPrototype_CustomService_0x19 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x14 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x28 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x85 for DiagnosticGenericUdsInterface
+        /*Port for check programming preconditions rid 0203*/
+        provide PPortPrototype_Routine0203 for DiagnosticRoutineInterface
+		/*Port for Software install status check rid FF14*/
+		provide PP_SW_Install_Status_Check for DiagnosticRoutineInterface
     }
 }
 

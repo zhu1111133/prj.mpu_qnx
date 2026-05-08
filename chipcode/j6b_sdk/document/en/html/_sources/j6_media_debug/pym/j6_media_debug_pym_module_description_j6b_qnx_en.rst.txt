@@ -10,7 +10,7 @@ The PYM (Pyramid) module is a hardware acceleration component that processes inp
 
 - BL Layer: A bilinear downsampling layer. PYM0 BL Base 0~3 correspond to the source image layers reduced to 1/2, 1/4, 1/8, and 1/16 of the original size, respectively. PYM4 BL Base 0~2 correspond to the source image layers reduced to 1/2, 1/4, and 1/8 of the original size, respectively
 
-- DS Layer: This output layer can select any input layer, apply downsampling and ROI (Region of Interest) processing, and then output the result to DDR.
+- DS Layer: This output layer can select any input layer, apply downsampling and ROI (Region of Interest) processing, and then output the result to DDR. PYM0 has five DS layers, and PYM4 has three DS layers.
 
 Hardware Processing Capability
 ------------------------------------------

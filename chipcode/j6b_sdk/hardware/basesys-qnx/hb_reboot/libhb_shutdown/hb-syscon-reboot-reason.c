@@ -658,10 +658,10 @@ static int32_t syscon_reboot_reason_probe(struct platform_device *pdev)
 	/* coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01 */
 	/* coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01 */
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-	syscon_rbr = osal_malloc(sizeof(*syscon_rbr));
+	syscon_rbr = osal_kzalloc_pmc(sizeof(*syscon_rbr), OSAL_KMALLOC_KERNEL);
 	if (syscon_rbr == NULL)
 		return -ENOMEM;
-	
+
 	memset(syscon_rbr, 0, sizeof(*syscon_rbr));
 
 #ifdef __KERNEL__
@@ -677,14 +677,14 @@ static int32_t syscon_reboot_reason_probe(struct platform_device *pdev)
 	if (ret != 0) {
 		osal_pr_err("%s: failed to get reboot reason info\n", __func__);
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
-		free(syscon_rbr);
+		osal_kfree_pmc(syscon_rbr);
 		return ret;
 	}
 
 	if (reboot_reason_version_check(pdev, syscon_rbr) != 0) {
 		osal_pr_err("reboot reason driver version check failed\n");
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
-		free(syscon_rbr);
+		osal_kfree_pmc(syscon_rbr);
 		return -1;
 	}
 

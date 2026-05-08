@@ -2,11 +2,8 @@
 
 static int read_input_streams(MediaCodecTestContext *ctx, media_codec_buffer_t *inputBuffer)
 {
-	int ret = 0, ret2 = 0;
+	int ret = 0;
 	Uint32 bufIdx = 0, srcIdx = 0;
-	Int32 doRewind = FALSE;
-	uint8_t *seqHeader = NULL;
-	int seqHeaderSize = 0;
 	void *bufPtr = NULL;
 	int avalBufSize = 0;
 
@@ -59,37 +56,7 @@ static int read_input_streams(MediaCodecTestContext *ctx, media_codec_buffer_t *
 
 	// MC_FEEDING_MODE_FRAME_SIZE mode
 	if (ctx->context->video_dec_params.feed_mode == MC_FEEDING_MODE_FRAME_SIZE) {
-		do {
-			if (ctx->avpacket.size == 0) {
-				ret = av_read_frame(ctx->avContext, &ctx->avpacket);
-				if ((ret < 0) && (doRewind == FALSE) &&
-					(ret != AVERROR_EOF)) {
-					printf("Failed to read input file (error=0x%x)\n", ret);
-				}
-
-				if (ret < 0 && doRewind == TRUE) {
-					avformat_close_input(&ctx->avContext);
-					ret2 = avformat_open_input(&ctx->avContext, ctx->inputFileName, 0, 0);
-					if (ret2 < 0) {
-						ret = ret2;
-						break;
-					}
-					/*ret = avformat_find_stream_info(ctx->avContext, 0);
-					EXPECT_GE(ret, 0);
-					if (ret < 0) {
-						break;
-					}
-					ctx->videoIndex = av_find_best_stream(ctx->avContext, AVMEDIA_TYPE_VIDEO, -1, -1, NULL, 0);
-					EXPECT_GE(ctx->videoIndex, 0);
-					if (ctx->videoIndex < 0) {
-						ret = -1;
-						break;
-					}*/
-					av_init_packet(&ctx->avpacket);
-				}
-			}
-		} while (ret < 0 && doRewind == TRUE);
-
+		ret = av_read_frame(ctx->avContext, &ctx->avpacket);
 		if (ret < 0) {
 			if (ret == AVERROR_EOF || ctx->avContext->pb->eof_reached == TRUE) {
 				printf("End of file!\n");
@@ -100,42 +67,8 @@ static int read_input_streams(MediaCodecTestContext *ctx, media_codec_buffer_t *
 			return ret;
 		}
 
-		seqHeaderSize = 0;
-		// if (ctx->firstPacket) {
-		//	 AVCodecParameters* codec;
-		//	 int retSize = 0;
-		//	 codec = ctx->avContext->streams[ctx->videoIndex]->codecpar;
-		//	 seqHeader = (uint8_t*)malloc(codec->extradata_size + 1024);
-		//	 if (seqHeader == NULL) {
-		//		 printf("Failed to mallock seqHeader\n");
-		//		 ret = -1;
-		//		 return ret;
-		//	 }
-		//	 memset((void*)seqHeader, 0x00, codec->extradata_size + 1024);
-
-		//	 seqHeaderSize = build_dec_seq_header(seqHeader,
-		//		 ctx->context->codec_id,
-		//		 ctx->avContext->streams[ctx->videoIndex], &retSize);
-		//	 if (seqHeaderSize < 0) {
-		//		 printf("Failed to build seqHeader\n");
-		//		 free(seqHeader);
-		//		 ret = -1;
-		//		 return ret;
-		//	 }
-
-		//	 ctx->firstPacket = 0;
-		// }
-
-		if ((ctx->avpacket.size <= avalBufSize) && (seqHeaderSize <= avalBufSize)) {
+		if (ctx->avpacket.size <= avalBufSize) {
 			int bufSize = 0;
-			if (seqHeaderSize) {
-				memcpy(bufPtr, seqHeader, seqHeaderSize);
-				bufSize = seqHeaderSize;
-				/*memcpy((char *)bufPtr+bufSize,ctx->avpacket.data, ctx->avpacket.size);
-				bufSize += ctx->avpacket.size;
-				av_packet_unref(&ctx->avpacket);
-				ctx->avpacket.size = 0;*/
-			} else {
 				memcpy(bufPtr,ctx->avpacket.data, ctx->avpacket.size);
 				bufSize = ctx->avpacket.size;
 				av_packet_unref(&ctx->avpacket);
@@ -144,37 +77,21 @@ static int read_input_streams(MediaCodecTestContext *ctx, media_codec_buffer_t *
 					ctx->exBs[srcIdx].readsize = bufSize;
 					ctx->exBs[srcIdx].onceflags++;
 				}
-			}
 			inputBuffer->vstream_buf.size = bufSize;
 			printf("%d, srcIdx:%d, phys_addr:%lx, virt_addr:%p, size:%d\n",
 				__LINE__, srcIdx, inputBuffer->vstream_buf.phy_ptr, inputBuffer->vstream_buf.vir_ptr, inputBuffer->vstream_buf.size);
 		} else {
 			printf("The stream buffer is too small!\n");
-			free(seqHeader);
 			return -1;
-		}
-		if (seqHeader) {
-			free(seqHeader);
-			seqHeader = NULL;
 		}
 		return 1;
 	}
 
 	// MC_FEEDING_MODE_STREAM_SIZE mode
-	do {
 		ret = fread(bufPtr, 1, avalBufSize, ctx->inFile);
-		if ((ret <= 0) && (doRewind == FALSE) &&
-			(feof(ctx->inFile) == 0)) {
+		if ((ret <= 0) && (feof(ctx->inFile) == 0)) {
 			printf("Failed to read input file (error=0x%x)\n", ret);
 		}
-
-		if (ret <= 0 && doRewind == TRUE) {
-			if(fseek(ctx->inFile, 0, SEEK_SET)) {
-				printf("Failed to rewind input file\n");
-				break;
-			}
-		}
-	} while (ret == 0 && doRewind == TRUE);
 	inputBuffer->vstream_buf.size = ret > 0 ? ret : 0;
 
 	return ret;
@@ -274,8 +191,7 @@ void do_sync_decoding(void *arg)
 
 			if (ctx->enable_get_userdata) {
 				mc_user_data_buffer_t userdata = {0};
-				ret = hb_mm_mc_get_user_data(context, &userdata, 0);
-				if (!ret) {
+				if (!hb_mm_mc_get_user_data(context, &userdata, 0)) {
 					printf("Get userdata %d:\n", userdata.size);
 					for (uint32_t i = 0; i < userdata.size; i++) {
 						if (i < 16) {
@@ -284,9 +200,7 @@ void do_sync_decoding(void *arg)
 							printf("userdata[i]:%c\n", userdata.virt_addr[i]);
 						}
 					}
-					ret = hb_mm_mc_release_user_data(context, &userdata);
-				} else {
-					ret = 0;
+					(void)hb_mm_mc_release_user_data(context, &userdata);
 				}
 			}
 
@@ -437,7 +351,13 @@ void do_poll_decoding(void *arg)
 		hb_mm_mc_release(context);
 		return;
 	}
-	pthread_create(&thread_id, NULL, (void* (*)(void*))do_poll_decoding_select, ctx);
+	ret = pthread_create(&thread_id, NULL, (void* (*)(void*))do_poll_decoding_select, ctx);
+	if (ret != 0) {
+		printf("%s: create ouptut process thread failed(%d).\n", __FUNCTION__, ret);
+		hb_mm_mc_stop(context);
+		hb_mm_mc_release(context);
+		return;
+	}
 
 	do {
 		// process input buffers

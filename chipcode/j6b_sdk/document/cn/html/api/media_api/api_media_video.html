@@ -47,7 +47,7 @@
   
   
     <title>2.1. 视频处理系统</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="2.2. 编解码" href="api_media_codec.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -579,6 +579,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -847,7 +861,7 @@
 </ul>
 <p>【功能描述】</p>
 <p>初始化VIO模块，包括cim &amp; isp &amp; pym &amp;
-gdc &amp; ynr，初始化配置文件配置的所有pipeline，多路场景时配置文件对应包含多路配置，vio
+gdc，初始化配置文件配置的所有pipeline，多路场景时配置文件对应包含多路配置，vio
 init必须最先调用，再调用hb_cam_init。该API非线程安全，用户多线程调用需要加锁保护。</p>
 <p>配置文件不向下兼容。</p>
 <p>【示例代码】见 <a class="reference internal" href="#sample-code"><span class="std std-ref">参考代码</span></a> 。</p>
@@ -999,7 +1013,7 @@ info_type, void* data);</p>
 <p>HB_VIO_PYM_DATA_V3：获取pym处理结果，该结果为J6X最常使用类型；</p>
 <p>HB_VIO_PYM_DATA_V2：J6X不支持；</p>
 <p>HB_VIO_PYM_COMMON_DATA：J6X不支持；</p>
-<p>HB_VIO_PYM_FEEDBACK_SRC_DATA：获取pym回灌地址，用来写入需要回灌的数据(nv12)，给hb_vio_run_pym使用；</p>
+<p>HB_VIO_PYM_FEEDBACK_SRC_DATA：获取pym回灌地址，用来写入需要回灌的数据（nv12），给hb_vio_run_pym使用；</p>
 <p>HB_VIO_GDC_DATA：获取gdc处理结果；</p>
 <p>HB_VIO_GDC_FEEDBACK_SRC_DATA：获取gdc回灌地址，用来写入需要回灌的数据，给gdc进行畸变矫正；</p>
 <p>HB_VIO_ISP_YUV_DATA：获取isp output yuv data，需要配置文件配置isp output为yuv；</p>
@@ -1054,7 +1068,7 @@ info_type, void* data);</p>
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.running<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span>
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.work_count<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.error<span class="o">[</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.data_type<span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
-<span class="w">                </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid,<span class="w"> </span>NULL,<span class="w"> </span>pym_gdc_data_worker_thread,
+<span class="w">                </span><span class="o">(</span>void<span class="o">)</span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid,<span class="w"> </span>NULL,<span class="w"> </span>pym_gdc_data_worker_thread,
 <span class="w">                                         </span><span class="o">(</span>void<span class="w"> </span>*<span class="o">)(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]))</span><span class="p">;</span>
 <span class="w">                </span>vio_gtest_dbg<span class="o">(</span><span class="s2">"pipe(%d)Test pym work thread %lu---running.\n"</span>,<span class="w"> </span>id,<span class="w"> </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid<span class="o">)</span><span class="p">;</span>
 <span class="w">        </span><span class="o">}</span>
@@ -1345,7 +1359,7 @@ void<span class="w"> </span>*pym_gdc_data_worker_thread<span class="o">(</span>v
 <td><p>输出YUV420数据</p></td>
 </tr>
 <tr class="row-even"><td><p>10（AXI_OUTPUT_MODE_IR8）</p></td>
-<td><p>输出IR8数据 (注：VPS暂不支持该类型获取)</p></td>
+<td><p>输出IR8数据 （注：VPS暂不支持该类型获取）</p></td>
 </tr>
 <tr class="row-odd"><td><p>11（AXI_OUTPUT_MODE_YUV420_RAW12）</p></td>
 <td><p>同时输出YUV420+RAW12数据（RAW数据放在buf结构最后一个plane，见buf结构信息）</p></td>
@@ -1383,9 +1397,9 @@ data_type, void *data, int32_t times);</p>
 <li><p>[OUT] void *data：表示等待到的数据，具体参数的数据结构，根据data_type区分。</p></li>
 <li><p>[IN] int32_t times：表示获取满足time要求的帧数据，获取的帧始终满足time_need &gt;= time_curr - diff。</p>
 <blockquote>
-<div><p>=0 立即清空queue，等待下一帧;</p>
-<p>&gt;0 查找queue中时间“大于等于”当前时间-time要求，“最早”的一帧;</p>
-<p>&lt;0 立即清空queue，等待下一个时间“大于等于”当前时间+time的一帧。</p>
+<div><p>=0： 立即清空queue，等待下一帧;</p>
+<p>&gt;0：查找queue中时间“大于等于”当前时间-time要求，“最早”的一帧;</p>
+<p>&lt;0：立即清空queue，等待下一个时间“大于等于”当前时间+time的一帧。</p>
 </div></blockquote>
 </li>
 </ul>
@@ -1613,12 +1627,12 @@ loop:
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.running<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span>
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.work_count<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.error<span class="o">[</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.data_type<span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
-<span class="w">                </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid,<span class="w"> </span>NULL,<span class="w"> </span>pym_data_cond_worker_thread,
+<span class="w">                </span><span class="o">(</span>void<span class="o">)</span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid,<span class="w"> </span>NULL,<span class="w"> </span>pym_data_cond_worker_thread,
 <span class="w">                                         </span><span class="o">(</span>void<span class="w"> </span>*<span class="o">)(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]))</span><span class="p">;</span>
 <span class="w">                </span>vio_gtest_info<span class="o">(</span><span class="s2">"pipe(%d)Test pym work thread %lu---running.\n"</span>,<span class="w"> </span>id,<span class="w"> </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid<span class="o">)</span><span class="p">;</span>
 
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">(</span>TestContext<span class="o">[</span>id<span class="o">]</span>.isp_show<span class="w"> </span>&gt;<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-<span class="w">                        </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid_second,<span class="w"> </span>NULL,
+<span class="w">                        </span><span class="o">(</span>void<span class="o">)</span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid_second,<span class="w"> </span>NULL,
 <span class="w">                                                 </span>isp_data_condition_worker_thread,<span class="w"> </span><span class="o">(</span>void<span class="w"> </span>*<span class="o">)(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]))</span><span class="p">;</span>
 <span class="w">                        </span>vio_gtest_info<span class="o">(</span><span class="s2">"pipe(%d)Test isp work thread %lu---running.\n"</span>,<span class="w"> </span>id,
 <span class="w">                                           </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid_second<span class="o">)</span><span class="p">;</span>
@@ -2161,7 +2175,7 @@ int<span class="w"> </span>vapi_isp_file_feedback_worker_func<span class="o">(</
 <span class="w">                </span><span class="k">return</span><span class="w"> </span>-1<span class="p">;</span>
 <span class="w">        </span><span class="o">}</span>
 
-<span class="w">        </span>//time<span class="w"> </span>out<span class="w"> </span>now<span class="w"> </span>is<span class="w"> </span>invaild<span class="w"> </span>param
+<span class="w">        </span>//time<span class="w"> </span>out<span class="w"> </span>now<span class="w"> </span>is<span class="w"> </span>invalid<span class="w"> </span>param
 <span class="w">        </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_vio_run_raw<span class="o">(</span>info-&gt;pipe_id,<span class="w"> </span><span class="p">&amp;</span>fb_buf,<span class="w"> </span><span class="m">1000</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">(</span>ret<span class="w"> </span>&lt;<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
 <span class="w">                </span>vio_gtest_err<span class="o">(</span><span class="s2">"Get pipe(%u) raw feedback failed. !\n"</span>,<span class="w"> </span>info-&gt;pipe_id<span class="o">)</span><span class="p">;</span>
@@ -2256,7 +2270,7 @@ data_type, void *img_info);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是已经初始化并使能的通路。</p></li>
-<li><p>[IN] VIO_DATA_TYPE_E data_type：表示需要释放的信息类型(类型说明参考 <a class="reference internal" href="#hb-vio-get-data"><span class="std std-ref">hb_vio_get_data</span></a> )。</p></li>
+<li><p>[IN] VIO_DATA_TYPE_E data_type：表示需要释放的信息类型（类型说明参考 <a class="reference internal" href="#hb-vio-get-data"><span class="std std-ref">hb_vio_get_data</span></a> ）。</p></li>
 <li><p>[IN] hb_vio_buffer_t *img_info：需要释放的pym结果，和hb_vio_get_data获取的结果对应，数据结构参考 <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a> 。</p></li>
 </ul>
 <p>【返回值】</p>
@@ -2529,6 +2543,7 @@ int<span class="w"> </span>gdc_cfg_bin_gen<span class="o">(</span>const<span cla
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">(</span>gdc_parse_json<span class="o">(</span>json,<span class="w"> </span><span class="p">&amp;</span>gdc_param,<span class="w"> </span><span class="p">&amp;</span>windows,<span class="w"> </span><span class="p">&amp;</span>wnd_num<span class="o">))</span><span class="w"> </span><span class="o">{</span>
 <span class="w">                </span>vio_gtest_err<span class="o">(</span><span class="s2">"ERROR: Can't process json\n"</span><span class="o">)</span><span class="p">;</span>
 <span class="w">                </span>gdc_parse_json_clean<span class="o">(</span><span class="p">&amp;</span>windows,<span class="w"> </span>wnd_num<span class="o">)</span><span class="p">;</span>
+<span class="w">                </span>free<span class="o">(</span>json<span class="o">)</span><span class="p">;</span>
 <span class="w">                </span><span class="k">return</span><span class="w"> </span>-1<span class="p">;</span>
 <span class="w">        </span><span class="o">}</span>
 
@@ -2591,7 +2606,7 @@ uint32_t *cfg_buf, uint64_t cfg_size);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。</p></li>
-<li><p>[IN] uint32_t gdc_id：gdc硬件标识号，取值0或1(J6B只支持0)。</p></li>
+<li><p>[IN] uint32_t gdc_id：gdc硬件标识号，取值0或1（J6B只支持0）。</p></li>
 <li><p>[IN] uint32_t *cfg_buf：gdc cfg bin的buf。</p></li>
 <li><p>[IN] uint64_t cfg_size：gdc cfg bin文件的大小，取值范围1到65536。</p></li>
 </ul>
@@ -2682,7 +2697,7 @@ int32_t rotate);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。</p></li>
-<li><p>[IN] uint32_t gdc_id：gdc硬件标识号，取值0或1(J6B只支持0)。</p></li>
+<li><p>[IN] uint32_t gdc_id：gdc硬件标识号，取值0或1（J6B只支持0）。</p></li>
 <li><p>[IN] hb_vio_buffer_t *src_img_info：需要处理gdc的buffer信息，数据结构参考 <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a> 。</p></li>
 <li><p>[OUT] hb_vio_buffer_t *dst_img_info：gdc处理完成的图片信息，数据结构参考 <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a> 。</p></li>
 <li><p>[IN] int32_t rotate：表示需要处理的旋转角度，支持角度0，90，180，270。</p></li>
@@ -2714,7 +2729,7 @@ int32_t rotate);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。</p></li>
-<li><p>[IN] uint32_t gdc_id：gdc硬件标识号，取值0或1(J6B只支持0)。</p></li>
+<li><p>[IN] uint32_t gdc_id：gdc硬件标识号，取值0或1（J6B只支持0）。</p></li>
 <li><p>[IN] const gdc_config_t *gdc_cfg：用户自定义的gdc配置，layout json文件的输入输出不需要16bit对齐，但是这里需要保证输入和输出的宽的16bit对齐，数据结构参考 <a class="reference internal" href="#gdc-config-t"><span class="std std-ref">gdc_config_t</span></a> 。</p></li>
 <li><p>[IN] hb_vio_buffer_t *src_img_info：需要处理gdc的buffer信息，数据结构参考 <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a> 。</p></li>
 <li><p>[OUT] hb_vio_buffer_t *dst_img_info：gdc处理完成的图片信息，数据结构参考 <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a> 。</p></li>
@@ -3050,6 +3065,7 @@ int32_t rotate);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。</p></li>
+<li><p>[IN] uint32_t gdc_id：对应gdc模块id，取值0（J6B只支持0）。</p></li>
 <li><p>[IN] const gdc_config_t *gdc_cfg：用户自定义的gdc配置，layout json文件的输入输出不需要16bit对齐，但是这里需要保证输入和输出的宽的16bit对齐，数据结构参考 <a class="reference internal" href="#gdc-config-t"><span class="std std-ref">gdc_config_t</span></a> 。</p></li>
 <li><p>[IN] hb_vio_buffer_t *src_img_info：需要处理gdc的buffer信息，数据结构参考 <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a> 。</p></li>
 <li><p>[IN] hb_vio_buffer_t *dst_img_info：gdc处理完成的图片信息，数据结构参考 <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a> 。</p></li>
@@ -3061,6 +3077,7 @@ int32_t rotate);</p>
 <li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#vio-return"><span class="std std-ref">VIO 返回值说明</span></a> 。</p></li>
 </ul>
 <p>【功能描述】</p>
+<p>使能gdc进行处理（gdc offline模式使用，并传入cfg bin 参数，J6B只支持gdc id 0），用户需要通过 hb_mem 相关接口或hb_vio_get_data对应</p>
 <p>HB_VIO_GDC_FEEDBACK_SRC_DATA获取需要处理数据写入地址src_img_info，通过
 hb_mem相关接口获取处理结果地址dst_img_info，gdc处理完成的结果会存入dst_img_info中。</p>
 <p>【示例代码】</p>
@@ -3271,7 +3288,7 @@ hb_mem相关接口获取处理结果地址dst_img_info，gdc处理完成的结�
 <li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#cam-return"><span class="std std-ref">Cam返回值说明</span></a> 。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>初始化cam模块中的sensor &amp; mipi rx(mipi tx)。该API非线程安全，用户多线程调用需要加锁保护。</p>
+<p>初始化cam模块中的sensor &amp; mipi rx（mipi tx）。该API非线程安全，用户多线程调用需要加锁保护。</p>
 <p id="id4">【示例代码】</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>int32_t<span class="w"> </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>,<span class="w"> </span><span class="nv">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
 int32_t<span class="w"> </span><span class="nv">cam_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
@@ -3627,7 +3644,7 @@ resolution);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t entry_num：表示对应的mipi_host。</p></li>
-<li><p>[IN] uint32_t mclk：mclk值，单位HZ。</p></li>
+<li><p>[IN] uint32_t mclk：mclk值，单位Hz。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -3817,7 +3834,7 @@ int32_t<span class="w"> </span>main<span class="o">()</span><span class="w"> </s
 <section id="hb-cam-i2c-write-byte">
 <h4 id="hb-cam-i2c-write-byte"><span class="section-number">2.1.1.2.22. </span>hb_cam_i2c_write_byte<a class="headerlink" href="#hb-cam-i2c-write-byte" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p>int32_t hb_cam_i2c_write_byte(uint32_t port, uint32_t reg_addr，uint16_t
+<p>int32_t hb_cam_i2c_write_byte(uint32_t port, uint32_t reg_addr, uint16_t
 value);</p>
 <p>【参数描述】</p>
 <ul class="simple">
@@ -4943,7 +4960,7 @@ ASSERT_EQ<span class="o">(</span>hb_vio_deinit<span class="o">()</span>,<span cl
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline：pipeline，取值范围0到23。</p></li>
-<li><p>[IN] const char *name：calibraion参数名字，参考calibration相关json文件中name。</p></li>
+<li><p>[IN] const char *name：calibration参数名字，参考calibration相关json文件中name。</p></li>
 <li><p>[IN] uint32_t param_type：数据类型所占字节，参考calibration相关json文件中width，取值范围0到4294967295。</p></li>
 <li><p>[IN] uint32_t param_size：参数个数，为calibration相关json文件中rows*cols，取值范围0到4294967295。</p></li>
 <li><p>[IN] void* ptr：参数所在内存首地址，需按type和size申请出足够内存。</p></li>
@@ -4967,7 +4984,7 @@ ASSERT_EQ<span class="o">(</span>hb_vio_deinit<span class="o">()</span>,<span cl
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline：pipeline，取值范围0到23。</p></li>
-<li><p>[IN] const char *name：calibraion参数名字，参考calibration相关json文件中name。</p></li>
+<li><p>[IN] const char *name：calibration参数名字，参考calibration相关json文件中name。</p></li>
 <li><p>[IN] uint32_t param_type：数据类型所占字节，参考calibration相关json文件中width，取值范围0到4294967295。</p></li>
 <li><p>[IN] uint32_t param_size：参数个数，为calibration相关json文件中rows*cols，取值范围0到4294967295。</p></li>
 <li><p>[OUT] void *ptr：参数存放内存的首地址，需按type和size申请出足够内存。</p></li>
@@ -4999,7 +5016,7 @@ EXPECT_EQ<span class="o">(</span>*ptr_u16_set,<span class="w"> </span>*ptr_u16_g
 <section id="hb-isp-get-command-range">
 <h4 id="hb-isp-get-command-range"><span class="section-number">2.1.1.3.19. </span>hb_isp_get_command_range<a class="headerlink" href="#hb-isp-get-command-range" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p>hb_isp_get_command_range(uint32_t pipeline, uint32_t section, uint32_t
+<p>int32_t hb_isp_get_command_range(uint32_t pipeline, uint32_t section, uint32_t
 command, uint32_t *max, uint32_t *min);</p>
 <p>【参数描述】</p>
 <ul class="simple">
@@ -5048,7 +5065,7 @@ uint32_t command, uint32_t data);</p>
 <li><p>[IN] uint32_t pipeline：pipeline，取值范围0到23。</p></li>
 <li><p>[IN] uint32_t section：command固定值，参考command相关json文件中的section，取值范围0到4294967295。</p></li>
 <li><p>[IN] uint32_t command：固定值，参考command相关json文件中的command，取值范围0到4294967295。</p></li>
-<li><p>[IN] uint32_t* data：参数存放地址。</p></li>
+<li><p>[IN] uint32_t data：参数存放地址。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -5064,7 +5081,7 @@ uint32_t command, uint32_t data);</p>
 <section id="hb-isp-get-command-param">
 <h4 id="hb-isp-get-command-param"><span class="section-number">2.1.1.3.21. </span>hb_isp_get_command_param<a class="headerlink" href="#hb-isp-get-command-param" title="Link to this heading">¶</a></h4>
 <p>【函数声明】</p>
-<p>hb_isp_get_command_param(uint32_t pipeline, uint32_t section, uint32_t
+<p>int32_t hb_isp_get_command_param(uint32_t pipeline, uint32_t section, uint32_t
 command, uint32_t *data);</p>
 <p>【参数描述】</p>
 <ul class="simple">
@@ -5398,7 +5415,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 </pre></div>
 </div>
 <p>关于时钟源的选择详见 <a class="reference internal" href="../../j6_sysdev/timesync/j6_sysdev_global_time.html#global-time"><span class="std std-ref">全局时间源配置</span></a>。</p>
-<p>关于trig_tv的详细说明见 <a class="reference internal" href="../../j6_sysdev/exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#lpwm-trigger-time"><span class="std std-ref">LPWM trigger 时间</span></a>。</p>
+<p>关于trig_tv的详细说明见 <a class="reference internal" href="../../j6_sysdev/exposure_sync/j6_sysdev_exposure_sync_usage_zh_CN.html#lpwm-trigger-time"><span class="std std-ref">LPWM trigger time</span></a>。</p>
 <p><strong>chn_img_info_s</strong></p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">chn_img_info_s</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">width</span><span class="p">;</span><span class="c1">//图像数据宽度</span>
@@ -6421,7 +6438,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <span class="w">                </span><span class="p">}</span>
 
 <span class="w">                </span><span class="n">pipe_id</span><span class="p">[</span><span class="n">id</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
-<span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pthread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">thid</span><span class="p">[</span><span class="n">id</span><span class="p">],</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">vio_worker_thread</span><span class="p">,</span>
+<span class="w">                </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">pthread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">thid</span><span class="p">[</span><span class="n">id</span><span class="p">],</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">vio_worker_thread</span><span class="p">,</span>
 <span class="w">                                         </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="o">&amp;</span><span class="n">pipe_id</span><span class="p">[</span><span class="n">id</span><span class="p">]));</span>
 
 <span class="w">                </span><span class="n">vio_print_dbg</span><span class="p">(</span><span class="s">"pipe(%d)Test vio work thread---running.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
@@ -6477,7 +6494,41 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <h2 id="vio-api"><span class="section-number">2.1.5. </span>VIO API流程<a class="headerlink" href="#vio-api" title="Link to this heading">¶</a></h2>
 <p>VPM提供管理相关硬件IP的通路控制，信息以及数据获取，最终的数据以及信息会通过上层的image
 module传递给使用者BPU以及MEDIA进行相应处理。</p>
-<p>VPM下的硬件IP的输入输出可以有不同工作模式，部分IP可以支持OTF(online)/DMA(offline)两种方式，部分IP只能工作在online模式，部分IP可以工作在online或offline模式，整体的数据通路参考 <a class="reference internal" href="../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_overview.html#vio-scenario-hardware"><span class="std std-ref">视频通路硬件示意</span></a> 。通过选择不同的模块连接方式，可以组成不同的使用场景，以支持不同输入数据处理。</p>
+<p>VPM下的硬件IP的输入输出可以有不同工作模式，部分IP可以支持OTF（online）/DMA（offline）两种方式，部分IP只能工作在online模式，部分IP可以工作在online或offline模式，整体的数据通路参考 <a class="reference internal" href="../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_overview.html#vio-scenario-hardware"><span class="std std-ref">视频通路硬件示意</span></a> 。通过选择不同的模块连接方式，可以组成不同的使用场景，以支持不同输入数据处理。</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>IP</p></th>
+<th class="head"><p>输入方式</p></th>
+<th class="head"><p>输出方式</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MIPI</p></td>
+<td><p>OTF</p></td>
+<td><p>OTF</p></td>
+</tr>
+<tr class="row-odd"><td><p>CIM</p></td>
+<td><p>OTF</p></td>
+<td><p>OTF/DMA</p></td>
+</tr>
+<tr class="row-even"><td><p>ISP（0）</p></td>
+<td><p>OTF/DMA</p></td>
+<td><p>OTF/DMA</p></td>
+</tr>
+<tr class="row-odd"><td><p>PYM（0）</p></td>
+<td><p>OTF/DMA</p></td>
+<td><p>DMA</p></td>
+</tr>
+<tr class="row-even"><td><p>PYM 4</p></td>
+<td><p>DMA</p></td>
+<td><p>DMA</p></td>
+</tr>
+<tr class="row-odd"><td><p>GDC</p></td>
+<td><p>DMA</p></td>
+<td><p>DMA</p></td>
+</tr>
+</tbody>
+</table>
 <p>下面4个章节是典型的api调用流程展示，推荐用户参照API调用顺序使用，避免引入其他问题。</p>
 <section id="pymgdcoffline">
 <h3 id="pymgdcoffline"><span class="section-number">2.1.5.1. </span>pym或者gdc单路offline模式<a class="headerlink" href="#pymgdcoffline" title="Link to this heading">¶</a></h3>
@@ -6485,7 +6536,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、yuv data-&gt;pym-&gt;yuv data。</p>
 <p>2、yuv data-&gt;gdc-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image8" src="../../_images/image815.png"/></p>
+<p><img alt="image8" src="../../_images/image814.png"/></p>
 </section>
 <section id="id20">
 <h3 id="id20"><span class="section-number">2.1.5.2. </span>单路视频流模式<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
@@ -6493,7 +6544,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image9" src="../../_images/image917.png"/></p>
+<p><img alt="image9" src="../../_images/image920.png"/></p>
 </section>
 <section id="id21">
 <h3 id="id21"><span class="section-number">2.1.5.3. </span>多路视频流模式<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
@@ -6501,7 +6552,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>1、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image10" src="../../_images/image1013.png"/></p>
+<p><img alt="image10" src="../../_images/image1012.png"/></p>
 <p>更多软件通路的流程也和单路流程一样，用pipe_id区分相关的API调用。</p>
 </section>
 <section id="id22">
@@ -6511,7 +6562,7 @@ module传递给使用者BPU以及MEDIA进行相应处理。</p>
 <p>2、sensor-&gt;cim-&gt;isp-&gt;pym-&gt;yuv data-&gt;gdc-&gt;yuv data。</p>
 <p>3、sensor-&gt;cim-&gt;isp-&gt;yuv data-&gt;gdc-&gt;yuv data。</p>
 <p>流程图如下：</p>
-<p><img alt="image11" src="../../_images/image1119.png"/></p>
+<p><img alt="image11" src="../../_images/image1117.png"/></p>
 </section>
 </section>
 </section>

@@ -46,8 +46,8 @@
   
   
   
-    <title>1.1. 启动tuning工具</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <title>1.1. 启动Tuning工具</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.2. control-tool使用说明" href="pc_tools_tuning_tool_instructions.html" />
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 1.1. 启动tuning工具 </span>
+          <span class="md-header-nav__topic"> 1.1. 启动Tuning工具 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -268,15 +268,15 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.1. 启动tuning工具 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.1. 启动Tuning工具 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">1.1. 启动tuning工具</a>
+      <a href="#" class="md-nav__link md-nav__link--active">1.1. 启动Tuning工具</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#pc-tools-tuning-tool-pc-tools-tuning-tool-start-up-zh-cn--page-root" class="md-nav__link">1.1. 启动tuning工具</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#pc-tools-tuning-tool-pc-tools-tuning-tool-start-up-zh-cn--page-root" class="md-nav__link">1.1. 启动Tuning工具</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.1.1. 数据流通路</a>
         </li></ul>
@@ -347,6 +347,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -361,7 +375,7 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#pc-tools-tuning-tool-pc-tools-tuning-tool-start-up-zh-cn--page-root" class="md-nav__link">1.1. 启动tuning工具</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#pc-tools-tuning-tool-pc-tools-tuning-tool-start-up-zh-cn--page-root" class="md-nav__link">1.1. 启动Tuning工具</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.1.1. 数据流通路</a>
         </li></ul>
@@ -377,26 +391,41 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="tuning">
-<h1 id="pc-tools-tuning-tool-pc-tools-tuning-tool-start-up-zh-cn--page-root"><span class="section-number">1.1. </span>启动tuning工具<a class="headerlink" href="#pc-tools-tuning-tool-pc-tools-tuning-tool-start-up-zh-cn--page-root" title="Link to this heading">¶</a></h1>
-<p>启动tuning工具包括实时查看数据流和对isp参数进行调整两部分。启动数据流使用网络从j6发送到pc端使用hbplayer工具查看。isp参数使用control-tool在web界面进行查阅和调整。</p>
+<h1 id="pc-tools-tuning-tool-pc-tools-tuning-tool-start-up-zh-cn--page-root"><span class="section-number">1.1. </span>启动Tuning工具<a class="headerlink" href="#pc-tools-tuning-tool-pc-tools-tuning-tool-start-up-zh-cn--page-root" title="Link to this heading">¶</a></h1>
+<p>Tuning工具主要功能：</p>
+<ol class="loweralpha simple">
+<li><p>通过hbplayer查看J6发送至PC的实时数据流；</p></li>
+<li><p>在网页使用control-tool调整ISP参数。</p></li>
+</ol>
 <section id="id1">
 <h2 id="id1"><span class="section-number">1.1.1. </span>数据流通路<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>数据流启动：</p>
 <ol class="loweralpha simple">
-<li><p>进入tuning 目录，cd /app/utils/tuning_tool/scripts</p></li>
-<li><p>按照交互界面提示，执行启动脚本 bash run_tuning.sh</p></li>
+<li><p>进入tuning 目录；</p></li>
 </ol>
-<p>启动方式如图所示。</p>
-<p><img alt="image1" src="../../_images/image128.png"/></p>
-<p>启动数据操作示意图</p>
-<p>c.打开hbplayer工具，并设置网络地址（PC需要与板子可以ping通），点apply设置生效，并点connect则可以看到实时视频流。实时预览操作示意如图所示。</p>
-<p><img alt="image2" src="../../_images/image216.png"/></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/app/utils/tuning_tool/scripts
+</pre></div>
+</div>
+<ol class="loweralpha simple" start="2">
+<li><p>按照交互界面提示，执行启动脚本；</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>run_tuning.sh
+</pre></div>
+</div>
+<ol class="loweralpha simple" start="3">
+<li><p>打开hbplayer工具，并设置网络地址（PC需要与板子可以ping通），点apply设置生效，并点connect则可以看到实时视频流。实时预览操作示意如图所示。</p></li>
+</ol>
+<p><img alt="image2" src="../../_images/image210.png"/></p>
 <p>YUV实时预览操作示意图</p>
-<p>d.打开hbplayer工具，并设置pattern格式，点apply设置生效。勾选raw_en并点raw_l_win则可以看到实时raw数据。实时预览raw数据操作示意如图所示。</p>
-<p><img alt="image3" src="../../_images/image312.png"/></p>
+<ol class="loweralpha simple" start="4">
+<li><p>打开hbplayer工具，并设置pattern格式，点apply设置生效。勾选raw_en并点raw_l_win则可以看到实时raw数据。实时预览raw数据操作示意如图所示。</p></li>
+</ol>
+<p><img alt="image3" src="../../_images/image313.png"/></p>
 <p>RAW实时预览操作示意图</p>
-<p>e.正常显示数据流后可以保存一定数量的raw图和yuv图。输入raw_num为大于1的数，点击save_raw可以在指定的文件夹下保存raw_num张raw图。同理，输入yuv_num为大于1的数，点击save_yuv可以在指定的文件夹下保存yuv_num张yuv图。点击save_bmp可以保存一张bmp图像，点击save_jpg可以保存一张jpg图像。J6存储的raw数据在文件末尾包含ae信息，yuv数据信息在文件末尾会包含ae/awb信息。图像保存操作示意如图所示。</p>
-<p><img alt="image4" src="../../_images/image411.png"/></p>
+<ol class="loweralpha simple" start="5">
+<li><p>正常显示数据流后可以保存一定数量的raw图和yuv图。输入raw_num为大于1的数，点击save_raw可以在指定的文件夹下保存raw_num张raw图。同理，输入yuv_num为大于1的数，点击save_yuv可以在指定的文件夹下保存yuv_num张yuv图。点击save_bmp可以保存一张bmp图像，点击save_jpg可以保存一张jpg图像。J6存储的raw数据在文件末尾包含ae信息，yuv数据信息在文件末尾会包含ae/awb信息。图像保存操作示意如图所示。</p></li>
+</ol>
+<p><img alt="image4" src="../../_images/image47.png"/></p>
 <p>图像保存操作示意图</p>
 </section>
 </section>

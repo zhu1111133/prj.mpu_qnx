@@ -15,15 +15,15 @@ fi
 is_in_docker=$(ps -o comm= 1 | grep -Eq "systemd|init" || echo "in_docker")
 
 # .config depends on previous declaration of SRC directories and partition names
-if [ ! -f ${HR_TOP_DIR}/.config ];then
+if [ ! -f ${HR_TOP_DIR}/out/.config ];then
     echo "Please run make menuconfig, and config project!"
     return
 fi
 
-unset_env=`cat ${HR_TOP_DIR}/.config | grep "is not set" | cut -d ' ' -f 3`
+unset_env=`cat ${HR_TOP_DIR}/out/.config | grep "is not set" | cut -d ' ' -f 3`
 unset $unset_env HB_PKG_LANTINHV KEYMGT_V2
 
-source ${HR_TOP_DIR}/.config
+source ${HR_TOP_DIR}/out/.config
 
 # set qnx config
 if [  "$qnx" = "y" ]; then
@@ -44,14 +44,14 @@ if [  "$qnx" = "y" ]; then
         fi
 
         # set into .config
-        if ! grep -q "^export $var=" .config; then
-            echo "export $var=$val" >> .config
+        if ! grep -q "^export $var=" out/.config; then
+            echo "export $var=$val" >> out/.config
         else
-            sed -i "s|^export $var=.*|export $var=$val|" .config
+            sed -i "s|^export $var=.*|export $var=$val|" out/.config
         fi
     done
     # If in docker, build will not source again, let's source for config again
-    source ${HR_TOP_DIR}/.config
+    source ${HR_TOP_DIR}/out/.config
 fi
 
 function printconfig()
@@ -88,7 +88,23 @@ export PATH="${SRC_CORE_SCRIPTS_DIR}":\
 "${SECURE_PATH}":\
 "${PATH}"
 
-export CCACHE_DIR="${HR_TOP_DIR}/out/.ccache"
+# Only default ccache env vars when not already set by the caller (e.g. CI
+# pipeline provides CCACHE_DIR/CCACHE_BASEDIR/CCACHE_NOHASHDIR/CCACHE_SLOPPINESS
+# pointing at the shared pipeline cache). Using := keeps local dev behaviour.
+: "${CCACHE_DIR:=${HR_TOP_DIR}/../../.ccache}"
+: "${CCACHE_BASEDIR:=${HR_TOP_DIR}/../..}"
+: "${CCACHE_NOHASHDIR:=1}"
+: "${CCACHE_UMASK:=002}"
+export CCACHE_DIR CCACHE_BASEDIR CCACHE_NOHASHDIR CCACHE_UMASK
+
+# CCACHE_DEBUG writes per-compile debug files and slows the build.
+# Keep it for local developers, but never enable it in CI (TF_BUILD is the
+# built-in Azure Pipelines marker, CI is honoured for other runners).
+if [ -z "${CI:-}" ] && [ -z "${TF_BUILD:-}" ]; then
+    export CCACHE_DEBUG=1
+    export CCACHE_LOGFILE=${HR_TOP_DIR}/out/ccache_log_test_$(date +%Y-%m-%d_%H-%M-%S).log
+fi
+
 mkdir -p "${CCACHE_DIR}"
 
 # prepare env for making rootfs before usage

@@ -47,7 +47,7 @@
   
   
     <title>3.6.5. 集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.7. FLS用户手册" href="../fls/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -493,6 +493,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -545,6 +552,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -587,7 +608,7 @@
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.6.5.1. </span>配置<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p><strong>概要</strong></p>
-<p>EB可以给J6X最多配置2个独立通道pwm，每个通道可以设置周期，占空比，极性，波形对齐方式，中断边沿，中断通知，dma输出，dma完成中断通知。</p>
+<p>EB可以给J6X最多配置2个独立通道PWM，每个通道可以设置周期，占空比，极性，波形对齐方式，中断边沿，中断通知，DMA输出，DMA完成中断通知。</p>
 <p><strong>容器</strong></p>
 <p>主要有以下几个大容器</p>
 <blockquote>
@@ -596,9 +617,9 @@
 <p>PwmConfigurationOfOptApiServices</p>
 <p>PwmChannelConfigSet</p>
 </div></blockquote>
-<p><img alt="image1" src="../../../_images/image140.png"/></p>
+<p><img alt="image1" src="../../../_images/image125.png"/></p>
 <p><strong>容器 CommonPublishedInformation</strong></p>
-<p>主要显示一些Pwm模块公共的信息:</p>
+<p>主要显示一些PWM模块公共的信息:</p>
 <ul class="simple">
 <li><p>ArReleaseMajorVersion</p></li>
 <li><p>ArReleaseMinorVersion</p></li>
@@ -609,12 +630,12 @@
 <li><p>SwPatchVersion</p></li>
 <li><p>VendorId</p></li>
 </ul>
-<p><img alt="image2" src="../../../_images/image224.png"/></p>
-<p><img alt="image3" src="../../../_images/image318.png"/></p>
+<p><img alt="image2" src="../../../_images/image215.png"/></p>
+<p><img alt="image3" src="../../../_images/image316.png"/></p>
 <p><strong>容器 PwmGeneral</strong></p>
-<p>Pwm一些特性的支持</p>
-<p><img alt="image4" src="../../../_images/image416.png"/></p>
-<p><img alt="image5" src="../../../_images/image517.png"/></p>
+<p>PWM一些特性的支持</p>
+<p><img alt="image4" src="../../../_images/image49.png"/></p>
+<p><img alt="image5" src="../../../_images/image59.png"/></p>
 <p><strong>容器 PwmConfigurationOfOptApiServices</strong></p>
 <p>Pwm模块API的一些开关</p>
 <blockquote>
@@ -626,57 +647,55 @@
 <p>PwmVersionInfoApi</p>
 <p>PwmDeInitApi</p>
 </div></blockquote>
-<p><img alt="image6" src="../../../_images/image612.png"/></p>
-<p><img alt="image7" src="../../../_images/image712.png"/></p>
+<p><img alt="image6" src="../../../_images/image65.png"/></p>
+<p><img alt="image7" src="../../../_images/image77.png"/></p>
 <p><strong>容器 PwmChannelConfigSet</strong></p>
-<p>包含Pwm 所有驱动通道配置</p>
+<p>包含PWM所有驱动通道配置</p>
 <p>包含2个子容器</p>
 <p>PwmChannel</p>
 <blockquote>
-<div><p>Pwm逻辑通道的配置</p>
+<div><p>PWM逻辑通道的配置</p>
 </div></blockquote>
 <p>PwmModule</p>
 <blockquote>
-<div><p>Pwm硬件层相关的配置</p>
+<div><p>PWM硬件层相关的配置</p>
 </div></blockquote>
-<p><img alt="image8" src="../../../_images/image812.png"/></p>
+<p><img alt="image8" src="../../../_images/image85.png"/></p>
 <p><strong>容器 PwmChannel</strong></p>
-<p>独立配置每个Pwm通道的列表</p>
+<p>独立配置每个PWM通道的列表</p>
 <p>包含多个参数:</p>
 <p>Channel ID (0 -&gt; 1)</p>
 <blockquote>
-<div><p>Pwm的逻辑通道(0 -&gt; 1)</p>
+<div><p>PWM的逻辑通道(0 -&gt; 1)</p>
 </div></blockquote>
 <p>PwmHwChannels</p>
 <blockquote>
-<div><p>Pwm逻辑通道对应的底层硬件通道配置，这是个引用节点</p>
+<div><p>PWM逻辑通道对应的底层硬件通道配置，这是个引用节点</p>
 </div></blockquote>
-<p><img alt="image9" src="../../../_images/image914.png"/></p>
-<p><img alt="image10" src="../../../_images/image1010.png"/></p>
+<p><img alt="image9" src="../../../_images/image910.png"/></p>
 <p><strong>容器 PwmModule</strong></p>
 <p>配置Pwm 硬件Ip的列表</p>
-<p>包含2个子容器</p>
 <p>Pwm Module Id</p>
 <blockquote>
-<div><p>Pwm硬件ip的id</p>
+<div><p>PWM硬件ip的id</p>
 </div></blockquote>
 <p>Pwm Hardware instance init mode</p>
 <blockquote>
-<div><p>Pwm硬件ip的的模式：</p>
+<div><p>PWM硬件ip的的模式：</p>
 <blockquote>
 <div><p>正常模式PWM_LLD_MODE_NORMAL</p>
 </div></blockquote>
 </div></blockquote>
 <p>PwmHwChannels</p>
 <blockquote>
-<div><p>硬件pwm通道列表</p>
+<div><p>硬件PWM通道列表</p>
 </div></blockquote>
-<p><img alt="image11" src="../../../_images/image1117.png"/></p>
+<p><img alt="image10" src="../../../_images/image105.png"/></p>
 <p><strong>容器 PwmHwChannels</strong></p>
 <p>主要包含下列参数配置</p>
 <p>Pwm Hardware Channel Id</p>
 <blockquote>
-<div><p>硬件pwm通道索引</p>
+<div><p>硬件PWM通道索引</p>
 </div></blockquote>
 <p>Channel Clock Div Ratio (0 -&gt; 255)</p>
 <blockquote>
@@ -684,21 +703,21 @@
 </div></blockquote>
 <p>Channel Polarity</p>
 <blockquote>
-<div><p>Pwm极性</p>
+<div><p>PWM极性</p>
 </div></blockquote>
 <p>Channel Period</p>
 <blockquote>
-<div><p>Pwm 周期</p>
-<p>该配置项的值等于该Channel的时钟频率除以期望的PWM频率。在J6X平台上，Channel的时钟频率等于200 MHz（PWM IP时钟）除以Channel Clock Div Ratio 加1的值。假设需要设置的pwm频率为500Hz，该channel的Channel Clock Div Ratio配置项的值为1，则此配置项的值为200000000/(1+1)/500=200000</p>
+<div><p>PWM周期</p>
+<p>该配置项的值等于该channel的时钟频率除以期望的PWM频率。在J6X平台上，channel的时钟频率默认等于200 MHz（PWM IP时钟）（可参考时钟频率：<a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration.html#clock-config"><span class="std std-ref">3.10.5.1.配置</span></a>）除以Channel Clock Div Ratio 加1的值。假设需要设置的PWM频率为500Hz，该channel的Channel Clock Div Ratio配置项的值为1，则此配置项的值为200000000/(1+1)/500=200000</p>
 </div></blockquote>
 <p>Channel Edge Mode</p>
 <blockquote>
-<div><p>中断或者dma触发边沿类型</p>
+<div><p>中断或者DMA触发边沿类型</p>
 </div></blockquote>
 <p>Channel Duty Cycle</p>
 <blockquote>
-<div><p>pwm占空比</p>
-<p>此配置项的值等于Channel Period的值乘以期望的占空比。假设需要设置的pwm占空比为50%，则此配置项的值为Channel Period的值乘以50%</p>
+<div><p>PWM占空比</p>
+<p>此配置项的值等于Channel Period的值乘以期望的占空比。假设需要设置的PWM占空比为50%，则此配置项的值为Channel Period的值乘以50%</p>
 <p>因此，假设想要得到频率为500Hz、占空比为50%的PWM，该channel的Channel Clock Div Ratio配置项的值为1，此配置项的值等于200000000/(1+1)/500 * 50% = 100000</p>
 </div></blockquote>
 <p>Channel Align Mode</p>
@@ -711,26 +730,32 @@
 </div></blockquote>
 <p>Channel Triger Width (0 -&gt; 15)</p>
 <blockquote>
-<div><p>adc触发脉冲的宽度</p>
+<div><p>ADC触发脉冲的宽度</p>
 </div></blockquote>
 <p>Channel Interrupt Notification Enable</p>
 <blockquote>
 <div><p>中断通知函数使能</p>
 </div></blockquote>
-<p>Interrupt Notifction Callback function</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>Pwm中断处理函数有两种: Pwm_PwmxIsr和Pwm_PwmxChIsr, 其中x代表Pwm Ip编号，Pwm_PwmxIsr处理Ip所有channel的中断，Pwm_PwmxChIsr处理指定通道的中断。</p>
+<p>如果同一Ip的Pwm所有通道不存在输入，只用作输出，则Pwm_PwmxIsr适用。</p>
+<p>如果同一IP的Pwm通道一部分用作Pwm输出，一部分用作Icu输入，则Pwm_PwmxChIsr适用，避免和Icu通道冲突，需要注意的是，Pwm_PwmxChIsr参数为硬件channel号。</p>
+</div>
+<p>Interrupt Notification Callback function</p>
 <blockquote>
 <div><p>中断通知函数的名称</p>
 </div></blockquote>
-<p>Channel Dma complete Notification Enable</p>
+<p>Channel DMA complete Notification Enable</p>
 <blockquote>
-<div><p>dma传输完成通知使能</p>
+<div><p>DMA传输完成通知使能</p>
 </div></blockquote>
-<p>Dma Cmplt Callback function</p>
+<p>DMA Cmplt Callback function</p>
 <blockquote>
-<div><p>dma传输完成通知函数名称</p>
+<div><p>DMA传输完成通知函数名称</p>
 </div></blockquote>
-<p><img alt="image13" src="../../../_images/image1310.png"/></p>
-<p><img alt="image14" src="../../../_images/image147.png"/></p>
+<p><img alt="image13" src="../../../_images/image136.png"/></p>
+<p><img alt="image14" src="../../../_images/image144.png"/></p>
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.6.5.2. </span>初始化和调度<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
@@ -745,19 +770,19 @@
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.6.5.3. </span>时序图<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p><strong>Initialization</strong></p>
-<p><img alt="image17" src="../../../_images/image175.png"/></p>
+<p><img alt="image17" src="../../../_images/image173.png"/></p>
 <p><strong>De-initialization</strong></p>
-<p><img alt="image18" src="../../../_images/image187.png"/></p>
+<p><img alt="image18" src="../../../_images/image184.png"/></p>
 <p><strong>Setting the duty cycle</strong></p>
-<p><img alt="image19" src="../../../_images/image194.png"/></p>
+<p><img alt="image19" src="../../../_images/image191.png"/></p>
 <p><strong>Setting the period and the duty</strong></p>
-<p><img alt="image20" src="../../../_images/image206.png"/></p>
+<p><img alt="image20" src="../../../_images/image202.png"/></p>
 <p><strong>Setting the PWM output to idle</strong></p>
-<p><img alt="image21" src="../../../_images/image2112.png"/></p>
+<p><img alt="image21" src="../../../_images/image216.png"/></p>
 <p><strong>Getting the PWM Output state</strong></p>
-<p><img alt="image22" src="../../../_images/image225.png"/></p>
+<p><img alt="image22" src="../../../_images/image222.png"/></p>
 <p><strong>Using the PWM notifications</strong></p>
-<p><img alt="image23" src="../../../_images/image234.png"/></p>
+<p><img alt="image23" src="../../../_images/image233.png"/></p>
 </section>
 <section id="memmap">
 <h2 id="memmap"><span class="section-number">3.6.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
@@ -772,23 +797,23 @@ section</strong></p></td>
 <td><p>Configuration
 Data</p></td>
 <td><p>Start of Memory Section
-for Config Data</p></td>
+for Config Data.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Pwm_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
 <td><p>Configuration
 Data</p></td>
 <td><p>End of Memory Section
-for Config Data</p></td>
+for Config Data.</p></td>
 </tr>
 <tr class="row-even"><td><p>Pwm_START_SEC_CODE</p></td>
 <td><p>Code</p></td>
 <td><p>Start of memory Section
-for Code</p></td>
+for Code.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Pwm_STOP_SEC_CODE</p></td>
 <td><p>Code</p></td>
 <td><p>End of memory Section
-for Code</p></td>
+for Code.</p></td>
 </tr>
 <tr class="row-even"><td><p>Pwm_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
@@ -805,12 +830,12 @@ after every reset.</p></td>
 <tr class="row-even"><td><p>Pwm_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
 <td><p>Constant</p></td>
 <td><p>Start of Memory Section
-for Constant Data</p></td>
+for Constant Data.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Pwm_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
 <td><p>Constant</p></td>
 <td><p>End of Memory Section
-for Constant Data</p></td>
+for Constant Data.</p></td>
 </tr>
 <tr class="row-even"><td><p>Pwm_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>

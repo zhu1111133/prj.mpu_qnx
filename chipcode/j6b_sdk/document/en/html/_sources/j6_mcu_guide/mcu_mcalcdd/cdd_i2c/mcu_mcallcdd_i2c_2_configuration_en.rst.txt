@@ -10,7 +10,7 @@ Configuration Classification
 +------------------+------------------------------------------------+
 |       Item       |                  Description                   |
 +==================+================================================+
-| Pre-compile time | All code and data is decided before the        |
+| Pre-compile time | All code and data are decided before the       |
 |                  | compiler runs                                  |
 +------------------+------------------------------------------------+
 | Link time        | No data is added when compiling a code, the    |
@@ -19,10 +19,10 @@ Configuration Classification
 +------------------+------------------------------------------------+
 | Post-build time  | The data used in the code is not added to the  |
 |                  | code after the compilation and linking is      |
-|                  | completed, but the code point to a flash       |
+|                  | completed, but the code points to a flash      |
 |                  | address by means of a pointer, and the data is |
-|                  | usually provide during the manufacture process |
-|                  | or at a later stage.                           |
+|                  | usually provide during the manufacturing       |
+|                  | process or at a later stage.                   |
 +------------------+------------------------------------------------+
 
 Variant
@@ -45,25 +45,25 @@ Variant
 
 Version Parameter
 ---------------------------------------------------------------------
-+-----------------------------------+-------+-------+-----------------------------------------------+
-|               Item                | File  | Value |                     Description               |
-+===================================+=======+=======+===============================================+
-| I2C_VENDOR_ID                     | I2c.c | 196   | Vendor Id according to AUTOSAR vendor list    |
-+-----------------------------------+-------+-------+-----------------------------------------------+
-| I2C_MODULE_ID                     | I2c.c | 265   | Module Id according to AUTOSAR module list    |
-+-----------------------------------+-------+-------+-----------------------------------------------+
-| I2C_AR_RELEASE_MAJOR_VERSION      | I2c.c | 4     | Major version number of AUTOSAR specification |
-+-----------------------------------+-------+-------+-----------------------------------------------+
-| I2C_AR_RELEASE_MINOR_VERSION      | I2c.c | 4     | Minor version number of AUTOSAR specification |
-+-----------------------------------+-------+-------+-----------------------------------------------+
-| I2C_AR_RELEASE_REVISION_VERSION   | I2c.c | 0     | Minor version number of AUTOSAR specification |
-+-----------------------------------+-------+-------+-----------------------------------------------+
-| I2C_SW_MAJOR_VERSION              | I2c.c | 1     | Major version number of this driver           |
-+-----------------------------------+-------+-------+-----------------------------------------------+
-| I2C_SW_MINOR_VERSION              | I2c.c | 0     | Minor  version number of this driver          |
-+-----------------------------------+-------+-------+-----------------------------------------------+
-| I2C_SW_PATCH_VERSION              | I2c.c | 0     | Patch  version number of this driver          |
-+-----------------------------------+-------+-------+-----------------------------------------------+
++-----------------------------------+-------+-------+--------------------------------------------------+
+|               Item                | File  | Value |                     Description                  |
++===================================+=======+=======+==================================================+
+| I2C_VENDOR_ID                     | I2c.c | 196   | Vendor Id according to AUTOSAR vendor list       |
++-----------------------------------+-------+-------+--------------------------------------------------+
+| I2C_MODULE_ID                     | I2c.c | 265   | Module Id according to AUTOSAR module list       |
++-----------------------------------+-------+-------+--------------------------------------------------+
+| I2C_AR_RELEASE_MAJOR_VERSION      | I2c.c | 4     | Major version number of AUTOSAR specification    |
++-----------------------------------+-------+-------+--------------------------------------------------+
+| I2C_AR_RELEASE_MINOR_VERSION      | I2c.c | 4     | Minor version number of AUTOSAR specification    |
++-----------------------------------+-------+-------+--------------------------------------------------+
+| I2C_AR_RELEASE_REVISION_VERSION   | I2c.c | 0     | Revision version number of AUTOSAR specification |
++-----------------------------------+-------+-------+--------------------------------------------------+
+| I2C_SW_MAJOR_VERSION              | I2c.c | 1     | Major version number of this driver              |
++-----------------------------------+-------+-------+--------------------------------------------------+
+| I2C_SW_MINOR_VERSION              | I2c.c | 0     | Minor  version number of this driver             |
++-----------------------------------+-------+-------+--------------------------------------------------+
+| I2C_SW_PATCH_VERSION              | I2c.c | 0     | Patch  version number of this driver             |
++-----------------------------------+-------+-------+--------------------------------------------------+
 
 EB Tresos Configurations
 ---------------------------------------------------------------------
@@ -112,7 +112,7 @@ Parameter: I2cVersionInfoApi
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+
-| **Range**         | 1                                                                                                |
+| **Range**         | boolean                                                                                          |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Default Value** | true                                                                                             |
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -130,7 +130,7 @@ Parameter: I2cDevErrorDetect
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+
-| **Range**         | 1                                                                                                |
+| **Range**         | boolean                                                                                          |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Default Value** | true                                                                                             |
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -149,12 +149,12 @@ Parameter: I2cEnableUserModeSupport
 |                   | registers from user mode by changing the UAA bit in REG_PROT_GCR to 1, when applicable.          |
 |                   | b) Employment of 'trusted calls' stubs for any internal functions that necessitate supervisor    |
 |                   | mode access to registers, where relevant. c) Additional adjustments specific to the module. For  |
-|                   | For further information, please consult section '5.6 User Mode Support' in the Integration Manual|
+|                   | further information, please consult section '5.6 User Mode Support' in the Integration Manual    |
 |                   | .This parameter is specific to the implementation.                                               |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+
-| **Range**         | 1                                                                                                |
+| **Range**         | boolean                                                                                          |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Default Value** | false                                                                                            |
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -174,7 +174,7 @@ Parameter: I2cMulticoreSupport
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+
-| **Range**         | 1                                                                                                |
+| **Range**         | boolean                                                                                          |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Default Value** | false                                                                                            |
 +-------------------+--------------------------------------------------------------------------------------------------+

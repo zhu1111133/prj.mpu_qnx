@@ -33,7 +33,7 @@ file(GLOB_RECURSE PHM_COM_ARXML
 # This is a globbing expression, it adds all .arxml file in the project to the lis ${PA3_ARXML}
 
 file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml")
-file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
+# file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
 file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/machine_manifest/*.arxml")
 
 #file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Components/*.arxml")
@@ -52,7 +52,8 @@ file(GLOB_RECURSE STM_APP "${EXECUTION_TARGET_PREFIX}/executable/stm_app/*.arxml
 #remove all arxml files from stm-aap-state-manager-project
 # This is VERY project specific!
 #set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${INTERFACES_ALL} ${SAMPLEAPP} ${IT_UsrDocMethod} ${MDIAG} ${ESM} ${ESMTEST} ${EVM} ${EVMTest} ${EINC_SERVER} ${LCM} ${APP_MONITOR} ${Timesync} ${Thermal} ${LogServer} ${VARIANT} ${OTA_CLIENT} ${VEHICLE_DRIVER} ${VEHICLE_STATE_MANAGER} ${DSSAD} ${SECM} ${SOMEIP_ETS} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${FDBUS} ${PESME} ${HWMONITOR} ${PESME_IF} ${DV_DIAG})
-set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${PERSISTENCY_MANAGER} ${STM_APP})
+# set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${PERSISTENCY_MANAGER} ${STM_APP})
+set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${STM_APP})
 
 #list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PHMContributions_W3_Master.arxml")
 #list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PhmRecoveryNotificationMapping_W3_Master.arxml")
@@ -87,7 +88,6 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml")
 
-
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
 
     message("The total arxml:::: ${arxml}")
@@ -98,8 +98,8 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
 
     message( "******************VRTE_FS file path ${VRTE_FS_PROCESSOR_CLI_EXE} ")
 
-    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/dia/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/dia)
-    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${VRTE_SDK_ROOT}/share/arxml_integration -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
+    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m -fp "**.arxml" -ic "TPS_MANI_CONSTR_10062" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/dia/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/dia)
+    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${VRTE_SDK_ROOT}/share/arxml_integration -fp "**.arxml" -ic "TPS_MANI_CONSTR_10062" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
 
     file(GLOB_RECURSE M2M_ARXML
         "${CMAKE_CURRENT_BINARY_DIR}/generator/dia/*.arxml"
@@ -115,8 +115,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     file(COPY ${complete_arxml} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
     
   # To generate flatcfg bin for prp
-    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp "**.arxml" flatc -bin -dsls ${VRTE_SDK_ROOT}/studioartifacts/dsls -o ${CMAKE_CURRENT_BINARY_DIR}/flatcfg COMMAND_ERROR_IS_FATAL ANY)
-
+    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp "**.arxml" -ic "TPS_MANI_CONSTR_10062" flatc -bin -dsls ${VRTE_SDK_ROOT}/studioartifacts/dsls -o ${CMAKE_CURRENT_BINARY_DIR}/flatcfg COMMAND_ERROR_IS_FATAL ANY)
   
     set(ARXML_PATH_FOR_PRP "${CMAKE_CURRENT_BINARY_DIR}")
 
@@ -166,7 +165,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     set(COM_CFG_FILE_PRP "${ARXML_PATH_FOR_PRP}/flatcfg/com__SWCL_1_flatcfg.bin")
     set(LOG_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/log_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
     set(COMCLIENT_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
-    set(SOMEIP_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/someip_proc_exe_aracom_gateway__prp_class1_SWCL_flatcfg.bin") # Enable once project related is configured 
+    set(SOMEIP_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/someip__prp_class1_SWCL_flatcfg.bin") # Enable once project related is configured 
     # set(SOMEIP_SOMEIP_CFG_FILE_PRP "${VRTE_SDK_ROOT}/dummy_bins/rb-com/etc/ecu-cfg/someip_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin") # Dummy bins remove once project related is configured
 
     # SAF
@@ -309,11 +308,11 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # persistency_manager
     # ================================
-    install(FILES
-       ${FLATCFG_DIR}/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
-       DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg"
-       OPTIONAL
-    )
+    # install(FILES
+    #    ${FLATCFG_DIR}/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
+    #    DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg"
+    #    OPTIONAL
+    # )
     # ================================
     # NM
     # ================================

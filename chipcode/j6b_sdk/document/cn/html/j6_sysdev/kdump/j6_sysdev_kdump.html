@@ -47,7 +47,7 @@
   
   
     <title>21.1. Kdump介绍</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="J6X Bringup指导手册" href="../../j6_bringup/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -325,7 +325,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -468,6 +468,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -501,38 +515,22 @@
             
   <section id="kdump">
 <h1 id="j6-sysdev-kdump-j6-sysdev-kdump--page-root"><span class="section-number">21.1. </span>Kdump介绍<a class="headerlink" href="#j6-sysdev-kdump-j6-sysdev-kdump--page-root" title="Link to this heading">¶</a></h1>
-<p>本章节主要介绍Kdump的dump信息生成与解析。当Qnx系统发生Shutdown时，我们可以通过Shutdown的日志信息，结合黑莓文档https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.technotes/topic/proc_dump.html，
-分析shutdown信息。但是上述日志信息难以很好地分析根因，因此我们需要集成黑莓地kdumper-mem功能，结合符号表，获取调用栈等更多信息。</p>
+<p>本章节主要介绍Kdump的dump信息生成与解析。当Qnx系统发生shutdown时，我们可以通过shutdown的日志信息，结合黑莓文档 <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.technotes/topic/proc_dump.html">kdump info</a> ，
+分析shutdown信息。但是上述日志信息难以很好地分析根因，因此我们需要集成黑莓的kdumper-mem功能，结合符号表，获取调用栈等更多信息。</p>
 </section>
 <section id="id1">
 <h1 id="id1"><span class="section-number">21.2. </span>准备工作<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <ol class="arabic simple">
-<li><p>获取黑莓的kdumper-mem二进制，放于build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys/kdumper-mem（必须放于该路径）。</p></li>
-<li><p>获取黑莓的mem-dumper，放于system分区或者boot分区。可以参考地平线的示例，放于build_tools/Compiler/self/mem-dumper。</p></li>
-<li><p>将hobot_j6b.build中kdumper-mem -b0x480000000 -l384 -v -c的注释打开。并将地址改为0xC0000000。</p></li>
-<li><p>在init_qnx.rc中将hobot_qnx_kdump服务打开，并为hb_mem_mgr服务添加“depend service hobot_qnx_kdump”语句。</p></li>
-</ol>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>service hb_mem_mgr /system/sbin/hb_mem_mgr
-    depend service hobot_qnx_kdump
-    waitfor /dev/hbmem
-    type hb_mem_mgr_t
-    id 1001 1001
-
-service hobot_qnx_kdump /system/bin/hobot-qnx-kdump
-    depend service reboot_ipc
-    waitfor /tmp/hb_kdumpflag
-    oneshot
-</pre></div>
-</div>
-<ol class="arabic simple" start="5">
-<li><p>将hobot-qnx-kdump中的以0x480000000为base相关的base地址改为以0xC0000000为base的地址。具体地包括：kdump_addr，kdump_size_addr和kdump_size_check_addr。</p></li>
-<li><p>确定DDR信息：当前地平线J6B仅支持三星颗粒，且在关闭inline ecc下，kdump panic信息。当前版本inline ecc默认打开，需要通过在acore 串口执行“hrut_ddr_ecc s off”关闭。如果是secure板子，需要先执行“echo 0 &gt; /sys/class/vspiflash/secure”，再执行“hrut_ddr_ecc s off”。</p></li>
-<li><p>注意：如果不想选用ion memory作为dump memory，可修改hobot_j6b.build中的kdumper-mem的-b参数地址，以及hobot-qnx-kdump中的ion_reg地址。但是请确保这片memory在执行到hobot_qnx_kdump服务前不会被清零。</p></li>
+<li><p>获取黑莓的 <code class="docutils literal notranslate"><span class="pre">kdumper-mem</span></code> 二进制，放于 <code class="docutils literal notranslate"><span class="pre">build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys/kdumper-mem</span></code> （必须放于该路径）。</p></li>
+<li><p>将 <code class="docutils literal notranslate"><span class="pre">hobot_j6b.build</span></code> 中 dump kernel panic区域的kdumper和kdumper-mem 的注释打开。</p></li>
+<li><p>将 <code class="docutils literal notranslate"><span class="pre">init_qnx.rc</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">hobot_qnx_kdump</span></code> 服务的注释打开。</p></li>
+<li><p>在 <code class="docutils literal notranslate"><span class="pre">qnxdts/hobot-j6b-soc.dtsi</span></code> 中将0xB0000000开始的32MB reserved作为 <code class="docutils literal notranslate"><span class="pre">kdump_region</span></code> ，将status由disabled改为okay。</p></li>
+<li><p>注意：kdump由于需要占用32MB的DDR memory，该功能默认关闭，需要定位问题时自行打开。</p></li>
 </ol>
 </section>
 <section id="id2">
 <h1 id="id2"><span class="section-number">21.3. </span>工作原理<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h1>
-<p>完成上述准备工作后，触发qnx panic，kdumper-mem会将dump信息写到指定内存。在重启后，hobot_qnx_kdump服务发现上次重启原因为kpanic，
+<p>完成上述准备工作后，触发qnx panic， <code class="docutils literal notranslate"><span class="pre">kdumper-mem</span></code> 会将dump信息写到指定内存。在重启后， <code class="docutils literal notranslate"><span class="pre">hobot_qnx_kdump</span></code> 服务发现上次重启原因为kpanic，
 便从memory中解析dump信息，将dump文件保存到/log/kdump目录下。</p>
 </section>
 <section id="dump">
@@ -542,7 +540,7 @@ service hobot_qnx_kdump /system/bin/hobot-qnx-kdump
 gunzip  kdump.elf.gz
 </pre></div>
 </div>
-<p>利用内核符号表procnto-smp-instr.sym，进行gdb调试（工具路径根据自身工程目录情况调整）</p>
+<p>利用内核符号表 <code class="docutils literal notranslate"><span class="pre">procnto-smp-instr.sym</span></code> ，进行gdb调试（工具路径根据自身工程目录情况调整）</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-nto-qnx8.0.0-gdb-14.2 hardware/minsys-qnx/images/procnto-smp-instr.sym
 
 target remote | build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/kdserver kdump.elf

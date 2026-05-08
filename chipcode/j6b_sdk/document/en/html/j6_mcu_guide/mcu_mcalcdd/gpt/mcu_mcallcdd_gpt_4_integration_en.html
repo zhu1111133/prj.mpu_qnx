@@ -47,7 +47,7 @@
   
   
     <title>3.8.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.9. Icu User Manual" href="../icu/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -514,6 +514,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -527,7 +534,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -562,14 +569,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -640,13 +654,14 @@
 <li><p>For the checkable configuration items, click the checkbox to determine whether the feature is enabled in the driver.</p></li>
 <li><p>For the editable configuration items, the value is edited to determine the specific value of the parameter in the driver.</p></li>
 <li><p>For drop-down optional configuration items, select an option to determine the type of parameter that takes effect in the driver.</p></li>
+<li><p>The clock frequency of the Timer used by GPT: See: <a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration_en.html#clock-config"><span class="std std-ref">Configurations</span></a>.</p></li>
 </ul>
 <section id="example-gptgeneral">
 <h3 id="example-gptgeneral"><span class="section-number">3.8.5.1.1. </span>Example: GptGeneral<a class="headerlink" href="#example-gptgeneral" title="Link to this heading">¶</a></h3>
 <p>The GptGeneral configuration set is a general configuration of the GPT module that is not specific to the hardware Channel, and the following is a reference configuration:</p>
 <p>GptGeneral Reference Configuration</p>
 <img alt="../../../_images/image225.png" class="align-center" src="../../../_images/image225.png"/>
-<img alt="../../../_images/image318.png" class="align-center" src="../../../_images/image318.png"/>
+<img alt="../../../_images/image322.png" class="align-center" src="../../../_images/image322.png"/>
 </section>
 <section id="example-gptchannelconfiguration">
 <h3 id="example-gptchannelconfiguration"><span class="section-number">3.8.5.1.2. </span>Example: GptChannelConfiguration<a class="headerlink" href="#example-gptchannelconfiguration" title="Link to this heading">¶</a></h3>
@@ -673,11 +688,11 @@
 </section>
 <section id="gpt-one-shot-mode">
 <h3 id="gpt-one-shot-mode"><span class="section-number">3.8.5.3.3. </span>GPT One-shot Mode<a class="headerlink" href="#gpt-one-shot-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image613.png" class="align-center" src="../../../_images/image613.png"/>
+<img alt="../../../_images/image610.png" class="align-center" src="../../../_images/image610.png"/>
 </section>
 <section id="disable-enable-notifications">
 <h3 id="disable-enable-notifications"><span class="section-number">3.8.5.3.4. </span>Disable/Enable Notifications<a class="headerlink" href="#disable-enable-notifications" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image711.png" class="align-center" src="../../../_images/image711.png"/>
+<img alt="../../../_images/image710.png" class="align-center" src="../../../_images/image710.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -754,7 +769,7 @@ every reset.</p></td>
 <section id="multicore-restrictions">
 <h3 id="multicore-restrictions"><span class="section-number">3.8.5.5.1. </span>Multicore Restrictions<a class="headerlink" href="#multicore-restrictions" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>Core0 calls Gpt_Init to complete the initialization of all Gpt Channels.</p></li>
+<li><p>Core0 calls Gpt_Init to complete the initialization of all Gpt channels. The use of Gpt requires that the initialization process be completed first.</p></li>
 <li><p>Each GPT Timer resource (Instance) contains four Channel resources. Channels are the smallest granularity and can be independently called by tasks without being bound to a core. For example:</p>
 <p>Instance_2_Channel_0 -&gt; Task_0 -&gt; Core0</p>
 <p>Instance_2_Channel_1 -&gt; Task_1 -&gt; Core1</p>
@@ -765,10 +780,10 @@ every reset.</p></td>
 <section id="multicore-usage-instructions">
 <h3 id="multicore-usage-instructions"><span class="section-number">3.8.5.5.2. </span>Multicore Usage Instructions<a class="headerlink" href="#multicore-usage-instructions" title="Link to this heading">¶</a></h3>
 <p>Configure multiple GPT channels using EB (Channel subject to actual conditions):</p>
-<img alt="../../../_images/image912.png" class="align-center" src="../../../_images/image912.png"/>
+<img alt="../../../_images/image918.png" class="align-center" src="../../../_images/image918.png"/>
 <p>Configure the OS to assign Channel interrupts to the required core (The interruption number is subject to actual conditions). Users can decide whether the GPT Channel calls and interrupt responses occur on the same core:</p>
-<img alt="../../../_images/image1114.png" class="align-center" src="../../../_images/image1114.png"/>
-<img alt="../../../_images/image1210.png" class="align-center" src="../../../_images/image1210.png"/>
+<img alt="../../../_images/image1116.png" class="align-center" src="../../../_images/image1116.png"/>
+<img alt="../../../_images/image1213.png" class="align-center" src="../../../_images/image1213.png"/>
 <p>Based on requirements, users can configure different channels for different instances. After a unified initialization, tasks bound to specific cores call the Gpt_StartTimer interface:</p>
 <img alt="../../../_images/image109.png" class="align-center" src="../../../_images/image109.png"/>
 </section>
@@ -822,7 +837,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

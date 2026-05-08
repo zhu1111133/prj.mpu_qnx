@@ -47,7 +47,7 @@
   
   
     <title>3.10.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.11. PORT User Manual" href="../port/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -353,13 +353,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-4-integration-en--page-root" class="md-nav__link">3.10.5. Integration Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#configurations" class="md-nav__link">3.10.5.1. Configurations</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#example-steps-to-configure-an-mcu-clock" class="md-nav__link">3.10.5.1.1. Example: Steps to Configure an Mcu Clock</a>
-        </li>
-        <li class="md-nav__item"><a href="#example-step-to-enable-mcu-reset" class="md-nav__link">3.10.5.1.2. Example: Step to enable Mcu Reset</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#configurations" class="md-nav__link">3.10.5.1. Configurations</a>
         </li>
         <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.10.5.2. Initialization and Scheduling</a>
         </li>
@@ -367,7 +361,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#mcu-initialization-services" class="md-nav__link">3.10.5.3.1. Mcu initialization services</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-perform-reset-api" class="md-nav__link">3.10.5.3.2. Mcu Perform Reset Api</a>
+        <li class="md-nav__item"><a href="#mcu-perform-reset-api" class="md-nav__link">3.10.5.3.2. Mcu Perform Reset API</a>
         </li></ul>
             </nav>
         </li>
@@ -502,6 +496,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -515,7 +516,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -550,14 +551,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -577,13 +585,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-4-integration-en--page-root" class="md-nav__link">3.10.5. Integration Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#configurations" class="md-nav__link">3.10.5.1. Configurations</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#example-steps-to-configure-an-mcu-clock" class="md-nav__link">3.10.5.1.1. Example: Steps to Configure an Mcu Clock</a>
-        </li>
-        <li class="md-nav__item"><a href="#example-step-to-enable-mcu-reset" class="md-nav__link">3.10.5.1.2. Example: Step to enable Mcu Reset</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#configurations" class="md-nav__link">3.10.5.1. Configurations</a>
         </li>
         <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.10.5.2. Initialization and Scheduling</a>
         </li>
@@ -591,7 +593,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#mcu-initialization-services" class="md-nav__link">3.10.5.3.1. Mcu initialization services</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-perform-reset-api" class="md-nav__link">3.10.5.3.2. Mcu Perform Reset Api</a>
+        <li class="md-nav__item"><a href="#mcu-perform-reset-api" class="md-nav__link">3.10.5.3.2. Mcu Perform Reset API</a>
         </li></ul>
             </nav>
         </li>
@@ -612,6 +614,7 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-4-integration-en--page-root"><span class="section-number">3.10.5. </span>Integration Guide<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-4-integration-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="configurations">
 <h2 id="configurations"><span class="section-number">3.10.5.1. </span>Configurations<a class="headerlink" href="#configurations" title="Link to this heading">¶</a></h2>
+<p id="clock-config">The configuration of the Mcu module can be referred to in the configuration project under the Config path. Generally, no additional configuration is required. The default clock frequency settings for each module in the reference project are as follows:</p>
 <p>J6B Default Frequency Configuration (Fixed)</p>
 <table>
 <thead>
@@ -651,50 +654,26 @@
 <td><p>40</p></td>
 </tr>
 <tr class="row-even"><td><p>SYSCNT</p></td>
-<td><p>40</p></td>
+<td><p>1000</p></td>
 </tr>
 </tbody>
 </table>
-<section id="example-steps-to-configure-an-mcu-clock">
-<h3 id="example-steps-to-configure-an-mcu-clock"><span class="section-number">3.10.5.1.1. </span>Example: Steps to Configure an Mcu Clock<a class="headerlink" href="#example-steps-to-configure-an-mcu-clock" title="Link to this heading">¶</a></h3>
-<p>Check the Mcu Clock Init Api checkbox</p>
-<img alt="../../../_images/image120.png" class="align-center" src="../../../_images/image120.png"/>
-<p>Check the Mcu Reg Init Default checkbox</p>
-<img alt="../../../_images/image215.png" class="align-center" src="../../../_images/image215.png"/>
-<p>Click the “+” button in the upper right corner of the figure below to add a ClockSettingConfig subitem</p>
-<img alt="../../../_images/image39.png" class="align-center" src="../../../_images/image39.png"/>
-<p>Double-click the Index corresponding to the ClockSettingConfig to enter the ClockSettingConfig subpage</p>
-<img alt="../../../_images/image47.png" class="align-center" src="../../../_images/image47.png"/>
-<p>Click the McuRfclkSettingConf tab. Click the “+” button in the upper right corner of the figure below to add a McuRfclkSettingConf subitem</p>
-<img alt="../../../_images/image57.png" class="align-center" src="../../../_images/image57.png"/>
-<p>Double-click the Index corresponding to the McuRfclkSettingConf to enter the McuRfclkSettingConf subpage.
-1. Firstly, in the Clock Id dropdown menu, select the Clock Id that you want to configure.
-2. Next, in the Clock Source Mux dropdown menu, select the input clock source for that clock ID.
-3. Then, in the Clock Divisor input box, set the frequency division coefficient of clock.
-4. Finally, click the Clock Rate button to display the clock output rate.</p>
-<img alt="../../../_images/image65.png" class="align-center" src="../../../_images/image65.png"/>
-</section>
-<section id="example-step-to-enable-mcu-reset">
-<h3 id="example-step-to-enable-mcu-reset"><span class="section-number">3.10.5.1.2. </span>Example: Step to enable Mcu Reset<a class="headerlink" href="#example-step-to-enable-mcu-reset" title="Link to this heading">¶</a></h3>
-<p>Check the Mcu Perform Reset API checkbox.</p>
-<img alt="../../../_images/image76.png" class="align-center" src="../../../_images/image76.png"/>
-</section>
 </section>
 <section id="initialization-and-scheduling">
 <h2 id="initialization-and-scheduling"><span class="section-number">3.10.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
 <p>The Mcu driver initialization function is Mcu_Init(…).</p>
-<p>he Mcu module does not have periodic scheduling.</p>
+<p>The Mcu module does not have periodic scheduling.</p>
 </section>
 <section id="sequence">
 <h2 id="sequence"><span class="section-number">3.10.5.3. </span>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">¶</a></h2>
 <p>The following sequence diagram is from AUTOSAR_SWS_MCUDriver.pdf.</p>
 <section id="mcu-initialization-services">
 <h3 id="mcu-initialization-services"><span class="section-number">3.10.5.3.1. </span>Mcu initialization services<a class="headerlink" href="#mcu-initialization-services" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image87.png" class="align-center" src="../../../_images/image87.png"/>
+<img alt="../../../_images/image84.png" class="align-center" src="../../../_images/image84.png"/>
 </section>
 <section id="mcu-perform-reset-api">
-<h3 id="mcu-perform-reset-api"><span class="section-number">3.10.5.3.2. </span>Mcu Perform Reset Api<a class="headerlink" href="#mcu-perform-reset-api" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image96.png" class="align-center" src="../../../_images/image96.png"/>
+<h3 id="mcu-perform-reset-api"><span class="section-number">3.10.5.3.2. </span>Mcu Perform Reset API<a class="headerlink" href="#mcu-perform-reset-api" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image910.png" class="align-center" src="../../../_images/image910.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -805,7 +784,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

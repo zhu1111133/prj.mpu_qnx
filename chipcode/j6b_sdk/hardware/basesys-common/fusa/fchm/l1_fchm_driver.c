@@ -92,13 +92,14 @@ static struct notifier_block fusa_panic_blk = {
 #endif
 static void l1_fchm_clear_errcode(void)
 {
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(L1_FCHM_CLEAR_ERRCODE, g_l1_fchm.l1_fchm_id_base);
 }
 
 static uint16_t l1_fchm_get_errcode(void)
 {
     uint16_t fchm_id;
-
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     fchm_id = (uint16_t)__raw_readl(g_l1_fchm.l1_fchm_id_base);
     fchm_id = (fchm_id & ((uint16_t)L1_FCHM_ERR_CODE_FIELD << (uint16_t)L1_FCHM_ERR_CODE_BITS))
             >> (uint16_t)L1_FCHM_ERR_CODE_BITS;
@@ -141,9 +142,11 @@ static void l1_fchm_enable(uint16_t fchm_id)
     enable_base = (uint32_t *)g_l1_fchm.l1_fchm_en_base;
     index = (fchm_id - 1u)/32u;
     ret_fchm_id = (fchm_id - 1u)%32u;
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     val = __raw_readl(&enable_base[index]);
     val_t = (uint32_t)((uint32_t)L1_FCHM_EN_FIELD << (uint32_t)ret_fchm_id);
     val |= val_t;
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(val, &enable_base[index]);
     diag_debug_info("[%s, %d]magic1_id:%d enable successfully\n", __func__, __LINE__, fchm_id);
 }
@@ -189,9 +192,11 @@ void l1_fchm_dynamics_enable(uint16_t fchm_id)
         return;
     index = (fchm_id - 1u)/32u;
     ret_fchm_id = (fchm_id - 1u)%32u;
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     val = __raw_readl(&enable_base[index]);
     val_t = (uint32_t)((uint32_t)L1_FCHM_EN_FIELD << (uint32_t)ret_fchm_id);
     val |= val_t;
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(val,&enable_base[index]);
 //    osal_pr_info("l1_fchm dynamics config successfully, magic1_id = %d\n", fchm_id);
 }
@@ -227,10 +232,12 @@ void l1_fchm_dynamics_disable(uint16_t fchm_id)
     index = (fchm_id - 1u)/32u;
     ret_fchm_id = (fchm_id - 1u)%32u;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     val = __raw_readl(&enable_base[index]);
     val_ret = (uint32_t)((uint32_t)L1_FCHM_EN_FIELD << (uint32_t)ret_fchm_id);
     val &= ~val_ret;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(val, &enable_base[index]);
 }
 
@@ -254,6 +261,7 @@ void l1_fchm_dynamics_disable(uint16_t fchm_id)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void l1_fchm_ctrl_enable(void)
 {
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(0x1, g_l1_fchm.l1_fchm_ctrl_en);
     diag_debug_info("[%s, %d]l1_fchm ctrl_enable successfully\n", __func__, __LINE__);
 }
@@ -279,12 +287,12 @@ static void l1_fchm_ctrl_enable(void)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void l1_fchm_ctrl_disable(void)
 {
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(0x0, g_l1_fchm.l1_fchm_ctrl_en);
     osal_pr_info("[%s, %d]l1_fchm ctrl_disable successfully\n", __func__, __LINE__);
 }
 #endif
 
-extern uint8_t diag_get_stl_phase(uint16_t module_id);
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static void l1_fchm_irq_info(uint16_t fchm_id, uint16_t fchm_err_code, uint32_t fchm_fault_sequence, int64_t ms)
 {
@@ -309,12 +317,16 @@ static irqreturn_t l1_fchm_ncf_irq_handler(int irq, void* devid)
     int32_t ret = 0;
     ktime_t ns;
     int64_t ms;
+#ifdef __linux__
     uint64_t flags;
+#endif
 
     ns = ktime_get_boottime();
     ms = ktime_to_ms(ns);
     fchm_id = l1_fchm_get_errcode();
+#ifdef __linux__
     osal_raw_spin_lock_irqsave(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
+#endif
     if (fchm_id != 0U && l2fchm_hw_config[fchm_id].pm_status == 1U) {
         /* Obtain l2_fchm error code */
         fchm_err_code = l2_fchm_get_ncf_errcode(fchm_id);
@@ -322,7 +334,9 @@ static irqreturn_t l1_fchm_ncf_irq_handler(int irq, void* devid)
             /* Check if fusa interruption storm has occurred */
             check_fusa_interrupt_storm(fchm_id, fchm_err_code, ms);
             if (diag_get_partion_id_by_errcode(fchm_id, fchm_err_code) != g_os_vm_id) {
+#ifdef __linux__
                 osal_raw_spin_unlock_irqrestore(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
+#endif
                 diag_debug_info("[%s, %d] magic1_id:%d, magic2_id:%d dosn't belong to this domain\n", __func__, __LINE__, fchm_id, fchm_err_code);
                 return IRQ_HANDLED;
             }
@@ -363,7 +377,9 @@ static irqreturn_t l1_fchm_ncf_irq_handler(int irq, void* devid)
     l2_fchm_ctrl_enable(fchm_id);
     /* Enable l1_fchm collect */
     l1_fchm_ctrl_enable();
+#ifdef __linux__
     osal_raw_spin_unlock_irqrestore(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
+#endif
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
     return IRQ_HANDLED;
 }

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 for user_dir in /home/*; do
     if [ -d "$user_dir" ]; then

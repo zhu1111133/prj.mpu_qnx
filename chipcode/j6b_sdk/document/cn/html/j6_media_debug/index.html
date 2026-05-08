@@ -47,7 +47,7 @@
   
   
     <title>J6X图像媒体模块调试手册</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="1. Camera" href="camera/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -335,6 +335,20 @@
     
     
       <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -676,7 +690,6 @@
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="camera/thematic/j6_media_debug_camera_thematic_partial_good.html#id9">1.6.6.4. 测试方法</a></li>
-<li class="toctree-l4"><a class="reference internal" href="camera/thematic/j6_media_debug_camera_thematic_partial_good.html#id10">1.6.6.5. 注意事项</a></li>
 </ul>
 </li>
 </ul>
@@ -689,8 +702,8 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_faq.html#camera-q-a">1.7.2. Camera Q&amp;A</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_faq.html#q-ispyuv-stitchgdc">1.7.2.1. Q： 自带isp的yuv的相机，能直接用stitch拼接或者直接gdc？</a></li>
-<li class="toctree-l4"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_faq.html#q-rx0-rx1-yuv-pym-pym">1.7.2.2. Q：rx0 和rx1 yuv 直连pym，pym能拿到原始分辨率的数据吗？</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_faq.html#q-ispyuv-gdc">1.7.2.1. Q： 自带isp的yuv的相机，能直接用gdc拼接？</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_faq.html#q-rx0-rx4-yuv-pym-pym">1.7.2.2. Q：rx0 和rx4 yuv 直连pym，pym能拿到原始分辨率的数据吗？</a></li>
 <li class="toctree-l4"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_faq.html#q-fps">1.7.2.3. Q： 最多能同时处理多大数据带宽？（多少路摄像头，多少像素，fps）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_faq.html#q-hdr-hdr-30fps">1.7.2.4. Q： 在实际场景中有用到HDR吗？因为HDR需要几张图合成一张图，这时会提高帧率来保证原有的30FPS需求吗，还是帧率不变是不是只能获得更少帧?</a></li>
 <li class="toctree-l4"><a class="reference internal" href="camera/j6_media_debug_camera_user_guide_faq.html#q-4-3">1.7.2.5. Q： 如果配置了4个摄像头接入，但是假如某个摄像头故障，程序能否自适应保证剩余的3个摄像头能正常工作吗？</a></li>
@@ -959,6 +972,7 @@
 <li class="toctree-l4"><a class="reference internal" href="video/j6_media_debug_codec_debug_FAQ.html#id5">7.5.2.8. 当编码大片蓝天时，出现了一些异常的条纹</a></li>
 <li class="toctree-l4"><a class="reference internal" href="video/j6_media_debug_codec_debug_FAQ.html#cbravbr">7.5.2.9. CBR或AVBR模式编码输出码率不符合预期</a></li>
 <li class="toctree-l4"><a class="reference internal" href="video/j6_media_debug_codec_debug_FAQ.html#h265vbrssd0">7.5.2.10. H265VBR编码获取SSD结果为0问题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="video/j6_media_debug_codec_debug_FAQ.html#ion">7.5.2.11. 驱动预留ION内存优化问题</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="video/j6_media_debug_codec_debug_FAQ.html#id6">7.5.3. 录制相关问题</a><ul>

@@ -447,7 +447,7 @@ int vio_worker_func(uint32_t pipe_id, int loop_count)
 				if (ret < 0) {
 					g_recovery_flag = 1;
 					vio_print_err("pipe(%u) HB_VIO_PYM_ADV_DATA get failed\n", pipe_id);
-					ret = pthread_create(&recov_thid[pipe_id], NULL, vio_recov_worker_thread,
+					(void)pthread_create(&recov_thid[pipe_id], NULL, vio_recov_worker_thread,
 					    (void *)(&pipe_id));
 					pthread_join(recov_thid[pipe_id], NULL);
 					g_recovery_flag = 0;
@@ -580,7 +580,7 @@ int main(int argc, char *argv[])
 		}
 
 		pipe_id[id] = id;
-		ret = pthread_create(&thid[id], NULL, vio_worker_thread,
+		(void)pthread_create(&thid[id], NULL, vio_worker_thread,
 				     (void *)(&pipe_id[id]));
 
 		vio_print_dbg("pipe(%d)Test vio work thread---running.\n", id);

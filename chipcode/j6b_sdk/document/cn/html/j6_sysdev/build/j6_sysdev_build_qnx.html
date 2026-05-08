@@ -47,7 +47,7 @@
   
   
     <title>3.1. Build 类型介绍</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="4. 刷写方案" href="../download/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -567,7 +567,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -644,7 +644,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -738,6 +738,20 @@
     
     
       <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -858,9 +872,8 @@
 <h2 id="release"><span class="section-number">3.1.2. </span>release<a class="headerlink" href="#release" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>日志输出少，启动速度更快。</p></li>
-<li><p>默认关闭uboot日志输出。启动时长按enter进入uboot后，在uboot下执行”setenv silent; saveenv”，启动过程显示uboot日志。</p></li>
+<li><p>默认关闭U-Boot日志输出。启动时长按enter进入U-Boot后，在U-Boot下执行”setenv silent; saveenv”，启动过程显示U-Boot日志。</p></li>
 <li><p>编译生成的elf调试信息更少。</p></li>
-<li><p>用户态开启栈溢出保护、栈不可执行、重定位只读、强化Fortify Source编译选项。</p></li>
 <li><p>支持/app/init.sh自启脚本。</p></li>
 </ol>
 </section>
@@ -885,7 +898,7 @@ Which would you like?  1
 
 You select CHIP=J6B Config=j6b_debug_defconfig
 #
-# configuration written to .config
+# configuration written to /home/users/xxx/qnx/out/.config
 #
 </pre></div>
 </div>
@@ -945,7 +958,7 @@ Shortcut<span class="w"> </span>commands:
 </pre></div>
 </div>
 <p><strong>2. 编译所有模块并生成disk镜像</strong></p>
-<p>编译所有模块，对编译生成的文件打包并生成各个分区镜像，同时生成flash_disk、emmc_disk以及ufs_disk等整包镜像。</p>
+<p>编译所有模块，对编译生成的文件打包并生成各个分区镜像，同时生成flash_disk以及emmc_disk等整包镜像。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bddisk<span class="w">           </span><span class="c1"># docker编译</span>
 ./build.sh<span class="w"> </span>disk<span class="w">  </span><span class="c1"># 本地环境编译</span>
 </pre></div>
@@ -990,7 +1003,7 @@ bdm<span class="w"> </span>otaupdate<span class="w">                     </span>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>img<span class="w"> </span>&lt;part_name&gt;<span class="w">           </span><span class="c1"># docker编译</span>
 ./build.sh<span class="w"> </span>img<span class="w"> </span>&lt;part_name&gt;<span class="w">   </span><span class="c1"># 本地环境编译</span>
 
-<span class="c1"># For example, uboot</span>
+<span class="c1"># For example, U-Boot</span>
 bd<span class="w"> </span>img<span class="w"> </span>uboot_a<span class="w">                 </span><span class="c1"># docker编译</span>
 ./build.sh<span class="w"> </span>img<span class="w"> </span>uboot_a<span class="w">         </span><span class="c1"># 本地环境编译</span>
 </pre></div>
@@ -1003,7 +1016,7 @@ bd<span class="w"> </span>img<span class="w"> </span>uboot_a<span class="w">    
 </ol>
 </div>
 <p><strong>3. 打包所有disk镜像</strong></p>
-<p>生成各个分区的img以及flash_disk、emmc_disk以及ufs_disk等整包镜像，需要先编译并打包所有分区镜像。</p>
+<p>生成各个分区的img以及flash_disk、emmc_disk等整包镜像，需要先编译并打包所有分区镜像。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bdall
 bd<span class="w"> </span>img<span class="w"> </span>disk
 或者
@@ -1034,10 +1047,7 @@ bd<span class="w"> </span>img<span class="w"> </span>disk_emmc_normal
 2. ./build.sh all 先整编一次
 3. 在./out/debug-qnx-64/target/deploy/目录下面创建 app_param 和map文件夹，并在这两个文件间中放入目标文件
 4. ./build.sh all 整编
-5. ./build.sh disk ，生成emmc disk 和ufs disk，通过烧片器烧写到设备上
-6. 启动后执行（build系统会按照文件实际大小生成镜像，这一步是为了扩展文件系统容量）：
- resize2fs /dev/block/platform/by-name/app_param
- resize2fs /dev/block/platform/by-name/map
+5. ./build.sh disk ，生成emmc disk，通过烧片器烧写到设备上
 </pre></div>
 </div>
 </section>
@@ -1282,7 +1292,7 @@ config<span class="w"> </span>HB_COMP_HBRE
 </section>
 <section id="id15">
 <h2 id="id15"><span class="section-number">3.5.2. </span>分区表<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
-<p id="section-fpt">分区表分为flash分区表以及emmc/ufs分区表</p>
+<p id="section-fpt">分区表分为flash分区表以及emmc分区表</p>
 <p><strong>Flash分区表</strong></p>
 <table>
 <thead>
@@ -1387,7 +1397,7 @@ config<span class="w"> </span>HB_COMP_HBRE
 <td><p>存储跳转信息等</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
-<td><p>IVF_BAK</p></td>
+<td><p>IVF_bak</p></td>
 <td></td>
 <td><p>0x10000</p></td>
 <td><p>32K</p></td>
@@ -1426,14 +1436,14 @@ config<span class="w"> </span>HB_COMP_HBRE
 <td></td>
 <td><p>0xE8000</p></td>
 <td><p>32K</p></td>
-<td><p>放置用户密钥的镜像，SM启动时将密钥导入到HSM中，a分区</p></td>
+<td><p>放置用户密钥的镜像，HSM启动时将密钥导入到HSM中，a分区</p></td>
 </tr>
 <tr class="row-odd"><td><p>9</p></td>
 <td><p>keyimage_b</p></td>
 <td></td>
 <td><p>0xF0000</p></td>
 <td><p>32K</p></td>
-<td><p>放置用户密钥的镜像，SM启动时将密钥导入到HSM中，b分区</p></td>
+<td><p>放置用户密钥的镜像，HSM启动时将密钥导入到HSM中，b分区</p></td>
 </tr>
 <tr class="row-even"><td><p>10</p></td>
 <td><p>SBL_a</p></td>
@@ -1454,14 +1464,14 @@ config<span class="w"> </span>HB_COMP_HBRE
 <td></td>
 <td><p>0x278000</p></td>
 <td><p>384K</p></td>
-<td><p>spl分区，存储acore的启动镜像，启动包含ddr功能相关镜像</p></td>
+<td><p>SPL分区，存储Acore的启动镜像，启动包含ddr功能相关镜像</p></td>
 </tr>
 <tr class="row-odd"><td><p>13</p></td>
 <td><p>spl_b</p></td>
 <td></td>
 <td><p>0x2D8000</p></td>
 <td><p>384K</p></td>
-<td><p>spl分区，存储acore的启动镜像，启动包含ddr功能相关镜像</p></td>
+<td><p>SPL分区，存储Acore的启动镜像，启动包含ddr功能相关镜像</p></td>
 </tr>
 <tr class="row-even"><td><p>14</p></td>
 <td><p>MCU_a</p></td>
@@ -1481,8 +1491,8 @@ config<span class="w"> </span>HB_COMP_HBRE
 <td><p>noota</p></td>
 <td></td>
 <td><p>0xE38000</p></td>
-<td><p>1825K</p></td>
-<td><p>该区域MCU可见，acore不可见，该部分区域不被OTA</p></td>
+<td><p>1824K</p></td>
+<td><p>该区域MCU可见，Acore不可见，该部分区域不被OTA</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p></p></td>
@@ -1514,84 +1524,84 @@ config<span class="w"> </span>HB_COMP_HBRE
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p></p></td>
-<td><p>XSPICP_bak</p></td>
-<td><p>0xE50000</p></td>
-<td><p>32K</p></td>
-<td><p>放置XSPI参数</p></td>
-</tr>
-<tr class="row-even"><td><p></p></td>
-<td><p></p></td>
-<td><p>XSPICP_bak</p></td>
-<td><p>0xE50000</p></td>
-<td><p>32K</p></td>
-<td><p>放置XSPI参数</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
-<td><p></p></td>
-<td><p>quickboot_DDR</p></td>
+<td><p>quickboot</p></td>
 <td><p>0xE58000</p></td>
 <td><p>32K</p></td>
 <td><p>DDR tuning高速参数</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
 <td><p></p></td>
-<td><p>hsm_log_a</p></td>
+<td><p>hsm_log_hr</p></td>
 <td><p>0xE60000</p></td>
 <td><p>128K</p></td>
 <td><p>内部hsm log存放</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p></p></td>
-<td><p>hsm_log_b</p></td>
+<td><p>hsm_log_cus</p></td>
 <td><p>0xE80000</p></td>
 <td><p>128K</p></td>
 <td><p>客户hsm log存放</p></td>
 </tr>
-<tr class="row-even"><td><p>17</p></td>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>Reserved</p></td>
+<td><p>0xEA0000</p></td>
+<td><p>1408k</p></td>
+<td><p>给用户的预留区域</p></td>
+</tr>
+<tr class="row-odd"><td><p>17</p></td>
 <td><p>recovery</p></td>
 <td></td>
 <td><p>0x1000000</p></td>
 <td><p>7200K</p></td>
 <td><p>recovery分区</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p></p></td>
 <td><p>keyimage_r</p></td>
 <td><p>0x1000000</p></td>
 <td><p>32K</p></td>
-<td><p>放置用户密钥的镜像，SM启动时将密钥导入到HSM中，a分区</p></td>
+<td><p>放置用户密钥的镜像，HSM启动时将密钥导入到HSM中，a分区</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p></p></td>
-<td><p>SBL_a</p></td>
+<td><p>SBL_r</p></td>
 <td><p>0x1008000</p></td>
 <td><p>768K</p></td>
 <td><p>运行在MCU上的启动镜像，负责加载AUTOSAR和Acore镜像</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p></p></td>
-<td><p>HSM_FW_a</p></td>
+<td><p>HSM_FW_r</p></td>
 <td><p>0x10C8000</p></td>
 <td><p>384K</p></td>
 <td><p>HSM运行镜像，a分区</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
-<td><p></p></td>
-<td><p>spl_a</p></td>
-<td><p>0x1128000</p></td>
-<td><p>384K</p></td>
-<td><p>spl分区，存储acore的启动镜像，启动包含ddr功能相关镜像</p></td>
-</tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p></p></td>
-<td><p>MCU_a</p></td>
+<td><p>spl_r</p></td>
+<td><p>0x1128000</p></td>
+<td><p>384K</p></td>
+<td><p>SPL分区，存储Acore的启动镜像，启动包含ddr功能相关镜像</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>MCU_r</p></td>
 <td><p>0x1188000</p></td>
 <td><p>5.5M</p></td>
 <td><p>MCU镜像，由客户定制开发</p></td>
 </tr>
+<tr class="row-odd"><td><p>18</p></td>
+<td><p>reserved</p></td>
+<td></td>
+<td><p>0x1708000</p></td>
+<td><p>9184K</p></td>
+<td><p>预留区域，该区域MCU可见，Acore不可见，该部分区域不被OTA</p></td>
+</tr>
 </tbody>
 </table>
-<p><strong>EMMC/UFS分区表</strong></p>
+<p><strong>EMMC分区表</strong></p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>序号</strong></p></th>
@@ -1604,9 +1614,9 @@ config<span class="w"> </span>HB_COMP_HBRE
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>gpt</p></td>
-<td><p>512K|4k</p></td>
+<td><p>512K</p></td>
 <td><p>none</p></td>
-<td><p>通用分区表头(emmc–512k | ufs–4k)</p></td>
+<td><p>通用分区表头(emmc–512k)</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>veeprom</p></td>
@@ -1618,7 +1628,7 @@ config<span class="w"> </span>HB_COMP_HBRE
 <td><p>ubootenv</p></td>
 <td><p>1M</p></td>
 <td><p>none</p></td>
-<td><p>Uboot环境变量配置分区</p></td>
+<td><p>U-Boot环境变量配置分区</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>acore_cfg_a</p></td>
@@ -1660,7 +1670,7 @@ config<span class="w"> </span>HB_COMP_HBRE
 <td><p>uboot_a</p></td>
 <td><p>8M</p></td>
 <td><p>none</p></td>
-<td><p>uboot</p></td>
+<td><p>U-Boot</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>uboot_b</p></td>
@@ -1744,15 +1754,15 @@ config<span class="w"> </span>HB_COMP_HBRE
 <td><p>userdata</p></td>
 <td><p>128M</p></td>
 <td><p>none</p></td>
-<td><p>用户数据存放，具体大小根据emmc实际颗粒大小有uboot做gpt extend</p></td>
+<td><p>用户数据存放，具体大小根据emmc实际颗粒大小有U-Boot做gpt extend</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="id16">
 <h2 id="id16"><span class="section-number">3.5.3. </span>分区修改说明<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h2>
-<p>J6X支持变更分区emmc&amp;ufs上的分区，只需添加或删除或修改分区配置对应的分区字段。对于flash分区，如有变更需求，请联系地平线。</p>
-<p>当修改emmc&amp;ufs上的分区时，有以下注意事项：</p>
+<p>J6X支持变更分区emmc上的分区，只需添加或删除或修改分区配置对应的分区字段。对于flash分区，如有变更需求，请联系地平线。</p>
+<p>当修改emmc上的分区时，有以下注意事项：</p>
 <ul>
 <li><p>启动分区：分区表中system之前的分区（包括system）为启动分区，原则上不应当修改这些分区。如果开发者对于J6X
 启动流程较为熟悉则可以尝试修改，地平线不负责相关技术支持。</p></li>
@@ -1820,7 +1830,7 @@ app 功能不可用。</p></li>
 </pre></div>
 </div>
 </div></blockquote>
-<p>其中编译flash_disk时会自动编译flash中的recovery镜像，emmc和ufs的recovery镜像需要通过上面的命令单独编译。</p>
+<p>其中编译flash_disk时会自动编译flash中的recovery镜像，emmc的recovery镜像需要通过上面的命令单独编译。</p>
 <p>flash_disk镜像编译如下，其中会自动编译flash中的recovery镜像：</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>img<span class="w"> </span>flash_disk<span class="w">             </span><span class="c1"># docker编译</span>
@@ -1834,7 +1844,7 @@ app 功能不可用。</p></li>
 <h1 id="id18"><span class="section-number">3.6. </span>源码接入<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h1>
 <section id="id19">
 <h2 id="id19"><span class="section-number">3.6.1. </span>编译系统调度简介<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
-<p>整体编译调度由”paral_build.py”脚本负责，该脚本会对模块依赖进行识别，形成并行编译任务并且根据当前系统的cpu数进行编译任务的进程创建和执行。</p>
+<p>整体编译调度由”paral_build.py”脚本负责，该脚本会对模块依赖进行识别，形成并行编译任务并且根据当前系统的CPU数进行编译任务的进程创建和执行。</p>
 <p>模块的编译入口支持以下两种文件：</p>
 <ol class="arabic simple">
 <li><p>build.sh：高优先级，默认使用build.sh作为编译入口</p></li>
@@ -1996,7 +2006,7 @@ xxxxx<span class="w"> </span>release<span class="w"> </span><span class="m">2024
 <section id="id26">
 <h2 id="id26"><span class="section-number">3.7.3. </span>build系统里面的密钥<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h2>
 <p>有些密钥既存在于build中，又存在于keyimage/efuse/代码段中。</p>
-<p>build系统中需要使用keyimage或efuse的密钥对软件包进行加密或签名操作（即build系统中的密钥和keyimage或efuse中部分密钥是相同的）</p>
+<p>build系统中需要使用keyimage或eFuse的密钥对软件包进行加密或签名操作（即build系统中的密钥和keyimage或eFuse中部分密钥是相同的），密钥如下表，其中key_dir为device/horizon/j6/secure_keys_files。</p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p>密钥</p></td>
@@ -2007,15 +2017,14 @@ xxxxx<span class="w"> </span>release<span class="w"> </span><span class="m">2024
 </tr>
 <tr class="row-even"><td><p>加密keyimage
 (lc &gt;=ohp)(ktk)</p></td>
-<td><p>hobot_tools/keys/header_keyimage_aes128_ohp.key</p></td>
-<td><p>misc_tools/provision_tool/efusemap_parse_tool/efuse_keyregion.json:
-ktk部分密钥</p></td>
-<td><p>efuse</p></td>
+<td><p>key_dir/keyimage/header_keyimage_aes128_ohp.key</p></td>
+<td><p>key_dir/efuse/efuse_keyregion.json: ktk部分密钥</p></td>
+<td><p>eFuse</p></td>
 <td><p>需要替换成客户自己的密钥</p></td>
 </tr>
 <tr class="row-odd"><td><p>加密keyimage
 (lc&lt;ohp)（全0）</p></td>
-<td><p>hobot_tools/keys/header_keyimage_aes128.key</p></td>
+<td><p>key_dir/keyimage/header_keyimage_aes128.key</p></td>
 <td><p>NA</p></td>
 <td><p>keyimage分区</p></td>
 <td><p>不需要替换生命周期升级到 ohp
@@ -2024,7 +2033,7 @@ ktk部分密钥</p></td>
 <tr class="row-even"><td><p>加密keyimage
 (recovery)
 （全0）</p></td>
-<td><p>hobot_tools/keys/header_keyimage_r_aes128.key</p></td>
+<td><p>key_dir/keyimage/header_keyimage_r_aes128.key</p></td>
 <td><p>NA</p></td>
 <td><p>keyimage分区</p></td>
 <td><p>recovery 中的 keyimage
@@ -2032,25 +2041,25 @@ ktk部分密钥</p></td>
 key做区分，否则会有密钥泄露的风险</p></td>
 </tr>
 <tr class="row-odd"><td><p>加解密sbl</p></td>
-<td><p>hobot_tools/keys/header_sbl_aes256.key</p></td>
-<td><p>hobot_tools/keyimage_tools/sym/AES_256_for_sbl_in_keyimage.txt</p></td>
+<td><p>key_dir/sbl/header_sbl_aes256.key</p></td>
+<td><p>key_dir/keyimage/sym/AES_256_for_sbl_in_keyimage.txt</p></td>
 <td><p>keyimage分区</p></td>
 <td><p>替换目标密钥文件</p></td>
 </tr>
 <tr class="row-even"><td><p>sbl验签下一级镜像</p></td>
-<td><p>hobot_tools/keys/ia_p256_private.pem</p></td>
-<td><p>hobot_tools/keyimage_tools/ecc/EC_P256_for_host_secureboot_verity.pem</p></td>
+<td><p>key_dir/ia_p256_private.pem</p></td>
+<td><p>key_dir/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem</p></td>
 <td><p>keyimage分区</p></td>
 <td><p>替换目标密钥文件</p></td>
 </tr>
-<tr class="row-odd"><td><p>spl验签下一级镜像</p></td>
-<td><p>hobot_tools/keys/spl_rsa_common_img_priv.pem</p></td>
+<tr class="row-odd"><td><p>SPL验签下一级镜像</p></td>
+<td><p>key_dir/spl_rsa_common_img_priv.pem</p></td>
 <td><p>NA</p></td>
-<td><p>spl代码段</p></td>
+<td><p>SPL代码段</p></td>
 <td><p>替换目标密钥文件</p></td>
 </tr>
 <tr class="row-even"><td><p>ota针对block签名</p></td>
-<td><p>hobot_tools/keys/ota_p256_private.pem</p></td>
+<td><p>key_dir/ota/ota_p256_private.pem</p></td>
 <td><p>NA</p></td>
 <td><p>FPT分区中
 （flash_key
@@ -2058,7 +2067,7 @@ key做区分，否则会有密钥泄露的风险</p></td>
 <td><p>替换目标密钥文件</p></td>
 </tr>
 <tr class="row-odd"><td><p>模块签名</p></td>
-<td><p>hobot_tools/keys/module_signature.pem</p></td>
+<td><p>key_dir/module_signature.pem</p></td>
 <td><p>NA</p></td>
 <td><p>kernel</p></td>
 <td><p>替换目标密钥文件</p></td>
@@ -2077,16 +2086,16 @@ key做区分，否则会有密钥泄露的风险</p></td>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>all_in_one.zip</p></td>
-<td><p>包含 mcu nor flash 非加密OTA镜像+a核的OTA系统镜像，不包含app和middleware</p></td>
+<td><p>包含 mcu nor flash 非加密OTA镜像+a核的OTA系统镜像，不包含app</p></td>
 </tr>
 <tr class="row-odd"><td><p>all_in_one_signed.zip</p></td>
-<td><p>包含 mcu nor flash 加密OTA镜像+a核的OTA系统镜像，不包含app和middleware</p></td>
+<td><p>包含 mcu nor flash 加密OTA镜像+a核的OTA系统镜像，不包含app</p></td>
 </tr>
 <tr class="row-even"><td><p>all_in_one_full.zip</p></td>
-<td><p>包含 mcu nor flash 非加密OTA镜像+a核的OTA系统镜像，且包含app和middleware</p></td>
+<td><p>包含 mcu nor flash 非加密OTA镜像+a核的OTA系统镜像，且包含app</p></td>
 </tr>
 <tr class="row-odd"><td><p>all_in_one_full_signed.zip</p></td>
-<td><p>包含 mcu nor flash 加密OTA镜像+a核的OTA系统镜像，且包含app和middleware</p></td>
+<td><p>包含 mcu nor flash 加密OTA镜像+a核的OTA系统镜像，且包含app</p></td>
 </tr>
 </tbody>
 </table>
@@ -2098,13 +2107,13 @@ key做区分，否则会有密钥泄露的风险</p></td>
 <p>需要放在云端的程序包含以下功能：</p>
 <ul class="simple">
 <li><p>hpack秘钥派生工具。</p></li>
-<li><p>efuse map生成工具。</p></li>
+<li><p>eFuse map生成工具。</p></li>
 <li><p>keyimage.bin生成及加密工具。</p></li>
 <li><p>fpt生成工具。</p></li>
 </ul>
 <p>执行完整编命令后（需要打开recovery功能），可以通过执行下面命令将这些需要在远端服务器上执行的程序收集起来：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">PART_RECOVERY_ENABLE</span><span class="o">=</span>y
-user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/.*PART_RECOVERY_ENABLE.*/export PART_RECOVERY_ENABLE=y/'</span><span class="w"> </span>.config
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>make<span class="w"> </span>menuconfig<span class="w">  </span><span class="c1"># 使能PART_RECOVERY_ENABLE</span>
+user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>envsetup.sh
 user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>bdall
 user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>hb_sec_pack.sh
 /home/user.name/work/dev-j6
@@ -2127,7 +2136,7 @@ def<span class="w"> </span>__init__<span class="o">(</span>self,<span class="w">
 
 def<span class="w"> </span>sign<span class="o">(</span>self,<span class="w"> </span>data_hash<span class="o">)</span>:
 <span class="w">    </span><span class="c1"># ota package sign api</span>
-<span class="w">    </span><span class="c1"># call remote api to sign ota hash data, return signature</span>
+<span class="w">    </span><span class="c1"># call remote api to sign ota HASH data, return signature</span>
 </pre></div>
 </div>
 <p><strong>3. 修改本地</strong></p>
@@ -2149,11 +2158,11 @@ def<span class="w"> </span>sign<span class="o">(</span>self,<span class="w"> </s
 <span class="o">}</span>
 </pre></div>
 </div>
-<p>2、部分flash已经加过头的，比如fpt、HSM_FW、HSM_RCA、misc、keyimage，需要增加判断，避免重复加头。</p>
+<p>2、部分flash已经加过头的，比如fpt、HSM_FW、misc、keyimage，需要增加判断，避免重复加头。</p>
 </section>
 <section id="hpack">
 <span id="id29"></span><h2 id="hpack"><span class="section-number">3.7.6. </span>hpack工具使用<a class="headerlink" href="#hpack" title="Link to this heading">¶</a></h2>
-<p>镜像打包过程中使用到hpack的地方有 <a class="reference internal" href="../../j6_security/ivt_xspicp/j6_ivt_xspicp_qnx.html"><span class="doc">IVT和HSCP打包工具使用步骤</span></a> 。</p>
+<p>镜像打包过程中使用到hpack的地方有 <a class="reference internal" href="../../j6_security/ivt_xspicp/j6_ivt_xspicp.html"><span class="doc">IVT和HSCP打包工具使用步骤</span></a> 。</p>
 <p><strong>1. hpack环境准备</strong></p>
 <p>hpack工具脚本用python3编写，需要安装以下python3库：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip3<span class="w"> </span>install<span class="w"> </span><span class="nv">fastecdsa</span><span class="o">==</span><span class="m">2</span>.3.2<span class="w"> </span><span class="nv">cryptography</span><span class="o">==</span><span class="m">44</span>.0.2<span class="w"> </span><span class="nv">bitstruct</span><span class="o">==</span><span class="m">8</span>.21.0
@@ -2213,7 +2222,7 @@ def<span class="w"> </span>sign<span class="o">(</span>self,<span class="w"> </s
 <span class="p">},</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">keys</span></code> 只支持两个子成员 <code class="docutils literal notranslate"><span class="pre">testkey</span></code> 和 <code class="docutils literal notranslate"><span class="pre">efusekey</span></code>  。这两个成员又各自支持三个子成员 <code class="docutils literal notranslate"><span class="pre">type</span></code> 、 <code class="docutils literal notranslate"><span class="pre">fips</span></code> 和 <code class="docutils literal notranslate"><span class="pre">oscca</span></code> ，说明如下：</p>
+<p><code class="docutils literal notranslate"><span class="pre">keys</span></code> 只支持两个子成员 <code class="docutils literal notranslate"><span class="pre">testkey</span></code> 和 <code class="docutils literal notranslate"><span class="pre">efusekey</span></code>  。这两个成员又各自支持两个子成员 <code class="docutils literal notranslate"><span class="pre">type</span></code> 和 <code class="docutils literal notranslate"><span class="pre">fips</span></code>，说明如下：</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>属性</strong></p></th>
@@ -2222,15 +2231,12 @@ def<span class="w"> </span>sign<span class="o">(</span>self,<span class="w"> </s
 </thead>
 <tbody>
 <tr class="row-even"><td><p>type</p></td>
-<td><p>描述fips和oscca中包含的是key，还是key文件名，“keydata”表示它们包含的是key；“keyfile”表示他们包含的是key二进制文件。值为“keydata”时，hpack
-将不会派生同级fips和oscca中的key</p></td>
+<td><p>描述fips中包含的是key，还是key文件名，“keydata”表示它们包含的是key；“keyfile”表示他们包含的是key二进制文件。值为“keydata”时，hpack
+将不会派生同级fips中的key</p></td>
 </tr>
 <tr class="row-odd"><td><p>fips</p></td>
 <td><p>使用AES算法派生密钥和加密数据的key，type为”keyfile”时，其中存放的是原始key名和key的二进制文件，比如”hck”和它的文件路径；type为”keydata”时
 ，其中存放的是派生key的名字和派生key的key值，key的名字由原始key名加派生key序号组成，序号是密钥派生时传入的参数，不是随意值</p></td>
-</tr>
-<tr class="row-even"><td><p>oscca</p></td>
-<td><p>使用SM4-GCM算法派生密钥和加密数据的key，存放的格式参考fips，存放的数据格式与同级fips保持一致</p></td>
 </tr>
 </tbody>
 </table>
@@ -2241,13 +2247,13 @@ def<span class="w"> </span>sign<span class="o">(</span>self,<span class="w"> </s
 <span class="w">        </span><span class="nt">"iv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"common"</span><span class="p">,</span><span class="w">                  </span><span class="c1">// iv类型，无用</span>
 <span class="w">        </span><span class="nt">"raw_img"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">                 </span><span class="c1">// raw镜像，一般是代码编译好的二进制文件</span>
 <span class="w">        </span><span class="nt">"base_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ivt"</span><span class="p">,</span><span class="w">              </span><span class="c1">// 输出镜像的base名字</span>
-<span class="w">        </span><span class="nt">"out_dir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${TARGET_DEPLOY_DIR}/fpt"</span><span class="w"> </span><span class="c1">// 镜像输出路径，TARGET_DEPLOY_DIR环境变量需要自行设置，acore代码编译时会设置</span>
+<span class="w">        </span><span class="nt">"out_dir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${TARGET_DEPLOY_DIR}/fpt"</span><span class="w"> </span><span class="c1">// 镜像输出路径，TARGET_DEPLOY_DIR环境变量需要自行设置，Acore代码编译时会设置</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"nose"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nose"</span><span class="p">,</span><span class="w">               </span><span class="c1">// 加密key名，nose表示不加密或签名</span>
 <span class="w">            </span><span class="nt">"dir_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">            </span><span class="c1">// 镜像输出路径的后缀</span>
-<span class="w">            </span><span class="nt">"img_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_nose.pkg"</span><span class="err">。</span><span class="w">  </span><span class="c1">// 输出镜像名的后缀</span>
+<span class="w">            </span><span class="nt">"img_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_nose.pkg"</span><span class="w">   </span><span class="c1">// 输出镜像名的后缀</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="err">...</span>
 <span class="w">        </span><span class="nt">"L2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>

@@ -47,7 +47,7 @@
   
   
     <title>3.7.3. Configuration Description</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.7.4. API" href="mcu_mcallcdd_fls_3_api_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -568,6 +568,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -581,7 +588,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -616,14 +623,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -743,7 +757,7 @@
   <section id="configuration-description">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-fls-mcu-mcallcdd-fls-2-configuration-en--page-root"><span class="section-number">3.7.3. </span>Configuration Description<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-fls-mcu-mcallcdd-fls-2-configuration-en--page-root" title="Link to this heading">¶</a></h1>
 <p>This section describes all configuration parameters related to the FLS module, including the configuration options required by the AUTOSAR FLS module standard document and the J6X chip features.</p>
-<p>Fls_Cfg.h mainly includes macro switches for all functions as well as defined symbolic names.</p>
+<p>Fls_Cfg.h contains macro switches for all features as well as defined symbolic names.</p>
 <section id="configuration-concept">
 <h2 id="configuration-concept"><span class="section-number">3.7.3.1. </span>Configuration Concept<a class="headerlink" href="#configuration-concept" title="Link to this heading">¶</a></h2>
 <section id="configuration-classes">
@@ -754,7 +768,7 @@
 <td><p><strong>Description</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Pre-compile time</p></td>
-<td><p>All code and data is decided before the
+<td><p>All code and data are decided before the
 compiler runs</p></td>
 </tr>
 <tr class="row-odd"><td><p>Link time</p></td>
@@ -767,7 +781,7 @@ during the linking phase</p></td>
 code after the compilation and linking is
 completed, but the code point to a flash
 address by means of a pointer, and the data is
-usually provide during the manufacture process
+usually provided during the manufacture process
 or at a later stage.</p></td>
 </tr>
 </tbody>
@@ -1043,7 +1057,7 @@ Class</strong></p></td>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>The flash memory start address, This
 parameter defines the lower boundary for
-read / write / erase and compare jobs.</p>
+read/write/erase and compare jobs.</p>
 <p>Note: Not required/supported by the driver.</p>
 </td>
 </tr>
@@ -1699,9 +1713,9 @@ and SWS_Fls_00209).</p>
 conjunction with
 FLS_BASE_ADDRESS defines
 the upper boundary for
-read / write / erase and
+read/write/erase and
 compare jobs.Note: Not
-required / supported by
+required/supported by
 the driver.</p>
 </td>
 <td></td>
@@ -2114,11 +2128,11 @@ Class</strong></p></td>
 timeout supervision.</p>
 <p>true: timeout
 supervision for
-read / erase / write / compare
+read/erase/write/compare
 jobs enabled.</p>
 <p>false: timeout
 supervision for
-read / erase / write / compare
+read/erase/write/compare
 jobs disabled.</p>
 </td>
 </tr>
@@ -2261,8 +2275,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -2272,8 +2285,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>Local</p></td>
@@ -2343,8 +2355,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -2354,8 +2365,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>Local</p></td>
@@ -2425,8 +2435,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -2436,8 +2445,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>Local</p></td>
@@ -2508,8 +2516,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -2519,8 +2526,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>Local</p></td>
@@ -2588,8 +2594,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -2599,8 +2604,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>Local</p></td>
@@ -2645,7 +2649,7 @@ normal mode.</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Type</strong></p></td>
-<td><p>EcucBooleanParamDef</p></td>
+<td><p>EcucIntegerParamDef</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2671,8 +2675,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -2682,8 +2685,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>Local</p></td>
@@ -2753,8 +2755,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -2764,8 +2765,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>Local</p></td>
@@ -2796,7 +2796,7 @@ ANT-POST-BUILD</p></td>
 <td><p>Major version number of
 AUTOSAR specification on
 which the driver is
-COMMONd on.</p></td>
+based on.</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2842,7 +2842,7 @@ Value</strong></p></td>
 <td><p>Minor version number of
 AUTOSAR specification on
 which the driver is
-COMMONd on.</p></td>
+based on.</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2889,7 +2889,7 @@ Version</p></td>
 <td><p>Revision version number
 of AUTOSAR specification
 on which the driver is
-COMMONd on.</p></td>
+based on.</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3115,7 +3115,7 @@ list</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

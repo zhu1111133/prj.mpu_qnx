@@ -11,15 +11,15 @@ PC环境搭建
 
 PC 需配备支持以下两种通讯方式的软件，以实现与开发板的连接：
 
-- 通过 USB 与开发板串口通讯；
+1. 通过 USB 与开发板串口通讯；
 
-- 通过网口以 SSH 协议与开发板通讯。
+2. 通过网口以 SSH 协议与开发板通讯。
 
 当使用Windows通过串口连接J6X开发板时，需要注意如下事项：
 
 1. 安装对应驱动，驱动下载链接：\ http://www.ftdichip.cn/Drivers/VCP.htm\。
 
-2. 驱动安装后识别出的四个COM口，选择顺序从一开始，第三个COM口是acore，第四个COM口是mcu。
+2. 驱动安装后识别出的四个COM口，选择顺序从一开始，第三个COM口是ACORE，第四个COM口是MCU。
 
 3. 串口波特率：921600。
 
@@ -34,7 +34,7 @@ TFTP服务器建立及文件传输
 Windows TFTP服务器
 ^^^^^^^^^^^^^^^^^^^^^
 
-使用"tftp_win32"或任意Windows下的tftp服务器程序。
+使用“tftp_win32”或任意Windows下的tftp服务器程序。
 
 Linux TFTP服务器
 ^^^^^^^^^^^^^^^^^^^
@@ -61,11 +61,11 @@ Linux TFTP服务器
 	TFTP_ADDRESS="[::]:69"
 	TFTP_OPTIONS="-l -c -s"
 
-配置pc端ip为xx.xx.xx.xx，最好和板子配置为同一网段：
+PC端ip设为xx.xx.xx.xx，最好和板子配置为同一网段：
 
 .. code:: shell
 
-	ifconfig xx.xx.xx.xx
+	ifconfig {eth_device} xx.xx.xx.xx
 
 重启tftp服务器并应用配置：
 
@@ -73,18 +73,18 @@ Linux TFTP服务器
 
 	sudo service tftpd-hpa restart
 
-内核相关镜像放到/tftpboot目录。
+请将内核镜像放入/tftpboot目录。
 
 板端通过TFTP下载
 ^^^^^^^^^^^^^^^^^^^
 
-Uboot命令行
-"""""""""""
+U-Boot命令行
+"""""""""""""""""
 
 .. code:: shell
 
-	setenv serverip xx.xx.xx.xx #pc端ip
-	setenv ipaddr xx.xx.xx.xx #与pc同网段ip
+	setenv serverip xx.xx.xx.xx #PC端ip
+	setenv ipaddr xx.xx.xx.xx #与PC同网段ip
 	setenv gatewayip xx.xx.xx.1 #ip地址对应的网关
 	tftpboot <target addr> <relative file path>
 
@@ -92,8 +92,8 @@ Uboot命令行
 
 .. code:: shell
 
-	env del -f ethaddr
-	setenv ethaddr xx:xx:xx:xx:xx:xx
+	env del -f ethaddr # 删除ethaddr环境变量
+	setenv ethaddr xx:xx:xx:xx:xx:xx  # 设置ethaddr环境变量
 
 
 
@@ -162,7 +162,7 @@ Linux NFS服务器
 	mkdir -p /map/nfs
 	fs-nfs3 xx.xx.xx.xx:/home/$USER/nfs /map/nfs
 
-挂载成功后，PC上NFS文件夹内文件可以直接在板端进行读取/写入/执行等操作（配置权限后）。
+挂载成功后，PC上nfs文件夹内文件可以直接在板端进行读取/写入/执行等操作（配置权限后）。
 
 J6X平台简介
 -------------
@@ -213,7 +213,7 @@ MCU域：
 ~~~~~~~~~~~
 
 
-以下3小节分别介绍了软件目录结构、Acore和VDSP编译环境的搭建，具体编译方法请参考 :doc:`Build与生成镜像 <../j6_sysdev/build/index>` 。
+以下3小节分别介绍了软件目录结构、ACORE和VDSP编译环境的搭建，具体编译方法请参考 :doc:`Build与生成镜像 <../j6_sysdev/build/index>` 。
 
 软件目录结构
 ^^^^^^^^^^^^^^^^^^^
@@ -232,18 +232,18 @@ hbbin                      非开源二进制文件
 hbre                       存放应用态工程
 hardware	               驱动目录
 prebuilt                   第三方工具和库
-uboot                      Spl和uboot源代码目录
+uboot                      SPL和U-Boot源代码目录
 test                       sample程序
 tools                      地平线自研工具目录
 vdsp_fw                    vdsp_fw模块源码
 ========================== =======================================
 
-.. MCU镜像编译环境搭建
-.. ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+MCU镜像编译环境搭建
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. MCU相关环境及开发等内容较多，请直接参考 :doc:`MCU系统开发指南 <../j6_mcu_guide/mcu_os_dev_guide/index>`。
+.. MCU相关环境及开发等内容较多，请直接参考 :doc:`MCU系统开发指南 <../j6_mcu_guide/mcu_os_dev_guide/index>` 。
 
-Acore镜像编译环境搭建
+ACORE镜像编译环境搭建
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 开始编译前需要配置好QNX license和工具链，比如执行：source build_tools/Compiler/qnx800/qnxsdp-env.sh。
@@ -263,11 +263,10 @@ docker编译
 
 	user.name@hz-server-1:~/work/J6/soc$ ./build.sh all
 
-
 VDSP镜像编译环境搭建
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-VDSP需要在安装了Candense VDSP License/xplorer/VDSP
+VDSP需要在安装了Cadence VDSP License/xplorer/VDSP
 配置核的PC上进行编译，具体编译命令如下：
 
 .. code:: shell

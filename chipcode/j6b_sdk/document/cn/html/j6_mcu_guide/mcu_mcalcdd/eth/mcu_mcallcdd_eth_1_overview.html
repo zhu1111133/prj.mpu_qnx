@@ -47,7 +47,7 @@
   
   
     <title>3.5.2. 概览</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.5.3. 配置说明" href="mcu_mcallcdd_eth_2_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -497,6 +497,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -546,6 +553,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -599,8 +620,8 @@
 <li><p>不支持传输超过所使用控制器可用缓冲区大小的数据，较长的数据必须使用Internet协议(IP)和传输控制协议(TCP)传输。</p></li>
 <li><p>单个接收帧的长度(包括14字节的以太网帧头和4字节的FCS)必须小于或等于RX buffer的配置长度。</p></li>
 <li><p>模块时钟频率为250M，PTP时钟周期为20ns。</p></li>
-<li><p>在MCU休眠场景场景下，SW和PHY外设会断电，因此，需要在断电前停止ETH传输。</p></li>
 <li><p>ETH初始化需依赖外部PHY/SWITCH的时钟输入。若无此时钟，初始化将失败并上报DET错误。建议开启DET错误日志以便排查问题。</p></li>
+<li><p>在VLAN处理方面，所有VLAN标签的封装、解析与过滤逻辑均交由上层协议栈软件处理。</p></li>
 </ul>
 </section>
 <section id="id3">
@@ -637,7 +658,7 @@
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.5.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image03.png" class="align-center" src="../../../_images/image03.png"/>
+<img alt="../../../_images/image010.png" class="align-center" src="../../../_images/image010.png"/>
 </section>
 </section>
 <section id="id7">
@@ -645,7 +666,7 @@
 <p>Eth驱动的主要功能是: 按照AUTOSAR规范为上层(Ethernet
 Interface)提供一个可包含多个控制器组成的硬件独立接口。该接口对于所有控制器都是统一的。上层(Ethernet
 Interface)可以以统一的方式访问底层总线系统。接口提供初始化、配置和数据传输功能。</p>
-<img alt="../../../_images/image116.png" class="align-center" src="../../../_images/image116.png"/>
+<img alt="../../../_images/image158.png" class="align-center" src="../../../_images/image158.png"/>
 </section>
 </section>
 

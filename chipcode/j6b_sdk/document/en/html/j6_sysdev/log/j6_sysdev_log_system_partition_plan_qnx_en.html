@@ -47,7 +47,7 @@
   
   
     <title>16.1. Log System Partition Planning</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="16.2. Log Management" href="j6_sysdev_log_management_qnx_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -405,7 +405,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -449,7 +449,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -484,14 +484,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -534,12 +541,8 @@
 <thead>
 <tr class="row-odd"><th class="head"></th>
 <th class="head"><p>Log Type</p></th>
-<th class="head"><p>Storage Path</p></th>
-<th class="head"><dl class="simple">
-<dt>Maximum size of</dt><dd><p>a single log</p>
-</dd>
-</dl>
-</th>
+<th class="head"><p>Storage Location</p></th>
+<th class="head"><p>Max Size per Log</p></th>
 <th class="head"><p>Logs</p></th>
 <th class="head"><p>Compressed</p></th>
 <th class="head"><p>Content</p></th>
@@ -552,15 +555,15 @@
 <td><p>2M</p></td>
 <td><p>50</p></td>
 <td><p>No</p></td>
-<td><p>Log information from the kernel and drivers and ALOG</p></td>
+<td><p>Log messages from the kernel, drivers, and ALOG</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>coredump</p></td>
-<td><p>/log/coredump</p></td>
+<td><p>/ota/coredump</p></td>
 <td><p>Not limited</p></td>
 <td><p>Not limited</p></td>
 <td><p>No</p></td>
-<td><p>Log information from application crashes</p></td>
+<td><p>Log messages from application crashes</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>remoteproc</p></td>
@@ -634,7 +637,7 @@
 <ol class="arabic simple">
 <li><p>Kernel log</p>
 <ul class="simple">
-<li><p>Kernel log: Transferred using slog2info to th /log/kernel directory.</p></li>
+<li><p>Kernel log: Transferred using slog2info to the /log/kernel directory.</p></li>
 <li><p>Driver log: Dumped to the /log/kernel directory via slog2info.</p></li>
 <li><p>ALOG log: Dumped to the /log/kernel directory via slog2info, with log messages tagged as “ALOG”.</p></li>
 </ul>
@@ -654,12 +657,13 @@
 <li><p>mfchm: Reboot due to FCHM error software (related to FCHM configuration)</p></li>
 <li><p>deepsleep: Reboot due to deep sleep</p></li>
 <li><p>scpreboot: Normal reboot of SCP</p></li>
+<li><p>scppanic: Reboot due to SCP panic</p></li>
 <li><p>splreboot: Normal reboot of SPL</p></li>
 <li><p>splpanic: Reboot due to SPL panic</p></li>
 <li><p>freboot: Normal reboot of BL31</p></li>
 <li><p>fpanic: Reboot due to BL31 panic</p></li>
-<li><p>oreboot: Normal reboot of OPTEE</p></li>
-<li><p>opanic: Reboot due to OPTEE panic</p></li>
+<li><p>oreboot: Normal reboot of OP-TEE</p></li>
+<li><p>opanic: Reboot due to OP-TEE panic</p></li>
 <li><p>ureboot: Normal reboot of U-Boot</p></li>
 <li><p>upanic: Reboot due to U-Boot panic</p></li>
 <li><p>kreboot: Normal kernel reboot</p></li>
@@ -678,22 +682,23 @@
 </li>
 <li><p>remoteproc log</p>
 <ul class="simple">
-<li><p>dsp0: Log information output by DSP0 firmware</p></li>
-<li><p>bl31: Log information output by BL31 firmware</p></li>
-<li><p>mcu: Log information output by MCU firmware</p></li>
-<li><p>bpu0: Log information output by BPU firmware</p></li>
-<li><p>hsm: Log information output by HSM firmware</p></li>
+<li><p>dsp0: Log messages output by DSP0 firmware</p></li>
+<li><p>bl31: Log messages output by BL31 firmware</p></li>
+<li><p>mcu: Log messages output by MCU firmware</p></li>
+<li><p>bpu0: Log messages output by BPU firmware</p></li>
+<li><p>hsm: Log messages output by HSM firmware</p></li>
+<li><p>uboot: Log messages output by U-Boot</p></li>
 </ul>
 </li>
 <li><p>ALOG system</p>
 <ul class="simple">
-<li><p>Log information printed using the pr_* interfaces provided by the libalog library.</p></li>
+<li><p>Log messages printed using the pr_* interfaces provided by the libalog library.</p></li>
 <li><p>It is recommended that application software use the pr_* interfaces of the libalog library.</p></li>
 </ul>
 </li>
 <li><p>Application crash log</p>
 <ul class="simple">
-<li><p>coredump: Stores a memory snapshot of a process at the moment of a sudden crash. It saves information such as the process’s memory, register states, and runtime stack, and saves it to a file in this directory. It is recommended to disable this feature in mass production.</p></li>
+<li><p>coredump: Store memory snapshots when the process crashes, including information such as memory, register states, and runtime stack. It is recommended to disable this function during mass production.</p></li>
 </ul>
 </li>
 </ol>
@@ -747,7 +752,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

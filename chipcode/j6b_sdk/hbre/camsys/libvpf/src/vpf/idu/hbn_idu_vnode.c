@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 /*
  * hbre/camsys/libvpf/src/vpf/idu/idu_vnode.c
  *
@@ -42,9 +48,9 @@ int32_t idu_vnode_open(vnode_entity_t *vnode)
 	int32_t ret;
 	int32_t i;
 	vpf_log("open idu vnode\n");
-	snprintf(vnode->name, sizeof(vnode->name), "idu%d", vnode->hw_id);
+	(void)snprintf(vnode->name, sizeof(vnode->name), "idu%d", vnode->hw_id);
 	for (i = 0; i < (int32_t)IDU_ICHN_NUM; i++) {
-		snprintf(name, sizeof(name), "/dev/idu%d_ich%d", vnode->hw_id, i);
+		(void)snprintf(name, sizeof(name), "/dev/idu%d_ich%d", vnode->hw_id, i);
 		vnode->ichn_fd[i] = vpf_node_open(name);
 		if (vnode->ichn_fd[i] > 0) {
 			vnode->ichn_active |= 1U << (uint8_t)i;
@@ -57,7 +63,7 @@ int32_t idu_vnode_open(vnode_entity_t *vnode)
 	}
 
 	for (i = 0; i < (int32_t)OCHN_NUM; i++) {
-		snprintf(name, sizeof(name), "/dev/idu%d_och%d", vnode->hw_id, i);
+		(void)snprintf(name, sizeof(name), "/dev/idu%d_och%d", vnode->hw_id, i);
 		vnode->ochn_fd[i] = vpf_node_open(name);
 		if (vnode->ochn_fd[i] > 0) {
 			vnode->ochn_active |= 1U << (uint8_t)i;
@@ -222,6 +228,10 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 #endif
 	vnode_entity_t *vnode = NULL;
 
+	if (idu == NULL) {
+		vpf_err("idu is null\n");
+		return -HB_DISP_INPUT_POINTER_NULL;
+	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 	disp_cfg = (disp_cfg_t *)idu;
 	disp_node_id = disp_cfg->ctx_id;
@@ -260,7 +270,7 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	idu_get_dpi_clk_rate(vnode_magic_id, &dpi_clk);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (dpi_clk == MAX_PLUS_IDU_PCLK) {
+	if ((dpi_clk == MAX_PLUS_IDU_PCLK) && (0 != disp_cfg->output_cfg.csi_tx_cfg.fps)) {
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		disp_cfg->output_cfg.timing.pix_rate = MAX_PLUS_IDU_PCLK / 1000U;
 		ret = idu_cal_timing_param(disp_cfg->output_cfg.width,
@@ -331,46 +341,31 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 		/* Nothing need to do */
 	}
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
-
-	ret = hbn_vnode_set_ochn_attr( vnode_magic_id, (uint32_t)OCHN_WRITEBACK, &disp_cfg->output_cfg);
-	if (HBN_STATUS_SUCESS != ret) {
-		vpf_err("Failed to set idu%d output%d attribute[%d]\n",
-			disp_cfg->disp_id,
-			OCHN_WRITEBACK,
-			ret);
-		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
-		if (disp_cfg->board_info.type == SERDES) {
-			hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
-		} else if (disp_cfg->board_info.type == TXSER) {
-			hbn_disp_txser_deinit(&g_disp_cfg[disp_cfg->disp_id]);
-		} else {
-			/* Nothing need to do */
+	if (g_disp_cfg[disp_cfg->disp_id].output_cfg.wb_cfg.enable) {
+		ret = hbn_vnode_set_ochn_attr( vnode_magic_id, (uint32_t)OCHN_WRITEBACK, &disp_cfg->output_cfg);
+		if (HBN_STATUS_SUCESS != ret) {
+			vpf_err("Failed to set idu%d output%d attribute[%d]\n",
+				disp_cfg->disp_id,
+				OCHN_WRITEBACK,
+				ret);
+			hbn_vnode_close(vnode_magic_id);
+			return -HB_DISP_SET_OUT_CFG_FAIL;
 		}
-		hbn_vnode_close(vnode_magic_id);
-		return -HB_DISP_SET_OUT_CFG_FAIL;
-	}
 
-	memset(&alloc_attr, 0, sizeof(hbn_buf_alloc_attr_t));
-	alloc_attr.buffers_num = MAX_DISP_CAPTURE_FRAME;
-	alloc_attr.is_contig = 1;
-	alloc_attr.flags = (int64_t)((uint64_t)HB_MEM_USAGE_CPU_READ_OFTEN | (uint64_t)HB_MEM_USAGE_CPU_WRITE_OFTEN | (uint64_t)HB_MEM_USAGE_CACHED
-			 | (uint64_t)HB_MEM_USAGE_HW_DISPLAY | (uint64_t)HB_MEM_USAGE_MAP_INITIALIZED | (uint64_t)HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF);
-	ret = hbn_vnode_set_ochn_buf_attr(vnode_magic_id, (uint32_t)OCHN_WRITEBACK, &alloc_attr);
-	if (ret < 0) {
-		vpf_err("Failed to set idu%d ochn%d buffer[%d]\n",
-			disp_cfg->disp_id,
-			OCHN_WRITEBACK,
-			ret);
-		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
-		if (disp_cfg->board_info.type == SERDES) {
-			hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
-		} else if (disp_cfg->board_info.type == TXSER) {
-			hbn_disp_txser_deinit(&g_disp_cfg[disp_cfg->disp_id]);
-		} else {
-			/* Nothing need to do */
+		memset(&alloc_attr, 0, sizeof(hbn_buf_alloc_attr_t));
+		alloc_attr.buffers_num = MAX_DISP_CAPTURE_FRAME;
+		alloc_attr.is_contig = 1;
+		alloc_attr.flags = (int64_t)((uint64_t)HB_MEM_USAGE_CPU_READ_OFTEN | (uint64_t)HB_MEM_USAGE_CPU_WRITE_OFTEN | (uint64_t)HB_MEM_USAGE_CACHED
+					| (uint64_t)HB_MEM_USAGE_HW_DISPLAY | (uint64_t)HB_MEM_USAGE_MAP_INITIALIZED | (uint64_t)HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF);
+		ret = hbn_vnode_set_ochn_buf_attr(vnode_magic_id, (uint32_t)OCHN_WRITEBACK, &alloc_attr);
+		if (ret < 0) {
+			vpf_err("Failed to set idu%d ochn%d buffer[%d]\n",
+				disp_cfg->disp_id,
+				OCHN_WRITEBACK,
+				ret);
+			hbn_vnode_close(vnode_magic_id);
+			return -HB_DISP_SET_OUT_CFG_FAIL;
 		}
-		hbn_vnode_close(vnode_magic_id);
-		return -HB_DISP_SET_OUT_CFG_FAIL;
 	}
 #endif
 	g_idu_vnode_handle[disp_cfg->disp_id] = vnode_magic_id;

@@ -47,7 +47,7 @@
   
   
     <title>6.3. J6X OTA 打包工具</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="6.4. OTA 升级包介绍" href="j6_sysdev_ota_package_zh_CN.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -400,7 +400,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -477,7 +477,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -571,6 +571,20 @@
     
     
       <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -688,20 +702,8 @@ J6B只支持zip格式。</p>
 </pre></div>
 </div>
 <p>一般使用ota_pack_tool.sh制作所需的OTA升级包，支持OTA升级包解包，解包后重打包，制作升级包以及制作差分包等。使用方法如下：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: ./ota_pack_tool.sh [OPTIONS]...
-Options:
--c, -create &lt;pack_type&gt; -d &lt;source_dir&gt;
-    Generate OTA package by source dir or img_packages.
-    &lt;pack_type&gt;: middleware, app, sys, full ... etc.
-    &lt;source_dir&gt;: app and middleware require the fs dir or xxx.img, sys and full require img dir.
-    (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/".
-    (e.g.)run "./ota_pack_tool.sh -c sys -d /root/img_packages/"
--i, -inc &lt;pack_type&gt; -old &lt;old_pkg&gt; -new &lt;new_pkg&gt;
-    Create an incremental OTA package.
-    &lt;pack_type&gt;: sys, full, middleware, app ... etc.
-    &lt;old_pkg&gt;, &lt;new_pkg&gt;: ota pack, xxx.zip.
-    (e.g.)run "./ota_pack_tool.sh -inc app -old /old/app.zip -new /new/app.zip".
--h, -help                        Display this help message.
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: ./ota_pack_tool.sh -h...
+...
 </pre></div>
 </div>
 <p>ota_pack_tool.sh在使用时需要确保GPT_CONFIG环境变量设置正确，值为”img_packages”目录下的GPT json文件，如果没有设置，必须手动设置，示例如下：</p>
@@ -745,7 +747,7 @@ unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> <
 # 将/root/img_packages/目录下的分区镜像制作成full全量包（all_in_one_full.zip）
 ./ota_pack_tool.sh -c full -d /root/img_packages/
 
-# 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_ine_one.zip）
+# 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_in_one.zip）
 ./ota_pack_tool.sh -c mcu -d /root/img_packages/
 
 # 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_in_one_signed.zip）
@@ -762,7 +764,7 @@ unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> <
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">6.3.4.2. </span>差分升级原理<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<p>利用差分算法，得出新老镜像差分镜像，升级时差分还原到对向分区（flash介质的镜像不差分，其体积仅数M，且flash读取慢）。差分库：hpatchz。支持的镜像：OTA镜像包中的所有非flash介质的镜像。</p>
+<p>利用差分算法，得出新老镜像差分镜像，升级时差分还原到对向分区（flash介质的镜像不差分，其体积仅数MB，且flash读取慢）。差分库：hpatchz。支持的镜像：OTA镜像包中的所有非flash介质且大于10M的镜像。</p>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">6.3.4.3. </span>限制<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
@@ -813,7 +815,7 @@ unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> <
 <section id="id10">
 <h4 id="id10"><span class="section-number">6.3.5.3.2. </span>升级 MCU_ONLY 包：<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
 <ol class="arabic simple">
-<li><p>升级：与all_in_one_singed.zip相同，通过命令ota_tool -p xxx.zip来升级。</p></li>
+<li><p>升级：与all_in_one_signed.zip相同，通过命令ota_tool -p xxx.zip来升级。</p></li>
 <li><p>镜像匹配问题：OTA不负责，客户需自行确保当前slot的A核镜像与待升级MCU镜像匹配。</p></li>
 <li><p>刷写MCU镜像后，OTA自动拷贝A核当前slot镜像到对向slot，预防对向slot A核镜像无法启动。</p></li>
 </ol>

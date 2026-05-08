@@ -47,7 +47,7 @@
   
   
     <title>4.6. IDU配置文件</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="4.7. 调试方法" href="j6_media_debug_display_debug_qnx_file_zh_CN.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -439,6 +439,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -478,7 +492,7 @@
             
   <section id="idu">
 <h1 id="j6-media-debug-display-j6-media-debug-display-config-file-qnx-zh-cn--page-root"><span class="section-number">4.6. </span>IDU配置文件<a class="headerlink" href="#j6-media-debug-display-j6-media-debug-display-config-file-qnx-zh-cn--page-root" title="Link to this heading">¶</a></h1>
-<p>IDU配置文件如下。</p>
+<p id="idu-configuration-description">IDU配置文件如下。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
 <span class="w">     </span><span class="s2">"idu0"</span>:
 <span class="w">     </span><span class="o">{</span>
@@ -547,9 +561,11 @@
 </div>
 <section id="timing">
 <span id="id1"></span><h2 id="timing"><span class="section-number">4.6.1. </span>关于timing配置的说明<a class="headerlink" href="#timing" title="Link to this heading">¶</a></h2>
-<p>目前默认IDU时钟是600M，支持小数分频，理论上任意频率都可以通过配置分频系数获得，当需要的帧率已知时，可以根据如下公示计算blanking的大小。
-| fps=pclk*1000000/((hfp+hbp+hs+width)*(height+vfp+vbp+vs))
-| 1080P@30fps的参考timing配置如下</p>
+<p>目前默认IDU时钟是600M，支持小数分频，理论上任意频率都可以通过配置分频系数获得，当需要的帧率已知时，可以根据如下公式计算blanking的大小。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">fps</span><span class="o">=</span>pclk*1000000/<span class="o">((</span>hfp+hbp+hs+width<span class="o">)</span>*<span class="o">(</span>height+vfp+vbp+vs<span class="o">))</span>
+</pre></div>
+</div>
+<p>1080P@30fps的参考timing配置如下：</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>width</p></th>
@@ -581,13 +597,13 @@
 <div class="line-block">
 <div class="line">硬件上这6个blanking参数均为12bit，因此最大可配置值均为4095，超过该值会报错。</div>
 </div>
-<p>推荐使用自动计算timing方式进行配置，可省缺”timing_config”和”ipi_lines”，通过”outputconfig”中”fps”、”panel_width”、”panel_height”自动计算timing参数和”ipi_lines”。</p>
+<p>推荐使用自动计算timing方式进行配置，可省略”timing_config”和”ipi_lines”，通过”outputconfig”中”fps”、”panel_width”、”panel_height”自动计算timing参数和”ipi_lines”。</p>
 </section>
 <section id="id2">
 <h2 id="id2"><span class="section-number">4.6.2. </span>关于通道的配置说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>图层使能和关闭</p>
-<p>运行时关闭不使用的图层(“enable”字段配置为0)，以节省系统带宽。只要通道使能，不管是否使用，硬件都会按时通过AXI总线到DDR上取该层数据。</p>
+<p>运行时关闭不使用的图层(“enable”字段配置为0)，以节省系统带宽。只要通道使能，不管是否使用，硬件都会周期性地通过AXI总线到DDR上取该层数据。</p>
 </li>
 </ul>
 </section>
@@ -596,7 +612,7 @@
 <ul class="simple">
 <li><p>output_mode：0表示默认MIPI CSI输出</p></li>
 <li><p>out_format：默认配置成0，仅支持YUV422格式输出</p></li>
-<li><p>输出配置中包含MIPI CSI TX、回写、以及子板的配置，其中子板非必需项。</p></li>
+<li><p>输出配置中包含MIPI CSI TX、以及子板的配置，其中子板非必需项。</p></li>
 </ul>
 </section>
 <section id="id4">

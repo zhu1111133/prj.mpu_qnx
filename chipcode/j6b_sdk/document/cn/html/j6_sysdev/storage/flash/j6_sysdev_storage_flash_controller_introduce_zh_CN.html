@@ -46,8 +46,8 @@
   
   
   
-    <title>15.3.1. J6X虚拟xSPI NOR Flash流程框图介绍</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <title>15.4.1. J6X虚拟xSPI NOR Flash流程框图介绍</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,11 +62,11 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
-    <link rel="next" title="15.3.2. Acore如何操作虚拟xSPI NOR Flash" href="j6_sysdev_storage_flash_sw_introduce_zh_CN_qnx.html" />
-    <link rel="prev" title="15.3. 虚拟xSPI NOR Flash使用指南" href="index.html" />
+    <link rel="next" title="15.4.2. Acore如何操作虚拟xSPI NOR Flash" href="j6_sysdev_storage_flash_sw_introduce_zh_CN_qnx.html" />
+    <link rel="prev" title="15.4. 虚拟xSPI NOR Flash使用指南" href="index.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 15.3.1. J6X虚拟xSPI NOR Flash流程框图介绍 </span>
+          <span class="md-header-nav__topic"> 15.4.1. J6X虚拟xSPI NOR Flash流程框图介绍 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -163,7 +163,7 @@
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">15. </span>存储</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">15.3. </span>虚拟xSPI NOR Flash使用指南</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">15.4. </span>虚拟xSPI NOR Flash使用指南</a></li>
       </ul>
     </div>
   </nav>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -249,7 +249,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -324,15 +324,22 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">15.3. 虚拟xSPI NOR Flash使用指南</a>
+      <a href="../norflash/index.html" class="md-nav__link">15.3. flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">15.4. 虚拟xSPI NOR Flash使用指南</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 15.3.1. J6X虚拟xSPI NOR Flash流程框图介绍 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 15.4.1. J6X虚拟xSPI NOR Flash流程框图介绍 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">15.3.1. J6X虚拟xSPI NOR Flash流程框图介绍</a>
+      <a href="#" class="md-nav__link md-nav__link--active">15.4.1. J6X虚拟xSPI NOR Flash流程框图介绍</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -345,7 +352,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_flash_sw_introduce_zh_CN_qnx.html" class="md-nav__link">15.3.2. Acore如何操作虚拟xSPI NOR Flash</a>
+      <a href="j6_sysdev_storage_flash_sw_introduce_zh_CN_qnx.html" class="md-nav__link">15.4.2. Acore如何操作虚拟xSPI NOR Flash</a>
       
     
     </li></ul>
@@ -370,7 +377,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -467,6 +474,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -490,7 +511,7 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="j6xxspi-nor-flash">
-<h1 id="j6-sysdev-storage-flash-j6-sysdev-storage-flash-controller-introduce-zh-cn--page-root"><span class="section-number">15.3.1. </span>J6X虚拟xSPI NOR Flash流程框图介绍<a class="headerlink" href="#j6-sysdev-storage-flash-j6-sysdev-storage-flash-controller-introduce-zh-cn--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-storage-flash-j6-sysdev-storage-flash-controller-introduce-zh-cn--page-root"><span class="section-number">15.4.1. </span>J6X虚拟xSPI NOR Flash流程框图介绍<a class="headerlink" href="#j6-sysdev-storage-flash-j6-sysdev-storage-flash-controller-introduce-zh-cn--page-root" title="Link to this heading">¶</a></h1>
 <p>xSPI控制器在MCU域，xSPI NOR Flash的驱动也在MCU域实现，Acore想访问NOR Flash介质需要通过核间通信的方式间接访问。</p>
 <img alt="" class="align-center" src="../../../_images/image001_zh_CN.png"/>
 <p>如图所示，用户通过mtd层发起读写请求，mtd层会调用virt-xSPI层驱动接口，virt-xSPI会将mtd层的读写请求通过IPC发送到MCU侧。
@@ -512,7 +533,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="15.3. 虚拟xSPI NOR Flash使用指南"
+            <a href="index.html" title="15.4. 虚拟xSPI NOR Flash使用指南"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -521,17 +542,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">15.3. </span>虚拟xSPI NOR Flash使用指南 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">15.4. </span>虚拟xSPI NOR Flash使用指南 </span>
               </div>
             </a>
           
           
-            <a href="j6_sysdev_storage_flash_sw_introduce_zh_CN_qnx.html" title="15.3.2. Acore如何操作虚拟xSPI NOR Flash"
+            <a href="j6_sysdev_storage_flash_sw_introduce_zh_CN_qnx.html" title="15.4.2. Acore如何操作虚拟xSPI NOR Flash"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">15.3.2. </span>Acore如何操作虚拟xSPI NOR Flash </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">15.4.2. </span>Acore如何操作虚拟xSPI NOR Flash </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

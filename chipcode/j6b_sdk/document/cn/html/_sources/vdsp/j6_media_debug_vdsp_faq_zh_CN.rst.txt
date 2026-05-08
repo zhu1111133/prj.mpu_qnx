@@ -11,8 +11,11 @@ VDSP侧耗时统计方式有哪些？
 用户可使用gettimeofday()直接获取时间，也可通过XT_RSR_CCOUNT()获取count个数来换算时间，前者需要包含#include
 <sys/time.h>头文件。建议使用后者来统计时间，更精确，且不建议在耗时要求较高的场景下打印日志。
 
-此外用户还可参考Xtensa® Software Development Toolkit User's Guide：<VDSP安装路径>/xtensa/XtDevTools/downloads/<version>/docs/sw_dev_toolkit_ug.pdf。
+此外用户还可参考Xtensa® Software Development Toolkit User's Guide：
 
+.. code:: text
+
+   <VDSP安装路径>/xtensa/XtDevTools/downloads/<version>/docs/sw_dev_toolkit_ug.pdf
 
 
 LSP如何修改？
@@ -44,7 +47,7 @@ VDSP侧如何增加用户线程？
    ret = xos_thread_create(&dev_thread_tcb, 0, dev_thread_func, 0, "dev_control", dev_thread_stack, STACK_SIZE_1, 8, 0, 0);
    ret = xos_thread_create(&stl_thread_tcb, 0, stl_thread_func, 0, "stl_poll", stl_thread_stack, STACK_SIZE_1, 7, 0, 0);
 
-其中dev_thread_func用于vdsp的默认初始化和用户信息交互，用户信息交互包括日志等级设置、注入测试、休眠等，stl_thread_func用于功能安全的监测，该线程会轮询硬件状态，并在异常时上报给acore信息，因此用户可保留目前线程，并启动所需的业务线程，如下所示：
+其中dev_thread_func用于vdsp的默认初始化和用户信息交互，用户信息交互包括日志等级设置、注入测试、休眠等，stl_thread_func用于功能安全的监测，该线程会轮询硬件状态，并在异常时上报给acore信息，因此用户可保留这两个线程，并启动所需的业务线程，如下所示：
 
 .. code:: C
 
@@ -99,7 +102,7 @@ VDSP在运行过程中出现卡住问题
 使用sim软仿时出现seg段溢出问题（以VQ8为例）
 --------------------------------------------------
 
-需要更改sim的xmm文件，路径：xtensa/xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm，
+需要更改sim的xmm文件，路径：xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm，
 将相应的溢出段的值改大，在xplorer下打开cmd：
 
 .. image:: ./media/image_6.png
@@ -157,6 +160,7 @@ Idma搬运过程中出现异常停止问题
    static int32_t cycle_check(void * arg, int32_t unused)
    {
 	   const int32_t countMax = 64;
+   }
 
 
 VDSP退出流程相关的适配说明
@@ -188,3 +192,49 @@ VDSP编译注意事项
 --------------------------
 
 （1）在安全下电和休眠流程的处理流程中，驱动会检查VDSP Firmware状态并确保已经进入停止状态后才继续相应的动作；同时建议在APP中实现VDSP退出流程
+
+（2）VDSP停止时如果业务还在交互，可能会有残留中断通知到Acore，Acore若检测到非预期中断会报错并上报FuSa。
+
+
+DDR开启Inline-ECC时VDSP使用限制
+----------------------------------------
+
+（1）VDSP高频大量的打印日志会增大DDR访问压力，建议单条日志不要太长。
+
+（2）VDSP访问DDR地址空间，建议开启Data-Cached。
+
+（3）VDSP若需要访问DDR Non-Cached地址空间，不要有大量数据连续访问，会增大DDR访问压力，若访问DDR Non-Cached数据量较大，建议使用Cadence提供的64位指令。具体可参考Xtensa® All Instructions：<VDSP安装路径>/xtensa/XtDevTools/downloads/RJ-2025.5/builds/v130_real_config_linux_with_stl/RJ-2025.5-linux/v130_real_config/html/ISA/OldISAhtml/all.html。
+
+
+VDSP 内存申请使用建议
+--------------------------------
+
+（1）当前用户可以通过libhbmem的对外接口申请内存，然后利用VDSP的map接口映射之后给vdsp fw使用。但是在该场景下APP异常退出时可能会出现import失败的log，但不影响VDSP正常的功能。主要原因为：APP退出时通过libhbmem的内存回收可能先于import操作。
+
+（2）建议用户通过Libvdsp的对外接口申请内存使用。
+
+VDSP 退出、重启情况下的异常日志说明
+--------------------------------------
+
+（1）在重启或者退出流程中，可能有非预期的资源行为会导致出现异常打印，在没有影响到业务流程的情况下这种异常打印可以不用关注。
+
+
+
+
+VDSP -safety编译选项使用说明
+--------------------------------------
+
+（1）VDSP功能安全手册要求VDSP编译FuSa版本时带上-safety选项。开启-safety选项后有多项限制，详细信息请参考：XT-CLANG_SafetyManual_RJ_2025_5.pdf。
+
+
+VDSP memcpy性能说明
+--------------------------------------
+
+由于-safety mode不支持-LNO:simd选项，当开启-safety选项时，就不能开启-LNO:simd选项。因此关闭SIMD后，原本被SIMD优化的操作会退回原来的方式。比如影响非常明显的一个函数就是memcpy函数。simd对memcpy的影响如下：
+
+（1）优化等级为O3且开启-LNO:simd编译选项时，VDSP memcpy函数会优化成__vec_memcpy函数，其在DRAM之间搬运数据的带宽性能与__vec_memcpy一致。
+
+（2）优化等级为O3且不开启-LNO:simd编译选项时，VDSP memcpy函数在DRAM之间搬运数据的带宽性能远小于__vec_memcpy函数。用户若编译safety版本，且需要在DRAM之间搬运大量数据，则推荐使用__vec_memcpy函数。
+
+
+

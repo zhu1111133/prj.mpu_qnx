@@ -1425,8 +1425,8 @@
                               <SD GID="doIpProtocolVersion">3</SD>
                               <SD GID="ethernetName">vlan69</SD>
                               <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
-                              <SD GID="vin">0</SD>
-                              <SD GID="tcpBufferSize">2097172</SD>
+                              <SD GID="vin">00000000000000000</SD>
+                              <SD GID="tcpBufferSize">32768</SD>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
                                   <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
@@ -1482,7 +1482,7 @@
                       <GID>0</GID>
                       <GID-INVALIDITY-PATTERN>0</GID-INVALIDITY-PATTERN>
                       <LOGICAL-ADDRESS>1024</LOGICAL-ADDRESS>
-                      <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
+                      <MAX-REQUEST-BYTES>4195304</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
                           <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
@@ -1508,7 +1508,7 @@
                           <START-ADDRESS>58368</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
-                      <VIN-INVALIDITY-PATTERN>255</VIN-INVALIDITY-PATTERN>
+                      <VIN-INVALIDITY-PATTERN>0</VIN-INVALIDITY-PATTERN>
                     </DO-IP-INSTANTIATION>
                   </MODULE-INSTANTIATIONS>
                 </MACHINE>
@@ -1582,6 +1582,13 @@
               <ELEMENTS>
                 <MACHINE-DESIGN>
                   <SHORT-NAME>FlexibleSafety_MD</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="DSOMEIP-CONFIG">
+                        <SD GID="sd_collection_timeout">0.05</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
                   <COMMUNICATION-CONNECTORS>
                     <ETHERNET-COMMUNICATION-CONNECTOR>
                       <SHORT-NAME>FlexibleSafety_ECC</SHORT-NAME>
@@ -1727,7 +1734,7 @@
                               <SHORT-NAME>FlexibleSafety_MD_NetworkEndpoint</SHORT-NAME>
                               <NETWORK-ENDPOINT-ADDRESSES>
                                 <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>10.44.0.28</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS>192.168.62.11</IPV-4-ADDRESS>
                                   <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
                                   <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
                                 </IPV-4-CONFIGURATION>
@@ -1746,6 +1753,10 @@
                               <PRIORITY>1</PRIORITY>
                             </NETWORK-ENDPOINT>
                           </NETWORK-ENDPOINTS>
+                          <VLAN>
+                            <SHORT-NAME>VlanConfig_62</SHORT-NAME>
+                            <VLAN-IDENTIFIER>62</VLAN-IDENTIFIER>
+                          </VLAN>
                         </ETHERNET-PHYSICAL-CHANNEL>
                       </PHYSICAL-CHANNELS>
                     </ETHERNET-CLUSTER-CONDITIONAL>

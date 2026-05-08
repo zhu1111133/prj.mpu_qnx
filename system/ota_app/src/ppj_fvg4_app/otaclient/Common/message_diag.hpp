@@ -395,8 +395,6 @@ public:
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagUpgradeStart)}
     {
     }
-
-private:
 };
 
 class DiagGetVehicleStatusReq : public MessageDiag
@@ -455,29 +453,67 @@ public:
     {
         std::stringstream out;
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-        static Map<DiagGetResultDef, String> resultStrMap{
-            {DiagGetResultDef::kUpdateSucceed, "kUpdateSucceed"},
-            {DiagGetResultDef::kInstalling, "kInstalling"},
-            {DiagGetResultDef::kInstallFailed, "kInstallFailed"},
-            {DiagGetResultDef::kInstallSucceed, "kInstallSucceed"},
-            {DiagGetResultDef::kVerifying, "kVerifying"},
-            {DiagGetResultDef::kVerifyFailed, "kVerifyFailed"},
-            {DiagGetResultDef::kPartitionSyncing, "kPartitionSyncing"},
-            {DiagGetResultDef::kPartitionSyncFailed, "kPartitionSyncFailed"},
-            {DiagGetResultDef::kPartitionSyncSucceed, "kPartitionSyncSucceed"},
-            {DiagGetResultDef::kReverting, "kReverting"},
-            {DiagGetResultDef::kRevertFailed, "kRevertFailed"},
-            {DiagGetResultDef::kRevertSucceed, "kRevertSucceed"},
-            {DiagGetResultDef::kOtherFailures, "kOtherFailures"},
-            {DiagGetResultDef::kInvalid, "kInvalid"},
-        };
-
-        if (resultStrMap.count(result) != 0) {
-            out << resultStrMap[result];
+        switch (result) {
+        case DiagGetResultDef::kUpdateSucceed: {
+            out << "kUpdateSucceed";
+            break;
         }
-
-        else {
+        case DiagGetResultDef::kInstalling: {
+            out << "kInstalling";
+            break;
+        }
+        case DiagGetResultDef::kInstallFailed: {
+            out << "kInstallFailed";
+            break;
+        }
+        case DiagGetResultDef::kInstallSucceed: {
+            out << "kInstallSucceed";
+            break;
+        }
+        case DiagGetResultDef::kVerifying: {
+            out << "kVerifying";
+            break;
+        }
+        case DiagGetResultDef::kVerifyFailed: {
+            out << "kVerifyFailed";
+            break;
+        }
+        case DiagGetResultDef::kPartitionSyncing: {
+            out << "kPartitionSyncing";
+            break;
+        }
+        case DiagGetResultDef::kPartitionSyncFailed: {
+            out << "kPartitionSyncFailed";
+            break;
+        }
+        case DiagGetResultDef::kPartitionSyncSucceed: {
+            out << "kPartitionSyncSucceed";
+            break;
+        }
+        case DiagGetResultDef::kReverting: {
+            out << "kReverting";
+            break;
+        }
+        case DiagGetResultDef::kRevertFailed: {
+            out << "kRevertFailed";
+            break;
+        }
+        case DiagGetResultDef::kRevertSucceed: {
+            out << "kRevertSucceed";
+            break;
+        }
+        case DiagGetResultDef::kOtherFailures: {
+            out << "kOtherFailures";
+            break;
+        }
+        case DiagGetResultDef::kInvalid: {
+            out << "kInvalid";
+            break;
+        }
+        default: {
             out << "need defined in " << __builtin_FILE();
+            break;
+        }
         }
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         return out.str();
@@ -540,6 +576,46 @@ public:
 
 public:
     Bool m_verifyResult{false};
+};
+
+class DiagSecurityVerifyReq : public MessageDiag
+{
+public:
+    DiagSecurityVerifyReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSecurityVerify)}
+    {
+    }
+    ~DiagSecurityVerifyReq() override = default;
+};
+
+class DiagSecurityVerifyRes : public MessageDiag
+{
+public:
+    enum class SecurityVerifyResult : uint8_t {
+        E_SUCCESS = 0,
+        E_ProcessSecureContainerHeader_FAIL,
+        E_VerifySecureHeaderCrc_FAIL,
+        E_ExtractSecureHeaderEcdsa_FAIL,
+        E_ExtractIvFromSecureHeader_FAIL,
+        E_ExtractContainerHashFromSecureHeader_FAIL,
+        E_SignatureVerifyResult_FAIL,
+        E_AesDecryptResult_FAIL
+    };
+    explicit DiagSecurityVerifyRes(SecurityVerifyResult securityVerifyResult)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSecurityVerify)}
+        , m_securityVerifyResult{securityVerifyResult}
+    {
+    }
+    SecurityVerifyResult getSecurityVerifyResult() const
+    {
+        return m_securityVerifyResult;
+    }
+    void setSecurityVerifyResult(const SecurityVerifyResult& verifyResult)
+    {
+        m_securityVerifyResult = verifyResult;
+    }
+private:
+    SecurityVerifyResult m_securityVerifyResult{SecurityVerifyResult::E_SUCCESS};
 };
 
 class DiagFileTransferUploadReq : public MessageDiag
@@ -720,6 +796,33 @@ public:
 
 private:
     String m_activeBootChain;
+};
+
+class DiagChangeBootChainReq : public MessageDiag
+{
+public:
+    explicit DiagChangeBootChainReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagChangeBootChain)}
+    {
+    }
+};
+
+class DiagChangeBootChainRes : public MessageDiag
+{
+public:
+    explicit DiagChangeBootChainRes(Bool switchResult)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagChangeBootChain)}
+        , m_switchResult{switchResult}
+    {
+    }
+
+    Bool getSwitchResult() const
+    {
+        return m_switchResult;
+    }
+
+private:
+    Bool m_switchResult{false};
 };
 
 }  // namespace otaclient

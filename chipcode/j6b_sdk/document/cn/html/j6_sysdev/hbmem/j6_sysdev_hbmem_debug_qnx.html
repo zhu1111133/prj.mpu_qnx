@@ -46,8 +46,8 @@
   
   
   
-    <title>10.4. debug信息</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <title>10.4. Debug信息</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="10.5. FAQ" href="j6_sysdev_hbmem_FAQ.html" />
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 10.4. debug信息 </span>
+          <span class="md-header-nav__topic"> 10.4. Debug信息 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -296,25 +296,25 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 10.4. debug信息 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 10.4. Debug信息 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">10.4. debug信息</a>
+      <a href="#" class="md-nav__link md-nav__link--active">10.4. Debug信息</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug-qnx--page-root" class="md-nav__link">10.4. debug信息</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug-qnx--page-root" class="md-nav__link">10.4. Debug信息</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#ion" class="md-nav__link">10.4.1. 如何查看当前ION内存分配情况</a>
         </li>
-        <li class="md-nav__item"><a href="#fd" class="md-nav__link">10.4.2. 如何查看与改变当前驱动进程fd的上限</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">10.4.2. 如何查看与改变当前驱动进程文件描述符的上限</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">10.4.3. 如何直接读写内存</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">10.4.3. 如何直接读写内存</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">10.4.3.1. 直接写入内存</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">10.4.3.1. 直接写入内存</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">10.4.3.2. 读取内存</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">10.4.3.2. 读取内存</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -333,14 +333,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#fd" class="md-nav__link">10.4.2. 如何查看与改变当前驱动进程fd的上限</a>
+      <a href="#id1" class="md-nav__link">10.4.2. 如何查看与改变当前驱动进程文件描述符的上限</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id1" class="md-nav__link">10.4.3. 如何直接读写内存</a>
+      <a href="#id2" class="md-nav__link">10.4.3. 如何直接读写内存</a>
       
     
     </li></ul>
@@ -407,7 +407,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -504,6 +504,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -518,17 +532,17 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug-qnx--page-root" class="md-nav__link">10.4. debug信息</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug-qnx--page-root" class="md-nav__link">10.4. Debug信息</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#ion" class="md-nav__link">10.4.1. 如何查看当前ION内存分配情况</a>
         </li>
-        <li class="md-nav__item"><a href="#fd" class="md-nav__link">10.4.2. 如何查看与改变当前驱动进程fd的上限</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">10.4.2. 如何查看与改变当前驱动进程文件描述符的上限</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">10.4.3. 如何直接读写内存</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">10.4.3. 如何直接读写内存</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">10.4.3.1. 直接写入内存</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">10.4.3.1. 直接写入内存</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">10.4.3.2. 读取内存</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">10.4.3.2. 读取内存</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -544,7 +558,7 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="debug">
-<h1 id="j6-sysdev-hbmem-j6-sysdev-hbmem-debug-qnx--page-root"><span class="section-number">10.4. </span>debug信息<a class="headerlink" href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug-qnx--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-hbmem-j6-sysdev-hbmem-debug-qnx--page-root"><span class="section-number">10.4. </span>Debug信息<a class="headerlink" href="#j6-sysdev-hbmem-j6-sysdev-hbmem-debug-qnx--page-root" title="Link to this heading">¶</a></h1>
 <p>Hbmem支持通过sys节点查询相关debug信息。</p>
 <section id="ion">
 <h2 id="ion"><span class="section-number">10.4.1. </span>如何查看当前ION内存分配情况<a class="headerlink" href="#ion" title="Link to this heading">¶</a></h2>
@@ -555,27 +569,28 @@ cat<span class="w"> </span>/sys/kernel/debug/ion/heaps/all_heap_info
 </pre></div>
 </div>
 </section>
-<section id="fd">
-<h2 id="fd"><span class="section-number">10.4.2. </span>如何查看与改变当前驱动进程fd的上限<a class="headerlink" href="#fd" title="Link to this heading">¶</a></h2>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#查看当前ion进程的fd上限值</span>
+<section id="id1">
+<h2 id="id1"><span class="section-number">10.4.2. </span>如何查看与改变当前驱动进程文件描述符的上限<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#查看当前ion进程的文件描述符（fd）上限值</span>
 cat<span class="w">  </span>/sys/kernel/debug/ion/ion_ulimit
+dmesg<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="nb">ulimit</span>
 
 <span class="c1">#修改当前ion进程的fd上限值为目标值</span>
 <span class="nb">echo</span><span class="w"> </span><span class="m">2000</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/kernel/debug/ion/ion_ulimit
 </pre></div>
 </div>
 </section>
-<section id="id1">
-<h2 id="id1"><span class="section-number">10.4.3. </span>如何直接读写内存<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <section id="id2">
-<h3 id="id2"><span class="section-number">10.4.3.1. </span>直接写入内存<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<h2 id="id2"><span class="section-number">10.4.3. </span>如何直接读写内存<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h3 id="id3"><span class="section-number">10.4.3.1. </span>直接写入内存<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>devmem<span class="w"> </span>0xE0000000<span class="w"> </span>0x12345678
 Read<span class="w"> </span>back:<span class="w"> </span><span class="nv">0xe0000000</span><span class="o">=</span>0x12345678
 </pre></div>
 </div>
 </section>
-<section id="id3">
-<h3 id="id3"><span class="section-number">10.4.3.2. </span>读取内存<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<section id="id4">
+<h3 id="id4"><span class="section-number">10.4.3.2. </span>读取内存<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>devmem<span class="w"> </span>0xE0000000
 <span class="nv">0xe0000000</span><span class="o">=</span>0x12345678
 </pre></div>

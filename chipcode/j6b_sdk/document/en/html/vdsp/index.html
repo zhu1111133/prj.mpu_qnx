@@ -47,7 +47,7 @@
   
   
     <title>J6X VDSP (Vector Digital Signal Processor)</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,11 +61,11 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="1. Development Guide" href="j6_media_debug_vdsp_develop_en.html" />
-    <link rel="prev" title="15.1. Introduction" href="../j6_security/secure_debug/j6_security_secure_debug_qnx_en.html" />
+    <link rel="prev" title="17.1. Instructions" href="../j6_security/secure_app/j6_secure_app_en.html" />
   
    
 
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -191,7 +191,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -233,7 +233,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -305,14 +305,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -378,7 +385,7 @@
 <li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#how-can-i-measure-the-runtime-on-the-vdsp-side">4.1. How Can I Measure the Runtime on the VDSP Side?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#how-can-i-modify-the-lsp">4.2. How Can I Modify the LSP?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#why-does-an-error-occur-when-i-start-load-or-stop-unload-the-firmware-on-the-cpu-side">4.3. Why Does an Error Occur When I Start (Load) or Stop (Unload) the Firmware on the CPU Side?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#how-can-i-add-user-threads-on-the-vdsp-side">4.4. How Can I Add User Threads on the VDSP-side?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#how-can-i-add-user-threads-on-the-vdsp-side">4.4. How Can I Add User Threads on the VDSP Side?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#how-to-obtain-the-device-id-on-the-vdsp-side">4.5. How to obtain the device ID on the VDSP side?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#which-library-is-used-for-idma-on-the-vdsp-side">4.6. Which library is used for IDMA on the VDSP side?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#why-are-variables-of-type-int64-t-uint64-t-and-float-not-printed-correctly">4.7. Why Are Variables of Type int64_t, uint64_t, and float Not Printed Correctly?</a></li>
@@ -390,7 +397,12 @@
 <li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#adaptation-instructions-for-vdsp-exit-process">4.13. Adaptation Instructions for VDSP Exit Process</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#vdsp-log-usage-restrictions">4.14. VDSP Log Usage Restrictions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#vdsp-compilation-notes">4.15. VDSP Compilation Notes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#safe-power-off-and-suspend">4.16. Safe power-off and suspend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#safe-power-off-and-suspend">4.16. Safe Power-off and Suspend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#when-ddr-enables-inline-ecc-there-are-usage-restrictions-for-vdsp">4.17. When DDR Enables Inline-ECC, There Are Usage Restrictions for VDSP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#vdsp-memory-allocation-usage-recommendations">4.18. VDSP Memory Allocation Usage Recommendations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios">4.19. Description of abnormal logs during VDSP exit and restart scenarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#vdsp-safety-compilation-option-usage-instructions">4.20. VDSP -safety Compilation Option Usage Instructions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_vdsp_faq_en.html#vdsp-memcpy-performance-explanation">4.21. VDSP memcpy Performance Explanation</a></li>
 </ul>
 </li>
 </ul>
@@ -407,7 +419,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../j6_security/secure_debug/j6_security_secure_debug_qnx_en.html" title="15.1. Introduction"
+            <a href="../j6_security/secure_app/j6_secure_app_en.html" title="17.1. Instructions"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -416,7 +428,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">15.1. </span>Introduction </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">17.1. </span>Instructions </span>
               </div>
             </a>
           
@@ -444,7 +456,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -47,7 +47,7 @@
   
   
     <title>3.6.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.7. FLS User Manual" href="../fls/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -492,6 +492,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -505,7 +512,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -540,14 +547,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -602,7 +616,7 @@
 <p>PwmConfigurationOfOptApiServices</p>
 <p>PwmChannelConfigSet</p>
 </div></blockquote>
-<p><img alt="image1" src="../../../_images/image149.png"/></p>
+<p><img alt="image1" src="../../../_images/image126.png"/></p>
 <p><strong>Container CommonPublishedInformation</strong></p>
 <p>Mainly display some common information of PWM modules</p>
 <ul class="simple">
@@ -615,12 +629,12 @@
 <li><p>SwPatchVersion</p></li>
 <li><p>VendorId</p></li>
 </ul>
-<p><img alt="image2" src="../../../_images/image228.png"/></p>
-<p><img alt="image3" src="../../../_images/image320.png"/></p>
+<p><img alt="image2" src="../../../_images/image216.png"/></p>
+<p><img alt="image3" src="../../../_images/image316.png"/></p>
 <p><strong>Container PwmGeneral</strong></p>
 <p>Support for some features of PWM</p>
-<p><img alt="image4" src="../../../_images/image418.png"/></p>
-<p><img alt="image5" src="../../../_images/image519.png"/></p>
+<p><img alt="image4" src="../../../_images/image49.png"/></p>
+<p><img alt="image5" src="../../../_images/image59.png"/></p>
 <p><strong>Container PwmConfigurationOfOptApiServices</strong></p>
 <p>Some switches of the PWM module API</p>
 <blockquote>
@@ -632,8 +646,8 @@
 <p>PwmVersionInfoApi</p>
 <p>PwmDeInitApi</p>
 </div></blockquote>
-<p><img alt="image6" src="../../../_images/image615.png"/></p>
-<p><img alt="image7" src="../../../_images/image713.png"/></p>
+<p><img alt="image6" src="../../../_images/image65.png"/></p>
+<p><img alt="image7" src="../../../_images/image77.png"/></p>
 <p><strong>Container PwmChannelConfigSet</strong></p>
 <p>Includes all PWM driver channel configurations</p>
 <p>Contains 2 sub containers</p>
@@ -645,7 +659,7 @@
 <blockquote>
 <div><p>Configuration related to the PWM hardware layer.</p>
 </div></blockquote>
-<p><img alt="image8" src="../../../_images/image813.png"/></p>
+<p><img alt="image8" src="../../../_images/image87.png"/></p>
 <p><strong>Container PwmChannel</strong></p>
 <p>Independently configure a list of each PWM channel</p>
 <p>Contains multiple parameters:</p>
@@ -657,11 +671,9 @@
 <blockquote>
 <div><p>The underlying hardware channel configuration corresponding to the PWM logic channel, which is a reference node</p>
 </div></blockquote>
-<p><img alt="image9" src="../../../_images/image915.png"/></p>
-<p><img alt="image10" src="../../../_images/image1011.png"/></p>
+<p><img alt="image9" src="../../../_images/image914.png"/></p>
 <p><strong>Container PwmModule</strong></p>
 <p>List of configuring PWM hardware IP</p>
-<p>Contains 2 sub containers</p>
 <p>Pwm Module Id</p>
 <blockquote>
 <div><p>The ID of the PWM hardware IP</p>
@@ -677,7 +689,7 @@
 <blockquote>
 <div><p>Hardware PWM channel list</p>
 </div></blockquote>
-<p><img alt="image11" src="../../../_images/image1118.png"/></p>
+<p><img alt="image10" src="../../../_images/image105.png"/></p>
 <p><strong>Container PwmHwChannels</strong></p>
 <p>Mainly includes the following parameter configurations</p>
 <p>Pwm Hardware Channel Id</p>
@@ -695,7 +707,7 @@
 <p>Channel Period</p>
 <blockquote>
 <div><p>PWM Period</p>
-<p>The value of this configuration parameter is equal to the channel clock frequency divided by the desired PWM frequency. On the J6X platform, the channel clock frequency is calculated as 200 MHz (PWM IP clock) divided by (Channel Clock Div Ratio + 1). For example, if the desired PWM frequency is 500 Hz and the Channel Clock Div Ratio for this channel is configured as 1,  the value of this configuration parameter would be 200,000,000 / (1 + 1) / 500 = 200,000</p>
+<p>The value of this configuration parameter is equal to the channel clock frequency divided by the desired PWM frequency. On the J6X platform, the channel default clock frequency is calculated as 200 MHz (PWM IP clock) divided by (Channel Clock Div Ratio + 1). For example, if the desired PWM frequency is 500 Hz and the Channel Clock Div Ratio for this channel is configured as 1,  the value of this configuration parameter would be 200,000,000 / (1 + 1) / 500 = 200,000(PWM clock frequency settings are documented in the <a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration_en.html#clock-config"><span class="std std-ref">3.10.5.1.Configurations</span></a> section.).</p>
 </div></blockquote>
 <p>Channel Edge Mode</p>
 <blockquote>
@@ -723,20 +735,26 @@
 <blockquote>
 <div><p>Interrupt notification function enable</p>
 </div></blockquote>
-<p>Interrupt Notifction Callback function</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>There are two types of PWM interrupt handler functions: Pwm_PwmxIsr and Pwm_PwmxChIsr, where x represents the PWM IP number. Pwm_PwmxIsr handles interrupts for all channels of the IP, while Pwm_PwmxChIsr handles interrupts for a specific channel.</p>
+<p>If all PWM channels on the same IP address have no input and are only used for output, then Pwm_PwmxIsr is applicable.</p>
+<p>If some PWM channels on the same IP are used for PWM output and others for ICU input, then Pwm_PwmxChIsr is applicable to avoid conflicts with the ICU channels.  It’s important to note that the Pwm_PwmxChIsr parameter refers to the hardware channel number.</p>
+</div>
+<p>Interrupt Notification Callback function</p>
 <blockquote>
 <div><p>The name of the interrupt notification function</p>
 </div></blockquote>
-<p>Channel Dma complete Notification Enable</p>
+<p>Channel DMA complete Notification Enable</p>
 <blockquote>
 <div><p>DMA transmission completion notification enable</p>
 </div></blockquote>
-<p>Dma Cmplt Callback function</p>
+<p>DMA Cmplt Callback function</p>
 <blockquote>
 <div><p>DMA transmission completion notification function name</p>
 </div></blockquote>
-<p><img alt="image13" src="../../../_images/image1312.png"/></p>
-<p><img alt="image14" src="../../../_images/image1410.png"/></p>
+<p><img alt="image13" src="../../../_images/image135.png"/></p>
+<p><img alt="image14" src="../../../_images/image144.png"/></p>
 </section>
 <section id="initialization-and-scheduling">
 <h2 id="initialization-and-scheduling"><span class="section-number">3.6.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
@@ -751,19 +769,19 @@ If the clock is being monitored at this time, the clock monitoring CMM module ma
 <section id="sequence">
 <h2 id="sequence"><span class="section-number">3.6.5.3. </span>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">¶</a></h2>
 <p><strong>Initialization</strong></p>
-<p><img alt="image17" src="../../../_images/image176.png"/></p>
+<p><img alt="image17" src="../../../_images/image173.png"/></p>
 <p><strong>De-initialization</strong></p>
-<p><img alt="image18" src="../../../_images/image188.png"/></p>
+<p><img alt="image18" src="../../../_images/image184.png"/></p>
 <p><strong>Setting the duty cycle</strong></p>
-<p><img alt="image19" src="../../../_images/image195.png"/></p>
+<p><img alt="image19" src="../../../_images/image191.png"/></p>
 <p><strong>Setting the period and the duty</strong></p>
-<p><img alt="image20" src="../../../_images/image207.png"/></p>
+<p><img alt="image20" src="../../../_images/image202.png"/></p>
 <p><strong>Setting the PWM output to idle</strong></p>
-<p><img alt="image21" src="../../../_images/image2113.png"/></p>
+<p><img alt="image21" src="../../../_images/image217.png"/></p>
 <p><strong>Getting the PWM Output state</strong></p>
-<p><img alt="image22" src="../../../_images/image229.png"/></p>
+<p><img alt="image22" src="../../../_images/image222.png"/></p>
 <p><strong>Using the PWM notifications</strong></p>
-<p><img alt="image23" src="../../../_images/image235.png"/></p>
+<p><img alt="image23" src="../../../_images/image233.png"/></p>
 </section>
 <section id="memmap">
 <h2 id="memmap"><span class="section-number">3.6.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
@@ -778,23 +796,23 @@ section</strong></p></td>
 <td><p>Configuration
 Data</p></td>
 <td><p>Start of Memory Section
-for Config Data</p></td>
+for Config Data.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Pwm_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
 <td><p>Configuration
 Data</p></td>
 <td><p>End of Memory Section
-for Config Data</p></td>
+for Config Data.</p></td>
 </tr>
 <tr class="row-even"><td><p>Pwm_START_SEC_CODE</p></td>
 <td><p>Code</p></td>
 <td><p>Start of memory Section
-for Code</p></td>
+for Code.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Pwm_STOP_SEC_CODE</p></td>
 <td><p>Code</p></td>
 <td><p>End of memory Section
-for Code</p></td>
+for Code.</p></td>
 </tr>
 <tr class="row-even"><td><p>Pwm_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
@@ -811,12 +829,12 @@ after every reset.</p></td>
 <tr class="row-even"><td><p>Pwm_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
 <td><p>Constant</p></td>
 <td><p>Start of Memory Section
-for Constant Data</p></td>
+for Constant Data.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Pwm_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
 <td><p>Constant</p></td>
 <td><p>End of Memory Section
-for Constant Data</p></td>
+for Constant Data.</p></td>
 </tr>
 <tr class="row-even"><td><p>Pwm_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
@@ -887,7 +905,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

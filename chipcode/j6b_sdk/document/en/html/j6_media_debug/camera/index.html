@@ -47,7 +47,7 @@
   
   
     <title>1. Camera</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.1. Preface" href="j6_media_debug_camera_user_guide_introduction_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -348,7 +348,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -383,14 +383,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -520,9 +527,9 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup_en.html#debugging-and-verification">1.4.4.5. Debugging and Verification</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup_en.html#cam-test-for-debugging-purposes-only">1.4.4.5.1. CAM_TEST for Debugging Purposes Only</a></li>
-<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup_en.html#tuning-tool-for-effect-verification">1.4.4.5.2. tuning_tool for Effect Verification</a></li>
-<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup_en.html#vpm-gtest-for-full-channel-verification">1.4.4.5.3. VPM_GTEST for Full-Channel Verification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup_en.html#cam-test-for-debugging-access-only">1.4.4.5.1. Cam_test for Debugging Access Only</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup_en.html#tuning-tool-for-effect-verification">1.4.4.5.2. Tuning_tool for Effect Verification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup_en.html#vio-scenario-sample-for-full-channel-verification">1.4.4.5.3. Vio_scenario_sample for Full-Channel Verification</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup_en.html#debugging-methods">1.4.4.6. Debugging Methods</a><ul>
@@ -731,7 +738,6 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good_en.html#test-methods">1.6.6.4. Test Methods</a></li>
-<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good_en.html#notes">1.6.6.5. Notes</a></li>
 </ul>
 </li>
 </ul>
@@ -744,8 +750,8 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq_en.html#camera-q-a">1.7.2. Camera Q&amp;A</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq_en.html#q-can-a-camera-with-built-in-isp-and-yuv-output-be-directly-stitched-with-stitch-or-directly-processed-with-gdc">1.7.2.1. Q: Can a camera with built-in ISP and YUV output be directly stitched with stitch or directly processed with GDC?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq_en.html#q-can-pym-get-the-raw-resolution-data-when-rx0-and-rx1-yuv-are-directly-connected-to-pym">1.7.2.2. Q: Can PYM get the raw resolution data when RX0 and RX1 YUV are directly connected to PYM?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq_en.html#q-can-a-camera-with-built-in-isp-and-yuv-output-be-directly-stitched-with-gdc">1.7.2.1. Q: Can a camera with built-in ISP and YUV output be directly stitched with GDC?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq_en.html#q-can-pym-get-the-raw-resolution-data-when-rx0-and-rx4-yuv-are-directly-connected-to-pym">1.7.2.2. Q: Can PYM get the raw resolution data when RX0 and RX4 YUV are directly connected to PYM?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq_en.html#q-what-is-the-maximum-data-bandwidth-that-can-be-processed-simultaneously-how-many-cameras-how-many-pixels-and-fps">1.7.2.3. Q: What is the maximum data bandwidth that can be processed simultaneously? (How many cameras, how many pixels, and fps)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq_en.html#q-is-hdr-used-in-actual-scenes-because-hdr-requires-several-images-to-be-synthesized-into-one-image-will-the-frame-rate-be-increased-to-ensure-the-original-30fps-requirement-or-will-the-frame-rate-remain-the-same-and-only-get-fewer-frames">1.7.2.4. Q: Is HDR used in actual scenes? Because HDR requires several images to be synthesized into one image, will the frame rate be increased to ensure the original 30FPS requirement, or will the frame rate remain the same and only get fewer frames?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq_en.html#q-if-four-cameras-are-configured-to-be-connected-but-if-one-of-the-cameras-fails-can-the-program-adaptively-ensure-that-the-remaining-three-cameras-can-work-normally">1.7.2.5. Q: If four cameras are configured to be connected, but if one of the cameras fails, can the program adaptively ensure that the remaining three cameras can work normally?</a></li>
@@ -828,7 +834,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

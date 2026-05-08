@@ -22,6 +22,8 @@
 #include "diaghandlerbase.hpp"
 #include "diagprovider.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -40,6 +42,13 @@ void DiagHandlerBase::safeMapEmplace(SeqId seqId, DiagHandlerBase::DoPromiseType
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     std::ignore = m_promiseMap.emplace(seqId, std::move(pr));
 }
+
+bool DiagHandlerBase::safeMapContains(SeqId seqId)
+{
+    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
+    return (m_promiseMap.find(seqId) != m_promiseMap.end());
+}
+
 DiagHandlerBase::DoPromiseType&& DiagHandlerBase::safeMapAt(SeqId seqId)
 {
     Log_Trace(m_paraRef.log) << "safeMapAt:" << seqId;

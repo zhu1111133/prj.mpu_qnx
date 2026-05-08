@@ -47,7 +47,7 @@
   
   
     <title>18. Board ID</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,10 +61,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="18.1. J6X Acore Board Id Modification and Adaptation" href="j6b_sysdev_boardid_acore_update_qnx_en.html" />
+    <link rel="next" title="18.1. J6X MCU Board ID Modification and Adaptation" href="j6b_sysdev_boardid_mcu_update_qnx_en.html" />
     <link rel="prev" title="17.1. Function introduce" href="../initrc/j6_sysdev_initrc_en.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -246,7 +246,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -337,7 +337,14 @@
     <li class="md-nav__item">
     
     
-      <a href="j6b_sysdev_boardid_acore_update_qnx_en.html" class="md-nav__link">18.1. J6X Acore Board Id Modification and Adaptation</a>
+      <a href="j6b_sysdev_boardid_mcu_update_qnx_en.html" class="md-nav__link">18.1. J6X MCU Board ID Modification and Adaptation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6b_sysdev_boardid_acore_update_qnx_en.html" class="md-nav__link">18.2. J6X Acore Board ID Modification and Adaptation</a>
       
     
     </li></ul>
@@ -353,7 +360,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -397,7 +404,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -432,14 +439,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -470,10 +484,20 @@
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx_en.html">18.1. J6X Acore Board Id Modification and Adaptation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx_en.html#acore-uboot-modification-adaptation">18.1.1. Acore UBOOT Modification Adaptation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx_en.html#acore-build-system-modification-adaptation">18.1.2. Acore Build System Modification Adaptation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx_en.html#qnx-dts-modification-adaptation">18.1.3. QNX DTS Modification Adaptation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6b_sysdev_boardid_mcu_update_qnx_en.html">18.1. J6X MCU Board ID Modification and Adaptation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_mcu_update_qnx_en.html#sbl-modification-and-adaptation">18.1.1. SBL Modification and Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_mcu_update_qnx_en.html#autosar-modification-and-adaptation">18.1.2. AUTOSAR Modification and Adaptation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6b_sysdev_boardid_mcu_update_qnx_en.html#version-check">18.1.2.1. Version Check</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6b_sysdev_boardid_mcu_update_qnx_en.html#function-call">18.1.2.2. Function Call</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx_en.html">18.2. J6X Acore Board ID Modification and Adaptation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx_en.html#acore-u-boot-modification-adaptation">18.2.1. Acore U-Boot Modification Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx_en.html#acore-build-system-modification-adaptation">18.2.2. Acore Build System Modification Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx_en.html#qnx-dts-modification-adaptation">18.2.3. QNX DTS Modification Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6b_sysdev_boardid_acore_update_qnx_en.html#acore-build-system-adds-mcu-image">18.2.4. Acore Build System Adds MCU Image</a></li>
 </ul>
 </li>
 </ul>
@@ -504,12 +528,12 @@
             </a>
           
           
-            <a href="j6b_sysdev_boardid_acore_update_qnx_en.html" title="18.1. J6X Acore Board Id Modification and Adaptation"
+            <a href="j6b_sysdev_boardid_mcu_update_qnx_en.html" title="18.1. J6X MCU Board ID Modification and Adaptation"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">18.1. </span>J6X Acore Board Id Modification and Adaptation </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">18.1. </span>J6X MCU Board ID Modification and Adaptation </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -527,7 +551,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -47,7 +47,7 @@
   
   
     <title>1.2. Module List</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.3. Quick Connection Configuration" href="j6_media_debug_camera_user_guide_quick_start_manual_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -349,7 +349,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -384,14 +384,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -420,7 +427,7 @@
   <section id="module-list">
 <h1 id="j6-media-debug-camera-j6-media-debug-camera-user-guide-sensor-support-list-en--page-root"><span class="section-number">1.2. </span>Module List<a class="headerlink" href="#j6-media-debug-camera-j6-media-debug-camera-user-guide-sensor-support-list-en--page-root" title="Link to this heading">¶</a></h1>
 <p id="hb-cam-list">In the J6 Camera architecture, module support is provided through sensor libraries. Each sensor has its own lib&lt;sensor&gt;.so, which is selected through the  sensor_name field in the camera configuration. A sensor (corresponding to a so) can have multiple Camera module forms, that is, multiple modules made from the same sensor, supported by the same sensor library.</p>
-<p>The source code for all J6 sensor libraries is located in the directory : hbre/camsys/libcam/src/sensor directory.</p>
+<p>The source code for all J6 sensor libraries is located in the directory : hbre/camsys/libcam/src/sensor.</p>
 <p>Each lib&lt;sensor&gt;.so library generally corresponds to one source code folder:</p>
 <ul class="simple">
 <li><p><strong>hbre/camsys/libcam/src/sensor/&lt;sensor&gt;</strong> – the main body of the sensor driver library, which contains the required.c/.h source code, resulting in the generation of lib&lt;sensor&gt;.so.</p></li>
@@ -438,7 +445,8 @@
 <th class="head"><p>Description</p></th>
 <th class="head"><p>Feature Support: config_index</p></th>
 <th class="head"><p>Module List: extra_mode</p></th>
-<th class="head"><p>Module (Appearance) Effect Library</p></th>
+<th class="head"><p>Module (Appearance)</p></th>
+<th class="head"><p>Effect Library</p></th>
 <th class="head"><p>Remark</p></th>
 </tr>
 </thead>
@@ -455,8 +463,12 @@
 <p>b13: B_FLIP</p>
 <p>b14: B_PWL_24BIT</p>
 </td>
-<td><p>2: SENSING_M24F120D12_S0R0T8E5</p></td>
-<td><p><a class="reference internal" href="../../_images/image67.png"><img alt="image66" src="../../_images/image67.png" style="width: 0.57292in; height: 0.42708in;"/></a>  -</p></td>
+<td><p>2: LCE_M24F121D12_S1R0T8E6</p></td>
+<td><p><img alt="image66" src="../../_images/image911.png"/></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>isx031std</p></td>
@@ -466,7 +478,8 @@
 <p>b10: B_TRIG_EXTERNAL</p>
 </td>
 <td><p>10：LONGHORN_M24F201D4P2A2_S2R0T8E6</p></td>
-<td><p><a class="reference internal" href="../../_images/image86.png"><img alt="image85" src="../../_images/image86.png" style="width: 0.57292in; height: 0.42708in;"/></a>  YUV模组无tuning so</p></td>
+<td><p><img alt="image85" src="../../_images/image86.png"/></p></td>
+<td><p>YUV module does not have tuning .so</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>imx623std</p></td>
@@ -479,14 +492,16 @@
 <p>b14: B_PWL_24BIT</p>
 </td>
 <td><p>5: LCE_GM24F100D12_S1T8E6R0X23</p></td>
-<td><p><a class="reference internal" href="../../_images/image89.png"><img alt="image88" src="../../_images/image89.png" style="width: 0.57292in; height: 0.42708in;"/></a>  lib_CL_S62GB_L103_080_L_S.so</p></td>
+<td><p><img alt="image88" src="../../_images/image89.png"/></p></td>
+<td><p>lib_CL_S62GB_L103_080_L_S.so</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td></td>
 <td></td>
 <td><p>6: LCE_GM24F60D12_S1T8E6R0X23</p></td>
-<td><p><a class="reference internal" href="../../_images/image911.png"><img alt="image89" src="../../_images/image911.png" style="width: 0.57292in; height: 0.42708in;"/></a>  lib_CL_S62GB_L060_047_L_S.so</p></td>
+<td><p><img alt="image89" src="../../_images/image90.png"/></p></td>
+<td><p>lib_CL_S62GB_L060_047_L_S.so</p></td>
 <td></td>
 </tr>
 </tbody>
@@ -562,7 +577,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

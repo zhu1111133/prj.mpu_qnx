@@ -47,7 +47,7 @@
   
   
     <title>3.27.1. MCU Log System</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,10 +61,10 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="J6X Platform Underlying Software Interface Manual" href="../../../api/index.html" />
+    <link rel="next" title="4. J6X MCU sample" href="../../mcu_sample/index.html" />
     <link rel="prev" title="3.27. MCU Log User Manual" href="index.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -457,6 +457,18 @@
         <li class="md-nav__item"><a href="#acore-side-log-reading" class="md-nav__link">3.27.1.3.3. Acore Side Log Reading</a>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#log-store-to-flash" class="md-nav__link">3.27.1.4. Log store to FLASH</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#layout-of-logs-within-the-flash-partition" class="md-nav__link">3.27.1.4.1. Layout of logs within the FLASH partition</a>
+        </li>
+        <li class="md-nav__item"><a href="#configuration-description" class="md-nav__link">3.27.1.4.2. Configuration description</a>
+        </li>
+        <li class="md-nav__item"><a href="#user-instructions" class="md-nav__link">3.27.1.4.3. User instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#integrated-instructions-for-log-storage" class="md-nav__link">3.27.1.4.4. Integrated instructions for log storage</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li>
@@ -467,6 +479,13 @@
     </li></ul>
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
     
     </li></ul>
     
@@ -481,7 +500,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -516,14 +535,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -556,6 +582,18 @@
         <li class="md-nav__item"><a href="#acore-side-log-reading" class="md-nav__link">3.27.1.3.3. Acore Side Log Reading</a>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#log-store-to-flash" class="md-nav__link">3.27.1.4. Log store to FLASH</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#layout-of-logs-within-the-flash-partition" class="md-nav__link">3.27.1.4.1. Layout of logs within the FLASH partition</a>
+        </li>
+        <li class="md-nav__item"><a href="#configuration-description" class="md-nav__link">3.27.1.4.2. Configuration description</a>
+        </li>
+        <li class="md-nav__item"><a href="#user-instructions" class="md-nav__link">3.27.1.4.3. User instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#integrated-instructions-for-log-storage" class="md-nav__link">3.27.1.4.4. Integrated instructions for log storage</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li>
@@ -572,15 +610,15 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-log-log-en--page-root"><span class="section-number">3.27.1. </span>MCU Log System<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-log-log-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="log-instruction">
 <h2 id="log-instruction"><span class="section-number">3.27.1.1. </span>Log Instruction<a class="headerlink" href="#log-instruction" title="Link to this heading">¶</a></h2>
-<p>LogSync is used printing logs with lower priority.</p>
+<p>LogSync is used for printing logs with lower priority.</p>
 <blockquote>
 <div><p>LogSync will output normally to the serial port in the debug image, but will stop serial port output in the release image, retaining only the function of transferring Acore.</p>
 </div></blockquote>
-<p>LogNotice is used printing logs with higher priority.</p>
+<p>LogNotice is used for printing logs with higher priority.</p>
 <blockquote>
 <div><p>LogNotice will be output to the serial port and transferred to Acore normally for both debug and release images.</p>
 </div></blockquote>
-<p>LogAsync is used asynchronous printing.</p>
+<p>LogAsync is used for asynchronous printing.</p>
 <blockquote>
 <div><p>LogAsync will output to the buffer normally in the debug image, but in the release image, it will stop writing to the buffer and only retain the function of transferring to Acore.</p>
 </div></blockquote>
@@ -590,7 +628,7 @@
 </div></blockquote>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define LOG_SEND_TO_ACORE  (STD_ON)</span>
 <span class="cp">#ifdef MCU_RELEASE</span>
-<span class="w">        </span><span class="cp">#define LOG_SEND_TO_UART   (STD_OFF)    </span><span class="c1">// LogSync and LogAsync prints when the serial port path is closed, and necessary information will be temporarily opened through LogNotice to print.</span>
+<span class="w">        </span><span class="cp">#define LOG_SEND_TO_UART   (STD_OFF)    </span><span class="c1">// LogSync and LogAsync print when the serial port path is closed, and necessary information will be temporarily opened through LogNotice to print.</span>
 <span class="cp">#else</span>
 <span class="w">        </span><span class="cp">#define LOG_SEND_TO_UART   (STD_ON)     </span><span class="c1">// LogSync LogAsync and LogNotice are always enabled when printing to the serial port path.</span>
 <span class="cp">#endif</span>
@@ -618,7 +656,7 @@
 </li>
 <li><p><strong>LogNotice</strong> behaves like LogSync in the first half —— pushing data to the FIFO, after that it continues to occupy the CPU and waits for the UART FIFO to empty.</p>
 <blockquote>
-<div><p>Note: Some system performance may sacrificed when waiting for the UART FIFO to empty, but timely output of critical information is ensured.</p>
+<div><p>Note: Some system performance may be sacrificed when waiting for the UART FIFO to empty, but timely output of critical information is ensured.</p>
 </div></blockquote>
 </li>
 </ul>
@@ -649,16 +687,12 @@
 <section id="mcu-side-log-writing">
 <h3 id="mcu-side-log-writing"><span class="section-number">3.27.1.3.1. </span>MCU-side Log Writing<a class="headerlink" href="#mcu-side-log-writing" title="Link to this heading">¶</a></h3>
 <p>The MCU-side logic is located in Service/Log/Common/src/Log_Acore.c.</p>
-<p>Log_Send_To_Acore continuously updates MCU_Log_WRITE_INDEX_REG to record the current offset position of the log in the MCU SRAM. After filling 6K, it resets to position 0 and starts over:</p>
+<p>Log_Send_To_Acore continuously updates MCU_LOG_WRITE_INDEX_REG to record the current offset position of the log in the MCU SRAM. After filling 6K, it resets to position 0 and starts over:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># Pseudo-code describes the main logic</span>
 <span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Log_Send_To_Acore</span><span class="p">(</span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Num</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">        </span><span class="cp"># Initialize data pointer</span>
-<span class="w">        </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Ptr</span><span class="p">;</span>
-<span class="w">        </span><span class="cp"># Determine the remaining bytes to write</span>
-<span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">Remaining</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Num</span><span class="p">;</span>
-<span class="w">        </span><span class="cp"># Initialize writable data size</span>
-<span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
+<span class="w">        </span><span class="p">...</span>
+
 <span class="w">        </span><span class="cp"># Determine the starting write position</span>
 <span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">Pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">))</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">MCU_LOG_SIZE</span><span class="p">;</span>
 
@@ -686,6 +720,9 @@
 <span class="w">                </span><span class="cp"># Update write index register data</span>
 <span class="w">                </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">...</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_OK</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -703,7 +740,7 @@ Name</strong></p></td>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td><p>Std_ReturnType
 Log_Send_To_Acore(
-uint8* Data, uint32 Num
+uint8 *Data, uint32 Num
 )</p></td>
 <td></td>
 </tr>
@@ -783,7 +820,7 @@ via</strong></p></td>
 </section>
 <section id="acore-side-log-reading">
 <h3 id="acore-side-log-reading"><span class="section-number">3.27.1.3.3. </span>Acore Side Log Reading<a class="headerlink" href="#acore-side-log-reading" title="Link to this heading">¶</a></h3>
-<p>The logic on the Acore side is located in the Acore Linux kernel under hardware/basesys-common/remoteproc/hobot_mcu_remoteproc.c and is represented on the board side through the sysfs node /sys/class/remoteproc/remoteproc0/log.</p>
+<p>The Acore side logic is located in the hardware/basesys-common/remoteproc/hobot_mcu_remoteproc.c file of the Acore driver code. On the board side, it is reflected through the sysfs node /sys/class/remoteproc/remoteproc0/log.</p>
 <p>Acore refreshes the MCU-side logs to the sysfs node by calling the hobot_log_show function:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># Pseudo-code describes the main logic</span>
 <span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">hobot_log_show</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">device_attribute</span><span class="w"> </span><span class="o">*</span><span class="n">attr</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">)</span>
@@ -890,6 +927,221 @@ via</strong></p></td>
 </div>
 </section>
 </section>
+<section id="log-store-to-flash">
+<h2 id="log-store-to-flash"><span class="section-number">3.27.1.4. </span>Log store to FLASH<a class="headerlink" href="#log-store-to-flash" title="Link to this heading">¶</a></h2>
+<div class="admonition attention" id="log-storage">
+<p class="admonition-title">Attention</p>
+<p>This feature serves as a sample for users’ reference only.
+Users can modify the reference code according to their own needs to achieve deeply customized functionalities.</p>
+</div>
+<p>Function code path:</p>
+<ul class="simple">
+<li><p>Service/LogStorage</p></li>
+</ul>
+<p>Users can activate functions through a macro defined in:</p>
+<ul class="simple">
+<li><p>Service/Log/Config/inc/Log_Cfg.h</p></li>
+</ul>
+<p>macro (off by default):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define LOG_SEND_TO_FLASH  (STD_OFF)</span>
+</pre></div>
+</div>
+<section id="layout-of-logs-within-the-flash-partition">
+<h3 id="layout-of-logs-within-the-flash-partition"><span class="section-number">3.27.1.4.1. </span>Layout of logs within the FLASH partition<a class="headerlink" href="#layout-of-logs-within-the-flash-partition" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/Log_FlashPartitionScheme.png" class="align-center" src="../../../_images/Log_FlashPartitionScheme.png"/>
+</section>
+<section id="configuration-description">
+<h3 id="configuration-description"><span class="section-number">3.27.1.4.2. </span>Configuration description<a class="headerlink" href="#configuration-description" title="Link to this heading">¶</a></h3>
+<p>Main configuration macros:</p>
+<p>1. The starting address of the FLASH where logs are stored
+(bound to the MCU_LOG_FLASH_ID macro).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_FLASH_START_ADDR        (0x00FA0000U)</span>
+</pre></div>
+</div>
+<p>2. The size of the FLASH partition space for storing logs
+(FLASH erasing requires 32K alignment, reading and writing require 8-byte alignment, and Horizon defaults to 64K space).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_FLASH_SIZE              (2U * 32U * 1024U)</span>
+</pre></div>
+</div>
+<p>3. The number of logs that can be stored in a FLASH partition
+(By default, Horizon retrieves the most recent 6KB of logs from the SRAM buffer in a single operation; a 64KB space is suitable for 10 such retrievals).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_FLASH_SEG_NUM           (10U)</span>
+</pre></div>
+</div>
+<p>4. The partition ID parameter required by the FLASH driver interface
+(Users can freely configure partitions on the Flash to store logs; by default, Horizon stores them in the test partition).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_FLASH_ID                (MemAccConf_MemAccAddressAreaConfiguration_MemAccTest)</span>
+</pre></div>
+</div>
+</section>
+<section id="user-instructions">
+<h3 id="user-instructions"><span class="section-number">3.27.1.4.3. </span>User instructions<a class="headerlink" href="#user-instructions" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Erase the partition to store log data.</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># Pseudocode demonstrates the main logic.</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Log_Clear_On_Flash</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="cp"># Get partition head information.</span>
+<span class="w">        </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Log_GetFlashPartitionHeader</span><span class="p">(</span><span class="o">&amp;</span><span class="n">PartHeader</span><span class="p">);</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="cp"># Check partition head information.</span>
+<span class="w">        </span><span class="n">LogFlashState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Log_CheckFlashPartitionHeader</span><span class="p">(</span><span class="n">PartHeader</span><span class="p">);</span>
+
+<span class="w">        </span><span class="cp"># Users can adjust the post-processing actions for the inspection results on their own.</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">LogFlashState</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="cp"># Erase repeatedly, do not execute erase.</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="no">LOG_FLASH_PART_ERASED</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">PartHeader</span><span class="p">.</span><span class="n">HeaderUnit</span><span class="p">.</span><span class="n">HistoryErasedNum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="p">;</span>
+<span class="w">                        </span><span class="n">PartHeader</span><span class="p">.</span><span class="n">HeaderUnit</span><span class="p">.</span><span class="n">HistoryTotalSegmentNum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">                </span><span class="cp"># The partition typically contains a certain amount of log data; Horizon automatically fulfills the erasure requirements and updates the historical data.</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="no">LOG_FLASH_NO_FAULT</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">PartHeader</span><span class="p">.</span><span class="n">HeaderUnit</span><span class="p">.</span><span class="n">HistoryErasedNum</span><span class="o">++</span><span class="p">;</span>
+<span class="w">                        </span><span class="k">for</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">PartHeader</span><span class="p">.</span><span class="n">FlagUnit</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">LogSequenceId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                                </span><span class="n">PartHeader</span><span class="p">.</span><span class="n">HeaderUnit</span><span class="p">.</span><span class="n">HistoryTotalSegmentNum</span><span class="o">++</span><span class="p">;</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                        </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Log_EraseFlash</span><span class="p">(</span><span class="n">MCU_LOG_FLASH_START_ADDR</span><span class="p">,</span><span class="w"> </span><span class="n">MCU_LOG_FLASH_SIZE</span><span class="p">);</span>
+<span class="w">                        </span><span class="p">...</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">                </span><span class="cp"># In other cases (typically data anomalies), perform an erasure action to reset historical data.</span>
+<span class="w">                </span><span class="k">default</span><span class="o">:</span>
+<span class="w">                        </span><span class="n">PartHeader</span><span class="p">.</span><span class="n">HeaderUnit</span><span class="p">.</span><span class="n">HistoryErasedNum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="p">;</span>
+<span class="w">                        </span><span class="n">PartHeader</span><span class="p">.</span><span class="n">HeaderUnit</span><span class="p">.</span><span class="n">HistoryTotalSegmentNum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+<span class="w">                        </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Log_EraseFlash</span><span class="p">(</span><span class="n">MCU_LOG_FLASH_START_ADDR</span><span class="p">,</span><span class="w"> </span><span class="n">MCU_LOG_FLASH_SIZE</span><span class="p">);</span>
+<span class="w">                        </span><span class="p">...</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="cp"># After erasure, header unit information is supplemented to the partition header.</span>
+<span class="w">        </span><span class="cp"># When triggering log records in actual scenarios, the partition location is anchored based on the header information.</span>
+<span class="w">        </span><span class="n">Log_WritePartitionHeaderUnit</span><span class="p">(</span><span class="n">PartHeader</span><span class="p">);</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>After parsing the partition header information, write a new log segment at the corresponding position.</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># Pseudocode demonstrates the main logic.</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Log_Save_To_Flash</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="n">LogSize</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="cp"># Get partition head information.</span>
+<span class="w">        </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Log_GetFlashPartitionHeader</span><span class="p">(</span><span class="o">&amp;</span><span class="n">PartHeader</span><span class="p">);</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="cp"># Check partition head information.</span>
+<span class="w">        </span><span class="n">LogFlashState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Log_CheckFlashPartitionHeader</span><span class="p">(</span><span class="n">PartHeader</span><span class="p">);</span>
+
+<span class="w">        </span><span class="cp"># Users can adjust the post-processing actions for the inspection results on their own.</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">LogFlashState</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="cp"># The following three types of data anomalies are reported as errors, and Horizon does not handle them by default.</span>
+<span class="w">                </span><span class="cp"># Users can design their own actions to handle them (such as erasure).</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="no">LOG_FLASH_DIRTY_DATA</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">LogNotice</span><span class="p">(</span><span class="s">"Dirty data in log flash segment</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="no">LOG_FLASH_WRONG_ADDR</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">LogNotice</span><span class="p">(</span><span class="s">"Wrong address value in log flash segment</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="no">LOG_FLASH_WRONG_SIZE</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">LogNotice</span><span class="p">(</span><span class="s">"Wrong leftsize value in log flash segment</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">                </span><span class="cp"># Reported when Log stores has reached the upper limit, and Horizon does not handle it by default.</span>
+<span class="w">                </span><span class="cp"># Users can design their own actions to handle them (such as erasure).</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="no">LOG_FLASH_SPACE_FULL</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">LogNotice</span><span class="p">(</span><span class="s">"Full data in log flash space</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">                </span><span class="cp"># Write Log, FlagUnit in parttion head first, then Log segment.</span>
+<span class="w">                </span><span class="k">default</span><span class="o">:</span>
+<span class="w">                        </span><span class="c1">// write partition flag unit &amp; log</span>
+<span class="w">                        </span><span class="n">Log_WritePartitionHeaderNextFlagUnit</span><span class="p">(</span><span class="n">LastLogHeader</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">Log_WriteNextLogSegment</span><span class="p">(</span><span class="n">LastLogHeader</span><span class="p">,</span><span class="w"> </span><span class="n">LogSize</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">LogNotice</span><span class="p">(</span><span class="s">"Log save done</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>After parsing the partition header information, obtain the logs corresponding to the log segment</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># Pseudocode demonstrates the main logic.</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Log_Get_From_Flash</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="n">Sequence</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">LogSize</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">dstAddr</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="cp"># According to the sequence, obtain the segment header information of the corresponding log in the partition.</span>
+<span class="w">        </span><span class="cp"># Horizon's default sequence ranges from 0 to 9, with a total of 10 log segments.</span>
+<span class="w">        </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Log_GetSpecifiedFlashSegmentHeader</span><span class="p">(</span><span class="n">Sequence</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">templogSeghead</span><span class="p">);</span>
+
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="cp"># The next segment header pointed by the current segment header has returned to the starting address, indicating that the current segment header is invalid.</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">templogSeghead</span><span class="p">.</span><span class="n">NextSegHeaderAddr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="n">MCU_LOG_FLASH_START_ADDR</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">MCU_LOG_FLASH_PART_HEADER_LEN</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="n">LogNotice</span><span class="p">(</span><span class="s">"Null flash segment header!</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="cp"># Read the actual log content after the header offset.</span>
+<span class="w">        </span><span class="n">Log_ReadFlash</span><span class="p">(</span><span class="n">templogSeghead</span><span class="p">.</span><span class="n">CurrentSegHeaderAddr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">MCU_LOG_FLASH_SEG_HEADER_LEN</span><span class="p">,</span><span class="w"> </span><span class="n">dstAddr</span><span class="p">,</span><span class="w"> </span><span class="n">LogSize</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="integrated-instructions-for-log-storage">
+<h3 id="integrated-instructions-for-log-storage"><span class="section-number">3.27.1.4.4. </span>Integrated instructions for log storage<a class="headerlink" href="#integrated-instructions-for-log-storage" title="Link to this heading">¶</a></h3>
+<p>Integration reference code path:</p>
+<ul class="simple">
+<li><p>Target/Target_J6B/Target-hobot/target/HorizonLogStore.h</p></li>
+<li><p>Target/Target_J6B/Target-hobot/target/HorizonLogStore.c</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>The function of log store to FLASH requires the integration of the relevant CustomHandle interface from the Safety module.</p>
+<p>When the kernel fails to start, it will generally be reported to Safety’s corresponding CustomHandle function, then triggering a restart.</p>
+<p>After enabling the log storage function, logs will be stored before the restart.</p>
+</div>
+<ol class="arabic simple">
+<li><p>When the CustomHandle find that the ACORE side fails to start until the kernel runs, it will set the log storage flag:</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">LoadImage_CheckAcoreBootFailed</span><span class="p">())</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="n">Log_TriggerLogStoreBySafety</span><span class="p">(</span><span class="n">MappedModuleId</span><span class="p">,</span><span class="w"> </span><span class="n">MappedEventId</span><span class="p">,</span><span class="w"> </span><span class="n">EventState</span><span class="p">,</span><span class="w"> </span><span class="n">Payload</span><span class="p">,</span><span class="w"> </span><span class="n">PayLoadLen</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>When the MCU detects the log storage flag been set in periodically task, then trigger a restart after log stored.</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">CustomSaveLogAndReset</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">LogToFlashInfo</span><span class="p">.</span><span class="n">NeedLogToFlash</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span><span class="n">TRUE</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"Log save flash start</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Log_Save_To_Flash</span><span class="p">(</span><span class="n">MCU_LOG_FLASH_SEG_SIZE</span><span class="p">);</span>
+<span class="w">                </span><span class="n">LogNotice</span><span class="p">(</span><span class="s">"Log save flash end</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Safety_MainBootSpecialCfTriggerReset</span><span class="p">(</span><span class="n">LogToFlashInfo</span><span class="p">.</span><span class="n">LogToFlash_MappedModuleId</span><span class="p">,</span>
+<span class="w">                                                                                         </span><span class="n">LogToFlashInfo</span><span class="p">.</span><span class="n">LogToFlash_MappedEventId</span><span class="p">,</span>
+<span class="w">                                                                                         </span><span class="n">LogToFlashInfo</span><span class="p">.</span><span class="n">LogToFlash_EventState</span><span class="p">,</span>
+<span class="w">                                                                                         </span><span class="n">LogToFlashInfo</span><span class="p">.</span><span class="n">LogToFlash_Payload</span><span class="p">,</span>
+<span class="w">                                                                                         </span><span class="n">LogToFlashInfo</span><span class="p">.</span><span class="n">LogToFlash_PayLoadLen</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Safety_PutMappedInfoIntoFifo</span><span class="p">(</span><span class="n">LogToFlashInfo</span><span class="p">.</span><span class="n">LogToFlash_MappedModuleId</span><span class="p">,</span>
+<span class="w">                                                                         </span><span class="n">LogToFlashInfo</span><span class="p">.</span><span class="n">LogToFlash_MappedEventId</span><span class="p">,</span>
+<span class="w">                                                                         </span><span class="n">LogToFlashInfo</span><span class="p">.</span><span class="n">LogToFlash_EventState</span><span class="p">);</span>
+<span class="w">                </span><span class="n">LogToFlashInfo</span><span class="p">.</span><span class="n">NeedLogToFlash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span><span class="n">FALSE</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
 </section>
 
 
@@ -916,12 +1168,12 @@ via</strong></p></td>
             </a>
           
           
-            <a href="../../../api/index.html" title="J6X Platform Underlying Software Interface Manual"
+            <a href="../../mcu_sample/index.html" title="4. J6X MCU sample"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> J6X Platform Underlying Software Interface Manual </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4. </span>J6X MCU sample </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -939,7 +1191,7 @@ via</strong></p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

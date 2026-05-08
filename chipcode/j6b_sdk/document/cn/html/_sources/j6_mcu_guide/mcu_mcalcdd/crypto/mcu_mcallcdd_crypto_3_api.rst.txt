@@ -153,7 +153,7 @@ Crypto_QueueJobNodeType
 +---------------+-----------------------+----------------+--------------------------------------------------------------+
 | Element:      | Crypto_JobType*       | Job            | The pointer of Job                                           |
 +---------------+-----------------------+----------------+--------------------------------------------------------------+
-|               | uint32                | NextJob        | Next Job Id                                                  |
+|               | uint32                | NextJob        | Next Job ID                                                  |
 +---------------+-----------------------+----------------+--------------------------------------------------------------+
 | Description   | Structure storing information about QueueJobNode                                                      |
 +---------------+-------------------------------------------------------------------------------------------------------+
@@ -382,7 +382,7 @@ Crypto_KeyElementSet
 +-----------------------+----------------------+-----------------------------+
 | **Sync/Async**        | Synchronous          |                             |
 +-----------------------+----------------------+-----------------------------+
-| **Reentrancy**        | Non Reentran                                       |
+| **Reentrancy**        | Non Reentrant                                      |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(in)**    | cryptoKeyId          | Holds the identifier of     |
 |                       |                      | the key whose key element   |
@@ -392,9 +392,9 @@ Crypto_KeyElementSet
 |                       |                      | the key element which       |
 |                       |                      | shall be set.               |
 +-----------------------+----------------------+-----------------------------+
-|                       | keyPtr               | Holds the identifier of     |
-|                       |                      | the key element which       |
-|                       |                      | shall be set.               |
+|                       | keyPtr               | Holds the pointer to the    |
+|                       |                      | key data which shall be set |
+|                       |                      | as key element.             |
 +-----------------------+----------------------+-----------------------------+
 |                       | keyLength            | Contains the length of      |
 |                       |                      | the key element in bytes.   |
@@ -426,13 +426,7 @@ Crypto_KeyElementSet
 |                       |                      | provided data               |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | Sets the given key element bytes to the key        |
-|                       | identified by cryptoKeyId. Support multiple calls  |
-|                       | with the same cryptoKeyId and keyElementId for     |
-|                       | import sram key. When calling this interface       |
-|                       | multiple times with the same cryptoKeyId and       |
-|                       | keyElementId, the set value from the subsequent    |
-|                       | call will overwrite the value from the previous    |
-|                       | call.                                              |
+|                       | identified by cryptoKeyId.                         |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Crypto.h             |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -1513,7 +1507,7 @@ Crypto_GetKeyIdInImage
 |                       | Please note the keyid is determined by KeyFlags and    |
 |                       | KeyUsage.  After this API, users can directly use the  |
 |                       | first input parameter of this function to access the   |
-|                       | key stored in hsm sram.                                |
+|                       | key stored in HSM sram.                                |
 +-----------------------+--------------------------+-----------------------------+
 | **Available via**     | Crypto.h                 |                             |
 +-----------------------+--------------------------+-----------------------------+
@@ -1541,9 +1535,9 @@ Crypto_GetHsmVersion
 | **Parameters(out)**   | None                     |                             |
 +-----------------------+--------------------------+-----------------------------+
 | **Return value**      | const char *             | the memory which contains   |
-|                       |                          | hsm version                 |
+|                       |                          | HSM version                 |
 +-----------------------+--------------------------+-----------------------------+
-| **Description**       | Get hsm version                                        |
+| **Description**       | Get HSM version                                        |
 +-----------------------+--------------------------+-----------------------------+
 | **Available via**     | Crypto.h                 |                             |
 +-----------------------+--------------------------+-----------------------------+
@@ -2110,7 +2104,3 @@ DET错误
 | Timeout occurred.                          | CRYPTO_E_RE_OPERATION_TIMEOUT  | Runtime     | 0x80         |
 +--------------------------------------------+--------------------------------+-------------+--------------+
 
-
-DEM错误
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-None

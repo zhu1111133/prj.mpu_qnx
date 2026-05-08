@@ -25,14 +25,14 @@ GeneralConfiguration
 .. image:: media/EB_02.png
     :align: center
 
-* Uart Timeout Duration (0 -> 4294967295)：代表UartTimeout的范围
-* Uart System Clk (0 -> 4294967295)：代表传给UART的时钟，用于计算波特率
-* Uart DMA Enable：是否使能DMA计算，关系到DMA的函数是否编译
+* Uart Timeout Duration （0 -> 4294967295）：代表UartTimeout的范围
+* Uart System Clk （0 -> 4294967295）：代表传给UART的时钟（参考：:ref:`参考时钟频率 <Clock Config>`），用于计算波特率
+* Uart DMA Enable：是否使能DMA传输，关系到DMA的函数是否编译
 * Uart Enable User Mode Support：使能用户模式（预留宏）
 * Uart Multicore Support：多核支持
 * Uart Development Error Detection：错误检测支持
 * Disable Uart Runtime Error Detection：关闭实时错误检测
-* Provide Uart Versionlnfo Api：是否提供UART version Api
+* Provide Uart VersionInfo Api：是否提供UART version Api
 * Uart Callback Capability：是否使能回调函数
 * UartCallback：设置回调函数名
 
@@ -63,7 +63,7 @@ UartChannel 页面
 * Uart Channel ID：标识ID
 * Uart Hardware channel：物理通道，对应每一个具体的UART
 * Uart Stop Bit Number：停止位配置
-* Uart World Length：数据位配置
+* Uart Word Length：数据位配置
 * DesireBaudrate：波特率配置
 * UartParity Type：奇偶校验配置
 * Uart Asynchronous Method：中断模式和DMA模式选择
@@ -77,9 +77,9 @@ PublishedInformation 页面
 
 初始化和调度
 ---------------------------------------------------------------------
-使用UART硬件功能依赖PORT模块的初始化 `Port_Init()` ，来完成UART引脚的相关配置。
+使用UART硬件功能依赖PORT模块的初始化 Port_Init() ，来完成UART引脚的相关配置。
 
-UART模块自己的初始化函数为 `Uart_Init()`。
+UART模块自己的初始化函数为 Uart_Init()。
 
 时序图
 ---------------------------------------------------------------------
@@ -154,13 +154,15 @@ UART模块多核的使用有一些限制：
 * 初始化函数只能调用一次，初始化UART所有通道。
 * UART模块同一个Channel只能在一个核上使用，不能在跨核使用。
 * UART模块不同的Channel可以在不同的核上单独使用。
-* 使用UART异步接口，需要将对应通道的UART中断或DMA中断绑核，详细说明参考“UART相关中断绑核说明”。
+* 使用UART异步接口，需要将对应通道的UART中断或DMA中断绑核，详细说明参考：:ref:`UART相关中断绑核说明 <UART相关中断绑核说明>`。
 * UART支持通过EB工具的EcuC和Os模块实现AUTOSAR规范下的多核配置。
+
+.. _UART相关中断绑核说明:
 
 UART相关中断绑核说明
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-UART异步模式分为中断模式和DMA模式两种模式。中断模式的绑核方法参考“UART异步中断模式绑核说明”章节，DMA模式的绑核方法参考“UART异步DMA模式绑核说明”。
+UART异步模式分为中断模式和DMA模式两种模式，说明如下：
 
 UART异步中断模式绑核说明
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -185,14 +187,13 @@ UART异步中断模式绑核说明
     }
 
 .. attention::
-    UART0在地平线参考工程中默认被Service的Shell和Log功能使用，已添加绑核。
-
+    UART0在参考工程中默认被Service的Shell和Log功能使用，已添加绑核。
 
 UART异步DMA模式绑核说明
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-DMA模式下，UART模块的所有通道都固定使用pdmach0，因此只需要将pdmach0_isr绑定至任意Core即可。
+DMA模式下，UART模块的所有通道都固定使用pdmach0，因此只需要将PDMA0_Ch0Isr绑定至任意Core即可。
 
-此外还需要将在pdmach0的中断处理函数中集成DMA的中断处理函数：
+此外还需要将在PDMA0_Ch0Isr的中断处理函数中集成DMA的中断处理函数：
 
 
 .. code:: c
@@ -209,26 +210,26 @@ DMA模式下，UART模块的所有通道都固定使用pdmach0，因此只需要
 .. image:: media/Uart_AsyncDataReceive.png
     :align: center
 
-地平线sample代码参考 `mcu/samples/Uart_Async_Receive` 。
+sample代码参考 ``mcu/samples/Uart_Async_Receive`` 。
 
-1. `Uart_AsyncDataReceive()` 会开启UART的接收中断，Rx端等待数据。
+1. Uart_AsyncDataReceive() 会开启UART的接收中断，Rx端等待数据。
 
 2. Rx端在连续收到一段数据后，若4个bit通信时长没有新数据的话，将触发Timeout中断、执行callback。
 
-3. 为了连续完整地获取数据，用户需要在前一轮数据接收结束后、后一轮数据导入前，再度调用 `Uart_AsyncDataReceive()` 。
+3. 为了连续完整地获取数据，用户需要在前一轮数据接收结束后、后一轮数据导入前，再度调用 Uart_AsyncDataReceive() 。
 
-4. 建议直接在callback函数内调用 `Uart_AsyncDataReceive()` ，用户只需注意：从UART中断触发到callback执行结束的时间，要比数据帧间隔时间小。
+4. 建议直接在callback函数内调用 Uart_AsyncDataReceive() ，用户只需注意：从UART中断触发到callback执行结束的时间，要比数据帧间隔时间小。
 
 .. attention::
 
     由于处在中断上下文中，系统本身也希望callback函数的执行时间尽可能小。
 
-5. `Uart_AsyncDataReceive` 的入参 `BufferSize` ，需要大于数据帧长度，即 `BufferSize > max(n, m)` ，否则会导致数据截断。
+5. Uart_AsyncDataReceive 的入参 BufferSize ，需要大于数据帧长度，否则会导致数据截断。
 
 异步发送注意事项
 ---------------------------------------------------------------------
 
-1. `Uart_AsyncDataTrans()` 会开启UART的空闲中断，Tx端等待数据。
+1. Uart_AsyncDataTrans() 会开启UART的空闲中断，Tx端等待数据。
 
 2. Tx端在没有数据写入时，触发空闲中断、在中断处理函数中依次写入待发送的数据。
 

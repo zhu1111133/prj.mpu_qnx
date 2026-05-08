@@ -406,9 +406,7 @@ static int32_t bpu_core_tasklet_with_hw_id(struct bpu_core *core,
 	/* clear task in run_task_buf */
 	osal_spin_lock_irqsave(core_spin_lock, &flags);
 	if (run_task->info.id == tmp_id) {
-#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
 		osal_complete(&run_task->done_comp);
-#endif
 		osal_list_del(&run_task->list);
 		run_task->info.id = 0;
 		osal_spin_unlock_irqrestore(core_spin_lock, &flags);
@@ -803,6 +801,7 @@ int32_t bpu_core_ioctl_iommu_map(struct bpu_core *core, struct bpu_iommu_map *bc
 	uint64_t *iommu_map_host_addr = &bc_iommu_map->map_addr.host;
 	uint32_t mode = bc_iommu_map->mode;
 #ifdef __linux__
+	uint32_t share_id = bc_iommu_map->share_id;
 	struct bpu_user_map *tmp_map;
 #endif
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -865,7 +864,7 @@ int32_t bpu_core_ioctl_iommu_map(struct bpu_core *core, struct bpu_iommu_map *bc
 			if (((mode & (uint32_t)MAP_SHARED_MASK)) != 0u) {
 				bpu_shared_iova_unmap_phys(core, *iommu_map_device_addr, iommu_size);
 			} else if (((mode & (uint32_t)MAP_SG_MASK)) != 0u) {
-				bpu_core_hp_iommu_unmap_fd(core, &device_dma);
+				bpu_iommu_unmap_ion_fd(dev, &device_dma);
 			} else {
 				ion_iommu_unmap_ion_phys(dev, *((dma_addr_t *)iommu_map_device_addr), iommu_size);
 			}
@@ -886,6 +885,13 @@ int32_t bpu_core_ioctl_iommu_map(struct bpu_core *core, struct bpu_iommu_map *bc
 			if (((mode & (uint32_t)MAP_SG_MASK)) != 0u) {
 				tmp_map->host_dma = host_dma;
 				tmp_map->device_dma = device_dma;
+			}
+			tmp_map->map_data.share_id = share_id;
+			if (tmp_map->map_data.share_id != 0u) {
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
+				tmp_map->handle = NULL;
+					//(void *)ion_import_dma_buf_with_shareid((struct ion_client*)((struct bpu *)core->host)->mem_client, tmp_map->map_data.share_id);
 			}
 			osal_list_add(&tmp_map->list, &user->mem_maps);
 		}
@@ -936,6 +942,7 @@ int32_t bpu_core_ioctl_iommu_map(struct bpu_core *core, struct bpu_iommu_map *bc
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_02
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS] ## violation reason SYSSW_V_5.7_01
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t bpu_core_ioctl_iommu_unmap(struct bpu_core *core, struct bpu_iommu_map *bc_iommu_map, struct bpu_user *user)
 {
 	int32_t ret = 0;
@@ -972,12 +979,18 @@ int32_t bpu_core_ioctl_iommu_unmap(struct bpu_core *core, struct bpu_iommu_map *
 					bpu_core_hp_iommu_unmap_fd(core, &tmp_map->host_dma);
 					bpu_iommu_unmap_ion_fd(dev, &tmp_map->device_dma);
 				}
+				if (!IS_ERR_OR_NULL(tmp_map->handle)) {
+					//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+					ion_free((struct ion_client*)((struct bpu *)core->host)->mem_client, (struct ion_handle *)tmp_map->handle);
+					tmp_map->map_data.share_id = 0u;
+					tmp_map->handle = NULL;
+				}
 				list_del(&tmp_map->list);
 				list_add_tail(&tmp_map->list, &user->free_maps);
 			}
 		}
 	}
-#else 
+#else
 	if (bpu_ion_iommu_attached(core) && (core->use_iommu > 0u) && (core->hw_enabled > 0u)) {
 		bpu_core_hp_iommu_unmap(core, iommu_map_host_addr, iommu_size);
 		bpu_ion_iommu_unmap_ion_phys(core, (dma_addr_t)iommu_map_device_addr, iommu_size);
@@ -1209,6 +1222,7 @@ int32_t bpu_core_ioctl(struct bpu_user *buser, uint32_t cmd, uint64_t arg)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
 	case BPU_IOMMU_MAP:
+		tmp_iommu_map.share_id = 0;
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		if (osal_copy_from_app(&tmp_iommu_map, (void __user *)arg, (size_t)_IOC_SIZE(cmd)) != 0U) {
@@ -1239,6 +1253,7 @@ int32_t bpu_core_ioctl(struct bpu_user *buser, uint32_t cmd, uint64_t arg)
 		tmp_iommu_map.map_addr = tmp_iommu_map_legacy.map_addr;
 		tmp_iommu_map.size = tmp_iommu_map_legacy.size;
 		tmp_iommu_map.mode = 0;
+		tmp_iommu_map.share_id = 0;
 
 		ret = bpu_core_ioctl_iommu_map(core, &tmp_iommu_map, buser);
 
@@ -1743,6 +1758,8 @@ int32_t bpu_core_hw_io_resource_alloc(struct bpu_core *core)
 		}
 	} else {
 		osal_spin_unlock_irqrestore(&core->hw_io_spin_lock, &flags);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+		osal_sema_destroy((osal_sem_t *)tmp_data);
 		osal_kfree(tmp_data);
 		bpu_dev_err(core, "No BPU HW IO for Core to use!\n");
 		return -ENODEV;
@@ -1756,6 +1773,7 @@ int32_t bpu_core_hw_io_resource_alloc(struct bpu_core *core)
 
 	core->inst.log_mem = &core->log_mem;
 	core->inst.trace_mem = &core->trace_mem;
+	core->inst.spu_trace_mem = &core->spu_trace_mem;
 #ifdef __linux__
 	core->inst.spu_log_mem = &core->spu_log_mem;
 #endif
@@ -1797,11 +1815,13 @@ void bpu_core_hw_io_resource_free(struct bpu_core *core)
 	}
 
 	for (i = 0; i < BPU_CORE_PRIO_NUM(core); i++) {
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		task_base = inst->task_base[i];
 		if (task_base != NULL) {
 			//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS] ## violation reason SYSSW_V_10.6_01
 			(void)bpu_memory_free(inst->task_range_size + (uint32_t)MISC_RANGE_SIZE,
 					inst->task_phy_base[i], task_base, inst->task_base_handle[i]);
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			inst->task_base[i] = NULL;
 		}
 	}
@@ -1810,6 +1830,8 @@ void bpu_core_hw_io_resource_free(struct bpu_core *core)
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	res = (void *)inst->reserved[3];
 	if (res != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+		osal_sema_destroy((osal_sem_t *)res);
 		osal_kfree(res);
 		inst->reserved[3] = 0u;
 	}
@@ -2287,26 +2309,28 @@ static int32_t bpu_core_cancel_user_tasks(struct bpu_core *core, struct bpu_user
 		if ((task->info.id != 0u) && (task->user_id == buser->id)) {
 			osal_spin_lock(hw_io_spin_lock);
 			cancel_task = *task;
-			osal_list_del(&task->list);
-			task->info.id = 0;
 			if (core_hw_io != NULL) {
 				core_hw_io_ops = &core_hw_io->ops;
 				if (core_hw_io_ops->cancel_task != NULL) {
 					osal_spin_unlock(hw_io_spin_lock);
 					osal_spin_unlock_irqrestore(core_spin_lock, &flags);
 					core_hw_io_ops->cancel_task(&core->inst, &cancel_task);
-#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
 					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-					if (osal_complete_wait_uninterruptible_timeout(&task->done_comp, 100ULL) == 0) {
+					if (osal_complete_wait_uninterruptible_timeout(&task->done_comp, 200ULL) == 0) {
 						osal_pr_info("core%d wait for task %lld incomplete when release\n", core->index, cancel_task.info.id);
 					}
-#else
-					osal_udelay(500);
-#endif
 					bpu_core_update(core, &cancel_task);
-					bpu_task_clear(task);
 					osal_spin_lock_irqsave(core_spin_lock, &flags);
 					osal_spin_lock(hw_io_spin_lock);
+					if (task->info.id != 0u) {
+						osal_list_del(&task->list);
+						task->info.id = 0;
+						osal_spin_unlock(hw_io_spin_lock);
+						osal_spin_unlock_irqrestore(core_spin_lock, &flags);
+						bpu_task_clear(task);
+						osal_spin_lock_irqsave(core_spin_lock, &flags);
+						osal_spin_lock(hw_io_spin_lock);
+					}
 				}
 			}
 			if (buser->running_task_num > 0) {
@@ -2456,8 +2480,8 @@ static int32_t bpu_core_release(struct inode *ind, struct file *filp)
 	uint32_t mode;
 	int32_t i;
 
-	osal_mutex_lock(&core->m_lock);
 	bpu_core_wait_user_tasks(core, buser);
+	osal_mutex_lock(&core->m_lock);
 
 	for (i = 0; i < (int32_t)BUFCNT_NUM; i++) {
 		if (core->bufcnt_infos[i].user_id == buser->id) {
@@ -2481,11 +2505,17 @@ static int32_t bpu_core_release(struct inode *ind, struct file *filp)
 			bpu_iommu_unmap_ion_fd(core->dev, &tmp_map->device_dma);
 		} else {
 			bpu_core_hp_iommu_unmap(core, tmp_map->map_data.map_addr.host, tmp_map->map_data.size);
-		
+
 			if (((mode & (uint32_t)MAP_SHARED_MASK)) != 0u) {
 				bpu_shared_iova_unmap_phys(core, tmp_map->map_data.map_addr.dev, tmp_map->map_data.size);
 			} else {
 				ion_iommu_unmap_ion_phys(core->dev, (dma_addr_t)tmp_map->map_data.map_addr.dev, tmp_map->map_data.size);
+			}
+			if (!IS_ERR_OR_NULL(tmp_map->handle)) {
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+				ion_free((struct ion_client*)((struct bpu *)core->host)->mem_client, (struct ion_handle *)tmp_map->handle);
+				tmp_map->map_data.share_id = 0u;
+				tmp_map->handle = NULL;
 			}
 		}
 		osal_list_del(&tmp_map->list);
@@ -2532,6 +2562,10 @@ static int32_t bpu_core_suspend(struct device *dev)
 	struct bpu_core *core = (struct bpu_core *)dev_get_drvdata(dev);
 	uint16_t tmp_hw_state;
 	int32_t ret;
+
+	if ((osal_atomic_read(&core->open_counter) == 0) && (core->hw_enabled == 0u)) {
+		return 0;
+	}
 
 	osal_mutex_lock(&core->m_lock);
 	if (core->running_task_num != 0) {
@@ -2584,6 +2618,10 @@ static int32_t bpu_core_resume(struct device *dev)
 				core->index);
 	}
 #endif
+	if ((osal_atomic_read(&core->open_counter) == 0) && (core->hw_enabled == 0u)) {
+		return 0;
+	}
+
 	osal_mutex_lock(&core->m_lock);
 	if (core->hw_enabled == 0u) {
 		osal_mutex_unlock(&core->m_lock);
@@ -3128,6 +3166,7 @@ static void free_run_task_fifos(struct bpu_core *core, int32_t i)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	osal_list_for_each_entry_safe(tmp_task, tmp_task_next, &core->run_task_list[i], list) {
 		osal_list_del((osal_list_head_t *)tmp_task);
 		bpu_task_clear(tmp_task);
@@ -3283,7 +3322,7 @@ static void bpu_core_parse_power_dts(struct platform_device *pdev, struct bpu_co
  *
  * @param[in] pdev: bpu core platform device pointer
  * @param[in] core: bpu core struct pointer
- * 
+ *
  * @retval =0: success
  * @retval <0: failure
  *
@@ -4384,8 +4423,8 @@ static int32_t bpu_core_release(resmgr_context_t *ctp, void *reserved, RESMGR_OC
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	core = (struct bpu_core *)buser->host;
 	osal_pr_debug("bpu_core_release \n");
-	osal_mutex_lock(&core->m_lock);
 	bpu_core_wait_user_tasks(core, buser);
+	osal_mutex_lock(&core->m_lock);
 
 	for (i = 0; i < (int32_t)BUFCNT_NUM; i++) {
 		if (core->bufcnt_infos[i].user_id == buser->id) {
@@ -4415,8 +4454,18 @@ static int32_t bpu_core_release(resmgr_context_t *ctp, void *reserved, RESMGR_OC
 
 static int32_t bpu_core_irq_init(struct bpu_core *core)
 {
+	int32_t ret = 0;
 	pthread_t pth_bpu;
-	if (pthread_create(&pth_bpu, NULL, bpu_core_irq_thread, core) != 0) {
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	pthread_attr_t bpu_core_irq_attr;
+	pthread_attr_init(&bpu_core_irq_attr);
+	(void)pthread_attr_setstacksize(&bpu_core_irq_attr, 32 * 1024);
+	ret = pthread_create(&pth_bpu, &bpu_core_irq_attr, bpu_core_irq_thread, core);
+#else
+	ret = pthread_create(&pth_bpu, NULL, bpu_core_irq_thread, core);
+#endif
+	if (ret != 0) {
 		bpu_pr_err("Create bpu thread error\n");
 		return -1;
 	}
@@ -4660,7 +4709,7 @@ static int32_t bpu_core_probe(struct platform_device *pdev)
 	log_mem = &core->log_mem;
 
 #ifdef ENABLE_QNX_SMMU
-	
+
 	ret = bpu_smmu_client_register(core->dev);
 	if (ret != 0) {
 		bpu_dev_err(core, "BPU Core register smmu client failed\n");

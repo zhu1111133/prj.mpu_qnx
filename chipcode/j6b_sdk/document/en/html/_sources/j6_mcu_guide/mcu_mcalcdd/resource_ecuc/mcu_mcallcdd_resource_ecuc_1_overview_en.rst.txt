@@ -8,26 +8,25 @@ Assumptions and Limitations
 
 Dependencies
 ---------------------------------------------------------------------
-None.
+EB is independently configured and has no other dependencies.
 
 File Structure
 ---------------------------------------------------------------------
-None.
+Config\McalCdd\gen\Resource\inc\Resource_Cfg.h
+The name of the gen directory may be adjusted according to the actual situation.
 
 Description
 ---------------------------------------------------------------------
 
 Resource
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 There are different models of chips in the same series, such as Horizon's J6B.
 
-However, although the peripheral IP of different models of chips is unique, their peripheral resources may be different, such as the number of channels.
 
-Due to the unique IP, the EB tool framework and driver code for each peripheral module are the same set.
+Although the peripheral IPs of different chip models are consistent, their peripheral resource configurations vary, such as the number of channels for some peripherals.
 
-In order to adapt to the differences in the number of resources of different models, a Resource module is created.
-
-All peripheral modules can reference different resource definition files through the definition of targets.
+Under the Resource module, there is a resource description file corresponding to the type of the chip - the properties file. Different models of chip peripherals share the same EB configuration framework and driver code, and the differences in resources are distinguished through the Resource module.
 
 EcuC
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -41,6 +40,6 @@ Currently, its multi-core allocation is mainly used. Scenario example:
 
 Os
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-peripheral module such as: DIO, I2C, UART, WDG, SPI, CAN, ETH and so on.
+For multi-core allocation and usage, peripheral modules such as DIO, I2C, UART, WDG, SPI, CAN, ETH, etc.,
 
-If multi-core used, in addition to configuring the EcuC module, it is also necessary to associate the CoreId with the EcuC configuration item in the Os module.
+in addition to configuring the EcuC module, it is also necessary to associate the CoreId with the EcuC configuration item in the Os module.

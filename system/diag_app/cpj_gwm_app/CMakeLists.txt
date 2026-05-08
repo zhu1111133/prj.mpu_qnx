@@ -59,10 +59,10 @@ file(COPY ${ARXML_FILES} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
 message("${Green}-- pMyPort ReadDataByIdentifier  Generation -- ")
 message("Command: ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen  -o ${CMAKE_BINARY_DIR}/gen ${ColourReset}")
 
-execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen)
+execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen)
 
 add_custom_target(generate_sources ALL
-	COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
+	COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     COMMENT "Generating source files from ARXML"
 )
@@ -77,6 +77,15 @@ add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_soft_reset.cpp
     # Local implementations for SecurityAccess handlers (located in 0x27)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x27/diag_app_secure_access.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x31/diag_app_routine_control.cpp
+    # Local implementations for ReportDTC handlers (located in 0x19)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x19/diag_app_reportsupportdtc.cpp
+    # Local implementations for ClearDTC handlers (located in 0x14)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x14/diag_app_cleardtc.cpp
+    # Local implementations for Communication control handlers (located in 0x28)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x28/diag_app_communicationcontrol.cpp
+    # Local implementations for ControlDTCSetting  handlers (located in 0x85)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x85/diag_app_controldtcsetting.cpp
 )
 
 add_dependencies(${PROJECT_NAME} generate_sources)
@@ -95,6 +104,11 @@ target_include_directories(${PROJECT_NAME}
         ${CMAKE_CURRENT_SOURCE_DIR}
 	${CMAKE_CURRENT_SOURCE_DIR}/0x11
         ${CMAKE_CURRENT_SOURCE_DIR}/0x27
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x19
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x14
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x31
+	${CMAKE_CURRENT_SOURCE_DIR}/0x28
+	${CMAKE_CURRENT_SOURCE_DIR}/0x85
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}
 )

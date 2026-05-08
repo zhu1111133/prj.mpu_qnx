@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -87,6 +88,11 @@ typedef enum serial_types {
 	MAX96717 = 1,
 	MAX96717F = 2,
 	MAX96793 = 3,
+#ifdef RLC_SERDES_SUPPORT   
+	RLC90605 = 4,
+	RLC90311 = 5,
+	RLC91201 = 6,
+#endif
 	SER_TYPE_BUTT     // add new serial type before SER_TYPE_BUTT
 } camera_serial_types_t;
 

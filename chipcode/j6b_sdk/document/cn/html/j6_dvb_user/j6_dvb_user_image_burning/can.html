@@ -47,7 +47,7 @@
   
   
     <title>2.2. CAN</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="2.3. Fastboot(UDP)" href="fastboot_udp.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -161,7 +161,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X开发板系统软件用户手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X开发板用户手册</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">2. </span>镜像烧写工具使用</a></li>
       </ul>
     </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../index.html" class="md-nav__link">J6X开发板用户手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -265,13 +265,6 @@
     
     
       <a href="../j6_dvb_user_camera_usage.html" class="md-nav__link">5. 摄像头使用方法</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../j6_dvb_bench_tools_qnx.html" class="md-nav__link">6. 静态指标工具介绍</a>
       
     
     </li></ul>
@@ -354,6 +347,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -378,11 +385,11 @@
             
   <section id="can">
 <h1 id="j6-dvb-user-j6-dvb-user-image-burning-can--page-root"><span class="section-number">2.2. </span>CAN<a class="headerlink" href="#j6-dvb-user-j6-dvb-user-image-burning-can--page-root" title="Link to this heading">¶</a></h1>
-<p>在单板无法正常启动时，可以通过CAN下载启动到uboot下，再使用fastboot烧录所需镜像。</p>
+<p>在单板无法正常启动时，可以通过CAN下载启动到U-Boot下，再使用fastboot烧录所需镜像。</p>
 <p>烧录准备：</p>
 <ol class="arabic simple">
 <li><p>下载TSMaster软件(建议版本V2025.4.23.1400)并安装 TSMaster 客户端。</p></li>
-<li><p>在安装目录找到 TSMaster SDK 路径，并添加TSMaster Python Api路径到环境变量。</p></li>
+<li><p>在安装目录找到 TSMaster SDK 路径，并添加TSMaster Python API路径到环境变量。</p></li>
 </ol>
 <img alt="../../_images/tsmaster_path.png" class="align-center" src="../../_images/tsmaster_path.png"/>
 <ol class="arabic simple" start="3">
@@ -397,13 +404,53 @@
 <ol class="arabic" start="5">
 <li><p>调整J6B Evm板Strap Pin，Boot Src配置为Serial，Serial Src配置为CAN，使J6B Evm进入CAN下载模式。</p></li>
 <li><p>下载并解压发布包。</p></li>
-<li><p>找到xmodem_tools目录并执行如下命令启动到uboot：</p>
+<li><p>找到xmodem_tools目录并执行如下命令启动到U-Boot：</p>
 <p>NonSecure（命令参数 json文件依据硬件情况修改）</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>candownload_sbl_boot.py<span class="w"> </span>j6b_sbl_xmodem_config.json
 </pre></div>
 </div>
+<p>candownload_sbl_boot.py 命令也可指定MCU镜像，如：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>candownload_sbl_boot.py<span class="w"> </span>j6b_sbl_xmodem_config.json<span class="w"> </span>J6B_MCU_EVM_PLUS_V1.0.bin
+</pre></div>
+</div>
 <p>Secure（命令参数 json文件依据硬件情况修改）</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>candownload_secure_boot.py<span class="w"> </span>j6b_secure_xmodem_config.json
+</pre></div>
+</div>
+<p>candownload_secure_boot.py 命令也可指定MCU镜像，如：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>candownload_secure_boot.py<span class="w"> </span>j6b_secure_xmodem_config.json<span class="w"> </span>MCU_J6B_EVM_PLUS_V1.0.img
+</pre></div>
+</div>
+</li>
+<li><p>进入U-Boot后使用 <code class="docutils literal notranslate"><span class="pre">hobot</span> <span class="pre">fastboot</span> <span class="pre">over</span> <span class="pre">canfd</span></code> 工具进行后续镜像烧写。此工具包括PC端的eth-canfd网关和U-Boot端基于CANFD的虚拟网卡驱动，两者配合实现fastboot UDP报文在CANFD链路上传输，且对上层无感。
+eth-canfd网关软件所在目录为：<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/tools/misc_tools/fastboot_tools/canfd_fastboot_gateway.py</span></code> 。
+注意：由于CAN控制器位于MCU侧，MCU镜像需要开启允许Acore访问CAN控制器的firewall权限，且保证在CAN下载过程中，MCU没有其他业务使用下载CAN。</p>
+<p>具体使用步骤如下：</p>
+<p>首先PC端启动eth-canfd网关软件：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>canfd_fastboot_gateway.py<span class="w"> </span><span class="c1">#本文使用的python版本为3.13.2</span>
+</pre></div>
+</div>
+<p>接着在U-Boot下将真实以太网卡切换到基于CANFD的虚拟以太网卡：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>ipaddr<span class="w"> </span><span class="m">10</span>.106.44.144<span class="w"> </span><span class="c1">#注意：CANFD网关会将报文转发到这个固定ip，因此基于CANFD运行fastboot时请严格遵循如下网络配置</span>
+setenv<span class="w"> </span>gatewayip<span class="w"> </span><span class="m">10</span>.106.44.1
+setenv<span class="w"> </span>netmask<span class="w"> </span><span class="m">255</span>.255.255.0
+setenv<span class="w"> </span>ethact<span class="w"> </span>canfd-eth
+</pre></div>
+</div>
+<p>然后在U-Boot下启动标准的fastboot升级工具：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>udp
+</pre></div>
+</div>
+<p>最后在PC端使用标准的fastboot升级工具。注意：由于fastboot流量要过本地eth-canfd网关，因此PC端的fastboot ip地址务必填写为 <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> ，示范如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ANDROID_SERIAL</span><span class="o">=</span><span class="s2">"udp:127.0.0.1:5554"</span>
+fastboot<span class="w"> </span>-s<span class="w"> </span>udp:127.0.0.1:5554<span class="w"> </span>flash<span class="w"> </span>-S<span class="w"> </span>32M<span class="w"> </span><span class="o">[</span>part<span class="o">]</span><span class="w"> </span><span class="o">[</span>file<span class="o">]</span>
+</pre></div>
+</div>
+<p>其中 <code class="docutils literal notranslate"><span class="pre">part</span></code> 为分区名， <code class="docutils literal notranslate"><span class="pre">file</span></code> 为要烧录的文件。</p>
+<p>用户也可以在PC端安装Git Bash（本文使用的软件版本号是5.2.37）后, 在Git Bash下运行 <code class="docutils literal notranslate"><span class="pre">flash_all.sh</span></code> 脚本进行整刷，示范如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$HR_TOP_DIR</span>/out/debug-qnx-64/target/product/img_packages
+<span class="nb">export</span><span class="w"> </span><span class="nv">ANDROID_SERIAL</span><span class="o">=</span><span class="s2">"udp:127.0.0.1:5554"</span>
+flash_all.sh
 </pre></div>
 </div>
 </li>

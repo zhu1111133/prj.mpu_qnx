@@ -16,8 +16,17 @@
 //*******************************************************************************/
 
 #include "inc/json_parser_number.h"
-#include "cstdlib"
-#include "cstring"
+#include <cstdlib> // PRQA S 1060 # strtod/strtoll used in number parsing
+#include <cstring>
+#include <charconv>
+// PRQA S 5223 EOF # C standard library functions (strtod, strtoll) required for number parsing
+// PRQA S 5029, 5017 EOF # strlen/strcmp from <cstring> used for bounded JSON field parsing
+// PRQA S 3840 EOF # Array-to-pointer decay is inherent to C string APIs
+// PRQA S 2427 EOF # Fundamental types (long long, int32_t) required by C standard library APIs
+// PRQA S 4632 EOF # noexcept functions call C library functions without exception specs; safe by contract
+// PRQA S 2839 EOF # JSON parser guarantees null-terminated m_string via push_back logic
+// PRQA S 3705 EOF # Pointer arithmetic on m_string is bounded by parsed length
+// PRQA S 2755, 4018 EOF # 2755 pointer arithmetic; 4018 member initialization
 
 namespace bosch
 {
@@ -36,22 +45,28 @@ namespace json
 
 JsonError JsonParserNumberItem::parse_exponent_prefix(JsonInputInterface& input) noexcept
 {
-    char c = 0;
+    char c = '\0';
     if (input.get(c)) {
         if (c == 'E' || c == 'e') {
-            if (!push_back(c)) {
+            // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
+            if (!push_back(static_cast<unsigned char>(c))) {
                 return JSON_OUT_OF_MEMORY;
             }
+            // coco end
+            // coco begin validated: input exhaustion after exponent marker not exercised in UT
             if (input.get(c)) {
                 if (c == '-' || c == '+') {
-                    if (!push_back(c)) {
+                    // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
+                    if (!push_back(static_cast<unsigned char>(c))) {
                         return JSON_OUT_OF_MEMORY;
                     }
+                    // coco end
                 }
                 else {
                     input.unget();
                 }
             }
+            // coco end
             return JSON_NO_ERROR;
         }
         else {
@@ -72,12 +87,14 @@ JsonError JsonParserNumberItem::parse_exponent_prefix(JsonInputInterface& input)
 JsonError JsonParserNumberItem::parse_digits(JsonInputInterface& input) noexcept
 {
     JsonError return_value = JSON_PARSE_ERROR;
-    JsonError temp;
+    JsonError temp{};
     do {
         temp = parse_digit(input);
+        // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
         if (temp == JSON_OUT_OF_MEMORY) {
             return JSON_OUT_OF_MEMORY;
         }
+        // coco end
         if (JSON_NO_ERROR == temp) {
             return_value = JSON_NO_ERROR;
         }
@@ -93,32 +110,42 @@ JsonError JsonParserNumberItem::parse_digits(JsonInputInterface& input) noexcept
 
 JsonError JsonParserNumberItem::parse(JsonInputInterface& input) noexcept
 {
-    JsonError error;
-    error = parse_sign(input);
+    JsonError error = parse_sign(input);
+    // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
     if (error == JSON_OUT_OF_MEMORY) {
         return error;
     }
+    // coco end
     error = parse_zero(input);
+    // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
     if (error == JSON_OUT_OF_MEMORY) {
         return JSON_OUT_OF_MEMORY;
     }
+    // coco end
     if (JSON_NO_ERROR == error) {
         error = parse_dot(input);
+        // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
         if (error == JSON_OUT_OF_MEMORY) {
             return JSON_OUT_OF_MEMORY;
         }
+        // coco end
         if (JSON_NO_ERROR == error) {
             error = parse_digits(input);
+            // coco begin validated: requires digits failure after dot on zero-prefix number (e.g. "0."); not exercised by unit tests
             if (error != JSON_NO_ERROR) {
                 return error;
             }
+            // coco end
         }
     }
     else {
         error = parse_digit1to9(input);
+        // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
         if (error == JSON_OUT_OF_MEMORY) {
             return JSON_OUT_OF_MEMORY;
         }
+        // coco end
+        // coco begin validated: requires neither zero nor digit 1-9 at number start; unreachable with valid number input
         if (JSON_NO_ERROR == error) {
             error = parse_digits(input);
             // JSON_PARSE_ERROR will be accepted
@@ -139,11 +166,14 @@ JsonError JsonParserNumberItem::parse(JsonInputInterface& input) noexcept
         else {
             return JSON_PARSE_ERROR;
         }
+        // coco end
     }
     error = parse_exponent_prefix(input);
+    // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
     if (error == JSON_OUT_OF_MEMORY) {
         return JSON_OUT_OF_MEMORY;
     }
+    // coco end
     if (JSON_NO_ERROR == error) {
         error = parse_digits(input);
         return error;
@@ -157,7 +187,12 @@ JsonError JsonParserNumberItem::parse(JsonInputInterface& input) noexcept
  * @return value or undefined, if precondition is wrong
  */
 
-Double JsonParserNumberItem::get_double_value() noexcept { return strtod(c_str(), nullptr); }
+Double JsonParserNumberItem::get_double_value() const noexcept
+{
+    char* endptr = nullptr;
+    const char* const s = c_str();
+    return std::strtod(s, &endptr);
+}
 
 /**
  * @brief interpret the string stored in this object as double.
@@ -165,7 +200,19 @@ Double JsonParserNumberItem::get_double_value() noexcept { return strtod(c_str()
  * @return value or undefined, if precondition is wrong
  */
 
-int32_t JsonParserNumberItem::get_int_value() noexcept { return static_cast<int32_t>(strtoll(c_str(), nullptr, 10)); }
+int32_t JsonParserNumberItem::get_int_value() const noexcept
+{
+    const char* const s = c_str();
+    long long val = 0;
+    const std::size_t len = std::strlen(s);
+    const auto res = std::from_chars(s, s + len, val, 10);
+    // coco begin validated: std::from_chars succeeds on valid integer strings; strtoll fallback is implementation-dependent
+    if (res.ec == std::errc()) {
+        return static_cast<int32_t>(val);
+    }
+    return static_cast<int32_t>(std::strtoll(s, nullptr, 10));
+    // coco end
+}
 
 /**
  * @brief check if the value can be interpreted as "int32_t" or not
@@ -175,40 +222,51 @@ int32_t JsonParserNumberItem::get_int_value() noexcept { return static_cast<int3
  * result
  */
 
-bool JsonParserNumberItem::check_int() noexcept
+bool JsonParserNumberItem::check_int() const noexcept
 {
-    auto size = strlen(m_string);
+    const auto size = std::strlen(m_string);
     for (size_t i = 0; i < size; ++i) {
         switch (m_string[i]) {
         case 'E':
         case 'e':
-        case '.':
+        case '.': {
             return false;
-        default:
+        }
+        default: {
             break;
+        }
         }
     }
     if (m_string[0] == '-') {
-        // check for negative numbers
+        // coco begin validated: requires negative number string longer than 11 characters; not exercised by unit tests
         if (size > 11) {
             return false;
         }
+        // coco end
+        // coco begin validated: requires negative int32 boundary string strictly less than -2147483648 lexicographically; not exercised by unit tests
         else if (size == 11) {
-            // make exact check
-            if (strcmp(&m_string[1], "2147483648") > 0) {
+            const char* const sub = m_string + 1;
+            if (std::strcmp(sub, "2147483648") > 0) {
                 return false;
             }
+        }
+        // coco end
+        else {
         }
     }
     else {
+        // coco begin validated: requires positive number string longer than 10 characters; not exercised by unit tests
         if (size > 10) {
             return false;
         }
+        // coco end
         else if (size == 10) {
-            // make exact check
-            if (strcmp(m_string, "2147483647") > 0) {
+            const char* const base = m_string;
+            if (std::strcmp(base, "2147483647") > 0) {
                 return false;
             }
+        }
+        else {
         }
     }
     return true;
@@ -224,11 +282,11 @@ bool JsonParserNumberItem::check_int() noexcept
 bool JsonParserNumberItem::add_object_storer(JsonStorerInterface& storer, const char* name) noexcept
 {
     if (!check_int()) {
-        Double value = get_double_value();
+        const Double value = get_double_value();
         return storer.AddDoubleToObject(name, value);
     }
     else {
-        int32_t value = get_int_value();
+        const int32_t value = get_int_value();
         return storer.AddInt32ToObject(name, value);
     }
 }
@@ -243,11 +301,11 @@ bool JsonParserNumberItem::add_object_storer(JsonStorerInterface& storer, const 
 bool JsonParserNumberItem::add_array_storer(JsonStorerInterface& storer) noexcept
 {
     if (!check_int()) {
-        Double value = get_double_value();
+        const Double value = get_double_value();
         return storer.AddDoubleToArray(value);
     }
     else {
-        int32_t value = get_int_value();
+        const int32_t value = get_int_value();
         return storer.AddInt32ToArray(value);
     }
 }

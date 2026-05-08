@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 /**
  * @file: sth_cfg.c
  * @
@@ -381,9 +387,9 @@ osal_static int32_t sth_parser_config(cJSON *sth, stitch_cfg_t *setting)
 	setting->base_attr.mode = (uint32_t)vpf_get_json_value(base, "work_mode");
 
 	for (i = 0; i < (uint32_t)MAX_STH_ICH; i++) {
-		snprintf(name, sizeof(name), "src%u_w", i);
+		(void)snprintf(name, sizeof(name), "src%u_w", i);
 		setting->inch_attr[i].width = (uint32_t)vpf_get_json_value(base, name);
-		snprintf(name, sizeof(name), "src%u_h", i);
+		(void)snprintf(name, sizeof(name), "src%u_h", i);
 		setting->inch_attr[i].height = (uint32_t)vpf_get_json_value(base, name);
 		setting->inch_attr[i].strid[0] = setting->inch_attr[i].width;
 		setting->inch_attr[i].strid[1] = setting->inch_attr[i].width;
@@ -491,7 +497,7 @@ static int32_t sth_parser_cfg_file(char *cfg_file, stitch_cfg_t *sth_cfg)
 	(void)stat(cfg_file, &statbuf);
 	if (0 == statbuf.st_size) {
 		vpf_err("cfg_file size is zero.\n");
-		fclose(p_file);
+		(void)fclose(p_file);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err;
 	}
@@ -501,25 +507,33 @@ static int32_t sth_parser_cfg_file(char *cfg_file, stitch_cfg_t *sth_cfg)
 	filebuf = (char *)osal_malloc((size_t)statbuf.st_size);
 	if (NULL == filebuf) {
 		vpf_err("sth cfg file malloc buff fail.");
-		fclose(p_file);
+		(void)fclose(p_file);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err;
 	}
 	memset(filebuf, 0, (size_t)statbuf.st_size);
 	fread_ret = fread(filebuf, (size_t)statbuf.st_size, 1, p_file);
+	if (fread_ret < 1u) {
+		vpf_err("fread json failed."); /*PRQA S 1036,4423,1035*/
+		(void)fclose(p_file);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free((void *)filebuf); /*PRQA S 5118*/
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+		goto err;
+	}
 	vpf_log("filebuf read size : %ld", fread_ret);
 
 	root = cJSON_Parse((const char *)filebuf);
 	if (NULL == root) {
 		vpf_err("Parse stitch_cfg_parser json failed.");
-		fclose(p_file);
+		(void)fclose(p_file);
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(filebuf);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err;
 	}
 	ret = sth_parser_config(root, sth_cfg);
-	fclose(p_file);
+	(void)fclose(p_file);
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(filebuf);
 	cJSON_Delete(root);

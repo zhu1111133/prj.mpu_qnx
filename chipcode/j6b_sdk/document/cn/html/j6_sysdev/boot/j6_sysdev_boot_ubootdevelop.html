@@ -47,7 +47,7 @@
   
   
     <title>5.2. U-Boot开发手册</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="6. OTA" href="../ota/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -338,7 +338,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -415,7 +415,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -512,6 +512,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -585,12 +599,12 @@
 <p>在启动流程图中，U-Boot具有故障恢复、下载软件、加载验证内核的功能。</p>
 <section id="verified-boot">
 <h3 id="verified-boot"><span class="section-number">5.2.2.1. </span>Verified Boot<a class="headerlink" href="#verified-boot" title="Link to this heading">¶</a></h3>
-<p>在J6X BOOT软件系统中，验证启动功能使用Android平台成熟的AVB2.0方案，该方案完善、成熟、高效、支持AB分区，并且具有完整的工具可供使用。</p>
+<p>在J6X BOOT软件系统中，验证启动功能使用Android平台成熟的AVB2.0方案。该方案完善、成熟、高效、支持AB分区，并且具有完整的工具可供使用。</p>
 </section>
 <section id="download">
 <h3 id="download"><span class="section-number">5.2.2.2. </span>Download<a class="headerlink" href="#download" title="Link to this heading">¶</a></h3>
 <p>U-Boot需要支持从以太网刷写固件，目前方案是采用fastboot协议，通过以太网来连接。</p>
-<p><img alt="image2" src="../../_images/fastboot-uboot_qnx.png"/></p>
+<p><img alt="image2" src="../../_images/fastboot-uboot_j6b_qnx.png"/></p>
 </section>
 </section>
 <section id="id2">
@@ -598,61 +612,20 @@
 <section id="id3">
 <h3 id="id3"><span class="section-number">5.2.3.1. </span>U-Boot编译及打包<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <p>开发环境参考 <a class="reference internal" href="../j6_sysdev_development_environment.html"><span class="doc">开发环境准备</span></a>。</p>
-<p>build环境搭建参考 <a class="reference internal" href="../build/index.html"><span class="doc">build与生成镜像</span></a></p>
+<p>build环境搭建参考 <a class="reference internal" href="../build/index.html"><span class="doc">build与生成镜像</span></a>。</p>
 <p>编译及打包命令参考如下：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span># 初始化编译相关环境变量
 user.name@hz-server-1:~/work/J6/soc$ source build_tools/Compiler/qnx800/qnxsdp-env.sh
-QNX_HOST=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/host/linux/x86_64
-QNX_TARGET=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/target/qnx
-MAKEFLAGS=-I/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/target/qnx/usr/include
-
 user.name@hz-server-1:~/work/J6/soc$ make lunch
-make -C /home/user.name/work/J6/soc/build_tools/kbuild_tools/src O=/home/user.name/work/J6/soc/out/host/kbuild_tools config
-make[3]: Nothing to be done for 'config'.
-You're in configuration
-Lunch menu...pick a combo:
 
-J6
-        1 ---&gt; j6x_debug_defconfig
-        2 ---&gt; j6x_release_defconfig
-
-Which would you like?  1
-
-You select CHIP=J6X Config=j6x_debug_defconfig
-#
-# configuration written to .config
-#
-
-user.name@hz-server-1:~/work/J6/soc$ make lunch
-=========================================
-BOARD_CONFIG="j6x_debug_defconfig"
-ARCH="arm64"
-CROSS_COMPILE="/home/user.name/work/J6/soc/out/host/toolchain//arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-"
-HR_TARGET_VENDOR="horizon"
-HR_TARGET_PROJECT="j6x"
-HR_TARGET_MODE="debug"
-HR_TARGET_BIT="64"
-=========================================
-Shortcut commands:
-    build.sh docker: bd, bdall, bdm, bdkmhb, bdkmk
-    kernel menuconfig: bkmc
-    kernel targets: build.sh k_modules bkt &lt;kernel-target&gt;
-        kenrel-target:
-                all           - Build all targets marked with [*]
-                vmlinux       - Build the bare kernel
-                modules       - Build all modules
-                modules_install - Install all modules to INSTALL_MOD_PATH (default: /)
-                dir/            - Build all files in dir and below
-                dir/file.[ois]  - Build specified target only
-
-#编译U-Boot
+# 编译U-Boot
 bdm uboot
 
-#打包完整镜像，打包完成后镜像生成在$HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages目录下
+# 打包完整镜像，打包完成后镜像生成在$HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages目录下
 cd $HR_TOP_DIR
 bd img disk
 
-#打包U-Boot镜像，打包完成后镜像生成在$HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages目录下
+# 打包U-Boot镜像，打包完成后镜像生成在$HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages目录下
 bd img uboot_a
 bd img uboot_b
 </pre></div>
@@ -660,14 +633,14 @@ bd img uboot_b
 </section>
 <section id="id4">
 <h3 id="id4"><span class="section-number">5.2.3.2. </span>网络调试<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
-<p>在J6X系统软件中，U-Boot中主要功能之一烧录镜像依赖于网络，因此网络适配与调试为U-Boot开发过程中主要关注问题。</p>
+<p>在J6X系统软件中，U-Boot中主要功能之一烧录镜像依赖于网络。因此网络适配与调试为U-Boot开发过程中主要关注问题。</p>
 <section id="phy">
 <h4 id="phy"><span class="section-number">5.2.3.2.1. </span>Phy配置<a class="headerlink" href="#phy" title="Link to this heading">¶</a></h4>
-<p>在phy相关适配中，除phy芯片本身驱动外，主要关注dts中gmac节点下phy地址及pin配置，如下图所示：</p>
+<p>在phy相关适配中，除phy芯片本身驱动外，主要关注dts中gmac节点下phy地址及pin配置，以下仅供参考：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>eth0:<span class="w"> </span>eth0<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">;</span>
 <span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
-<span class="w">    </span>/*MAC,<span class="w"> </span>XPCS,<span class="w"> </span>ETH<span class="w"> </span>PHY,<span class="w"> </span>PCIE<span class="w"> </span>PHY,<span class="w"> </span>hsis<span class="w"> </span>reg*/
+<span class="w">    </span>/*MAC,<span class="w"> </span>XPCS,<span class="w"> </span>ETH<span class="w"> </span>PHY,<span class="w"> </span>hsis<span class="w"> </span>reg*/
 <span class="w">    </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x330f0000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;,
 <span class="w">        </span>&lt;0x0<span class="w"> </span>0x33200000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
 <span class="w">    </span>phy-handle<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>phy1&gt;<span class="p">;</span>
@@ -682,7 +655,7 @@ bd img uboot_b
 eth1:<span class="w"> </span>eth1<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">;</span>
 <span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
-<span class="w">    </span>/*MAC,<span class="w"> </span>XPCS,<span class="w"> </span>ETH<span class="w"> </span>PHY,<span class="w"> </span>PCIE<span class="w"> </span>PHY,<span class="w"> </span>hsis<span class="w"> </span>reg*/
+<span class="w">    </span>/*MAC,<span class="w"> </span>XPCS,<span class="w"> </span>ETH<span class="w"> </span>PHY,<span class="w"> </span>hsis<span class="w"> </span>reg*/
 <span class="w">    </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x33100000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;,
 <span class="w">        </span>&lt;0x0<span class="w"> </span>0x33280000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
 <span class="w">    </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii"</span><span class="p">;</span>
@@ -709,17 +682,17 @@ peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span cl
 </section>
 <section id="id5">
 <h4 id="id5"><span class="section-number">5.2.3.2.2. </span>J6X引脚配置<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
-<p>在emmc调试过程中，需要检查emmc的供电电压与J6X sdio接口的供电电压是否相同，检查PAD的配置电压是否匹配，以及在波形不符合预期的情况下，可以配置J6X对应引脚的驱动能力。可以在$HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-pinctrl.dtsi配置。</p>
+<p>在emmc调试过程中，需要检查emmc的供电电压与J6X SDIO接口的供电电压是否相同，检查PAD的配置电压是否匹配，以及在波形不符合预期的情况下，可以配置J6X对应引脚的驱动能力。可以在$HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-pinctrl.dtsi配置。</p>
 <p><img alt="image5" src="../../_images/pin.jpg"/></p>
 <p>其中low-power-enable代表该组引脚配置为1.8V，与其对应的low-power-disable代表该组引脚配置为3.3V。drive-strength代表该组引脚的驱动能力调整为等级8。</p>
 </section>
 <section id="fix-link">
 <h4 id="fix-link"><span class="section-number">5.2.3.2.3. </span>Fix-link配置<a class="headerlink" href="#fix-link" title="Link to this heading">¶</a></h4>
-<p>在J6X不经过phy芯片，直连switch的情况下，即称之为fix-link模式，可以参考设备树$HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts中的eth1节点设置，如下所示：</p>
+<p>在J6X不经过phy芯片，直连switch的情况下，即称之为fix-link模式。可以参考设备树$HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts中的eth1节点设置，以下仅供参考：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>eth1:<span class="w"> </span>eth1<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">;</span>
 <span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
-<span class="w">    </span>/*MAC,<span class="w"> </span>XPCS,<span class="w"> </span>ETH<span class="w"> </span>PHY,<span class="w"> </span>PCIE<span class="w"> </span>PHY,<span class="w"> </span>hsis<span class="w"> </span>reg*/
+<span class="w">    </span>/*MAC,<span class="w"> </span>XPCS,<span class="w"> </span>ETH<span class="w"> </span>PHY,<span class="w"> </span>hsis<span class="w"> </span>reg*/
 <span class="w">    </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x33100000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;,
 <span class="w">        </span>&lt;0x0<span class="w"> </span>0x33280000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
 <span class="w">    </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii"</span><span class="p">;</span>
@@ -741,12 +714,12 @@ peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span cl
 <section id="debug-log">
 <h3 id="debug-log"><span class="section-number">5.2.4.1. </span>debug log<a class="headerlink" href="#debug-log" title="Link to this heading">¶</a></h3>
 <p>boot console可用于输出error和trace log，但默认情况下U-Boot使用的debug()、pr_debug()等宏都不会输出任何内容。</p>
-<p>如果希望只在某个.c文件中开启这些debug输出，我们需要定义DEBUG宏并且改变CONFIG_LOGLEVEL宏，在#include之前添加下面三条宏定义，或者修改这个.c文件的Makefile，如下图所示：</p>
-<p><img alt="image7" src="../../_images/image84.png"/></p>
-<p><img alt="image8" src="../../_images/image94.png"/></p>
+<p>如果希望只在某个.c文件中开启这些debug输出，需要定义DEBUG宏并且改变CONFIG_LOGLEVEL宏。在#include之前添加下面三条宏定义，或者修改这个.c文件的Makefile，如下图所示：</p>
+<p><img alt="image7" src="../../_images/image81.png"/></p>
+<p><img alt="image8" src="../../_images/image91.png"/></p>
 <p>如果希望将U-Boot的所有源代码都开启debug输出，那么首先要往$HR_TOP_DIR/uboot/configs/*defconfig添加一个CONFIG_LOGLEVEL=8选项，然后在top Makefile中添加KBUILD_CFLAGS += -DDEBUG=1 选项，如下图所示：</p>
-<p><img alt="image9" src="../../_images/image104.png"/></p>
-<p><img alt="image10" src="../../_images/image117.png"/></p>
+<p><img alt="image9" src="../../_images/image10.png"/></p>
+<p><img alt="image10" src="../../_images/image113.png"/></p>
 </section>
 <section id="id7">
 <h3 id="id7"><span class="section-number">5.2.4.2. </span>常用命令<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
@@ -760,7 +733,7 @@ setenv<span class="w"> </span>ipaddr<span class="w"> </span>xx.xx.xx.xx<span cla
 setenv<span class="w"> </span>serverip<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#设置服务端ip</span>
 setenv<span class="w"> </span>ethaddr/eth1addr<span class="w"> </span>x.x.x.x.x.x<span class="w"> </span><span class="c1">#设置mac地址</span>
 setenv<span class="w"> </span>netmask<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#设置网关</span>
-setenv<span class="w"> </span>ethact<span class="w"> </span>ethernet@59110000/59120000<span class="w"> </span><span class="c1">#设置目标网口</span>
+setenv<span class="w"> </span>ethact<span class="w"> </span>gmac1<span class="w"> </span><span class="c1">#设置目标网口</span>
 <span class="c1">#给kernel cmdline添加参数</span>
 setenv<span class="w"> </span>bootargs<span class="w"> </span><span class="si">${</span><span class="nv">bootargs</span><span class="si">}</span><span class="w"> </span>&lt;items<span class="w"> </span>to<span class="w"> </span>add&gt;
 <span class="c1">#打开Kernel debug输出</span>

@@ -10,7 +10,7 @@ The J6X contains three power domains: AON, MCU, and Main. The AON domain remains
 J6X Power State List
 -------------------------
 
-J6X currently implements four power states: Off, MCU only, Working. Details are as follows:
+J6X currently implements three power states: Off, MCU only, Working. Details are as follows:
 
 +-------------+----------------------------------+-----+-----+------+--------------+
 | Power State | Description                      | AON | MCU | Main | DDR Chip     |
@@ -42,19 +42,19 @@ J6X Power State Transition Table
 J6X Power State Transition Description
 -------------------------------------------
 
-C1(Off->MCU only)
+C1 (Off->MCU only)
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Description: The system powers up from a completely powered-off state to the MCU only state.
 - Process:
 
   1. KL15 or similar triggers the VR5510 power-on sequence. VR5510, according to OTP configuration, powers the AON and MCU domains.
-  2. Romcode boots HSM and SBL.
-  3. SBL boots Autosar. At this point, the SoC enters the MCU only state.
+  2. ROM Code boots HSM and SBL.
+  3. SBL boots AUTOSAR. At this point, the SOC enters the MCU only state.
 
-- API method: None
+- API method: None.
 
-C2(MCU only->Off)
+C2 (MCU only->Off)
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Description: The system transitions from MCU only state to Off state.
@@ -64,9 +64,9 @@ C2(MCU only->Off)
   2. TJA1145 enters low-power mode. After successful configuration, the INH pin transitions to high-impedance state and is pulled low by the board-level pull-down resistor.
   3. VR5510 detects the POWERON1 pin being pulled low and proceeds with power-down according to the OTP-defined sequence.
 
-- API method: SysPower_Shutdown()
+- API method: ``SysPower_Shutdown``.
 
-C4(MCU only->Working)
+C4 (MCU only->Working)
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Description: The system transitions from MCU-only operation to full-domain startup, including cold boot and resume procedures.
@@ -76,25 +76,37 @@ C4(MCU only->Working)
   2. Configure the Acore boot address (SPL address).
   3. After SPL starts, it determines whether to follow the cold-boot or resume path. If cold-boot, it initializes DDR and then boots BL31. If resuming, it restores DDR from self-refresh mode to normal operation and jumps to the previously saved Acore address stored in the AON SRAM region.
 
-- API method: Pmu_PerformMainDoMainOn
+- API method: ``Pmu_PerformMainDoMainOn``.
 
-C9(Working->MCU only)
+C9 (Working->MCU only)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Description: The system transitions from normal operation to MCU-only operation, where the Main domain and external DDR chips are powered off.
 - Process:
 
   1. MCU notifies the Main domain to power down via IPC. (Optional)
-  2. Acore follows the power-off sequence.
+
+  2. Acore follows the power-off sequence, during which it notifies all components to complete their preparation actions through the hb_powman framework.
+
   3. Acore sends a CMD to the MCU side via SCMI to initiate the power-down process.
   4. MCU powers down all PMUs related to Acore.
   5. MCU powers down all PMICs related to Acore.
 
 - API methods:
 
-  1. Shell: reboot osoff
-  2. MCU notifies Main domain to power down: SysPower_MainStateSwitchNotify
-  3. MCU directly powers down Main domain: Pmu_PerformMainDoMainOff()
+  1. Shell: ``reboot osoff``.
+  2. MCU notifies Main domain to power down: ``SysPower_MainStateSwitchNotify``.
+  3. MCU directly powers down Main domain: ``Pmu_PerformMainDoMainOff``.
+
+
+.. important::
+
+  The hb_powman framework implements communication between clients and servers via UNIX sockets, so the corresponding socket file directory permissions must be opened. The default socket file path currently used is as follows:
+
+  Code path: ``hbre/power-ctl/src/hb_powman/os/qnx/connect.c``
+
+  Socket path: ``/var/log/hb_powman.socket``
+
 
 .. For MCU API interfaces, please refer to :doc:`Application Programming Interface <../../j6_mcu_guide/mcu_mcalcdd/power_management/power_management_1_api>`
 

@@ -46,8 +46,8 @@
   
   
   
-    <title>1.8. J6X SOC内外部监控机制</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <title>1.8. J6X SoC内外部监控机制</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,11 +62,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="J6X信息安全指导手册" href="../../j6_security/index.html" />
-    <link rel="prev" title="1.7. J6X FUSA错误集成策略" href="j6_safty_stl_handler_strategy.html" />
+    <link rel="prev" title="1.7. J6X FuSa错误集成策略" href="j6_safty_stl_handler_strategy.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 1.8. J6X SOC内外部监控机制 </span>
+          <span class="md-header-nav__topic"> 1.8. J6X SoC内外部监控机制 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -288,7 +288,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_handler_strategy.html" class="md-nav__link">1.7. J6X FUSA错误集成策略</a>
+      <a href="j6_safty_stl_handler_strategy.html" class="md-nav__link">1.7. J6X FuSa错误集成策略</a>
       
     
     </li>
@@ -296,15 +296,15 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.8. J6X SOC内外部监控机制 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.8. J6X SoC内外部监控机制 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">1.8. J6X SOC内外部监控机制</a>
+      <a href="#" class="md-nav__link md-nav__link--active">1.8. J6X SoC内外部监控机制</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-safety-stl-j6-safty-stl-monitor--page-root" class="md-nav__link">1.8. J6X SOC内外部监控机制</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-safety-stl-j6-safty-stl-monitor--page-root" class="md-nav__link">1.8. J6X SoC内外部监控机制</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.8.1. 监控机制框图</a>
         </li>
@@ -323,16 +323,12 @@
         <li class="md-nav__item"><a href="#error-pin" class="md-nav__link">1.8.3.2. Error PIN监控</a>
         </li>
         <li class="md-nav__item"><a href="#pmic-wwdt" class="md-nav__link">1.8.3.3. 外部PMIC WWDT监控</a>
-        </li>
-        <li class="md-nav__item"><a href="#inline-ecc" class="md-nav__link">1.8.3.4. inline-ecc</a>
         </li></ul>
             </nav>
         </li>
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.8.4. J6X 复位方案</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#soc-reset" class="md-nav__link">1.8.4.1. Soc Reset软件设计</a>
-        </li>
-        <li class="md-nav__item"><a href="#main-reset" class="md-nav__link">1.8.4.2. Main域 Reset软件设计</a>
+        <li class="md-nav__item"><a href="#soc-reset" class="md-nav__link">1.8.4.1. SoC Reset软件设计</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -410,6 +406,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -424,7 +434,7 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-safety-stl-j6-safty-stl-monitor--page-root" class="md-nav__link">1.8. J6X SOC内外部监控机制</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-safety-stl-j6-safty-stl-monitor--page-root" class="md-nav__link">1.8. J6X SoC内外部监控机制</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.8.1. 监控机制框图</a>
         </li>
@@ -443,16 +453,12 @@
         <li class="md-nav__item"><a href="#error-pin" class="md-nav__link">1.8.3.2. Error PIN监控</a>
         </li>
         <li class="md-nav__item"><a href="#pmic-wwdt" class="md-nav__link">1.8.3.3. 外部PMIC WWDT监控</a>
-        </li>
-        <li class="md-nav__item"><a href="#inline-ecc" class="md-nav__link">1.8.3.4. inline-ecc</a>
         </li></ul>
             </nav>
         </li>
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.8.4. J6X 复位方案</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#soc-reset" class="md-nav__link">1.8.4.1. Soc Reset软件设计</a>
-        </li>
-        <li class="md-nav__item"><a href="#main-reset" class="md-nav__link">1.8.4.2. Main域 Reset软件设计</a>
+        <li class="md-nav__item"><a href="#soc-reset" class="md-nav__link">1.8.4.1. SoC Reset软件设计</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -468,18 +474,18 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="j6x-soc">
-<h1 id="j6-safety-stl-j6-safty-stl-monitor--page-root"><span class="section-number">1.8. </span>J6X SOC内外部监控机制<a class="headerlink" href="#j6-safety-stl-j6-safty-stl-monitor--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-safety-stl-j6-safty-stl-monitor--page-root"><span class="section-number">1.8. </span>J6X SoC内外部监控机制<a class="headerlink" href="#j6-safety-stl-j6-safty-stl-monitor--page-root" title="Link to this heading">¶</a></h1>
 <section id="id1">
 <h2 id="id1"><span class="section-number">1.8.1. </span>监控机制框图<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>J6X SoC监控机制需要对J6X内部系统运行状态进行监控，其中包括：</p>
-<p>（1）J6X A-Core内软件运行状态的监控；</p>
+<p>（1）J6X Acore内软件运行状态的监控；</p>
 <p>（2）J6X VDSP内软件运行状态的监控；</p>
 <p>（3）J6X BPU内软件运行状态的监控。</p>
 <p>硬件框图，如下：</p>
 <img alt="" class="align-center" src="../../_images/6-1-Monitor.jpg"/>
-<p>J6X A-Core将心跳信息和诊断信息发送给J6X MCU，若J6X MCU监控到J6X A-Core心跳信息异常，则认为J6X A-Core发生异常。同时，J6X A-Core的软件运行状态会受到WDT监控，若监控J6X A-Core的WDT喂狗异常，则认为J6X A-Core发生异常。</p>
-<p>J6X VDSP将心跳信息发送给J6X A-Core，若J6X A-Core监控到J6X VDSP心跳信息异常，则认为J6X VDSP发生异常。同时，J6X VDSP的软件运行状态会受到WDT监控，若监控J6X VDSP的WDT喂狗异常，则认为J6X VDSP发生异常。</p>
-<p>J6X BPU将心跳信息发送给J6X A-Core，若J6X A-Core监控到J6X BPU心跳信息异常，则认为J6X BPU发生异常。同时，J6X BPU的软件运行状态会受到WDT监控，若监控J6X BPU的WDT喂狗异常，则认为J6X BPU发生异常。</p>
+<p>J6X Acore将心跳信息和诊断信息发送给J6X MCU，若J6X MCU监控到J6X Acore心跳信息异常，则认为J6X Acore发生异常。同时，J6X Acore的软件运行状态会受到WDT监控，若监控J6X Acore的WDT喂狗异常，则认为J6X Acore发生异常。</p>
+<p>J6X VDSP将心跳信息发送给J6X Acore，若J6X Acore监控到J6X VDSP心跳信息异常，则认为J6X VDSP发生异常。同时，J6X VDSP的软件运行状态会受到WDT监控，若监控J6X VDSP的WDT喂狗异常，则认为J6X VDSP发生异常。</p>
+<p>J6X BPU将心跳信息发送给J6X Acore，若J6X Acore监控到J6X BPU心跳信息异常，则认为J6X BPU发生异常。同时，J6X BPU的软件运行状态会受到WDT监控，若监控J6X BPU的WDT喂狗异常，则认为J6X BPU发生异常。</p>
 </section>
 <section id="j6x">
 <h2 id="j6x"><span class="section-number">1.8.2. </span>J6X内部监控<a class="headerlink" href="#j6x" title="Link to this heading">¶</a></h2>
@@ -489,8 +495,8 @@
 </section>
 <section id="id3">
 <h3 id="id3"><span class="section-number">1.8.2.2. </span>心跳监控<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p>（1）A-Core心跳监控</p>
-<p>J6X MCU利用心跳机制实现对A-Core进行监控。若J6X MCU监控到心跳异常，将判断J6X A-Core运行异常，后续将尝试触发J6X A-Core打印Backtrace调用栈等信息以便问题定位，并由J6X MCU来控制重启。A-Core心跳监控的监控频率和超时处理如下：</p>
+<p>（1）Acore心跳监控</p>
+<p>J6X MCU利用心跳机制实现对Acore进行监控。若J6X MCU监控到心跳异常，将判断J6X Acore运行异常，后续将尝试触发J6X Acore打印Backtrace调用栈等信息以便问题定位，并由J6X MCU来控制重启。Acore心跳监控的监控频率和超时处理如下：</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>监控对象</p></th>
@@ -507,14 +513,13 @@
 </tr>
 </tbody>
 </table>
-<p>A-Core心跳监控流程示意如下图：</p>
+<p>Acore心跳监控流程示意如下图：</p>
 <img alt="" class="align-center" src="../../_images/6-2-2-1-AcoreHeartbeat_qnx.jpg"/>
 <p>注意：</p>
-<p>①A-Core心跳触发后，由J6X MCU来控制重启SoC：</p>
-<p>②休眠唤醒场景下，心跳监控功能会在Acore Heartbeat驱动唤醒后恢复监控。</p>
-<p>③驱动态中断心跳监控和Watchdog监控是对J6X A-Core IRQ（中断）超时监控的双重保险，二者是或的关系，若任意一方或两方监控到异常，便认为J6X A-Core发生IRQ异常。</p>
+<p>①Acore心跳异常时，由J6X MCU来控制重启SoC。
+②驱动层中断心跳监控和Watchdog监控是对J6X Acore IRQ（中断）超时监控的双重保险，二者是或的关系，若任意一方或两方监控到异常，便认为J6X Acore发生IRQ异常。</p>
 <p>（2）VDSP心跳监控</p>
-<p>J6X A-Core利用心跳机制实现对VDSP进行监控，若J6X A-Core监控到J6X VDSP心跳异常，则认为J6X VDSP发生异常，并进行故障上报。VDSP心跳监控的监控频率和超时处理如下：</p>
+<p>J6X Acore利用心跳机制实现对VDSP进行监控，若J6X Acore监控到J6X VDSP心跳异常，则认为J6X VDSP发生异常，并进行故障上报。VDSP心跳监控的监控对象和超时处理如下：</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>监控对象</p></th>
@@ -524,11 +529,11 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>VDSP 心跳</p></td>
-<td><p>A-Core重启VDSP</p></td>
-<td><p>默认关闭</p></td>
+<td><p>Acore重启VDSP</p></td>
+<td><p>默认开启</p></td>
 </tr>
 <tr class="row-odd"><td><p>VDSP WWDT</p></td>
-<td><p>A-Core重启VDSP</p></td>
+<td><p>Acore重启VDSP</p></td>
 <td><p>默认开启</p></td>
 </tr>
 </tbody>
@@ -537,7 +542,7 @@
 <img alt="" class="align-center" src="../../_images/vdsp_heartbeat_qnx.png"/>
 <p>开启步骤请参考 <a class="reference internal" href="../../vdsp/j6_media_debug_vdsp_develop_zh_CN.html#vdsp-develop-heartbeat-usage"><span class="std std-ref">VDSP心跳监控使用方法</span></a></p>
 <p>（3）BPU心跳监控</p>
-<p>J6X A-Core 侧BPU驱动利用心跳机制实现对 APM 进行监控。若J6X A-Core侧BPU驱动监控到心跳更新异常，则判断 APM 运行异常。A-Core侧BPU驱动会通过重新加载镜像方式控制重启 APM ，同时会触发FUSA Error并将故障信息上报。BPU心跳监控的监控和超时处理如下：</p>
+<p>J6X Acore 侧BPU驱动利用心跳机制实现对 APM 进行监控。若J6X Acore侧BPU驱动监控到心跳更新异常，则判断 APM 运行异常。Acore侧BPU驱动会通过重新加载镜像方式控制重启 APM ，同时会触发FuSa Error并将故障信息上报。BPU心跳监控的监控和超时处理如下：</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>监控对象</p></th>
@@ -547,11 +552,11 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>BPU APM 心跳</p></td>
-<td><p>A-Core重启 BPU</p></td>
+<td><p>Acore重启 BPU</p></td>
 <td><p>默认开启</p></td>
 </tr>
 <tr class="row-odd"><td><p>RISCV APM WWDT 超时</p></td>
-<td><p>A-Core重启 BPU</p></td>
+<td><p>Acore重启 BPU</p></td>
 <td><p>默认开启</p></td>
 </tr>
 </tbody>
@@ -586,7 +591,7 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>2’b00(默认)</p></td>
+<tr class="row-even"><td><p>2’b00（默认）</p></td>
 <td><p>EOUT0=1
 EOUT1=0</p></td>
 <td><p>EOUT0=0
@@ -609,11 +614,11 @@ EOUT1=1</p></td>
 </tr>
 </tbody>
 </table>
-<p>SOC Error PIN如果满足以下条件，将设置错误引脚：</p>
+<p>SoC Error PIN如果满足以下条件，将设置错误引脚：</p>
 <ol class="arabic simple">
-<li><p>启动时的SOC LBIST或MBIST故障</p></li>
+<li><p>启动时的SoC LBIST或MBIST故障</p></li>
 <li><p>FCHM严重错误并使能错误引脚输出（当前没有FCHM CF错误默认配置使能错误引脚）</p></li>
-<li><p>硬件设计上绕过SOC FCHM的严重故障，芯片默认使能错误引脚输出，具体故障信息参考以下列表：</p></li>
+<li><p>硬件设计上绕过SoC FCHM的严重故障，芯片默认使能错误引脚输出，具体故障信息参考以下列表：</p></li>
 </ol>
 <table>
 <colgroup>
@@ -631,9 +636,64 @@ EOUT1=1</p></td>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
-<td><p>Logic bist/Memory bist</p></td>
+<td><p>Hardware bist</p></td>
 <td><p>默认打开</p></td>
 <td><p>MCU LBIST/MBIST failure/MCU reset signal check fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>MCU CMM(cmm_top_1)</p></td>
+<td><p>默认打开</p></td>
+<td><p>clock frequency beyond up/below limit</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>MCU SYSREG</p></td>
+<td><p>默认打开</p></td>
+<td><p>MCU PERI registers parity fault</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>MCU SYSREG</p></td>
+<td><p>默认打开</p></td>
+<td><p>MCU registers parity fault</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>MCU CMM(CMM1)</p></td>
+<td><p>默认打开</p></td>
+<td><p>clock frequency beyond up limit</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>MCU CMM(CMM0)</p></td>
+<td><p>默认打开</p></td>
+<td><p>clock frequency beyond up limit</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>MCU CMM(CMM1)</p></td>
+<td><p>默认打开</p></td>
+<td><p>apb clock is hang</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>MCU CMM(CMM0)</p></td>
+<td><p>默认打开</p></td>
+<td><p>apb clock is hang</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>MCU PLL</p></td>
+<td><p>默认打开</p></td>
+<td><p>MCU PLL/clk_rf register parity fault</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>MCU Clock</p></td>
+<td><p>默认打开</p></td>
+<td><p>MCU PERI CLK register parity fault</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>MCU Clock</p></td>
+<td><p>默认打开</p></td>
+<td><p>MCU CLK register parity fault</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>MCU ADC</p></td>
+<td><p>默认打开</p></td>
+<td><p>Voltage sampling value beyond/below limit (HW Alarm limit)</p></td>
 </tr>
 </tbody>
 </table>
@@ -643,14 +703,11 @@ EOUT1=1</p></td>
 <p>J6X 外部PMIC 包含一个Watchdog模块，默认配置成窗口模式，由J6X MCU侧驱动通过i2c/spi接口与外部PMIC通信，完成对watchdog的配置与喂狗。当PMIC的Watchdog超时或未在合理窗口喂狗时，PMIC会记录异常计数，当异常计数累计达到预设值时会认为J6X发生异常，并会向J6X 发送异常信号或直接拉hard reset引脚复位J6X芯片。</p>
 <img alt="" class="align-center" src="../../_images/PmicWdg.jpg"/>
 </section>
-<section id="inline-ecc">
-<h3 id="inline-ecc"><span class="section-number">1.8.3.4. </span>inline-ecc<a class="headerlink" href="#inline-ecc" title="Link to this heading">¶</a></h3>
-</section>
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">1.8.4. </span>J6X 复位方案<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <section id="soc-reset">
-<h3 id="soc-reset"><span class="section-number">1.8.4.1. </span>Soc Reset软件设计<a class="headerlink" href="#soc-reset" title="Link to this heading">¶</a></h3>
+<h3 id="soc-reset"><span class="section-number">1.8.4.1. </span>SoC Reset软件设计<a class="headerlink" href="#soc-reset" title="Link to this heading">¶</a></h3>
 <p><strong>（1）正常Soc复位</strong></p>
 <dl class="simple">
 <dt>OS 端通过命令reboot触发整机重启的操作，调用步骤如下所述：</dt><dd><ul class="simple">
@@ -663,24 +720,7 @@ EOUT1=1</p></td>
 </dl>
 <p><strong>（2）异常Soc复位</strong></p>
 <p>Mcu端的诊断系统SafetyLib发现系统出现CF错误，需要重启整机的时候，先保存重启原因，然后调用底层驱动接口Mcu_PerformReset完成整机的重启。</p>
-<p>Soc Reset示意如下图：</p>
-<img alt="" class="align-center" src="../../_images/SOC_Reset.png"/>
-</section>
-<section id="main-reset">
-<h3 id="main-reset"><span class="section-number">1.8.4.2. </span>Main域 Reset软件设计<a class="headerlink" href="#main-reset" title="Link to this heading">¶</a></h3>
-<p><strong>（1）正常Main域 Reset</strong></p>
-<dl class="simple">
-<dt>OS 端通过命令reboot main触发Main域重启的操作，调用步骤如下所述：</dt><dd><ul class="simple">
-<li><p>reboot main命令通过systemd进程调用驱动的reboot系统调用；</p></li>
-<li><p>reboot系统调用，先写入rebootmode标记，通过smc给ATF固件发送重启命令；</p></li>
-<li><p>ATF固件接到重启命令后，读取rebootmode标记，然后通过scmi发送Main域重启命令给Mcu端的scmi server；</p></li>
-<li><p>Mcu端的scmi server接收到scmi命令后，然后调用底层驱动接口Pmu_PerformMainDomainReset，完成Main域的重启；</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>（2）异常Main域 Reset</strong></p>
-<p>Mcu端的诊断系统SafetyLib发现系统出现CF错误，需要重启Main域的时候，然后调用底层驱动接口Pmu_PerformMainDomainReset完成Main域的重启。</p>
-<img alt="" class="align-center" src="../../_images/Main_Reboot.png"/>
+<p>详细处理流程请参考 <a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/power_management/index.html"><span class="doc">电源管理用户手册</span></a></p>
 </section>
 </section>
 </section>
@@ -695,7 +735,7 @@ EOUT1=1</p></td>
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_safty_stl_handler_strategy.html" title="1.7. J6X FUSA错误集成策略"
+            <a href="j6_safty_stl_handler_strategy.html" title="1.7. J6X FuSa错误集成策略"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -704,7 +744,7 @@ EOUT1=1</p></td>
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.7. </span>J6X FUSA错误集成策略 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.7. </span>J6X FuSa错误集成策略 </span>
               </div>
             </a>
           

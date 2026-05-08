@@ -9,6 +9,7 @@ initialize_parameters()
     TARGET_ARCHITECTURE="aarch64"
     BUILD_MODULES_ONLY=false
     DV_VARIANT=false
+    SERIES=false
     SW_VERSION="develop"
     BUILD_HR_OTAPKG=false
     OTA_COMPRESS_TYPE="zip"
@@ -30,6 +31,7 @@ print_early_parameters()
     echo "TARGET                = $TARGET_ARCHITECTURE"
     echo "BUILD_MODULES_ONLY    = $BUILD_MODULES_ONLY"
     echo "DV_VARIANT            = $DV_VARIANT"
+    echo "SERIES                = $SERIES"
     echo "SW_VERSION            = $SW_VERSION"
     echo "BUILD_HR_OTAPKG       = $BUILD_HR_OTAPKG"
     echo "OTA_COMPRESS_TYPE     = $OTA_COMPRESS_TYPE"
@@ -38,18 +40,21 @@ print_early_parameters()
 
 check_customers_valid()
 {
-    pushd $ROOT_CUSTOMERS_PATH > /dev/null
-    if [ $? -ne 0 ]
-    then
+    pushd "$ROOT_CUSTOMERS_PATH" > /dev/null
+    if [ $? -ne 0 ]; then
+        echo "Error: ROOT_CUSTOMERS_PATH ($ROOT_CUSTOMERS_PATH) does not exist or is not accessible." >&2
         return 1
     fi
-    for item in `ls -d */`; do
+
+    for item in $(ls -d */ 2>/dev/null); do
         customer=${item%/*}
         if [ "$customer" = "$CUSTOMER" ]; then
             popd > /dev/null
             return 0
         fi
     done
+
+    echo "Error: CUSTOMER ($CUSTOMER) not found in ROOT_CUSTOMERS_PATH ($ROOT_CUSTOMERS_PATH)." >&2
     popd > /dev/null
     return 1
 }

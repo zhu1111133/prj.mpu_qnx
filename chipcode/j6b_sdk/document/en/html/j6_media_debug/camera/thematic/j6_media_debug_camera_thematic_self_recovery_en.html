@@ -47,7 +47,7 @@
   
   
     <title>1.6.5. Camera Topic: Self-Recovery Function User Manual</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="1.6.6. Camera Topic: Startup with Faults" href="j6_media_debug_camera_thematic_partial_good_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -427,7 +427,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -462,14 +462,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -544,13 +551,13 @@
 <p>Given these limitations and requirements, the self-recovery function is currently supported by default in the new standard sensor library (lib&lt;sensor&gt;std.so) but not in the original sensor library (lib&lt;sensor&gt;.so). Please take note of this when using the function.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>While the self-recovery function discussed in this document can cover some scenarios involving hot-plug recovery, it is important to note that hot-plugging is inherently unsafe. Considering hardware reliability, it is <strong>strongly advised not to perform hot-plugging while the system is powered</strong>to avoid hardware damage.</p>
+<p>While the self-recovery function discussed in this document can cover some scenarios involving hot-plug recovery, it is important to note that hot-plugging is inherently unsafe. Considering hardware reliability, it is <strong>strongly advised not to perform hot-plugging while the system is powered</strong> to avoid hardware damage.</p>
 </div>
 </section>
 <section id="hardware-requirements">
 <h2 id="hardware-requirements"><span class="section-number">1.6.5.2. </span>Hardware Requirements<a class="headerlink" href="#hardware-requirements" title="Link to this heading">¶</a></h2>
 <p>The camera self-recovery function mainly targets usage scenarios involving SerDes. The typical hardware connection is as follows:</p>
-<p><a class="reference internal" href="../../../_images/image84.jpeg"><img alt="image84" src="../../../_images/image84.jpeg" style="width: 5.75in; height: 2.29167in;"/></a></p>
+<p><img alt="image84" src="../../../_images/image84.jpeg"/></p>
 <p>For the link lock function of Maxim’s DES, the description is as follows:</p>
 <ul class="simple">
 <li><p>Link lock indicates that all channels of cable have been plugged in and are functioning normally after power-up.</p></li>
@@ -567,7 +574,7 @@
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>If there is no lock pin connection between the DES and the J6, lock status monitoring can also be implemented by polling the status register via I2C, but the DES diagnosis need to be configured accordingly to achieve this.</p>
+<p>If there is no lock pin connection between the DES and the J6, lock status monitoring can also be implemented by polling the status register via I2C, but the DES diagnosises need to be configured accordingly to achieve this.</p>
 </div>
 </section>
 <section id="software-solution">
@@ -575,7 +582,7 @@
 <section id="software-architecture">
 <h3 id="software-architecture"><span class="section-number">1.6.5.3.1. </span>Software Architecture<a class="headerlink" href="#software-architecture" title="Link to this heading">¶</a></h3>
 <p>The self-recovery function is implemented based on the diagnosis function, and its software architecture is as follows:</p>
-<p><a class="reference internal" href="../../../_images/image85.jpeg"><img alt="image85" src="../../../_images/image85.jpeg" style="width: 5.75in; height: 4.04167in;"/></a></p>
+<p><img alt="image85" src="../../../_images/image85.jpeg"/></p>
 <p>It mainly consists of the following parts:</p>
 <ul>
 <li><p>Lock status monitoring:</p>
@@ -691,7 +698,7 @@
 <section id="call-process">
 <span id="call-h"></span><h3 id="call-process"><span class="section-number">1.6.5.4.2. </span>Call Process<a class="headerlink" href="#call-process" title="Link to this heading">¶</a></h3>
 <p>The following shows the general process for calling VIO-related interfaces, including where the self-recovery function fits in:</p>
-<p><a class="reference internal" href="../../../_images/image86.jpeg"><img alt="image86" src="../../../_images/image86.jpeg" style="width: 5.75in; height: 7.86458in;"/></a></p>
+<p><img alt="image86" src="../../../_images/image86.jpeg"/></p>
 <p>To enable the self-recovery function, the application must add some handling mechanisms to the original VIO process:</p>
 <p>After a stream capture fails: The application needs to call <cite>hb_cam_get_status()</cite> to retrieve the current status and handle it accordingly:</p>
 <ul>
@@ -719,9 +726,9 @@
 <p><strong>To use the self-recovery function, it must be explicitly enabled in the camera configuration</strong>. The following describes related configurations:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
         <span class="s2">"global"</span><span class="p">:{</span>
-                <span class="s2">"recov_enable"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span>     <span class="o">--</span> <span class="n">Enable</span> <span class="n">the</span> <span class="bp">self</span><span class="o">-</span><span class="n">recovery</span> <span class="n">function</span><span class="p">:</span> <span class="n">Recovery</span> <span class="n">threads</span> <span class="n">are</span> <span class="n">created</span> <span class="n">during</span> <span class="n">initialization</span><span class="o">.</span>
-                <span class="s2">"recov_timeout"</span><span class="p">:</span><span class="mi">3000</span><span class="p">,</span> <span class="o">--</span> <span class="n">Timeout</span> <span class="k">for</span> <span class="n">device</span> <span class="n">disconnection</span><span class="o">/</span><span class="n">reconnection</span> <span class="n">recovery</span> <span class="ow">in</span> <span class="n">ms</span><span class="o">.</span> <span class="n">If</span> <span class="ow">not</span> <span class="n">recovered</span> <span class="n">within</span> <span class="n">this</span> <span class="n">time</span><span class="p">,</span> <span class="n">recovery</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">attempted</span><span class="o">.</span> <span class="n">Default</span> <span class="ow">is</span> <span class="mi">3000</span> <span class="n">ms</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">configured</span><span class="o">.</span>
-                <span class="s2">"recov_retry"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span>      <span class="o">--</span> <span class="n">Number</span> <span class="n">of</span> <span class="n">retry</span> <span class="n">attempts</span> <span class="k">for</span> <span class="n">recovery</span><span class="o">.</span> <span class="n">If</span> <span class="n">recovery</span> <span class="n">fails</span><span class="p">,</span> <span class="n">retries</span> <span class="n">are</span> <span class="n">attempted</span><span class="o">.</span> <span class="n">Default</span> <span class="ow">is</span> <span class="mi">3</span> <span class="n">retries</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">configured</span><span class="o">.</span>
+                <span class="s2">"recov_enable"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span>     <span class="o">//</span> <span class="n">Enable</span> <span class="n">the</span> <span class="bp">self</span><span class="o">-</span><span class="n">recovery</span> <span class="n">function</span><span class="p">:</span> <span class="n">Recovery</span> <span class="n">threads</span> <span class="n">are</span> <span class="n">created</span> <span class="n">during</span> <span class="n">initialization</span><span class="o">.</span>
+                <span class="s2">"recov_timeout"</span><span class="p">:</span><span class="mi">3000</span><span class="p">,</span> <span class="o">//</span> <span class="n">Timeout</span> <span class="k">for</span> <span class="n">device</span> <span class="n">disconnection</span><span class="o">/</span><span class="n">reconnection</span> <span class="n">recovery</span> <span class="ow">in</span> <span class="n">ms</span><span class="o">.</span> <span class="n">If</span> <span class="ow">not</span> <span class="n">recovered</span> <span class="n">within</span> <span class="n">this</span> <span class="n">time</span><span class="p">,</span> <span class="n">recovery</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">attempted</span><span class="o">.</span> <span class="n">Default</span> <span class="ow">is</span> <span class="mi">3000</span> <span class="n">ms</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">configured</span><span class="o">.</span>
+                <span class="s2">"recov_retry"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span>      <span class="o">//</span> <span class="n">Number</span> <span class="n">of</span> <span class="n">retry</span> <span class="n">attempts</span> <span class="k">for</span> <span class="n">recovery</span><span class="o">.</span> <span class="n">If</span> <span class="n">recovery</span> <span class="n">fails</span><span class="p">,</span> <span class="n">retries</span> <span class="n">are</span> <span class="n">attempted</span><span class="o">.</span> <span class="n">Default</span> <span class="ow">is</span> <span class="mi">3</span> <span class="n">retries</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">configured</span><span class="o">.</span>
                 <span class="o">...</span>
         <span class="p">}</span>
 <span class="p">}</span>
@@ -756,14 +763,14 @@
                                 <span class="n">vio_gtest_dbg</span><span class="p">(</span><span class="s2">" s.link_status = </span><span class="si">%u</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">link_status</span><span class="p">);</span>
                                 <span class="n">vio_gtest_dbg</span><span class="p">(</span><span class="s2">" s.recoving = </span><span class="si">%u</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">recoving</span><span class="p">);</span>
                                 <span class="k">if</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">recoving</span> <span class="o">!=</span> <span class="mi">0</span><span class="n">U</span><span class="p">)</span> <span class="p">{</span>
-                                        <span class="n">vio_gtest_warn</span><span class="p">(</span><span class="s2">"pipe(</span><span class="si">%u</span><span class="s2">)Test(</span><span class="si">%s</span><span class="s2">)pym_data_worker faild, recoving...</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                                        <span class="n">vio_gtest_warn</span><span class="p">(</span><span class="s2">"pipe(</span><span class="si">%u</span><span class="s2">)Test(</span><span class="si">%s</span><span class="s2">)pym_data_worker failed, recovering...</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
                                                         <span class="n">info</span><span class="o">-&gt;</span><span class="n">pipe_id</span><span class="p">,</span> <span class="n">buf_name</span><span class="p">[</span><span class="n">info</span><span class="o">-&gt;</span><span class="n">data_type</span><span class="p">]);</span>
                                         <span class="n">usleep</span><span class="p">(</span><span class="n">TEST_SLEEP_TIME</span><span class="p">);</span>
                                         <span class="k">continue</span><span class="p">;</span>
                                 <span class="p">}</span>
                         <span class="p">}</span>
                         <span class="n">context</span><span class="o">-&gt;</span><span class="n">error</span><span class="p">[</span><span class="n">info</span><span class="o">-&gt;</span><span class="n">data_type</span><span class="p">]</span><span class="o">++</span><span class="p">;</span>
-                        <span class="n">vio_gtest_err</span><span class="p">(</span><span class="s2">"pipe(</span><span class="si">%u</span><span class="s2">)Test(</span><span class="si">%s</span><span class="s2">)pym_data_worker faild, total </span><span class="si">%u</span><span class="s2"> </span><span class="se">\\</span><span class="s2">n"</span><span class="p">,</span>
+                        <span class="n">vio_gtest_err</span><span class="p">(</span><span class="s2">"pipe(</span><span class="si">%u</span><span class="s2">)Test(</span><span class="si">%s</span><span class="s2">)pym_data_worker failed, total </span><span class="si">%u</span><span class="s2"> </span><span class="se">\\</span><span class="s2">n"</span><span class="p">,</span>
                                         <span class="n">info</span><span class="o">-&gt;</span><span class="n">pipe_id</span><span class="p">,</span> <span class="n">buf_name</span><span class="p">[</span><span class="n">info</span><span class="o">-&gt;</span><span class="n">data_type</span><span class="p">],</span> <span class="n">context</span><span class="o">-&gt;</span><span class="n">error</span><span class="p">[</span><span class="n">info</span><span class="o">-&gt;</span><span class="n">data_type</span><span class="p">]);</span>
                 <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">recoving</span> <span class="o">!=</span> <span class="mi">0</span><span class="n">U</span><span class="p">)</span> <span class="p">{</span>
                         <span class="n">vio_gtest_info</span><span class="p">(</span><span class="s2">"pipe(</span><span class="si">%u</span><span class="s2">)Test(</span><span class="si">%s</span><span class="s2">)pym_data_worker recov done</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
@@ -816,8 +823,8 @@ echo 'poc down'; i2cset -y -f $bus 0x28 0x01 0x00; sleep 1; echo 'poc up'; i2cse
 <li><p>“recov_timeout”: 3000,</p></li>
 <li><p>“recov_retry”: 3,</p></li>
 </ul>
-<p>You can check the status and operation of this function through logcat:</p>
-<p>logcat |grep recov</p>
+<p>You can check the status and operation of this function through slog2info:</p>
+<p>slog2info |grep recov</p>
 </div>
 </section>
 <section id="notes">
@@ -899,7 +906,7 @@ echo 'poc down'; i2cset -y -f $bus 0x28 0x01 0x00; sleep 1; echo 'poc up'; i2cse
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

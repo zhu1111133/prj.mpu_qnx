@@ -70,8 +70,10 @@ public:
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
         Promise<RID_FF01_ProgramDepedenceCheckStartAck>,
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
+        Promise<SecurityVerifyStartAck>,
         Promise<RID_DD03_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
+        Promise<RID_0211_CRCCheckAck>,
         Promise<void>>;  /// using ara::core::Variant
 
     /// Explicit parameterized constructor
@@ -103,12 +105,19 @@ public:
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
 
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
+    Future<RID_0211_CRCCheckAck> diagFileMd5Validation(const Vector<UInt8>& payload, const std::string& filePath);
 
     void requestSystemReboot();
     
     void diagVersionInstallationRes(const Message& msg);
     void diagSecuritySignatureVerifyRes(Message& msg);
-
+     /// @brief Callback function to handle the MD5 validation result.
+     /// This function is called when an MD5 validation result message is received. It parses the message,
+     /// compares the actual file MD5 value with the expected value, and sets the validation status accordingly.
+     /// The validation result is returned via a Promise.
+     /// @param[in] msg The input message object containing the MD5 validation result.
+     /// @param [out] none
+    void diagFileMd5ValidationRes(Message& msg);
     void resetTransferDataCounter();
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
@@ -116,7 +125,12 @@ public:
     void diagGetVehicleStatusRes(Message& msg);
     bool readFileData(const std::string& filePath, FileReadContext& ctx, UInt64 readLen, Vector<UInt8>& outData);
     bool judgecounter(UInt8 counter);
+    UInt8  getCRCdContext();
+    void  setCRCdContext(UInt8 crc_file_kd);
+    void set_expectedUploadCounter(UInt8 counter);
     void resetFileReadContext(UInt8 up_file_kd);
+	Future<SecurityVerifyStartAck> diagSecurityVerify();
+    void diagSecurityVerifyRes(Message& msg);
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagProvider"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
@@ -146,6 +160,7 @@ private:
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
+    Vector<UInt8> m_fileMD5ValueDiagReq{};
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};
@@ -153,7 +168,8 @@ private:
     UInt64 m_totalReceivedSize{0};
     UInt8 m_expectedUploadCounter{1};
     UInt32 m_lastInstallProgress{0};
-    std::array<FileReadContext, 3> m_fileCtxs{}; // 0: otaclient.log, 1: pkg_manager.log, 2: vpkg_manager.log
+    UInt8 m_crc_file_kd{4};
+    std::array<FileReadContext, 4> m_fileCtxs{}; // 0: otaclient.log, 1: pkg_manager.log, 2: vpkg_manager.log
 };
 
 }  // namespace otaclient

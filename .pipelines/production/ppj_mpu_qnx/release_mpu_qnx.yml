@@ -53,7 +53,7 @@ stages:
     jobs:
       - job: archive_tag
         displayName: 'Archive Release Version'
-        pool: mdp-mpc4-ubuntu-small
+        pool: $(small_pool)
         container: default_image
         steps:
           - checkout: none
@@ -68,7 +68,7 @@ stages:
               publishLocation: 'Container'
       - job: build_job
         displayName: 'Run build script'
-        pool: mdp-mpc4-ubuntu-large
+        pool: $(default_pool)
         container: default_image
         steps:
           - checkout: self
@@ -83,7 +83,7 @@ stages:
 
           - script: |
               echo "Download license file"
-              curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory)" -O https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses
+              curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory-02)" -O https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/qnx_license_file/licenses
               mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
               touch ~/.flexlmrc
               echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
@@ -107,14 +107,13 @@ stages:
 
           - bash: |
               set -eo pipefail
-              export CONAN_HOME=${HOME}/.conan2
               mkdir -p ${CONAN_HOME}
               mkdir -p $(CCACHE_DIR)
               mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
               echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
               echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
-              echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan2/global.conf
-              CONAN_HOME=${HOME}/.conan2 .devcontainer/setup_conan.sh
+              echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${CONAN_HOME}/global.conf
+              .devcontainer/setup_conan.sh
             displayName: Setup Conan environment
 
           - script: |

@@ -47,7 +47,7 @@
   
   
     <title>2. MCU功能集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="3. J6X MCU MCAL/CDD/SERVICE开发手册" href="mcu_mcalcdd/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -260,7 +260,45 @@
         </li>
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">2.2.2. 功能安全集成指导</a>
         </li>
-        <li class="md-nav__item"><a href="#data-abort" class="md-nav__link">2.2.3. Data Abort异常处理集成指导</a>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">2.2.3. 过温保护集成指导</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">2.2.4. 系统关键功能服务集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#power" class="md-nav__link">2.2.4.1. Power</a>
+        </li>
+        <li class="md-nav__item"><a href="#safety" class="md-nav__link">2.2.4.2. Safety</a>
+        </li>
+        <li class="md-nav__item"><a href="#boot" class="md-nav__link">2.2.4.3. Boot</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota" class="md-nav__link">2.2.4.4. OTA</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">2.2.4.5. 系统中断说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">2.2.4.6. 虚假中断说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#pps" class="md-nav__link">2.2.4.7. PPS中断触发说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#data-abort" class="md-nav__link">2.2.5. Data Abort异常处理集成指导</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-d-cache" class="md-nav__link">2.2.6. MCU d-cache开启使用说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">2.2.6.1. 硬件信息</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">2.2.6.2. 软件信息</a>
+        </li>
+        <li class="md-nav__item"><a href="#d-cache" class="md-nav__link">2.2.6.3. D-cache使用指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">2.2.6.3.1. D-cache使用原则</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">2.2.6.3.2. 注意事项</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">2.2.6.4. 地平线版本对d-cache使用的代码介绍(供参考)</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li></ul>
@@ -319,7 +357,28 @@
     <li class="md-nav__item">
     
     
-      <a href="#data-abort" class="md-nav__link">2.2.3. Data Abort异常处理集成指导</a>
+      <a href="#id7" class="md-nav__link">2.2.3. 过温保护集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id8" class="md-nav__link">2.2.4. 系统关键功能服务集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#data-abort" class="md-nav__link">2.2.5. Data Abort异常处理集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#mcu-d-cache" class="md-nav__link">2.2.6. MCU d-cache开启使用说明</a>
       
     
     </li></ul>
@@ -331,6 +390,13 @@
     
     
       <a href="mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
       
     
     </li></ul>
@@ -385,6 +451,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -417,7 +497,45 @@
         </li>
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">2.2.2. 功能安全集成指导</a>
         </li>
-        <li class="md-nav__item"><a href="#data-abort" class="md-nav__link">2.2.3. Data Abort异常处理集成指导</a>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">2.2.3. 过温保护集成指导</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">2.2.4. 系统关键功能服务集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#power" class="md-nav__link">2.2.4.1. Power</a>
+        </li>
+        <li class="md-nav__item"><a href="#safety" class="md-nav__link">2.2.4.2. Safety</a>
+        </li>
+        <li class="md-nav__item"><a href="#boot" class="md-nav__link">2.2.4.3. Boot</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota" class="md-nav__link">2.2.4.4. OTA</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">2.2.4.5. 系统中断说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">2.2.4.6. 虚假中断说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#pps" class="md-nav__link">2.2.4.7. PPS中断触发说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#data-abort" class="md-nav__link">2.2.5. Data Abort异常处理集成指导</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-d-cache" class="md-nav__link">2.2.6. MCU d-cache开启使用说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">2.2.6.1. 硬件信息</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">2.2.6.2. 软件信息</a>
+        </li>
+        <li class="md-nav__item"><a href="#d-cache" class="md-nav__link">2.2.6.3. D-cache使用指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">2.2.6.3.1. D-cache使用原则</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">2.2.6.3.2. 注意事项</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">2.2.6.4. 地平线版本对d-cache使用的代码介绍(供参考)</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li></ul>
@@ -464,8 +582,178 @@
 <h3 id="id6"><span class="section-number">2.2.2. </span>功能安全集成指导<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <p>请参考 <a class="reference internal" href="../j6_safety/stl/j6_safty_mcu_stl.html"><span class="doc">J6X MCU域STL功能和集成介绍</span></a></p>
 </section>
+<section id="id7">
+<h3 id="id7"><span class="section-number">2.2.3. </span>过温保护集成指导<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<p>集成了SafetyLib请参考：<a class="reference internal" href="mcu_mcalcdd/cdd_pvt/mcu_mcallcdd_pvt_4_integration.html#id5"><span class="std std-ref">软件监控方案</span></a>。</p>
+<p>不集成SafetyLib请参考：<a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_high_temperature_sample.html"><span class="doc">high temperature sample</span></a>。</p>
+</section>
+<section id="id8">
+<h3 id="id8"><span class="section-number">2.2.4. </span>系统关键功能服务集成指导<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>MCU这边有几个系统关键功能，如下图所示：</p>
+<img alt="../_images/j6b_system_service.png" src="../_images/j6b_system_service.png"/>
+<p>上图可以看到各个功能所在任务的相对优先级及同一个任务中的调用顺序，客户集成请保持各功能的相对优先级、所在core及同一个任务中的调用顺序。各个功能的说明及注意事项如下：</p>
+<section id="power">
+<h4 id="power"><span class="section-number">2.2.4.1. </span>Power<a class="headerlink" href="#power" title="Link to this heading">¶</a></h4>
+<p><strong>ScmiProcess</strong>：放在高优先级任务中，建议放在2ms任务中。如果不能满足，最大调度周期不要超过100ms。放在调度周期长的任务中会影响启动时间，一般评估影响可以按照启动过程中的scmi通讯次数x所在任务周期计算。</p>
+<p><strong>Power_Manager_Customer_MainFunction</strong>：完整的电源管理处理，包含pmic功能。建议在10ms高优先级任务中。</p>
+<p><strong>SysPower_State_MainFunction</strong>：power内部电源状态机，不包含pmic操作。建议在10ms高优先级任务中。</p>
+<p><strong>SysPower_Action_MainFunction</strong>：power状态实际处理，比较耗时，放在低优先级任务中。</p>
+<p><strong>集成注意</strong>：这些处理都需要在core0上处理，不能分散在其他核上。</p>
+</section>
+<section id="safety">
+<h4 id="safety"><span class="section-number">2.2.4.2. </span>Safety<a class="headerlink" href="#safety" title="Link to this heading">¶</a></h4>
+<p><strong>SafetyTask_NeedHighPriority</strong>：放在高优先级任务，建议放在10ms任务中。</p>
+<p><strong>SafetyTask_RelativelyLowPriority</strong>：放在低优先级任务，建议能在50ms内调用一次。</p>
+<p><strong>集成注意</strong>：这两个处理需要在core0上，不能在其他的核处理。</p>
+</section>
+<section id="boot">
+<h4 id="boot"><span class="section-number">2.2.4.3. </span>Boot<a class="headerlink" href="#boot" title="Link to this heading">¶</a></h4>
+<p><strong>AcoreBootProc</strong>：放在低优先级任务中。这个里面会有Acore启动需要的相关初始化等。其中就有Housekeeping关键功能的初始化Housekeeping_WriteMagicNum，如果该功能未被正常初始化，Acore对MCU的寄存器访问会导致Acore异常。</p>
+<p><strong>集成注意</strong>：需要放在Core0上处理。AcoreBoot需要使用Flash，需要避免Flash冲突问题。和下文的OTA功能都放到同一个低优任务中处理。</p>
+</section>
+<section id="ota">
+<h4 id="ota"><span class="section-number">2.2.4.4. </span>OTA<a class="headerlink" href="#ota" title="Link to this heading">¶</a></h4>
+<p><strong>OtaFlash_MainFunction</strong>：放在低优先级任务，涉及到OTA相关处理逻辑。</p>
+<p><strong>集成注意</strong>：需要放在Core0上处理。OTA功能需要使用Flash、IPC以及crypto功能。需要避免Flash并发操作的冲突问题，建议将所有使用到Flash相关的功能放到一个低优先级的Task中串行使用。比如前文提到的AcoreBootProc就是和它在同一个低优任务中。</p>
+</section>
+<section id="id9">
+<h4 id="id9"><span class="section-number">2.2.4.5. </span>系统中断说明<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h4>
+<p>这些中断是系统必要的中断：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>中断名称</p></th>
+<th class="head"><p>优先级</p></th>
+<th class="head"><p>绑定核</p></th>
+<th class="head"><p>作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Core0ArchTimer</p></td>
+<td><p>客户决定</p></td>
+<td><p>0</p></td>
+<td><p>Core0上用R52内部timer的1ms周期中断
+客户如果使用其他的外设定时器该中断就不需要</p></td>
+</tr>
+<tr class="row-odd"><td><p>Core1ArchTimer</p></td>
+<td><p>客户决定</p></td>
+<td><p>1</p></td>
+<td><p>Core1上用R52内部timer的1ms周期中断
+客户如果使用其他的外设定时器该中断就不需要</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_CpuIpc1Ch0Isr</p></td>
+<td><p>中等优先级</p></td>
+<td><p>0</p></td>
+<td><p>regmap中断</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_CpuIpc0Ch11Isr</p></td>
+<td><p>同上</p></td>
+<td><p>0</p></td>
+<td><p>CPU&lt;–&gt;MCU通信，OTA功能依赖</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_CpuIpc0Ch12Isr</p></td>
+<td><p>同上</p></td>
+<td><p>0</p></td>
+<td><p>CPU&lt;–&gt;MCU通信，QGA功能依赖</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_CpuIpc0Ch13Isr</p></td>
+<td><p>同上</p></td>
+<td><p>0</p></td>
+<td><p>CPU&lt;–&gt;MCU通信，safety heartbeat &amp; CF处理依赖</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_CpuIpc0Ch14Isr</p></td>
+<td><p>同上</p></td>
+<td><p>0</p></td>
+<td><p>CPU&lt;–&gt;MCU通信，Safety NCF处理依赖</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_HsmIpc1Ch4Isr</p></td>
+<td><p>同上</p></td>
+<td><p>0</p></td>
+<td><p>HSM&lt;–&gt;MCU, Crypto功能</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_HsmIpc1Ch5Isr</p></td>
+<td><p>同上</p></td>
+<td><p>0</p></td>
+<td><p>HSM&lt;–&gt;MCU, HSM fusa功能</p></td>
+</tr>
+<tr class="row-odd"><td><p>Uart0_Isr</p></td>
+<td><p>同上</p></td>
+<td><p>0</p></td>
+<td><p>Core0上的shell依赖，中断也绑定Core0</p></td>
+</tr>
+<tr class="row-even"><td><p>Fchm_MissionIntIsr</p></td>
+<td><p>高</p></td>
+<td><p>0</p></td>
+<td><p>Safety中断</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fchm_NcfIntIsr</p></td>
+<td><p>高</p></td>
+<td><p>0</p></td>
+<td><p>Safety中断</p></td>
+</tr>
+<tr class="row-even"><td><p>Fchm_CfIntIsr</p></td>
+<td><p>高</p></td>
+<td><p>0</p></td>
+<td><p>Safety中断</p></td>
+</tr>
+</tbody>
+</table>
+<ol class="arabic simple">
+<li><p>MCU和Acore/HSM通信依赖IPC，IPC系统服务涉及到的中断可以参考：<a class="reference internal" href="mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_4_integration.html"><span class="doc">集成指导</span></a>。这些中断优先级建议配置成比平常的功能类中断优先级高，这些中断本身可以配置成同样的优先级。</p></li>
+<li><p>Safety功能依赖Fchm_MissionIntIsr、Fchm_NcfIntIsr、Fchm_CfIntIsr中断，它们的优先级建议配置成系统第二高，只低于看门狗类的中断。</p></li>
+</ol>
+</section>
+<section id="id10">
+<h4 id="id10"><span class="section-number">2.2.4.6. </span>虚假中断说明<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
+<p>在ARM GIC中，有个特殊的1023中断，在一些情况下MCU可能收到该中断，可以参考ARM对该中断的说明： <a class="reference external" href="https://developer.arm.com/documentation/ihi0048/a/Introduction/Terminology/Spurious-interrupts">Spurious interrupts</a> 。</p>
+<p>在J6X上，MCU如果收到此中断，常见的排查步骤如下：</p>
+<ol class="arabic simple">
+<li><p>确认是在哪个core上碰到此问题。</p></li>
+<li><p>确认此core上使能了哪些中断；</p></li>
+<li><p>调用Gic_SetIrqEdgeTriggered将该core一半的中断设置成边沿触发，看问题是否复现。如果复现，说明引起的该问题的中断在未修改的一半中断。如果不复现，说明引起该问题的中断在修改的一半中断中。</p></li>
+<li><p>对导致该问题的这一半中断使用二分法，继续根据情况对一半中断调用Gic_SetIrqEdgeTriggered。最终可以确认是哪个中断导致的问题。</p></li>
+</ol>
+<p>在J6X上，MCU收到此中断，常见可能原因及解决办法是：</p>
+<ol class="arabic simple">
+<li><p>GIC在默认不做任何配置都是检测电平信号的。某些中断在GIC是检测电平的情况，实际给出触发信号是脉冲信号，典型的比如PPS中断。这种情形会导致GIC按照电平去检测脉冲信号，从而识别中断信号无法维持足够长时间，产生1023中断。</p></li>
+</ol>
+<p>解决方法是在地平线的SDK中，可以在Target目录下找到main.c，在进入系统之前调用PpsIcu_Irq_Init函数，内部会调用GIC设置触发方式的接口，将PPS的中断在GIC层面设置成检测边沿信号。</p>
+<ol class="arabic simple" start="2">
+<li><p>在一些异常的情况下，比如Acore和MCU的跨域IPC通信，如果Acore发给MCU一个IPC中断，但是在MCU还没响应的时候，Acore直接掉电了。这种情况就会导致MCU产生1023中断。</p></li>
+</ol>
+<p>解决方法是在有跨域中断的核上都响应1023中断，空处理即可。类似如下代码：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">Core1_Spurious_Isr</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="n">LogSync</span><span class="p">(</span><span class="s">"!!!!!!!!!!Warning!!!!!!!!!!!!</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="n">LogSync</span><span class="p">(</span><span class="s">"!!!!!!!!!!Core1 1023 spurious interrupt!!!!!!!!!!!!</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="n">LogSync</span><span class="p">(</span><span class="s">"!!!!!!!!!!!!!!!!!!!!!!</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">Core0_Spurious_Isr</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="n">LogSync</span><span class="p">(</span><span class="s">"!!!!!!!!!!Warning!!!!!!!!!!!!</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="n">LogSync</span><span class="p">(</span><span class="s">"!!!!!!!!!!Core0 1023 spurious interrupt!!!!!!!!!!!!</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="n">LogSync</span><span class="p">(</span><span class="s">"!!!!!!!!!!!!!!!!!!!!!!</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="pps">
+<h4 id="pps"><span class="section-number">2.2.4.7. </span>PPS中断触发说明<a class="headerlink" href="#pps" title="Link to this heading">¶</a></h4>
+<p>PPS中断可以用于时间同步，PPS说明可以参考 <a class="reference internal" href="../j6_sysdev/timesync/j6_pps.html"><span class="doc">PPS说明</span></a>。</p>
+<p>MCU侧使用PPS中断时，需要将触发方式设置为边沿触发，不可以设置成电平触发，否则可能出现中断风暴。</p>
+<p>设置方式可以参考 Target/Target_J6B/Target-hobot/Common/src/main.c：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Gic_SetIrqEdgeTriggered</span><span class="p">(</span><span class="n">MCUSYS_AON_RTCTRIGISR</span><span class="p">);</span><span class="w">  </span><span class="c1">// MCUSYS_AON_RTC_TRIGGER_PPS_INTR</span>
+<span class="n">Gic_SetIrqEdgeTriggered</span><span class="p">(</span><span class="n">MCUSYS_PPS_ICU0ISR</span><span class="p">);</span><span class="w">     </span><span class="c1">// MCUSYS_PPS_SYNC_INTR_0</span>
+<span class="n">Gic_SetIrqEdgeTriggered</span><span class="p">(</span><span class="n">MCUSYS_PPS_ICU1ISR</span><span class="p">);</span><span class="w">     </span><span class="c1">// MCUSYS_PPS_SYNC_INTR_2</span>
+<span class="n">Gic_SetIrqEdgeTriggered</span><span class="p">(</span><span class="n">MCUSYS_ETHEMAC_PPSISR</span><span class="p">);</span><span class="w">  </span><span class="c1">// MCUSYS_MCU_EMAC_GPS_PPS_INTR</span>
+<span class="n">Gic_SetIrqEdgeTriggered</span><span class="p">(</span><span class="n">MCUSYS_ETHGMAC0_PPSISR</span><span class="p">);</span><span class="w"> </span><span class="c1">// MCUSYS_GMAC0_PPS_INTR</span>
+<span class="n">Gic_SetIrqEdgeTriggered</span><span class="p">(</span><span class="n">MCUSYS_ETHGMAC1_PPSISR</span><span class="p">);</span><span class="w"> </span><span class="c1">// MCUSYS_GMAC1_PPS_INTR</span>
+</pre></div>
+</div>
+</section>
+</section>
 <section id="data-abort">
-<h3 id="data-abort"><span class="section-number">2.2.3. </span>Data Abort异常处理集成指导<a class="headerlink" href="#data-abort" title="Link to this heading">¶</a></h3>
+<h3 id="data-abort"><span class="section-number">2.2.5. </span>Data Abort异常处理集成指导<a class="headerlink" href="#data-abort" title="Link to this heading">¶</a></h3>
 <p>在J6X上，如果R52收到Data Abort异常，需要进行一定的判断，看这种Abort是不是因为MCU访问Main域下电区域导致的，如果是这种情况，那么MCU可以恢复继续运行。而如果是MCU域内导致的，则应该进行正常的异常处理流程。</p>
 <p>这里的重点是：</p>
 <ol class="arabic simple">
@@ -672,6 +960,97 @@
 <li><p>在访问Main域出现异常后返回执行，会回到Bdiso接口中执行，Bdiso接口中能识别到这种情况接口会返回错误码。</p></li>
 <li><p>用户可以根据项目的实际需求，改变处理的策略。</p></li>
 </ol>
+</section>
+<section id="mcu-d-cache">
+<h3 id="mcu-d-cache"><span class="section-number">2.2.6. </span>MCU d-cache开启使用说明<a class="headerlink" href="#mcu-d-cache" title="Link to this heading">¶</a></h3>
+<section id="id11">
+<h4 id="id11"><span class="section-number">2.2.6.1. </span>硬件信息<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h4>
+<ol class="arabic simple">
+<li><p>在Cortex-R52+上，CPU访问一段地址空间是否经过cache由SCTLR.C bit以及MPU的region配置共同决定。</p></li>
+<li><p>在Cortex-R52+上，在d-cache使能的情况下，CPU写操作始终都是Write-Through的，数据会同时被更新到cache和存储中；读则会从cache中读取数据。</p></li>
+</ol>
+</section>
+<section id="id12">
+<h4 id="id12"><span class="section-number">2.2.6.2. </span>软件信息<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
+<ol class="arabic simple">
+<li><p>在地平线的版本里，mcu/Target下的startup.s文件中，默认情况下，SCTLR中i-cache和d-cache bit都已经使能。也就是说指令cache始终是开的；数据cache总开关也打开了，各个数据区域最终是否cache由各个数据区域MPU region最终决定。</p></li>
+<li><p>在地平线版本里，mcu/Target下的startup.s文件中，各个core自身的栈、只读数据段的区域都是设置经过d-cache的。除此之外的区域默认都是non-cacheable。</p></li>
+</ol>
+</section>
+<section id="d-cache">
+<h4 id="d-cache"><span class="section-number">2.2.6.3. </span>D-cache使用指导<a class="headerlink" href="#d-cache" title="Link to this heading">¶</a></h4>
+<section id="id13">
+<h5 id="id13"><span class="section-number">2.2.6.3.1. </span>D-cache使用原则<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h5>
+<ol class="arabic simple">
+<li><p>原则上，只有一个核访问的数据区域或者是只读数据区域，可以安全开启d-cache。多核或者跨域等共享的数据区域，因为可能引入数据一致性问题不建议开启d-cache。</p></li>
+<li><p>开启d-cache的区域，如果涉及到多核和跨域共享，则需要软件维护cache一致性。Cortex-R52+上无硬件cache一致性协议。</p></li>
+<li><p>开启d-cache的区域，如果是写，则MCU不需要有额外将cache刷写到SRAM/DDR中的操作，因为写操作是write-through的。如果是读，则需要在读之前invalidate cache，同时需要客户根据自身使用的方式保证数据的一致性和同步性。</p></li>
+</ol>
+</section>
+<section id="id14">
+<h5 id="id14"><span class="section-number">2.2.6.3.2. </span>注意事项<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h5>
+<ol class="arabic simple">
+<li><p>在SRAM够用的情况下，数据尽量全部放在SRAM上。只有SRAM空间不够，数据才考虑放到DDR上。</p></li>
+<li><p>如果SRAM不够用，建议将高频热点数据放到SRAM，低频数据放到DDR中。</p></li>
+<li><p>如果用户决定将数据放在DDR上，并且对齐访问要经过d-cache，建议可以只针对某些热点数据开启，例如将热点数据集合到一个MPU region中。然后让软件代码只用考虑涉及到这些数据的逻辑中进行invalidate cache。减少软件复杂程度。</p></li>
+<li><p>在J6X上，MCU核是Cortex-R52+，d-cache开启的情况下，由于写操作是Write-Through，所以写完数据后，不需要调用Clean Cache一类的接口。而对于读操作来说，则需要在实际读之前invalidate cache。</p></li>
+</ol>
+</section>
+</section>
+<section id="id15">
+<h4 id="id15"><span class="section-number">2.2.6.4. </span>地平线版本对d-cache使用的代码介绍(供参考)<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h4>
+<ol class="arabic simple">
+<li><p>配置SCTLR中的cache bits。这部分参考代码在地平线mcu/Target下的startup.s文件中：</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mrc p15, 0, r0, c1, c0, 0
+orr r0, r0, #(0x1 &lt;&lt; 12)    /*icache */
+orr r0, r0, #(0x1 &lt;&lt; 2)     /*dcache */
+mcr p15, 0, r0, c1, c0, 0
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>配置对应地址区域的MPU region。这部分参考代码在地平线mcu/Target下的startup.s文件中。将对应MPU region设置成normal memory且non-shareable，同时假设我们对只读数据的对应region要开启d-cache。对应代码示例如下：</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/* normal memory attribute */
+ldr r0, =6                /* Region 6 */
+mcr p15, 4, r0, c6, c2, 1 /* Write HPRSELR */
+mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+ldr r0, =__COMMON_RO_START      /* Start address */
+orr r0, r0, #0x6          /* SH=0, AP=1, XN=0, R/W: 0x2*/
+                          /* SH=0, AP=3, XN=0, RO:  0x6*/
+mcr p15, 4, r0, c6, c3, 0 /* Write HPRBAR */
+mcr p15, 0, r0, c6, c3, 0 /* Write PRBAR */
+
+ldr r0, =__COMMON_RO_END /* End address */
+sub r0, r0, #0x1
+add r0, r0, #0x40         /* Align it 64 bit*/
+and r0, r0, #0xFFFFFFC0
+orr r0, r0, #0x1          /* AttrIndex=0, cacheable, enable region */
+mcr p15, 4, r0, c6, c3, 1 /* Write HPRLAR */
+mcr p15, 0, r0, c6, c3, 1 /* Write PRLAR */
+</pre></div>
+</div>
+<p>代码中配置PRBAR寄存器，设置SH=0，表示该区域为non-shareble：</p>
+<img alt="../_images/j6b_dcache_nonshareable.png" src="../_images/j6b_dcache_nonshareable.png"/>
+<p>设置PRLAR的AttrIndex，选择了0，对应的是是normal memory：</p>
+<img alt="../_images/j6b_dcache_mpu_attr.png" src="../_images/j6b_dcache_mpu_attr.png"/>
+<ol class="arabic simple" start="3">
+<li><p>经过上述步骤，该区域的d-cache已经使能。如果对应数据会被其他master更改，例如另一个CPU或者外设控制器，读之前需要invalidate cache，否则SRAM/DDR数据和cache数据不一致，可能读取到cache中的旧数据。用户根据自己的需要，在软件代码中可以调用invalidate cache接口：</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// McalCdd/Cpusys/inc目录下</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Cache.h"</span>
+
+<span class="c1">// 根据地址决定哪段cache被invalid</span>
+<span class="c1">// Clean参数传入false</span>
+<span class="n">CPU_InvalidateDCacheByAddress</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="n">Address</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">Clean</span><span class="p">)</span>
+
+<span class="c1">// 所有的cache都被invalid</span>
+<span class="c1">// clean参数传入false</span>
+<span class="n">CPU_InvalidateDCache</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">Clean</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
 </section>
 </section>
 </section>

@@ -47,7 +47,7 @@
   
   
     <title>15.2.7. Board-level adaptation for eMMC chips</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,10 +61,10 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="15.3. User Guide for Virtual xSPI NOR Flash" href="../flash/index.html" />
+    <link rel="next" title="15.3. Flash" href="../norflash/index.html" />
     <link rel="prev" title="15.2.6. eMMC Reliability Assessment (Lifetime Analysis)" href="j6_sysdev_storage_emmc_lifecycle_reliability_en.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -328,7 +328,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_emmc_implementation_j6_soc_en.html" class="md-nav__link">15.2.2. J6X SoC Implementation</a>
+      <a href="j6_sysdev_storage_emmc_implementation_j6_soc_en.html" class="md-nav__link">15.2.2. J6X SOC Implementation</a>
       
     
     </li>
@@ -398,7 +398,9 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#example-of-parameter-configuration-items-in-the-device-tree" class="md-nav__link">15.2.7.5. Example of parameter configuration items in the device tree</a>
+        <li class="md-nav__item"><a href="#drive-strength-configuration-method" class="md-nav__link">15.2.7.5. Drive strength configuration method</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-of-parameter-configuration-items-in-the-device-tree" class="md-nav__link">15.2.7.6. Example of parameter configuration items in the device tree</a>
         </li></ul>
             </nav>
         </li>
@@ -412,7 +414,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../flash/index.html" class="md-nav__link">15.3. User Guide for Virtual xSPI NOR Flash</a>
+      <a href="../norflash/index.html" class="md-nav__link">15.3. Flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../flash/index.html" class="md-nav__link">15.4. User Guide for Virtual xSPI NOR Flash</a>
       
     
     </li></ul>
@@ -449,7 +458,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -493,7 +502,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -528,14 +537,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -579,7 +595,9 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#example-of-parameter-configuration-items-in-the-device-tree" class="md-nav__link">15.2.7.5. Example of parameter configuration items in the device tree</a>
+        <li class="md-nav__item"><a href="#drive-strength-configuration-method" class="md-nav__link">15.2.7.5. Drive strength configuration method</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-of-parameter-configuration-items-in-the-device-tree" class="md-nav__link">15.2.7.6. Example of parameter configuration items in the device tree</a>
         </li></ul>
             </nav>
         </li>
@@ -597,14 +615,14 @@
 <p>The eMMC board-level adaptation testing primarily determines the SD delay and input delay values of the PHY in various modes through training, in order to achieve appropriate timing sequences and improve the stability of eMMC data sampling.</p>
 <ul class="simple">
 <li><p>The host PHY has a delay adjustment mechanism that allows for phase shifting of input and output signals.</p></li>
-<li><p>In low-speed modes (Legacy, HS, DDR), the clock rate is relatively low, the data width is wide, and the noise immunity is strong. Additionally, in the SoC design, the SD delay is already set to the optimal value (allowing the card to sample data at the midpoint when the clock rises). Backward adjustment of the delay may degrade signal quality; therefore, this part can be fixed to a default value of 0. The input delay can be obtained through training to configure an appropriate value (midpoint) into the device tree.</p></li>
+<li><p>In low-speed modes (Legacy, HS, DDR), the clock rate is relatively low, the data width is wide, and the noise immunity is strong. Additionally, in the SOC design, the SD delay is already set to the optimal value (allowing the card to sample data at the midpoint when the clock rises). Backward adjustment of the delay may degrade signal quality; therefore, this part can be fixed to a default value of 0. The input delay can be obtained through training to configure an appropriate value (midpoint) into the device tree.</p></li>
 <li><p>In high-speed modes (HS200, HS400), the clock rate is 200 MHz, and adjusting the SD delay and input delay can significantly alter the signal sampling timing. The principle of training is to fix the SD delay, and based on that, to obtain the optimal sampling timing by training the input delay each time it is started. The optimal SD delay may vary for different chip types, and this value is also obtained through training, but it only needs to be done once during the initial board-level adaptation for the chip.</p></li>
 <li><p>Different models and manufacturers of eMMC chips have a significant impact on the parameters.</p></li>
 <li><p>The impact of different boards on the parameters is relatively small (under the condition that the chip remains unchanged, the low-speed parameters are almost constant, while the high-speed parameters only exhibit slight fluctuations).</p></li>
 </ul>
 <section id="sd-delay-configuration-rules">
 <h2 id="sd-delay-configuration-rules"><span class="section-number">15.2.7.1. </span>SD Delay Configuration Rules<a class="headerlink" href="#sd-delay-configuration-rules" title="Link to this heading">¶</a></h2>
-<p>SD delay refers to the delay of the signal data path from the chip’s SoC (System on Chip) to the eMMC card relative to the sampling clock. Since the sampling clock is also sent from the chip’s host side to the card side and is in the same direction as the signal, the default design value for SD delay typically satisfies the optimal sampling condition.</p>
+<p>SD delay refers to the delay of the signal data path from the chip’s SOC (System on Chip) to the eMMC card relative to the sampling clock. Since the sampling clock is also sent from the chip’s host side to the card side and is in the same direction as the signal, the default design value for SD delay typically satisfies the optimal sampling condition.</p>
 <table border="1">
 <thead>
 <tr>
@@ -644,7 +662,7 @@
 </section>
 <section id="input-delay-configuration-rules">
 <h2 id="input-delay-configuration-rules"><span class="section-number">15.2.7.2. </span>Input Delay Configuration Rules<a class="headerlink" href="#input-delay-configuration-rules" title="Link to this heading">¶</a></h2>
-<p>Input delay refers to the delay of the signal data path from the eMMC card side to the SoC (System on Chip) side relative to the sampling clock. Since the sampling clock is sent from the chip’s host side to the card side and is in the opposite direction to the signal, it is relatively more affected by hardware factors. This effect is usually more pronounced in high-speed modes (for example, the eMMC protocol has a tuning mechanism designed for HS200).</p>
+<p>Input delay refers to the delay of the signal data path from the eMMC card side to the SOC (System on Chip) side relative to the sampling clock. Since the sampling clock is sent from the chip’s host side to the card side and is in the opposite direction to the signal, it is relatively more affected by hardware factors. This effect is usually more pronounced in high-speed modes (for example, the eMMC protocol has a tuning mechanism designed for HS200).</p>
 <table border="1">
 <thead>
 <tr>
@@ -671,12 +689,12 @@
 </tr>
 <tr>
 <td>HS200</td>
-<td>tuning(Initial training to obtain configuration and add it to the device tree)</td>
+<td>tuning(Configure fast tuning points here each time tuning starts)</td>
 <td>hs200-tuning-point</td>
 </tr>
 <tr>
 <td>HS400</td>
-<td>training(Initial training to obtain configuration and add it to the device tree)</td>
+<td>training(Configure fast training points here each time training starts)</td>
 <td>cdns,phy-dll-delay-strobe</td>
 </tr>
 </tbody>
@@ -876,10 +894,10 @@ sdhci_hobot_phy_hs400_training: test delay[127]: set delay ret[0], training ret[
 <li><p>Through the previous process, the SD delay for both high-speed HS200 and HS400 modes has been determined. After fixing the SD delay, a suitable input delay can be obtained through training as the quick tuning parameter for HS200. According to the eMMC protocol, tuning supports adjusting up to 40 points. (In the example below, the final selection is 24.)</p></li>
 <li><p>This quick tuning parameter is intended solely to accelerate the startup speed. If environmental issues such as high or low temperatures cause the quick tuning point to become invalid, the system will dynamically retrain to obtain a new value after the fast training fails.</p></li>
 </ul>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">Hobot$</span><span class="w"> </span><span class="nx">hb_mmc</span><span class="w"> </span><span class="nx">setdelay</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="mf">28</span><span class="w">   </span><span class="err">##</span><span class="w"> </span><span class="nb">Set</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">high</span><span class="o">-</span><span class="nx">speed</span><span class="w"> </span><span class="nx">SD</span><span class="w"> </span><span class="nx">delay</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">previously</span><span class="w"> </span><span class="nx">obtained</span><span class="w"> </span><span class="nx">training</span><span class="w"> </span><span class="nx">value</span><span class="p">.</span>
-<span class="nx">hb_mmc</span><span class="o">:</span><span class="w"> </span><span class="nx">phy</span><span class="w"> </span><span class="nx">mode</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">delay</span><span class="w"> </span><span class="mf">28</span><span class="w"> </span><span class="nx">success</span><span class="w"> </span>
-<span class="nx">Hobot$</span><span class="w"> </span><span class="nx">hb_mmc</span><span class="w"> </span><span class="nx">training</span><span class="w"> </span><span class="mf">2</span><span class="w">  </span><span class="err">##</span><span class="w"> </span><span class="nx">Switch</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">training</span><span class="w"> </span><span class="nx">mode</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">perform</span><span class="w"> </span><span class="nx">only</span><span class="w"> </span><span class="nx">input</span><span class="w"> </span><span class="nx">training</span><span class="p">.</span>
-<span class="nx">hb_mmc</span><span class="o">:</span><span class="nx">set</span><span class="w"> </span><span class="nx">phy</span><span class="w"> </span><span class="nx">training</span><span class="w"> </span><span class="nx">mode</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="nx">success</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ hb_mmc setdelay 5 28   ## Set the high-speed SD delay to the previously obtained training value.
+hb_mmc: phy mode 5 set delay 28 success 
+Hobot$ hb_mmc training 2  ## Switch the training mode to perform only input training.
+hb_mmc:set phy training mode to 2 success
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 10
@@ -933,8 +951,29 @@ mmc set read input delay=26(start_val=4, end_val=49)
 </div>
 </section>
 </section>
+<section id="drive-strength-configuration-method">
+<h2 id="drive-strength-configuration-method"><span class="section-number">15.2.7.5. </span>Drive strength configuration method<a class="headerlink" href="#drive-strength-configuration-method" title="Link to this heading">¶</a></h2>
+<p>The eMMC pin drive strength configuration is used to adjust the signal output capability to match different trace lengths and load conditions, improving signal integrity, reducing overshoot, crosstalk, and timing risks, and enhancing the stability and reliability of high-speed communication. The driver strength configuration is accomplished by modifying the DS_X value in the sdemmc_pins array under uboot.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">drivers</span><span class="o">/</span><span class="n">mmc</span><span class="o">/</span><span class="n">hobot_mmc_pinmux</span><span class="o">.</span><span class="n">h</span>
+
+<span class="n">static</span> <span class="n">const</span> <span class="n">struct</span> <span class="n">pinreg</span> <span class="n">sdemmc_pins</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_5</span><span class="p">,</span> <span class="n">SD_CLK_FUNC</span><span class="p">,</span> <span class="n">SD_CLK_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_6</span><span class="p">,</span> <span class="n">SD_CMD_FUNC</span><span class="p">,</span> <span class="n">SD_CMD_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA0_FUNC</span><span class="p">,</span> <span class="n">SD_DATA0_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA1_FUNC</span><span class="p">,</span> <span class="n">SD_DATA1_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA2_FUNC</span><span class="p">,</span> <span class="n">SD_DATA2_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA3_FUNC</span><span class="p">,</span> <span class="n">SD_DATA3_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA4_FUNC</span><span class="p">,</span> <span class="n">SD_DATA4_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA5_FUNC</span><span class="p">,</span> <span class="n">SD_DATA5_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA6_FUNC</span><span class="p">,</span> <span class="n">SD_DATA6_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA7_FUNC</span><span class="p">,</span> <span class="n">SD_DATA7_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA_STRB_FUNC</span><span class="p">,</span> <span class="n">SD_DATA_STRB_CTRL</span><span class="p">),</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
 <section id="example-of-parameter-configuration-items-in-the-device-tree">
-<h2 id="example-of-parameter-configuration-items-in-the-device-tree"><span class="section-number">15.2.7.5. </span>Example of parameter configuration items in the device tree<a class="headerlink" href="#example-of-parameter-configuration-items-in-the-device-tree" title="Link to this heading">¶</a></h2>
+<h2 id="example-of-parameter-configuration-items-in-the-device-tree"><span class="section-number">15.2.7.6. </span>Example of parameter configuration items in the device tree<a class="headerlink" href="#example-of-parameter-configuration-items-in-the-device-tree" title="Link to this heading">¶</a></h2>
 <p>By following the above steps, the PHY parameter values for each mode will be obtained. These values should then be configured in U-Boot and the kernel device tree’s eMMC node to complete the board-level adaptation process for the entire eMMC parameters.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>            <span class="n">cdns</span><span class="p">,</span><span class="n">phy</span><span class="o">-</span><span class="nb">input</span><span class="o">-</span><span class="n">delay</span><span class="o">-</span><span class="n">legacy</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="p">;</span>                                    
             <span class="n">cdns</span><span class="p">,</span><span class="n">phy</span><span class="o">-</span><span class="nb">input</span><span class="o">-</span><span class="n">delay</span><span class="o">-</span><span class="n">mmc</span><span class="o">-</span><span class="n">highspeed</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">;</span>                               
@@ -973,12 +1012,12 @@ mmc set read input delay=26(start_val=4, end_val=49)
             </a>
           
           
-            <a href="../flash/index.html" title="15.3. User Guide for Virtual xSPI NOR Flash"
+            <a href="../norflash/index.html" title="15.3. Flash"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">15.3. </span>User Guide for Virtual xSPI NOR Flash </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">15.3. </span>Flash </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -996,7 +1035,7 @@ mmc set read input delay=26(start_val=4, end_val=49)
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

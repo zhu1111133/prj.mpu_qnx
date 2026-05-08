@@ -47,7 +47,7 @@
   
   
     <title>1.6. J6X MCU Domain STL Function and Integration</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,10 +61,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="1.7. J6X FUSA Error Integration Strategy" href="j6_safty_stl_handler_strategy_en.html" />
+    <link rel="next" title="1.7. J6X FuSa Error Integration Strategy" href="j6_safty_stl_handler_strategy_en.html" />
     <link rel="prev" title="1.5. J6X Main Domain STL Function and Integration" href="j6_safty_main_stl_en.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -160,7 +160,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6 SW Function Safety User Guide Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Function Safety User Guide Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>STL</a></li>
       </ul>
     </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -235,7 +235,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -385,14 +385,14 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_handler_strategy_en.html" class="md-nav__link">1.7. J6X FUSA Error Integration Strategy</a>
+      <a href="j6_safty_stl_handler_strategy_en.html" class="md-nav__link">1.7. J6X FuSa Error Integration Strategy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_monitor_en.html" class="md-nav__link">1.8. J6X Soc Internal and External Monitoring Mechanisms</a>
+      <a href="j6_safty_stl_monitor_en.html" class="md-nav__link">1.8. J6X SoC Internal and External Monitoring Mechanisms</a>
       
     
     </li></ul>
@@ -431,14 +431,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -548,7 +555,7 @@
 </section>
 <section id="power-on-fault-injection-self-test">
 <h3 id="power-on-fault-injection-self-test"><span class="section-number">1.6.1.2. </span>Power-On Fault Injection Self-Test<a class="headerlink" href="#power-on-fault-injection-self-test" title="Link to this heading">¶</a></h3>
-<p>Power-on fault injection self-test is performed during the system startup phase, before running any business or enabling certain devices, to check hardware paths and verify hardware functional safety.
+<p>Power-on fault injection self-test is performed during the system startup phase, before running any applications or enabling certain devices, to check hardware paths and verify hardware functional safety.
 The fault injection self-test relies on the STL drivers of each module to execute relevant functions, in order to verify the IP hardware functional safety.</p>
 <p>MCU SafetyLib power-on fault injection self-test mainly consists of three parts:</p>
 <ol class="arabic simple">
@@ -581,7 +588,7 @@ The fault injection self-test relies on the STL drivers of each module to execut
 </figure>
 <div class="admonition hint">
 <p class="admonition-title">Hint</p>
-<p>Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to <a class="reference internal" href="j6_safty_stl_handler_strategy_en.html"><span class="doc">J6X FUSA Error Integration Strategy</span></a>.</p>
+<p>Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to <a class="reference internal" href="j6_safty_stl_handler_strategy_en.html"><span class="doc">J6X FuSa Error Integration Strategy</span></a>.</p>
 </div>
 </section>
 <section id="cf-handling-process-in-mcu-domain">
@@ -596,7 +603,7 @@ The fault injection self-test relies on the STL drivers of each module to execut
 </figure>
 <div class="admonition hint">
 <p class="admonition-title">Hint</p>
-<p>Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to <a class="reference internal" href="j6_safty_stl_handler_strategy_en.html"><span class="doc">J6X FUSA Error Integration Strategy</span></a>.</p>
+<p>Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to <a class="reference internal" href="j6_safty_stl_handler_strategy_en.html"><span class="doc">J6X FuSa Error Integration Strategy</span></a>.</p>
 </div>
 </section>
 <section id="ncf-handling-process-in-mcu-domain">
@@ -607,14 +614,14 @@ The fault injection self-test relies on the STL drivers of each module to execut
 <li><p>The interrupt handler reads the ErrCode information from the MCU domain L2FCHM register.</p></li>
 <li><p>The interrupt handler sends the retrieved FchmId and ErrCode to a FIFO and then exits.</p></li>
 <li><p>The Diag Task periodically retrieves the FchmId and ErrCode from the FIFO, and then calls the corresponding IP STL for processing.</p></li>
-<li><p>Map the Event information sent by the IP STL and call the corresponding CustomeHandle function.</p></li>
+<li><p>Map the Event information sent by the IP STL and call the corresponding CustomHandle function.</p></li>
 </ol>
 <figure class="align-center">
 <img alt="" src="../../_images/MCU_Domain_Ncf_Process_Flow.png"/>
 </figure>
 <div class="admonition hint">
 <p class="admonition-title">Hint</p>
-<p>Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to <a class="reference internal" href="j6_safty_stl_handler_strategy_en.html"><span class="doc">J6X FUSA Error Integration Strategy</span></a>.</p>
+<p>Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to <a class="reference internal" href="j6_safty_stl_handler_strategy_en.html"><span class="doc">J6X FuSa Error Integration Strategy</span></a>.</p>
 </div>
 </section>
 </section>
@@ -632,7 +639,7 @@ During OS integration, the OS periodically calls the StlFramework check function
 <p>The J6X SoC provides methods to simulate fault injection for most FuSa errors reported to the FCHM.</p>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>A small number of FuSa errors, such as NOC, do not have error injection methods.</p>
+<p>There are no error injection methods for some FuSa errors.</p>
 </div>
 <p>The MCU SafetyLib provides fault injection functions to simulate FuSa errors that support fault injection.</p>
 <figure class="align-center">
@@ -649,7 +656,7 @@ During OS integration, the OS periodically calls the StlFramework check function
 </div>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>“stl_faultinject” is an instruction integrated during local verification. The customer needs to re-integrate it according to their own requirements.</p>
+<p>The “stl_faultinject” is an instruction integrated during local verification. The customer needs to re-integrate it according to their own requirements.</p>
 <p>The Shell and Shell command registration mechanism are also the responsibility and implementation of the client themselves.</p>
 </div>
 <p><strong>Example</strong></p>
@@ -673,19 +680,19 @@ During OS integration, the OS periodically calls the StlFramework check function
 </tbody>
 </table>
 <p>Example of Injection Results:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>horizon:/$ stl_faultinject 1 1 0 // Inject Main Domain CF example
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>horizon:/$ stl_faultinject 1 1 0 //Example of injecting Main Domain CF
 [010570.529467 0]Inject fault, FchmId:1, ErrCode:1, ErrSrc:0
-[010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 709, 96)
-[010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 709), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+[010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 100, 96)
+[010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 100), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
 [010570.580761 0]Customer handle(40, 1, 2)
 
-horizon:/$ stl_faultinject 12 1 0 // Inject MCU Domain CF example
+horizon:/$ stl_faultinject 12 1 0 //Example of injecting MCU Domain CF
 [010587.271448 0]Inject fault, FchmId:12, ErrCode:1, ErrSrc:0
 [010587.321478 0][M][time_1: 010587 s, 272 ms] Fchm Info occur (12, 1, 710, 108)
 [010587.322368 0][M][time_2: 010587 s, 272 ms] 108-1-CF Occur (12, 1, 710), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
 [010587.323823 0]Customer handle(57, 1, 2)
 
-horizon:/$ stl_faultinject 12 2 0 // Inject MCU Domain NCF example
+horizon:/$ stl_faultinject 12 2 0 //Example of injecting MCU Domain NCF
 [010593.557360 0]Inject fault, FchmId:12, ErrCode:2, ErrSrc:0
 [010593.587651 0][M][time_1: 010593 s, 558 ms] Fchm SxInfo occur (12, 2, 27)
 [010593.588497 0][M][time_2: 010593 s, 567 ms] 108-1-NCF Occur (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
@@ -693,10 +700,14 @@ horizon:/$ stl_faultinject 12 2 0 // Inject MCU Domain NCF example
 [010593.637724 0][M][time_3: 010593 s, 567 ms] 108-1-NCF Fixed (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
 [010593.639180 0]Customer handle(0, 65535, 1)
 
-In the fault-handling log:
-        (1, 1, 709, 96) correspond to FchmId, ErrCode, FaultSeq, and ModuleId respectively.
-        FaultSeq indicates the cumulative number of CFs triggered since system startup.
-        96-1-CF/108-1-NCF: 96 and 108 represent ModuleId, and 1 represents EventId.
+In the fault handling logs:
+                In the CF error code time_1 log, the fields (1, 1, 100, 96) represent FchmId, ErrCode, FaultSeq, and ModuleId, respectively.
+
+                In the NCF error code time_1 log, the fields (12, 2, 27) represent FchmId, ErrCode, and FaultSeq, respectively.
+
+                FaultSeq indicates the cumulative number of times CF or NCF has been triggered since the system started.
+
+                In the 96-1-CF/108-1-NCF logs, 96 and 108 represent ModuleId, and 1 represents EventId.
 </pre></div>
 </div>
 <p>CMD Parameter Descriptions:</p>
@@ -711,10 +722,10 @@ In the fault-handling log:
 <td><p>Example of the FuSa hardware error injection tool provided for the MCU domain in J6X</p></td>
 </tr>
 <tr class="row-odd"><td><p>First Parameter</p></td>
-<td><p>FchmId, the ID of the FCHM where the error is connected</p></td>
+<td><p>FchmId, the internal error code within the L1FCHM</p></td>
 </tr>
 <tr class="row-even"><td><p>Second Parameter</p></td>
-<td><p>ErrCode, the internal error code within the FCHM</p></td>
+<td><p>ErrCode, the internal error code within the L2FCHM</p></td>
 </tr>
 <tr class="row-odd"><td><p>Third Parameter</p></td>
 <td><p>ErrSource, applicable only for errors with merged sources or multiple injection modes, default to 0</p></td>
@@ -729,7 +740,7 @@ In the fault-handling log:
 <section id="mcu-safetylib-sample">
 <h2 id="mcu-safetylib-sample"><span class="section-number">1.6.3. </span>MCU SafetyLib Sample<a class="headerlink" href="#mcu-safetylib-sample" title="Link to this heading">¶</a></h2>
 <blockquote>
-<div><p><a class="reference internal" href="../../sample_doc/platform_samples/sample_doc_platform_samples_safetylib_sample_en.html"><span class="doc">MCU SafetyLib Sample</span></a></p>
+<div><p><a class="reference internal" href="../../sample_doc/platform_samples/sample_doc_platform_samples_safetylib_sample_qnx_en.html"><span class="doc">MCU SafetyLib Sample</span></a></p>
 </div></blockquote>
 </section>
 <section id="mcu-safetylib-integration">
@@ -751,11 +762,11 @@ In the fault-handling log:
 <span class="linenos"> 4</span><span class="k">extern</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Safety_MonitorInit</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 <span class="linenos"> 5</span>
 <span class="linenos"> 6</span>
-<span class="linenos"> 7</span><span class="cm">/*Interrupt: Interrupt handling function for serious faults inside SOC</span>
+<span class="linenos"> 7</span><span class="cm">/*Interrupt: Interrupt handling function for serious faults inside SoC</span>
 <span class="linenos"> 8</span><span class="cm"> *CF is a relatively urgent and serious problem and is handled directly in the interrupt.</span>
 <span class="linenos"> 9</span><span class="cm">*/</span>
 <span class="linenos">10</span><span class="k">extern</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Safety_CfIsrFun</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="linenos">11</span><span class="cm">/*Interrupt: Interrupt handling function for non-serious faults inside SOC.</span>
+<span class="linenos">11</span><span class="cm">/*Interrupt: Interrupt handling function for non-serious faults inside SoC.</span>
 <span class="linenos">12</span><span class="cm"> * Obtain Fault information from the hardware and place this information into fifo. This information is processed in the task.</span>
 <span class="linenos">13</span><span class="cm"> */</span>
 <span class="linenos">14</span><span class="k">extern</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Safety_NcfIsrFun</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
@@ -858,7 +869,7 @@ In the fault-handling log:
 </div>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>Safety_MonitorInit is closely related to the Main domain status. For easier integration, it has already been called and executed within the MainDomainInit function. This example is provided for illustration only-do not call it again.</p>
+<p>Safety_MonitorInit is closely related to the Main domain status. For easier integration, it has already been called and executed within the MainDomainInit function. This example is provided for illustration, please do not call it again.</p>
 </div>
 </section>
 <section id="interrupt-integration">
@@ -934,9 +945,9 @@ For detailed usage of the callback functions, please refer to <a class="referenc
 </section>
 <section id="power-management-integration">
 <h4 id="power-management-integration"><span class="section-number">1.6.4.2.5. </span>Power Management Integration<a class="headerlink" href="#power-management-integration" title="Link to this heading">¶</a></h4>
-<p>As described in the FCHM initialization section, the initialization of the Main domain FCHM is controlled by the power management module. Therefore, SafetyLib provides related callback functions for power management module calls.</p>
-<div class="admonition hint">
-<p class="admonition-title">Hint</p>
+<p>The initialization of the Main domain FCHM is controlled by the power management module. Therefore, SafetyLib provides related callback functions for power management module calls.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
 <p>By default, these callback functions are already integrated into the power management module, so no additional configuration is required by the user.</p>
 </div>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="cm">/*The poweron callback function provided to powerlib*/</span>
@@ -1049,12 +1060,12 @@ For detailed usage of the callback functions, please refer to <a class="referenc
             </a>
           
           
-            <a href="j6_safty_stl_handler_strategy_en.html" title="1.7. J6X FUSA Error Integration Strategy"
+            <a href="j6_safty_stl_handler_strategy_en.html" title="1.7. J6X FuSa Error Integration Strategy"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.7. </span>J6X FUSA Error Integration Strategy </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.7. </span>J6X FuSa Error Integration Strategy </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -1072,7 +1083,7 @@ For detailed usage of the callback functions, please refer to <a class="referenc
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -278,6 +278,33 @@
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING">/Diagnostic_Description/DiagnosticServiceTables/DiagnosticSecurityLevelPortMapping_35</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_19_SecurityAccess</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/SECA_LEV_19_SecurityAccess_Service</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING">/Diagnostic_Description/DiagnosticServiceTables/DiagnosticSecurityLevelPortMapping_19</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_29_SecurityAccess</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/SECA_LEV_29_SecurityAccess_Service</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING">/Diagnostic_Description/DiagnosticServiceTables/DiagnosticSecurityLevelPortMapping_29</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-REQUEST-UPLOAD-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RequestUploadClass_0</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-REQUEST-UPLOAD">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_35</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_35</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
           </ELEMENTS>
           <SERVICE-TABLES>
             <DIAGNOSTIC-SERVICE-TABLE-REF-CONDITIONAL>
@@ -591,7 +618,7 @@
                             <DIAGNOSTIC-DATA-ELEMENT>
                               <SHORT-NAME>DID_F1BA_PARAM_0_DDE_0</SHORT-NAME>
                               <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
-                              <MAX-NUMBER-OF-ELEMENTS>16</MAX-NUMBER-OF-ELEMENTS>
+                              <MAX-NUMBER-OF-ELEMENTS>8</MAX-NUMBER-OF-ELEMENTS>
                               <SW-DATA-DEF-PROPS>
                                 <SW-DATA-DEF-PROPS-VARIANTS>
                                   <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -603,7 +630,7 @@
                           </DATA-ELEMENTS>
                         </DIAGNOSTIC-PARAMETER>
                       </DATA-ELEMENTS>
-                      <DID-SIZE>16</DID-SIZE>
+                      <DID-SIZE>8</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                     <DIAGNOSTIC-DATA-IDENTIFIER>
                       <SHORT-NAME>DID_F1BB</SHORT-NAME>
@@ -615,7 +642,7 @@
                             <DIAGNOSTIC-DATA-ELEMENT>
                               <SHORT-NAME>DID_F1BB_PARAM_0_DDE_0</SHORT-NAME>
                               <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
-                              <MAX-NUMBER-OF-ELEMENTS>85</MAX-NUMBER-OF-ELEMENTS>
+                              <MAX-NUMBER-OF-ELEMENTS>113</MAX-NUMBER-OF-ELEMENTS>
                               <SW-DATA-DEF-PROPS>
                                 <SW-DATA-DEF-PROPS-VARIANTS>
                                   <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -627,7 +654,7 @@
                           </DATA-ELEMENTS>
                         </DIAGNOSTIC-PARAMETER>
                       </DATA-ELEMENTS>
-                      <DID-SIZE>85</DID-SIZE>
+                      <DID-SIZE>113</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                     <DIAGNOSTIC-DATA-IDENTIFIER>
                       <SHORT-NAME>DID_F1BC</SHORT-NAME>
@@ -639,7 +666,7 @@
                             <DIAGNOSTIC-DATA-ELEMENT>
                               <SHORT-NAME>DID_F1BC_PARAM_0_DDE_0</SHORT-NAME>
                               <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
-                              <MAX-NUMBER-OF-ELEMENTS>125</MAX-NUMBER-OF-ELEMENTS>
+                              <MAX-NUMBER-OF-ELEMENTS>63</MAX-NUMBER-OF-ELEMENTS>
                               <SW-DATA-DEF-PROPS>
                                 <SW-DATA-DEF-PROPS-VARIANTS>
                                   <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -651,7 +678,7 @@
                           </DATA-ELEMENTS>
                         </DIAGNOSTIC-PARAMETER>
                       </DATA-ELEMENTS>
-                      <DID-SIZE>125</DID-SIZE>
+                      <DID-SIZE>63</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                     <DIAGNOSTIC-DATA-IDENTIFIER>
                       <SHORT-NAME>DID_F1BD</SHORT-NAME>
@@ -854,6 +881,11 @@
                       <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1EF</DATA-IDENTIFIER-REF>
                       <WRITE-CLASS-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass_0</WRITE-CLASS-REF>
                     </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-REQUEST-UPLOAD>
+                      <SHORT-NAME>DataTransfer_35</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <REQUEST-UPLOAD-CLASS-REF DEST="DIAGNOSTIC-REQUEST-UPLOAD-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RequestUploadClass_0</REQUEST-UPLOAD-CLASS-REF>
+                    </DIAGNOSTIC-REQUEST-UPLOAD>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -1323,11 +1355,11 @@
                       <SHORT-NAME>DiagnosticServiceGenericMapping_202</SHORT-NAME>
                       <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_202</DIAGNOSTIC-SERVICE-INSTANCE-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
-                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
-                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_Version_Insatllation</TARGET-P-PORT-PROTOTYPE-REF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_RID_Generic</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                     <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                       <SHORT-NAME>DiagnosticServiceGenericMapping_208</SHORT-NAME>
@@ -1353,11 +1385,11 @@
                       <SHORT-NAME>DiagnosticServiceGenericMapping_210</SHORT-NAME>
                       <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_210</DIAGNOSTIC-SERVICE-INSTANCE-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
-                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
-                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_Version_Insatllation</TARGET-P-PORT-PROTOTYPE-REF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_RID_Generic</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                     <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                       <SHORT-NAME>DiagnosticServiceGenericMapping_211</SHORT-NAME>
@@ -1393,11 +1425,11 @@
                       <SHORT-NAME>DiagnosticDataPortMapping_F1BA</SHORT-NAME>
                       <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1BA</DIAGNOSTIC-DATA-IDENTIFIER-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
-                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
-                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_SW_Version</TARGET-P-PORT-PROTOTYPE-REF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_ReadWrite_Generic</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-DATA-PORT-MAPPING>
                     <DIAGNOSTIC-DATA-PORT-MAPPING>
                       <SHORT-NAME>DiagnosticDataPortMapping_F1BB</SHORT-NAME>
@@ -1413,21 +1445,21 @@
                       <SHORT-NAME>DiagnosticDataPortMapping_F1BC</SHORT-NAME>
                       <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1BC</DIAGNOSTIC-DATA-IDENTIFIER-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
-                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
-                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_SW_Version</TARGET-P-PORT-PROTOTYPE-REF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_ReadWrite_Generic</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-DATA-PORT-MAPPING>
                     <DIAGNOSTIC-DATA-PORT-MAPPING>
                       <SHORT-NAME>DiagnosticDataPortMapping_F1BD</SHORT-NAME>
                       <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1BD</DIAGNOSTIC-DATA-IDENTIFIER-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
-                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
-                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_SW_Version</TARGET-P-PORT-PROTOTYPE-REF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_ReadWrite_Generic</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-DATA-PORT-MAPPING>
                     <DIAGNOSTIC-DATA-PORT-MAPPING>
                       <SHORT-NAME>DiagnosticDataPortMapping_F1EF</SHORT-NAME>
@@ -1439,6 +1471,16 @@
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                       <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
                     </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_35</SHORT-NAME>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-REQUEST-UPLOAD">/Diagnostic_Description/DCM/UDS/ServiceInstances/DataTransfer_35</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_Data_Transfer</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -1459,6 +1501,9 @@
                     <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
                       <SHORT-NAME>WriteDataByIdentifierClass_0</SHORT-NAME>
                     </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
+                    <DIAGNOSTIC-REQUEST-UPLOAD-CLASS>
+                      <SHORT-NAME>RequestUploadClass_0</SHORT-NAME>
+                    </DIAGNOSTIC-REQUEST-UPLOAD-CLASS>
                   </ELEMENTS>
                 </AR-PACKAGE>
               </AR-PACKAGES>

@@ -6,7 +6,12 @@ SRC_PATH=$(shell pwd)
 INCS += -I$(TOP_PATH)/include
 INCS += -I$(TOP_PATH)/bsp_project
 INCS += -I$(TOP_PATH)/bsp_project/hardware
+
+ifeq ("$(HR_TARGET_PROJECT)","j6b")
+LDFLAGS += -l$(MNAME)
+else
 LDFLAGS += -Wl,--whole-archive -l$(MNAME) -Wl,--no-whole-archive
+endif
 
 INCS += -I$(EXTERNAL_PATH)
 INCS += -I$(EXTERNAL_PATH)/libxi/include

@@ -47,7 +47,7 @@
   
   
     <title>17.1. Function introduce</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="18. Board ID" href="../board_id/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -341,7 +341,7 @@
         </li>
         <li class="md-nav__item"><a href="#in-script-background-process-monitoring" class="md-nav__link">17.5. In-script background process monitoring</a>
         </li>
-        <li class="md-nav__item"><a href="#process-de-rooting-management" class="md-nav__link">17.6. Process de-rooting management</a>
+        <li class="md-nav__item"><a href="#process-non-root-management" class="md-nav__link">17.6. Process non-root management</a>
         </li>
         <li class="md-nav__item"><a href="#notes" class="md-nav__link">17.7. Notes</a>
         </li>
@@ -381,7 +381,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#process-de-rooting-management" class="md-nav__link">17.6. Process de-rooting management</a>
+      <a href="#process-non-root-management" class="md-nav__link">17.6. Process non-root management</a>
       
     
     </li>
@@ -411,7 +411,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -455,7 +455,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -490,14 +490,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -525,7 +532,7 @@
         </li>
         <li class="md-nav__item"><a href="#in-script-background-process-monitoring" class="md-nav__link">17.5. In-script background process monitoring</a>
         </li>
-        <li class="md-nav__item"><a href="#process-de-rooting-management" class="md-nav__link">17.6. Process de-rooting management</a>
+        <li class="md-nav__item"><a href="#process-non-root-management" class="md-nav__link">17.6. Process non-root management</a>
         </li>
         <li class="md-nav__item"><a href="#notes" class="md-nav__link">17.7. Notes</a>
         </li>
@@ -540,10 +547,10 @@
             
   <section id="function-introduce">
 <h1 id="j6-sysdev-initrc-j6-sysdev-initrc-en--page-root"><span class="section-number">17.1. </span>Function introduce<a class="headerlink" href="#j6-sysdev-initrc-j6-sysdev-initrc-en--page-root" title="Link to this heading">¶</a></h1>
-<p>initrc provides Linux similar to Systemd, Qnx similar to Slm and HAM functions. It supports various functions such as process alive, permission configuration and so on. Specifically, it includes the following features:</p>
+<p>initrc provides Linux similar to Systemd, QNX similar to Slm and HAM functions. It supports various functions such as process keep-alive, permission configuration and so on. Specifically, it includes the following features:</p>
 <ol class="arabic simple">
 <li><p>process services in accordance with the order of dependency start , while supporting the waitfor mechanism .</p></li>
-<li><p>process service startup can be configured process-related parameters: affinity/sched/priority/uid/gid/typeid. 3. periodic monitoring of each registered process.</p></li>
+<li><p>process service startup can be configured process-related parameters: affinity/sched/priority/uid/gid/typeid.</p></li>
 <li><p>Periodic monitoring of each registered process , including PID detection and heartbeat detection .</p></li>
 <li><p>abnormal exit after reporting diagnostics, restart and execution of specific scripts.</p></li>
 <li><p>support device node way, manually start or suspend a process.</p></li>
@@ -552,12 +559,12 @@
 </section>
 <section id="command">
 <h1 id="command"><span class="section-number">17.2. </span>command<a class="headerlink" href="#command" title="Link to this heading">¶</a></h1>
-<p>-f Specifies the path to init_qnx.rc for parsing.
-The -m command turns on the typeid configuration of secpol or not, 0 does not turn it on 1 does. Note that if you need to turn secpol off completely, secpolgenerate comment in hobot-j6x.build and turn off secpolpush in init_qnx.rc.
--s Specify the type of memory monitoring.
--s 0 monitors the system free mem and alerts below the threshold, which is currently set to 500MB and is turned on by default.
--s 1 on the basis of mode 0 on free mem, every 1s for logging, log located in /log/mem/sys/mem.log.
--s 2 Log used mem and sys free mem every 1s for all HAM monitoring processes (excluding oneshot and processes whose status is not running), the log is located at /log/mem/proc/&lt;pid&gt;_&lt;name&gt;.log.</p>
+<p>-f Specifies the path to init_qnx.rc for parsing.</p>
+<p>The -m command turns on the typeid configuration of secpol or not, 0 does not turn it on 1 does. Note that if you need to turn secpol off completely, secpolgenerate comment in hobot-j6x.build and turn off secpolpush in init_qnx.rc.</p>
+<p>-s Specify the type of memory monitoring.</p>
+<p>-s 0 monitors the system free mem and alerts below the threshold, which is currently set to 500MB and is turned on by default.</p>
+<p>-s 1 on the basis of mode 0 on free mem, every 1s for logging, log located in /log/mem/sys/mem.log.</p>
+<p>-s 2 Log used mem and sys free mem every 1s for all HAM monitoring processes (excluding oneshot and processes whose status is not running), the log is located at /log/mem/proc/&lt;pid&gt;_&lt;name&gt;.log.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hbinitrc -f /etc/slm/init_qnx.rc -m 0 -s 0 &amp;
 </pre></div>
 </div>
@@ -568,8 +575,8 @@ The -m command turns on the typeid configuration of secpol or not, 0 does not tu
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>service demo /bin/demo
     depend service B  # Adding Dependencies
     waitfor /dev/demo # waitfor /dev/demo creation
-    oneshot           # The oneeshot attribute is a non-resident background process that initrc does not monitor.
-    id 0 0            # uid and gid setup(Default SDK supports 0/0root, and 1000/1000qnxuser). initrc doesn't have permission to setuid/gid by default, please add it to policy by yourself according to secpol error report.
+    oneshot           # The oneshot attribute is a non-resident background process that initrc does not monitor.
+    id 0 0            # uid and gid setup(Default SDK supports 0/0root, and 1000/1000qnxuser). initrc doesn't have permission to set uid/gid by default, please add it to policy by yourself according to secpol error report.
     affinity 0        # The process is bound to the core, with the argument coreid.
     heartbeat         # If filled, as process level granularity
     sched 1 100       # The first value is the scheduling policy (0 for RR, 1 for FIFO, 2 for OTHER) and the second value is the priority (0 to 255)
@@ -591,7 +598,7 @@ echo "stop all 1" &gt; /dev/service_ctl # Stop the operation of all modules, bef
 <h1 id="in-script-background-process-monitoring"><span class="section-number">17.5. </span>In-script background process monitoring<a class="headerlink" href="#in-script-background-process-monitoring" title="Link to this heading">¶</a></h1>
 <p>Restrictions: the process within the script must run in the background, while only supporting the script to pull up a process; the configuration of the process attribute does not support the configuration of the monitoring process within the script scenarios, such as affinity and sched attributes, should not be added to such scenarios.</p>
 <p>Instructions for use: On the basis of your own original script, write $! to /tmp/initrc/$$.pid</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#!/bin/bash
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#!/bin/ksh
 
 echo "Enter demo.sh"
 demo &amp;
@@ -600,15 +607,15 @@ pid=$!
 echo "$pid" &gt; /tmp/initrc/$$.pid
 </pre></div>
 </div>
-<p>The init_qnx.rc script itself needs to add the oneeshot attribute in accordance with the above principle that processes must run in the background. initrc will adjust the background processes to be non-oneshot.</p>
+<p>The init_qnx.rc script itself needs to add the oneshot attribute in accordance with the above principle that processes must run in the background. initrc will adjust the background processes to be non-oneshot.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>service demo /etc/demo.sh
     class main
     oneshot
 </pre></div>
 </div>
 </section>
-<section id="process-de-rooting-management">
-<h1 id="process-de-rooting-management"><span class="section-number">17.6. </span>Process de-rooting management<a class="headerlink" href="#process-de-rooting-management" title="Link to this heading">¶</a></h1>
+<section id="process-non-root-management">
+<h1 id="process-non-root-management"><span class="section-number">17.6. </span>Process non-root management<a class="headerlink" href="#process-non-root-management" title="Link to this heading">¶</a></h1>
 <p>Currently after specifying uid/gid by adding id in init_qnc.rc. initrc will start the process with a specific uid/gid. In the default SDK, 1000 is set to qnxuser; 1001 is set to qnxdriver.</p>
 <ol class="arabic simple">
 <li><p>user/driver: qnxuser is a normal non-root user; qnxdriver is a non-root process with PROCMGR_AID_MEM_PHYS and PROCMGR_AID_IO privileges, the current Horizon driver can be successfully started with these privileges.</p></li>
@@ -672,7 +679,7 @@ wdtkick, dumper, videosys, bpu, log related, ddr_monitor, screen_service, rtc, p
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

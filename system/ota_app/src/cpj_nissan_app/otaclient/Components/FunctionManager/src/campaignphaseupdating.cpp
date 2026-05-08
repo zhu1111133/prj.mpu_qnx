@@ -20,9 +20,12 @@
 /// @remarks
 
 #include "campaignphaseupdating.hpp"
+#include "message_diag.hpp"
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
+#include <chrono>
 #include <iostream>
+#include <thread>
 
 namespace bosch
 {
@@ -76,6 +79,27 @@ PhaseId CampaignPhaseUpdating::startUpdating(const Message& msg)
     m_event.sendEvent(msg.getSeqId(), EventId::EventVdaRequester, std::make_unique<FuncSwProcessProgressInd>());
     constexpr StsId stsId{StsId::kUpdating};
     return changeSts(stsId);
+}
+
+PhaseId CampaignPhaseUpdating::diagVehicleStatusCheck(Message& msg) const
+{
+    std::ignore = msg;
+
+    Log_Info(m_paraRef.log) << "conditionCheck start Query thread";
+    m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStartQueryVehicleStatusReq>());
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+
+    if (!m_paraRef.dataMgr->checkVehicleConditions()) {
+        Log_Info(m_paraRef.log) << "Vehicle Condition Check Failed for OTA";
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagGetVehicleStatusRes>(false));
+    }
+    else {
+        Log_Info(m_paraRef.log) << "Vehicle Condition Check Passed for OTA";
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagGetVehicleStatusRes>(true));
+    }
+    Log_Info(m_paraRef.log) << "conditionCheck done, stop Query thread";
+    m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStopQueryVehicleStatusReq>());
+    return getPhaseId();
 }
 
 PhaseId CampaignPhaseUpdating::updateFailed(const Message& msg)

@@ -47,7 +47,7 @@
   
   
     <title>1.5. MCU Minimum System Development</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.6. MCU Lite Image Description" href="j6_sysdev_mcu_4_lite_integration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -426,6 +426,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -439,7 +446,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -474,14 +481,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -652,7 +666,7 @@ bx  lr
 </div>
 </div></blockquote>
 </li>
-<li><p>MPU region4 corresponds to the MCU SRAM/DRAM area. <strong>Users can divide the SRAM into segments according to their own needs and configure attributes for each segment,</strong> such as sharebility or non-cache. The configuration in the startup code is for reference only.</p></li>
+<li><p>MPU region4 corresponds to the MCU SRAM/DRAM area. <strong>Users can divide the SRAM into segments according to their own needs and configure attributes for each segment,</strong> such as Shareability or Cacheability. The configuration in the startup code is for reference only.</p></li>
 </ol>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
@@ -667,7 +681,10 @@ bx  lr
 <p>The ARM R52 background region differs from the actual memory map implemented in Horizon’s J6X chip.</p>
 <p>For example, the 0x1000_0000 is classified as a normal memory space in ARM’s background region by default. However, on the J6X chip, this address space corresponds to GIC, which is a device-class register space.</p>
 <p>Therefore, for regions where the actual chip implementation differs from the background region, it is essential to ensure consistency between the memory type and the actual implementation of the J6X chip through the MPU before accessing them. Otherwise, access exceptions may occur.</p>
-<p>These regions are spaces that the MCU may need to access for normal operation. Missing configurations for these spaces may lead to operational exceptions. Customers should maintain the same address space attribute configurations as provided in the Horizon code for their version. For the SRAM region, customers can divide it differently based on their project requirements.</p>
+<p>These regions are spaces that the MCU may need to access for normal operation. Missing configurations for these spaces may lead to operational exceptions.</p>
+<blockquote>
+<div><p>Customers should maintain the same address space attribute configurations as provided in the Horizon code for their version. For the SRAM/DRAM region, customers can divide it differently based on their project requirements.</p>
+</div></blockquote>
 </div>
 <table>
 <thead>
@@ -680,38 +697,38 @@ bx  lr
 </thead>
 <tbody>
 <tr class="row-even"><td><p>0</p></td>
-<td><p>0x1000_0000</p></td>
-<td><p>0x101F_FFFF</p></td>
+<td><p>0x10000000</p></td>
+<td><p>0x101FFFFF</p></td>
 <td><p>device memory</p></td>
 <td><p>The address space where the MCU GIC registers are located,
 which affects access to the GIC registers.</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
-<td><p>0x1800_0000</p></td>
-<td><p>0x1FFF_FFFF</p></td>
+<td><p>0x18000000</p></td>
+<td><p>0x1FFFFFFF</p></td>
 <td><p>device memory</p></td>
 <td><p>The address space where XSPI is located,
 which affects the MCU’s use of flash.</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
-<td><p>0x2000_0000</p></td>
-<td><p>0x209F_FFFF</p></td>
+<td><p>0x20000000</p></td>
+<td><p>0x209FFFFF</p></td>
 <td><p>device memory</p></td>
 <td><p>The address space where the MCU peripheral registers are located,
 which affects access to the peripheral registers on the MCU.</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
-<td><p>0x2100_0000</p></td>
-<td><p>0x2FFF_FFFF</p></td>
+<td><p>0x21000000</p></td>
+<td><p>0x2FFFFFFF</p></td>
 <td><p>device memory</p></td>
-<td><p>The address space where various CPUSYS registers are located,
+<td><p>The address space where various Acore registers are located,
 which affects the MCU’s access to registers on the Acore side.</p></td>
 </tr>
 </tbody>
 </table>
 <ol class="arabic" start="5">
 <li><p>The startup code then performs operations such as <code class="docutils literal notranslate"><span class="pre">enable_prefetch/enable_peri_secure/enabling</span> <span class="pre">VFP/configuring</span> <span class="pre">SYSCNT</span> <span class="pre">registers</span></code>. It is recommended that customers retain this code.</p></li>
-<li><p>Next, the stack initialization is performed, with each core having its own stack area. <strong>The startup code only initializes the stack registers for abort/undefined/system modes on the R52+,</strong> and does not initialize or configure the stack registers for irq/fiq modes. Customers need to determine, based on their OS, whether the stack registers for each mode of the R52+ need to be initialized.</p>
+<li><p>Next, the stack initialization is performed, with each core having its own stack area. <strong>The startup code only initializes the stack registers for abort/undefined/system modes on the R52+,</strong> and does not initialize or configure the stack registers for irq/fiq/svc modes. Customers need to determine, based on their OS, whether the stack registers for each mode of the R52+ need to be initialized.</p>
 <blockquote>
 <div><div class="highlight-asm notranslate"><div class="highlight"><pre><span></span><span class="nl">dostack:</span>
 <span class="w">        </span><span class="nf">msr</span><span class="w">     </span><span class="no">sp_abt</span><span class="p">,</span><span class="w"> </span><span class="no">r2</span><span class="w">                  </span><span class="c1">; Allow 256 bytes for abort stack</span>
@@ -725,6 +742,12 @@ which affects the MCU’s access to registers on the Acore side.</p></td>
 </div>
 </div></blockquote>
 </li>
+</ol>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>In the provided example in Horizon’s SDK, only the SPs for Abort, Undefined, and System modes are initialized. If additional modes are used in user’s system, user will need to initialize the corresponding SPs according to actual needs.</p>
+</div>
+<ol class="arabic" start="7">
 <li><p>Next, the current core transitions from hyper mode to EL1 system mode, with the key code located in <code class="docutils literal notranslate"><span class="pre">enter_el1_mode</span></code>.</p>
 <blockquote>
 <div><div class="highlight-asm notranslate"><div class="highlight"><pre><span></span><span class="nl">enter_el1_mode:</span>
@@ -750,7 +773,7 @@ which affects the MCU’s access to registers on the Acore side.</p></td>
 </div>
 </div></blockquote>
 </li>
-<li><p>Then, for the primary core, it jumps to the <code class="docutils literal notranslate"><span class="pre">zero_memory</span></code> function of the Greenhills toolchain, where the corresponding .bss segment is cleared. For the secondary core, it directly jumps to main. <strong>The user can also implement their own zeroing of the regions to reduce the dependency on the toolchain functions.</strong></p></li>
+<li><p>Then, for the primary core, it jumps to the <code class="docutils literal notranslate"><span class="pre">zero_memory</span></code> function, where the corresponding .bss segment is cleared. For the secondary core, it directly jumps to main. This zero_memory function is located in Target.c. Users can add logic within this function to perform zeroing operations on various other memory regions as required:</p></li>
 </ol>
 <div class="highlight-asm notranslate"><div class="highlight"><pre><span></span><span class="nl">finalize_crt0:</span>
 <span class="w">        </span><span class="c1">; Ensure all writes to system registers have taken place</span>
@@ -779,7 +802,7 @@ which affects the MCU’s access to registers on the Acore side.</p></td>
 </section>
 <section id="secondary-core-startup">
 <span id="id2"></span><h2 id="secondary-core-startup"><span class="section-number">1.5.3. </span>Secondary Core Startup<a class="headerlink" href="#secondary-core-startup" title="Link to this heading">¶</a></h2>
-<p>Taking J6B as an example, cluster1 can only be configured in lock-step mode. <strong>By default, the hardware is powered on in lock-step mode.</strong></p>
+<p>Taking J6B as an example, there are two clusters. The cores within these clusters have been hardware-configured to lock-step mode, meaning only two cores are visible to the software in total. these two clusters does not support split-mode operation.</p>
 <section id="secondary-core-startup-in-lock-step-mode">
 <h3 id="secondary-core-startup-in-lock-step-mode"><span class="section-number">1.5.3.1. </span>Secondary Core Startup in Lock-Step Mode<a class="headerlink" href="#secondary-core-startup-in-lock-step-mode" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">bootup_other_cluster</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
@@ -815,7 +838,6 @@ which affects the MCU’s access to registers on the Acore side.</p></td>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">i</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x84</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x84</span><span class="p">)</span>
 <span class="w">                </span><span class="p">{</span>
-<span class="w">                        </span><span class="c1">// c1c0 and c1c1 in run mode</span>
 <span class="w">                        </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">                </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_CORE_STATUS_REG</span><span class="p">);</span>
@@ -839,62 +861,73 @@ which affects the MCU’s access to registers on the Acore side.</p></td>
 <td><p>Start Address</p></td>
 <td><p>Size</p></td>
 <td><p>Description</p></td>
+<td><p>permission</p></td>
 </tr>
 <tr class="row-even"><td><p>MCU_STACK</p></td>
-<td><p>0x3FEA_C000</p></td>
+<td><p>0x3FEAC000</p></td>
 <td><p>32K</p></td>
-<td><p>MCU stack use, 16K for one core</p></td>
+<td><p>MCU stack use, 16K for one core, actual versions may vary</p></td>
+<td><p>no access for Acore</p></td>
 </tr>
 <tr class="row-odd"><td><p>MCU_BSS</p></td>
-<td><p>0x3FEB_4000</p></td>
+<td><p>0x3FEB4000</p></td>
 <td><p>720K</p></td>
-<td><p>The area used for bss data</p></td>
+<td><p>The area used for bss data, actual versions may vary</p></td>
+<td><p>no access for Acore</p></td>
 </tr>
 <tr class="row-even"><td><p>MCU_DATA</p></td>
-<td><p>0x3FF6_8000</p></td>
-<td><p>508K</p></td>
+<td><p>0x3FF68000</p></td>
+<td><p>504K</p></td>
 <td><p>Space for MCU data, which has initialized value
-extra caution when change, refer to:
+extra caution when changing, refer to:
 <a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#linker-script-and-yaml-special-address"><span class="std std-ref">Linker script and YAML special address</span></a></p></td>
+<td><p>read-only for Acore</p></td>
 </tr>
 <tr class="row-odd"><td><p>LOG_SHARE_Reserved</p></td>
-<td><p>0x3FFE_6000</p></td>
+<td><p>0x3FFE6000</p></td>
 <td><p>8K</p></td>
 <td><p>Space for storing MCU logs, where the logs will be overwritten in a circular manner.</p></td>
+<td><p>read/write for Acore</p></td>
 </tr>
 <tr class="row-even"><td><p>CRYPTO_Reserved</p></td>
-<td><p>0x3FFE_8000</p></td>
+<td><p>0x3FFE8000</p></td>
 <td><p>32K</p></td>
 <td><p>Space required for HSM, MCU crypto, and fusa.</p></td>
+<td><p>read-only for Acore</p></td>
 </tr>
 <tr class="row-odd"><td><p>HSM_Reserved</p></td>
-<td><p>0x3FFF_0000</p></td>
+<td><p>0x3FFF0000</p></td>
 <td><p>20K</p></td>
 <td><p>Space required for HSM and Open-TEE images, dedicated to the HSM core.</p></td>
+<td><p>read-only for Acore</p></td>
 </tr>
 <tr class="row-even"><td><p>LOG_HSM_Reserved</p></td>
-<td><p>0x3FFF_5000</p></td>
+<td><p>0x3FFF5000</p></td>
 <td><p>8K</p></td>
 <td><p>Space required for HSM logs, which will be overwritten in a circular manner.</p></td>
+<td><p>read-only for Acore</p></td>
 </tr>
 <tr class="row-odd"><td><p>AON_SRAM_Reserved</p></td>
-<td><p>0x3FFF_7000</p></td>
+<td><p>0x3FFF7000</p></td>
 <td><p>32K</p></td>
 <td><p>for software aon data use</p></td>
+<td><p>read/write for Acore</p></td>
 </tr>
 <tr class="row-even"><td><p>CUSTOMER_Reserved</p></td>
-<td><p>0x3FFF_F000</p></td>
+<td><p>0x3FFFF000</p></td>
 <td><p>4K</p></td>
 <td><p>Reserved for customer use</p></td>
+<td><p>read-only for Acore</p></td>
 </tr>
 <tr class="row-odd"><td><p>FLASH_STARTUP</p></td>
-<td><p>0x4000_0000</p></td>
+<td><p>0x40000000</p></td>
 <td><p>16K</p></td>
 <td><p>Startup code location, the first instruction must be placed at 0x40000000.
 Otherwise, an exception will occur when jumping from SBL to MCU image execution.</p></td>
+<td><p>read-only for Acore</p></td>
 </tr>
 <tr class="row-even"><td><p>FIXVARADDR_Reserved</p></td>
-<td><p>0x4000_4000</p></td>
+<td><p>0x40004000</p></td>
 <td><p>24K</p></td>
 <td><p>The area used for debug in the version released by Horizon,
 such as the function of obtaining the MCU version through the device node on the Linux side.
@@ -903,70 +936,113 @@ this area can be used for other purposes.
 Deleting or changing the use of this area will affect the function of ACORE querying the MCU version number.
 For details, please refer to:
 <a class="reference internal" href="../../j6_dvb_user/boot_checking/mcu_working_status_check_en.html#check-the-mcu-firmware-version"><span class="std std-ref">Check the MCU firmware version</span></a></p></td>
+<td><p>read-only for Acore</p></td>
 </tr>
 <tr class="row-odd"><td><p>FLASH</p></td>
-<td><p>0x4000_A000</p></td>
+<td><p>0x4000A000</p></td>
 <td><p>6049K</p></td>
 <td><p>Area for code etc.</p></td>
+<td><p>read-only for Acore</p></td>
 </tr>
 <tr class="row-even"><td><p>APP_HEAP_Reserved</p></td>
-<td><p>0x405F_2400</p></td>
+<td><p>0x405F2400</p></td>
 <td><p>32K</p></td>
 <td><p>Space required for dynamic buffer allocation of upper-layer applications in the Horizon release version.
 If the customer does not use the upper-layer applications provided by Horizon, this space can be freely used.</p></td>
+<td><p>read-only for Acore</p></td>
 </tr>
 <tr class="row-odd"><td><p>LOG_SHARE_Reserved</p></td>
-<td><p>0x405F_A400</p></td>
+<td><p>0x405FA400</p></td>
 <td><p>8K</p></td>
 <td><p>Space for compatibility only, no actual use.</p></td>
+<td><p>read-only for Acore</p></td>
 </tr>
 <tr class="row-even"><td><p>SCMI_IPC_Reserved</p></td>
-<td><p>0x405F_C400</p></td>
+<td><p>0x405FC400</p></td>
 <td><p>12K</p></td>
 <td><p>Space required for SCMI IPC communication, used for buffers and critical data.</p></td>
+<td><p>read/write for Acore</p></td>
 </tr>
 <tr class="row-odd"><td><p>PMCFG_Reserved</p></td>
-<td><p>0x405F_F400</p></td>
+<td><p>0x405FF400</p></td>
 <td><p>2K</p></td>
 <td><p>The reserved data area for partitionManagement, currently not in use.</p></td>
+<td><p>read/write for Acore</p></td>
 </tr>
 <tr class="row-even"><td><p>REGMAP_Reserved</p></td>
-<td><p>0x405F_FC00</p></td>
+<td><p>0x405FFC00</p></td>
 <td><p>1K</p></td>
 <td><p>The handshake data with Acore. If this area is overwritten,
 it will cause Acore’s regmap read/write to bypass the MCU proxy and use local MMIO.
 However, since the firewall is enabled, Acore does not have read/write permissions for related registers,
 which will lead to an SError on Acore.</p></td>
+<td><p>read/write for Acore</p></td>
 </tr>
 <tr class="row-odd"><td><p>IPC_Reserved</p></td>
-<td><p>0x4060_0000</p></td>
-<td><p>21504K</p></td>
+<td><p>0x40600000</p></td>
+<td><p>16384K</p></td>
 <td><p>Space required for IPC, where the IPC buffer and critical data are stored.</p></td>
+<td><p>read/write for Acore</p></td>
 </tr>
 <tr class="row-even"><td><p>XDOMAIN_A_Rserved</p></td>
-<td><p>0x41B0_0000</p></td>
+<td><p>0x41B00000</p></td>
 <td><p>5120K</p></td>
 <td><p>Space for cross domain use.</p></td>
+<td><p>read-only for Acore</p></td>
 </tr>
 <tr class="row-odd"><td><p>XDOMAIN_B_Rserved</p></td>
-<td><p>0x4200_0000</p></td>
+<td><p>0x42000000</p></td>
 <td><p>5120K</p></td>
 <td><p>Space for cross domain use.</p></td>
+<td><p>read/write for Acore</p></td>
 </tr>
-<tr class="row-even"><td><p>OTAFLASH_Reserved</p></td>
-<td><p>0x4250_0000</p></td>
+<tr class="row-even"><td><p>OPTEE_Reserved</p></td>
+<td><p>0x42000000</p></td>
+<td><p>30720K</p></td>
+<td><p>Space for OP-TEE use.</p></td>
+<td><p>read/write for Acore</p></td>
+</tr>
+<tr class="row-odd"><td><p>CFG_REGION_Reserved</p></td>
+<td><p>0x43E00000</p></td>
+<td><p>4K</p></td>
+<td><p>Space for ddr info .</p></td>
+<td><p>read/write for Acore</p></td>
+</tr>
+<tr class="row-even"><td><p>SPL_DDR_Reserved</p></td>
+<td><p>0x43F81000</p></td>
+<td><p>1536K</p></td>
+<td><p>Space for SPL use.</p></td>
+<td><p>read/write for Acore</p></td>
+</tr>
+<tr class="row-odd"><td><p>OTAFLASH_Reserved</p></td>
+<td><p>0x42500000</p></td>
+<td><p>3580K</p></td>
+<td><p>Space fot OTA temp use.</p></td>
+<td><p>read-only for Acore</p></td>
+</tr>
+<tr class="row-even"><td><p>IPC_OTA_Reserved</p></td>
+<td><p>0x44300000</p></td>
 <td><p>5120K</p></td>
-<td><p>Space OTA temp use.</p></td>
+<td><p>Space for OTA IPC use.</p></td>
+<td><p>read/write for Acore</p></td>
 </tr>
 </tbody>
 </table>
-<div class="admonition attention">
-<p class="admonition-title">Attention</p>
-<p>0x40000000 is the starting address of the MCU DRAM. The first instruction of the MCU image startup code (in the startup.s file) will be placed at this address. Please ensure that this location is where the MCU’s first instruction is located. Otherwise, there will be an issue when jumping from SBL to the MCU image for execution. If you want to modify the location of the MCU image’s first instruction, you need to simultaneously modify the SBL code’s address for jumping to the MCU execution, compile a new SBL image, and then run the modified MCU startup address image.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The access permissions listed in the table above are for reference only. Users may modify them according to specific project requirements. The configuration can be found in PreOS_Firewall_Config within the Target.c file under the Target directory.</p>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>extra caution when change, refer to: <a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#linker-script-and-yaml-special-address"><span class="std std-ref">Linker script and YAML special address</span></a>.</p>
+<p>0x40000000 is the starting address of the MCU code. The first instruction of the MCU image startup code (in the startup.s file) will be placed at this address. Please ensure that this location is where the MCU’s first instruction is located. Otherwise, there will be an issue when jumping from SBL to the MCU image for execution. If you want to modify the location of the MCU image’s first instruction, you need to simultaneously modify the SBL code’s address for jumping to the MCU execution, compile a new SBL image, and then run the modified MCU startup address image.</p>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>extra caution when change MCU_DATA, refer to: <a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#linker-script-and-yaml-special-address"><span class="std std-ref">Linker script and YAML special address</span></a>.</p>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>MCU access disabled for the sapce after 0x44800000.</p>
 </div>
 <p>Below is the link file explaining the roles of some variables provided in the linker script:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>MEMORY<span class="w"> </span><span class="o">{</span>
@@ -983,14 +1059,18 @@ which will lead to an SError on Acore.</p></td>
 <span class="w">        </span>FIXVARADDR_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x40004000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>24K<span class="w">    </span><span class="c1"># for debug</span>
 <span class="w">        </span>FLASH<span class="w">               </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x4000A000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>6049K<span class="w">  </span><span class="c1"># OS/APP etc.</span>
 <span class="w">        </span>APP_HEAP_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405F2400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">    </span><span class="c1"># for app malloc</span>
-<span class="w">        </span>LOG_LEGACY_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FA400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for compatibility</span>
+<span class="w">        </span>LOG_LEGACY_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FA400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for log</span>
 <span class="w">        </span>SCMI_IPC_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FC400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>12K<span class="w">    </span><span class="c1"># for scmi</span>
 <span class="w">        </span>PMCFG_Reserved<span class="w">      </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FF400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>2K<span class="w">     </span><span class="c1"># for partionmanagement</span>
 <span class="w">        </span>REGMAP_Reserved<span class="w">     </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FFC00,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>1K<span class="w">     </span><span class="c1"># for regmap</span>
-<span class="w">        </span>IPC_Reserved<span class="w">        </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x40600000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>21504K<span class="w"> </span><span class="c1"># for ipc/ota ipc</span>
-<span class="w">        </span>XDOMAIN_A_Rserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x41B00000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># cross domain A</span>
-<span class="w">        </span>XDOMAIN_B_Rserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x42000000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># cross domain B</span>
-<span class="w">        </span>OTAFLASH_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x42500000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># for OTA temp use</span>
+<span class="w">        </span>IPC_Reserved<span class="w">        </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x40600000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>16384K<span class="w"> </span><span class="c1"># for ipc/ota ipc</span>
+<span class="w">        </span>XDOMAIN_A_Rserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x41600000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># cross domain A</span>
+<span class="w">        </span>XDOMAIN_B_Rserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x41B00000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># cross domain B</span>
+<span class="w">        </span>OPTEE_Reserved<span class="w">      </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x42000000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>30720K<span class="w"> </span><span class="c1"># for optee use</span>
+<span class="w">        </span>CFG_REGION_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x43E00000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>4K<span class="w">     </span><span class="c1"># for spl info region</span>
+<span class="w">        </span>SPL_DDR_Reserved<span class="w">    </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x43E01000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>1536K<span class="w">  </span><span class="c1"># for spl use</span>
+<span class="w">        </span>OTAFLASH_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x43F81000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>3580K<span class="w">  </span><span class="c1"># for OTA temp use</span>
+<span class="w">        </span>IPC_OTA_Reserved<span class="w">    </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x44300000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># for OTA ipc use</span>
 <span class="o">}</span>
 
 SECTIONS<span class="w"> </span><span class="o">{</span>
@@ -1196,7 +1276,10 @@ SECTIONS<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>OTAFLASH_Reserved
 
 <span class="w">        </span><span class="nv">__MCU_DDR_DATA_START</span><span class="w">    </span><span class="o">=</span><span class="w">   </span>ADDR<span class="o">(</span>APP_HEAP_Reserved<span class="o">)</span><span class="p">;</span>
-<span class="w">        </span><span class="nv">__MCU_DDR_DATA_END</span><span class="w">      </span><span class="o">=</span><span class="w">   </span>ENDADDR<span class="o">(</span>OTAFLASH_Reserved<span class="o">)</span><span class="p">;</span>
+<span class="w">        </span><span class="nv">__MCU_DDR_DATA_END</span><span class="w">      </span><span class="o">=</span><span class="w">   </span>ENDADDR<span class="o">(</span>XDOMAIN_B_Rserved<span class="o">)</span><span class="p">;</span>
+
+<span class="w">        </span><span class="nv">__MCU_DDR_DATA_START_2</span><span class="w">  </span><span class="o">=</span><span class="w">   </span>ADDR<span class="o">(</span>SPL_DDR_Reserved<span class="o">)</span><span class="p">;</span>
+<span class="w">        </span><span class="nv">__MCU_DDR_DATA_END_2</span><span class="w">    </span><span class="o">=</span><span class="w">   </span>ENDADDR<span class="o">(</span>IPC_OTA_Reserved<span class="o">)</span><span class="p">;</span>
 
 <span class="w">        </span><span class="nv">__ghsbegin_heap</span><span class="w">         </span><span class="o">=</span><span class="w">   </span>ADDR<span class="o">(</span>APP_HEAP_Reserved<span class="o">)</span><span class="p">;</span>
 <span class="w">        </span><span class="nv">__ghsend_heap</span><span class="w">           </span><span class="o">=</span><span class="w">   </span>ENDADDR<span class="o">(</span>APP_HEAP_Reserved<span class="o">)</span><span class="p">;</span>
@@ -1270,7 +1353,7 @@ MCR<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,
 </tr>
 <tr class="row-even"><td><p>[4:3]</p></td>
 <td><p>SH[1:0]</p></td>
-<td><p>sharebility attribute setting bit.</p></td>
+<td><p>Shareability attribute setting bit.</p></td>
 </tr>
 <tr class="row-odd"><td><p>[2:1]</p></td>
 <td><p>AP[2:1]</p></td>
@@ -1514,7 +1597,7 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,
 </section>
 <section id="tcm-usage-instructions">
 <h2 id="tcm-usage-instructions"><span class="section-number">1.5.6. </span>TCM Usage Instructions<a class="headerlink" href="#tcm-usage-instructions" title="Link to this heading">¶</a></h2>
-<p>On the J6X, each MCU core has a TCM space. For the J6B model:</p>
+<p>On the J6X, each MCU core has a TCM space. For the J6B model, these are the physical address for the TCMs:</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>TCM</p></th>
@@ -1544,42 +1627,56 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,
 <p>Typically, users employ TCM in various ways. Here, we’ll illustrate with two typical scenarios.</p>
 <p>On an ARM R52+ processor, the TCM accessible by a core is determined by these three registers: IMP_ATCMREGIONR, IMP_BTCMREGIONR, and IMP_CTCMREGIONR.</p>
 <p>If these three registers are not configured, then the TCM on J6X can only be accessed through physical addresses. If these three registers are configured, then the Core’s access to its own TCM will be based on the address specified by the register configuration. It can be different from the physical address of the mentioned TCM space, which means that the Core can access its own TCM through this private address.</p>
-<p>For example, for cluster0 core0, if it is configured with a register to map the TCM starting from address 0x08000000, then when core0 accesses address 0, it is accessing its own ATCM. In this case, if cluster1 core0 accesses the external access address 0x09000000, it will also be accessing cluster0 core0’s ATCM area.</p>
+<p>For example, for cluster0 core0, if it is configured with IMP_ATCMREGIONR register to map the ATCM starting from address 0x09200000, then when core0 accesses address 0x09200000, it is accessing its own ATCM. In this case, if cluster1 core0 accesses the external access address 0x09000000, it will also be accessing cluster0 core0’s ATCM area.</p>
 <section id="tcm-typical-scenario-1">
 <span id="id4"></span><h3 id="tcm-typical-scenario-1"><span class="section-number">1.5.6.1. </span>TCM typical scenario 1<a class="headerlink" href="#tcm-typical-scenario-1" title="Link to this heading">¶</a></h3>
-<p>The A, B, and C TCM addresses for each core are contiguous, and the private addresses seen by each core are identical, peripheral access required. The registers involved are as follows：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># core0 TCM register configuration</span>
+<p>The A, BTCM addresses for each core are contiguous, and the private addresses seen by each core are identical, peripheral access required. The registers involved are as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># core0 TCM registers configuration</span>
 ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900001B
 mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_ATCMREGIONR<span class="w"> </span>32KB
 ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900801B
 mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_BTCMREGIONR<span class="w"> </span>32KB
+<span class="p">;</span>disable<span class="w"> </span>ramproten
+mrc<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>IMP_MEMPROTCTLR
+bic<span class="w"> </span>r0,<span class="w"> </span>r0,<span class="w"> </span><span class="c1">#0x1</span>
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span>
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x00000003
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c11,<span class="w"> </span>c0,<span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span>write<span class="w">  </span>IMP_SLAVEPCTLR<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>unprivileged<span class="w"> </span>access
 
-<span class="c1"># core1 TCM register configuration</span>
+<span class="c1"># core1 TCM registers configuration</span>
 ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900001B
-mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_ATCMREGIONR
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_ATCMREGIONR<span class="w"> </span>32KB
 ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900801B
-mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_BTCMREGIONR
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_BTCMREGIONR<span class="w"> </span>32KB
+<span class="p">;</span>disable<span class="w"> </span>ramproten
+mrc<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>IMP_MEMPROTCTLR
+bic<span class="w"> </span>r0,<span class="w"> </span>r0,<span class="w"> </span><span class="c1">#0x1</span>
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span>
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x00000003
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c11,<span class="w"> </span>c0,<span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span>write<span class="w">  </span>IMP_SLAVEPCTLR<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>unprivileged<span class="w"> </span>access
 </pre></div>
 </div>
 </section>
 <section id="tcm-typical-scenario-2">
 <span id="id5"></span><h3 id="tcm-typical-scenario-2"><span class="section-number">1.5.6.2. </span>TCM typical scenario 2<a class="headerlink" href="#tcm-typical-scenario-2" title="Link to this heading">¶</a></h3>
-<p>The A, B, and C TCM addresses for each core are contiguous, and the private addresses seen by each core are different, peripheral access not required. The registers involved are as follows：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># core0 TCM register configuration</span>
+<p>The A, BTCM addresses for each core are contiguous, and the private addresses seen by each core are different, peripheral access not required. The registers involved are as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># core0 TCM registers configuration</span>
 ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900001B
 mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_ATCMREGIONR<span class="w"> </span>32KB
 ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900801B
 mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_BTCMREGIONR<span class="w"> </span>32KB
-mrc<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_MEMPROTCTLR<span class="w"> </span>disable<span class="w"> </span>RAMPROTEN
+<span class="p">;</span>disable<span class="w"> </span>ramproten
+mrc<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>IMP_MEMPROTCTLR
 bic<span class="w"> </span>r0,<span class="w"> </span>r0,<span class="w"> </span><span class="c1">#0x1</span>
 mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span>
 
-<span class="c1"># core1 TCM register configuration</span>
+<span class="c1"># core1 TCM registers configuration</span>
 ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0A00001B
-mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_ATCMREGIONR
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_ATCMREGIONR<span class="w"> </span>32KB
 ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0A00801B
-mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_BTCMREGIONR
-mrc<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_MEMPROTCTLR<span class="w"> </span>disable<span class="w"> </span>RAMPROTEN
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_BTCMREGIONR<span class="w"> </span>32KB
+<span class="p">;</span>disable<span class="w"> </span>ramproten
+mrc<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>IMP_MEMPROTCTLR
 bic<span class="w"> </span>r0,<span class="w"> </span>r0,<span class="w"> </span><span class="c1">#0x1</span>
 mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span>
 </pre></div>
@@ -1587,11 +1684,11 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,
 <p>In the example above, users can modify the base addresses of each TCM according to their requirements, as long as they don’t conflict with other address spaces within the MCU domain. As you can see, in addition to the various TCM registers, IMP_MEMPROTCTLR and IMP_SLAVEPCTLR also need to be configured as needed.</p>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>If need TCM RAM protection functionality，Accessing TCM has special alignment requirements. Simply put, for B and C TCMs in this scenario, writes must be 4-byte aligned, and for A TCM, they must be 8-byte aligned. For detailed information, please refer to <a class="reference external" href="https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation">R52 + TRM Document</a> chapter “Initialization”.</p>
+<p>If need TCM RAM protection functionality，Accessing TCM has special alignment requirements. Simply put, for BTCM in this scenario, writes must be 4-byte aligned, and for ATCM, they must be 8-byte aligned. For detailed information, please refer to <a class="reference external" href="https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation">R52 + TRM Document</a> chapter “Initialization” which related to TCM.</p>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>Remember to add MPU regions corresponding to the configured A/B/CTCM addresses for each core. You’ll need to set these addresses in the MPU regions as readable and writable; otherwise, MCU access to TCM will lead to exceptions.</p>
+<p>Remember to add MPU regions corresponding to the configured A/BTCM addresses for each core. You’ll need to set these addresses in the MPU regions as readable and writable; otherwise, MCU access to TCM will lead to exceptions.</p>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
@@ -1604,8 +1701,8 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,
 </ol>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>MEMORY<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>....
-<span class="w">        </span>ETH<span class="w">             </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0C82F800,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>64K<span class="w">   </span><span class="c1"># for eth code/data in img</span>
-<span class="w">        </span>TCM<span class="w">             </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0A000000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>64K<span class="w">   </span><span class="c1"># for tcm</span>
+<span class="w">        </span>ETH<span class="w">             </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x4000A000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">   </span><span class="c1"># for eth code/data in img</span>
+<span class="w">        </span>TCM<span class="w">             </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x09000000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">   </span><span class="c1"># for tcm</span>
 <span class="w">        </span>....
 <span class="o">}</span>
 </pre></div>
@@ -1613,12 +1710,13 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,
 <ol class="arabic simple" start="2">
 <li><p>In the linker script, you specify where the ETH code and data will reside within SRAM. The generated code and data will then use the corresponding TCM addresses at the instruction level:</p></li>
 </ol>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># eth text/data start from 0x0C82F800 sram space，as shown above ETH memory block</span>
-.eth_text<span class="w"> </span>:<span class="w"> </span>AT<span class="o">(</span>0x0C82F800<span class="o">)</span><span class="w"> </span><span class="o">{</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># eth text/data start from 0x4000A000 sram space，as shown above ETH memory block</span>
+<span class="c1"># 16K max</span>
+.eth_text<span class="w"> </span>:<span class="w"> </span>AT<span class="o">(</span>0x4000A000<span class="o">)</span><span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>*<span class="o">(</span>.eth_text<span class="o">)</span>
 <span class="w">        </span>*<span class="o">(</span>.eth_const<span class="o">)</span>
 <span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>TCM<span class="w"> </span><span class="c1"># when toolchain generated code/data, it will use TCM memory block</span>
-.eth_data<span class="w"> </span>:<span class="w"> </span>AT<span class="o">(</span>0x0C838E80<span class="o">)</span><span class="w"> </span><span class="o">{</span>
+.eth_data<span class="w"> </span>:<span class="w"> </span>AT<span class="o">(</span>0x4000E000<span class="o">)</span><span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>*<span class="o">(</span>.eth_data<span class="o">)</span>
 <span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>.
 
@@ -1646,7 +1744,7 @@ provide<span class="o">(</span><span class="nv">eth_code_and_data_len</span><spa
 <img alt="../../_images/j6b_int_router.png" src="../../_images/j6b_int_router.png"/>
 <p>The blue section represents the ARM setup on the R52+, and the green section represents the Int router</p>
 <p>As seen in the diagram above, some SPI interrupts on the MCU are connected to the Int Router. By configuring the Int Router, interrupts can be triggered and forwarded to cores in different clusters, achieving inter-core interrupt functionality.</p>
-<p>Taking J6B as an example, we reserve the following interrupts for inter-core interrupts and the registers used for software-triggered interrupts are shown in the table below:</p>
+<p>Taking J6B as an example, we reserve the following interrupts for inter-core interrupts, the Int Router registers used and interrupts are shown in the table below:</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head" rowspan="2"><p>INT_ID</p></th>
@@ -1656,17 +1754,17 @@ provide<span class="o">(</span><span class="nv">eth_code_and_data_len</span><spa
 </thead>
 <tbody>
 <tr class="row-odd"><td rowspan="2"><p>232</p></td>
-<td rowspan="2"><p>0x202A_4000U/TRIG0</p></td>
+<td rowspan="2"><p>0x202A4000U/TRIG0</p></td>
 </tr>
 <tr class="row-even"></tr>
 <tr class="row-odd"><td rowspan="2"><p>233</p></td>
-<td rowspan="2"><p>0x202A_4004U/TRIG1</p></td>
+<td rowspan="2"><p>0x202A4004U/TRIG1</p></td>
 </tr>
 <tr class="row-even"></tr>
 </tbody>
 </table>
-<p>If we write 1 to the TRIG0 register, this will trigger interrupt 232, and write 0 will clean the interrupt.</p>
-<p>Below is a code example for configuring and triggering interrupts (using only three interrupts as an example):</p>
+<p>If we write 1 to the TRIG0 register, this will trigger INT 232, and write 0 will clean the interrupt.</p>
+<p>Below is a code example for configuring and triggering interrupts:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define OS_J6B_INT_ROUTER_SW_TRIG_INT0  *((volatile uint32 *)(0x202A4000))</span>
 <span class="cp">#define OS_J6B_INT_ROUTER_SW_TRIG_INT0  *((volatile uint32 *)(0x202A4004))</span>
 
@@ -1704,7 +1802,7 @@ provide<span class="o">(</span><span class="nv">eth_code_and_data_len</span><spa
 <section id="arm-r52-timer-usage">
 <h3 id="arm-r52-timer-usage"><span class="section-number">1.5.8.1. </span>Arm R52+ Timer Usage<a class="headerlink" href="#arm-r52-timer-usage" title="Link to this heading">¶</a></h3>
 <p>Each core of the R52+ has its own generic timer. For scenarios where only one timer is needed, such as the OS scheduling tick, it is recommended to use this timer to improve code portability.</p>
-<p>The following reference code will start the generic timer and issue an interrupt every 1ms:</p>
+<p>The following reference code will start the generic timer and issue an interrupt every 1ms(The syscnt clock frequency is referenced in: <a class="reference internal" href="../mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration_en.html#clock-config"><span class="std std-ref">Reference Clock Frequency</span></a>):</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define SYSCNT_BASE                     (0x20260000U) </span><span class="cm">/**&lt; May vary on different SoCs and needs to be confirmed */</span>
 <span class="cp">#define SYSCNT                          ((SYSCNT_Type *)SYSCNT_BASE)</span>
 <span class="cp">#define SYSCNT_CTRL_OSCON_MASK          (0x1U)</span>
@@ -1838,7 +1936,7 @@ provide<span class="o">(</span><span class="nv">eth_code_and_data_len</span><spa
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

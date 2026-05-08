@@ -30,7 +30,14 @@
 #define TIME_FACTOR			(1000)/**< time factor, ms to s*/
 
 /*softirq thread*/
+/**
+ * The J6B fusa version of libxos.a will increase the usage of thread stacks.
+*/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define MBOX_SOFTIRQ_STACK_SIZE		(XOS_STACK_MIN_SIZE + 1024 * 20)/**< softirq thread stack size*/
+#else
 #define MBOX_SOFTIRQ_STACK_SIZE		(XOS_STACK_MIN_SIZE + 1024 * 10)/**< softirq thread stack size*/
+#endif
 #define MBOX_SOFTIRQ_PRIORITY		(10)/**< softirq thread priority*/
 #define MBOX_SEM_MAX			(1)/**< maximum count of semaphore*/
 
@@ -71,7 +78,7 @@ struct mbox_os_chan {
 	XosSem tx_sem;/**< tx sem*/
 	XosSem softirq_sem;/**< softirq sem*/
 	XosThread softirq_thread;/**< softirq thread*/
-	uint8_t softirq_stack[MBOX_SOFTIRQ_STACK_SIZE];/**< softirq thread stack*/
+	uint8_t softirq_stack[MBOX_SOFTIRQ_STACK_SIZE] __attribute__((aligned(8)));/**< softirq thread stack*/
 	XosMutex tx_lock;/**< tx lock*/
 };
 
@@ -149,7 +156,7 @@ static int32_t mbox_softirq(void *arg, int32_t wake_value)
 
 	return 0;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void hb_mbox_handler(void *arg)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -224,7 +231,7 @@ static void get_chan_data(uint8_t ipcm_id, uint8_t chan_id, struct user_chan_cfg
 	chan->remote_id = ucfg->cdev->remote_id;
 	chan->local_ack_link_mode = ucfg->cdev->local_ack_link_mode;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t open_mbox(struct mbox_os_chan *chan)
 {
 	int32_t ret;
@@ -505,6 +512,7 @@ int32_t os_mbox_close_chan(uint8_t ipcm_id, uint8_t chan_id)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t os_mbox_send(uint8_t ipcm_id, uint8_t chan_id, void *data)
 {
 	int32_t ret;
@@ -635,7 +643,7 @@ int32_t os_mbox_flush(uint8_t ipcm_id, uint8_t chan_id, uint32_t timeout)
 		expire = (uint64_t)timeout * freq / (uint64_t)TIME_FACTOR;
 	}
 
-	ret = -ETIME;
+	ret = 0;
 	count0 = (uint64_t)xos_get_system_cycles() + expire;
 	while ((uint64_t)xos_get_system_cycles() < count0) {
 		/* check ack */
@@ -644,9 +652,15 @@ int32_t os_mbox_flush(uint8_t ipcm_id, uint8_t chan_id, uint32_t timeout)
 			break;
 	}
 
+	if (ret == 0) {
+		ret = flush_mbox(chan);
+	}
+
 	(void)mbox_chan_txdone(chan, ret);
 	if (ret > 0) {
-		return 0;
+		ret = 0;
+	} else {
+		ret = -ETIME;
 	}
 
 	return ret;

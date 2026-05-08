@@ -47,7 +47,7 @@
   
   
     <title>1.6.3. Camera专题: 多路Camera同步</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="1.6.4. Camera专题: 诊断实现与使用说明" href="j6_media_debug_camera_thematic_diag.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -467,6 +467,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -563,7 +577,6 @@
 <p>关于LPWM的trigger源使用，有注意如下：</p>
 <ul class="simple">
 <li><p>多种外部trigger源为多选1，一个LPWM模块只能选其中一种使用。</p></li>
-<li><p>不同的LPWM间通过外部trigger源来同步，选用同一源后可同步。</p></li>
 <li><p>同一LPWM模块的不同channel使用同一trigger源，可配不同的offset/period/duty参数。</p></li>
 </ul>
 </div>
@@ -576,7 +589,6 @@
 <ul class="simple">
 <li><p>J6的trigger源可来自外部GPS设备，或网络ETH PPS。</p></li>
 <li><p>MCU与J6之间也可同步。</p></li>
-<li><p>同J6内的不同LPWM之间可选同一同步源实现。</p></li>
 <li><p>不同的DES可以连接不同的LPWM通道。</p></li>
 <li><p>SerDes可通过Link线缆上的反向通道将LPWM信号透传到Sensor侧，连接为FSYNC，做同步触发。</p></li>
 </ul>
@@ -598,10 +610,10 @@
 <h3 id="id8"><span class="section-number">1.6.3.3.2. </span>Camera同步模式选择<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <p>Sensor曝光输出一般有Master模式(主动曝光输出，按配置，只要开流自动出帧)与Slave模式(等待触发曝光输出，需trigger后才输出)，对于一般运行默认使用Master模式运行，而要同步输出则使用Slave模式。</p>
 <p>以下为AR0820模组的Slave模式说明：</p>
-<p><img alt="image50" src="../../../_images/image501.png"/></p>
+<p><img alt="image50" src="../../../_images/image50.png"/></p>
 <p>同样的slave模式，还有多种同步方式，其中常用的为shutter sync:
 该模式在trigger后固定时间出图(可保证FS时间戳对齐)，且不会丢失trigger信号(即在出图过程中接收到trigger信号，不会被忽略)。</p>
-<p><img alt="image51" src="../../../_images/image515.png"/></p>
+<p><img alt="image51" src="../../../_images/image51.png"/></p>
 <p>配置有如下:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">参见</span><span class="p">:</span> <span class="n">utility</span><span class="o">/</span><span class="n">sensor</span><span class="o">/</span><span class="n">inc</span><span class="o">/</span><span class="n">ar0820_setting</span><span class="o">.</span><span class="n">h</span>
 <span class="n">uint16_t</span> <span class="n">ar0820_trigger_standard_setting</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>

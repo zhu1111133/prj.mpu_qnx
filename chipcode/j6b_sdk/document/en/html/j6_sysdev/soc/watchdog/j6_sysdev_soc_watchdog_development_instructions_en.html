@@ -47,7 +47,7 @@
   
   
     <title>7.2.3. Development Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="7.2.4. Notes" href="j6_sysdev_soc_watchdog_note_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -161,8 +161,8 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SoC</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.2. </span>watchdog</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SOC</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.2. </span>Watchdog</a></li>
       </ul>
     </div>
   </nav>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">7. SoC</a>
+      <a href="../index.html" class="md-nav__link">7. SOC</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -260,7 +260,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">7.2. watchdog</a>
+      <a href="index.html" class="md-nav__link">7.2. Watchdog</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -420,7 +420,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -464,7 +464,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -499,14 +499,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -570,20 +577,20 @@ First, include the header file:</p>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">ioctl</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="n">HB_WDT_START</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">flags</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>【Function Description】</p>
+<p>[Function Description]</p>
 <p>Start the watchdog.</p>
-<p>【Parameter Description】</p>
+<p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] fd: WDT file descriptor</p></li>
 <li><p>[IN] HB_WDT_START: ioctl macro for WDT START</p></li>
 <li><p>[OUT] flags: flag information</p></li>
 </ul>
-<p>【Return Value】</p>
+<p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success</p></li>
 <li><p>Less than 0: Failure</p></li>
 </ul>
-<p>【Compatibility】</p>
+<p>[Compatibility]</p>
 <p>Hardware: J6X</p>
 </section>
 <section id="hb-wdt-restart">
@@ -592,20 +599,20 @@ First, include the header file:</p>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">ioctl</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="n">HB_WDT_RESTART</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">flags</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>【Function Description】</p>
+<p>[Function Description]</p>
 <p>Perform a watchdog feed operation.</p>
-<p>【Parameter Description】</p>
+<p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] fd: WDT file descriptor</p></li>
 <li><p>[IN] HB_WDT_RESTART: ioctl macro for WDT RESTART</p></li>
 <li><p>[OUT] flags: flag information</p></li>
 </ul>
-<p>【Return Value】</p>
+<p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success</p></li>
 <li><p>Less than 0: Failure</p></li>
 </ul>
-<p>【Compatibility】</p>
+<p>[Compatibility]</p>
 <p>Hardware: J6X</p>
 </section>
 <section id="hb-wdt-pause">
@@ -614,20 +621,20 @@ First, include the header file:</p>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">ioctl</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="n">HB_WDT_PAUSE</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">flags</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>【Function Description】</p>
+<p>[Function Description]</p>
 <p>Pause the watchdog.</p>
-<p>【Parameter Description】</p>
+<p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] fd: WDT file descriptor</p></li>
 <li><p>[IN] HB_WDT_PAUSE: ioctl macro for WDT PAUSE</p></li>
 <li><p>[OUT] flags: flag information</p></li>
 </ul>
-<p>【Return Value】</p>
+<p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success</p></li>
 <li><p>Less than 0: Failure</p></li>
 </ul>
-<p>【Compatibility】</p>
+<p>[Compatibility]</p>
 <p>Hardware: J6X</p>
 </section>
 <section id="hb-wdt-proceed">
@@ -636,42 +643,42 @@ First, include the header file:</p>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">ioctl</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="n">HB_WDT_PROCEED</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">flags</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>【Function Description】</p>
+<p>[Function Description]</p>
 <p>Resume the watchdog after it has been paused.</p>
-<p>【Parameter Description】</p>
+<p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] fd: WDT file descriptor</p></li>
 <li><p>[IN] HB_WDT_PROCEED: ioctl macro for WDT PROCEED</p></li>
 <li><p>[OUT] flags: flag information</p></li>
 </ul>
-<p>【Return Value】</p>
+<p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success</p></li>
 <li><p>Less than 0: Failure</p></li>
 </ul>
-<p>【Compatibility】</p>
+<p>[Compatibility]</p>
 <p>Hardware: J6X</p>
 </section>
 <section id="hb-wdt-settimeout">
 <span id="id5"></span><h3 id="hb-wdt-settimeout"><span class="section-number">7.2.3.1.5. </span>HB_WDT_SETTIMEOUT<a class="headerlink" href="#hb-wdt-settimeout" title="Link to this heading">¶</a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">int</span> <span class="n">flags</span> <span class="o">=</span> <span class="mi">50</span><span class="p">;</span> <span class="o">//</span> <span class="mi">50</span> <span class="n">represents</span> <span class="n">the</span> <span class="n">timeout</span> <span class="n">value</span> <span class="n">to</span> <span class="n">be</span> <span class="nb">set</span><span class="p">,</span> <span class="ow">in</span> <span class="n">milliseconds</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">int</span> <span class="n">flags</span> <span class="o">=</span> <span class="mi">50</span><span class="p">;</span> <span class="o">//</span> <span class="n">Input</span><span class="p">:</span> <span class="n">timeout</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">milliseconds</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">ioctl</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="n">HB_WDT_SETTIMEOUT</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">flags</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>【Function Description】</p>
+<p>[Function Description]</p>
 <p>Set the watchdog timeout value, in milliseconds.</p>
-<p>【Parameter Description】</p>
+<p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] fd: WDT file descriptor</p></li>
 <li><p>[IN] HB_WDT_SETTIMEOUT: ioctl macro for WDT SETTIMEOUT</p></li>
 <li><p>[IN] flags: the timeout value to be set, in milliseconds</p></li>
 </ul>
-<p>【Return Value】</p>
+<p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success</p></li>
 <li><p>Less than 0: Failure</p></li>
 </ul>
-<p>【Compatibility】</p>
+<p>[Compatibility]</p>
 <p>Hardware: J6X</p>
 </section>
 <section id="hb-wdt-gettimeout">
@@ -680,20 +687,20 @@ First, include the header file:</p>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">ioctl</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="n">HB_WDT_GETTIMEOUT</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">flags</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>【Function Description】</p>
+<p>[Function Description]</p>
 <p>Get the watchdog timeout value, in milliseconds.</p>
-<p>【Parameter Description】</p>
+<p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] fd: WDT file descriptor</p></li>
 <li><p>[IN] HB_WDT_GETTIMEOUT: ioctl macro for WDT GETTIMEOUT</p></li>
 <li><p>[OUT] flags: the obtained watchdog timeout value, in milliseconds</p></li>
 </ul>
-<p>【Return Value】</p>
+<p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success</p></li>
 <li><p>Less than 0: Failure</p></li>
 </ul>
-<p>【Compatibility】</p>
+<p>[Compatibility]</p>
 <p>Hardware: J6X</p>
 </section>
 <section id="hb-wdt-gettimeleft">
@@ -702,20 +709,20 @@ First, include the header file:</p>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">ioctl</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="n">HB_WDT_GETTIMELEFT</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">flags</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>【Function Description】</p>
+<p>[Function Description]</p>
 <p>Get the remaining timeout time of the current watchdog feeding cycle, in milliseconds.</p>
-<p>【Parameter Description】</p>
+<p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] fd: WDT file descriptor</p></li>
 <li><p>[IN] HB_WDT_GETTIMELEFT: ioctl macro for WDT GETTIMELEFT</p></li>
 <li><p>[OUT] flags: the remaining timeout time of the current watchdog feeding cycle, in milliseconds</p></li>
 </ul>
-<p>【Return Value】</p>
+<p>[Return Value]</p>
 <ul class="simple">
 <li><p>0: Success</p></li>
 <li><p>Less than 0: Failure</p></li>
 </ul>
-<p>【Compatibility】</p>
+<p>[Compatibility]</p>
 <p>Hardware: J6X</p>
 </section>
 </section>
@@ -768,7 +775,7 @@ First, include the header file:</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

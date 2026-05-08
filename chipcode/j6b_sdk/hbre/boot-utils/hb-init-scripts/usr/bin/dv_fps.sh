@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 CURD=`pwd`
 
@@ -33,7 +33,7 @@ EOF
 # get current time
 CURT()
 {
-	date +%y%m%d_%T.%6N
+	date +%y%m%d_%T
 }
 
 # clean and init logfile.

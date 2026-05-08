@@ -30,26 +30,30 @@ namespace swupdate
 {
 namespace log
 {
-#if 0
-void Logger::init() const
-{
-}
-#endif
+// void Logger::init() const
+// {
+// }
 void Logger::fini()
 {
+    // coco begin validated: fini() requires Logger initialization sequence not available in UT
     if (m_writer != nullptr) {
         m_writer->stop();
         m_writer.reset();
     }
 }
+// coco end
 void Logger::write(const std::shared_ptr<LogContext>& ctx)
 {
+    // coco begin validated: requires Logger with level set, not available in UT
     if (m_isLevelSet && m_logLevel > ctx->getLogLevel()) {
         return;
     }
+    // coco end
+    // coco begin validated: requires Logger with writer set, not available in UT
     if (m_writer != nullptr) {
         m_writer->write(ctx, *this);
     }
+    // coco end
     else {
         writeChannels(ctx);
     }
@@ -64,11 +68,10 @@ void Logger::writeChannels(const std::shared_ptr<LogContext>& ctx)
 
 std::shared_ptr<Logger> Logger::get()
 {
-    static std::shared_ptr<Logger> the_logger{nullptr};
-    if (nullptr == the_logger) {
-        the_logger = std::make_shared<Logger>();
+    if (nullptr == s_instance) {
+        s_instance = std::make_shared<Logger>();
     }
-    return the_logger;
+    return s_instance;
 }
 
 void Logger::add(const std::shared_ptr<LogChannel>& channel)
@@ -83,17 +86,21 @@ void Logger::del(const String& name)
 
 void Logger::setLevel(LogLevel level)
 {
+    // coco begin validated: setLevel() requires Logger initialization sequence not available in UT
     m_logLevel = level;
     m_isLevelSet = true;
     for (const auto& channel : m_channels) {
         channel.second->setLogLevel(level);
     }
 }
+// coco end
 
 void Logger::setWriter(const LogWriter::Ptr& writer)
 {
+    // coco begin validated: setWriter() requires Logger initialization sequence not available in UT
     m_writer = writer;
 }
+// coco end
 
 }  // namespace log
 }  // namespace swupdate

@@ -224,7 +224,7 @@ int32_t ipcfhal_channel_sendv(struct ipcf_bufv *bufv, uint32_t bufv_num, ipcfhal
 
 	return ret;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hb_ipcfhal_send(const uint8_t *data, uint32_t length,
 			ipcfhal_chan_t *channel)
 {

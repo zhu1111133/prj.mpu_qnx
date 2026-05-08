@@ -47,7 +47,7 @@
   
   
     <title>3.22.2. 概览</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.22.3. 配置文档" href="mcu_mcallcdd_crc_2_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -497,6 +497,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -549,6 +556,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -597,9 +618,9 @@
 <ul class="simple">
 <li><p>系统支持完整的连续内存分配和操作机制</p></li>
 <li><p>该软件目前是根据基本场景设计的，可扩展，但不能完全覆盖所有产品需求</p></li>
-<li><p>符合AUTOSAR4.4.0规范</p></li>
+<li><p>符合 <strong>AUTOSAR4.4.0</strong> 规范</p></li>
 <li><p>支持初始化和结果异或值配置</p></li>
-<li><p>最大支持计算长度为4M</p></li>
+<li><p>最大支持计算长度为 <strong>4M</strong></p></li>
 <li><p>支持起始地址配置</p></li>
 <li><p>支持CRC8计算</p></li>
 <li><p>支持CRC16计算</p></li>
@@ -613,7 +634,7 @@
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.22.2.2. </span>依赖<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>DET：DET模块用于启用开发错误检测。使用的API函数是Det_ReportError()。开发错误检测的激活/停用可使用Development Error Detection 配置参数进行配置。</p></li>
+<li><p>DET：DET模块用于启用开发错误检测。使用的API函数是 <strong>Det_ReportError()</strong> 。开发错误检测的激活/停用可使用 <strong>Development Error Detection</strong> 配置参数进行配置。</p></li>
 <li><p>Common：Common模块包含所有MCAL模块所需的通用文件/定义。</p></li>
 <li><p>RESOURCE：RESOURCE模块用于选择微控制器衍生产品。</p></li>
 <li><p>OS：操作系统模块用于操作系统配置。模块需要操作系统来检索应用信息。</p></li>
@@ -642,7 +663,12 @@
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.22.2.5. </span>描述<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <p>循环冗余校验(CRC)是数字网络和存储设备中常用的错误检测方式，用于检测原始数据的意外更改</p>
-<p>CRC模块使用具体CRC硬件为实现CRC计算提供支持。主要功能包括：软件计算、查找表计算和一系列硬件计算API</p>
+<p>CRC模块使用具体CRC硬件为实现CRC计算提供支持。主要功能包括：</p>
+<ul class="simple">
+<li><p>软件计算</p></li>
+<li><p>查表计算</p></li>
+<li><p>一系列硬件计算API</p></li>
+</ul>
 <p>其中，硬件计算API主要服务于上层软件，可用于完成配置CRC和启动CRC计算等功能</p>
 <figure class="align-default">
 <img alt="" src="../../../_images/overview5.png"/>

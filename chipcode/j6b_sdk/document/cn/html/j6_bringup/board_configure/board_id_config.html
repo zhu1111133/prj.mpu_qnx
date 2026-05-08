@@ -46,8 +46,8 @@
   
   
   
-    <title>1.2. Board Id 定义和适配</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <title>1.2. Board ID 定义和适配</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,10 +62,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="1.3. Uboot DTS的定义和适配" href="uboot_dts_config.html" />
+    <link rel="next" title="1.3. U-Boot DTS的定义和适配" href="uboot_dts_config.html" />
     <link rel="prev" title="1.1. Build系统建立一个board支持" href="add_board_support_qnx.html" />
   
    
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 1.2. Board Id 定义和适配 </span>
+          <span class="md-header-nav__topic"> 1.2. Board ID 定义和适配 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -226,9 +226,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.2. Board Id 定义和适配 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.2. Board ID 定义和适配 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">1.2. Board Id 定义和适配</a>
+      <a href="#" class="md-nav__link md-nav__link--active">1.2. Board ID 定义和适配</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -241,21 +241,21 @@
     <li class="md-nav__item">
     
     
-      <a href="uboot_dts_config.html" class="md-nav__link">1.3. Uboot DTS的定义和适配</a>
+      <a href="uboot_dts_config.html" class="md-nav__link">1.3. U-Boot DTS的定义和适配</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="uboot_defconfig.html" class="md-nav__link">1.4. Uboot Config定义</a>
+      <a href="uboot_defconfig.html" class="md-nav__link">1.4. U-Boot Config定义</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="kernel_dts_config.html" class="md-nav__link">1.5. System DTS的定义和适配</a>
+      <a href="kernel_dts_config.html" class="md-nav__link">1.5. OS DTS的定义和适配</a>
       
     
     </li>
@@ -354,6 +354,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -377,9 +391,9 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="board-id">
-<h1 id="j6-bringup-board-configure-board-id-config--page-root"><span class="section-number">1.2. </span>Board Id 定义和适配<a class="headerlink" href="#j6-bringup-board-configure-board-id-config--page-root" title="Link to this heading">¶</a></h1>
-<p>J6B的&lt;board id&gt;主要用于区分不同的硬件形态的板子，每一种不同型态的板子都需要有一个唯一的&lt;board id&gt;与其对应。&lt;board id&gt;由1个16进制数字组成，范围从&lt;0x0&gt;到&lt;0xf&gt;，该id会映射成J6B soc的adc采样的电压数据。</p>
-<p>J6X系列的新板卡设计前需要与地平线联系，申请一个唯一的&lt;board id&gt;，并根据该id号设计对应的板卡。</p>
+<h1 id="j6-bringup-board-configure-board-id-config--page-root"><span class="section-number">1.2. </span>Board ID 定义和适配<a class="headerlink" href="#j6-bringup-board-configure-board-id-config--page-root" title="Link to this heading">¶</a></h1>
+<p>J6B的Board ID主要用于区分不同硬件设计的板卡，每一种不同类型的板卡都需要有一个唯一的Board ID与其对应。Board ID由1个16进制数字组成，范围从&lt;0x0&gt;到&lt;0xff&gt;，该ID被转换为J6X SOC ADC通道采样的电压值。</p>
+<p>J6X系列的新板卡设计前需要与地平线联系，申请一个唯一的Board ID，并根据该Board ID号设计对应的板卡。</p>
 </section>
 
 
@@ -406,12 +420,12 @@
             </a>
           
           
-            <a href="uboot_dts_config.html" title="1.3. Uboot DTS的定义和适配"
+            <a href="uboot_dts_config.html" title="1.3. U-Boot DTS的定义和适配"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.3. </span>Uboot DTS的定义和适配 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.3. </span>U-Boot DTS的定义和适配 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

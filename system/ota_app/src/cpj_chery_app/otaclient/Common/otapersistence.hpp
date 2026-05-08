@@ -425,25 +425,45 @@ public:
         return per->GetValue(FLAG, defaultValue);
     }
 
-    // - test for system mode
-    // enum class ModeType : UInt8
+    // - test for secure boot mode
+    // enum class SecureBootMode : UInt8
     // {
-    //     kUpdate = 0,
-    //     kNormal = 1,
+    //     NonSecure = 0,
+    //     Secure = 1,
     //     kInvalid = 0xFF,
     // };
-    static void setSystemMode(const Persistence::Ptr& per, UInt8 value)
-    {
-        const String FLAG{"SystemMode"};
-        std::ignore = per->StoreValue(FLAG, value);
-    }
 
-    static UInt8 getSystemMode(const Persistence::Ptr& per, UInt8 defaultValue)
+    static UInt8 getSecureBootMode(const Persistence::Ptr& per, UInt8 defaultValue)
     {
-        const String FLAG{"SystemMode"};
+        const String FLAG{"SecureBoot"};
         return per->GetValue(FLAG, defaultValue);
     }
 
+    // - test for Dummy Security Container
+    // enum class DummySecurityContainer : UInt8
+    // {
+    //     SecurityContainer = 0,
+    //     DummySecurityContainer = 1,
+    //     kInvalid = 0xFF,
+    // };
+
+    static UInt8 getDummySecurityContainer(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"DummySecurityContainer"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
+    static void setBlockPartitionSwitchFlag(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"BlockPartitionSwitchFlagField"};
+        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
+    }
+    static Bool getBlockPartitionSwitchFlag(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"BlockPartitionSwitchFlagField"};
+        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+    }
+    
 };
 
 }  // namespace otaclient

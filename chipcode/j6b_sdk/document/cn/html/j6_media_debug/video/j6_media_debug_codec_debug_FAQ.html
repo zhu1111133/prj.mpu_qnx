@@ -47,7 +47,7 @@
   
   
     <title>7.5. 常见问题</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="8. 视频通路配置指南" href="../vio_config/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -343,6 +343,8 @@
         <li class="md-nav__item"><a href="#cbravbr" class="md-nav__link">7.5.2.9. CBR或AVBR模式编码输出码率不符合预期</a>
         </li>
         <li class="md-nav__item"><a href="#h265vbrssd0" class="md-nav__link">7.5.2.10. H265VBR编码获取SSD结果为0问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#ion" class="md-nav__link">7.5.2.11. 驱动预留ION内存优化问题</a>
         </li></ul>
             </nav>
         </li>
@@ -449,6 +451,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -502,6 +518,8 @@
         <li class="md-nav__item"><a href="#cbravbr" class="md-nav__link">7.5.2.9. CBR或AVBR模式编码输出码率不符合预期</a>
         </li>
         <li class="md-nav__item"><a href="#h265vbrssd0" class="md-nav__link">7.5.2.10. H265VBR编码获取SSD结果为0问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#ion" class="md-nav__link">7.5.2.11. 驱动预留ION内存优化问题</a>
         </li></ul>
             </nav>
         </li>
@@ -537,7 +555,7 @@
 <section id="gop">
 <h3 id="gop"><span class="section-number">7.5.1.2. </span>GOP配置问题<a class="headerlink" href="#gop" title="Link to this heading">¶</a></h3>
 <p>问题背景：在J6上H265帧每次publish的时候，每个GOP的组合是怎么样的呢？会使用到P帧吗？每帧里支持独立解码吗？会在每帧中插入SPS和PPS吗？</p>
-<p>问题解答：GOP结构是需要用户配置的，可以支持全I帧和IP帧的模块；如果是全IDR帧的话，是支持独立解码的，需要配置全I帧的gop结构和Intra
+<p>问题解答：GOP结构是需要用户配置的，可以支持全I帧或IP帧的模块；如果是全IDR帧的话，是支持独立解码的，需要配置全I帧的gop结构和Intra
 period=1；每个IDR帧是否要插入sps/pps/vps，可以通过接口hb_mm_mc_request_idr_header选择，默认都会加。</p>
 </section>
 <section id="userdata">
@@ -635,7 +653,7 @@ range是可以设置vui信息的，这样通过ffmpeg解码时根据vui信息指
 <section id="id5">
 <h3 id="id5"><span class="section-number">7.5.2.8. </span>当编码大片蓝天时，出现了一些异常的条纹<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <p>问题背景：当编码大片蓝天时，出现了一些异常的条纹形状是什么原因？</p>
-<img alt="" class="align-center" src="../../_images/image141.png"/>
+<img alt="" class="align-center" src="../../_images/image14.png"/>
 <p>问题解答：原始图片中存在较多的噪点，压缩后噪点分布不规律，看着像是条纹状，其实是对噪点压缩导致，这种现象属于codec硬件特性，无法消除。</p>
 </section>
 <section id="cbravbr">
@@ -650,6 +668,19 @@ range是可以设置vui信息的，这样通过ffmpeg解码时根据vui信息指
 <section id="h265vbrssd0">
 <h3 id="h265vbrssd0"><span class="section-number">7.5.2.10. </span>H265VBR编码获取SSD结果为0问题<a class="headerlink" href="#h265vbrssd0" title="Link to this heading">¶</a></h3>
 <p>若输入YUV过于简单，H265VBR可能以很小QP的编码，此时vpu上报ssd为0是正常情况；表明编码器高效压缩了简单内容，重建数据与原始输入数据一致。</p>
+</section>
+<section id="ion">
+<h3 id="ion"><span class="section-number">7.5.2.11. </span>驱动预留ION内存优化问题<a class="headerlink" href="#ion" title="Link to this heading">¶</a></h3>
+<p>videosys进程拉起时默认会申请两种预留内存：</p>
+<ol class="arabic simple">
+<li><p><strong>code buffer(固定3MB)</strong>：用于运行VPU固件代码，没有优化空间。</p></li>
+<li><p><strong>work buffer(1.875MB*实例数量)</strong>：用于存储VPU中各实例的状态，根据应用场景可进行一定调整。</p></li>
+</ol>
+<p>优化方法说明：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>init.rc中驱动拉起命令：videosys<span class="w"> </span>-i<span class="w"> </span>/userdata/vpu_instance.cfg，文件不存在或数值超过<span class="o">(</span><span class="m">1</span>,32<span class="o">]</span>范围时，默认为16。
+</pre></div>
+</div>
+<p>当内存资源紧张时，可以根据应用场景修改/userdata/vpu_instance.cfg调整实例数量上限，从而减少ION内存预留。</p>
 </section>
 </section>
 <section id="id6">

@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics, Inc.
@@ -39,6 +40,22 @@ uint8_t hw_fps
 #define FULLMWBGAIN_GB		(0xA2AC)
 #define FULLMWBGAIN_B		(0xA2AE)
 
+// nframe reg switch
+// ID0
+#define ID0_IMX728_SP1       (0xBF08)    /* SP1 exposure time [31:0] */
+#define ID0_IMX728_SP2       (0xBF10)    /* SP2 exposure time [31:0] */
+
+#define ID0_FME_SENSAGAIN    (0xBF24)    /* SP1_HCG again [16:0] */
+#define ID0_FME_SENSDGAIN    (0xBF38)    /* dgain [16:0] */
+
+// ID1
+#define ID1_IMX728_SP1       (0xBF4C)    /* SP1 exposure time [31:0] */
+#define ID1_IMX728_SP2       (0xBF54)    /* SP2 exposure time [31:0] */
+#define ID1_IMX728_SP_10MS    (0x3C0)    /* SP1/SP2 exposure time 10ms */
+
+#define ID1_FME_SENSAGAIN    (0xBF68)    /* SP1_HCG again [16:0] */
+#define ID1_FME_SENSDGAIN    (0xBF7C)    /* dgain [16:0] */
+
 #define IMX728_VMAX_OFFSET	(0x9750)
 #define IMX728_VMAX         (0x6140)
 #define IMX728_30FPS_VMAX   (2400)
@@ -52,6 +69,16 @@ uint8_t hw_fps
 #define IMX728_FIRMWARE_VERSION_ADDR   (0x131BC)
 #define IMX728_FIRMWARE_CUSTOM_VERSION (0xBC3C)
 #define IMX728_CUSTOM_FPS_REG (0xBC38)
+#define BUF_LEN             (256)
+
+typedef struct {
+	uint16_t sp1_high;
+	uint16_t sp1_low;
+	uint16_t sp2_high;
+	uint16_t sp2_low;
+	uint16_t again;
+	uint16_t dgain;
+} line_gain_control_t;
 
 #ifndef I2C_SMBUS_BLOCK_MAX
 #define I2C_SMBUS_BLOCK_MAX 32
@@ -221,7 +248,24 @@ static uint32_t fault_notification_mode_setting[] = {
 // #define INDEX_OF_18_DB    28U
 // #define INDEX_OF_24_DB    37U
 // #define INDEX_OF_LAST     (INDEX_OF_24_DB - INDEX_OF_18_DB)
+#define COMPARE_AND_ASSIGN(value, preset1, preset2)	\
+	do {		\
+		if ((value) <= (preset1))		\
+			(value) = (preset1);		\
+		else if ((value) >= (preset2))	\
+			(value) = (preset2);		\
+	} while (0)
 
+typedef struct {
+	uint16_t cf0_3200_val;
+	uint16_t cf0_6500_val;
+	uint16_t cf1_3200_val;
+	uint16_t cf1_6500_val;
+	uint16_t cf2_3200_val;
+	uint16_t cf2_6500_val;
+	uint16_t cf3_3200_val;
+	uint16_t cf3_6500_val;
+} color_temperature_values_t;
 
 enum BMODE_TYPE {
     LCE_M24B0F120D12_S1R0T4E5,
@@ -37247,6 +37291,123 @@ static uint32_t imx728_emb_only_disable[] = {
 	0x1708, 0x00,
 	0xb5a2, 0x37,	// OB disable
 	0xb6a3, 0x37,
+};
+
+static uint32_t ae_reg_array_base[] = {
+    0x98DC, 0x10,  // IMX728_SP1_high
+    0x98DD, 0x27,
+    0x98DE, 0x00,  // IMX728_SP1_low
+    0x98DF, 0x00,
+    0x98E4, 0x10,  // IMX728_SP2_high
+    0x98E5, 0x27,
+    0x98E6, 0x00,  // IMX728_SP2_low
+    0x98E7, 0x00,
+    0x98F8, 0xb4,  // FME_SENSAGAIN
+    0x98F9, 0x00,
+    0x9918, 0x00,  // FME_SENSDGAIN
+    0x9919, 0x00,
+};
+
+static uint32_t ae_reg_array_base_nframe[] = {
+    0xBF08, 0x90,  // ID0_IMX728_SP1_high
+    0xBF09, 0x00,
+    0xBF0A, 0x00,  // ID0_IMX728_SP1_low
+    0xBF0B, 0x00,
+    0xBF10, 0x90,  // ID0_IMX728_SP2_high
+    0xBF11, 0x00,
+    0xBF12, 0x00,  // ID0_IMX728_SP2_low
+    0xBF13, 0x00,
+    0xBF24, 0xF0,  // ID0_FME_SENSAGAIN
+    0xBF25, 0x00,
+    0xBF38, 0x00,  // ID0_FME_SENSDGAIN
+    0xBF39, 0x00,
+    0xBF4C, 0xC0,  // ID1_IMX728_SP1_high
+    0xBF4D, 0x03,
+    0xBF4E, 0x00,  // ID1_IMX728_SP1_low
+    0xBF4F, 0x00,
+    0xBF54, 0xC0,  // ID1_IMX728_SP2_high
+    0xBF55, 0x03,
+    0xBF56, 0x00,  // ID1_IMX728_SP2_low
+    0xBF57, 0x00,
+    0xBF68, 0xF0,  // ID1_FME_SENSAGAIN
+    0xBF69, 0x00,
+    0xBF7C, 0x00,  // ID1_FME_SENSDGAIN
+    0xBF7D, 0x00,
+};
+
+static uint32_t awb_reg_array_base[] = {
+    0x9CBC, 0x83,  // SP1L_CF0_Y0
+    0x9CBD, 0x0f,
+    0x9CBE, 0x83,  // SP1L_CF0_Y1
+    0x9CBF, 0x0f,
+    0x9CC0, 0x8f,  // SP1L_CF1_Y0
+    0x9CC1, 0x0f,
+    0x9CC2, 0x8f,  // SP1L_CF1_Y1
+    0x9CC3, 0x0f,
+    0x9CC4, 0x6b,  // SP1L_CF2_Y0
+    0x9CC5, 0x0f,
+    0x9CC6, 0x6b,  // SP1L_CF2_Y1
+    0x9CC7, 0x0f,
+    0x9CC8, 0x99,  // SP1L_CF3_Y0
+    0x9CC9, 0x0f,
+    0x9CCA, 0x99,  // SP1L_CF3_Y1
+    0x9CCB, 0x0f,
+    0x9CCC, 0x4d,  // SP1EC_CF0_Y0
+    0x9CCD, 0x0f,
+    0x9CCE, 0x4d,  // SP1EC_CF0_Y1
+    0x9CCF, 0x0f,
+    0x9CD0, 0x7b,  // SP1EC_CF1_Y0
+    0x9CD1, 0x0f,
+    0x9CD2, 0x7b,  // SP1EC_CF1_Y1
+    0x9CD3, 0x0f,
+    0x9CD4, 0x54,  // SP1EC_CF2_Y0
+    0x9CD5, 0x0f,
+    0x9CD6, 0x54,  // SP1EC_CF2_Y1
+    0x9CD7, 0x0f,
+    0x9CD8, 0x8f,  // SP1EC_CF3_Y0
+    0x9CD9, 0x0f,
+    0x9CDA, 0x8f,  // SP1EC_CF3_Y1
+    0x9CDB, 0x0f,
+    0x9CDC, 0xb7,  // SP2_CF0_Y0
+    0x9CDD, 0x11,
+    0x9CDE, 0xb7,  // SP2_CF0_Y1
+    0x9CDF, 0x11,
+    0x9CE0, 0x00,  // SP2_CF1_Y0
+    0x9CE1, 0x12,
+    0x9CE2, 0x00,  // SP2_CF1_Y1
+    0x9CE3, 0x12,
+    0x9CE4, 0xfa,  // SP2_CF2_Y0
+    0x9CE5, 0x11,
+    0x9CE6, 0xfa,  // SP2_CF2_Y1
+    0x9CE7, 0x11,
+    0x9CE8, 0x6a,  // SP2_CF3_Y0
+    0x9CE9, 0x11,
+    0x9CEA, 0x6a,  // SP2_CF3_Y1
+    0x9CEB, 0x11,
+    0x9CEC, 0x48,  // SP1VS_CF0_Y0
+    0x9CED, 0x0f,
+    0x9CEE, 0x48,  // SP1VS_CF0_Y1
+    0x9CEF, 0x0f,
+    0x9CF0, 0x8b,  // SP1VS_CF1_Y0
+    0x9CF1, 0x0f,
+    0x9CF2, 0x8b,  // SP1VS_CF1_Y1
+    0x9CF3, 0x0f,
+    0x9CF4, 0x76,  // SP1VS_CF2_Y0
+    0x9CF5, 0x0f,
+    0x9CF6, 0x76,  // SP1VS_CF2_Y1
+    0x9CF7, 0x0f,
+    0x9CF8, 0x9c,  // SP1VS_CF3_Y0
+    0x9CF9, 0x0f,
+    0x9CFA, 0x9c,  // SP1VS_CF3_Y1
+    0x9CFB, 0x0f,
+    0xA2A8, 0x00,  // FULLMWBGAIN_R
+    0xA2A9, 0x01,
+    0xA2AA, 0x00,  // FULLMWBGAIN_GR
+    0xA2AB, 0x01,
+    0xA2AC, 0x00,  // FULLMWBGAIN_GB
+    0xA2AD, 0x01,
+    0xA2AE, 0x00,  // FULLMWBGAIN_B
+    0xA2AF, 0x01,
 };
 
 #endif  // UTILITY_SENSOR_INC_IMX728STD_SETTING_H_

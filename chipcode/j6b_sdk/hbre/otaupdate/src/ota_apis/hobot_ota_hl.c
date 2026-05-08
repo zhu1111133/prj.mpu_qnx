@@ -171,7 +171,7 @@ int32_t otaInitLib(void)
 		g_is_ota_init = true;
 	}
 	g_upgrade_info.result = UPGRADE_NOT_START;
-	snprintf(g_upgrade_info.part_name, sizeof(g_upgrade_info.part_name), "idle_state");
+	(void)snprintf(g_upgrade_info.part_name, sizeof(g_upgrade_info.part_name), "idle_state");
 
 	return 0;
 }
@@ -242,7 +242,7 @@ int32_t otaGetLibVersion(char *version, int32_t len)
 		goto exit;
 	}
 	memset(version, 0, (size_t)len);
-	snprintf(version, (size_t)len, "%s", OTA_LIB_VERSION);
+	(void)snprintf(version, (size_t)len, "%s", OTA_LIB_VERSION);
 	ret = (int32_t)OTA_SUCCESS;
 #else
 	ret = -OTAERR_PLAT_UNSUPPORT;
@@ -293,7 +293,7 @@ int32_t otaGetSysVersion(char *version, int32_t len)
 	}
 
 	memset(version, 0, (size_t)len);
-	snprintf(version, (size_t)len, "%s", sys_ver);
+	(void)snprintf(version, (size_t)len, "%s", sys_ver);
 	return (int32_t)OTA_SUCCESS;
 }
 
@@ -387,7 +387,7 @@ int32_t otaGetUpdatingImageName(char *image_name, int32_t len)
 		return -(int32_t)OTAERR_SHORTBUF;
 	}
 	memset(image_name, 0, (size_t)len);
-	snprintf(image_name, (size_t)len, "%s", g_upgrade_info.part_name);
+	(void)snprintf(image_name, (size_t)len, "%s", g_upgrade_info.part_name);
 	return (int32_t)OTA_SUCCESS;
 }
 
@@ -575,6 +575,7 @@ int32_t otaRequestStart(const char *zip_path, ota_update_owner_e owner)
 	char *cmd[] = { PROCESS_NAME, "-z", NULL, "-p", PIPE_FILE, NULL, NULL };
 	char *env[] = { NULL, NULL, NULL };
 	char  env_ld[512] = { 0 };
+	char  env_path[512] = { 0 };
 
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
@@ -599,12 +600,23 @@ int32_t otaRequestStart(const char *zip_path, ota_update_owner_e owner)
 
 	/* /ota/process/process -z "zip_path" -p /tmp/ota_pipe */
 	/*temp code*/
+	// coverity[cert_env33_c_violation:SUPPRESS]
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	const char *ld_env = getenv("LD_LIBRARY_PATH");
 	//OTA_LOGINFO("LD:%s\n", ld_env);
-	snprintf(env_ld, sizeof(env_ld), "LD_LIBRARY_PATH=%s", ld_env);
+	(void)snprintf(env_ld, sizeof(env_ld), "LD_LIBRARY_PATH=%s", ld_env);
+	// coverity[cert_env33_c_violation:SUPPRESS]
+	// coverity[cert_err33_c_violation:SUPPRESS]
+	const char *path_env = getenv("PATH");
+	if (path_env != NULL) {
+		(void)snprintf(env_path, sizeof(env_path), "PATH=%s", path_env);
+	    } else {
+		(void)snprintf(env_path, sizeof(env_path), "PATH=");
+	    }
 	env[0] = env_ld;
+	env[1] = env_path;
 	#ifdef __QNX__
-	env[1] = "QH_LOG_CONFIG_CTX=all:slog2=info";
+	env[2] = "QH_LOG_CONFIG_CTX=all:slog2=info";
 	#endif
 
 	//printf("path:%s, cmd:%s, env:%s\n", process_path, cmd[1], env[0]);

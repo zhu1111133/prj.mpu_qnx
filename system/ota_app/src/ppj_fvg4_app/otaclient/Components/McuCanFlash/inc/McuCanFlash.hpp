@@ -1,5 +1,3 @@
-
-
 /// ==============================================================================
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
@@ -55,6 +53,21 @@ using swupdate::per::Persistence;
 #pragma pack(push)
 #pragma pack(1)
 #pragma pack(pop)
+
+constexpr Int32 SMP_1KB_LEN = 1024; /**< sample send and recv data length */
+constexpr Int32 SMP_4KB_LEN = 1024 * 4; /**< sample send and recv data length */
+constexpr Int32 PAYLOAD_LENGTH = 4;
+constexpr Int32 SMP_TIMEOUT_VAL = 1000; /**< sample recv timeout value */
+constexpr UInt32 SMP_SLEEP_1S = 1u; /**< sample sleep 1s */
+constexpr UInt32 SMP_SLEEP_10S = 10u; /**< sample sleep 10s */
+constexpr UInt32 SMP_100CNT = 100u; /**< sample 100 counts */
+constexpr Int32 SMP_CHAN_NUM = 2; /**< sample channel number */
+constexpr Int32 SMP_THREAD_NUM_IPC = 2; /**< sample thread number */
+constexpr Int32 SMP_THREAD_NUM_MAX = 2; /**< sample thread number */
+constexpr Int32 SMP_ROLL_POS = 4; /**< sample rolling count position */
+constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"; // need to be checked
+constexpr Int32 RES_TIMEOUT_VAL = 1000; /**< recv timeout value */
+
 enum class McuDiagHanderRequestSequence : UInt8
 {
     kStateInit = 0x00,             // initial state
@@ -79,6 +92,7 @@ enum class McuDiagHanderRequestSequence : UInt8
         kRevertSucceed = 0x0B,
         kOtherFailures = 0xFE,   // other failures
         kInvalid = 0xFF,  // invalid value
+        SignatureFail = 0x10,    // error state
     };
 
 class Service34_req{
@@ -88,10 +102,9 @@ class Service34_req{
 };
 
 class Service34_res{
-/* PRQA S 2324 ++ */
     public:
-	uint8_t sid_resp =0x74;
-    uint8_t nrc;    
+    uint8_t sid_resp{0x74};
+    uint8_t nrc{0};    
 };
 class Service36_req{
     public:
@@ -99,74 +112,82 @@ class Service36_req{
 	uint8_t blockSize;
     uint8_t data[4093];    
 };
-/* PRQA S 2324 ++ */
 class Service36_res{
     public:
-	uint8_t sid_resp =0x76;
-    uint8_t blockSize;
-    uint8_t nrc;    
+    uint8_t sid_resp{0x76};
+    uint8_t blockSize{0};
+    uint8_t nrc{0};    
 };
 
 class Service37_req{
     public:
-	uint8_t sid; 
+    uint8_t sid; 
     uint8_t nrc;       
 };
-/* PRQA S 2324 ++ */
 
 class Service37_res{
     public:
-	uint8_t sid_resp =0x77;
-    uint8_t nrc;     
-/* PRQA S 1800 ++ */
+    uint8_t sid_resp{0x77};
+    uint8_t nrc{0};     
+/* PRQA S 1800 ++ */ // QAC suppression: see line 144
 };
 class Service22_req{
     public:
     uint8_t sid;
-/* PRQA S 2324 ++ */
-/* PRQA S 1800 ++ */
-	uint16_t did; 
+    /* PRQA S 1800 ++ */ // QAC suppression: see line 150
+    uint16_t did; 
 };
 
 class Service22_res{
     public:
-    uint8_t sid_res =0x62;
-	uint16_t did=0xf0f2; 
-    uint8_t status;
-/* PRQA S 1800 ++ */
-    uint8_t progress;
+    uint8_t sid_res{0x62};
+    uint16_t did{0xf0f2}; 
+    uint8_t status{0};
+    /* PRQA S 1800 ++ */ // QAC suppression: see line 163
+    uint8_t progress{0};
 };
 
 class Service31_req{
-/* PRQA S 2324 ++ */
     public:
-/* PRQA S 2324 ++ */
-/* PRQA S 1800 ++ */
+/* PRQA S 1800 ++ */ // QAC suppression: see line 172
     uint8_t sid;
     uint8_t SubID;
-	uint16_t RID; 
+    uint16_t RID; 
 };
-/* PRQA S 2324 ++ */
+/* PRQA S 2313 ++ */
 
-/* PRQA S 2324 ++ */
+
 class Service31_res{
     public:
-    uint8_t sid_res =0x71;
-    uint8_t SubID=0x1;
-	uint16_t RID=0xdd03; 
-    uint8_t results;// 0- Sucessful or other than failure
+    uint8_t sid_res{0x71};
+    uint8_t SubID{0x1};
+    uint16_t RID{0xdd03}; 
+    uint8_t results{0};// 0- Sucessful or other than failure
 };
 
 class ServiceDefault_res{
     public:
-    uint8_t sid_res =0x7f;
-    uint8_t SubID=0x1;
-    uint8_t results =0x22;// 0- Sucessful or other than failure
+    uint8_t sid_res{0x7f};
+    uint8_t SubID{0x1};
+    uint8_t results{0x22};// 0- Sucessful or other than failure
 };
- 
+constexpr uint16_t RID_DD03 = 0xdd03;
+static constexpr uint16_t DID_F0F2 = 0xf0f2;
 
 
-class McuCanFlash : public EventService, public std::enable_shared_from_this<McuCanFlash>
+
+    struct th_arg_t {
+        Int32 num; // thread number
+        bool is_running; // running status
+        const char *device; // ShareMeM or IPC device name
+    };
+
+    struct service_context_t {
+        uint32_t package_size; /* Max package size*/
+        const char* ipcfhal_config; /* ipcfhal json config file */
+    };
+
+class McuCanFlash : public EventService, public std::enable_shared_from_this<McuCanFlash>    
 {
 public:
     using Ptr = std::unique_ptr<McuCanFlash>;
@@ -183,7 +204,8 @@ public:
     McuCanFlash& operator=(const McuCanFlash& that) = delete;
     /// Move Semantics
     McuCanFlash& operator=(McuCanFlash&&) = delete;
-/* PRQA S 2427 ++ */
+ /* PRQA S 2427 ++ */
+    
 
     /// Virtual destructor
     ~McuCanFlash() override = default;
@@ -197,13 +219,14 @@ private:
     // De-initializes the global IPC channels(Rx and Tx) before the application exits.
     void cleanup_ipc();
     Int32 ipc_request_response(uint8_t data[]);
-    Int32 ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len);
+    Int32 ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, Int32 len);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "McuCanFlash"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
     void ReadIPCdataPerEachcycle(void);
     void McuDecodeUDSMsg();
-    uint8_t McuUDSpayload[4096];
+    static constexpr size_t MCU_UDS_PAYLOAD_SIZE = 4096;
+    uint8_t McuUDSpayload[MCU_UDS_PAYLOAD_SIZE];
     void McuSendUDSMsg(Message& msg);
     Int32 ipc_Mcu_response(UInt8*request_msg , uint8_t size);
     void stopQueryThread();
@@ -212,14 +235,14 @@ private:
     void McudiagRequestingtoExitDownloadingModeRes( Message& msg);
     void McuProcessRID(void);
     void McuResponseRID(Message& msg);
-    uint16_t IPCRecivedDataLength;
+    uint16_t IPCRecivedDataLength{0U};
     void processService34(void);
     void processService36(void);
     void processService37(void);
     void McuProcessDID(void);
     void McuResponseDID(Message& msg);
-    uint32_t Ser34_request_size;
-    uint32_t Total_Size_recived;
+    uint32_t Ser34_request_size{0U};
+    uint32_t Total_Size_recived{0U};
     Service34_res m_Service34_res;
     Service36_res m_Service36_res;
     Service37_res m_Service37_res;
@@ -227,19 +250,27 @@ private:
     Service22_res m_Service22_res;
     McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
     McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstalling};
-    ErrorCode m_errorIntsallation;
+    ErrorCode m_errorIntsallation{ErrorCode::Ok};
     uint8_t m_installProgress{0};
     Vector<UInt8> data;
-    uint8_t ConvertToCustomerError(ErrorCode errorCode);
-  
+    static uint8_t ConvertToCustomerError(ErrorCode errorCode);
+    void reset();
 private:
-    //using Lock = std::lock_guard<std::mutex>;// not required, shall be check with Xiangyu
     ComponentParameterRef& m_paraRef;
-    //std::atomic<UInt16> m_reqID{0};// not required, shall be check with Xiangyu
     Bool m_stopQuery{false};
-    //std::atomic<Bool> m_reqByOutside{false};// not required, shall be check with Xiangyu
-    //std::atomic<UInt16> m_outsideReqID{0};// not required, shall be check with Xiangyu
+    bool secRequesterResponseReceived{false};
+    uint8_t secResult{0};
     std::thread m_queryThread{};
+    std::mutex secRequesterMutex;
+    std::condition_variable secRequesterConditionVariable;
+    service_context_t g_ctx {SMP_4KB_LEN, SMP_CFG_FILE};
+    ipcfhal_chan_t ipcf_generic_ch;
+    bool flag_initialized{false};
+    ipcfhal_chan_t ipcf_generic_ch_tx;
+    bool flag_initialized_tx{false};
+    std::atomic<std::uint8_t> g_reply_received{0};
+    static constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
+    std::atomic<bool> g_ipc_is_ready{false};
 };
 
 }  // namespace otaclient

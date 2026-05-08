@@ -46,8 +46,8 @@
   
   
   
-    <title>3.5. MCU MCAL Can 验证</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <title>3.5. MCU MCAL CAN 验证</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="3.6. Camera接入验证" href="j6_bringup_camera_verify.html" />
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 3.5. MCU MCAL Can 验证 </span>
+          <span class="md-header-nav__topic"> 3.5. MCU MCAL CAN 验证 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -261,9 +261,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.5. MCU MCAL Can 验证 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.5. MCU MCAL CAN 验证 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">3.5. MCU MCAL Can 验证</a>
+      <a href="#" class="md-nav__link md-nav__link--active">3.5. MCU MCAL CAN 验证</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -354,6 +354,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -377,14 +391,14 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="mcu-mcal-can">
-<h1 id="j6-bringup-verify-j6-bringup-mcu-can-verify--page-root"><span class="section-number">3.5. </span>MCU MCAL Can 验证<a class="headerlink" href="#j6-bringup-verify-j6-bringup-mcu-can-verify--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-bringup-verify-j6-bringup-mcu-can-verify--page-root"><span class="section-number">3.5. </span>MCU MCAL CAN 验证<a class="headerlink" href="#j6-bringup-verify-j6-bringup-mcu-can-verify--page-root" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p>用户根据自己板子的电路设计，配置好板级phy芯片，使phy能正常工作。</p></li>
-<li><p>通过EB工具进行Can驱动的配置。</p></li>
-<li><p>板子phy引出的Can线缆与上位机软件Tsmaster或者Canoe相连，并配置好上位机软件波特率。</p></li>
-<li><p>调用Autosar标准Can API接口进行数据收发，查看是否与上位机软件正常通信。</p></li>
+<li><p>用户根据电路板设计配置板级PHY芯片，确保PHY能正常工作。</p></li>
+<li><p>通过EB工具配置CAN驱动。</p></li>
+<li><p>将板级PHY引出的CAN线缆连接到上位机（如TSMaster或者CANoe），并配置好上位机。</p></li>
+<li><p>调用Autosar标准CAN API接口进行数据收发，验证与上位机软件正常通信。</p></li>
 </ul>
-<p>CAN驱动的使用方法细节参考 <a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/can_pro/index.html"><span class="doc">CAN用户手册</span></a></p>
+<p>CAN驱动的使用细节请参考 <a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/can_pro/index.html"><span class="doc">CAN_Pro用户手册</span></a></p>
 </section>
 
 

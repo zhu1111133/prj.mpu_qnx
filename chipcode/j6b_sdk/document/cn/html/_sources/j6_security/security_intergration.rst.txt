@@ -1,0 +1,57 @@
+Security功能集成指导
+======================
+
+.. attention::
+
+   请在对基础功能已经有所了解的情况下，再尝试进行扩展功能的集成。
+
+   基础功能正常可以说明security相关功能集成没有问题，这是扩展功能的底层依赖。
+
+基础功能集成指导
+------------------
+
+eFuse功能集成指导
+~~~~~~~~~~~~~~~~~~~~
+
+在进行eFuse操作之前需要进行eFuse的上电，eFuse操作完成之后需要进行eFuse的下电，eFuse上下电是通过gpio进行控制，gpio的适配在Acore侧相关命令如下：
+
+.. code:: shell
+    
+   echo 1 > /sys/kernel/debug/pd_notify/gpio_notify  # eFuse上电
+   echo 0 > /sys/kernel/debug/pd_notify/gpio_notify  # eFuse下电
+
+
+eFuse上下电GPIO控制逻辑在MCU侧实现，相关适配信息需在对应的配置文件中进行配置。
+配置文件路径如下：
+
+.. code:: shell
+
+   mcu/Config/McalCdd/gen_boardname/Pmic/inc/Pmic_PBcfg.h  # 头文件（配置声明）
+
+
+用户需根据实际板级硬件设计及电气特性，对以下参数进行适配：
+
+.. code:: c
+
+	/* EFUSE上下电控制使能开关：
+	 * - STD_ON：         启用 EFUSE 上下电控制
+	 * - STD_OFF/未定义：  禁用 EFUSE 上下电控制
+	 */
+	#define PMIC_EFUSE_PWR_CTRL_ENABLE            (STD_ON)
+
+   /* EFUSE 上下电操作后到电源稳定所需的延时，具体数值需根据板级电气特性评估确定，单位：us */
+	#define EFUSE_POWER_OPS_DELAY                 (5000U)
+
+	/* 控制 EFUSE 上下电的 GPIO 管脚编号 */
+	#define PMIC_GPIO_EFUSE_PWR_EN                (75U)
+
+
+
+涉及到eFuse操作的功能包括lifecycle和provision，相关章节是：:doc:`Lifecycle介绍 <./lifecycle/index>` 和 :doc:`provision_tool使用说明 <./provision/index>` 。
+
+
+OP-TEE功能集成指导
+~~~~~~~~~~~~~~~~~~~~~~
+
+如果有服务需要访问OP-TEE，比如使用加解密、安全存储等，需要在tee-supplicant之后启动。
+

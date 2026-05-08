@@ -9,7 +9,6 @@
 _build/
 .env
 .build/
-build/
 buildinfo.txt
 conanbuild.sh
 conanbuildenv-debug-armv8.sh
@@ -23,3 +22,7 @@ tools/docs/build/
 CMakeUserPresets.json
 local.keytab
 .idea/
+.vscode/
+.github/agents
+.github/skills
+.github/instructions

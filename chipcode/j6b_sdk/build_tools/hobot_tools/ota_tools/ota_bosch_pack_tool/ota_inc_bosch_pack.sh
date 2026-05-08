@@ -1,5 +1,5 @@
 #!/bin/bash
-OTAPKG_TYPE="full"
+OTAPKG_TYPE="full_signed"
 WAS_O_PROVIDED=false
 
 show_help() {
@@ -7,29 +7,45 @@ show_help() {
 Usage: bash ota_inc_bosch_pack.sh [OPTIONS]
 
 DESCRIPTION:
-    OTA inc package build script for generating HR and Bosch OTA inc packages
+    OTA inc package creation script for generating HR inc packages, Bosch plaintext OTA inc packages and Bosch secure/dummy-secure OTA inc containers. 
 
-Prerequisites:
-    1. Download the old and new img_packages as input
-    2. Create a temp work folder (example: test)
-    3. Put the downloaded old img_packages folder under this path: test/img_packages_old
-    4. Put the downloaded new img_packages folder under this path: test/img_packages_new
-    5. cd to the path: test/img_packages_new/ota_tools/ota_bosch_pack_tool
-    6. Then start to execute the ota_inc_bosch_pack.sh script
+Detail use method:
+    See wiki page: https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/807155244/07_How+to+create+OTA+package
 
 OPTIONS:
     -O OTAPKG_TYPE    Specify the HR OTA inc Package types to be generated.
-                      Optional value: full, sys, asw, bsw, asw_bsw
-                      Default value: full (When the -O option is not specified)
+                      Optional value: full_signed, sys_signed, asw, bsw, asw_bsw, dataset
+    -S SEC_TYPE       Specify the Bosch OTA Inc Container Security types to be generated.
+                      Optional value: true, dummy
+    -P PROJECT        Specify the project name, used for select KMS key configuration during OTA container signing, mandatory if SEC_TYPE is set as true 
+                      Optional value: ppj_fvg4, cpj_byd, ...   
     -h, --help        Display this help message and exit
 
-EXAMPLES:
-    bash ota_inc_bosch_pack.sh                # Generate HR inc OTA packages as (all_in_one_full_signed_inc.zip) and pack as Bosch OTA package (Update.zip)
-    bash ota_inc_bosch_pack.sh -O full        # Generate HR inc OTA packages as (all_in_one_full_signed_inc.zip) and pack as Bosch OTA package (Update.zip)
-    bash ota_inc_bosch_pack.sh -O sys         # Generate HR inc OTA packages as (all_in_one_signed_inc.zip) and pack as Bosch OTA package (Update.zip)
-    bash ota_inc_bosch_pack.sh -O asw         # Generate HR inc OTA packages as (asw_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch OTA package (Update.zip)
-    bash ota_inc_bosch_pack.sh -O bsw         # Generate HR inc OTA packages as (bsw_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch OTA package (Update.zip)
-    bash ota_inc_bosch_pack.sh -O asw_bsw     # Generate HR inc OTA packages as (asw_bsw_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch OTA package (Update.zip)
+EXAMPLES for Secure Container with ppj_fvg4 KMS key:
+    bash ota_inc_bosch_pack.sh -O full_signed -S true -P ppj_fvg4
+    bash ota_inc_bosch_pack.sh -O sys_signed  -S true -P ppj_fvg4
+    bash ota_inc_bosch_pack.sh -O bsw         -S true -P ppj_fvg4
+    bash ota_inc_bosch_pack.sh -O dataset     -S true -P ppj_fvg4
+    ...
+
+EXAMPLES for Dummy-Secure Container:
+    bash ota_inc_bosch_pack.sh -O full_signed -S dummy
+    bash ota_inc_bosch_pack.sh -O sys_signed  -S dummy
+    bash ota_inc_bosch_pack.sh -O bsw         -S dummy
+    bash ota_inc_bosch_pack.sh -O dataset     -S dummy
+    ...
+
+ Table of Parameter Combination:
+    # +----------------+-----------------------+------------------------+
+    # | -O param value | -S param value        | -P param is Mandatory? |
+    # +----------------+-----------------------+------------------------+
+    # | full_signed    | true, dummy           | Yes only if -S is true | 
+    # | sys_signed     | true, dummy           | Yes only if -S is true | 
+    # | asw            | true, dummy           | Yes only if -S is true |
+    # | bsw            | true, dummy           | Yes only if -S is true |
+    # | asw_bsw        | true, dummy           | Yes only if -S is true |
+    # | dataset        | true, dummy           | Yes only if -S is true |
+    # +----------------+-----------------------+------------------------+
 
 Trouble shooting:
     1. ImportError: No module named 'zstandard' -> Try to install the missing module by command like 'pip install zstandard'
@@ -42,23 +58,48 @@ EOF
 
 show_usage_and_exit() {
     echo "==========================================================" >&2
-    echo "Correct format: $0 -O OTAPKG_TYPE" >&2
+    echo "Correct format: $0 -O OTAPKG_TYPE -S SEC_TYPE -P PROJECT" >&2
+    echo "" >&2
+    echo "Options:" >&2
+    echo "  -O OTAPKG_TYPE    Specify OTA Inc Container type (full_signed, sys_signed, asw, bsw, asw_bsw, dataset)" >&2
+    echo "  -S SEC_TYPE       Specify Secure container type (true, dummy)" >&2
+    echo "  -P PROJECT        Specify project type (ppj_fvg4, cpj_byd, ...)" >&2
     echo "" >&2
     echo "Examples:" >&2
-    echo "  $0 -O full" >&2
-    echo "  $0 -O sys" >&2
-    echo "  $0 -O asw" >&2
-    echo "  $0 -O bsw" >&2
-    echo "  $0 -O asw_bsw" >&2
+    echo "  $0 -O full_signed -S true -P ppj_fvg4" >&2
+    echo "  $0 -O full_signed -S dummy" >&2
+    echo "  $0 -O sys_signed -S true -P ppj_fvg4" >&2
+    echo "  $0 -O sys_signed -S dummy" >&2
+    echo "  $0 -O bsw -S true -P ppj_fvg4" >&2
+    echo "  $0 -O bsw -S dummy" >&2
+    echo "  $0 -O dataset -S true -P ppj_fvg4" >&2
+    echo "  $0 -O dataset -S dummy" >&2
+    echo "  ..." >&2
+    echo "For more detailed information, please use command: $0 -h" >&2
     echo "" >&2
     exit 0
 }
 
-while getopts "O:h-:" opt; do
+WAS_O_PROVIDED=false
+WAS_S_PROVIDED=false
+WAS_P_PROVIDED=false
+OTAPKG_TYPE=""
+SEC_TYPE=""
+PROJECT=""
+
+while getopts "O:S:P:h-:" opt; do
     case $opt in
         O)
             OTAPKG_TYPE="$OPTARG"
             WAS_O_PROVIDED=true
+            ;;
+        S)
+            SEC_TYPE="$OPTARG"
+            WAS_S_PROVIDED=true
+            ;;
+        P)
+            PROJECT="$OPTARG"
+            WAS_P_PROVIDED=true
             ;;
         h)
             show_help
@@ -93,27 +134,56 @@ if [ $# -gt 0 ]; then
 fi
 
 if [ "$WAS_O_PROVIDED" = false ]; then
-    echo "NOTICE: -O option was not given, using default type: $OTAPKG_TYPE"
+    echo "ERROR: -O option is required" >&2
+    show_usage_and_exit
+fi
+
+if [ "$WAS_S_PROVIDED" = false ]; then
+    echo "ERROR: -S option is required" >&2
+    show_usage_and_exit
+fi
+
+if [ "$SEC_TYPE" = true ] && [ "$WAS_P_PROVIDED" = false ]; then
+    echo "[ERROR]: -P option is required since -S option is true" >&2
+    show_usage_and_exit
 fi
 
 validate_otapkg_type() {
     case "$OTAPKG_TYPE" in
-        full|sys|asw|bsw|asw_bsw)
-            echo "Start building OTA package with option: $OTAPKG_TYPE"
+        full_signed|sys_signed|asw|bsw|asw_bsw|dataset)
+            if [[ "$OTAPKG_TYPE" == *_signed ]]; then
+                INC_OPTION_TYPE="${OTAPKG_TYPE%_signed}" # -i option only allow 'full, sys', need to trim the _signed suffix
+            else
+                INC_OPTION_TYPE="$OTAPKG_TYPE"
+            fi
+            echo "Building OTA Inc Container with option: $OTAPKG_TYPE"
             ;;
         *)
             echo "Error: Invalid OTAPKG TYPE value '$OTAPKG_TYPE'" >&2
-            echo "Valid values are: full, sys, asw, bsw, asw_bsw" >&2
+            echo "Valid values are: full_signed, sys_signed, asw, bsw, asw_bsw, dataset" >&2
+            exit 1
+            ;;
+    esac
+}
+
+validate_sec_type() {
+    case "$SEC_TYPE" in
+        true|dummy)
+            echo "Security Container type: $SEC_TYPE"
+            ;;
+        *)
+            echo "Error: Invalid -S value '$SEC_TYPE'" >&2
+            echo "Valid values are: true, dummy" >&2
             exit 1
             ;;
     esac
 }
 
 set_hr_pkg_name(){
-    if [ "$OTAPKG_TYPE" = "full" ]; then
+    if [ "$OTAPKG_TYPE" = "full_signed" ]; then
         HR_OTA_PKG_NAME="all_in_one_full_signed.zip"
         HR_INC_OTA_PKG_NAME="all_in_one_full_signed_inc.zip"
-    elif [ "$OTAPKG_TYPE" = "sys" ]; then
+    elif [ "$OTAPKG_TYPE" = "sys_signed" ]; then
         HR_OTA_PKG_NAME="all_in_one_signed.zip"
         HR_INC_OTA_PKG_NAME="all_in_one_signed_inc.zip"
     else
@@ -123,6 +193,7 @@ set_hr_pkg_name(){
 }
 
 validate_otapkg_type
+validate_sec_type
 set_hr_pkg_name
 
 ##Get the script directory and set the root directory
@@ -134,12 +205,13 @@ WORK_OLD_DIR="$OTA_INC_PACK_OUT_DIR/work_old"
 WORK_NEW_DIR="$OTA_INC_PACK_OUT_DIR/work_new"
 WORK_INC_DIR="$OTA_INC_PACK_OUT_DIR/work_inc"
 WORK_OTA_BOSCH_PACK_TOOL_DIR="$WORK_INC_DIR/ota_tools/ota_bosch_pack_tool"
+WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR="$WORK_INC_DIR/ota_bosch_plaintext_packages"
+WORK_OTA_BOSCH_CONTAINER_DIR="$WORK_INC_DIR/ota_bosch_containers"
 export OTA_COMPRESS_TYPE=zip
 
 echo "══════════════════════════════════════════════════════════════════"
 echo "                        Setting Variables"
 echo "══════════════════════════════════════════════════════════════════"
-echo "OTA_COMPRESS_TYPE=zip"
 echo "HR_OTA_PKG_NAME: $HR_OTA_PKG_NAME"
 echo "HR_INC_OTA_PKG_NAME: $HR_INC_OTA_PKG_NAME"
 echo "Set ROOT_DIR: $ROOT_DIR"
@@ -150,6 +222,9 @@ echo "WORK_OLD_DIR: $WORK_OLD_DIR"
 echo "WORK_NEW_DIR: $WORK_NEW_DIR"
 echo "WORK_INC_DIR: $WORK_INC_DIR"
 echo "WORK_OTA_BOSCH_PACK_TOOL_DIR: $WORK_OTA_BOSCH_PACK_TOOL_DIR"
+echo "WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR: $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR"
+echo "WORK_OTA_BOSCH_CONTAINER_DIR: $WORK_OTA_BOSCH_CONTAINER_DIR"
+echo "OTA_COMPRESS_TYPE: $OTA_COMPRESS_TYPE"
 
 
 echo "══════════════════════════════════════════════════════════════════"
@@ -172,56 +247,117 @@ cp -r "$SRC_IMG_PACKAGES_OLD_DIR" "$WORK_OLD_DIR"
 cp -r "$SRC_IMG_PACKAGES_OLD_DIR/ota_tools" "$WORK_OLD_DIR"
 chmod -R 777 $WORK_OLD_DIR/ota_tools
 
+if [[ "$OTAPKG_TYPE" == "dataset" ]]; then
+    # replace the ab_sync value with sed
+    cp $WORK_OLD_DIR/ota_tools/ota_info.json $WORK_OLD_DIR/ota_tools/ota_info.json.bak
+    sed -i 's/"ab_sync"[[:space:]]*:[[:space:]]*false/"ab_sync": true/g' $WORK_OLD_DIR/ota_tools/ota_info.json
+    
+    # Check if the modification was successful
+    if [ $? -eq 0 ]; then
+        echo "OTAPKG_TYPE is dataset, set the value of global.ab_sync in $WORK_OLD_DIR/ota_tools/ota_info.json from false to true, to avoid ab sync"
+        echo "The original $WORK_OLD_DIR/ota_tools/ota_info.json file has been backed up as $WORK_OLD_DIR/ota_tools/ota_info.json.bak"
+    else
+        echo "Error: Failed to modify the $WORK_OLD_DIR/ota_tools/ota_info.json file"
+        # Restore original files
+        mv $WORK_OLD_DIR/ota_tools/ota_info.json.bak $WORK_OLD_DIR/ota_tools/ota_info.json
+        exit 1
+    fi
+fi
+
 echo "Step 3: Copy new img_packages and ota_tools from img_packages_new to ota_inc_pack_out/work_new directory..."
 mkdir -p $WORK_NEW_DIR
 cp -r "$SRC_IMG_PACKAGES_NEW_DIR" "$WORK_NEW_DIR"
 cp -r "$SRC_IMG_PACKAGES_NEW_DIR/ota_tools" "$WORK_NEW_DIR"
 chmod -R 777 $WORK_NEW_DIR/ota_tools
 
+if [[ "$OTAPKG_TYPE" == "dataset" ]]; then
+    # replace the ab_sync value with sed
+    cp $WORK_NEW_DIR/ota_tools/ota_info.json $WORK_NEW_DIR/ota_tools/ota_info.json.bak
+    sed -i 's/"ab_sync"[[:space:]]*:[[:space:]]*false/"ab_sync": true/g' $WORK_NEW_DIR/ota_tools/ota_info.json
+    
+    # Check if the modification was successful
+    if [ $? -eq 0 ]; then
+        echo "OTAPKG_TYPE is dataset, set the value of global.ab_sync in $WORK_NEW_DIR/ota_tools/ota_info.json from false to true, to avoid ab sync"
+        echo "The original $WORK_NEW_DIR/ota_tools/ota_info.json file has been backed up as $WORK_NEW_DIR/ota_tools/ota_info.json.bak"
+    else
+        echo "Error: Failed to modify the $WORK_NEW_DIR/ota_tools/ota_info.json file"
+        # Restore original files
+        mv $WORK_NEW_DIR/ota_tools/ota_info.json.bak $WORK_NEW_DIR/ota_tools/ota_info.json
+        exit 1
+    fi
+fi
+
+echo "Step 4: Copy img_packages and ota_tools from img_packages_new to ota_inc_pack_out/work_inc directory..."
+mkdir -p $WORK_INC_DIR
+cp -r "$SRC_IMG_PACKAGES_NEW_DIR" "$WORK_INC_DIR"
+cp -r "$SRC_IMG_PACKAGES_NEW_DIR/ota_tools" "$WORK_INC_DIR"
+chmod -R 777 $WORK_INC_DIR/ota_tools
+
+if [[ "$OTAPKG_TYPE" == "dataset" ]]; then
+    # replace the ab_sync value with sed
+    cp $WORK_INC_DIR/ota_tools/ota_info.json $WORK_INC_DIR/ota_tools/ota_info.json.bak
+    sed -i 's/"ab_sync"[[:space:]]*:[[:space:]]*false/"ab_sync": true/g' $WORK_INC_DIR/ota_tools/ota_info.json
+    
+    # Check if the modification was successful
+    if [ $? -eq 0 ]; then
+        echo "OTAPKG_TYPE is dataset, set the value of global.ab_sync in $WORK_INC_DIR/ota_tools/ota_info.json from false to true, to avoid ab sync"
+        echo "The original $WORK_INC_DIR/ota_tools/ota_info.json file has been backed up as $WORK_INC_DIR/ota_tools/ota_info.json.bak"
+    else
+        echo "Error: Failed to modify the $WORK_INC_DIR/ota_tools/ota_info.json file"
+        # Restore original files
+        mv $WORK_INC_DIR/ota_tools/ota_info.json.bak $WORK_INC_DIR/ota_tools/ota_info.json
+        exit 1
+    fi
+fi
+
 echo "══════════════════════════════════════════════════════════════════"
 echo "                 Generating Old Horizon OTA Package"
 echo "══════════════════════════════════════════════════════════════════"
 
-echo "Step 4: Run ota_pack_tool.sh from work_old/ota_tools"
+echo "Step 5: Run ota_pack_tool.sh from work_old/ota_tools"
 if [ ! -f "$WORK_OLD_DIR/ota_tools/ota_pack_tool.sh" ]; then
     echo "Error: ota_pack_tool.sh not found in $WORK_OLD_DIR/ota_tools folder!"
     exit 1
 fi
 echo "Execute ota_pack_tool.sh with type: $OTAPKG_TYPE based on work_old/img_packages directory"
-echo "Command: bash [work_old/ota_tools/ota_pack_tool.sh] -c [$OTAPKG_TYPE] -d [work_old/img_packages]"
-    bash "$WORK_OLD_DIR/ota_tools/ota_pack_tool.sh" -c $OTAPKG_TYPE -d "$WORK_OLD_DIR/img_packages"
+echo "Command: bash [$WORK_OLD_DIR/ota_tools/ota_pack_tool.sh] -c [$OTAPKG_TYPE] -d [$WORK_OLD_DIR/img_packages]"
+bash "$WORK_OLD_DIR/ota_tools/ota_pack_tool.sh" -c $OTAPKG_TYPE -d "$WORK_OLD_DIR/img_packages"
 
-echo "Step 5: Copy ota_packages from work_old/tools/out to work_old folder"
+echo "Step 6: Copy zip files from work_old/tools/out/ota_packages to work_old folder"
 if [ -d "$WORK_OLD_DIR/ota_tools/out/ota_packages" ]; then
-    cp -r "$WORK_OLD_DIR/ota_tools/out/ota_packages" "$WORK_OLD_DIR"
+    mkdir -p "$WORK_OLD_DIR/ota_packages"
+    cp "$WORK_OLD_DIR/ota_tools/out/ota_packages"/*.zip "$WORK_OLD_DIR/ota_packages/" 2>/dev/null || echo "No zip files found"
+    echo "Zip files copied successfully"
 else
-    echo "Warning: $WORK_OLD_DIR/ota_tools/out/ota_packages does not exist!"
+    echo "Warning: $WORK_OLD_DIR/ota_tools/out/ota_packages does not exist, skipping copy"
 fi
 
 echo "══════════════════════════════════════════════════════════════════"
 echo "                 Generating New Horizon OTA Package"
 echo "══════════════════════════════════════════════════════════════════"
 
-echo "Step 6: Run ota_pack_tool.sh from work_new/ota_tools"
+echo "Step 7: Run ota_pack_tool.sh from work_new/ota_tools"
 if [ ! -f "$WORK_NEW_DIR/ota_tools/ota_pack_tool.sh" ]; then
     echo "Error: ota_pack_tool.sh not found in $WORK_NEW_DIR/ota_tools folder!"
     exit 1
 fi
 echo "Execute ota_pack_tool.sh with type: $OTAPKG_TYPE based on work_new/img_packages directory"
-echo "Command: bash [work_new/ota_tools/ota_pack_tool.sh] -c [$OTAPKG_TYPE] -d [work_new/img_packages]"
-    bash "$WORK_NEW_DIR/ota_tools/ota_pack_tool.sh" -c $OTAPKG_TYPE -d "$WORK_NEW_DIR/img_packages"
+echo "Command: bash [$WORK_NEW_DIR/ota_tools/ota_pack_tool.sh] -c [$OTAPKG_TYPE] -d [$WORK_NEW_DIR/img_packages]"
+bash "$WORK_NEW_DIR/ota_tools/ota_pack_tool.sh" -c $OTAPKG_TYPE -d "$WORK_NEW_DIR/img_packages"
 
-echo "Step 7: Copy ota_packages from work_new/tools/out to work_new folder"
+echo "Step 8: Copy zip files from work_new/tools/out/ota_packages to work_new folder"
 if [ -d "$WORK_NEW_DIR/ota_tools/out/ota_packages" ]; then
-    cp -r "$WORK_NEW_DIR/ota_tools/out/ota_packages" "$WORK_NEW_DIR"
+    mkdir -p "$WORK_NEW_DIR/ota_packages"
+    cp "$WORK_NEW_DIR/ota_tools/out/ota_packages"/*.zip "$WORK_NEW_DIR/ota_packages/" 2>/dev/null || echo "No zip files found"
+    echo "Zip files copied successfully"
 else
-    echo "Warning: $WORK_NEW_DIR/ota_tools/out/ota_packages does not exist!"
+    echo "Warning: $WORK_NEW_DIR/ota_tools/out/ota_packages does not exist, skipping copy"
 fi
 
 echo "══════════════════════════════════════════════════════════════════"
-echo "      Renaming Horizon OTA Package in work_old and work_new"
+echo "      Renaming Horizon OTA Inc Container in work_old and work_new"
 echo "══════════════════════════════════════════════════════════════════"
-echo "Step 8: Rename folder in work_old..."
+echo "Step 9: Rename folder in work_old..."
 if [ -d "$WORK_OLD_DIR/ota_packages" ]; then
     if mv "$WORK_OLD_DIR/ota_packages" "$WORK_OLD_DIR/ota_hr_packages"; then
         echo "Rename ota_packages -> ota_hr_packages"
@@ -234,7 +370,7 @@ else
     exit 1
 fi
 
-echo "Step 9: Rename folder in work_new..."
+echo "Step 10: Rename folder in work_new..."
 if [ -d "$WORK_NEW_DIR/ota_packages" ]; then
     if mv "$WORK_NEW_DIR/ota_packages" "$WORK_NEW_DIR/ota_hr_packages"; then
         echo "Rename ota_packages -> ota_hr_packages"
@@ -252,12 +388,6 @@ echo "════════════════════════�
 echo "                 Generating Horizon OTA inc Package"
 echo "══════════════════════════════════════════════════════════════════"
 
-echo "Step 10: Copy img_packages and ota_tools from img_packages_new to ota_inc_pack_out/work_inc directory..."
-mkdir -p $WORK_INC_DIR
-cp -r "$SRC_IMG_PACKAGES_NEW_DIR" "$WORK_INC_DIR"
-cp -r "$SRC_IMG_PACKAGES_NEW_DIR/ota_tools" "$WORK_INC_DIR"
-chmod -R 777 $WORK_INC_DIR/ota_tools
-
 echo "Step 11: Run ota_pack_tool.sh from work_inc/ota_tools"
 if [ ! -f "$WORK_INC_DIR/ota_tools/ota_pack_tool.sh" ]; then
     echo "Error: ota_pack_tool.sh not found in $WORK_INC_DIR/ota_tools folder!"
@@ -265,18 +395,23 @@ if [ ! -f "$WORK_INC_DIR/ota_tools/ota_pack_tool.sh" ]; then
 fi
 
 if [ -f "$WORK_OLD_DIR/ota_hr_packages/$HR_OTA_PKG_NAME" ] && [ -f "$WORK_NEW_DIR/ota_hr_packages/$HR_OTA_PKG_NAME" ]; then
-echo "Execute command: bash [work_inc/ota_tools/ota_pack_tool.sh] -i [$OTAPKG_TYPE] -old [work_old/ota_hr_packages/$HR_OTA_PKG_NAME] -new [work_new/ota_hr_packages/$HR_OTA_PKG_NAME]"
-    bash "$WORK_INC_DIR/ota_tools/ota_pack_tool.sh" -i $OTAPKG_TYPE -old $WORK_OLD_DIR/ota_hr_packages/$HR_OTA_PKG_NAME -new $WORK_NEW_DIR/ota_hr_packages/$HR_OTA_PKG_NAME
+echo "Execute command: bash [work_inc/ota_tools/ota_pack_tool.sh] -i [$INC_OPTION_TYPE] -old [work_old/ota_hr_packages/$HR_OTA_PKG_NAME] -new [work_new/ota_hr_packages/$HR_OTA_PKG_NAME]"
+bash "$WORK_INC_DIR/ota_tools/ota_pack_tool.sh" -i $INC_OPTION_TYPE -old $WORK_OLD_DIR/ota_hr_packages/$HR_OTA_PKG_NAME -new $WORK_NEW_DIR/ota_hr_packages/$HR_OTA_PKG_NAME
+
+echo "Execute command: bash [work_inc/ota_tools/ota_pack_tool.sh] -c clone -d [$WORK_INC_DIR/img_packages]"
+bash "$WORK_INC_DIR/ota_tools/ota_pack_tool.sh" -c clone -d $WORK_INC_DIR/img_packages
 fi
 
 echo "══════════════════════════════════════════════════════════════════"
 echo "          Renaming Horizon OTA inc Package in work_inc"
 echo "══════════════════════════════════════════════════════════════════"
-echo "Step 12: Copy ota_packages from work_inc/tools/out to work_inc folder"
+echo "Step 12: Copy zip files from work_inc/tools/out/ota_packages to work_inc folder"
 if [ -d "$WORK_INC_DIR/ota_tools/out/ota_packages" ]; then
-    cp -r "$WORK_INC_DIR/ota_tools/out/ota_packages" "$WORK_INC_DIR"
+    mkdir -p "$WORK_INC_DIR/ota_packages"
+    cp "$WORK_INC_DIR/ota_tools/out/ota_packages"/*.zip "$WORK_INC_DIR/ota_packages/" 2>/dev/null || echo "No zip files found"
+    echo "Zip files copied successfully"
 else
-    echo "Warning: $WORK_INC_DIR/ota_tools/out/ota_packages does not exist!"
+    echo "Warning: $WORK_INC_DIR/ota_tools/out/ota_packages does not exist, skipping copy"
 fi
 
 echo "Step 13: Rename folder in work_inc..."
@@ -299,11 +434,11 @@ for zip in "$inc_ota_hr_packages_folder"/*.zip; do
     name=$(basename "$zip" .zip)
     
     case "$name" in
-        all_in_one_signed_inc|all_in_one_full_signed_inc)
+        all_in_one_signed_inc|all_in_one_full_signed_inc|clone)
             echo "Skip rename of $name.zip (It is already a standard file name)"
             continue
             ;;
-        asw_inc|bsw_inc|asw_bsw_inc)
+        asw_inc|bsw_inc|asw_bsw_inc|dataset_inc)
             echo "Rename: $name.zip -> all_in_one_inc.zip"
             [ ! -f "$inc_ota_hr_packages_folder/all_in_one_inc.zip" ] && mv "$zip" "$inc_ota_hr_packages_folder/all_in_one_inc.zip"
             continue
@@ -311,20 +446,119 @@ for zip in "$inc_ota_hr_packages_folder"/*.zip; do
     esac
 done
 
-
 echo "══════════════════════════════════════════════════════════════════"
-echo "                 Generating Bosch OTA Package"
+echo "                 Generating Bosch Plaintext OTA Inc Package"
 echo "══════════════════════════════════════════════════════════════════"
 
-echo "Step 15: Run command: python3 mk_bosch_otapkg.py -d [WORK_INC_DIR]"
-if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py" ]; then
-    echo "Error: $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py not found!"
+echo "Step 15: Run command: python3 mk_bosch_plaintext_otapkg.py -d [$WORK_INC_DIR]"
+if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_plaintext_otapkg.py" ]; then
+    echo "Error: mk_bosch_plaintext_otapkg.py not found!"
     exit 1
 fi
-python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py -d $WORK_INC_DIR
+python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_plaintext_otapkg.py -d $WORK_INC_DIR
 if [ $? -ne 0 ]; then
-    echo "Error: $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py run failed!"
+    echo "Error: mk_bosch_plaintext_otapkg.py run failed!"
     exit 1
+fi
+
+if [[ "$SEC_TYPE" == "dummy" ]]; then
+
+    echo "══════════════════════════════════════════════════════════════════"
+    echo "                 Generating Bosch Dummy Secure OTA Inc Container"
+    echo "══════════════════════════════════════════════════════════════════"
+    
+    if [[ "$OTAPKG_TYPE" == "full_signed" ]] || [[ "$OTAPKG_TYPE" == "sys_signed" ]]; then
+        echo "create Bosch Dummy Secure OTA Inc Container based on signed plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
+        echo "Step 16: Run command: python3 mk_bosch_dummy_ota_container.py -i [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc] -dh [$WORK_OTA_BOSCH_PACK_TOOL_DIR] -o [$WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec]"
+        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py" ]; then
+            echo "Error: mk_bosch_dummy_ota_container.py not found!"
+            exit 1
+        fi
+        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py -i $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc -dh $WORK_OTA_BOSCH_PACK_TOOL_DIR -o $WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec
+        if [ $? -ne 0 ]; then
+            echo "Error: mk_bosch_dummy_ota_container.py run failed!"
+            exit 1
+        fi
+    else
+        echo "create Bosch Dummy Secure OTA Inc Container based on unsigned plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
+        echo "Step 16: Run command: python3 mk_bosch_dummy_ota_container.py -i [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc] -dh [$WORK_OTA_BOSCH_PACK_TOOL_DIR] -o [$WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec]"
+        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py" ]; then
+            echo "Error: mk_bosch_dummy_ota_container.py not found!"
+            exit 1
+        fi
+        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py -i $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc -dh $WORK_OTA_BOSCH_PACK_TOOL_DIR -o $WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec
+        if [ $? -ne 0 ]; then
+            echo "Error: mk_bosch_dummy_ota_container.py run failed!"
+            exit 1
+        fi
+    fi
+fi
+
+if [[ "$SEC_TYPE" == "true" ]]; then
+
+    echo "══════════════════════════════════════════════════════════════════"
+    echo "                Searching KMS script (WRAPPER) absolute path "
+    echo "══════════════════════════════════════════════════════════════════"
+    # Set the starting directory (the directory where the current script is located)
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE}")" && pwd)"
+    SEARCH_ROOT="$SCRIPT_DIR"
+    
+    # Search upward for a specified number of levels (e.g., 4 or 6 levels)
+    LAYERS=6 
+    
+    # Recursively move up
+    for ((i=0; i<LAYERS; i++)); do
+        SEARCH_ROOT="$(dirname "$SEARCH_ROOT")"
+    done
+    
+    # Search for the target path
+    FOUND_PATH=$(find "$SEARCH_ROOT" -type d -path "*/system/security/kms/script" 2>/dev/null | head -n 1)
+    
+    if [[ -z "$FOUND_PATH" ]]; then
+        echo "[ERROR] system/security/kms/script directory not found under $SEARCH_ROOT!"
+        exit 1
+    fi
+    
+    WRAPPER_DIR_ABSOLUTE_PATH=$(realpath "$FOUND_PATH")
+    echo "[SUCCESS] Found KMS script (WRAPPER) directory: $WRAPPER_DIR_ABSOLUTE_PATH"
+
+    echo "══════════════════════════════════════════════════════════════════"
+    echo "                 Generating Bosch Secure OTA Inc Container"
+    echo "══════════════════════════════════════════════════════════════════"
+
+    mkdir -p "$WORK_OTA_BOSCH_CONTAINER_DIR/sec"
+    
+    if [[ "$OTAPKG_TYPE" == "full_signed" ]] || [[ "$OTAPKG_TYPE" == "sys_signed" ]]; then
+        echo "create Bosch Secure OTA Inc Container based on signed plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
+        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -D [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc] -W [$WRAPPER_DIR_ABSOLUTE_PATH] -P [$PROJECT]"
+        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
+            echo "Error: mk_bosch_secure_ota_container.py not found!"
+            exit 1
+        fi
+        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -D $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc -W $WRAPPER_DIR_ABSOLUTE_PATH -P $PROJECT
+        if [ $? -ne 0 ]; then
+            echo "Error: mk_bosch_secure_ota_container.py run failed!"
+            exit 1
+        fi
+        mv $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc/update_enc_signed.zip $WORK_OTA_BOSCH_CONTAINER_DIR/sec/update_enc_signed.zip
+        exit 1
+        echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
+    else
+        echo "create Bosch Secure OTA Inc Container based on unsigned plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
+        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -D [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc] -W [$WRAPPER_DIR_ABSOLUTE_PATH] -P [$PROJECT]"
+        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
+            echo "Error: mk_bosch_secure_ota_container.py not found!"
+            exit 1
+        fi
+        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -D $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc -W $WRAPPER_DIR_ABSOLUTE_PATH -P $PROJECT
+        if [ $? -ne 0 ]; then
+            echo "Error: mk_bosch_secure_ota_container.py run failed!"
+            exit 1
+        fi
+        mv $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc/update_enc_signed.zip $WORK_OTA_BOSCH_CONTAINER_DIR/sec/update_enc_signed.zip
+        exit 1
+        echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
+    fi
 fi
 
 echo "══════════════════════════════════════════════════════════════════"

@@ -15,6 +15,7 @@
 #include <time.h>
 #include <signal.h>
 #include <errno.h>
+#include <pthread.h>
 
 #include "./osal_mutex.h"
 
@@ -28,13 +29,16 @@ typedef uint32_t osal_timer_fn_ret_t;
 typedef struct {
 	timer_t timer;
 	struct sigevent se;
-	struct sigaction sa;
 	struct itimerspec its;
 	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 	osal_timer_fn_ret_t (*cb_func)(void *);
 	void *data;
 	bool is_active;
 	osal_mutex_t mlock;
+	int32_t chid;
+	int32_t coid;
+	pthread_t pulse_thread;
+	bool thread_running;
 } osal_timer_t;
 
 typedef struct {
@@ -167,19 +171,33 @@ static inline void osal_mdelay(uint32_t ms)
     nanospin_ns(((uint64_t)ms) * 1000UL * 1000UL);
 }
 
-static inline void _osal_sigev_notify_function(union sigval uv)
+static inline void *_osal_timer_pulse_thread(void *arg)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-	osal_timer_t *timer = (osal_timer_t *)uv.sival_ptr;
+	osal_timer_t *timer = (osal_timer_t *)arg;
+	struct _pulse pulse;
+	int32_t rcvid;
 
-	osal_mutex_lock(&timer->mlock);
+	while (timer->thread_running) {
+		rcvid = MsgReceivePulse(timer->chid, &pulse, sizeof(pulse), NULL);
+		if (rcvid == -1) {
+			if (errno == EINTR) {
+				continue;
+			}
+			break;
+		}
 
-	if (timer->is_active == true) {
-		timer->is_active = false;
-		timer->cb_func(timer->data);
+		osal_mutex_lock(&timer->mlock);
+
+		if (timer->is_active == true) {
+			timer->is_active = false;
+			timer->cb_func(timer->data);
+		}
+
+		osal_mutex_unlock(&timer->mlock);
 	}
 
-	osal_mutex_unlock(&timer->mlock);
+	return NULL;
 }
 
 /**
@@ -193,22 +211,61 @@ static inline void _osal_sigev_notify_function(union sigval uv)
  */
 static inline int32_t osal_timer_init(osal_timer_t *timer, osal_timer_fn_ret_t (func)(void *), void *data)
 {
+	int32_t ret;
+
 	if ((timer == NULL) || (func == NULL))
 	    return -EINVAL;
 
-	timer->se.sigev_notify = SIGEV_THREAD;
-	timer->se.sigev_notify_function = _osal_sigev_notify_function;
-	timer->se.sigev_value.sival_ptr = timer;
 	timer->cb_func = func;
 	timer->data = data;
+	timer->is_active = false;
+	timer->thread_running = false;
+	timer->chid = -1;
+	timer->coid = -1;
 
 	osal_mutex_init(&timer->mlock);
 
-	if (timer_create(CLOCK_REALTIME, &timer->se, &timer->timer) == -1) {
-		osal_pr_err("failed to create timer, %s\n", strerror(errno));
+	/* Create channel for pulse */
+	timer->chid = ChannelCreate(0);
+	if (timer->chid == -1) {
+		osal_pr_err("failed to create channel, %s\n", strerror(errno));
 		return -ENOMEM;
 	}
-	timer->is_active = false;
+
+	/* Connect to channel */
+	timer->coid = ConnectAttach(0, 0, timer->chid, _NTO_SIDE_CHANNEL, 0);
+	if (timer->coid == -1) {
+		osal_pr_err("failed to connect to channel, %s\n", strerror(errno));
+		ChannelDestroy(timer->chid);
+		timer->chid = -1;
+		return -ENOMEM;
+	}
+
+	/* Create pulse receiving thread */
+	timer->thread_running = true;
+	ret = pthread_create(&timer->pulse_thread, NULL, _osal_timer_pulse_thread, timer);
+	if (ret != 0) {
+		osal_pr_err("failed to create pulse thread, %s\n", strerror(ret));
+		ConnectDetach(timer->coid);
+		ChannelDestroy(timer->chid);
+		timer->coid = -1;
+		timer->chid = -1;
+		return -ENOMEM;
+	}
+
+	/* Initialize sigevent for pulse */
+	SIGEV_PULSE_INIT(&timer->se, timer->coid, SIGEV_PULSE_PRIO_INHERIT, 0, timer);
+
+	if (timer_create(CLOCK_REALTIME, &timer->se, &timer->timer) == -1) {
+		osal_pr_err("failed to create timer, %s\n", strerror(errno));
+		timer->thread_running = false;
+		pthread_join(timer->pulse_thread, NULL);
+		ConnectDetach(timer->coid);
+		ChannelDestroy(timer->chid);
+		timer->coid = -1;
+		timer->chid = -1;
+		return -ENOMEM;
+	}
 
 	return 0;
 }
@@ -326,7 +383,26 @@ static inline int32_t osal_timer_destroy(osal_timer_t *timer)
 		ret = -errno;
 	}
 
-	return 0;
+	/* Stop pulse thread */
+	if (timer->thread_running && timer->coid != -1) {
+		timer->thread_running = false;
+		/* Send a pulse to wake up the thread */
+		MsgSendPulse(timer->coid, 0, 0, 0);
+		pthread_join(timer->pulse_thread, NULL);
+	}
+
+	/* Cleanup channel and connection */
+	if (timer->coid != -1) {
+		ConnectDetach(timer->coid);
+		timer->coid = -1;
+	}
+
+	if (timer->chid != -1) {
+		ChannelDestroy(timer->chid);
+		timer->chid = -1;
+	}
+
+	return ret;
 }
 
 static inline int32_t osal_timer_active(osal_timer_t *timer)

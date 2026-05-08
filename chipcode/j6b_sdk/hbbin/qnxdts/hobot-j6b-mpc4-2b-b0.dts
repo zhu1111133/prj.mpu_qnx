@@ -21,19 +21,19 @@
 
 		ion_reserved: ion_reserved@400000000 {
 			compatible = "ion-pool";
-			reg = <0x0 0xC0000000 0x0 0x10000000>;
+			reg = <0x0 0xE0000000 0x0 0xFF00000>;
 			status = "okay";
 		};
 
 		ion_carveout: ion_carveout@800000000 {
 			compatible = "ion-carveout";
-			reg = <0x0 0xD0000000 0x0 0x0E000000>;
+			reg = <0x0 0xD4800000 0x0 0x0B800000>;
 			status = "okay";
 		};
 
 		ion_cma: ion_cma@C80000000 {
 			compatible = "ion-cma";
-			reg = <0x0 0xE0000000 0x0 0x01800000>;
+			reg = <0x0 0xCE800000 0x0 0x06000000>;
 			status = "okay";
 		};
 	};
@@ -41,6 +41,10 @@
 
 &globaltime {
 	phc-index = <0>;
+};
+
+&remoteproc_vdsp0 {
+	clock_max_freq = <900000000>;
 };
 
 /* ---------------MPC4 2-box Pinctrl configuration--------------- */

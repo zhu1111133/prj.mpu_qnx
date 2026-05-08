@@ -1,0 +1,71 @@
+diff --git a/device/horizon/j6/partition_config_files/j6b-gpt.json b/device/horizon/j6/partition_config_files/j6b-gpt.json
+index 69b61196e8..0b7edc795f 100644
+--- a/device/horizon/j6/partition_config_files/j6b-gpt.json
++++ b/device/horizon/j6/partition_config_files/j6b-gpt.json
+@@ -25,7 +25,6 @@
+ 	"param_mirror": "param_mirror_common",
+ 	"static_config": "static_config_common",
+ 	"plant_mode": "plant_mode_common",	
+-	"recovery": "recovery_common",
+ 
+ 	"veeprom": "veeprom_common",
+ 	"ubootenv": "ubootenv_common",
+diff --git a/hbbin/fpt/gen_fpt.py b/hbbin/fpt/gen_fpt.py
+index 4fe5d3e530..4aa37abfad 100755
+--- a/hbbin/fpt/gen_fpt.py
++++ b/hbbin/fpt/gen_fpt.py
+@@ -151,10 +151,13 @@ class miscCfg():
+                     part_name = conf["part_name"]
+                 logging.info("suffix: {} part_name {}".format(cur_suffix,
+                                                               part_name))
++
++                if part_name == "recovery":
++                    conf[key] = 0
++                    continue
+                 if cur_suffix == "_r":
+                     r_part = g_env.gpt_recovery_cfg["nor"][part_name]
+-                    conf[key] = g_env.gpt_cfg["nor"]["recovery"]["start"] + \
+-                        r_part["start"]
++                    conf[key] = r_part["start"]
+                 else:
+                     conf[key] = g_env.gpt_cfg["nor"][part_name]["start"]
+ 
+diff --git a/hbbin/fpt/hpack/configs/fpt_gd25.json b/hbbin/fpt/hpack/configs/fpt_gd25.json
+index f319ca5360..5cafa9e8fd 100644
+--- a/hbbin/fpt/hpack/configs/fpt_gd25.json
++++ b/hbbin/fpt/hpack/configs/fpt_gd25.json
+@@ -50,16 +50,16 @@
+ 				"ivf_pos_b": "0x00010000",
+ 				"hscp_pos_a": "0x00E48000",
+ 				"hscp_pos_b": "0x00E48000",
+-				"hscp_pos_r": "0x00E50000",
++				"hscp_pos_r": "0x00",
+ 				"hsmfw_pos_a": "0x00028000",
+ 				"hsmfw_pos_b": "0x00088000",
+-				"hsmfw_pos_r": "0x010C8000",
++				"hsmfw_pos_r": "0x00",
+ 				"kimg_pos_a": "0x000E8000",
+ 				"kimg_pos_b": "0x000F0000",
+-				"kimg_pos_r": "0x01000000",
++				"kimg_pos_r": "0x00",
+ 				"sbl_pos_a": "0x000F8000",
+ 				"sbl_pos_b": "0x001B8000",
+-				"sbl_pos_r": "0x01008000",
++				"sbl_pos_r": "0x00",
+ 				"misc_pos": "0x00008000",
+ 				"hsmlog_pos_a": "0x00E60000",
+ 				"hsmlog_pos_b": "0x00E80000",
+diff --git a/hbbin/hsm/tools/mcu_elf2bin.py b/hbbin/hsm/tools/mcu_elf2bin.py
+index ce93f198dd..e161e33c49 100755
+--- a/hbbin/hsm/tools/mcu_elf2bin.py
++++ b/hbbin/hsm/tools/mcu_elf2bin.py
+@@ -40,7 +40,7 @@ def find_symbol(elf, name):
+         raise RuntimeError("No .symtab found")
+ 
+     for sym in symtab.iter_symbols():
+-        if sym.name == name:
++        if sym.name == name or sym.name.startswith(name + ".."):
+             return sym["st_value"], sym["st_size"]
+     raise RuntimeError(f"Symbol '{name}' not found")
+ 
+

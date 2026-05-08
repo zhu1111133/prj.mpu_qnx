@@ -1,0 +1,57 @@
+Security Feature Integration Guide
+=======================================
+
+.. attention::
+
+   Only attempt to integrate extended features after you have a solid understanding of the basic functions.
+
+   If the basic functions work correctly, it indicates that the security-related feature integration is sound; these basic functions are the underlying dependency for extended features.
+
+Basic Feature Integration Guide
+---------------------------------
+
+eFuse Feature Integration Guide
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Before performing eFuse operations, you must power up the eFuse; after the operations are complete, you must power it down. Power-up and power-down are controlled via GPIO. GPIO adaptation on the Acore side uses the following commands:
+
+.. code:: shell
+    
+   echo 1 > /sys/kernel/debug/pd_notify/gpio_notify  # eFuse power-up
+   echo 0 > /sys/kernel/debug/pd_notify/gpio_notify  # eFuse power-down
+
+
+The eFuse power-on/off GPIO control logic is implemented on the MCU side. The relevant adaptation information needs to be configured in the corresponding configuration file.
+The configuration file path is as follows:
+
+.. code:: shell
+
+   mcu/Config/McalCdd/gen_boardname/Pmic/inc/Pmic_PBcfg.h  # Header file (configuration declaration)
+
+Users need to adapt the following parameters according to the actual board-level hardware design and electrical characteristics:
+
+.. code:: c
+
+   /* Enable switch for EFUSE power-down control:
+   * - STD_ON:         Enable EFUSE power-down control
+   * - STD_OFF/Undefined: Disable EFUSE power-down control
+   */
+	#define PMIC_EFUSE_PWR_CTRL_ENABLE            (STD_ON)
+
+   /* The delay required for the power-up and power-down operations on the EFUSE before the power supply becomes stable.
+      The specific value needs to be determined based on the board-level electrical characteristics assessment. Unit: us */
+	#define EFUSE_POWER_OPS_DELAY                 (5000U)
+
+   /* The GPIO pin number for controlling the power on/off of the EFUSE */
+	#define PMIC_GPIO_EFUSE_PWR_EN                (75U)
+
+
+Functions that involve eFuse operations include lifecycle and provision; see the sections: :doc:`Lifecycle <./lifecycle/index>` and :doc:`provision_tool User Manual <./provision/index>`.
+
+
+OP-TEE Feature Integration Guide
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If any service needs to access OP-TEE for example, to use encryption/decryption or secure storage—it must be started after tee-supplicant.
+
+

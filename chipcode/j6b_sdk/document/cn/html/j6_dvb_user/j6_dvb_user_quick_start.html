@@ -47,7 +47,7 @@
   
   
     <title>1. 快速部署指南</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,11 +62,11 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="2. 镜像烧写工具使用" href="j6_dvb_user_image_burning/index.html" />
-    <link rel="prev" title="J6X开发板系统软件用户手册" href="index.html" />
+    <link rel="prev" title="J6X开发板用户手册" href="index.html" />
   
    
 
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -161,7 +161,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">J6X开发板系统软件用户手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">J6X开发板用户手册</a></li>
       </ul>
     </div>
   </nav>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="index.html" class="md-nav__link">J6X开发板用户手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -223,7 +223,7 @@
         </li>
         <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.1.3.3. 板端通过TFTP下载</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">1.1.3.3.1. Uboot命令行</a>
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">1.1.3.3.1. U-Boot命令行</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -249,9 +249,11 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.2.2.1. 软件目录结构</a>
         </li>
-        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.2. Acore镜像编译环境搭建</a>
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">1.2.2.2. MCU镜像编译环境搭建</a>
         </li>
-        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.3. VDSP镜像编译环境搭建</a>
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.3. ACORE镜像编译环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.4. VDSP镜像编译环境搭建</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -347,13 +349,6 @@
       <a href="j6_dvb_user_camera_usage.html" class="md-nav__link">5. 摄像头使用方法</a>
       
     
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_dvb_bench_tools_qnx.html" class="md-nav__link">6. 静态指标工具介绍</a>
-      
-    
     </li></ul>
     
     </li>
@@ -434,6 +429,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -464,7 +473,7 @@
         </li>
         <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.1.3.3. 板端通过TFTP下载</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">1.1.3.3.1. Uboot命令行</a>
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">1.1.3.3.1. U-Boot命令行</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -490,9 +499,11 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.2.2.1. 软件目录结构</a>
         </li>
-        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.2. Acore镜像编译环境搭建</a>
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">1.2.2.2. MCU镜像编译环境搭建</a>
         </li>
-        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.3. VDSP镜像编译环境搭建</a>
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.3. ACORE镜像编译环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.4. VDSP镜像编译环境搭建</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -517,14 +528,14 @@
 <section id="id2">
 <h3 id="id2"><span class="section-number">1.1.1. </span>串口/网口连接软件<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>PC 需配备支持以下两种通讯方式的软件，以实现与开发板的连接：</p>
-<ul class="simple">
+<ol class="arabic simple">
 <li><p>通过 USB 与开发板串口通讯；</p></li>
 <li><p>通过网口以 SSH 协议与开发板通讯。</p></li>
-</ul>
+</ol>
 <p>当使用Windows通过串口连接J6X开发板时，需要注意如下事项：</p>
 <ol class="arabic simple">
 <li><p>安装对应驱动，驱动下载链接：<a class="reference external" href="http://www.ftdichip.cn/Drivers/VCP.htm">http://www.ftdichip.cn/Drivers/VCP.htm</a>。</p></li>
-<li><p>驱动安装后识别出的四个COM口，选择顺序从一开始，第三个COM口是acore，第四个COM口是mcu。</p></li>
+<li><p>驱动安装后识别出的四个COM口，选择顺序从一开始，第三个COM口是ACORE，第四个COM口是MCU。</p></li>
 <li><p>串口波特率：921600。</p></li>
 </ol>
 </section>
@@ -536,7 +547,7 @@
 <h3 id="tftp"><span class="section-number">1.1.3. </span>TFTP服务器建立及文件传输<a class="headerlink" href="#tftp" title="Link to this heading">¶</a></h3>
 <section id="windows-tftp">
 <h4 id="windows-tftp"><span class="section-number">1.1.3.1. </span>Windows TFTP服务器<a class="headerlink" href="#windows-tftp" title="Link to this heading">¶</a></h4>
-<p>使用”tftp_win32”或任意Windows下的tftp服务器程序。</p>
+<p>使用“tftp_win32”或任意Windows下的tftp服务器程序。</p>
 </section>
 <section id="linux-tftp">
 <h4 id="linux-tftp"><span class="section-number">1.1.3.2. </span>Linux TFTP服务器<a class="headerlink" href="#linux-tftp" title="Link to this heading">¶</a></h4>
@@ -556,29 +567,29 @@ sudo<span class="w"> </span>mkdir<span class="w"> </span>/tftpboot
 <span class="nv">TFTP_OPTIONS</span><span class="o">=</span><span class="s2">"-l -c -s"</span>
 </pre></div>
 </div>
-<p>配置pc端ip为xx.xx.xx.xx，最好和板子配置为同一网段：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span>xx.xx.xx.xx
+<p>PC端ip设为xx.xx.xx.xx，最好和板子配置为同一网段：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span><span class="o">{</span>eth_device<span class="o">}</span><span class="w"> </span>xx.xx.xx.xx
 </pre></div>
 </div>
 <p>重启tftp服务器并应用配置：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>service<span class="w"> </span>tftpd-hpa<span class="w"> </span>restart
 </pre></div>
 </div>
-<p>内核相关镜像放到/tftpboot目录。</p>
+<p>请将内核镜像放入/tftpboot目录。</p>
 </section>
 <section id="id4">
 <h4 id="id4"><span class="section-number">1.1.3.3. </span>板端通过TFTP下载<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
-<section id="uboot">
-<h5 id="uboot"><span class="section-number">1.1.3.3.1. </span>Uboot命令行<a class="headerlink" href="#uboot" title="Link to this heading">¶</a></h5>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>serverip<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#pc端ip</span>
-setenv<span class="w"> </span>ipaddr<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#与pc同网段ip</span>
+<section id="u-boot">
+<h5 id="u-boot"><span class="section-number">1.1.3.3.1. </span>U-Boot命令行<a class="headerlink" href="#u-boot" title="Link to this heading">¶</a></h5>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>serverip<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#PC端ip</span>
+setenv<span class="w"> </span>ipaddr<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#与PC同网段ip</span>
 setenv<span class="w"> </span>gatewayip<span class="w"> </span>xx.xx.xx.1<span class="w"> </span><span class="c1">#ip地址对应的网关</span>
 tftpboot<span class="w"> </span>&lt;target<span class="w"> </span>addr&gt;<span class="w"> </span>&lt;relative<span class="w"> </span>file<span class="w"> </span>path&gt;
 </pre></div>
 </div>
 <p>在有些网络情况下，需要设置mac地址，可以通过下面命令进行设置：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>env<span class="w"> </span>del<span class="w"> </span>-f<span class="w"> </span>ethaddr
-setenv<span class="w"> </span>ethaddr<span class="w"> </span>xx:xx:xx:xx:xx:xx
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>env<span class="w"> </span>del<span class="w"> </span>-f<span class="w"> </span>ethaddr<span class="w"> </span><span class="c1"># 删除ethaddr环境变量</span>
+setenv<span class="w"> </span>ethaddr<span class="w"> </span>xx:xx:xx:xx:xx:xx<span class="w">  </span><span class="c1"># 设置ethaddr环境变量</span>
 </pre></div>
 </div>
 </section>
@@ -630,7 +641,7 @@ ifconfig<span class="w"> </span>dwceqos1<span class="w"> </span>up
 fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/nfs<span class="w"> </span>/map/nfs
 </pre></div>
 </div>
-<p>挂载成功后，PC上NFS文件夹内文件可以直接在板端进行读取/写入/执行等操作（配置权限后）。</p>
+<p>挂载成功后，PC上nfs文件夹内文件可以直接在板端进行读取/写入/执行等操作（配置权限后）。</p>
 </section>
 </section>
 </section>
@@ -663,7 +674,7 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 </section>
 <section id="software-env">
 <span id="id7"></span><h3 id="software-env"><span class="section-number">1.2.2. </span>软件环境<a class="headerlink" href="#software-env" title="Link to this heading">¶</a></h3>
-<p>以下3小节分别介绍了软件目录结构、Acore和VDSP编译环境的搭建，具体编译方法请参考 <a class="reference internal" href="../j6_sysdev/build/index.html"><span class="doc">Build与生成镜像</span></a> 。</p>
+<p>以下3小节分别介绍了软件目录结构、ACORE和VDSP编译环境的搭建，具体编译方法请参考 <a class="reference internal" href="../j6_sysdev/build/index.html"><span class="doc">Build与生成镜像</span></a> 。</p>
 <section id="id8">
 <h4 id="id8"><span class="section-number">1.2.2.1. </span>软件目录结构<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h4>
 <table>
@@ -708,7 +719,7 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 <td><p>第三方工具和库</p></td>
 </tr>
 <tr class="row-even"><td><p>uboot</p></td>
-<td><p>Spl和uboot源代码目录</p></td>
+<td><p>SPL和U-Boot源代码目录</p></td>
 </tr>
 <tr class="row-odd"><td><p>test</p></td>
 <td><p>sample程序</p></td>
@@ -722,8 +733,11 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 </tbody>
 </table>
 </section>
+<section id="mcu">
+<h4 id="mcu"><span class="section-number">1.2.2.2. </span>MCU镜像编译环境搭建<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h4>
+</section>
 <section id="acore">
-<h4 id="acore"><span class="section-number">1.2.2.2. </span>Acore镜像编译环境搭建<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h4>
+<h4 id="acore"><span class="section-number">1.2.2.3. </span>ACORE镜像编译环境搭建<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h4>
 <p>开始编译前需要配置好QNX license和工具链，比如执行：source build_tools/Compiler/qnx800/qnxsdp-env.sh。</p>
 <p>进入代码根目录，执行make lunch命令，选择合适的选项，再执行source envsetup.sh命令。</p>
 <p>docker编译</p>
@@ -736,8 +750,8 @@ fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/n
 </div>
 </section>
 <section id="vdsp">
-<h4 id="vdsp"><span class="section-number">1.2.2.3. </span>VDSP镜像编译环境搭建<a class="headerlink" href="#vdsp" title="Link to this heading">¶</a></h4>
-<p>VDSP需要在安装了Candense VDSP License/xplorer/VDSP
+<h4 id="vdsp"><span class="section-number">1.2.2.4. </span>VDSP镜像编译环境搭建<a class="headerlink" href="#vdsp" title="Link to this heading">¶</a></h4>
+<p>VDSP需要在安装了Cadence VDSP License/xplorer/VDSP
 配置核的PC上进行编译，具体编译命令如下：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>vdsp_fw
 bash<span class="w"> </span>make.sh
@@ -758,7 +772,7 @@ bash<span class="w"> </span>make.sh
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="J6X开发板系统软件用户手册"
+            <a href="index.html" title="J6X开发板用户手册"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -767,7 +781,7 @@ bash<span class="w"> </span>make.sh
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> J6X开发板系统软件用户手册 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> J6X开发板用户手册 </span>
               </div>
             </a>
           

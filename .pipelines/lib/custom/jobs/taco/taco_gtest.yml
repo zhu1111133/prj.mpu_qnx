@@ -16,10 +16,10 @@ steps:
       origin: taco
       pool_name: ${{ parameters.VARIANT.taco.pool }}
 
-  # Build the docs, may be separated
-  - template: /.pipelines/lib/custom/jobs/docs/build.yml
+  # Download needs.json published by the taco_docs_build stage
+  - template: /.pipelines/lib/custom/jobs/taco/download_needs.yml
     parameters:
-      config: ${{ parameters.VARIANT.taco }}
+      VARIANT: ${{ parameters.VARIANT }}
 
   # Prepare gTest
   - ${{ if ne(parameters.VARIANT.taco.gtest.setup_env, 'none') }}:
@@ -32,7 +32,7 @@ steps:
       conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.VARIANT.taco.gtest.preset }} --build=missing
       cmake --preset ${{parameters.VARIANT.taco.gtest.preset}}
       cmake --build --preset ${{ parameters.VARIANT.taco.gtest.preset }} --target ${{ parameters.VARIANT.taco.gtest.target }}
-    displayName: Build and run unittest for ${{ parameters.VARIANT.taco.gtest.preset }}
+    displayName: Build unittest for ${{ parameters.VARIANT.name }}
     target: ${{ parameters.VARIANT.taco.docker_image }}
 
   - bash: |
@@ -51,8 +51,9 @@ steps:
         --test-selection ${{ coalesce(replace(parameters.VARIANT.taco.test_selection, '\', '/'), '""') }} \
         --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }} \
         --preset ${{ parameters.VARIANT.taco.gtest.preset }} \
+        --target ${{ parameters.VARIANT.taco.target }} \
         --test-object-version ${{ parameters.VARIANT.name }}
-    displayName: Run Taco gTest for ${{ parameters.VARIANT.taco.variant }}
+    displayName: Run Taco gTest for ${{ parameters.VARIANT.taco.gtest.preset }}
     target: ${{ parameters.VARIANT.taco.docker_image }}
     env:
       TACO_GIT_BRANCH: $(source_branch)

@@ -68,8 +68,8 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
 {
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
-    //    Log_Info(m_paraRef.log) << "[DiagDownloadRequester] message received sid = " << std::hex << UInt32(sid);
-    //    Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request data size = " << requestData.size();
+        // Log_Info(m_paraRef.log) << "[DiagDownloadRequester] message received sid = " << std::hex << UInt32(sid);
+        // Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request data size = " << requestData.size();
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
     // Response data of positive respone message
@@ -113,26 +113,6 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         else if (SID_REQ_DOWNLOAD_34 == sid) {
             //XBE3SZH - 20251028
             //need implement 34 service condition check here
-            const std::string ucmDirPath = "/ota/bsw/ucm";
-            const std::string updateZipPath = "/ota/bsw/update.zip";
-
-            std::string rmDirCmd = "rm -rf " + ucmDirPath;
-            int dirRet = system(rmDirCmd.c_str());
-            if (dirRet == 0) {
-                Log_Debug(m_paraRef.log) << "[OTA] Deleted directory via system cmd: " << ucmDirPath;
-            } else {
-                int exitCode = WEXITSTATUS(dirRet);
-                Log_Warn(m_paraRef.log) << "[OTA] Failed to delete dir (cmd exit code: " << exitCode << "): " << ucmDirPath;
-            }
-
-            std::string rmFileCmd = "rm -f " + updateZipPath;
-            int fileRet = system(rmFileCmd.c_str());
-            if (fileRet == 0) {
-                Log_Debug(m_paraRef.log) << "[OTA] Deleted file via system cmd: " << updateZipPath;
-            } else {
-                int exitCode = WEXITSTATUS(fileRet);
-                Log_Warn(m_paraRef.log) << "[OTA] Failed to delete file (cmd exit code: " << exitCode << "): " << updateZipPath;
-            }
 
             m_upOrDown = SID_REQ_DOWNLOAD_34;
             Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request download - 34";
@@ -172,17 +152,34 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
             m_upOrDown = SID_REQ_UPLOAD_35;
             UDS_35_Requestingtoupload udsuploadreq{};
             if (udsuploadreq.deserialzeMsg(reqData)) {
-                    Log_Info(m_paraRef.log) << "[DiagUpload] 35 memoryAddress is "<< udsuploadreq.memoryAddress[0]<<udsuploadreq.memoryAddress[1]<<udsuploadreq.memoryAddress[2]<<udsuploadreq.memoryAddress[3];
-                    if(udsuploadreq.memoryAddress[1]>=0 && udsuploadreq.memoryAddress[1]<3)
+                    Log_Info(m_paraRef.log) << "[DiagUpload] 35 memoryAddress is "<< (int)udsuploadreq.memoryAddress[0]<<" "<<(int)udsuploadreq.memoryAddress[1]<<" "<<(int)udsuploadreq.memoryAddress[2]<<" "<<(int)udsuploadreq.memoryAddress[3];
+                    if(udsuploadreq.memoryAddress[1]==0x0)
                     {
-                        m_upFileKd = udsuploadreq.memoryAddress[1];
-                        Log_Info(m_paraRef.log) << "[DiagUpload] set up_file_kd ";
+                        m_upFileKd = 0;
                     }
+                    else if(udsuploadreq.memoryAddress[1]==0x01)
+                    {
+                        m_upFileKd = 1;
+                    }
+                    else if(udsuploadreq.memoryAddress[1]==0x02)
+                    {
+                        m_upFileKd = 2;
+                    }
+                    else if(udsuploadreq.memoryAddress[1]==0x03)
+                    {
+                        m_upFileKd = 3;
+                    }
+                    else
+                    {
+                        m_upFileKd = 4;
+                    }
+                    // Log_Info(m_paraRef.log) << "[DiagUpload] set up_file_kd "<<(int)m_upFileKd;
             } else {
                 // qac fix
             }
+            m_providerPtr->setCRCdContext(m_upFileKd);
             m_providerPtr->resetFileReadContext(m_upFileKd);
-            UDS_35_RequestingtouploadAck diagRequestingtouploadAck(0x40,0x2002);
+            UDS_35_RequestingtouploadAck diagRequestingtouploadAck{};
             Log_Info(m_paraRef.log) << "[DiagUpload] request UPload - 35";
 
             // Log_Info(m_paraRef.log) << "[DiagDownloadRequester] start getPayload - 35";
@@ -194,6 +191,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                 Log_Info(m_paraRef.log) << "[DiagUpload] 35 maxBlockLen is "<< maxBlockLen ;
                 operationOutput.responseData.assign(data.begin(), data.end());
                 promise.set_value(operationOutput);
+                m_providerPtr->set_expectedUploadCounter(1);
             }
             // else {
             //     ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
@@ -266,7 +264,11 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         }
         else if (SID_REQ_EXIT_DOWNLOAD_37 == sid) {
             // sid nrc priority 24 > 13, first judge sequence
-            auto diagRequestingtoExitDownloadingModeAck = m_providerPtr->handlerDiagRequestingtoExitDownloadingMode(reqData.size());
+            UDS_37_RequestingtoExitDownloadingModeAck diagRequestingtoExitDownloadingModeAck{};
+            if(m_upOrDown == SID_REQ_DOWNLOAD_34)
+            {
+                diagRequestingtoExitDownloadingModeAck = m_providerPtr->handlerDiagRequestingtoExitDownloadingMode(reqData.size());
+            }
             Vector<UInt8> data{diagRequestingtoExitDownloadingModeAck.getPayload()};
             Log_Trace(m_paraRef.log) << toString(data);
             if (not diagRequestingtoExitDownloadingModeAck.hasError()) {

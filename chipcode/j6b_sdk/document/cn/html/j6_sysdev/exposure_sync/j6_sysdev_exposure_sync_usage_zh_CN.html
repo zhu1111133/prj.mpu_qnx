@@ -47,7 +47,7 @@
   
   
     <title>13.2. LPWM使用</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="14. BPU" href="../bpu/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -407,7 +407,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -501,6 +501,20 @@
     
     
       <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -602,7 +616,7 @@ hardware/camsys/lpwm_j6/hobot_lpwm_hw_reg.c<span class="w">   </span><span class
 <h3 id="dts"><span class="section-number">13.2.2.3. </span>DTS相关<a class="headerlink" href="#dts" title="Link to this heading">¶</a></h3>
 <section id="lpwm-dts">
 <h4 id="lpwm-dts"><span class="section-number">13.2.2.3.1. </span>LPWM dts路径<a class="headerlink" href="#lpwm-dts" title="Link to this heading">¶</a></h4>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hbbin/qnx-dts/hobot-j6b-camsys.dtsi
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hbbin/qnxdts/hobot-j6b-camsys.dtsi
 </pre></div>
 </div>
 <p>该设备树应用于不同类型板端，板端实际配置由hobot-j6b-evm-onebox-camsys.dtsi、hobot-j6b-evm-plus-camsys.dtsi等子设备树区分。</p>
@@ -614,12 +628,13 @@ hardware/camsys/lpwm_j6/hobot_lpwm_hw_reg.c<span class="w">   </span><span class
 <span class="w">    </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span>0x24062000<span class="w"> </span><span class="m">0</span><span class="w"> </span>0x1000&gt;<span class="p">;</span>
 <span class="w">    </span>pinctrl-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"default"</span><span class="p">;</span>
 <span class="w">    </span>pinctrl-0<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>cam_lpwm0&gt;<span class="p">;</span>
-<span class="w">    </span>//<span class="w"> </span><span class="nv">clocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>peri_cmm0<span class="w"> </span><span class="m">4</span>&gt;<span class="p">;</span>
-<span class="w">    </span>//<span class="w"> </span>clock-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"lpwm_clk"</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">clocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>scmi_smc_clk<span class="w"> </span>CLK_IDX_ISP_D2_CLK&gt;<span class="p">;</span>
+<span class="w">    </span>clock-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"lpwm_clk"</span><span class="p">;</span>
+<span class="w">    </span>clock-frequency<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">400000000</span>&gt;<span class="p">;</span>
 <span class="w">    </span>//<span class="w"> </span><span class="nv">resets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>rst_peri<span class="w"> </span>0x8<span class="w"> </span><span class="m">8</span>&gt;<span class="p">;</span>
 <span class="w">    </span>//<span class="w"> </span>reset-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rst_lpwm0"</span><span class="p">;</span>
 <span class="w">    </span>interrupt-parent<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>gic&gt;<span class="p">;</span>
-<span class="w">    </span><span class="nv">interrupts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;GIC_SPI<span class="w"> </span>CAMERASYS_LPWM_INTR_0<span class="w"> </span>CAMERASYS_LPWM_INTR_0_TRIG_TYPE&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">interrupts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;GIC_SPI<span class="w"> </span>CAMERASYS_LPWM_INTR<span class="w"> </span>CAMERASYS_LPWM_INTR_TRIG_TYPE&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">1</span>&gt;<span class="p">;</span>
 <span class="w">    </span>trigger-source<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">4</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">1</span>&gt;<span class="p">;</span>
@@ -696,13 +711,13 @@ lpwmstl:<span class="w"> </span>lpwmstl@24040000<span class="w"> </span><span cl
 </div>
 <div class="admonition note">
 <p class="admonition-title">备注</p>
-<p>vpm_config.json里面 lpwm_chn 标号为逻辑顺序从0-3， 分别对应vcon dts 里面的物理标号lpwn_chn， 比如：</p>
+<p>lpwm.json里面 lpwm_chn 标号为逻辑顺序从0-3， 分别对应vcon dts 里面的物理标号lpwm_chn， 比如：</p>
 <div class="highlight-dts notranslate"><div class="highlight"><pre><span></span><span class="o">&amp;</span><span class="na">vin_vcon0</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">lpwm_chn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">2</span><span class="w"> </span><span class="mi">4</span><span class="o">&gt;</span><span class="p">;</span><span class="w">  </span><span class="c1">// vcon 使用lpwm0 的channel2 和 lpwm1 的channel0</span>
+<span class="w">    </span><span class="n">lpwm_chn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="o">&gt;</span><span class="p">;</span><span class="w">  </span><span class="c1">// vcon0 使用lpwm0 的channel0 和 channel3</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>vpm_config.json 里面的 lpwm_chn0 和 lpwm_ch1 分别对上面两个channel进行配置</p>
+<p>lpwm.json 里面的 lpwm_chn0 和 lpwm_chn1 分别对上面两个channel进行配置</p>
 </div>
 <section id="json">
 <h4 id="json"><span class="section-number">13.2.2.4.1. </span>JSON参数说明<a class="headerlink" href="#json" title="Link to this heading">¶</a></h4>
@@ -805,12 +820,12 @@ val<span class="w"> </span>&lt;<span class="o">=</span><span class="w"> </span>t
 </section>
 <section id="id9">
 <span id="id10"></span><h3 id="id9"><span class="section-number">13.2.2.6. </span>推荐使用配置<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
-<p>LPWM本身无精度误差，造成同步条件下帧率未达到期望值的原因为pps的误差，LPWM在acore，时钟来自26M晶振，MCU_PHC来自40M晶振，RTC来自32.768K晶振，三个晶振
+<p>LPWM本身无精度误差，造成同步条件下帧率未达到期望值的原因为pps的误差，LPWM在Acore，时钟来自26M晶振，MCU_PHC来自40M晶振，RTC来自32.768K晶振，三个晶振
 频率都不一样，会引起较大的频率误差，因此最好使用相同晶振。实际使用需要确保pps稳定落在低电平区域，因此需要适当调大offset，有以下注意事项并给出推荐配置。</p>
 <ul class="simple">
-<li><p>acore eth pps误差最小。</p></li>
-<li><p>全场景25/30fps，优先使用acore eth pps。</p></li>
-<li><p>其余混合场景例如10/30fps，非小数数值，优先使用acore eth pps。</p></li>
+<li><p>Acore eth pps误差最小。</p></li>
+<li><p>全场景25/30fps，优先使用Acore eth pps。</p></li>
+<li><p>其余混合场景例如10/30fps，非小数数值，优先使用Acore eth pps。</p></li>
 </ul>
 <table>
 <thead>

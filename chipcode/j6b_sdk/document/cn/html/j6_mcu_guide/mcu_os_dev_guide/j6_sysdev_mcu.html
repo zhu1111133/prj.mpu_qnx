@@ -47,7 +47,7 @@
   
   
     <title>1.5. MCU最小系统开发</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.6. MCU Lite镜像说明" href="j6_sysdev_mcu_4_lite_integration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -427,6 +427,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -476,6 +483,20 @@
     
     
       <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -550,7 +571,7 @@
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">1.5.2. </span>启动代码说明<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>MCU的启动主要代码startup.s，启动代码主要进行MCU CPU必要的初始化。</p>
+<p>MCU的启动主要代码为startup.s，负责MCU CPU必要的初始化。</p>
 <section id="id4">
 <h3 id="id4"><span class="section-number">1.5.2.1. </span>硬件注意事项<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
@@ -646,7 +667,7 @@ bx  lr
 </div>
 </div></blockquote>
 </li>
-<li><p>MPU Region4开始是MCU sram/dram区域，根据实际使用情况切分。用户可以按照自己的需求，切分sram/dram，并配置各个切分区域的属性，比如Sharebility、Non-cacheable等等,启动代码对这一部分的配置仅供参考。</p></li>
+<li><p>MPU Region4开始是MCU sram/dram区域，根据实际使用情况切分。用户可以按照自己的需求，切分sram/dram，并配置各个切分区域的属性，比如Shareability、Cacheability等，启动代码对这一部分的配置仅供参考。</p></li>
 </ol>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
@@ -661,8 +682,8 @@ bx  lr
 <p>ARM R52的background region和地平线J6X芯片上实际实现的Memory Map是有差异的。</p>
 <p>比如0x1000_0000在ARM的background region中默认是属于Normal Memory空间，但在J6X芯片上这段地址空间对应是GIC这种device类的寄存器空间。</p>
 <p>所以，像这种芯片实际与background region有差异的区域，在进行访问之前，一定要通过MPU将Memory类型和J6X芯片实际实现保持一致，否则会导致访问异常。</p>
-<p>这些区域都是MCU正常运行可能需要访问的空间，缺少这些空间的配置，可能会导致运行异常。客户在自己的版本中
-请保持和地平线给的代码一样的地址空间属性配置。SRAM/DRAM区域，客户则可以根据自己项目的需求做不同的切分。</p>
+<p>这些区域都是MCU正常运行可能需要访问的空间，缺少这些空间的配置，可能会导致运行异常。</p>
+<p>客户在自己的版本中请保持和地平线给的代码一样的地址空间属性配置。SRAM/DRAM区域，客户则可以根据自己项目的需求做不同的切分。</p>
 </div>
 <table>
 <thead>
@@ -675,28 +696,29 @@ bx  lr
 </thead>
 <tbody>
 <tr class="row-even"><td><p>0</p></td>
-<td><p>0x1000_0000</p></td>
-<td><p>0x101F_FFFF</p></td>
+<td><p>0x10000000</p></td>
+<td><p>0x101FFFFF</p></td>
 <td><p>Device memory</p></td>
-<td><p>GIC所在空间</p></td>
+<td><p>MCU GIC寄存器所在地址空间，
+影响对GIC寄存器的访问</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
-<td><p>0x1800_0000</p></td>
-<td><p>0x1FFF_FFFF</p></td>
+<td><p>0x18000000</p></td>
+<td><p>0x1FFFFFFF</p></td>
 <td><p>Device memory</p></td>
 <td><p>XSPI所在地址空间，
 影响MCU对flash的使用</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
-<td><p>0x2000_0000</p></td>
-<td><p>0x209F_FFFF</p></td>
+<td><p>0x20000000</p></td>
+<td><p>0x209FFFFF</p></td>
 <td><p>Device memory</p></td>
 <td><p>MCU各种寄存器地址空间，
 影响对MCU寄存器的访问</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
-<td><p>0x2100_0000</p></td>
-<td><p>0x2FFF_FFFF</p></td>
+<td><p>0x21000000</p></td>
+<td><p>0x2FFFFFFF</p></td>
 <td><p>Device memory</p></td>
 <td><p>Acore寄存器区域
 影响MCU对Acore寄存器的访问</p></td>
@@ -705,7 +727,7 @@ bx  lr
 </table>
 <ol class="arabic" start="5">
 <li><p>启动代码接下来做了enable_prefetch、enable_peri_secure、使能VFP、配置SYSCNT寄存器等操作，建议客户保留这些代码。</p></li>
-<li><p>接下来是做栈的初始化，每个core都有自己的一段栈区域。启动代码初始化了R52+上abort、undefined、system mode的栈寄存器，并没有初始化配置irq、fiq mode的栈寄存器。客户需要根据自己OS的情况，确定R52+各个模式的栈寄存器是否需要初始化:</p>
+<li><p>接下来是做栈的初始化，每个core都有自己的一段栈区域。启动代码初始化了R52+上abort、undefined、system mode的栈寄存器，并没有初始化配置irq、fiq、svc mode的栈寄存器。客户需要根据自己OS的情况，确定R52+各个模式的栈寄存器是否需要初始化:</p>
 <blockquote>
 <div><div class="highlight-asm notranslate"><div class="highlight"><pre><span></span><span class="nl">dostack:</span>
 <span class="w">        </span><span class="nf">msr</span><span class="w">     </span><span class="no">sp_abt</span><span class="p">,</span><span class="w"> </span><span class="no">r2</span><span class="w">                  </span><span class="c1">; Allow 256 bytes for abort stack</span>
@@ -750,7 +772,7 @@ bx  lr
 </div>
 </div></blockquote>
 </li>
-<li><p>之后对于主核，会跳转到zero_memory函数，对.bss这样段进行清零。对于从核，直接跳转到main。这个函数在Target.c中，用户可以在里面添加对其他各种需要清零的区域进行操作的逻辑：</p></li>
+<li><p>之后对于主核，会跳转到zero_memory函数，对.bss这样段进行清零。对于从核，直接跳转到main。这个zero_memory函数在Target.c中，用户可以在里面添加对其他各种需要清零的区域进行操作的逻辑：</p></li>
 </ol>
 <div class="highlight-asm notranslate"><div class="highlight"><pre><span></span><span class="nl">finalize_crt0:</span>
 <span class="w">        </span><span class="c1">; Ensure all writes to system registers have taken place</span>
@@ -779,7 +801,7 @@ bx  lr
 </section>
 <section id="id6">
 <span id="id7"></span><h2 id="id6"><span class="section-number">1.5.3. </span>从核启动<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>以J6B为例，一个有两个cluster，这两cluster上的核已经被硬件设置成lock-step模式，呈现出来软件可以看到就是两个核。硬件不支持split使用。</p>
+<p>以J6B为例，一共有两个cluster，这两cluster上的核已经被硬件设置成lock-step模式，呈现出来软件可以看到就是两个核。这两个cluster不支持split使用。</p>
 <section id="lock-step">
 <h3 id="lock-step"><span class="section-number">1.5.3.1. </span>lock-step模式启动从核<a class="headerlink" href="#lock-step" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">bootup_other_cluster</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
@@ -809,21 +831,18 @@ bx  lr
 <span class="w">        </span><span class="n">OS_DMB</span><span class="p">();</span>
 <span class="w">        </span><span class="n">OS_ISB</span><span class="p">();</span>
 
-<span class="w">        </span><span class="c1">// 检查cluster1上两个core是不是在run mode</span>
+<span class="w">        </span><span class="c1">// 检查cluster1是不是在run mode</span>
 <span class="w">        </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_CORE_STATUS_REG</span><span class="p">);</span>
-<span class="w">        </span><span class="c1">// check core 2 and core 3 are in runmode before change clk to 1.2G</span>
 <span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">flag</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">i</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x84</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x84</span><span class="p">)</span>
 <span class="w">                </span><span class="p">{</span>
-<span class="w">                        </span><span class="c1">// c1c0 and c1c1 in run mode</span>
 <span class="w">                        </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">                </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_CORE_STATUS_REG</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 
 <span class="w">        </span><span class="c1">// 释放cluster1上core的halt</span>
-<span class="w">        </span><span class="c1">// cluster1 core将会从上面设置的向量表寄存器里的地址开始运行</span>
 <span class="w">        </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_CLU1_CFG_REG</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="mh">0x02</span><span class="p">);</span>
 <span class="w">        </span><span class="n">OS_DMB</span><span class="p">();</span>
 <span class="w">        </span><span class="n">OS_ISB</span><span class="p">();</span>
@@ -841,61 +860,72 @@ bx  lr
 <td><p>起始地址</p></td>
 <td><p>占用大小</p></td>
 <td><p>作用</p></td>
+<td><p>权限</p></td>
 </tr>
 <tr class="row-even"><td><p>MCU_STACK</p></td>
-<td><p>0x3FEA_C000</p></td>
+<td><p>0x3FEAC000</p></td>
 <td><p>32K</p></td>
 <td><p>MCU栈区域，每个核16K。实际版本中可能会变动</p></td>
+<td><p>Acore不可读写</p></td>
 </tr>
 <tr class="row-odd"><td><p>MCU_BSS</p></td>
-<td><p>0x3FEB_4000</p></td>
+<td><p>0x3FEB4000</p></td>
 <td><p>720K</p></td>
 <td><p>MCU BSS数据区域。实际版本中可能会变动</p></td>
+<td><p>Acore不可读写</p></td>
 </tr>
 <tr class="row-even"><td><p>MCU_DATA</p></td>
-<td><p>0x3FF6_8000</p></td>
+<td><p>0x3FF68000</p></td>
 <td><p>504K</p></td>
 <td><p>MCU DATA数据区域，有初始化值。
 修改请特别注意，参考：<a class="reference internal" href="j6_sysdev_mcu_7_sram_partition.html#yaml"><span class="std std-ref">链接脚本与yaml特殊地址说明</span></a></p></td>
+<td><p>Acore只读</p></td>
 </tr>
 <tr class="row-odd"><td><p>LOG_SHARE_Reserved</p></td>
-<td><p>0x3FFE_6000</p></td>
+<td><p>0x3FFE6000</p></td>
 <td><p>8K</p></td>
 <td><p>MCU log存放的空间，log会循环覆盖</p></td>
+<td><p>Acore可读写</p></td>
 </tr>
 <tr class="row-even"><td><p>CRYPTO_Reserved</p></td>
-<td><p>0x3FFE_8000</p></td>
+<td><p>0x3FFE8000</p></td>
 <td><p>32K</p></td>
 <td><p>HSM、MCU crypto和fusa需要空间</p></td>
+<td><p>Acore只读</p></td>
 </tr>
 <tr class="row-odd"><td><p>HSM_Reserved</p></td>
-<td><p>0x3FFF_0000</p></td>
+<td><p>0x3FFF0000</p></td>
 <td><p>20K</p></td>
 <td><p>HSM和opentee镜像需要空间，给HSM核专用</p></td>
+<td><p>Acore只读</p></td>
 </tr>
 <tr class="row-even"><td><p>LOG_HSM_Reserved</p></td>
-<td><p>0x3FFF_5000</p></td>
+<td><p>0x3FFF5000</p></td>
 <td><p>8K</p></td>
 <td><p>HSM log需要空间，log会循环覆盖</p></td>
+<td><p>Acore只读</p></td>
 </tr>
 <tr class="row-odd"><td><p>AON_SRAM_Reserved</p></td>
-<td><p>0x3FFF_7000</p></td>
+<td><p>0x3FFF7000</p></td>
 <td><p>32K</p></td>
 <td><p>软件AON保留区域</p></td>
+<td><p>Acore可读写</p></td>
 </tr>
 <tr class="row-even"><td><p>CUSTOMER_Reserved</p></td>
-<td><p>0x3FFF_F000</p></td>
+<td><p>0x3FFFF000</p></td>
 <td><p>4K</p></td>
 <td><p>用户预留</p></td>
+<td><p>Acore只读</p></td>
 </tr>
 <tr class="row-odd"><td><p>FLASH_STARTUP</p></td>
-<td><p>0x4000_0000</p></td>
+<td><p>0x40000000</p></td>
 <td><p>16K</p></td>
 <td><p>启动代码位置，第一条指令一定要放在0x40000000.
 ，否则从SBL跳转到MCU镜像执行会异常</p></td>
+<td><p>Acore只读</p></td>
 </tr>
 <tr class="row-even"><td><p>FIXVARADDR_Reserved</p></td>
-<td><p>0x4000_4000</p></td>
+<td><p>0x40004000</p></td>
 <td><p>24K</p></td>
 <td><p>地平线发布的版本中用于debug的区域，
 比如linux侧通过设备节点获取mcu version功能。
@@ -903,70 +933,113 @@ bx  lr
 该区域删除或者变更用途，会影响acore查询MCU版本号功能，
 具体请参考：
 <a class="reference internal" href="../../j6_dvb_user/boot_checking/mcu_working_status_check.html#mcu-firmware"><span class="std std-ref">检查MCU firmware的版本</span></a></p></td>
+<td><p>Acore只读</p></td>
 </tr>
 <tr class="row-odd"><td><p>FLASH</p></td>
-<td><p>0x4000_A000</p></td>
+<td><p>0x4000A000</p></td>
 <td><p>6049K</p></td>
 <td><p>代码使用的区域</p></td>
+<td><p>Acore只读</p></td>
 </tr>
 <tr class="row-even"><td><p>APP_HEAP_Reserved</p></td>
-<td><p>0x405F_2400</p></td>
+<td><p>0x405F2400</p></td>
 <td><p>32K</p></td>
 <td><p>地平线发布的版本上层应用动态分配buffer需要的空间，
 如果没有使用地平线给的上层应用，用户可以随意使用</p></td>
+<td><p>Acore只读</p></td>
 </tr>
 <tr class="row-odd"><td><p>LOG_LEGACY_Reserved</p></td>
-<td><p>0x405F_A400</p></td>
+<td><p>0x405FA400</p></td>
 <td><p>8K</p></td>
 <td><p>为兼容预留的区域，暂无实际用途</p></td>
+<td><p>Acore只读</p></td>
 </tr>
 <tr class="row-even"><td><p>SCMI_IPC_Reserved</p></td>
-<td><p>0x405F_C400</p></td>
+<td><p>0x405FC400</p></td>
 <td><p>12K</p></td>
 <td><p>SCMI IPC通信需要的空间，用于buffer及关键数据</p></td>
+<td><p>Acore可读写</p></td>
 </tr>
 <tr class="row-odd"><td><p>PMCFG_Reserved</p></td>
-<td><p>0x405F_F400</p></td>
+<td><p>0x405FF400</p></td>
 <td><p>2K</p></td>
 <td><p>partitionManagement预留数据区域，目前暂未使用</p></td>
+<td><p>Acore可读写</p></td>
 </tr>
 <tr class="row-even"><td><p>REGMAP_Reserved</p></td>
-<td><p>0x405F_FC00</p></td>
+<td><p>0x405FFC00</p></td>
 <td><p>1K</p></td>
 <td><p>和Acore握手数据，如果该区域被覆写，
 会导致Acore侧regmap读写不采用mcu代理而是本地mmio的形式
 ，但是由于开启firewall后acore无读写相关寄存器权限，
 将导致Acore出现SError</p></td>
+<td><p>Acore可读写</p></td>
 </tr>
 <tr class="row-odd"><td><p>IPC_Reserved</p></td>
-<td><p>0x4060_0000</p></td>
-<td><p>21504K</p></td>
+<td><p>0x40600000</p></td>
+<td><p>16384K</p></td>
 <td><p>IPC buffer及关键数据存储区域</p></td>
+<td><p>Acore可读写</p></td>
 </tr>
 <tr class="row-even"><td><p>XDOMAIN_A_Rserved</p></td>
-<td><p>0x41B0_0000</p></td>
+<td><p>0x41600000</p></td>
 <td><p>5120K</p></td>
 <td><p>跨域空间A</p></td>
+<td><p>Acore只读</p></td>
 </tr>
 <tr class="row-odd"><td><p>XDOMAIN_B_Rserved</p></td>
-<td><p>0x4200_0000</p></td>
+<td><p>0x41B00000</p></td>
 <td><p>5120K</p></td>
 <td><p>跨域空间B</p></td>
+<td><p>Acore可读写</p></td>
 </tr>
-<tr class="row-even"><td><p>OTAFLASH_Reserved</p></td>
-<td><p>0x4250_0000</p></td>
-<td><p>5120K</p></td>
+<tr class="row-even"><td><p>OPTEE_Reserved</p></td>
+<td><p>0x42000000</p></td>
+<td><p>30720K</p></td>
+<td><p>OP-TEE使用空间</p></td>
+<td><p>Acore可读写</p></td>
+</tr>
+<tr class="row-odd"><td><p>CFG_REGION_Reserved</p></td>
+<td><p>0x43E00000</p></td>
+<td><p>4K</p></td>
+<td><p>ddr信息使用空间</p></td>
+<td><p>Acore可读写</p></td>
+</tr>
+<tr class="row-even"><td><p>SPL_DDR_Reserved</p></td>
+<td><p>0x43E01000</p></td>
+<td><p>1536K</p></td>
+<td><p>SPL使用空间</p></td>
+<td><p>Acore可读写</p></td>
+</tr>
+<tr class="row-odd"><td><p>OTAFLASH_Reserved</p></td>
+<td><p>0x43F81000</p></td>
+<td><p>3580K</p></td>
 <td><p>OTA临时使用空间</p></td>
+<td><p>Acore只读</p></td>
+</tr>
+<tr class="row-even"><td><p>IPC_OTA_Reserved</p></td>
+<td><p>0x44300000</p></td>
+<td><p>5120K</p></td>
+<td><p>OTA IPC使用空间</p></td>
+<td><p>Acore可读写</p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>上述表格中列出的权限仅供参考。用户可以根据项目的需求更改。权限的配置在Target目录下Target.c文件的PreOS_Firewall_Config函数中。</p>
+</div>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>0x4000A000是代码起始地址，MCU镜像启动代码第一条指令(startup.s文件中)会放在该地址。请保证该位置为MCU启动第一条指令位置，否则从SBL跳转到MCU镜像运行时会有异常。如果想修改MCU镜像的启动第一条指令所在位置，需要同时修改SBL代码中跳转MCU运行的地址，编译出新的SBL镜像，再配合自己修改过MCU启动地址的镜像运行。</p>
+<p>0x40000000是代码起始地址，MCU镜像启动代码第一条指令(startup.s文件中)会放在该地址。请保证该位置为MCU启动第一条指令位置，否则从SBL跳转到MCU镜像运行时会有异常。如果想修改MCU镜像的启动第一条指令所在位置，需要同时修改SBL代码中跳转MCU运行的地址，编译出新的SBL镜像，再配合自己修改过MCU启动地址的镜像运行。</p>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
 <p>如果需要改动MCU_DATA请特别注意，参考说明：<a class="reference internal" href="j6_sysdev_mcu_7_sram_partition.html#yaml"><span class="std std-ref">链接脚本与yaml特殊地址说明</span></a></p>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>MCU无权限访问0x44800000之后的地址空间.</p>
 </div>
 <p>下面是地平线版本中的链接文件，解释了链接脚本中提供的一些变量作用：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>MEMORY<span class="w"> </span><span class="o">{</span>
@@ -983,14 +1056,18 @@ bx  lr
 <span class="w">        </span>FIXVARADDR_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x40004000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>24K<span class="w">    </span><span class="c1"># for debug</span>
 <span class="w">        </span>FLASH<span class="w">               </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x4000A000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>6049K<span class="w">  </span><span class="c1"># OS/APP etc.</span>
 <span class="w">        </span>APP_HEAP_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405F2400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">    </span><span class="c1"># for app malloc</span>
-<span class="w">        </span>LOG_LEGACY_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FA400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for compatibility</span>
+<span class="w">        </span>LOG_LEGACY_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FA400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for log</span>
 <span class="w">        </span>SCMI_IPC_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FC400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>12K<span class="w">    </span><span class="c1"># for scmi</span>
 <span class="w">        </span>PMCFG_Reserved<span class="w">      </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FF400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>2K<span class="w">     </span><span class="c1"># for partionmanagement</span>
 <span class="w">        </span>REGMAP_Reserved<span class="w">     </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FFC00,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>1K<span class="w">     </span><span class="c1"># for regmap</span>
-<span class="w">        </span>IPC_Reserved<span class="w">        </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x40600000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>21504K<span class="w"> </span><span class="c1"># for ipc/ota ipc</span>
-<span class="w">        </span>XDOMAIN_A_Rserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x41B00000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># cross domain A</span>
-<span class="w">        </span>XDOMAIN_B_Rserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x42000000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># cross domain B</span>
-<span class="w">        </span>OTAFLASH_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x42500000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># for OTA temp use</span>
+<span class="w">        </span>IPC_Reserved<span class="w">        </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x40600000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>16384K<span class="w"> </span><span class="c1"># for ipc/ota ipc</span>
+<span class="w">        </span>XDOMAIN_A_Rserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x41600000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># cross domain A</span>
+<span class="w">        </span>XDOMAIN_B_Rserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x41B00000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># cross domain B</span>
+<span class="w">        </span>OPTEE_Reserved<span class="w">      </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x42000000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>30720K<span class="w"> </span><span class="c1"># for optee use</span>
+<span class="w">        </span>CFG_REGION_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x43E00000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>4K<span class="w">     </span><span class="c1"># for spl info region</span>
+<span class="w">        </span>SPL_DDR_Reserved<span class="w">    </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x43E01000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>1536K<span class="w">  </span><span class="c1"># for spl use</span>
+<span class="w">        </span>OTAFLASH_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x43F81000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>3580K<span class="w">  </span><span class="c1"># for OTA temp use</span>
+<span class="w">        </span>IPC_OTA_Reserved<span class="w">    </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x44300000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>5120K<span class="w">  </span><span class="c1"># for OTA ipc use</span>
 <span class="o">}</span>
 
 SECTIONS<span class="w"> </span><span class="o">{</span>
@@ -1196,8 +1273,12 @@ SECTIONS<span class="w"> </span><span class="o">{</span>
 <span class="w">                </span>*<span class="o">(</span>.otaflash<span class="o">)</span>
 <span class="w">        </span><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>OTAFLASH_Reserved
 
+
 <span class="w">        </span><span class="nv">__MCU_DDR_DATA_START</span><span class="w">    </span><span class="o">=</span><span class="w">   </span>ADDR<span class="o">(</span>APP_HEAP_Reserved<span class="o">)</span><span class="p">;</span>
-<span class="w">        </span><span class="nv">__MCU_DDR_DATA_END</span><span class="w">      </span><span class="o">=</span><span class="w">   </span>ENDADDR<span class="o">(</span>OTAFLASH_Reserved<span class="o">)</span><span class="p">;</span>
+<span class="w">        </span><span class="nv">__MCU_DDR_DATA_END</span><span class="w">      </span><span class="o">=</span><span class="w">   </span>ENDADDR<span class="o">(</span>XDOMAIN_B_Rserved<span class="o">)</span><span class="p">;</span>
+
+<span class="w">        </span><span class="nv">__MCU_DDR_DATA_START_2</span><span class="w">  </span><span class="o">=</span><span class="w">   </span>ADDR<span class="o">(</span>SPL_DDR_Reserved<span class="o">)</span><span class="p">;</span>
+<span class="w">        </span><span class="nv">__MCU_DDR_DATA_END_2</span><span class="w">    </span><span class="o">=</span><span class="w">   </span>ENDADDR<span class="o">(</span>IPC_OTA_Reserved<span class="o">)</span><span class="p">;</span>
 
 <span class="w">        </span><span class="nv">__ghsbegin_heap</span><span class="w">         </span><span class="o">=</span><span class="w">   </span>ADDR<span class="o">(</span>APP_HEAP_Reserved<span class="o">)</span><span class="p">;</span>
 <span class="w">        </span><span class="nv">__ghsend_heap</span><span class="w">           </span><span class="o">=</span><span class="w">   </span>ENDADDR<span class="o">(</span>APP_HEAP_Reserved<span class="o">)</span><span class="p">;</span>
@@ -1271,7 +1352,7 @@ MCR<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,
 </tr>
 <tr class="row-even"><td><p>[4:3]</p></td>
 <td><p>SH[1:0]</p></td>
-<td><p>sharebility属性设置位</p></td>
+<td><p>Shareability属性设置位</p></td>
 </tr>
 <tr class="row-odd"><td><p>[2:1]</p></td>
 <td><p>AP[2:1]</p></td>
@@ -1515,6 +1596,7 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,
 </section>
 <section id="tcm">
 <h2 id="tcm"><span class="section-number">1.5.6. </span>TCM使用说明<a class="headerlink" href="#tcm" title="Link to this heading">¶</a></h2>
+<p>J6X上MCU各个Core都有一段TCM空间，以J6B来说，下面是这些TCM空间对应的物理地址：</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>TCM</p></th>
@@ -1544,28 +1626,68 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,
 <p>通常用户使用TCM会有各种不同的形式，我们这里用两种典型的情况来举例说明。</p>
 <p>在ARM R52+上，一个核看到自己能访问的TCM是由这三个寄存器决定的：IMP_ATCMREGIONR, IMP_BTCMREGIONR, IMP_CTCMREGIONR。</p>
 <p>如果这三个寄存器没配，那么J6X上的TCM要访问就只能通过物理地址访问。如果配置了这三个寄存器，那么Core访问自身的TCM就以寄存器配置的地址为准，可以和上面提到的TCM空间物理地址不同，相当于Core能通过这种私有的地址访问自己的TCM。</p>
-<p>比如对于Cluster0 Core0，假设配置了IMP_CTCMREGIONR寄存器设置CTCM是0x09018000，那么Core0访问0x09018000地址就是访问自己的ATCM。此时Cluster1 Core1还是可以通过访问0x09200000这个Core0的CTCM物理地址，访问的是Cluster0 Core0的CTCM区域。</p>
+<p>比如对于Cluster0 Core0，假设配置了IMP_ATCMREGIONR寄存器设置ATCM是0x09200000，那么Core0访问0x09200000地址就是访问自己的ATCM。此时Cluster1 Core0还是可以通过访问0x09000000这个Core0的ATCM物理地址，访问的是Cluster0 Core0的ATCM区域。</p>
 <section id="tcm1">
 <span id="id9"></span><h3 id="tcm1"><span class="section-number">1.5.6.1. </span>TCM典型场景1<a class="headerlink" href="#tcm1" title="Link to this heading">¶</a></h3>
-<p>Core自身A、B、CTCM地址连续，每个Core看到的私有地址都相同，外设需要访问。涉及到的寄存器如下：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>
+<p>Core自身A、BTCM地址连续，每个Core看到的私有地址都相同，外设需要访问。涉及到的寄存器如下：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># core0 TCM寄存器配置</span>
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900001B
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_ATCMREGIONR<span class="w"> </span>32KB
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900801B
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_BTCMREGIONR<span class="w"> </span>32KB
+<span class="p">;</span>disable<span class="w"> </span>ramproten
+mrc<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>IMP_MEMPROTCTLR
+bic<span class="w"> </span>r0,<span class="w"> </span>r0,<span class="w"> </span><span class="c1">#0x1</span>
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span>
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x00000003
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c11,<span class="w"> </span>c0,<span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span>write<span class="w">  </span>IMP_SLAVEPCTLR<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>unprivileged<span class="w"> </span>access
+
+<span class="c1"># core1 TCM寄存器配置</span>
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900001B
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_ATCMREGIONR<span class="w"> </span>32KB
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900801B
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_BTCMREGIONR<span class="w"> </span>32KB
+<span class="p">;</span>disable<span class="w"> </span>ramproten
+mrc<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>IMP_MEMPROTCTLR
+bic<span class="w"> </span>r0,<span class="w"> </span>r0,<span class="w"> </span><span class="c1">#0x1</span>
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span>
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x00000003
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c11,<span class="w"> </span>c0,<span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span>write<span class="w">  </span>IMP_SLAVEPCTLR<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>unprivileged<span class="w"> </span>access
 </pre></div>
 </div>
 </section>
 <section id="tcm2">
 <h3 id="tcm2"><span class="section-number">1.5.6.2. </span>TCM典型场景2<a class="headerlink" href="#tcm2" title="Link to this heading">¶</a></h3>
-<p>Core自身A、B、CTCM地址连续，每个Core看到的私有地址不相同，外设不需要访问。涉及到的寄存器如下：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>
+<p>Core自身A、BTCM地址连续，每个Core看到的私有地址不相同，外设不需要访问。涉及到的寄存器如下：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># core0 TCM寄存器配置</span>
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900001B
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_ATCMREGIONR<span class="w"> </span>32KB
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0900801B
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_BTCMREGIONR<span class="w"> </span>32KB
+<span class="p">;</span>disable<span class="w"> </span>ramproten
+mrc<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>IMP_MEMPROTCTLR
+bic<span class="w"> </span>r0,<span class="w"> </span>r0,<span class="w"> </span><span class="c1">#0x1</span>
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span>
+
+<span class="c1"># core1 TCM寄存器配置</span>
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0A00001B
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_ATCMREGIONR<span class="w"> </span>32KB
+ldr<span class="w"> </span>r0,<span class="w"> </span><span class="o">=</span>0x0A00801B
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>write<span class="w"> </span>IMP_BTCMREGIONR<span class="w"> </span>32KB
+<span class="p">;</span>disable<span class="w"> </span>ramproten
+mrc<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>IMP_MEMPROTCTLR
+bic<span class="w"> </span>r0,<span class="w"> </span>r0,<span class="w"> </span><span class="c1">#0x1</span>
+mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>r0,<span class="w"> </span>c9,<span class="w"> </span>c1,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">;</span>
 </pre></div>
 </div>
 <p>上面的例子中，各TCM基址用户可根据自己的需求更改，只要不和MCU域的其他地址空间冲突即可。可以看到除了涉及各TCM寄存器，IMP_MEMPROTCTLR和IMP_SLAVEPCTLR也要根据情况配置。</p>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>如果想带着RAM protection功能用TCM，那么对于TCM的访问是有特殊对齐需求的。简单来说就是B、CTCM在这种情况下，写必须是4字节对齐，ATCM必须是8字节对齐。详细信息请参考 <a class="reference external" href="https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation">R52+ TRM文档</a> 的”Initialization”章节中TCM相关部分。</p>
+<p>如果想带着RAM protection功能用TCM，那么对于TCM的访问是有特殊对齐需求的。简单来说就是BTCM在这种情况下，写必须是4字节对齐，ATCM必须是8字节对齐。详细信息请参考 <a class="reference external" href="https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation">R52+ TRM文档</a> 的”Initialization”章节中TCM相关部分。</p>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>记得增加各个Core A/B/CTCM配置地址对应的MPU region，将对应的地址在MPU region上配置成可读可写，否则MCU对TCM的访问会导致异常。</p>
+<p>记得增加各个Core A/BTCM配置地址对应的MPU region，将对应的地址在MPU region上配置成可读可写，否则MCU对TCM的访问会导致异常。</p>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
@@ -1578,8 +1700,8 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,
 </ol>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>MEMORY<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>....
-<span class="w">        </span>ETH<span class="w">             </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0C82F800,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>64K<span class="w">   </span><span class="c1"># for eth code/data in img</span>
-<span class="w">        </span>TCM<span class="w">             </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0A000000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>64K<span class="w">   </span><span class="c1"># for tcm</span>
+<span class="w">        </span>ETH<span class="w">             </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x4000A000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">   </span><span class="c1"># for eth code/data in img</span>
+<span class="w">        </span>TCM<span class="w">             </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x09000000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">   </span><span class="c1"># for tcm</span>
 <span class="w">        </span>....
 <span class="o">}</span>
 </pre></div>
@@ -1587,19 +1709,21 @@ mcr<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,
 <ol class="arabic simple" start="2">
 <li><p>在链接脚本中指定ETH代码数据在SRAM中放在什么位置，生成的代码及数据在指令层面用什么TCM地址：</p></li>
 </ol>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># eth text/data先放在从0x0C82F800开始的sram区域，就是上面memory block中ETH的地址</span>
-.eth_text<span class="w"> </span>:<span class="w"> </span>AT<span class="o">(</span>0x0C82F800<span class="o">)</span><span class="w"> </span><span class="o">{</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># eth text/data start from 0x4000A000 sram space，as shown above ETH memory block</span>
+<span class="c1"># 16K max</span>
+.eth_text<span class="w"> </span>:<span class="w"> </span>AT<span class="o">(</span>0x4000A000<span class="o">)</span><span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>*<span class="o">(</span>.eth_text<span class="o">)</span>
 <span class="w">        </span>*<span class="o">(</span>.eth_const<span class="o">)</span>
-<span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>TCM<span class="w"> </span><span class="c1"># 编译时各种指令及其地址都是以TCM作为参照计算出来的</span>
-.eth_data<span class="w"> </span>:<span class="w"> </span>AT<span class="o">(</span>0x0C838E80<span class="o">)</span><span class="w"> </span><span class="o">{</span>
+<span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>TCM<span class="w"> </span><span class="c1"># when toolchain generated code/data, it will use TCM memory block</span>
+.eth_data<span class="w"> </span>:<span class="w"> </span>AT<span class="o">(</span>0x4000E000<span class="o">)</span><span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>*<span class="o">(</span>.eth_data<span class="o">)</span>
 <span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>.
 
-<span class="c1"># 提供给运行后将eth text/code拷贝到TCM的代码使用</span>
-<span class="c1"># 就是将SRAM中eth_code_and_data这个地址的数据拷贝到tcmbase_addr这个地址</span>
-<span class="c1"># 拷贝的长度是eth_code_and_data_len</span>
-<span class="c1"># 客户需要自己完成这种拷贝的代码，建议放在对应core初始化完成但是还没StartOS之前</span>
+<span class="c1"># These linker variables are used for eth text/code copying when running</span>
+<span class="c1"># Should copy SRAM data in eth_code_and_data space to tcmbase_addr sapce</span>
+<span class="c1"># length is eth_code_and_data_len</span>
+<span class="c1"># Customer need to complete the correspoing copy in the boot process,</span>
+<span class="c1"># such as the position between core boot and StartOS</span>
 <span class="nv">eth_code_and_data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>ADDR<span class="o">(</span>ETH<span class="o">)</span><span class="p">;</span>
 provide<span class="o">(</span><span class="nv">eth_code_and_data_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>sizeof<span class="o">(</span>.eth_text<span class="o">)</span><span class="w"> </span>+<span class="w"> </span>sizeof<span class="o">(</span>.eth_data<span class="o">))</span><span class="p">;</span>
 <span class="nv">tcmbase_addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>ADDR<span class="o">(</span>TCM<span class="o">)</span><span class="p">;</span>
@@ -1619,7 +1743,7 @@ provide<span class="o">(</span><span class="nv">eth_code_and_data_len</span><spa
 <img alt="../../_images/j6b_int_router.png" src="../../_images/j6b_int_router.png"/>
 <p>蓝色部分表示R52+上Arm的设置，绿色部分为Int router</p>
 <p>从上图可以看到，MCU这边有部分SPI(Shared Peripheral Interrupts)中断是接到Int Router上的，可以通过配置Int Router触发中断递给不同Cluster里的Core，从而达成核间中断的功能。</p>
-<p>以J6B为例, 预留的Int Router寄存器如下：</p>
+<p>以J6B为例, 我们预留了如下可软件触发的中断用于核间通信，对应中断及Int Router寄存器如下：</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head" rowspan="2"><p>INT_ID</p></th>
@@ -1629,11 +1753,11 @@ provide<span class="o">(</span><span class="nv">eth_code_and_data_len</span><spa
 </thead>
 <tbody>
 <tr class="row-odd"><td rowspan="2"><p>232</p></td>
-<td rowspan="2"><p>0x202A_4000U/TRIG0</p></td>
+<td rowspan="2"><p>0x202A4000U/TRIG0</p></td>
 </tr>
 <tr class="row-even"></tr>
 <tr class="row-odd"><td rowspan="2"><p>233</p></td>
-<td rowspan="2"><p>0x202A_4004U/TRIG1</p></td>
+<td rowspan="2"><p>0x202A4004U/TRIG1</p></td>
 </tr>
 <tr class="row-even"></tr>
 </tbody>
@@ -1677,7 +1801,7 @@ provide<span class="o">(</span><span class="nv">eth_code_and_data_len</span><spa
 <section id="arm-r52-timer">
 <h3 id="arm-r52-timer"><span class="section-number">1.5.8.1. </span>Arm R52+ Timer使用<a class="headerlink" href="#arm-r52-timer" title="Link to this heading">¶</a></h3>
 <p>R52+每个Core本身都有一个Generic Timer，针对于只需要一个定时器的场景，比如OS的调度Tick，建议使用该定时器便于提高代码可移植性。</p>
-<p>如下参考代码将会启动Generic Timer，并每隔1ms发出一个中断：</p>
+<p>如下参考代码将会启动Generic Timer，并每隔1ms发出一个中断（其中syscnt clk频率参考：<a class="reference internal" href="../mcu_mcalcdd/mcu/mcu_mcallcdd_mcu_4_integration.html#clock-config"><span class="std std-ref">参考时钟频率</span></a>）：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define SYSCNT_BASE                     (0x20260000U) </span><span class="cm">/**&lt; May vary on different SoCs and needs to be confirmed */</span>
 <span class="cp">#define SYSCNT                          ((SYSCNT_Type *)SYSCNT_BASE)</span>
 <span class="cp">#define SYSCNT_CTRL_OSCON_MASK          (0x1U)</span>

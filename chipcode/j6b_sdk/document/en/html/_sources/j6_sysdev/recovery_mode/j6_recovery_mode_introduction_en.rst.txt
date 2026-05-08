@@ -5,11 +5,13 @@ Recovery Mode Functionality
 --------------------------------------------
 
 
+In the J6X recovery mode, after repeated boot failures (eight times), the system will load a backup system that is stored in specific locations on the flash memory or block device on the next boot attempt, and this backup system allows the system to boot into a simplified recovery environment, which consists of two main parts: recovery boot and recovery system.
+
 Methods for Entering Recovery Mode:
 
--   Active entry into recovery mode using the \ ``reboot recovery``\ command in the ACore console (passes specific boot parameters on aon sram to enter recovery mode on the next reboot).
+-   Active entry into recovery mode using the ``reboot recovery`` command in the Acore console (passes specific boot parameters on AON SRAM to enter recovery mode on the next reboot).
 
--   Passive entry into recovery mode after six consecutive boot failures (on the seventh attempt).
+-   Passive entry into recovery mode after eight consecutive boot failures (on the ninth attempt).
 
 For details on specific modes and slot switching, refer to the MCU Boot Design document :ref:`MCU Boot Solution Design`.
 
@@ -18,24 +20,25 @@ Boot Process
 
 .. _Boot Process:
 
-In J6X, the recovery boot flow includes both MCU and main domains:
-MCU Domain: Loads the recovery boot image from a designated flash area (set to write-protect at product release).
-Main Domain: Loads the recovery boot image from the primary boot partition on eMMC or UFS (also write-protectable).
+In J6X, the recovery boot flow includes both MCU and Main domains:
+
+- MCU domain: Loads the recovery boot image from a designated flash area (set to write-protected at product release).
+- Main domain: Loads the recovery boot image from the primary boot partition on eMMC (also write-protectable).
 
 .. figure:: ./media_en/recovery_boot_en.png
    :alt:
 
-.. code::
+.. code:: text
 
-   s1: The BootROM loads and start the HSM recovery.
+   s1: The BootROM loads and starts the HSM recovery.
    s2: The HSM checks the boot mode; if it is recovery mode, it decrypts and verifies the SBL from the recovery partition and starts it.
    s3: The SBL loads the MCU domain image from the recovery partition into a designated location in SRAM.
    s4: The SBL verifies the digital signature of the image loaded into SRAM and starts the MCU and other associated images.
    s5: The MCU loads the SPL image from the recovery partition into a designated location in SRAM.
-   s6: The MCU verifies the digital signature of the image loaded into SRAM, starts the SPL and the acore processor.
-   s7: The SPL reads the BL31, OPTEE, and U-Boot images from the primary boot partition on eMMC/UFS.
+   s6: The MCU verifies the digital signature of the image loaded into SRAM, starts the SPL and the Acore processor.
+   s7: The SPL reads the BL31, OPTEE, and U-Boot images from the primary boot partition on eMMC.
    s8: The SPL verifies the digital signature of BL31, OPTEE, and U-Boot images loaded into DDR memory and starts BL31, which in turn initializes OPTEE and U-Boot.
-   s9: U-Boot switches the working partition of eMMC/UFS to the primary boot partition, performs AVB validation and boots the kernel image from the boot partition.
+   s9: U-Boot switches the working partition of eMMC to the primary boot partition, performs AVB validation and boots the kernel image from the boot partition.
    s10: In the recovery rootfs, system restoration can be performed.
 
 
@@ -47,7 +50,7 @@ MCU Recovery System Functionality
 
 The J6X default MCU image from the main partition is used as the recovery MCU image, so MCU recovery functionality is identical to the main partition’s MCU.
 
-ACore Recovery System Functionality
+Acore Recovery System Functionality
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The default Acore recovery provided by Horizon uses the same images as the main partition, except for the root filesystem (rootfs). The rootfs is a simplified QNX root filesystem that offers the following basic functionalities:
@@ -56,7 +59,6 @@ The default Acore recovery provided by Horizon uses the same images as the main 
 
 -  Basic console functions
 
--  Basic network drivers: Users can configure an available IP address, network mask, and gateway using the ifconfig command in the recovery system to connect to the network.
 
 
 Creating a Recovery Image
@@ -94,18 +96,17 @@ Partitions with the suffix "_r" are designated as recovery partitions. For detai
 **Recovery Image Replacement**\ : The binary image files in the recovery partition can be different from those in the main partition, e.g., MCU_r. For specific details, refer to the recovery partition configuration document: :ref:`recovery partition configuration`.
 
 
-Creating the ACore Recovery Image
+Creating the Acore Recovery Image
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Acore: Based on the recovery partition definition within the ACore system, the following images are used to populate the respective recovery partitions:
+Acore: Based on the recovery partition definition within the Acore system, the following images are used to populate the respective recovery partitions:
 
 +-----+------------+-------------------+--------------------+------+
 | No. | Partition  |    Description    |   Partition Size   | Type |
 +=====+============+===================+====================+======+
-| 1   | GPT Header | General partition | 17K(emmc) 28K(ufs) | RAW  |
+| 1   | GPT Header | General partition | 17K(eMMC)          | RAW  |
 |     |            | table header      |                    |      |
-|     |            | gpt_main.img\     |                    |      |
-|     |            | gpt_main_ufs.img  |                    |      |
+|     |            | gpt_main.img      |                    |      |
 +-----+------------+-------------------+--------------------+------+
 | 2   | acore_cfg  | acore_cfg_r.img   | 1M                 | RAW  |
 +-----+------------+-------------------+--------------------+------+
@@ -133,10 +134,10 @@ The differences between these partition images and normal main partitions are as
 +----------------------------+---------------------------------------------------------------------------------------------------------------+
 | vbmeta/boot                | The kernel image is the same as the regular one. The rootfs is a streamlined version due to size limitations. |
 +----------------------------+---------------------------------------------------------------------------------------------------------------+
-| rootfs                     | Horizon provides a Yocto-based streamlined rootfs for recovery.                                               |
+| rootfs                     | Horizon provides a QNX streamlined rootfs for recovery.                                                       |
 |                            | Users can add desired files to the rootfs.                                                                    |
-|                            | Rootfs source code location: ~/j6-repo/prebuilts/recovery_rootfs.                                             |
 +----------------------------+---------------------------------------------------------------------------------------------------------------+
+
 
 Generating the Recovery Image
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -146,8 +147,8 @@ The J6X SDK does not include a recovery image by default. Compile and generate i
 .. code:: bash
 
    make lunch ##Select appropriate lunch option
+   make menuconfig   ## enable PART_RECOVERY_ENABLE
    source envsetup.sh
-   export PART_RECOVERY_ENABLE=y ##Enable recovery mode
    ./build.sh all ## Compile entire system
    ./build.sh img recovery ##Generate recovery image
 
@@ -155,18 +156,19 @@ The generated image can be found at:
 
 .. code:: bash
 
-   ~/out/debug-gcc_12.2.0-64/target/product/img_packages/recovery_img$  ##The generated recovery image is in this directory
+   $PRODUCT_IMAGE_DIR/recovery_img  ##The generated recovery image is in this directory
 
 Flashing the Recovery Image
 ----------------------------------------
 
 .. _Flashing the Recovery Image:
 
+- Note: The recovery image needs to be burned before the lifecycle is less than 4 (OHP). After OHP, the system will re-encrypt the original recovery image, at this time, the recovery image cannot be updated through conventional fastboot and dd methods, and it cannot be started after burning it. (Because there is no re-encryption)
 -  Method 1: Use fastboot flash_all after generating the recovery image.
 
 .. code:: bash
 
-   cd ~/out/debug-gcc_12.2.0-64/target/product/img_packages/  ## Navigate to img_package directory
+   cd $PRODUCT_IMAGE_DIR  ## Navigate to img_package directory
    ./flash_all.sh    ##This will flash the recovery image if the recovery image is generated
 
 
@@ -182,25 +184,25 @@ Verifying the Recovery Image Flashing
    dd if=/dev/zero of=/userdata/block/platform/by-name/uboot_a bs=1M
    dd if=/dev/zero of=/userdata/block/platform/by-name/uboot_b bs=1M
 
--  Or, use the ACore console ``reboot recovery`` command to directly reboot into the recovery mode.
+-  Or, use the Acore console ``reboot recovery`` command to directly reboot into the recovery mode.
 
 Exiting Recovery Mode
 ------------------------------------------
 
 -  Active entry into recovery mode using the reboot recovery command: Power off and restart to restore to normal mode.
 
--  Passive entry into recovery mode due to AB partition failure: In the case of partition failure, the AB system will no longer be able to boot. In this scenario, you can use Fastboot within the U-Boot environment in recovery mode to flash a complete image and restore the system.
+-  Passive entry into recovery mode due to AB partition failure: In the case of partition failure, the AB system will no longer be able to boot. In this scenario, you can use Fastboot within the U-Boot environment in recovery mode to flash a complete image, then power off and restart to restore the system.
 
 .. code:: bash
 
-   cd ~/out/debug-gcc_12.2.0-64/target/product/img_packages/  ## Go to img_package directory
+   cd $PRODUCT_IMAGE_DIR  ## Go to img_package directory
    ./flash_all.sh    ##Flash complete image to restore the system
 
 
-注意事项
+Precautions
 ---------------------
 
 In the QNX system, to streamline the recovery system, we by default only enable the most basic functions such as UART and eMMC.
-Therefore, during the boot/reboot phase, some error messages may appear. For example, UART depends on FUSA, but FUSA is not integrated in recovery mode.
-As a result, UART startup may print an error message: "uart diag_fusa_func_register fail, ret=-1". This can be ignored or adapted by the customer based on their specific requirements.
+Therefore, during the boot/reboot phase, some error messages may appear, for example, UART depends on FUSA, but FUSA is not integrated in recovery mode.
+As a result, UART startup may print an error message: "uart diag_fusa_func_register fail, ret=-1", this can be ignored or adapted by the customer based on their specific requirements.
 

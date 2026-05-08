@@ -47,7 +47,7 @@
   
   
     <title>3.11.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.12. SPI User Manual" href="../spi/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -524,6 +524,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -537,7 +544,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -572,14 +579,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -659,19 +673,19 @@
 <section id="example-portgeneral">
 <h3 id="example-portgeneral"><span class="section-number">3.11.5.1.1. </span>Example: PortGeneral<a class="headerlink" href="#example-portgeneral" title="Link to this heading">¶</a></h3>
 <p>By selecting the corresponding functions in PortGeneral, you can decide whether features such as DET, multicore, and various API functions are enabled in the PORT driver.</p>
-<p>In NotUsedPortPin, you can configure the pull-up/down, direction, and voltage level for unused pins samely.</p>
+<p>In NotUsedPortPin, you can configure the pull-up/down, direction, and voltage level for unused pins similarly.</p>
 <p>In PortPps, you can configure whether PPS is enabled and select the PPS source.</p>
 <p>In PortPinPower, you can configure the operating voltage for certain pins, with options of 1.8V and 3.3V. Configuration is only supported for a group of pins, and the pins included in each group are explained in the interface.</p>
-<img alt="../../../_images/image230.png" class="align-center" src="../../../_images/image230.png"/>
+<img alt="../../../_images/image226.png" class="align-center" src="../../../_images/image226.png"/>
 </section>
 <section id="example-step-to-configure-a-pin">
 <span id="section-port-integration"></span><h3 id="example-step-to-configure-a-pin"><span class="section-number">3.11.5.1.2. </span>Example: Step to configure a pin<a class="headerlink" href="#example-step-to-configure-a-pin" title="Link to this heading">¶</a></h3>
 <p>Click the PortContainer interface, where you can create multiple PortContainers to classify different types of pins.</p>
-<img alt="../../../_images/image814.png" class="align-center" src="../../../_images/image814.png"/>
+<img alt="../../../_images/image812.png" class="align-center" src="../../../_images/image812.png"/>
 <p>Each PortContainer can contain multiple PortPins. Each PortPin can be set on this interface, or you can enter the next interface by double-clicking the index.</p>
-<img alt="../../../_images/image916.png" class="align-center" src="../../../_images/image916.png"/>
+<img alt="../../../_images/image919.png" class="align-center" src="../../../_images/image919.png"/>
 <p>The most important item in the interface below is the PortPin Id setting, which is a software-defined ID. The reusable functions of this ID can be found in the table at the end of this chapter.</p>
-<img alt="../../../_images/image1012.png" class="align-center" src="../../../_images/image1012.png"/>
+<img alt="../../../_images/image1010.png" class="align-center" src="../../../_images/image1010.png"/>
 <p>One of the main functions of the PORT module is to configure the parameters of pins, which is configured in the PortPin container:</p>
 <ol class="arabic simple">
 <li><p>The name corresponding to the PortPin Id can be customized in the container, and this name is only for description and does not play a role in the code;</p></li>
@@ -701,19 +715,19 @@ When the pin is multiplexed for other functions, such as CAN TX, CAN RX, or I2C 
 <p>The following sequence diagram is from AUTOSAR_SWS_PortDriver.pdf.</p>
 <section id="overall-configuration-of-ports">
 <h3 id="overall-configuration-of-ports"><span class="section-number">3.11.5.3.1. </span>Overall Configuration of Ports<a class="headerlink" href="#overall-configuration-of-ports" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image419.png" class="align-center" src="../../../_images/image419.png"/>
+<img alt="../../../_images/image417.png" class="align-center" src="../../../_images/image417.png"/>
 </section>
 <section id="set-the-direction-of-a-port-pin">
 <h3 id="set-the-direction-of-a-port-pin"><span class="section-number">3.11.5.3.2. </span>Set the direction of a Port Pin<a class="headerlink" href="#set-the-direction-of-a-port-pin" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image520.png" class="align-center" src="../../../_images/image520.png"/>
+<img alt="../../../_images/image517.png" class="align-center" src="../../../_images/image517.png"/>
 </section>
 <section id="refresh-the-direction-of-all-port-pins">
 <h3 id="refresh-the-direction-of-all-port-pins"><span class="section-number">3.11.5.3.3. </span>Refresh the direction of all Port Pins<a class="headerlink" href="#refresh-the-direction-of-all-port-pins" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image616.png" class="align-center" src="../../../_images/image616.png"/>
+<img alt="../../../_images/image611.png" class="align-center" src="../../../_images/image611.png"/>
 </section>
 <section id="change-the-mode-of-a-port-pin">
 <h3 id="change-the-mode-of-a-port-pin"><span class="section-number">3.11.5.3.4. </span>Change the mode of a Port Pin<a class="headerlink" href="#change-the-mode-of-a-port-pin" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image714.png" class="align-center" src="../../../_images/image714.png"/>
+<img alt="../../../_images/image711.png" class="align-center" src="../../../_images/image711.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -753,7 +767,7 @@ of Code.</p></td>
 structures, arrays.
 These variables are
 initialized with zero
-afte every reset.</p></td>
+after every reset.</p></td>
 </tr>
 <tr class="row-odd"><td><p>PORT_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
@@ -775,7 +789,7 @@ of Constant Data.</p></td>
 structures, arrays.
 These variables are
 initialized with
-certain values afte
+certain values after
 every reset.</p></td>
 </tr>
 <tr class="row-odd"><td><p>PORT_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
@@ -787,7 +801,7 @@ every reset.</p></td>
 </section>
 <section id="multicore">
 <h2 id="multicore"><span class="section-number">3.11.5.5. </span>Multicore<a class="headerlink" href="#multicore" title="Link to this heading">¶</a></h2>
-<p>The PORT module supports multicore configuration, and the pin-mappable Ecuc partition can be configured through “PortEcucPartionRef”. When multicore is enabled:</p>
+<p>The PORT module supports multicore configuration, and the pin-mappable Ecuc partition can be configured through “PortEcucPartitionRef”. When multicore is enabled:</p>
 <ul class="simple">
 <li><p>Inside the module, the CoreId returned by API Port_GetCoreID() will be used to return the running core ID</p></li>
 <li><p>If DET error reporting is enabled, the module will check whether the current resources are available on the core</p></li>
@@ -798,9 +812,10 @@ every reset.</p></td>
 <li><p>Reference at least one Ecuc partition in the list PortEcucPartitionRef</p></li>
 </ul>
 <p>To configure an Ecuc partition, you first need to add a partition in the Ecuc module at the following location.</p>
-<img alt="../../../_images/image208.png" class="align-center" src="../../../_images/image208.png"/>
-<p>Then, add the corresponding partition in the PortEcucPartionRef of the PORT module. The example below adds Partition 0 and Partition 2.</p>
-<img alt="../../../_images/image2114.png" class="align-center" src="../../../_images/image2114.png"/>
+<img alt="../../../_images/image206.png" class="align-center" src="../../../_images/image206.png"/>
+<p>Then, add the corresponding partition in the PortEcucPartitionRef of the PORT module. The example below adds Partition 0 and Partition 2.</p>
+<p>Partition related configuration needs to be referred to: <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en.html"><span class="doc">Resource/EcuC/Os User Manual - Integration Guide</span></a>.</p>
+<img alt="../../../_images/image2112.png" class="align-center" src="../../../_images/image2112.png"/>
 </section>
 <section id="other">
 <h2 id="other"><span class="section-number">3.11.5.6. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
@@ -1519,7 +1534,7 @@ every reset.</p></td>
 <td><p>XSPI_ECC_FAIL</p></td>
 <td><p>Reserved</p></td>
 <td><p>Reserved</p></td>
-<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
 <td><p>GPIO</p></td>
 </tr>
 <tr class="row-even"><td><p>54</p></td>
@@ -1546,7 +1561,7 @@ every reset.</p></td>
 <td><p>WAKEUP_IO</p></td>
 <td><p>Reserved</p></td>
 <td><p>Reserved</p></td>
-<td><p>GPIO_AON</p></td>
+<td><p>Reserved</p></td>
 <td><p>GPIO</p></td>
 </tr>
 <tr class="row-odd"><td><p>57</p></td>
@@ -1591,7 +1606,7 @@ every reset.</p></td>
 <td><p>CAN5_RX</p></td>
 <td><p>Reserved</p></td>
 <td><p>PIN_KEEP</p></td>
-<td><p>Reserved</p></td>
+<td><p>GPIO_AON</p></td>
 <td><p>SDIO</p></td>
 </tr>
 <tr class="row-even"><td><p>62</p></td>
@@ -1600,7 +1615,7 @@ every reset.</p></td>
 <td><p>VDD_MCU_EN</p></td>
 <td><p>Reserved</p></td>
 <td><p>Reserved</p></td>
-<td><p>GPIO_AON</p></td>
+<td><p>Reserved</p></td>
 <td><p>SDIO</p></td>
 </tr>
 <tr class="row-odd"><td><p>63</p></td>
@@ -1687,7 +1702,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

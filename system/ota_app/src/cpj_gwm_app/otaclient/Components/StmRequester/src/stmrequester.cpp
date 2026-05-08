@@ -23,6 +23,11 @@
 #include "messageid.hpp"
 #include "message_fun.hpp"
 
+// PRQA S 5003, 2442 EOF
+// PRQA S 2442, 5003 EOF
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace
 {
 // inline std::string toString(const ara::sm::SysModeType& sysModeType)
@@ -422,6 +427,7 @@ bool StmRequester::isNormalMode()
 void StmRequester::funcSystemRebootReq(const Message& msg)
 {
     STUB;
+    std::ignore = msg;
     // if (nullptr == m_ecu_resetProxy) {
     //     init();
     //     if (nullptr == m_ecu_resetProxy) {
@@ -438,9 +444,10 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // std::ignore = m_ecu_resetProxy->CustomResetRequest.Set(set_SysMode);
     
     // ECU reset temp solution for SW install post steps
-    Log_Info(m_paraRef.log) << "Sleep 1s and request reset.";
-    std::this_thread::sleep_for(std::chrono::seconds(1));
-    system("reboot");
+    Log_Info(m_paraRef.log) << "Sleep 3s and request reset gwm.";
+    std::this_thread::sleep_for(std::chrono::seconds(3));
+    const Int32 ret = system("reboot"); // PRQA S 5031, 5368, 5024 EOF
+    static_cast<void>(ret); /* PRQA S 3242 # Intentionally discard return value to suppress warn_unused_result */
 }
 
 }  // namespace otaclient

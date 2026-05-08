@@ -36,6 +36,7 @@ namespace swupdate
 namespace utl
 {
 /* PRQA S 2113 EOF #RB_DEVIATION_PJ-W3_qacpp_2113 */
+// PRQA S 2442, 5003 EOF # This is a built-in macro/feature provided by the compiler, which developers cannot avoid using and is safe to use.
 class SourceLocation
 {
 public:

@@ -47,7 +47,7 @@
   
   
     <title>4. FAQ</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="J6X Platform PC Tools User Manual" href="../pc_tools/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -234,7 +234,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -291,7 +291,7 @@
         </li>
         <li class="md-nav__item"><a href="#why-does-an-error-occur-when-i-start-load-or-stop-unload-the-firmware-on-the-cpu-side" class="md-nav__link">4.3. Why Does an Error Occur When I Start (Load) or Stop (Unload) the Firmware on the CPU Side?</a>
         </li>
-        <li class="md-nav__item"><a href="#how-can-i-add-user-threads-on-the-vdsp-side" class="md-nav__link">4.4. How Can I Add User Threads on the VDSP-side?</a>
+        <li class="md-nav__item"><a href="#how-can-i-add-user-threads-on-the-vdsp-side" class="md-nav__link">4.4. How Can I Add User Threads on the VDSP Side?</a>
         </li>
         <li class="md-nav__item"><a href="#how-to-obtain-the-device-id-on-the-vdsp-side" class="md-nav__link">4.5. How to obtain the device ID on the VDSP side?</a>
         </li>
@@ -315,7 +315,17 @@
         </li>
         <li class="md-nav__item"><a href="#vdsp-compilation-notes" class="md-nav__link">4.15. VDSP Compilation Notes</a>
         </li>
-        <li class="md-nav__item"><a href="#safe-power-off-and-suspend" class="md-nav__link">4.16. Safe power-off and suspend</a>
+        <li class="md-nav__item"><a href="#safe-power-off-and-suspend" class="md-nav__link">4.16. Safe Power-off and Suspend</a>
+        </li>
+        <li class="md-nav__item"><a href="#when-ddr-enables-inline-ecc-there-are-usage-restrictions-for-vdsp" class="md-nav__link">4.17. When DDR Enables Inline-ECC, There Are Usage Restrictions for VDSP</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-memory-allocation-usage-recommendations" class="md-nav__link">4.18. VDSP Memory Allocation Usage Recommendations</a>
+        </li>
+        <li class="md-nav__item"><a href="#description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios" class="md-nav__link">4.19. Description of abnormal logs during VDSP exit and restart scenarios</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-safety-compilation-option-usage-instructions" class="md-nav__link">4.20. VDSP -safety Compilation Option Usage Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-memcpy-performance-explanation" class="md-nav__link">4.21. VDSP memcpy Performance Explanation</a>
         </li></ul>
             </nav>
         </li>
@@ -346,7 +356,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#how-can-i-add-user-threads-on-the-vdsp-side" class="md-nav__link">4.4. How Can I Add User Threads on the VDSP-side?</a>
+      <a href="#how-can-i-add-user-threads-on-the-vdsp-side" class="md-nav__link">4.4. How Can I Add User Threads on the VDSP Side?</a>
       
     
     </li>
@@ -430,7 +440,42 @@
     <li class="md-nav__item">
     
     
-      <a href="#safe-power-off-and-suspend" class="md-nav__link">4.16. Safe power-off and suspend</a>
+      <a href="#safe-power-off-and-suspend" class="md-nav__link">4.16. Safe Power-off and Suspend</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#when-ddr-enables-inline-ecc-there-are-usage-restrictions-for-vdsp" class="md-nav__link">4.17. When DDR Enables Inline-ECC, There Are Usage Restrictions for VDSP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vdsp-memory-allocation-usage-recommendations" class="md-nav__link">4.18. VDSP Memory Allocation Usage Recommendations</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios" class="md-nav__link">4.19. Description of abnormal logs during VDSP exit and restart scenarios</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vdsp-safety-compilation-option-usage-instructions" class="md-nav__link">4.20. VDSP -safety Compilation Option Usage Instructions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vdsp-memcpy-performance-explanation" class="md-nav__link">4.21. VDSP memcpy Performance Explanation</a>
       
     
     </li></ul>
@@ -455,14 +500,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -488,7 +540,7 @@
         </li>
         <li class="md-nav__item"><a href="#why-does-an-error-occur-when-i-start-load-or-stop-unload-the-firmware-on-the-cpu-side" class="md-nav__link">4.3. Why Does an Error Occur When I Start (Load) or Stop (Unload) the Firmware on the CPU Side?</a>
         </li>
-        <li class="md-nav__item"><a href="#how-can-i-add-user-threads-on-the-vdsp-side" class="md-nav__link">4.4. How Can I Add User Threads on the VDSP-side?</a>
+        <li class="md-nav__item"><a href="#how-can-i-add-user-threads-on-the-vdsp-side" class="md-nav__link">4.4. How Can I Add User Threads on the VDSP Side?</a>
         </li>
         <li class="md-nav__item"><a href="#how-to-obtain-the-device-id-on-the-vdsp-side" class="md-nav__link">4.5. How to obtain the device ID on the VDSP side?</a>
         </li>
@@ -512,7 +564,17 @@
         </li>
         <li class="md-nav__item"><a href="#vdsp-compilation-notes" class="md-nav__link">4.15. VDSP Compilation Notes</a>
         </li>
-        <li class="md-nav__item"><a href="#safe-power-off-and-suspend" class="md-nav__link">4.16. Safe power-off and suspend</a>
+        <li class="md-nav__item"><a href="#safe-power-off-and-suspend" class="md-nav__link">4.16. Safe Power-off and Suspend</a>
+        </li>
+        <li class="md-nav__item"><a href="#when-ddr-enables-inline-ecc-there-are-usage-restrictions-for-vdsp" class="md-nav__link">4.17. When DDR Enables Inline-ECC, There Are Usage Restrictions for VDSP</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-memory-allocation-usage-recommendations" class="md-nav__link">4.18. VDSP Memory Allocation Usage Recommendations</a>
+        </li>
+        <li class="md-nav__item"><a href="#description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios" class="md-nav__link">4.19. Description of abnormal logs during VDSP exit and restart scenarios</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-safety-compilation-option-usage-instructions" class="md-nav__link">4.20. VDSP -safety Compilation Option Usage Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-memcpy-performance-explanation" class="md-nav__link">4.21. VDSP memcpy Performance Explanation</a>
         </li></ul>
             </nav>
         </li>
@@ -529,8 +591,11 @@
 <span id="header-vdsp-faq"></span><h1 id="vdsp-j6-media-debug-vdsp-faq-en--page-root"><span class="section-number">4. </span>FAQ<a class="headerlink" href="#vdsp-j6-media-debug-vdsp-faq-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="how-can-i-measure-the-runtime-on-the-vdsp-side">
 <h2 id="how-can-i-measure-the-runtime-on-the-vdsp-side"><span class="section-number">4.1. </span>How Can I Measure the Runtime on the VDSP Side?<a class="headerlink" href="#how-can-i-measure-the-runtime-on-the-vdsp-side" title="Link to this heading">¶</a></h2>
-<p>Users can directly obtain the time using gettimeofday(), or calculate the time by retrieving the count value via XT_RSR_CCOUNT(). The former requires including the header file #include&lt;sys/time.h&gt;. It is recommended to use the latter for time measurement, as it is more accurate. Additionally, logging is not recommended in scenarios with strict timing requirements.</p>
-<p>Users can also refer to the Xtensa® Software Development Toolkit User’s Guide: &lt;VDSP Installation Path&gt;/xtensa/XtDevTools/downloads/&lt;version&gt;/docs/sw_dev_toolkit_ug.pdf.</p>
+<p>Users can directly obtain the time using gettimeofday(), or calculate the time by retrieving the count value via XT_RSR_CCOUNT(). The former requires including the header file #include &lt;sys/time.h&gt;. It is recommended to use the latter for time measurement, as it is more accurate. Additionally, logging is not recommended in scenarios with strict timing requirements.</p>
+<p>Users can also refer to the Xtensa® Software Development Toolkit User’s Guide:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VDSP Installation Path&gt;/xtensa/XtDevTools/downloads/&lt;version&gt;/docs/sw_dev_toolkit_ug.pdf
+</pre></div>
+</div>
 </section>
 <section id="how-can-i-modify-the-lsp">
 <h2 id="how-can-i-modify-the-lsp"><span class="section-number">4.2. </span>How Can I Modify the LSP?<a class="headerlink" href="#how-can-i-modify-the-lsp" title="Link to this heading">¶</a></h2>
@@ -545,13 +610,13 @@
 <p>It may be that the service was never started when attempting to stop it, or it was already running when attempting to start it.</p>
 </section>
 <section id="how-can-i-add-user-threads-on-the-vdsp-side">
-<h2 id="how-can-i-add-user-threads-on-the-vdsp-side"><span class="section-number">4.4. </span>How Can I Add User Threads on the VDSP-side?<a class="headerlink" href="#how-can-i-add-user-threads-on-the-vdsp-side" title="Link to this heading">¶</a></h2>
+<h2 id="how-can-i-add-user-threads-on-the-vdsp-side"><span class="section-number">4.4. </span>How Can I Add User Threads on the VDSP Side?<a class="headerlink" href="#how-can-i-add-user-threads-on-the-vdsp-side" title="Link to this heading">¶</a></h2>
 <p>Currently, two threads are started by default in main.c, as shown below:</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xos_thread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">dev_thread_tcb</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">dev_thread_func</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"dev_control"</span><span class="p">,</span><span class="w"> </span><span class="n">dev_thread_stack</span><span class="p">,</span><span class="w"> </span><span class="n">STACK_SIZE_1</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xos_thread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stl_thread_tcb</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">stl_thread_func</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"stl_poll"</span><span class="p">,</span><span class="w"> </span><span class="n">stl_thread_stack</span><span class="p">,</span><span class="w"> </span><span class="n">STACK_SIZE_1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>Among them, dev_thread_func is used for the default initialization of the VDSP and user information interaction. The user information interaction includes log level settings, injection testing, sleep mode, etc. The stl_thread_func is used for functional safety monitoring. This thread polls the hardware status and reports information to Acore in case of abnormalities. Therefore, users can keep the current threads and start any additional business threads as needed, for example:</p>
+<p>Among them, dev_thread_func is used for the default initialization of the VDSP and user information interaction. The user information interaction includes log level settings, injection testing, sleep mode, etc. The stl_thread_func is used for functional safety monitoring. This thread polls the hardware status and reports information to Acore in case of abnormalities. Therefore, users can retain these two threads and start any additional business threads as needed, for example:</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xos_thread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">work_thread_tcb</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">thread_work_start</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"start_work"</span><span class="p">,</span><span class="w"> </span><span class="n">thread_stack</span><span class="p">,</span><span class="w"> </span><span class="n">STACK_SIZE_1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 </pre></div>
 </div>
@@ -568,7 +633,7 @@
 <section id="why-are-variables-of-type-int64-t-uint64-t-and-float-not-printed-correctly">
 <h2 id="why-are-variables-of-type-int64-t-uint64-t-and-float-not-printed-correctly"><span class="section-number">4.7. </span>Why Are Variables of Type int64_t, uint64_t, and float Not Printed Correctly?<a class="headerlink" href="#why-are-variables-of-type-int64-t-uint64-t-and-float-not-printed-correctly" title="Link to this heading">¶</a></h2>
 <p>If you encounter abnormal values when printing variables defined with int64_t, uint64_t, or float, but the actual values of the variables are normal during usage (such as for size comparison operations).</p>
-<p>It is because the xtensa/xtuti. h header file replaces functions such as printf and vsnprintf with xt_printf and xt-vsnprintf. Users need to comment out the xttil. h header file and use the native printf and vsnprintf interfaces.</p>
+<p>It is because the xtensa/xtutil.h header file replaces functions such as printf and vsnprintf with xt_printf and xt_vsnprintf. Users need to comment out the xttil.h header file and use the native printf and vsnprintf interfaces.</p>
 <p>Note that the standard C library functions like printf cannot be used in an interrupt handler, as it may cause the system to get stuck.</p>
 </section>
 <section id="vdsp-is-getting-stuck-during-runtime">
@@ -583,7 +648,7 @@
 </section>
 <section id="when-encountering-a-segment-overflow-issue-during-sim-software-simulation-take-vq8-as-an-example">
 <h2 id="when-encountering-a-segment-overflow-issue-during-sim-software-simulation-take-vq8-as-an-example"><span class="section-number">4.9. </span>When Encountering a Segment Overflow Issue During SIM (Software Simulation) (Take VQ8 as an example)<a class="headerlink" href="#when-encountering-a-segment-overflow-issue-during-sim-software-simulation-take-vq8-as-an-example" title="Link to this heading">¶</a></h2>
-<p>You need to modify the SIM xmm file located at: xtensa/xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm. Increase the value of the corresponding overflow segment. Open cmd under Xplorer:</p>
+<p>You need to modify the SIM xmm file located at: xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm. Increase the value of the corresponding overflow segment. Open cmd under Xplorer:</p>
 <img alt="" class="align-center" src="../_images/image_6.png"/>
 <p>Go to the xtensa-elf/lib directory.</p>
 <img alt="" class="align-center" src="../_images/image_7.png"/>
@@ -609,6 +674,7 @@ To support viewing the status of more than 32 threads, you can increase the size
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">cycle_check</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">arg</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">unused</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">countMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span>
+<span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -633,9 +699,45 @@ To support viewing the status of more than 32 threads, you can increase the size
 </ol>
 </section>
 <section id="safe-power-off-and-suspend">
-<h2 id="safe-power-off-and-suspend"><span class="section-number">4.16. </span>Safe power-off and suspend<a class="headerlink" href="#safe-power-off-and-suspend" title="Link to this heading">¶</a></h2>
+<h2 id="safe-power-off-and-suspend"><span class="section-number">4.16. </span>Safe Power-off and Suspend<a class="headerlink" href="#safe-power-off-and-suspend" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>During the safe power-off and sleep process, the driver will check the VDSP Firmware status and ensure that it has entered the stopped state before continuing the corresponding action; it is also recommended to implement the VDSP exit process in the APP</p></li>
+<li><p>If the application is still interacting when VDSP stops, residual interrupt notifications may be sent to Acore. If Acore detects an unexpected interrupt, it will print an error log and report to FuSa.</p></li>
+</ol>
+</section>
+<section id="when-ddr-enables-inline-ecc-there-are-usage-restrictions-for-vdsp">
+<h2 id="when-ddr-enables-inline-ecc-there-are-usage-restrictions-for-vdsp"><span class="section-number">4.17. </span>When DDR Enables Inline-ECC, There Are Usage Restrictions for VDSP<a class="headerlink" href="#when-ddr-enables-inline-ecc-there-are-usage-restrictions-for-vdsp" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>The large number of high-frequency print logs generated by VDSP will increase the pressure on DDR access. It is recommended that each log be not too long.</p></li>
+<li><p>When VDSP accesses the DDR address space, it is recommended to enable Data-Cached.</p></li>
+<li><p>If VDSP needs to access the DDR Non-Cached address space, avoid having a large number of consecutive data accesses, as this will increase the DDR access pressure. If the amount of data accessed from DDR Non-Cached is large, it is recommended to use the 64-bit instructions provided by Cadence. For details, please refer to Xtensa® All Instructions: &lt;VDSP installation path&gt;/xtensa/XtDevTools/downloads/RJ-2025.5/builds/v130_real_config_linux_with_stl/RJ-2025.5-linux/v130_real_config/html/ISA/OldISAhtml/all.html.</p></li>
+</ol>
+</section>
+<section id="vdsp-memory-allocation-usage-recommendations">
+<h2 id="vdsp-memory-allocation-usage-recommendations"><span class="section-number">4.18. </span>VDSP Memory Allocation Usage Recommendations<a class="headerlink" href="#vdsp-memory-allocation-usage-recommendations" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Currently, users can allocate memory through the external interface of libhbmem and then map it using VDSP’s map interface for use by the VDSP firmware. However, in this scenario, an “import failed” log may appear when the application exits abnormally, but this does not affect the normal functioning of VDSP. The main reason is that memory reclamation through libhbmem may occur before the import operation when the application exits.</p></li>
+<li><p>It is recommended that users allocate memory using the external interface of Libvdsp.</p></li>
+</ol>
+</section>
+<section id="description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios">
+<h2 id="description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios"><span class="section-number">4.19. </span>Description of abnormal logs during VDSP exit and restart scenarios<a class="headerlink" href="#description-of-abnormal-logs-during-vdsp-exit-and-restart-scenarios" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>During restart or shutdown procedures, unexpected resource behavior may cause abnormal log entries. Such log entries can be safely ignored as long as they do not affect business processes.</p></li>
+</ol>
+</section>
+<section id="vdsp-safety-compilation-option-usage-instructions">
+<h2 id="vdsp-safety-compilation-option-usage-instructions"><span class="section-number">4.20. </span>VDSP -safety Compilation Option Usage Instructions<a class="headerlink" href="#vdsp-safety-compilation-option-usage-instructions" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>The VDSP functional safety manual requires that when compiling the FuSa version of VDSP, the -safety option should be included. After enabling the -safety option, there are several restrictions. For detailed information, please refer to: XT-CLANG_SafetyManual_RJ_2025_5.pdf.</p></li>
+</ol>
+</section>
+<section id="vdsp-memcpy-performance-explanation">
+<h2 id="vdsp-memcpy-performance-explanation"><span class="section-number">4.21. </span>VDSP memcpy Performance Explanation<a class="headerlink" href="#vdsp-memcpy-performance-explanation" title="Link to this heading">¶</a></h2>
+<p>Since the -safety mode does not support the -LNO:simd option, when the -safety option is enabled, the -LNO:simd option cannot be enabled either. Therefore, after disabling SIMD, the operations that were previously optimized by SIMD will revert to their original methods. For example, a function that is significantly affected is the memcpy function. The impact of SIMD on memcpy is as follows:</p>
+<ol class="arabic simple">
+<li><p>When the optimization level is set to O3 and the -LNO:simd compilation option is enabled, the VDSP memcpy function will be optimized into the __vec_memcpy function. Its bandwidth performance for transferring data between DRAMs is the same as that of __vec_memcpy.</p></li>
+<li><p>When the optimization level is set to O3 and the -LNO:simd compilation option is not enabled, the bandwidth performance of the VDSP memcpy function for transferring data between DRAMs is significantly lower than that of the __vec_memcpy function. If the user compiles the safety version and needs to transfer a large amount of data between DRAMs, it is recommended to use the __vec_memcpy function.</p></li>
 </ol>
 </section>
 </section>
@@ -687,7 +789,7 @@ To support viewing the status of more than 32 threads, you can increase the size
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

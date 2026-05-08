@@ -23,6 +23,8 @@
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -88,16 +90,8 @@ PhaseId CampaignPhaseRevert::updateFinish(Message& msg)
 
 CampaignPhaseRevert::StsId CampaignPhaseRevert::finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const
 {
-    StsId stsId{StsId::kDone};
     Log_Info(m_paraRef.log) << "update finish, result: " << result;
-    if (!result && needGetErrorCode) {
-        // get error code
-        m_event.sendEvent(seqId, EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
-        // so we can receive the error code
-        stsId = StsId::kWorking;
-    }
-    cleanCampaignFlags();
-    return stsId;
+    return tryRequestHistory(result, needGetErrorCode, seqId) ? StsId::kWorking : StsId::kDone;
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -134,8 +128,7 @@ PhaseId CampaignPhaseRevert::cancelAsRollbackRes(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncCancelAsRollbackRes* const rmsg = dynamic_cast<FuncCancelAsRollbackRes*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncCancelAsRollbackRes message";
-        return getPhaseId();
+        return failAndIdle("CampaignPhaseRevert::cancelAsRollbackRes");
     }
     StsId stsId{StsId::kDone};
     Bool result = rmsg->getRollbackResult();
@@ -165,8 +158,7 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncCancelAsRevertRes* const rmsg = dynamic_cast<FuncCancelAsRevertRes*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncCancelAsRevertRes message";
-        return getPhaseId();
+        return failAndIdle("CampaignPhaseRevert::cancelAsRevertRes");
     }
     // coverity[unused_value] : Intentional re-initialization pattern.
     StsId stsId{StsId::kDone};
@@ -214,12 +206,10 @@ PhaseId CampaignPhaseRevert::getActiveBootChainRes(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncGetActiveBootChainRes* const rmsg = dynamic_cast<FuncGetActiveBootChainRes*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncGetActiveBootChainRes message";
+        return failAndIdle("CampaignPhaseRevert::getActiveBootChainRes");
     }
-    else {
-        m_activeBootChain = rmsg->getActiveBootChain();
-        m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncCancelAsRevertReq>());
-    }
+    m_activeBootChain = rmsg->getActiveBootChain();
+    m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncCancelAsRevertReq>());
     return getPhaseId();
 }
 

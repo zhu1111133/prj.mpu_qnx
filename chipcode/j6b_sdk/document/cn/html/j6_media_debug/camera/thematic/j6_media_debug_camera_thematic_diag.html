@@ -47,7 +47,7 @@
   
   
     <title>1.6.4. Camera专题: 诊断实现与使用说明</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="1.6.5. Camera专题: 自恢复功能使用说明" href="j6_media_debug_camera_thematic_self_recovery.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -491,6 +491,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -576,7 +590,7 @@
 <h1 id="j6-media-debug-camera-thematic-j6-media-debug-camera-thematic-diag--page-root"><span class="section-number">1.6.4. </span>Camera专题: 诊断实现与使用说明<a class="headerlink" href="#j6-media-debug-camera-thematic-j6-media-debug-camera-thematic-diag--page-root" title="Link to this heading">¶</a></h1>
 <section id="id1">
 <h2 id="id1"><span class="section-number">1.6.4.1. </span>简述<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<p>对于车载系统，Camera子系统有功能安全需求，其内的的多种相关外设：Sensor，Deserializer及POC等，其都有相应的功能安全设计，在系统软件内实现了Camera功能安全诊断框架和部分诊断示例。</p>
+<p>对于车载系统，Camera子系统有功能安全需求，其内的多种相关外设：Sensor，Deserializer及POC等，其都有相应的功能安全设计，在系统软件内实现了Camera功能安全诊断框架和部分诊断示例。</p>
 <p>Camera诊断主要覆盖的功能有：</p>
 <ul class="simple">
 <li><p>监测各外设硬件状态，监测手段包括中断通知、GPIO状态轮询、I2C寄存器轮询等;</p></li>
@@ -1452,7 +1466,7 @@ id)的转换，暂定以回调函数方式实现，具体项目需实现该函�
 <section id="report">
 <h3 id="report"><span class="section-number">1.6.4.3.4. </span>report组件<a class="headerlink" href="#report" title="Link to this heading">¶</a></h3>
 <p>诊断report线程会等monitor组件那边post信号量，如果等到则从diag_list中dequeue出diag_node，按照规则把diag_id映射成module id，event id，可进行故障信息打印，同时可以根据场景需要通过不同的方式发送该诊断信息。</p>
-<p><img alt="image5" src="../../../_images/image951.png"/></p>
+<p><img alt="image5" src="../../../_images/image95.png"/></p>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">1.6.4.3.5. </span>设备组件<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
@@ -1499,7 +1513,7 @@ lib对外提供的诊断初始化接口，负责各诊断功能节点的注册�
 <p>Deserial诊断实现时，考虑到有些硬件设计时没有考虑到ERRB /LOCK
 pin的使用，代码逻辑上提供了纯轮询方案，json文件中不配置ERRB /LOCK
 pin也能使用诊断功能。</p>
-<p><img alt="image6" src="../../../_images/image961.png"/></p>
+<p><img alt="image6" src="../../../_images/image96.png"/></p>
 </section>
 <section id="id8">
 <h4 id="id8"><span class="section-number">1.6.4.3.5.2. </span>Sensor设备<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h4>
@@ -1565,7 +1579,7 @@ lib对外提供的诊断初始化接口，负责各诊断功能节点的注册�
 </tr>
 </tbody>
 </table>
-<p><img alt="image7" src="../../../_images/image971.png"/></p>
+<p><img alt="image7" src="../../../_images/image97.png"/></p>
 </section>
 <section id="poc">
 <h4 id="poc"><span class="section-number">1.6.4.3.5.3. </span>POC设备<a class="headerlink" href="#poc" title="Link to this heading">¶</a></h4>
@@ -1581,7 +1595,9 @@ lib对外提供的诊断初始化接口，负责各诊断功能节点的注册�
 <li><p>输出过流（OC）</p></li>
 <li><p>输出欠压（UV）</p></li>
 <li><p>输出过热（TS）</p></li>
-<li><p>输入节点故障：</p></li>
+</ul>
+<p>输入节点故障：</p>
+<ul class="simple">
 <li><p>VIN 输入过压（OVIN）</p></li>
 <li><p>VIN 输入欠压（UVIN）</p></li>
 <li><p>VDD 输入过压（OVDD)</p></li>
@@ -1976,7 +1992,6 @@ static void video_line_crc_diag_init(deserial_info_t *max96712_info, diag_node_i
 <td>DES_LFLT_INT</td>
 <td>0xC01B</td>
 <td rowspan="4">0x000f RX0, SERDES<br/>
-                0x001f RX1, SERDES<br/>
                 0x004f RX4, SERDES</td>
 <td>硬件LVDS线的检测</td>
 <td>NA</td>
@@ -2027,11 +2042,6 @@ static void video_line_crc_diag_init(deserial_info_t *max96712_info, diag_node_i
                 0x0003 RX0, LINKC<br/>
                 0x0004 RX0, LINKD<br/>
                 0x000f RX0, LINKS<br/>
-                0x0011 RX1, LINKA<br/>
-                0x0012 RX1, LINKB<br/>
-                0x0013 RX1, LINKC<br/>
-                0x0014 RX1, LINKD<br/>
-                0x001f RX1, LINKS<br/>
                 0x0041 RX4, LINKA<br/>
                 0x0042 RX4, LINKB<br/>
                 0x0043 RX4, LINKC<br/>
@@ -2325,11 +2335,11 @@ static void video_line_crc_diag_init(deserial_info_t *max96712_info, diag_node_i
 <td>0xC020</td>
 <td rowspan="8">对于输出故障：<br/>
                 event_id = rx &lt;&lt; 4 + id[1/2/3/4]<br/>
-                如 RX1 连接 POC 输出通道 4 报故障，则为 0x0014<br/>
+                如 RX4 连接 POC 输出通道 4 报故障，则为 0x0044<br/>
 <br/>
                 对于输入故障：<br/>
                 event_id = rx &lt;&lt; 4，<br/>
-                如 RX1 则为 0x0010</td>
+                如 RX4 则为 0x0040</td>
 <td>输出欠压</td>
 <td rowspan="8">关断 POC 输出，尝试重新开启，若故障仍然存在，关断输出后检查硬件连接</td>
 <td>POC 输出电压低，通道负载过大、短路或者被关闭</td>
@@ -2399,7 +2409,7 @@ static void video_line_crc_diag_init(deserial_info_t *max96712_info, diag_node_i
 <section id="id16">
 <h2 id="id16"><span class="section-number">1.6.4.6. </span>测试方法<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h2>
 <p>查看 /tmp/cam_diag_info$PID.csv</p>
-<p><img alt="image8" src="../../../_images/image981.png"/></p>
+<p><img alt="image8" src="../../../_images/image98.png"/></p>
 <ul class="simple">
 <li><p>诊断注入测试：</p></li>
 </ul>

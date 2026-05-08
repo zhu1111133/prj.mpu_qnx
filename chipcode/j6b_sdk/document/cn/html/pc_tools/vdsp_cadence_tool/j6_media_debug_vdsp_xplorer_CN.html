@@ -47,7 +47,7 @@
   
   
     <title>3.1. Xplorer工程导入指导</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="J6X Sample用户手册" href="../../sample_doc/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -296,53 +296,17 @@
         </li>
         <li class="md-nav__item"><a href="#license" class="md-nav__link">3.1.2. License安装</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.1.3. 新建工程</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.1.3. 新建工程</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.1.4. 导入现有的工程</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.1.5. 添加工程文件</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.1.6. 属性设置</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#xplorer-project-explorer" class="md-nav__link">3.1.3.1. 打开Xplorer，Project Explorer侧的空白处新建工程</a>
+        <li class="md-nav__item"><a href="#linker" class="md-nav__link">3.1.6.1. Linker属性设置</a>
         </li>
-        <li class="md-nav__item"><a href="#xtensa-c-c-project-next" class="md-nav__link">3.1.3.2. 选择Xtensa C/C++Project，点击Next</a>
-        </li>
-        <li class="md-nav__item"><a href="#finish" class="md-nav__link">3.1.3.3. 输入工程名字，点击finish完成工程创建</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.1.4. 导入现有的工程</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.1.4.1. 打开Xplorer，Project Explorer侧的空白处右键并点击导入工程</a>
-        </li>
-        <li class="md-nav__item"><a href="#existing-projects-into-workspaceimport-xtensa-xplorer-workspace" class="md-nav__link">3.1.4.2. 选择工程类型：Existing Projects into Workspace或者Import Xtensa Xplorer Workspace</a>
-        </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.1.4.3. 选择工程所在的目录并选择需要导入的工程</a>
-        </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.1.4.4. 点击Finish按钮，完成工程的导入</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.1.5. 添加工程文件</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#advance" class="md-nav__link">3.1.5.1. 点击Advance选项</a>
-        </li>
-        <li class="md-nav__item"><a href="#link-to-alternate-location-browse" class="md-nav__link">3.1.5.2. 选择Link to alternate location，点击Browse添加工程文件夹</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.1.6. 属性设置</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#linker" class="md-nav__link">3.1.6.1. Linker属性设置</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#build-properties" class="md-nav__link">3.1.6.1.1. 在左侧工程处右键选择Build Properties</a>
-        </li>
-        <li class="md-nav__item"><a href="#custom-lsp-path" class="md-nav__link">3.1.6.1.2. 选择Custom LSP path</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#libraries" class="md-nav__link">3.1.6.2. libraries属性设置</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.1.6.2.1. 选择 <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> 符号，选择libraries</a>
-        </li>
-        <li class="md-nav__item"><a href="#idma-osxosxtutil-idma-os-applyok" class="md-nav__link">3.1.6.2.2. 点击添加键，选择 idma-os、xos、xtutil库，需要注意库的顺序，idma-os放在最前，点击apply和ok</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#libraries" class="md-nav__link">3.1.6.2. Libraries属性设置</a>
         </li></ul>
             </nav>
         </li>
@@ -354,15 +318,15 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.1.8. 编译</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.1.8. 编译</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.1.8.1. 选择要编译的工程</a>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.1.8.1. 选择要编译的工程</a>
         </li>
-        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.1.8.2. 选择支持包</a>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.1.8.2. 选择支持包</a>
         </li>
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.1.8.3. License注册</a>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.1.8.3. License注册</a>
         </li>
-        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.1.8.4. 编译</a>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.1.8.4. 编译</a>
         </li></ul>
             </nav>
         </li>
@@ -404,14 +368,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#id6" class="md-nav__link">3.1.5. 添加工程文件</a>
+      <a href="#id3" class="md-nav__link">3.1.5. 添加工程文件</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id7" class="md-nav__link">3.1.6. 属性设置</a>
+      <a href="#id4" class="md-nav__link">3.1.6. 属性设置</a>
       
     
     </li>
@@ -425,7 +389,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#id9" class="md-nav__link">3.1.8. 编译</a>
+      <a href="#id5" class="md-nav__link">3.1.8. 编译</a>
       
     
     </li>
@@ -456,6 +420,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -476,53 +454,17 @@
         </li>
         <li class="md-nav__item"><a href="#license" class="md-nav__link">3.1.2. License安装</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.1.3. 新建工程</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.1.3. 新建工程</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.1.4. 导入现有的工程</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.1.5. 添加工程文件</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.1.6. 属性设置</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#xplorer-project-explorer" class="md-nav__link">3.1.3.1. 打开Xplorer，Project Explorer侧的空白处新建工程</a>
+        <li class="md-nav__item"><a href="#linker" class="md-nav__link">3.1.6.1. Linker属性设置</a>
         </li>
-        <li class="md-nav__item"><a href="#xtensa-c-c-project-next" class="md-nav__link">3.1.3.2. 选择Xtensa C/C++Project，点击Next</a>
-        </li>
-        <li class="md-nav__item"><a href="#finish" class="md-nav__link">3.1.3.3. 输入工程名字，点击finish完成工程创建</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.1.4. 导入现有的工程</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.1.4.1. 打开Xplorer，Project Explorer侧的空白处右键并点击导入工程</a>
-        </li>
-        <li class="md-nav__item"><a href="#existing-projects-into-workspaceimport-xtensa-xplorer-workspace" class="md-nav__link">3.1.4.2. 选择工程类型：Existing Projects into Workspace或者Import Xtensa Xplorer Workspace</a>
-        </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.1.4.3. 选择工程所在的目录并选择需要导入的工程</a>
-        </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.1.4.4. 点击Finish按钮，完成工程的导入</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.1.5. 添加工程文件</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#advance" class="md-nav__link">3.1.5.1. 点击Advance选项</a>
-        </li>
-        <li class="md-nav__item"><a href="#link-to-alternate-location-browse" class="md-nav__link">3.1.5.2. 选择Link to alternate location，点击Browse添加工程文件夹</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.1.6. 属性设置</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#linker" class="md-nav__link">3.1.6.1. Linker属性设置</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#build-properties" class="md-nav__link">3.1.6.1.1. 在左侧工程处右键选择Build Properties</a>
-        </li>
-        <li class="md-nav__item"><a href="#custom-lsp-path" class="md-nav__link">3.1.6.1.2. 选择Custom LSP path</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#libraries" class="md-nav__link">3.1.6.2. libraries属性设置</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.1.6.2.1. 选择 <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> 符号，选择libraries</a>
-        </li>
-        <li class="md-nav__item"><a href="#idma-osxosxtutil-idma-os-applyok" class="md-nav__link">3.1.6.2.2. 点击添加键，选择 idma-os、xos、xtutil库，需要注意库的顺序，idma-os放在最前，点击apply和ok</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#libraries" class="md-nav__link">3.1.6.2. Libraries属性设置</a>
         </li></ul>
             </nav>
         </li>
@@ -534,15 +476,15 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.1.8. 编译</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.1.8. 编译</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.1.8.1. 选择要编译的工程</a>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.1.8.1. 选择要编译的工程</a>
         </li>
-        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.1.8.2. 选择支持包</a>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.1.8.2. 选择支持包</a>
         </li>
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.1.8.3. License注册</a>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.1.8.3. License注册</a>
         </li>
-        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.1.8.4. 编译</a>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.1.8.4. 编译</a>
         </li></ul>
             </nav>
         </li>
@@ -596,87 +538,60 @@
 </section>
 <section id="id1">
 <h2 id="id1"><span class="section-number">3.1.3. </span>新建工程<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<section id="xplorer-project-explorer">
-<h3 id="xplorer-project-explorer"><span class="section-number">3.1.3.1. </span>打开Xplorer，Project Explorer侧的空白处新建工程<a class="headerlink" href="#xplorer-project-explorer" title="Link to this heading">¶</a></h3>
+<p>打开Xplorer，Project Explorer侧的空白处新建工程</p>
 <img alt="" class="align-center" src="../../_images/import_12.png"/>
-</section>
-<section id="xtensa-c-c-project-next">
-<h3 id="xtensa-c-c-project-next"><span class="section-number">3.1.3.2. </span>选择Xtensa C/C++Project，点击Next<a class="headerlink" href="#xtensa-c-c-project-next" title="Link to this heading">¶</a></h3>
+<p>选择Xtensa C/C++Project，点击Next</p>
 <img alt="" class="align-center" src="../../_images/import_13.png"/>
-</section>
-<section id="finish">
-<h3 id="finish"><span class="section-number">3.1.3.3. </span>输入工程名字，点击finish完成工程创建<a class="headerlink" href="#finish" title="Link to this heading">¶</a></h3>
+<p>输入工程名字，点击finish完成工程创建</p>
 <img alt="" class="align-center" src="../../_images/import_14.png"/>
-</section>
 </section>
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.1.4. </span>导入现有的工程<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<section id="id3">
-<h3 id="id3"><span class="section-number">3.1.4.1. </span>打开Xplorer，Project Explorer侧的空白处右键并点击导入工程<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>打开Xplorer，Project Explorer侧的空白处右键并点击导入工程</p>
 <img alt="" class="align-center" src="../../_images/import_41.png"/>
-</section>
-<section id="existing-projects-into-workspaceimport-xtensa-xplorer-workspace">
-<h3 id="existing-projects-into-workspaceimport-xtensa-xplorer-workspace"><span class="section-number">3.1.4.2. </span>选择工程类型：Existing Projects into Workspace或者Import Xtensa Xplorer Workspace<a class="headerlink" href="#existing-projects-into-workspaceimport-xtensa-xplorer-workspace" title="Link to this heading">¶</a></h3>
+<p>选择工程类型：Existing Projects into Workspace或者Import Xtensa Xplorer Workspace</p>
 <img alt="" class="align-center" src="../../_images/import_42.png"/>
-</section>
-<section id="id4">
-<h3 id="id4"><span class="section-number">3.1.4.3. </span>选择工程所在的目录并选择需要导入的工程<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>选择工程所在的目录并选择需要导入的工程</p>
 <img alt="" class="align-center" src="../../_images/import_43.png"/>
-</section>
-<section id="id5">
-<h3 id="id5"><span class="section-number">3.1.4.4. </span>点击Finish按钮，完成工程的导入<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>点击Finish按钮，完成工程的导入</p>
 <img alt="" class="align-center" src="../../_images/import_44.png"/>
 </section>
-</section>
-<section id="id6">
-<h2 id="id6"><span class="section-number">3.1.5. </span>添加工程文件<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h2 id="id3"><span class="section-number">3.1.5. </span>添加工程文件<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <img alt="" class="align-center" src="../../_images/import_15.png"/>
-<section id="advance">
-<h3 id="advance"><span class="section-number">3.1.5.1. </span>点击Advance选项<a class="headerlink" href="#advance" title="Link to this heading">¶</a></h3>
+<p>点击Advance选项</p>
 <img alt="" class="align-center" src="../../_images/import_16.png"/>
-</section>
-<section id="link-to-alternate-location-browse">
-<h3 id="link-to-alternate-location-browse"><span class="section-number">3.1.5.2. </span>选择Link to alternate location，点击Browse添加工程文件夹<a class="headerlink" href="#link-to-alternate-location-browse" title="Link to this heading">¶</a></h3>
+<p>选择Link to alternate location，点击Browse添加工程文件夹</p>
 <p><strong>注意：这里的添加方式是链接的形式，在Xplorer修改文件也会同步修改源文件</strong></p>
 <img alt="" class="align-center" src="../../_images/import_17.png"/>
 <p>添加完成如下图所示</p>
 <img alt="" class="align-center" src="../../_images/import_18.png"/>
 </section>
-</section>
-<section id="id7">
-<h2 id="id7"><span class="section-number">3.1.6. </span>属性设置<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h2 id="id4"><span class="section-number">3.1.6. </span>属性设置<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <section id="linker">
 <h3 id="linker"><span class="section-number">3.1.6.1. </span>Linker属性设置<a class="headerlink" href="#linker" title="Link to this heading">¶</a></h3>
-<section id="build-properties">
-<h4 id="build-properties"><span class="section-number">3.1.6.1.1. </span>在左侧工程处右键选择Build Properties<a class="headerlink" href="#build-properties" title="Link to this heading">¶</a></h4>
+<p>在左侧工程处右键选择Build Properties</p>
 <img alt="" class="align-center" src="../../_images/import_19.png"/>
-</section>
-<section id="custom-lsp-path">
-<h4 id="custom-lsp-path"><span class="section-number">3.1.6.1.2. </span>选择Custom LSP path<a class="headerlink" href="#custom-lsp-path" title="Link to this heading">¶</a></h4>
 <p>选择 <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> 符号，然后选择linker，选择Custom LSP path栏，Browse添加vdsp代码中 <em>custom_lsp\q8-min-rt</em> 文件夹路径</p>
 <img alt="" class="align-center" src="../../_images/import_20.png"/>
 <img alt="" class="align-center" src="../../_images/import_21.png"/>
-<p><strong>注意当前使用时LSP为custom_lsp\q8-min-rt</strong></p>
+<p><strong>注意：选择实际使用的LSP</strong></p>
 <img alt="" class="align-center" src="../../_images/import_22.png"/>
-<p>如果不在板上运行，只跑模拟，则LSP选择Standrad</p>
+<p>如果不在板上运行，只跑模拟，则LSP选择Standard</p>
 <img alt="" class="align-center" src="../../_images/import_23.png"/>
 </section>
-</section>
 <section id="libraries">
-<h3 id="libraries"><span class="section-number">3.1.6.2. </span>libraries属性设置<a class="headerlink" href="#libraries" title="Link to this heading">¶</a></h3>
-<section id="id8">
-<h4 id="id8"><span class="section-number">3.1.6.2.1. </span>选择 <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> 符号，选择libraries<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h4>
+<h3 id="libraries"><span class="section-number">3.1.6.2. </span>Libraries属性设置<a class="headerlink" href="#libraries" title="Link to this heading">¶</a></h3>
+<p>选择 <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> 符号，选择libraries</p>
 <img alt="" class="align-center" src="../../_images/import_24.png"/>
-</section>
-<section id="idma-osxosxtutil-idma-os-applyok">
-<h4 id="idma-osxosxtutil-idma-os-applyok"><span class="section-number">3.1.6.2.2. </span>点击添加键，选择 idma-os、xos、xtutil库，需要注意库的顺序，idma-os放在最前，点击apply和ok<a class="headerlink" href="#idma-osxosxtutil-idma-os-applyok" title="Link to this heading">¶</a></h4>
+<p>点击添加键，选择 idma-os、xos、xtutil库，需要注意库的顺序，idma-os放在最前，点击apply和ok</p>
 <img alt="" class="align-center" src="../../_images/import_25.png"/>
-</section>
 </section>
 </section>
 <section id="cores-vision-q8">
 <h2 id="cores-vision-q8"><span class="section-number">3.1.7. </span>安装Cores (以Vision_Q8为例)<a class="headerlink" href="#cores-vision-q8" title="Link to this heading">¶</a></h2>
-<p>安装core包含两步，安装tools以及安装builds，每个版本的tools和builds名字不一样</p>
+<p>安装cores包含两步，安装tools以及安装builds，每个版本的tools和builds名字不一样</p>
 <section id="tools">
 <h3 id="tools"><span class="section-number">3.1.7.1. </span>安装Tools<a class="headerlink" href="#tools" title="Link to this heading">¶</a></h3>
 <img alt="" class="align-center" src="../../_images/import_26.png"/>
@@ -688,7 +603,7 @@
 <img alt="" class="align-center" src="../../_images/import_28.png"/>
 <p>安装完毕后，可以看到已经安装好的builds</p>
 <img alt="" class="align-center" src="../../_images/import_29.png"/>
-<p id="vdsp-ide-linux-install-cmd">Linux环境下安装VQ8命令：</p>
+<p id="vdsp-ide-linux-install-cmd">Linux环境下安装命令：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-zxvf<span class="w"> </span>Vision_Q8_linux.tgz<span class="w"> </span><span class="se">\</span>
 <span class="w">   </span><span class="o">&amp;&amp;</span><span class="w"> </span>mv<span class="w"> </span>RI-2023.11-linux/Vision_Q8/<span class="w"> </span>/opt/xtensa/XtDevTools/install/builds/RI-2023.11-linux/<span class="w"> </span><span class="se">\</span>
 <span class="w">   </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>RI-2023.11-linux
@@ -699,37 +614,36 @@
 </div>
 </section>
 </section>
-<section id="id9">
-<h2 id="id9"><span class="section-number">3.1.8. </span>编译<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
-<section id="id10">
-<h3 id="id10"><span class="section-number">3.1.8.1. </span>选择要编译的工程<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<section id="id5">
+<h2 id="id5"><span class="section-number">3.1.8. </span>编译<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<section id="id6">
+<h3 id="id6"><span class="section-number">3.1.8.1. </span>选择要编译的工程<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <img alt="" class="align-center" src="../../_images/import_30.png"/>
 </section>
-<section id="id11">
-<h3 id="id11"><span class="section-number">3.1.8.2. </span>选择支持包<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<h3 id="id7"><span class="section-number">3.1.8.2. </span>选择支持包<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <img alt="" class="align-center" src="../../_images/import_31.png"/>
 </section>
-<section id="id12">
-<h3 id="id12"><span class="section-number">3.1.8.3. </span>License注册<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<section id="id8">
+<h3 id="id8"><span class="section-number">3.1.8.3. </span>License注册<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <img alt="" class="align-center" src="../../_images/import_32.png"/>
 <img alt="" class="align-center" src="../../_images/import_33.png"/>
 <p>输入license号即可</p>
 </section>
-<section id="id13">
-<h3 id="id13"><span class="section-number">3.1.8.4. </span>编译<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<section id="id9">
+<h3 id="id9"><span class="section-number">3.1.8.4. </span>编译<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <p>首先右键工程选择Build Properties</p>
 <img alt="" class="align-center" src="../../_images/import_34.png"/>
 <p>选择Symbols，点击添加按键</p>
 <img alt="" class="align-center" src="../../_images/import_35.png"/>
 <p>根据要编译的vdsp核，填写CONFIG_VDSP0或者CONFIG_VDSP1，依次点击OK-&gt;Apply-&gt;OK</p>
 <img alt="" class="align-center" src="../../_images/import_36.png"/>
-<p><strong>要注意的是，如果工程中有后加入的文件夹，需要单独添加CONFIG_VDSP，因为后加入的文件夹不具备宏定义继承</strong></p>
+<p><strong>注意：如果工程中有后加入的文件夹，需要单独添加CONFIG_VDSP，因为后加入的文件夹不具备宏定义继承</strong></p>
 <p>如果需要使用vdsp_test命令执行测试case，则需要添加CONFIG_TEST_CASE宏定义，添加方式参考如上CONFIG_VDSP0宏的添加</p>
 <p>点击编译即可</p>
 <img alt="" class="align-center" src="../../_images/import_37.png"/>
-<p>编译生成的成果物路径：workspace\test\bin\Vision_Q8\Debug</p>
-<p>注意：若编译提示dangerous
-relocation等信息，需要在编译指令中增加-mlongcalls参数</p>
+<p>编译产物路径：workspace\test\bin\Vision_Q8\Debug</p>
+<p><strong>注意：若编译提示dangerous relocation等信息，需要在编译指令中增加-mlongcalls参数</strong></p>
 <img alt="" class="align-center" src="../../_images/import_38.png"/>
 <p id="vdsp-linux-build-cmd">Linux下编译命令：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>vdsp_fw
@@ -740,7 +654,7 @@ bash<span class="w"> </span>make.sh
 </section>
 <section id="q-a">
 <h2 id="q-a"><span class="section-number">3.1.9. </span>Q&amp;A<a class="headerlink" href="#q-a" title="Link to this heading">¶</a></h2>
-<p>Q：编译时出现dangerous relocation: call8: call target out of range错误提示</p>
+<p>Q：编译时出现**dangerous relocation: call8: call target out of range**错误提示</p>
 <p>A：编译选项时增加-mlongcalls</p>
 <p>在windows下开发编译如果遇到没有buildinfo.h的头文件提示时，可以手动新建include/buildinfo.h</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifndef VDSP_COMPILE_INFO_</span>
@@ -752,8 +666,8 @@ bash<span class="w"> </span>make.sh
 </pre></div>
 </div>
 <p>Q：在Windows与Linux平台下的安装和工程构建差异</p>
-<p>A：Windows下主要是基于Xplorer IDE进行构建；而Linux下主要采用命令行构建，命令行参考 <a class="reference internal" href="#vdsp-ide-linux-install-cmd"><span class="std std-ref">Linux环境下安装</span></a> 和
-<a class="reference internal" href="#vdsp-linux-build-cmd"><span class="std std-ref">Linux环境下构建vdsp_fw工程</span></a></p>
+<p>A：Windows下主要是基于Xplorer IDE进行构建；而Linux下主要采用命令行构建，命令行参考 <a class="reference internal" href="#vdsp-ide-linux-install-cmd"><span class="std std-ref">Linux环境下安装命令</span></a> 和
+<a class="reference internal" href="#vdsp-linux-build-cmd"><span class="std std-ref">Linux下编译命令</span></a></p>
 <p>Q：Vision_Q8和Vision_130地平线使用什么编译器版本？</p>
 <p>A：地平线Vision_Q8默认Builds版本是RI-2023.11，Xplorer版本是Xplorer-10.1.11，Vision_130默认Builds版本是RJ-2025.5，Xplorer版本是Xplorer-11.1.5。</p>
 </section>

@@ -1,8 +1,9 @@
-/*
-  Red Black Trees
-  (C) 2020-2023, Horizon Robotics Co., Ltd.
-
-*/
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2020-2023, Horizon Robotics Co., Ltd.
+ *                    All rights reserved.
+ *************************************************************************/
 
 #ifndef LINUX_RBTREE_H
 #define LINUX_RBTREE_H

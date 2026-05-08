@@ -63,7 +63,7 @@ static int32_t get_offset_from_file(const char *part_name, uint64_t *offset,
 	char   *token = NULL;
 	char   *tokens[4] = { 0 };
 	char	gpt_path[MAX_FILE_PTAH_LEN] = { 0 };
-	snprintf(gpt_path, sizeof(gpt_path), "%s/gpt.conf", OTA_UNZIP_PATH_TMP);
+	(void)snprintf(gpt_path, sizeof(gpt_path), "%s/gpt.conf", OTA_UNZIP_PATH_TMP);
 
 	if ((NULL == part_name) || (NULL == offset)) {
 		OTA_LOGERR("input is null\n");
@@ -105,7 +105,7 @@ static int32_t get_offset_from_file(const char *part_name, uint64_t *offset,
 		line_ptr = NULL;
 	}
 	if (gpt_on_file != NULL)
-		fclose(gpt_on_file);
+		(void)fclose(gpt_on_file);
 
 	return 0;
 }
@@ -138,7 +138,7 @@ static int32_t ota_force_up_verify(partition_info_t *partition_info,
 	ota_file_info_t dest_file = { 0 };
 
 	OTA_LOGINFO("start update image:%s\n", partition_info->part_file);
-	snprintf(ori_file.path, sizeof(ori_file.path), "%s/%s",
+	(void)snprintf(ori_file.path, sizeof(ori_file.path), "%s/%s",
 		 OTA_UNZIP_PATH_TMP, partition_info->part_file);
 	if ((ota_check_file(ori_file.path, IMAGE_TYPE_FILE) != 0) &&
 	    (ota_check_file(ori_file.path, BIN_TYPE_FILE) != 0)) {
@@ -147,10 +147,10 @@ static int32_t ota_force_up_verify(partition_info_t *partition_info,
 	}
 
 	if (partition_info->medium == OTA_NOR) {
-		snprintf(dest_file.path, sizeof(dest_file.path), "%s",
+		(void)snprintf(dest_file.path, sizeof(dest_file.path), "%s",
 			 NOR_DEV_PATH);
 	} else if (partition_info->medium == OTA_EMMC) {
-		snprintf(dest_file.path, sizeof(dest_file.path), "%s",
+		(void)snprintf(dest_file.path, sizeof(dest_file.path), "%s",
 			 EMMC_DEV_PATH);
 	} else {
 		OTA_LOGERR("medium [%d] is not supported\n",
@@ -207,10 +207,10 @@ static int32_t ota_update_image_force(partition_info_t *partition_info,
 	char	 part_name[ARRAY_32 + sizeof(A_SUFFIX)] = { 0 };
 
 	if (partition_info->type == AB) {
-		snprintf(part_name, sizeof(part_name), "%s%s",
+		(void)snprintf(part_name, sizeof(part_name), "%s%s",
 			 partition_info->part_name, A_SUFFIX);
 	} else {
-		snprintf(part_name, sizeof(part_name), "%s",
+		(void)snprintf(part_name, sizeof(part_name), "%s",
 			 partition_info->part_name);
 	}
 
@@ -298,6 +298,7 @@ static int32_t ota_update_gpt_force(partition_info_t *gpt_main, partition_info_t
 	//coverity[misra_c_2012_rule_21_18_violation:SUPPRESS], ## violation reason SYSSW_V_21.18_01
 	(void)strncpy(dest_file.path, EMMC_DEV_PATH, ARRAY_64);
 
+	// coverity[cert_str32_c_violation:SUPPRESS]
 	ret = ota_file_to_file(&ori_file, &dest_file, NULL);
 	if (ret < 0) {
 		OTA_LOGERR("GPT main write failed\n");
@@ -395,7 +396,7 @@ static int32_t ota_update_partition_force(void)
 			return -1;
 		}
 
-		snprintf(g_ota_status.update_part.array[i], ARRAY_32, "%s",
+		(void)snprintf(g_ota_status.update_part.array[i], ARRAY_32, "%s",
 			 part_name);
 		g_ota_status.update_part.medium[i] = part_info->medium;
 		g_ota_status.update_part.type[i] = part_info->type;
@@ -448,7 +449,7 @@ static int32_t ota_set_veeprom_force(void)
 	veeprom_info.medium = OTA_EMMC;
 	veeprom_info.offset = dev_offset;
 
-	snprintf(veeprom_info.path, sizeof(EMMC_DEV_PATH), "%s", EMMC_DEV_PATH);
+	(void)snprintf(veeprom_info.path, sizeof(EMMC_DEV_PATH), "%s", EMMC_DEV_PATH);
 
 	ret = ota_write_to_veeprom_force(&g_ota_status, &veeprom_info);
 	if (ret < 0) {
@@ -485,7 +486,7 @@ int32_t ota_update_system_recovery(const char *zip_path)
 	if (unzip_ota_file(zip_path, OTA_UNZIP_PATH_TMP, &img_size)) {
 		return -1;
 	}
-	snprintf(config_file, sizeof(config_file), "%s/%s", OTA_UNZIP_PATH_TMP,
+	(void)snprintf(config_file, sizeof(config_file), "%s/%s", OTA_UNZIP_PATH_TMP,
 		 OTA_DATA_FILE);
 	if (ota_parse_config_file(config_file)) {
 		OTA_LOGERR("error:ota parse config file failed!\n");

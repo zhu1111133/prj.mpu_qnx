@@ -23,6 +23,9 @@
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
 
+/* PRQA S 2442,5003 EOF */
+// PRQA S 3600 EOF # 3600 operator precedence is correct as intended
+
 namespace bosch
 {
 namespace bsw
@@ -89,16 +92,8 @@ PhaseId CampaignPhaseActivate::updateFinish(Message& msg)
 
 CampaignPhaseActivate::StsId CampaignPhaseActivate::finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const
 {
-    StsId stsId{StsId::kDone};
     Log_Info(m_paraRef.log) << "update finish, result: " << result;
-    if (!result && needGetErrorCode) {
-        // get error code
-        m_event.sendEvent(seqId, EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
-        // so we can receive the error code
-        stsId = StsId::kWorking;
-    }
-    cleanCampaignFlags();
-    return stsId;
+    return tryRequestHistory(result, needGetErrorCode, seqId) ? StsId::kWorking : StsId::kDone;
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -130,8 +125,7 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncActivateRes* const rmsg = dynamic_cast<FuncActivateRes*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncActivateRes message";
-        return getPhaseId();
+        return failAndIdle("CampaignPhaseActivate::activateRes");
     }
     if (rmsg->getActivateResult() == FuncActivateRes::ActivateResult::kSucceed) {
         // update hash value
@@ -147,16 +141,9 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartFinishingReq>());
     }
     else {
-        const Bool enableRollback = OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false);
-        if (enableRollback) {
-            Log_Warn(m_paraRef.log) << "Activate failed, rollback";
-            stsId = StsId::kReverting;
-            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartRollbackingReq>());
-        }
-        else {
-            m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
-            stsId = finishResult(false, true, msg.getSeqId());
-        }
+        Log_Warn(m_paraRef.log) << "Activate failed, restore boot chain then report activation failure";
+        stsId = StsId::kWorking;
+        m_event.sendEvent(msg.getSeqId(), EventId::EventBootChainProvider, std::make_unique<FuncRestoreBootChainReq>());
     }
     notifyProgress();
     return changeSts(stsId);
@@ -168,13 +155,28 @@ PhaseId CampaignPhaseActivate::getActiveBootChainRes(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncGetActiveBootChainRes* const rmsg = dynamic_cast<FuncGetActiveBootChainRes*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncGetActiveBootChainRes message";
+        return failAndIdle("CampaignPhaseActivate::getActiveBootChainRes");
     }
-    else {
-        m_activeBootChain = rmsg->getActiveBootChain();
-        m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncActivateReq>());
-    }
+    m_activeBootChain = rmsg->getActiveBootChain();
+    m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncActivateReq>());
     return getPhaseId();
+}
+
+PhaseId CampaignPhaseActivate::restoreBootChainRes(Message& msg)
+{
+    const FuncRestoreBootChainRes* const rmsg = dynamic_cast<FuncRestoreBootChainRes*>(&msg);
+    if (nullptr == rmsg) {
+        return failAndIdle("CampaignPhaseActivate::restoreBootChainRes");
+    }
+
+    if (!rmsg->getResult()) {
+        Log_Error(m_paraRef.log) << "restore boot chain failed after activation failure";
+    }
+
+    m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
+    notifyProgress();
+    const StsId stsId = finishResult(false, true, msg.getSeqId());
+    return changeSts(stsId);
 }
 
 }  // namespace otaclient

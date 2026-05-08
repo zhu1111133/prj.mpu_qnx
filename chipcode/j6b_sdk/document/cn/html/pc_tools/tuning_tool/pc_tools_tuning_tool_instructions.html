@@ -47,7 +47,7 @@
   
   
     <title>1.2. control-tool使用说明</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,11 +62,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.3. tuning参数编译" href="pc_tools_tuning_tool_parameter_compilation.html" />
-    <link rel="prev" title="1.1. 启动tuning工具" href="pc_tools_tuning_tool_start_up_zh_CN.html" />
+    <link rel="prev" title="1.1. 启动Tuning工具" href="pc_tools_tuning_tool_start_up_zh_CN.html" />
   
    
 
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -267,7 +267,7 @@
     <li class="md-nav__item">
     
     
-      <a href="pc_tools_tuning_tool_start_up_zh_CN.html" class="md-nav__link">1.1. 启动tuning工具</a>
+      <a href="pc_tools_tuning_tool_start_up_zh_CN.html" class="md-nav__link">1.1. 启动Tuning工具</a>
       
     
     </li>
@@ -333,6 +333,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -359,14 +373,22 @@
 <h1 id="pc-tools-tuning-tool-pc-tools-tuning-tool-instructions--page-root"><span class="section-number">1.2. </span>control-tool使用说明<a class="headerlink" href="#pc-tools-tuning-tool-pc-tools-tuning-tool-instructions--page-root" title="Link to this heading">¶</a></h1>
 <p>调试工具启动：</p>
 <ol class="loweralpha simple">
-<li><p>进入tuning 目录: cd /app/utils/tuning_tool/control_tool。</p></li>
-<li><p>执行启动脚本: sh server_isp0_8000.sh。</p></li>
+<li><p>进入tuning 目录；</p></li>
 </ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/app/utils/tuning_tool/control_tool
+</pre></div>
+</div>
+<ol class="loweralpha simple" start="2">
+<li><p>执行启动脚本。</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sh<span class="w"> </span>server_isp0_8000.sh
+</pre></div>
+</div>
 <p>启动方式如图所示。</p>
-<p><img alt="image6" src="../../_images/image69.png"/></p>
+<p><img alt="image6" src="../../_images/image62.png"/></p>
 <p>启动control-tool示意图</p>
 <p>脚本会自动遍历网卡解析ip, 若有特殊需求可直接修改脚本中的ip_id。</p>
-<p><img alt="image7" src="../../_images/image79.png"/></p>
+<p><img alt="image7" src="../../_images/image75.png"/></p>
 <p>修改通信地址示意图</p>
 <p><img alt="image8" src="../../_images/image8_qnx.png"/></p>
 <p>控制界面示意图</p>
@@ -382,7 +404,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="pc_tools_tuning_tool_start_up_zh_CN.html" title="1.1. 启动tuning工具"
+            <a href="pc_tools_tuning_tool_start_up_zh_CN.html" title="1.1. 启动Tuning工具"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -391,7 +413,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.1. </span>启动tuning工具 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.1. </span>启动Tuning工具 </span>
               </div>
             </a>
           

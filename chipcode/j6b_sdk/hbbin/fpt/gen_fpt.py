@@ -9,11 +9,6 @@ import struct
 import binascii
 import logging
 
-# KMS integration note:
-# FPT encryption is handled by partitions.py / pack_flash_img.py
-# which will use KMS when PART_BUILD_WITH_KMS_KEYS=y
-# This script generates the FPT structure; encryption happens downstream
-
 
 def trans_size(str):
     if str.isdigit():
@@ -156,10 +151,13 @@ class miscCfg():
                     part_name = conf["part_name"]
                 logging.info("suffix: {} part_name {}".format(cur_suffix,
                                                               part_name))
+
+                if part_name == "recovery":
+                    conf[key] = 0
+                    continue
                 if cur_suffix == "_r":
                     r_part = g_env.gpt_recovery_cfg["nor"][part_name]
-                    conf[key] = g_env.gpt_cfg["nor"]["recovery"]["start"] + \
-                        r_part["start"]
+                    conf[key] = r_part["start"]
                 else:
                     conf[key] = g_env.gpt_cfg["nor"][part_name]["start"]
 

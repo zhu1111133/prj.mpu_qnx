@@ -22,4 +22,24 @@
         "ipcf_dev_path":"/dev/ipcdrv",
         "ipcf_dev_name":"ipcdrv"
     },
+    "config_2": {
+        "name": "cpu2mcu_ins4ch6",
+        "instance": 4,
+        "channel": 6,
+        "pkg_size_max": 1024,
+        "fifo_size": 64000,
+        "fifo_type": 0,
+        "ipcf_dev_path":"/dev/ipcdrv",
+        "ipcf_dev_name":"ipcdrv"
+    },
+    "config_3": {
+        "name": "cpu2mcu_ins4ch7",
+        "instance": 4,
+        "channel": 7,
+        "pkg_size_max": 1024,
+        "fifo_size": 64000,
+        "fifo_type": 0,
+        "ipcf_dev_path":"/dev/ipcdrv",
+        "ipcf_dev_name":"ipcdrv"
+    },
 }

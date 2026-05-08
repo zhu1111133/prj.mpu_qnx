@@ -47,7 +47,7 @@
   
   
     <title>J6X Bringup Guide</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="1. Board-level Configuration Modification" href="board_configure/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -191,7 +191,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -263,7 +263,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -298,14 +298,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -339,9 +346,9 @@
 <li class="toctree-l1"><a class="reference internal" href="board_configure/index.html">1. Board-level Configuration Modification</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="board_configure/add_board_support_qnx_en.html">1.1. Build System Adds A Board Support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="board_configure/board_id_config_en.html">1.2. Board ID Definition And Adaptation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board_configure/uboot_dts_config_en.html">1.3. Uboot DTS Definition And Adaptation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board_configure/uboot_defconfig_en.html">1.4. Uboot Configuration Definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board_configure/kernel_dts_config_en.html">1.5. Definition And Adaptation Of System DTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_configure/uboot_dts_config_en.html">1.3. U-Boot DTS Definition And Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_configure/uboot_defconfig_en.html">1.4. U-Boot Config Definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_configure/kernel_dts_config_en.html">1.5. Definition And Adaptation Of OS DTS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="board_configure/build_system_config_qnx_en.html">1.6. Build System Definition And Adaptation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="board_configure/build_system_config_qnx_en.html#adaptation-of-rootfs-and-slm">1.6.1. Adaptation Of Rootfs And Slm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="board_configure/build_system_config_qnx_en.html#modifications-to-the-partition-table">1.6.2. Modifications To The Partition Table</a></li>
@@ -362,7 +369,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="interface_configure/j6_bringup_storage_system_config_en.html#nor-flash">2.1.3. NOR-FLASH</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="interface_configure/j6_bringup_storage_system_config_en.html#id2">2.1.3.1. Basic Introduction</a></li>
-<li class="toctree-l4"><a class="reference internal" href="interface_configure/j6_bringup_storage_system_config_en.html#acore-uboot-kernel-test-command">2.1.3.2. Acore Uboot/kernel test command</a></li>
+<li class="toctree-l4"><a class="reference internal" href="interface_configure/j6_bringup_storage_system_config_en.html#acore-u-boot-kernel-test-command">2.1.3.2. Acore U-Boot/kernel test command</a></li>
 </ul>
 </li>
 </ul>
@@ -414,9 +421,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_mcu_eth_verify_en.html">3.4. MCU MCAL Ethernet Verification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_mcu_can_verify_en.html">3.5. MCU MCAL Can Verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_mcu_can_verify_en.html">3.5. MCU MCAL CAN Verification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_camera_verify_en.html">3.6. Camera Access Verification</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="verify/j6_bringup_camera_verify_en.html#running-example">3.6.1. Running Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="verify/j6_bringup_camera_verify_en.html#hardware-environment-setup">3.6.1. Hardware Environment Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="verify/j6_bringup_camera_verify_en.html#running-example">3.6.2. Running Example</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="verify/j6_bringup_mipitx_verify_en.html">3.7. MIPI TX Verification</a><ul>
@@ -476,7 +484,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

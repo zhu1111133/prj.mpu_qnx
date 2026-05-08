@@ -1,5 +1,5 @@
 """
-Copyright (C) 2025 Robert Bosch GmbH.
+Copyright (C) 2025-2026 Robert Bosch GmbH.
 The reproduction, distribution and utilization of this file as well
 as the communication of its contents to others without express
 authorization is prohibited. Offenders will be held liable for the
@@ -13,7 +13,7 @@ from typing import Any
 import taco
 from pandas import DataFrame
 
-from .fast_ado.handler import FAST_Payload
+from .fast_distributed.handler import FAST_Payload
 from .gtest.handler import GTestPayload
 from .needs_object.das_test_case import CustomDASTestCase
 

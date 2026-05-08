@@ -47,7 +47,7 @@
   
   
     <title>4.1. IDE Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="4.2. Display Application Scenarios" href="j6_media_debug_display_display_application_scenario_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -314,7 +314,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_media_debug_display_serial_diag_function_en.html" class="md-nav__link">4.5. Serdes Diagnostic Function</a>
+      <a href="j6_media_debug_display_serial_diag_function_en.html" class="md-nav__link">4.5. Serializer Diagnostic Function</a>
       
     
     </li>
@@ -381,7 +381,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -416,14 +416,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -464,27 +471,27 @@
 <h1 id="j6-media-debug-display-j6-media-debug-display-introduce-qnx-en--page-root"><span class="section-number">4.1. </span>IDE Introduction<a class="headerlink" href="#j6-media-debug-display-j6-media-debug-display-introduce-qnx-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="j6-ide-architecture-diagram">
 <h2 id="j6-ide-architecture-diagram"><span class="section-number">4.1.1. </span>J6 IDE Architecture Diagram<a class="headerlink" href="#j6-ide-architecture-diagram" title="Link to this heading">¶</a></h2>
-<p>The IDE (Image Display Engine) consists of the Image Display Unit (IDU) and the image data output module (MIPI CSI2 Device). The IDU reads image data from memory and processes it. Within the IDE, pixel format conversion and pixel structure conversion are supported, enabling the output data from the IDU to be transmitted via the MIPI CSI2 Device.</p>
+<p>The IDE (Image Display Engine) consists of the Image Display Unit (IDU) and the image data output module (MIPI CSI-2 Device). The IDU reads image data from memory for processing, and within the IDE, pixel format conversion and pixel structure conversion are supported, enabling the output data from the IDU to be transmitted via the MIPI CSI-2 Device.</p>
 <img alt="" class="align-center" src="../../_images/j6b_image1_zh_CN.png"/>
 </section>
 <section id="idu-supported-features">
 <h2 id="idu-supported-features"><span class="section-number">4.1.2. </span>IDU Supported Features<a class="headerlink" href="#idu-supported-features" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>The IDU module supports 1 YUV channel.</p></li>
-<li><p>Each channel supports a maximum input resolution of 3840x2160.</p></li>
-<li><p>Supports input cropping, including configurable crop width and height, and configurable crop vertex coordinates.</p></li>
+<li><p>The IDU module supports one YUV channel.</p></li>
+<li><p>The input channel supports a maximum resolution of 3840x2160.</p></li>
+<li><p>Supports input cropping functionality, including configurable crop width and height, as well as configurable crop vertex coordinates.</p></li>
 <li><p>YUV layers support UYVY Interleaved YUV422, VYUY Interleaved YUV422, YUYV Interleaved YUV422, YVYU Interleaved YUV422, UV Semi-planar YUV422, VU Semi-planar YUV422, UV Semi-planar YUV420, VU Semi-planar YUV420, Planar YUV422 (YU YV), Planar YUV422 (YV YU), Planar YUV420 (YU YV), Planar YUV420 (YV YU).</p></li>
-<li><p>Output method supports MIPI CSI TX, the output Frame Number accumulates from 1 and will be reset to 1 periodically.</p></li>
+<li><p>Output supports MIPI CSI, with Frame Number incrementing from 1 and periodically resetting back to 1.</p></li>
 <li><p>IDU output supports YUV422 format.</p></li>
-<li><p>Maximum pixel rate: 400MHz or 450MHz (fixed), maximum output resolution: 3840x2160.</p></li>
+<li><p>Maximum pixel rate: 400MHz for BASE version, 450MHz for PLUS version, both fixed values that cannot be adjusted. Maximum output resolution: 3840x2160.</p></li>
 </ul>
 </section>
 <section id="mipi-tx-supported-features">
 <h2 id="mipi-tx-supported-features"><span class="section-number">4.1.3. </span>MIPI TX Supported Features<a class="headerlink" href="#mipi-tx-supported-features" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>The MIPI CSI TX controller is MIPI CSI-2 v4.0.</p></li>
-<li><p>MIPI TX output is supported in IDE, supporting MIPI D-PHY.</p></li>
-<li><p>MIPI D-PHY supports up to 2 lanes at 2.5Gbps per lane.</p></li>
+<li><p>The MIPI CSI TX controller complies with MIPI CSI-2 v4.0.</p></li>
+<li><p>MIPI TX output is supported in IDE, along with MIPI D-PHY support.</p></li>
+<li><p>MIPI D-PHY supports up to 2 lanes at a maximum rate of 2.5Gbps per lane.</p></li>
 </ul>
 </section>
 </section>
@@ -536,7 +543,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

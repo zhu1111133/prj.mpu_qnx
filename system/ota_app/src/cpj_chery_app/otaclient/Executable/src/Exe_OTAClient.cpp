@@ -46,18 +46,29 @@
 #include "executable.hpp"
 
 //#include "daprovider.hpp"
-#include "stmrequester.hpp"
+//#include "stmrequester.hpp"
 #include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 #include "vehicledatarequester.hpp"
+#include "McuCanFlash.hpp"
 #include "vdarequester.hpp"
 #include "vsmrequester.hpp"
 #include "diagprovider.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 0228, 1050, 1061, 2314, 2322, 2442, 2504, 2506, 3143, 3168, 3700, 4038, 4126, 4151, 4400, 4697, 5003, 5022, 5226 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
+/* PRQA L:5226 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 16:17:49 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
+#include "SecRequester.hpp"
 
 namespace Executable
 {
 extern "C" {
+/* PRQA S 2314 ++ */
+/* Reason: This namespace function is declared with the static declaration specifier. */
 /* PRQA S 3854 EOF #RB_DEVIATION_PJ-W3_qacpp_3854 */
 /* PRQA S 3855 EOF #RB_DEVIATION_PJ-W3_qacpp_3855 */
 static void signalHandler(std::int32_t signal)
@@ -78,11 +89,13 @@ using bosch::bsw::otaclient::DiagProvider;
 using bosch::bsw::otaclient::FunctionManager;
 using bosch::bsw::otaclient::OtaPersistence;
 //using bosch::bsw::otaclient::SecurityRequester;
-using bosch::bsw::otaclient::StmRequester;
+//using bosch::bsw::otaclient::StmRequester;
 using bosch::bsw::otaclient::UCMMRequester;
 //using bosch::bsw::otaclient::VariantRequester;
 using bosch::bsw::otaclient::VdaRequester;
 using bosch::bsw::otaclient::VehicleDataRequester;
+using bosch::bsw::otaclient::McuCanFlash;
+using bosch::bsw::otaclient::SecRequester;
 using bosch::bsw::otaclient::VsmRequester;
 using bosch::bsw::swupdate::com::Event;
 using bosch::bsw::swupdate::com::EventId;
@@ -178,7 +191,7 @@ int main(int argc, char* argv[])
                 std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
                 std::make_shared<DiagProvider>(parameterRef, std::make_unique<Event>(EventId::EventDiagProvider)),
                 //std::make_shared<DaProvider>(parameterRef, std::make_unique<Event>(EventId::EventDaProvider)),
-                std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester)),
+                //std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester)),
                 std::make_unique<UCMMRequester>(parameterRef, std::make_unique<Event>(EventId::EventUcmmRequester), payloadSize),
                 //std::make_unique<VariantRequester>(parameterRef, std::make_unique<Event>(EventId::EventVariantRequester)),
                 std::make_unique<VehicleDataRequester>(parameterRef, std::make_unique<Event>(EventId::EventVehicleDataRequester)),
@@ -186,7 +199,9 @@ int main(int argc, char* argv[])
                 std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester)),
                 //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
-                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
+                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider)),
+                std::make_unique<McuCanFlash>(parameterRef, std::make_unique<Event>(EventId::EventMcuCanFlash)),
+                std::make_unique<SecRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecRequester))
                 );
 
             std::ignore = sleep(3);

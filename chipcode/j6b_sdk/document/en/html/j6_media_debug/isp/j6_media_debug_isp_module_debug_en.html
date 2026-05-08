@@ -47,7 +47,7 @@
   
   
     <title>3.4. Debugging Methods</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="4. IDE" href="../display/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -328,7 +328,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -363,14 +363,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -400,28 +407,28 @@
 <h1 id="j6-media-debug-isp-j6-media-debug-isp-module-debug-en--page-root"><span class="section-number">3.4. </span>Debugging Methods<a class="headerlink" href="#j6-media-debug-isp-j6-media-debug-isp-module-debug-en--page-root" title="Link to this heading">¶</a></h1>
 <ul>
 <li><dl class="simple">
-<dt>Check ISP operating status:</dt><dd><p>cat /proc/hb_isp</p>
+<dt>Check ISP operating status:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/hb_isp</span></code></p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>Check the tuning parameter library in use:</dt><dd><p>cat /sys/class/misc/ac_isp/param/calib_info.</p>
+<dt>Check the tuning parameter library in use:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/misc/ac_isp/param/calib_info</span></code></p>
 </dd>
 </dl>
 </li>
 <li><dl>
-<dt>Check status in Combine mode:</dt><dd><p>Switch the displayed flow_id channel: echo * &gt; /sys/class/misc/ac_isp/param/flow_id.</p>
-<p>View the status using cat /sys/class/misc/ac_isp/param/combine_perfor_info.</p>
+<dt>Check status in Combine mode:</dt><dd><p>Switch the displayed flow_id channel <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">*</span> <span class="pre">&gt;</span> <span class="pre">/sys/class/misc/ac_isp/param/flow_id</span></code></p>
+<p>View the status using <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/misc/ac_isp/param/combine_perfor_info</span></code></p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>Check the current logging level:</dt><dd><p>cat /sys/class/misc/ac_isp/param/log_level.</p>
+<dt>Check the current logging level:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/misc/ac_isp/param/log_level</span></code></p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>Check the current logging modules:</dt><dd><p>cat /sys/class/misc/ac_isp/param/log_mask.</p>
+<dt>Check the current logging modules:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/misc/ac_isp/param/log_mask</span></code></p>
 </dd>
 </dl>
 </li>
@@ -475,7 +482,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -44,7 +44,7 @@ steps:
     inputs:
       SourceFolder: $(Build.Repository.LocalPath)/build
       Contents: |
-        mpc4_base_b1_rel_app/**
+        **/*
       TargetFolder: $(Build.ArtifactStagingDirectory)/dafuq_${{parameters.VARIANT.name}}
       preserveTimestamp: true
 

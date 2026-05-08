@@ -246,7 +246,7 @@ uint32_t len);
 
 - [IN] buf：要发送的数据地址
 
-- [IN] len：要发送的数据长度，可选值为: 1 ~ 240
+- [IN] len：要发送的数据长度，可选值为: 1 - 240
 
 ..
 
@@ -286,7 +286,7 @@ len);
 
 - [OUT] buf：接收数据的地址
 
-- [IN] len：接收数据的长度，可选值为: 1 ~ 240
+- [IN] len：接收数据的长度，可选值为: 1 - 240
 
 ..
 
@@ -326,7 +326,7 @@ uint32_t len, uint32_t timeout);
 
 - [IN] buf：要发送的数据地址
 
-- [IN] len：要发送的数据长度，可选值为: 1 ~ 240
+- [IN] len：要发送的数据长度，可选值为: 1 - 240
 
 - [IN] timeout：发送阻塞时长
 
@@ -424,7 +424,7 @@ len, uint32_t timeout);
 
 - [OUT] buf：接收数据的地址
 
-- [IN] len：接收数据的长度，可选值为: 1 ~ 240
+- [IN] len：接收数据的长度，可选值为: 1 - 240
 
 - [IN] timeout：接收阻塞时间
 
@@ -548,7 +548,7 @@ Flags参数的使用（使用位操作符）:
             printf("rpmsg get version failed\n");
             return ret;
         } else {
-            printf("rpmsg verion: %u.%u.%u\n", major, minor, patch);
+            printf("rpmsg version: %u.%u.%u\n", major, minor, patch);
         }
         reconnect:
         ret = hb_rpmsg_connect_server(argv[1], RPMSG_F_BLOCK, timeout,
@@ -638,7 +638,7 @@ int32_t len);
 
 - [IN] buf：要发送的数据地址
 
-- [IN] len：要发送的数据长度，可选值为: 1 ~ 240
+- [IN] len：要发送的数据长度，可选值为: 1 - 240
 
 ..
 
@@ -680,7 +680,7 @@ len);
 
 - [OUT] buf：接收数据的地址
 
-- [IN] len：接收数据的长度，可选值为: 1 ~ 240
+- [IN] len：接收数据的长度，可选值为: 1 - 240
 
 ..
 
@@ -711,7 +711,7 @@ int32_t len, int32_t timeout);
 
 - [IN] buf：要发送的数据地址
 
-- [IN] len：要发送的数据长度，可选值为: 1 ~ 240
+- [IN] len：要发送的数据长度，可选值为: 1 - 240
 
 - [IN] timeout：发送阻塞时长
 
@@ -816,7 +816,7 @@ len, int32_t timeout);
 
 - [OUT] buf：接收数据的地址
 
-- [IN] len：接收数据的长度，可选值为: 1 ~ 240
+- [IN] len：接收数据的长度，可选值为: 1 - 240
 
 - [IN] timeout：接收阻塞时间
 
@@ -951,7 +951,7 @@ const char\* hb_rpmsg_error_message(int32_t error_code);
 	#define IPCF_HAL_E_BUFFER_OVERFLOW	9/**< Source address or destination address Buffer overflow*/
 	#define IPCF_HAL_E_ALLOC_FAIL		10/**< Source alloc fail*/
 	#define IPCF_HAL_E_TIMEOUT		11/**< Expired the time out*/
-	#define IPCF_HAL_E_REINIT		12/**< Re initilize*/
+	#define IPCF_HAL_E_REINIT		12/**< Re initialize*/
 	#define IPCF_HAL_E_BUSY			13/**< Busy*/
 	#define IPCF_HAL_E_CHANNEL_INVALID	14/**< Channel is invalid*/
 
@@ -1005,7 +1005,7 @@ IPCFHAL初始化
 		if (ret < 0) {
 			return ret;
 		} else {
-			printf("ipcfhal verion: %u.%u.%u\n", major, minor, patch);
+			printf("ipcfhal version: %u.%u.%u\n", major, minor, patch);
 		}
 
 		printf("hb_libipchal_loopback_thread start\n");
@@ -1018,7 +1018,7 @@ IPCFHAL初始化
 		if (ret < 0) {
 			return ret;
 		}
-		ret = hb_ipcfhal_config(&channel));
+		ret = hb_ipcfhal_config(&channel);
 		if (ret < 0) {
 			(void)hb_ipcfhal_deinit(&channel);
 			(void)hb_ipcfhal_trans_err(ret, &p);
@@ -1183,7 +1183,9 @@ int32_t hb_ipcfhal_recv(uint8_t \*data, int16_t length, int32_t timeout, ipcfhal
 
 IPCFHAL接收消息
 
+【说明】
 
+同一个通道不支持多线程接收。
 
 【示例代码】
 
@@ -1345,7 +1347,7 @@ IPCF HorizonHal初始化
 		if (ret < 0) {
 			return ret;
 		}
-		ret = HorizonHal_IPCF_Config(&channel));
+		ret = HorizonHal_IPCF_Config(&channel);
 		if (ret < 0) {
 			(void)HorizonHal_IPCF_Deinit(&channel);
 			return ret;
@@ -1510,7 +1512,9 @@ int32_t HorizonHal_IPCF_Recv(uint8_t \*data, int16_t length, int32_t timeout, IP
 
 IPCF HorizonHal接收消息
 
+【说明】
 
+同一个通道不支持多线程接收。
 
 【示例代码】
 
@@ -1775,7 +1779,7 @@ uint32_t align, void \*\* vaddr);
 
 - [IN] heap_id：有效的heap序号，可选值: 0, 1
 
-- [IN] reg_size：分配的字节大小
+- [IN] req_size：分配的字节大小
 
 - [IN] align：heap空间对齐的大小
 
@@ -2819,7 +2823,7 @@ hb_vdsp_mmu_map
 
 【函数声明】
 
-int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t \*iova);
+int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t \*vdspiova);
 
 【参数描述】
 
@@ -2829,7 +2833,7 @@ int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t \*i
 
 - [IN] size：待映射的内存大小
 
-- [OUT] iova：映射成的vdsp设备地址
+- [OUT] vdspiova：映射成的vdsp设备地址
 
 ..
 
@@ -3055,7 +3059,7 @@ int32_t hb_vdsp_msg_callback_register(hb_vdsp_msg_callback cb, void \*user_data)
 
 - [IN] cb: msg recv handler
 
-- [IN] user_data: handler private uesr data
+- [IN] user_data: handler private user data
 
 
 ..
@@ -3101,13 +3105,13 @@ register or unregister user msg recv callback.
     #include "hb_auto_test.h"
 
     static void hb_vdsp_msg_callback_test_worker(
-        unit64_t vch_id, const uint8_t *msg_data, uint32_t msg_size, void *userdata)
+        uint64_t vch_id, const uint8_t *msg_data, uint32_t msg_size, void *userdata)
     {
         QueuePush(&g_task_worker_thread_ctx->q, vch_id, msg_data, msg_size, E_REQTYPE_NORMAL);
     }
 
     static void hb_vdsp_event_callback_test(
-        unit64_t vch_id, const struct hb_vdsp_event *event, void *userdata)
+        uint64_t vch_id, const struct hb_vdsp_event *event, void *userdata)
     {
         struct task_worker_thread_ctx_s *ctx = userdata;
         Queue *q = &ctx->q;
@@ -3180,7 +3184,7 @@ int32_t hb_vdsp_event_callback_register(hb_vdsp_event_callback cb, void \*user_d
 
 - [IN] cb: event recv handler
 
-- [IN] user_data: handler private uesr data
+- [IN] user_data: handler private user data
 
 
 ..
@@ -3278,7 +3282,7 @@ int32_t hb_vdsp_start_with_msg_mode(int32_t dsp_id, int32_t timeout, const char*
 
 - [IN] timeout: timeout
 
-- [IN] pathname: vdsp image path(length<256) & name(length<256)，  NULL: use default path & name
+- [IN] pathname: VDSP image path(length<256) & name(length<256)，  NULL: use default path & name
 
 ..
 
@@ -3305,7 +3309,7 @@ timeout参数的使用:
 
 【功能描述】
 
-start vdsp with enable msg mode
+start VDSP with enable msg mode
 
 
 
@@ -3512,7 +3516,7 @@ int32_t hb_vdsp_msg_send(int32_t dsp_id, const struct hb_vdsp_user_msg \*user_ms
 
 【功能描述】
 
-send msg to vdsp core
+send msg to VDSP core
 
 
 
@@ -3552,12 +3556,239 @@ int32_t hb_vdsp_msg_recv(int32_t dsp_id, struct hb_vdsp_user_msg \*user_msg, siz
 
 【功能描述】
 
-recv msg reply from vdsp core
+recv msg reply from VDSP core
 
 
 【示例代码】
 
 参考 :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+
+
+
+VDSP STL接口
+--------------------------
+
+STL 头文件和链接库
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- VDSP侧
+
+  头文件：hb_vdsp_stl.h
+
+  链接库：无
+
+.. _vdsp_stl_api_return:
+
+
+STL API 返回值
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- 无
+
+
+STL API
+~~~~~~~~~~~~~~~~~~
+
+hb_vdsp_stl_idma_check
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+void hb_vdsp_stl_idma_check(stl_dram_layout_t \*stl_dram0_p, stl_dram_layout_t \*stl_dram1_p);
+
+【参数描述】
+
+- [IN] stl_dram0_p: 指向dram0地址空间的指针变量。
+
+- [IN] stl_dram1_p: 指向dram1地址空间的指针变量。
+
+
+..
+
+【返回值】
+
+- 无
+
+..
+
+【功能描述】
+
+进行VDSP iDMA自检，若自检成功，则没有任何输出，若自检失败，则输出错误日志并上报FuSa。
+
+
+
+【示例代码】
+
+示例1：iDMA任务完成后执行iDMA自检
+
+.. code:: c
+
+    #include <string.h>
+    #include <math.h>
+    #include <stdlib.h>
+    #include <xtensa/xtutil.h>
+    #include <xtensa/hal.h>
+    #include <xtensa/xtruntime.h>
+    #include <xtensa/idma.h>
+
+    #include "hb_vdsp_stl.h"
+
+    #define IMAGE_CHUNK_SIZE        (200U)
+    #define IMAGE_TEST_SIZE         (100U)
+    #define IDMA_XFER_SIZE          (IMAGE_CHUNK_SIZE)
+
+    IDMA_BUFFER_DEFINE(g_idma_1d_task, IDMA_1D_DESC, 1);
+    IDMA_BUFFER_DEFINE(g_idma_1d_buf, 1, IDMA_1D_DESC);
+
+    static int8_t _lmem1[IDMA_XFER_SIZE];
+    static int8_t IDMA_DRAM _lbuf1[IDMA_XFER_SIZE];
+
+    static stl_dram_layout_t test_stl_dram0 __attribute__((section(".dram0.data"))) = {0};
+    static stl_dram_layout_t test_stl_dram1 __attribute__((section(".dram1.data"))) = {0};
+
+    static void idma_cb_func (void* data)
+    {
+            printf("CALLBACK: Copy request for task @ %p is done. Outstanding: %d\n",
+                data, idma_task_status((idma_buffer_t*)data));
+    }
+
+    int32_t hb_idma_task_mode_add_then_sched_test()
+    {
+            int32_t i;
+            idma_status_t ret;
+            uint32_t test_cnt = 1000;
+
+            while(test_cnt--) {
+                    idma_init(0, MAX_BLOCK_2, 16, TICK_CYCLES_2, 0, NULL);
+
+                    idma_init_task(g_idma_1d_task, IDMA_1D_DESC, 1, idma_cb_func, g_idma_1d_task);
+                    idma_add_desc(g_idma_1d_task, _lbuf1, _lmem1, IMAGE_TEST_SIZE, 0);
+                    idma_schedule_task(g_idma_1d_task);
+
+                    while (idma_task_status(g_idma_1d_task) > 0) {
+                            idma_process_tasks();
+                    }
+
+                    idma_stop();
+
+                    // run idma check
+                    hb_vdsp_stl_idma_check(&test_stl_dram0, &test_stl_dram1);
+
+                    xos_thread_sleep_msec(10);
+            }
+
+            return 0;
+    }
+
+
+
+示例2：iDMA任务与iDMA自检通过状态标志控制执行
+
+.. code:: c
+
+    #include <string.h>
+    #include <math.h>
+    #include <stdlib.h>
+    #include <xtensa/xtutil.h>
+    #include <xtensa/hal.h>
+    #include <xtensa/xtruntime.h>
+    #include <xtensa/idma.h>
+
+    #include "hb_vdsp_stl.h"
+
+    #define IMAGE_CHUNK_SIZE        (200U)
+    #define IMAGE_TEST_SIZE         (100U)
+    #define IDMA_XFER_SIZE          (IMAGE_CHUNK_SIZE)
+
+    IDMA_BUFFER_DEFINE(g_idma_1d_task, IDMA_1D_DESC, 1);
+    IDMA_BUFFER_DEFINE(g_idma_1d_buf, 1, IDMA_1D_DESC);
+
+    static int8_t _lmem1[IDMA_XFER_SIZE];
+    static int8_t IDMA_DRAM _lbuf1[IDMA_XFER_SIZE];
+
+    uint32_t g_idma_run_flag = 0;
+    static stl_dram_layout_t test_stl_dram0 __attribute__((section(".dram0.data"))) = {0};
+    static stl_dram_layout_t test_stl_dram1 __attribute__((section(".dram1.data"))) = {0};
+
+    void idma_check_thread(void)
+    {
+            while (hb_is_thread_stop() != 1) {
+                    if (g_idma_run_flag == 0) { //IDMA idle
+                            g_idma_run_flag = 1;
+                            hb_vdsp_stl_idma_check(&test_stl_dram0, &test_stl_dram1);
+                            g_idma_run_flag = 0;
+                            xos_thread_sleep_msec(133);
+                    } else {
+                            xos_thread_sleep_msec(10);
+                    }
+            }
+    }
+
+    static void idma_cb_func (void* data)
+    {
+            printf("CALLBACK: Copy request for task @ %p is done. Outstanding: %d\n",
+                data, idma_task_status((idma_buffer_t*)data));
+    }
+
+    int32_t hb_idma_task_mode_add_then_sched_test()
+    {
+            int32_t i;
+            idma_status_t ret;
+            uint32_t test_cnt = 1000;
+
+            while(test_cnt--) {
+                    if (g_idma_run_flag != 0) {
+                            continue;
+                    }
+                    g_idma_run_flag = 1; //Take up IDMA
+
+                    idma_init(0, MAX_BLOCK_2, 16, TICK_CYCLES_2, 0, NULL);
+
+                    idma_init_task(g_idma_1d_task, IDMA_1D_DESC, 1, idma_cb_func, g_idma_1d_task);
+                    idma_add_desc(g_idma_1d_task, _lbuf1, _lmem1, IMAGE_TEST_SIZE, 0);
+                    idma_schedule_task(g_idma_1d_task);
+
+                    while (idma_task_status(g_idma_1d_task) > 0) {
+                            idma_process_tasks();
+                    }
+
+                    idma_stop();
+
+                    g_idma_run_flag = 0; //Free IDMA
+
+                    xos_thread_sleep_msec(10);
+            }
+
+            return 0;
+    }
+
+
+【说明】
+
+（1）该接口只能在iDMA状态为IDLE或DONE的时候调用。
+
+（2）iDMA状态可以通过Vendor提供的idma_get_state函数获取。
+
+（3）该接口执行iDMA自检时会重新初始化iDMA，覆盖用户配置的初始化参数，因此用户需要在自检后手动初始化iDMA，iDMA初始化接口耗时约2us，对性能影响较小。
+
+（4）该接口不支持多线程并发使用。
+
+（5）该接口在VDSP启动之后调用。不能在VDSP启动前或启动期间调用，也不能在VDSP停止期间或停止后调用。
+
+（6）该接口没有返回值，当iDMA自检失败时会打印错误日志并上报FuSa。
+
+（7）该接口若自检失败，上报FuSa的event id为41，payload第一个数据为126-129中的一个。
+
+（8）该接口第一个入参stl_dram0_p必须在dram0地址范围[0x23000000, 0x23080000 - sizeof(stl_dram_layout_t)]，第二个入参stl_dram1_p必须在dram1地址范围[0x23080000, 0x23100000 - sizeof(stl_dram_layout_t)]，传入异常地址时函数会打印错误日志并退出。
+
+（9）该接口两个入参，任一为NULL，函数打印错误日志并退出。
+
+（10）该接口建议用户133ms周期调用。
+
+（11）该接口没有检查调用间隔的计时，需要客户根据自己的FTTI保证。
+
+（12）若客户不使用该接口，需要自行保证iDMA功能的功能安全，比如搬运数据带上CRC。
 
 
 

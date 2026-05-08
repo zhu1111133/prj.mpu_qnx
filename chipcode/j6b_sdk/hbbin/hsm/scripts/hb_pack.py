@@ -360,7 +360,7 @@ class hb_pack(object):
             info["info"]["sign_key"]
         enc = hb_enc(sign_info)
         (r, s) = enc(img_data)
-        img_data += int_to_bytes(r) + int_to_bytes(s)
+        img_data += r.to_bytes(32, 'big') + s.to_bytes(32, 'big')
 
         return img_data
 

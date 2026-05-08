@@ -1,3 +1,13 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*
+ * Horizon Robotics
+ *
+ *  Copyright (C) 2020 Horizon Robotics Inc.
+ *  All rights reserved.
+ *  Author: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ *
+
+ */
 #ifndef __MMC_STL_H_
 #define __MMC_STL_H_
 

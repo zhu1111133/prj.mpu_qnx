@@ -47,7 +47,7 @@
   
   
     <title>3.19. UART用户手册</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.19.1. 简介" href="mcu_mcallcdd_uart_0_introduction.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -477,6 +477,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -526,6 +533,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -597,7 +618,6 @@
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_uart_2_configuration.html#uartstopbitnumber">3.19.3.3.4.2. 参数: UartStopBitNumber</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_uart_2_configuration.html#desirebaudrate">3.19.3.3.4.3. 参数: DesireBaudrate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_uart_2_configuration.html#uartparitytype">3.19.3.3.4.4. 参数: UartParityType</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_uart_2_configuration.html#uartinteruptdmamethod">3.19.3.3.4.5. 参数: UartInteruptDmaMethod</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_uart_2_configuration.html#commonpublishedinformation">3.19.3.3.5. 容器: CommonPublishedInformation</a><ul>
@@ -654,14 +674,14 @@
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id5">3.19.5.5. 多核支持</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id7">3.19.5.5.1. 限制性说明</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id8">3.19.5.5.2. UART相关中断绑核说明</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id9">3.19.5.5.2.1. UART异步中断模式绑核说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id10">3.19.5.5.2.1. UART异步中断模式绑核说明</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#uartdma">3.19.5.5.2.2. UART异步DMA模式绑核说明</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id10">3.19.5.6. 异步接收注意事项</a></li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id11">3.19.5.7. 异步发送注意事项</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id11">3.19.5.6. 异步接收注意事项</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id12">3.19.5.7. 异步发送注意事项</a></li>
 </ul>
 </li>
 </ul>

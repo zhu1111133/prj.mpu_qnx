@@ -47,7 +47,7 @@
   
   
     <title>3.24.4. MCU Boot 启动方式说明</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.24.5. MCU Boot 方案设计" href="mcu_mcalcdd_mcu_boot_development_guide.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -519,6 +519,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -571,6 +578,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -608,8 +629,9 @@
             
   <section id="mcu-boot">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-downloadflow--page-root"><span class="section-number">3.24.4. </span>MCU Boot 启动方式说明<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-downloadflow--page-root" title="Link to this heading">¶</a></h1>
-<p>MCU Boot 支持NonSecure/Secure 两种Boot模式，这两种Boot模式都支持Serial/Flash下载方式，Serial下载方式又可以细分为Uart/CAN两种。本章主要介绍各种启动方式所需镜像，以及具体步骤。
-Boot相关模式、下载方式可参考 <a class="reference internal" href="../../../j6_sysdev/boot/j6_sysdev_boot_bootmode.html"><span class="doc">J6X Boot Mode</span></a></p>
+<p>MCU Boot 支持NonSecure/Secure 两种Boot模式，这两种Boot模式都支持Serial/Flash下载方式，Serial下载方式又可以细分为Uart/CAN两种。本章主要介绍各种启动方式所需镜像，以及具体步骤。</p>
+<p>CAN 下载可参考 <a class="reference internal" href="../../../j6_dvb_user/j6_dvb_user_image_burning/can.html"><span class="doc">CAN</span></a></p>
+<p>Boot相关模式、下载方式可参考 <a class="reference internal" href="../../../j6_sysdev/boot/j6_sysdev_boot_bootmode.html"><span class="doc">J6X Boot Mode</span></a></p>
 <p>镜像烧写流程可参考 <a class="reference internal" href="../../../j6_dvb_user/j6_dvb_user_image_burning/index.html"><span class="doc">镜像烧写工具使用</span></a></p>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
@@ -630,14 +652,14 @@ Boot相关模式、下载方式可参考 <a class="reference internal" href="../
 <section id="flash-nonsecure-boot">
 <h2 id="flash-nonsecure-boot"><span class="section-number">3.24.4.2. </span>Flash NonSecure Boot<a class="headerlink" href="#flash-nonsecure-boot" title="Link to this heading">¶</a></h2>
 <p>将板子拨码设置Flash NonSecure Boot模式，重启之后就可以通过Flash NonSecure Boot模式启动。</p>
+</section>
+<section id="serial-uart-secure-boot">
+<span id="id2"></span><h2 id="serial-uart-secure-boot"><span class="section-number">3.24.4.3. </span>Serial Uart Secure Boot<a class="headerlink" href="#serial-uart-secure-boot" title="Link to this heading">¶</a></h2>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
 <p>如果板子已经烧录ohp，使用cmd_load_hsmfw_ohp、hsmfw_se_ohp.pkg、cmd_exit_hsmfw_ohp、hsmrca_ohp.pkg替换
 cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw、hsmrca.pkg文件。</p>
 </div>
-</section>
-<section id="serial-uart-secure-boot">
-<span id="id2"></span><h2 id="serial-uart-secure-boot"><span class="section-number">3.24.4.3. </span>Serial Uart Secure Boot<a class="headerlink" href="#serial-uart-secure-boot" title="Link to this heading">¶</a></h2>
 <p>所需镜像：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmd_load_hsmfw、hsmfw_se.pkg、cmd_exit_hsmfw、fpt.img、keyimage.img、SBL.img、hsmrca.pkg、
 spl.img、MCU.img

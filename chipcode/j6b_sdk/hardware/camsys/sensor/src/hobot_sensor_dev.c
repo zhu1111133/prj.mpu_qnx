@@ -30,6 +30,7 @@
 #include "hobot_sensor_osal.h"
 #endif
 #include "hobot_sensor_ops.h"
+#include "iq_ctrl.h"
 
 /**
  * @var sensor_num
@@ -39,6 +40,16 @@
 static uint32_t sensor_num = SENSOR_NUM_DEFAULT;
 module_param(sensor_num, uint, 0644);
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+sensor_iq_ctx_t *calib_param_ctx;
+//coverity[misra_c_2012_rule_17_3_violation:SUPPRESS], ## violation reason SYSSW_V_17.3_01
+void sensor_dev_set_defualt_num(uint32_t sen_num)
+{
+	sensor_num = sen_num;
+	return;
+}
+#endif
 /**
  * @NO{S10E02C08}
  * @ASIL{B}
@@ -638,7 +649,7 @@ static int32_t sensor_miscdev_init(struct sensor_device_s *sen)
 	#endif
 	};
 
-	snprintf(mdev->name, SENSOR_NAME_LEN_MAX, "%s%d", SENSOR_DEV_NAME, sen->port);
+	(void)snprintf(mdev->name, SENSOR_NAME_LEN_MAX, "%s%d", SENSOR_DEV_NAME, sen->port);
 	dev->miscdev.name = mdev->name;
 	dev->miscdev.minor = MISC_DYNAMIC_MINOR;
 	dev->miscdev.fops = &sensor_fops;
@@ -755,6 +766,7 @@ static void sensor_dev_exit(struct sensor_device_s *sen)
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS]
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
@@ -784,6 +796,17 @@ int32_t hobot_sensor_module_init(void)
 	}
 	memset(sen_a, 0, sizeof(struct sensor_device_s) * sensor_num);
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	calib_param_ctx = osal_kmalloc(sizeof(sensor_iq_ctx_t) * sensor_num, OSAL_KMALLOC_KERNEL);
+		if (calib_param_ctx == NULL) {
+		sen_err(NULL, "alloc %d calib param ctx error\n", sensor_num);
+		osal_kfree(sen_a);
+		return -ENOMEM;
+	}
+	memset(calib_param_ctx, 0, sizeof(sensor_iq_ctx_t) * sensor_num);
+#endif
+
 	for (i = 0; i < sensor_num; i++) {
 		sen = &sen_a[i];
 		sen->port = i;
@@ -795,18 +818,22 @@ int32_t hobot_sensor_module_init(void)
 				sensor_dev_exit(&sen_a[i]);
 			}
 			osal_kfree(sen_a);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			osal_kfree(calib_param_ctx);
+			calib_param_ctx = NULL;
+#endif
 			return ret;
 		}
 	}
+
+	gsen->sen = sen_a;
+	gsen->sen_num = sensor_num;
 
 	ret = sensor_driver_init();
 	if (ret < 0) {
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto init_error_devexit;
 	}
-
-	gsen->sen = sen_a;
-	gsen->sen_num = sensor_num;
 
 	sen_info(NULL, "init %d sensor v%u.%u done\n",
 		gsen->sen_num, gsen->ver.major, gsen->ver.minor);
@@ -816,8 +843,13 @@ int32_t hobot_sensor_module_init(void)
 init_error_devexit:
 	for (i = 0; i < sensor_num; i++)
 		sensor_dev_exit(&sen_a[i]);
+	gsen->sen = NULL;
+	gsen->sen_num = 0;
 	osal_kfree(sen_a);
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	osal_kfree(calib_param_ctx);
+	calib_param_ctx = NULL;
+#endif
 	return ret;
 }
 
@@ -850,7 +882,16 @@ void hobot_sensor_module_exit(void)
 	for (i = 0; i < gsen->sen_num; i++) {
 		sensor_dev_exit(&gsen->sen[i]);
 	}
-	osal_kfree(gsen->sen);
+	if (gsen->sen != NULL) {
+		osal_kfree(gsen->sen);
+		gsen->sen = NULL;
+	}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (calib_param_ctx != NULL) {
+		osal_kfree(calib_param_ctx);
+		calib_param_ctx = NULL;
+	}
+#endif
 	gsen->sen = NULL;
 
 	sen_info(NULL, "exit %d sensor v%u.%u done\n",
@@ -860,6 +901,7 @@ void hobot_sensor_module_exit(void)
 	return;
 }
 
+#ifdef __linux__
 //coverity[misra_c_2012_rule_8_1_violation:SUPPRESS], ## violation reason SYSSW_V_8.1_01
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 late_initcall_sync(hobot_sensor_module_init); /* PRQA S 0605 */ /* late_initcall_sync macro */
@@ -867,3 +909,4 @@ module_exit(hobot_sensor_module_exit); /* PRQA S 0605 */ /* module_exit macro */
 MODULE_LICENSE("GPL"); /* PRQA S ALL */ /* linux macro */
 MODULE_AUTHOR("Lan Mingang <mingang.lan@horizon.ai>"); /* PRQA S ALL */ /* linux macro */
 MODULE_DESCRIPTION("HOBOT VIN SENSOR Driver"); /* PRQA S ALL */ /* linux macro */
+#endif

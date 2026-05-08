@@ -47,7 +47,7 @@
   
   
     <title>3.9. Icu User Manual</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.9.1. Introduction" href="mcu_mcallcdd_icu_0_introduction_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -476,6 +476,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -489,7 +496,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -524,14 +531,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -607,16 +621,26 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html">3.9.5. Integration Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#sequence">3.9.5.1. Sequence</a></li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#memmap">3.9.5.2. Memmap</a></li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#irq">3.9.5.3. IRQ</a></li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#multicore-support">3.9.5.4. Multicore Support</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#limitations">3.9.5.4.1. Limitations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icu-interrupt-core-binding-instructions">3.9.5.4.2. ICU Interrupt Core Binding Instructions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icu-multicore-eb-configuration-method">3.9.5.4.3. ICU Multicore EB Configuration Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#eb-configuration">3.9.5.1. EB Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icugeneral">3.9.5.1.1. IcuGeneral</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icuconfigset">3.9.5.1.2. IcuConfigSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icuoptionalapis">3.9.5.1.3. IcuOptionalApis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icuautosarext">3.9.5.1.4. IcuAutosarExt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icupwm">3.9.5.1.5. IcuPwm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icugpio">3.9.5.1.6. IcuGpio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icuchannel">3.9.5.1.7. IcuChannel</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#other">3.9.5.5. Other</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#sequence">3.9.5.2. Sequence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#memmap">3.9.5.3. Memmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#irq">3.9.5.4. IRQ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#multicore-support">3.9.5.5. Multicore Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#limitations">3.9.5.5.1. Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icu-interrupt-core-binding-instructions">3.9.5.5.2. ICU Interrupt Core Binding Instructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#icu-multicore-eb-configuration-method">3.9.5.5.3. ICU Multicore EB Configuration Method</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_icu_4_integration_en.html#other">3.9.5.6. Other</a></li>
 </ul>
 </li>
 </ul>
@@ -670,7 +694,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

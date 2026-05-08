@@ -47,7 +47,7 @@
   
   
     <title>3.3.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.4. DIO User Manual" href="../dio/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -322,65 +322,71 @@
         </li>
         <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.3.5.2. Initialization and scheduling</a>
         </li>
-        <li class="md-nav__item"><a href="#timing-diagram" class="md-nav__link">3.3.5.3. Timing Diagram</a>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.3.5.3. Memmap</a>
         </li>
-        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.3.5.4. Memmap</a>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.3.5.4. Multicore Support</a>
         </li>
-        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.3.5.5. Multicore Support</a>
-        </li>
-        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.3.5.6. Others</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.3.5.5. Others</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#algorithm-input-and-output-restrictions" class="md-nav__link">3.3.5.6.1. Algorithm Input and Output Restrictions</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#algorithm-input-and-output-restrictions" class="md-nav__link">3.3.5.5.1. Algorithm Input and Output Restrictions</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#symmetric-algorithm" class="md-nav__link">3.3.5.6.1.1. Symmetric Algorithm</a>
+        <li class="md-nav__item"><a href="#symmetric-algorithm" class="md-nav__link">3.3.5.5.1.1. Symmetric Algorithm</a>
         </li>
-        <li class="md-nav__item"><a href="#hash-mac-algorithm" class="md-nav__link">3.3.5.6.1.2. Hash/Mac Algorithm</a>
+        <li class="md-nav__item"><a href="#hash-mac-algorithm" class="md-nav__link">3.3.5.5.1.2. Hash/Mac Algorithm</a>
         </li>
-        <li class="md-nav__item"><a href="#asymmetric-algorithm" class="md-nav__link">3.3.5.6.1.3. Asymmetric Algorithm</a>
+        <li class="md-nav__item"><a href="#asymmetric-algorithm" class="md-nav__link">3.3.5.5.1.3. Asymmetric Algorithm</a>
         </li>
-        <li class="md-nav__item"><a href="#kpp" class="md-nav__link">3.3.5.6.1.4. KPP</a>
+        <li class="md-nav__item"><a href="#kpp" class="md-nav__link">3.3.5.5.1.4. KPP</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#eb-special-configurations" class="md-nav__link">3.3.5.6.2. EB Special Configurations</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#eb-special-configurations" class="md-nav__link">3.3.5.5.2. EB Special Configurations</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#cryptokeyelemmaxsize-configuration-descriptions" class="md-nav__link">3.3.5.6.2.1. CryptoKeyElemMaxSize Configuration Descriptions</a>
+        <li class="md-nav__item"><a href="#cryptokeyelemmaxsize-configuration-descriptions" class="md-nav__link">3.3.5.5.2.1. CryptoKeyElemMaxSize Configuration Descriptions</a>
         </li>
-        <li class="md-nav__item"><a href="#cryptojobnum-configuration-descriptions" class="md-nav__link">3.3.5.6.2.2. CryptoJobNum Configuration Descriptions</a>
+        <li class="md-nav__item"><a href="#cryptojobnum-configuration-descriptions" class="md-nav__link">3.3.5.5.2.2. CryptoJobNum Configuration Descriptions</a>
+        </li>
+        <li class="md-nav__item"><a href="#cryptoalternatejobkeymapping-configuration-descriptions" class="md-nav__link">3.3.5.5.2.3. CryptoAlternateJobKeyMapping Configuration Descriptions</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#key-import-and-export-parameter-convention" class="md-nav__link">3.3.5.6.3. Key Import and Export Parameter Convention</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#key-import-and-export-parameter-convention" class="md-nav__link">3.3.5.5.3. Key Import and Export Parameter Convention</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#keymaterial-layout-of-imported-parameter-for-key-management" class="md-nav__link">3.3.5.6.3.1. KeyMaterial Layout of Imported Parameter for Key Management</a>
+        <li class="md-nav__item"><a href="#keymaterial-layout-of-imported-parameter-for-key-management" class="md-nav__link">3.3.5.5.3.1. KeyMaterial Layout of Imported Parameter for Key Management</a>
         </li>
-        <li class="md-nav__item"><a href="#auth-tag-layout-in-key-management-input-parameters" class="md-nav__link">3.3.5.6.3.2. Auth Tag Layout in Key Management Input Parameters</a>
+        <li class="md-nav__item"><a href="#auth-tag-layout-in-key-management-input-parameters" class="md-nav__link">3.3.5.5.3.2. Auth Tag Layout in Key Management Input Parameters</a>
         </li>
-        <li class="md-nav__item"><a href="#gcm-cipher-tag-arrangement" class="md-nav__link">3.3.5.6.3.3. gcm Cipher tag arrangement</a>
+        <li class="md-nav__item"><a href="#gcm-cipher-tag-arrangement" class="md-nav__link">3.3.5.5.3.3. gcm Cipher tag arrangement</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#keystore-function-convention" class="md-nav__link">3.3.5.6.4. KeyStore Function Convention</a>
+        <li class="md-nav__item"><a href="#keystore-function-convention" class="md-nav__link">3.3.5.5.4. KeyStore Function Convention</a>
         </li>
-        <li class="md-nav__item"><a href="#hsm-log-function-convention" class="md-nav__link">3.3.5.6.5. HSM Log Function Convention</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#crypto-functions-usage-guide" class="md-nav__link">3.3.5.5.5. Crypto Functions Usage Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hardware-resources" class="md-nav__link">3.3.5.6.5.1. Hardware Resources</a>
-        </li>
-        <li class="md-nav__item"><a href="#erase-log-partition" class="md-nav__link">3.3.5.6.5.2. Erase Log Partition</a>
-        </li>
-        <li class="md-nav__item"><a href="#write-the-log-from-sram-to-flash" class="md-nav__link">3.3.5.6.5.3. Write the log from SRAM to flash.</a>
-        </li>
-        <li class="md-nav__item"><a href="#abnormal-log" class="md-nav__link">3.3.5.6.5.4. Abnormal Log</a>
-        </li>
-        <li class="md-nav__item"><a href="#api-usage-notes" class="md-nav__link">3.3.5.6.5.5. API Usage Notes</a>
+        <li class="md-nav__item"><a href="#importing-rsa-keys-in-plaintext" class="md-nav__link">3.3.5.5.5.1. Importing RSA Keys in Plaintext</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#provision-feature-limitations-and-remarks" class="md-nav__link">3.3.5.6.6. Provision Feature: Limitations and Remarks</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#hsm-log-function-convention" class="md-nav__link">3.3.5.5.6. HSM Log Function Convention</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#efuse-operations" class="md-nav__link">3.3.5.6.6.1. Efuse operations</a>
+        <li class="md-nav__item"><a href="#hardware-resources" class="md-nav__link">3.3.5.5.6.1. Hardware Resources</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.3.5.6.6.2. API Usage Notes</a>
+        <li class="md-nav__item"><a href="#erase-log-partition" class="md-nav__link">3.3.5.5.6.2. Erase Log Partition</a>
+        </li>
+        <li class="md-nav__item"><a href="#write-the-log-from-sram-to-flash" class="md-nav__link">3.3.5.5.6.3. Write the log from SRAM to flash.</a>
+        </li>
+        <li class="md-nav__item"><a href="#abnormal-log" class="md-nav__link">3.3.5.5.6.4. Abnormal Log</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-usage-notes" class="md-nav__link">3.3.5.5.6.5. API Usage Notes</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#provision-feature-limitations-and-remarks" class="md-nav__link">3.3.5.5.7. Provision Feature: Limitations and Remarks</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#efuse-operations" class="md-nav__link">3.3.5.5.7.1. Efuse operations</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.3.5.5.7.2. API Usage Notes</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -564,6 +570,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -577,7 +590,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -612,14 +625,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -657,65 +677,71 @@
         </li>
         <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.3.5.2. Initialization and scheduling</a>
         </li>
-        <li class="md-nav__item"><a href="#timing-diagram" class="md-nav__link">3.3.5.3. Timing Diagram</a>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.3.5.3. Memmap</a>
         </li>
-        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.3.5.4. Memmap</a>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.3.5.4. Multicore Support</a>
         </li>
-        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.3.5.5. Multicore Support</a>
-        </li>
-        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.3.5.6. Others</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.3.5.5. Others</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#algorithm-input-and-output-restrictions" class="md-nav__link">3.3.5.6.1. Algorithm Input and Output Restrictions</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#algorithm-input-and-output-restrictions" class="md-nav__link">3.3.5.5.1. Algorithm Input and Output Restrictions</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#symmetric-algorithm" class="md-nav__link">3.3.5.6.1.1. Symmetric Algorithm</a>
+        <li class="md-nav__item"><a href="#symmetric-algorithm" class="md-nav__link">3.3.5.5.1.1. Symmetric Algorithm</a>
         </li>
-        <li class="md-nav__item"><a href="#hash-mac-algorithm" class="md-nav__link">3.3.5.6.1.2. Hash/Mac Algorithm</a>
+        <li class="md-nav__item"><a href="#hash-mac-algorithm" class="md-nav__link">3.3.5.5.1.2. Hash/Mac Algorithm</a>
         </li>
-        <li class="md-nav__item"><a href="#asymmetric-algorithm" class="md-nav__link">3.3.5.6.1.3. Asymmetric Algorithm</a>
+        <li class="md-nav__item"><a href="#asymmetric-algorithm" class="md-nav__link">3.3.5.5.1.3. Asymmetric Algorithm</a>
         </li>
-        <li class="md-nav__item"><a href="#kpp" class="md-nav__link">3.3.5.6.1.4. KPP</a>
+        <li class="md-nav__item"><a href="#kpp" class="md-nav__link">3.3.5.5.1.4. KPP</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#eb-special-configurations" class="md-nav__link">3.3.5.6.2. EB Special Configurations</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#eb-special-configurations" class="md-nav__link">3.3.5.5.2. EB Special Configurations</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#cryptokeyelemmaxsize-configuration-descriptions" class="md-nav__link">3.3.5.6.2.1. CryptoKeyElemMaxSize Configuration Descriptions</a>
+        <li class="md-nav__item"><a href="#cryptokeyelemmaxsize-configuration-descriptions" class="md-nav__link">3.3.5.5.2.1. CryptoKeyElemMaxSize Configuration Descriptions</a>
         </li>
-        <li class="md-nav__item"><a href="#cryptojobnum-configuration-descriptions" class="md-nav__link">3.3.5.6.2.2. CryptoJobNum Configuration Descriptions</a>
+        <li class="md-nav__item"><a href="#cryptojobnum-configuration-descriptions" class="md-nav__link">3.3.5.5.2.2. CryptoJobNum Configuration Descriptions</a>
+        </li>
+        <li class="md-nav__item"><a href="#cryptoalternatejobkeymapping-configuration-descriptions" class="md-nav__link">3.3.5.5.2.3. CryptoAlternateJobKeyMapping Configuration Descriptions</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#key-import-and-export-parameter-convention" class="md-nav__link">3.3.5.6.3. Key Import and Export Parameter Convention</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#key-import-and-export-parameter-convention" class="md-nav__link">3.3.5.5.3. Key Import and Export Parameter Convention</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#keymaterial-layout-of-imported-parameter-for-key-management" class="md-nav__link">3.3.5.6.3.1. KeyMaterial Layout of Imported Parameter for Key Management</a>
+        <li class="md-nav__item"><a href="#keymaterial-layout-of-imported-parameter-for-key-management" class="md-nav__link">3.3.5.5.3.1. KeyMaterial Layout of Imported Parameter for Key Management</a>
         </li>
-        <li class="md-nav__item"><a href="#auth-tag-layout-in-key-management-input-parameters" class="md-nav__link">3.3.5.6.3.2. Auth Tag Layout in Key Management Input Parameters</a>
+        <li class="md-nav__item"><a href="#auth-tag-layout-in-key-management-input-parameters" class="md-nav__link">3.3.5.5.3.2. Auth Tag Layout in Key Management Input Parameters</a>
         </li>
-        <li class="md-nav__item"><a href="#gcm-cipher-tag-arrangement" class="md-nav__link">3.3.5.6.3.3. gcm Cipher tag arrangement</a>
+        <li class="md-nav__item"><a href="#gcm-cipher-tag-arrangement" class="md-nav__link">3.3.5.5.3.3. gcm Cipher tag arrangement</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#keystore-function-convention" class="md-nav__link">3.3.5.6.4. KeyStore Function Convention</a>
+        <li class="md-nav__item"><a href="#keystore-function-convention" class="md-nav__link">3.3.5.5.4. KeyStore Function Convention</a>
         </li>
-        <li class="md-nav__item"><a href="#hsm-log-function-convention" class="md-nav__link">3.3.5.6.5. HSM Log Function Convention</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#crypto-functions-usage-guide" class="md-nav__link">3.3.5.5.5. Crypto Functions Usage Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hardware-resources" class="md-nav__link">3.3.5.6.5.1. Hardware Resources</a>
-        </li>
-        <li class="md-nav__item"><a href="#erase-log-partition" class="md-nav__link">3.3.5.6.5.2. Erase Log Partition</a>
-        </li>
-        <li class="md-nav__item"><a href="#write-the-log-from-sram-to-flash" class="md-nav__link">3.3.5.6.5.3. Write the log from SRAM to flash.</a>
-        </li>
-        <li class="md-nav__item"><a href="#abnormal-log" class="md-nav__link">3.3.5.6.5.4. Abnormal Log</a>
-        </li>
-        <li class="md-nav__item"><a href="#api-usage-notes" class="md-nav__link">3.3.5.6.5.5. API Usage Notes</a>
+        <li class="md-nav__item"><a href="#importing-rsa-keys-in-plaintext" class="md-nav__link">3.3.5.5.5.1. Importing RSA Keys in Plaintext</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#provision-feature-limitations-and-remarks" class="md-nav__link">3.3.5.6.6. Provision Feature: Limitations and Remarks</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#hsm-log-function-convention" class="md-nav__link">3.3.5.5.6. HSM Log Function Convention</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#efuse-operations" class="md-nav__link">3.3.5.6.6.1. Efuse operations</a>
+        <li class="md-nav__item"><a href="#hardware-resources" class="md-nav__link">3.3.5.5.6.1. Hardware Resources</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.3.5.6.6.2. API Usage Notes</a>
+        <li class="md-nav__item"><a href="#erase-log-partition" class="md-nav__link">3.3.5.5.6.2. Erase Log Partition</a>
+        </li>
+        <li class="md-nav__item"><a href="#write-the-log-from-sram-to-flash" class="md-nav__link">3.3.5.5.6.3. Write the log from SRAM to flash.</a>
+        </li>
+        <li class="md-nav__item"><a href="#abnormal-log" class="md-nav__link">3.3.5.5.6.4. Abnormal Log</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-usage-notes" class="md-nav__link">3.3.5.5.6.5. API Usage Notes</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#provision-feature-limitations-and-remarks" class="md-nav__link">3.3.5.5.7. Provision Feature: Limitations and Remarks</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#efuse-operations" class="md-nav__link">3.3.5.5.7.1. Efuse operations</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.3.5.5.7.2. API Usage Notes</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -739,7 +765,7 @@
 <section id="example-crypto-general">
 <h3 id="example-crypto-general"><span class="section-number">3.3.5.1.1. </span>Example: Crypto General<a class="headerlink" href="#example-crypto-general" title="Link to this heading">¶</a></h3>
 <p>Enable or disable specific functionalities in the Crypto driver by selecting the corresponding options in Crypto General.</p>
-<img alt="../../../_images/Crypto_General.png" class="align-center" src="../../../_images/Crypto_General.png"/>
+<img alt="../../../_images/Crypto_General_6b.png" class="align-center" src="../../../_images/Crypto_General_6b.png"/>
 </section>
 <section id="example-crypto-driver-object">
 <h3 id="example-crypto-driver-object"><span class="section-number">3.3.5.1.2. </span>Example: Crypto Driver Object<a class="headerlink" href="#example-crypto-driver-object" title="Link to this heading">¶</a></h3>
@@ -758,8 +784,6 @@
 <img alt="../../../_images/CryptoKeyElement_General.png" class="align-center" src="../../../_images/CryptoKeyElement_General.png"/>
 <img alt="../../../_images/CryptoKeyElement_KeyFlags.png" class="align-center" src="../../../_images/CryptoKeyElement_KeyFlags.png"/>
 <img alt="../../../_images/CryptoKeyElement_AuthExport.png" class="align-center" src="../../../_images/CryptoKeyElement_AuthExport.png"/>
-<img alt="../../../_images/CryptoKeyElement_AuthExport.png" class="align-center" src="../../../_images/CryptoKeyElement_AuthExport.png"/>
-<img alt="../../../_images/CryptoKeyElement_CipherExport.png" class="align-center" src="../../../_images/CryptoKeyElement_CipherExport.png"/>
 <img alt="../../../_images/CryptoKeyElement_CipherExport.png" class="align-center" src="../../../_images/CryptoKeyElement_CipherExport.png"/>
 </section>
 <section id="example-crypto-key-type">
@@ -790,12 +814,8 @@ Crypto_Init<span class="o">(</span>NULL_PTR<span class="o">)</span><span class="
 <li><p>Enable interrupt 32 and call Ipc_Driver_HSMIpc1Ch4Isr in the interrupt handler.</p></li>
 </ul>
 </section>
-<section id="timing-diagram">
-<h2 id="timing-diagram"><span class="section-number">3.3.5.3. </span>Timing Diagram<a class="headerlink" href="#timing-diagram" title="Link to this heading">¶</a></h2>
-<p>NA</p>
-</section>
 <section id="memmap">
-<h2 id="memmap"><span class="section-number">3.3.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
+<h2 id="memmap"><span class="section-number">3.3.5.3. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Section Name</p></th>
@@ -837,7 +857,7 @@ Crypto_Init<span class="o">(</span>NULL_PTR<span class="o">)</span><span class="
 </tr>
 <tr class="row-even"><td><p>CRYPTO_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
 <td><p>Variable</p></td>
-<td><p>Used for variables,structures. These variables are initialized with certain values afterevery reset.</p></td>
+<td><p>Used for variables,structures. These variables are initialized with certain values after every reset.</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>CRYPTO_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
@@ -859,15 +879,15 @@ Crypto_Init<span class="o">(</span>NULL_PTR<span class="o">)</span><span class="
 </table>
 </section>
 <section id="multicore-support">
-<h2 id="multicore-support"><span class="section-number">3.3.5.5. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
+<h2 id="multicore-support"><span class="section-number">3.3.5.4. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
 <p>The driver does not support multi-core. Since the secure boot service (which requires Crypto functionality) is deployed on Core 0, all other Crypto-related services must also be deployed on Core 0. Additionally, the dependent interrupts must be bound to Core 0.</p>
 </section>
 <section id="others">
-<h2 id="others"><span class="section-number">3.3.5.6. </span>Others<a class="headerlink" href="#others" title="Link to this heading">¶</a></h2>
+<h2 id="others"><span class="section-number">3.3.5.5. </span>Others<a class="headerlink" href="#others" title="Link to this heading">¶</a></h2>
 <section id="algorithm-input-and-output-restrictions">
-<span id="section-constraints"></span><h3 id="algorithm-input-and-output-restrictions"><span class="section-number">3.3.5.6.1. </span>Algorithm Input and Output Restrictions<a class="headerlink" href="#algorithm-input-and-output-restrictions" title="Link to this heading">¶</a></h3>
+<span id="section-constraints"></span><h3 id="algorithm-input-and-output-restrictions"><span class="section-number">3.3.5.5.1. </span>Algorithm Input and Output Restrictions<a class="headerlink" href="#algorithm-input-and-output-restrictions" title="Link to this heading">¶</a></h3>
 <section id="symmetric-algorithm">
-<h4 id="symmetric-algorithm"><span class="section-number">3.3.5.6.1.1. </span>Symmetric Algorithm<a class="headerlink" href="#symmetric-algorithm" title="Link to this heading">¶</a></h4>
+<h4 id="symmetric-algorithm"><span class="section-number">3.3.5.5.1.1. </span>Symmetric Algorithm<a class="headerlink" href="#symmetric-algorithm" title="Link to this heading">¶</a></h4>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Algorithm</p></th>
@@ -900,7 +920,7 @@ must be padded with zeros.</p></td>
 </tr>
 <tr class="row-even"><td><p>AES-CTR</p></td>
 <td><p>128/192/256</p></td>
-<td><p>1  bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
 <td><p>Same as above</p></td>
@@ -908,7 +928,7 @@ must be padded with zeros.</p></td>
 </tr>
 <tr class="row-odd"><td><p>AES-CFB</p></td>
 <td><p>128/192/256</p></td>
-<td><p>1  bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
 <td><p>Same as above</p></td>
@@ -916,7 +936,7 @@ must be padded with zeros.</p></td>
 </tr>
 <tr class="row-even"><td><p>AES-OFB</p></td>
 <td><p>128/192/256</p></td>
-<td><p>1  bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
 <td><p>Same as above</p></td>
@@ -940,7 +960,7 @@ must be padded with zeros.</p></td>
 </tr>
 <tr class="row-odd"><td><p>SM4-CTR</p></td>
 <td><p>128</p></td>
-<td><p>1  bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
 <td><p>Same as above</p></td>
@@ -948,7 +968,7 @@ must be padded with zeros.</p></td>
 </tr>
 <tr class="row-even"><td><p>SM4-CFB</p></td>
 <td><p>128</p></td>
-<td><p>1  bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
 <td><p>Same as above</p></td>
@@ -956,15 +976,15 @@ must be padded with zeros.</p></td>
 </tr>
 <tr class="row-odd"><td><p>SM4-OFB</p></td>
 <td><p>128</p></td>
-<td><p>1  bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
 <td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>AES-XTS</p></td>
-<td><p>128/256</p></td>
-<td><p>1  bytes</p></td>
+<td><p>128/192/256</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
 <td><p>If the complete input message is relatively long
@@ -978,11 +998,11 @@ Additionally, the output will consist of the same
 number of blocks as the input, so ensure that
 there is sufficient space for the output.</p></td>
 <td><p>Minimum encryption length for XTS
-mode is 16.</p></td>
+mode is 16 bytes.</p></td>
 </tr>
 <tr class="row-odd"><td><p>SM4-XTS</p></td>
 <td><p>128</p></td>
-<td><p>1  bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>NA</p></td>
 <td><p>Same as above</p></td>
@@ -990,7 +1010,7 @@ mode is 16.</p></td>
 </tr>
 <tr class="row-even"><td><p>AES-CCM</p></td>
 <td><p>128/192/256</p></td>
-<td><p>1  bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>AAD Len &lt; 1024 bytes;
 iv: 7 ~ 13  bytes;
@@ -1005,7 +1025,7 @@ to the power of L, where L = 15 - IV length</p></td>
 </tr>
 <tr class="row-odd"><td><p>SM4-CCM</p></td>
 <td><p>128</p></td>
-<td><p>1  bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>AAD Len &lt; 1024 bytes;
 iv:  7 ~ 13  bytes;
@@ -1016,11 +1036,11 @@ tag Len: 4, 6, 8,
 </tr>
 <tr class="row-even"><td><p>AES-GCM</p></td>
 <td><p>128/192/256</p></td>
-<td><p>1  bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>AAD Len &lt; 1024 bytes;
 iv: 12 bytes;
-tag Len:  12 ~ 16 ;</p></td>
+tag Len:  12 ~ 16 bytes;</p></td>
 <td><p>For the plaintext/ciphertext input, if it is
 not an integer multiple of the block size, it
 must be padded with zeros.</p></td>
@@ -1028,11 +1048,11 @@ must be padded with zeros.</p></td>
 </tr>
 <tr class="row-odd"><td><p>SM4-GCM</p></td>
 <td><p>128</p></td>
-<td><p>1  bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>Block alignment</p></td>
 <td><p>AAD Len &lt; 1024 bytes;
 iv: 12 bytes;
-tag Len:  12 ~ 16 ;</p></td>
+tag Len:  12 ~ 16 bytes;</p></td>
 <td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
@@ -1040,168 +1060,145 @@ tag Len:  12 ~ 16 ;</p></td>
 </table>
 </section>
 <section id="hash-mac-algorithm">
-<h4 id="hash-mac-algorithm"><span class="section-number">3.3.5.6.1.2. </span>Hash/Mac Algorithm<a class="headerlink" href="#hash-mac-algorithm" title="Link to this heading">¶</a></h4>
+<h4 id="hash-mac-algorithm"><span class="section-number">3.3.5.5.1.2. </span>Hash/Mac Algorithm<a class="headerlink" href="#hash-mac-algorithm" title="Link to this heading">¶</a></h4>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Algorithm</p></th>
 <th class="head"><p>Key Bit length</p></th>
 <th class="head"><p>Block Size</p></th>
-<th class="head"><p>Data Length Limit</p></th>
 <th class="head"><p>Output Length</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>sha224</p></td>
+<tr class="row-even"><td><p>SHA224</p></td>
 <td><p>NA</p></td>
 <td><p>64 bytes</p></td>
-<td><p>Less than 4GB</p></td>
 <td><p>28 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>sha256</p></td>
+<tr class="row-odd"><td><p>SHA256</p></td>
 <td><p>NA</p></td>
 <td><p>64 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
-<tr class="row-even"><td><p>sha384</p></td>
+<tr class="row-even"><td><p>SHA384</p></td>
 <td><p>NA</p></td>
 <td><p>128 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>48 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>sha512</p></td>
+<tr class="row-odd"><td><p>SHA512</p></td>
 <td><p>NA</p></td>
 <td><p>128 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>64 bytes</p></td>
 </tr>
-<tr class="row-even"><td><p>sha3-224</p></td>
+<tr class="row-even"><td><p>SHA3-224</p></td>
 <td><p>NA</p></td>
 <td><p>144 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>28 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>sha3-256</p></td>
+<tr class="row-odd"><td><p>SHA3-256</p></td>
 <td><p>NA</p></td>
 <td><p>136 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
-<tr class="row-even"><td><p>sha3-384</p></td>
+<tr class="row-even"><td><p>SHA3-384</p></td>
 <td><p>NA</p></td>
 <td><p>104 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>48 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>sha3-512</p></td>
+<tr class="row-odd"><td><p>SHA3-512</p></td>
 <td><p>NA</p></td>
 <td><p>72 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>64 bytes</p></td>
 </tr>
 <tr class="row-even"><td><p>SM3</p></td>
 <td><p>NA</p></td>
 <td><p>64 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>hmac-sha224</p></td>
+<tr class="row-odd"><td><p>HMAC-SHA224</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>64 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>28 bytes</p></td>
 </tr>
-<tr class="row-even"><td><p>hmac-sha256</p></td>
+<tr class="row-even"><td><p>HMAC-SHA256</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>64 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>hmac-sha384</p></td>
+<tr class="row-odd"><td><p>HMAC-SHA384</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>128 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>48 bytes</p></td>
 </tr>
-<tr class="row-even"><td><p>hmac-sha512</p></td>
+<tr class="row-even"><td><p>HMAC-SHA512</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>128 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>64 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>hmac-sha3-224</p></td>
+<tr class="row-odd"><td><p>HMAC-SHA3-224</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>144 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>28 bytes</p></td>
 </tr>
-<tr class="row-even"><td><p>hmac-sha3-256</p></td>
+<tr class="row-even"><td><p>HMAC-SHA3-256</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>136 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>hmac-sha3-384</p></td>
+<tr class="row-odd"><td><p>HMAC-SHA3-384</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>104 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>48 bytes</p></td>
 </tr>
-<tr class="row-even"><td><p>hmac-sha3-512</p></td>
+<tr class="row-even"><td><p>HMAC-SHA3-512</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>72 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>64 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>hmac-SM3</p></td>
+<tr class="row-odd"><td><p>HMAC-SM3</p></td>
 <td><p>&lt;=512</p></td>
 <td><p>64 bytes</p></td>
-<td><p>Same as above</p></td>
 <td><p>32 bytes</p></td>
 </tr>
-<tr class="row-even"><td><p>AES-CCM</p></td>
+<tr class="row-even"><td><p>CMAC-AES</p></td>
 <td><p>128/192/256</p></td>
-<td><p>NA</p></td>
-<td><p>Same as above</p></td>
+<td><p>16 bytes</p></td>
 <td><p>16 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>SM4-CCM</p></td>
+<tr class="row-odd"><td><p>CMAC-SM4</p></td>
 <td><p>128</p></td>
-<td><p>NA</p></td>
-<td><p>Same as above</p></td>
+<td><p>16 bytes</p></td>
 <td><p>16 bytes</p></td>
 </tr>
-<tr class="row-even"><td><p>AES-GCM</p></td>
+<tr class="row-even"><td><p>GMAC-AES</p></td>
 <td><p>128/192/256</p></td>
-<td><p>NA</p></td>
-<td><p>Less than 16K bytes</p></td>
+<td><p>16 bytes</p></td>
 <td><p>16 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>SM4-GCM</p></td>
+<tr class="row-odd"><td><p>GMAC-SM4</p></td>
 <td><p>128</p></td>
-<td><p>NA</p></td>
-<td><p>Same as above</p></td>
+<td><p>16 bytes</p></td>
 <td><p>16 bytes</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="asymmetric-algorithm">
-<h4 id="asymmetric-algorithm"><span class="section-number">3.3.5.6.1.3. </span>Asymmetric Algorithm<a class="headerlink" href="#asymmetric-algorithm" title="Link to this heading">¶</a></h4>
+<h4 id="asymmetric-algorithm"><span class="section-number">3.3.5.5.1.3. </span>Asymmetric Algorithm<a class="headerlink" href="#asymmetric-algorithm" title="Link to this heading">¶</a></h4>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Algorithm</p></th>
-<th class="head"><p>Padding Mode</p></th>
-<th class="head"><p>Key Bit Length</p></th>
+<th class="head"><p>padding mode</p></th>
+<th class="head"><p>Key bit length</p></th>
 <th class="head"><p>Function</p></th>
-<th class="head"><p>Data Length limit</p></th>
-<th class="head"><p>Output Length</p></th>
+<th class="head"><p>Data length limit</p></th>
+<th class="head"><p>output length</p></th>
 <th class="head"><p>Remarks</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>rsa-v1.5-es</p></td>
-<td><p>pkcs1.5</p></td>
+<tr class="row-even"><td><p>RSAES-v1.5</p></td>
+<td><p>PKCS#1.5</p></td>
 <td><p>2048</p></td>
 <td><p>Enc/Dec</p></td>
 <td><p>1 ~ 245 bytes</p></td>
@@ -1225,8 +1222,8 @@ equals key length.</p></td>
 <td><p>Same as above</p></td>
 <td><p>Same as above</p></td>
 </tr>
-<tr class="row-odd"><td><p>rsa-oaep-sha256</p></td>
-<td><p>oaep</p></td>
+<tr class="row-odd"><td><p>RSA-OAEP-SHA256</p></td>
+<td><p>OAEP</p></td>
 <td><p>2048</p></td>
 <td><p>Enc/Dec</p></td>
 <td><p>1 ~ 190 bytes</p></td>
@@ -1250,8 +1247,8 @@ Label len: 1024 bytes</p></td>
 <td><p>Same as above</p></td>
 <td><p>Same as above</p></td>
 </tr>
-<tr class="row-even"><td><p>rsa-oaep-sha384</p></td>
-<td><p>oaep</p></td>
+<tr class="row-even"><td><p>RSA-OAEP-SHA384</p></td>
+<td><p>OAEP</p></td>
 <td><p>2048</p></td>
 <td><p>Enc/Dec</p></td>
 <td><p>1 ~ 158 bytes</p></td>
@@ -1275,8 +1272,8 @@ Label len: 1024 bytes</p></td>
 <td><p>Same as above</p></td>
 <td><p>Same as above</p></td>
 </tr>
-<tr class="row-odd"><td><p>rsa-oaep-sha512</p></td>
-<td><p>oaep</p></td>
+<tr class="row-odd"><td><p>RSA-OAEP-SHA512</p></td>
+<td><p>OAEP</p></td>
 <td><p>2048</p></td>
 <td><p>Enc/Dec</p></td>
 <td><p>1 ~ 126 bytes</p></td>
@@ -1300,8 +1297,8 @@ Label len: 1024 bytes</p></td>
 <td><p>Same as above</p></td>
 <td><p>Same as above</p></td>
 </tr>
-<tr class="row-even"><td><p>rsa-v1.5-sha256</p></td>
-<td><p>pkcs1.5</p></td>
+<tr class="row-even"><td><p>RSA-v1.5-SHA256</p></td>
+<td><p>PKCS#1.5</p></td>
 <td><p>2048/3072/4096</p></td>
 <td><p>Signature</p></td>
 <td><p>Digest: 32 bytes</p></td>
@@ -1309,31 +1306,31 @@ Label len: 1024 bytes</p></td>
 equals key length.</p></td>
 <td><p>NA</p></td>
 </tr>
-<tr class="row-odd"><td><p>rsa-v1.5-sha384</p></td>
-<td><p>pkcs1.5</p></td>
+<tr class="row-odd"><td><p>RSA-v1.5-SHA384</p></td>
+<td><p>PKCS#1.5</p></td>
 <td><p>2048/3072/4096</p></td>
 <td><p>Signature</p></td>
 <td><p>Digest: 48 bytes</p></td>
 <td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
-<tr class="row-even"><td><p>rsa-v1.5-sha512</p></td>
-<td><p>pkcs1.5</p></td>
+<tr class="row-even"><td><p>RSA-v1.5-SHA512</p></td>
+<td><p>PKCS#1.5</p></td>
 <td><p>2048/3072/4096</p></td>
 <td><p>Signature</p></td>
 <td><p>Digest: 64 bytes</p></td>
 <td><p>Same as above</p></td>
 <td><p>NA</p></td>
 </tr>
-<tr class="row-odd"><td><p>rsa-pss-sha256</p></td>
+<tr class="row-odd"><td><p>RSASSA-PSS-SHA256</p></td>
 <td><p>pss</p></td>
 <td><p>2048/3072/4096</p></td>
 <td><p>Signature</p></td>
 <td><p>Digest: 32 bytes</p></td>
 <td><p>Same as above</p></td>
-<td><p>saltlen &lt; keysize-hashsize-2bytes</p></td>
+<td><p>salt len &lt; keysize-hashsize-2bytes</p></td>
 </tr>
-<tr class="row-even"><td><p>rsa-pss-sha384</p></td>
+<tr class="row-even"><td><p>RSASSA-PSS-SHA384</p></td>
 <td><p>pss</p></td>
 <td><p>2048/3072/4096</p></td>
 <td><p>Signature</p></td>
@@ -1341,7 +1338,7 @@ equals key length.</p></td>
 <td><p>Same as above</p></td>
 <td><p>Same as above</p></td>
 </tr>
-<tr class="row-odd"><td><p>rsa-pss-sha512</p></td>
+<tr class="row-odd"><td><p>RSASSA-PSS-SHA512</p></td>
 <td><p>pss</p></td>
 <td><p>2048/3072/4096</p></td>
 <td><p>Signature</p></td>
@@ -1349,16 +1346,16 @@ equals key length.</p></td>
 <td><p>Same as above</p></td>
 <td><p>Same as above</p></td>
 </tr>
-<tr class="row-even"><td><p>ecdsa-p256</p></td>
+<tr class="row-even"><td><p>ECDSA-p256</p></td>
 <td><p>NA</p></td>
 <td><p>256</p></td>
 <td><p>Signature</p></td>
 <td><p>Digest &lt; 64 bytes</p></td>
 <td><p>64 bytes</p></td>
 <td><p>Hmac key len: 10 ~ 128 bytes
-share info Length: 0 ~ 1024 bytes</p></td>
+share info len: 0 ~ 1024 bytes</p></td>
 </tr>
-<tr class="row-odd"><td><p>ecdsa-p384</p></td>
+<tr class="row-odd"><td><p>ECDSA-p384</p></td>
 <td><p>NA</p></td>
 <td><p>384</p></td>
 <td><p>Signature</p></td>
@@ -1366,7 +1363,7 @@ share info Length: 0 ~ 1024 bytes</p></td>
 <td><p>96 bytes</p></td>
 <td><p>NA</p></td>
 </tr>
-<tr class="row-even"><td><p>ecdsa-p521</p></td>
+<tr class="row-even"><td><p>ECDSA-p521</p></td>
 <td><p>NA</p></td>
 <td><p>521</p></td>
 <td><p>Signature</p></td>
@@ -1374,7 +1371,7 @@ share info Length: 0 ~ 1024 bytes</p></td>
 <td><p>132 bytes</p></td>
 <td><p>NA</p></td>
 </tr>
-<tr class="row-odd"><td><p>ecies-p256</p></td>
+<tr class="row-odd"><td><p>ECIES-p256</p></td>
 <td><p>NA</p></td>
 <td><p>256</p></td>
 <td><p>Enc/Dec</p></td>
@@ -1387,7 +1384,7 @@ length is
 <td><p>NA</p></td>
 <td><p>NA</p></td>
 </tr>
-<tr class="row-even"><td><p>ecies-p384</p></td>
+<tr class="row-even"><td><p>ECIES-p384</p></td>
 <td><p>NA</p></td>
 <td><p>384</p></td>
 <td><p>Enc/Dec</p></td>
@@ -1395,7 +1392,7 @@ length is
 <td><p>NA</p></td>
 <td><p>NA</p></td>
 </tr>
-<tr class="row-odd"><td><p>ecies-p521</p></td>
+<tr class="row-odd"><td><p>ECIES-p521</p></td>
 <td><p>NA</p></td>
 <td><p>521</p></td>
 <td><p>Enc/Dec</p></td>
@@ -1403,7 +1400,7 @@ length is
 <td><p>NA</p></td>
 <td><p>NA</p></td>
 </tr>
-<tr class="row-even"><td><p>ed25519</p></td>
+<tr class="row-even"><td><p>Ed25519</p></td>
 <td><p>NA</p></td>
 <td><p>256</p></td>
 <td><p>Signature</p></td>
@@ -1412,7 +1409,7 @@ length is
 <td><p>64 bytes</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>sm2-pke</p></td>
+<tr class="row-odd"><td><p>SM2-PKE</p></td>
 <td><p>NA</p></td>
 <td><p>256</p></td>
 <td><p>Enc/Dec</p></td>
@@ -1422,7 +1419,7 @@ bytes;</p></td>
 <td><p>NA</p></td>
 <td><p>NA</p></td>
 </tr>
-<tr class="row-even"><td><p>sm2-dsa</p></td>
+<tr class="row-even"><td><p>SM2-DSA</p></td>
 <td><p>NA</p></td>
 <td><p>256</p></td>
 <td><p>Signature</p></td>
@@ -1430,14 +1427,14 @@ bytes;</p></td>
 length is 1024
 bytes;</p></td>
 <td><p>NA</p></td>
-<td><p>id Lenth: 0 ~ 8191, if 0, use
-the default ID.</p></td>
+<td><p>id len: 0 ~ 8191 bytes, if 0, use
+the default id.</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="kpp">
-<h4 id="kpp"><span class="section-number">3.3.5.6.1.4. </span>KPP<a class="headerlink" href="#kpp" title="Link to this heading">¶</a></h4>
+<h4 id="kpp"><span class="section-number">3.3.5.5.1.4. </span>KPP<a class="headerlink" href="#kpp" title="Link to this heading">¶</a></h4>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Algorithm</p></th>
@@ -1446,27 +1443,27 @@ the default ID.</p></td>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>ecdh-p256</p></td>
+<tr class="row-even"><td><p>ECDH-p256</p></td>
 <td><p>256</p></td>
-<td><p>The returned value is a key ID
+<td><p>The returned value is a key id
 and can only be used for key derivation.</p></td>
 </tr>
-<tr class="row-odd"><td><p>ecdh-p384</p></td>
+<tr class="row-odd"><td><p>ECDH-p384</p></td>
 <td><p>384</p></td>
 <td><p>Same as above</p></td>
 </tr>
-<tr class="row-even"><td><p>ecdh-p521</p></td>
+<tr class="row-even"><td><p>ECDH-p521</p></td>
 <td><p>521</p></td>
 <td><p>Same as above</p></td>
 </tr>
-<tr class="row-odd"><td><p>x25519</p></td>
+<tr class="row-odd"><td><p>X25519</p></td>
 <td><p>256</p></td>
 <td><p>Same as above</p></td>
 </tr>
-<tr class="row-even"><td><p>sm2-kep</p></td>
+<tr class="row-even"><td><p>SM2-KEP</p></td>
 <td><p>main private key: 256
 main public key: 512</p></td>
-<td><p>The returned value is a key ID
+<td><p>The returned value is a key id
 and can only be used for key derivation.
 id length: 1 ~ 8191</p></td>
 </tr>
@@ -1475,9 +1472,9 @@ id length: 1 ~ 8191</p></td>
 </section>
 </section>
 <section id="eb-special-configurations">
-<h3 id="eb-special-configurations"><span class="section-number">3.3.5.6.2. </span>EB Special Configurations<a class="headerlink" href="#eb-special-configurations" title="Link to this heading">¶</a></h3>
+<h3 id="eb-special-configurations"><span class="section-number">3.3.5.5.2. </span>EB Special Configurations<a class="headerlink" href="#eb-special-configurations" title="Link to this heading">¶</a></h3>
 <section id="cryptokeyelemmaxsize-configuration-descriptions">
-<h4 id="cryptokeyelemmaxsize-configuration-descriptions"><span class="section-number">3.3.5.6.2.1. </span>CryptoKeyElemMaxSize Configuration Descriptions<a class="headerlink" href="#cryptokeyelemmaxsize-configuration-descriptions" title="Link to this heading">¶</a></h4>
+<h4 id="cryptokeyelemmaxsize-configuration-descriptions"><span class="section-number">3.3.5.5.2.1. </span>CryptoKeyElemMaxSize Configuration Descriptions<a class="headerlink" href="#cryptokeyelemmaxsize-configuration-descriptions" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p>If the KeyElement’s KeyElementId is not equal to 1, then <strong>CryptoKeyElemMaxSize</strong> equals the number of bytes of the KeyElement.</p></li>
 <li><p>If the KeyElement’s KeyElementId is equal to 1, the following rules apply:</p>
@@ -1490,16 +1487,59 @@ id length: 1 ~ 8191</p></td>
 </ul>
 </section>
 <section id="cryptojobnum-configuration-descriptions">
-<h4 id="cryptojobnum-configuration-descriptions"><span class="section-number">3.3.5.6.2.2. </span>CryptoJobNum Configuration Descriptions<a class="headerlink" href="#cryptojobnum-configuration-descriptions" title="Link to this heading">¶</a></h4>
+<h4 id="cryptojobnum-configuration-descriptions"><span class="section-number">3.3.5.5.2.2. </span>CryptoJobNum Configuration Descriptions<a class="headerlink" href="#cryptojobnum-configuration-descriptions" title="Link to this heading">¶</a></h4>
 <ul class="simple">
-<li><p>Assuming the highest <strong>JobID</strong> in the upper layer is <strong>N</strong>, then <strong>CryptoJobNum</strong> must be <strong>greater than or equal to (N + 1)</strong>.</p></li>
+<li><p>Assuming the highest <strong>Job ID</strong> in the upper layer is <strong>N</strong>, then <strong>CryptoJobNum</strong> must be <strong>greater than or equal to (N + 1)</strong>.</p></li>
 </ul>
+</section>
+<section id="cryptoalternatejobkeymapping-configuration-descriptions">
+<h4 id="cryptoalternatejobkeymapping-configuration-descriptions"><span class="section-number">3.3.5.5.2.3. </span>CryptoAlternateJobKeyMapping Configuration Descriptions<a class="headerlink" href="#cryptoalternatejobkeymapping-configuration-descriptions" title="Link to this heading">¶</a></h4>
+<img alt="../../../_images/AlternateJobKeyMapping.png" class="align-center" src="../../../_images/AlternateJobKeyMapping.png"/>
+<p>If the configuration item in the red box in the EB interface shown above is checked, EB will enable the CRYPTO_ENABLE_ALTERNATE_MAPPING_FOR_JOB_KEY</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define CRYPTO_ENABLE_ALTERNATE_MAPPING_FOR_JOB_KEY    (STD_ON)</span>
+</pre></div>
+</div>
+<p>In this case, when calling Crypto_ProcessJob, the key id passed to the driver through the job structure needs to be adapted.</p>
+<p>1.Confirm that the current Crypto_JobType structure contains <cite>uint32 cryptoKeyId;</cite> .</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w">                             </span><span class="n">jobId</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Crypto_JobStateType</span><span class="w">                </span><span class="n">jobState</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Crypto_JobPrimitiveInputOutputType</span><span class="w"> </span><span class="n">jobPrimitiveInputOutput</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Crypto_JobPrimitiveInfoType</span><span class="o">*</span><span class="w"> </span><span class="n">jobPrimitiveInfo</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Crypto_JobInfoType</span><span class="o">*</span><span class="w">          </span><span class="n">jobInfo</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Crypto_JobRedirectionInfoType</span><span class="o">*</span><span class="w">     </span><span class="n">jobRedirectionInfoRef</span><span class="p">;</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w">                             </span><span class="n">cryptoKeyId</span><span class="p">;</span><span class="w"> </span><span class="cm">/*When CRYPTO_ENABLE_ALTERNATE_MAPPING_FOR_JOB_KEY equals STD_ON, this element must be defined in the structure.*/</span>
+<span class="p">}</span><span class="w"> </span><span class="n">Crypto_JobType</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>2.If you need to pass the key id to the driver via Crypto_ProcessJob, and the value of Job-&gt;jobPrimitiveInfo-&gt;primitiveInfo-&gt;service falls within the range of CRYPTO_HASH to CRYPTO_RANDOMGENERATE, the key id must be passed to the driver through cryptoKeyId.
+Sample code is as follows. Users can adapt it according to their actual situation.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">uint32</span><span class="w"> </span><span class="n">KeyId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="cm">/*Key id to be passed to the driver by the user.*/</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">objectId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">Crypto_JobType</span><span class="w"> </span><span class="n">Job</span><span class="p">;</span>
+<span class="cm">/*Set other parameters.*/</span>
+<span class="n">Job</span><span class="p">.</span><span class="n">cryptoKeyId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyId</span><span class="p">;</span><span class="cm">/*Pass the key id to the driver via cryptoKeyId.*/</span>
+<span class="n">Crypto_ProcessJob</span><span class="p">(</span><span class="n">objectId</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Job</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>3.If the above configuration is not enabled and the value of Job-&gt;jobPrimitiveInfo-&gt;primitiveInfo-&gt;service falls within the range of CRYPTO_HASH to CRYPTO_RANDOMGENERATE, refer to the following method to pass the key id to the driver. Sample code is provided below. Users can adapt it according to their actual situation.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">uint32</span><span class="w"> </span><span class="n">KeyId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="cm">/*Key id to be passed to the driver by the user.*/</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">objectId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">Crypto_JobType</span><span class="w"> </span><span class="n">Job</span><span class="p">;</span>
+<span class="cm">/*Set other parameters.*/</span>
+<span class="k">static</span><span class="w"> </span><span class="n">Crypto_JobPrimitiveInfoType</span><span class="w"> </span><span class="n">JobPrimitiveInfo</span>
+<span class="n">JobPrimitiveInfo</span><span class="p">.</span><span class="n">cryIfKeyId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyId</span><span class="p">;</span><span class="cm">/*Pass the key id to the driver via cryIfKeyId.*/</span>
+<span class="n">Job</span><span class="p">.</span><span class="n">jobPrimitiveInfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">JobPrimitiveInfo</span><span class="p">;</span>
+<span class="n">Crypto_ProcessJob</span><span class="p">(</span><span class="n">objectId</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Job</span><span class="p">);</span>
+</pre></div>
+</div>
 </section>
 </section>
 <section id="key-import-and-export-parameter-convention">
-<h3 id="key-import-and-export-parameter-convention"><span class="section-number">3.3.5.6.3. </span>Key Import and Export Parameter Convention<a class="headerlink" href="#key-import-and-export-parameter-convention" title="Link to this heading">¶</a></h3>
+<h3 id="key-import-and-export-parameter-convention"><span class="section-number">3.3.5.5.3. </span>Key Import and Export Parameter Convention<a class="headerlink" href="#key-import-and-export-parameter-convention" title="Link to this heading">¶</a></h3>
 <section id="keymaterial-layout-of-imported-parameter-for-key-management">
-<h4 id="keymaterial-layout-of-imported-parameter-for-key-management"><span class="section-number">3.3.5.6.3.1. </span>KeyMaterial Layout of Imported Parameter for Key Management<a class="headerlink" href="#keymaterial-layout-of-imported-parameter-for-key-management" title="Link to this heading">¶</a></h4>
+<span id="section-keymaterial"></span><h4 id="keymaterial-layout-of-imported-parameter-for-key-management"><span class="section-number">3.3.5.5.3.1. </span>KeyMaterial Layout of Imported Parameter for Key Management<a class="headerlink" href="#keymaterial-layout-of-imported-parameter-for-key-management" title="Link to this heading">¶</a></h4>
 <p>Format of imported or exported KeyMaterial:</p>
 <table>
 <thead>
@@ -1519,9 +1559,9 @@ alignment</p></th>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>KeyContainerPtr</p></td>
-<td><p>rsa</p></td>
-<td><p>rsa4096</p></td>
-<td><p>rsa_n</p></td>
+<td><p>RSA</p></td>
+<td><p>RSA4096</p></td>
+<td><p>n</p></td>
 <td><p>512</p></td>
 <td><p>512</p></td>
 <td><p>4-byte alignment,
@@ -1534,7 +1574,7 @@ necessary</p></td>
 <tr class="row-odd"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_e</p></td>
+<td><p>e</p></td>
 <td><p>32</p></td>
 <td><p>32</p></td>
 <td><p>Same as above</p></td>
@@ -1543,7 +1583,7 @@ necessary</p></td>
 <tr class="row-even"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_p</p></td>
+<td><p>p</p></td>
 <td><p>256</p></td>
 <td><p>256</p></td>
 <td><p>Same as above</p></td>
@@ -1552,7 +1592,7 @@ necessary</p></td>
 <tr class="row-odd"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_q</p></td>
+<td><p>q</p></td>
 <td><p>256</p></td>
 <td><p>256</p></td>
 <td><p>Same as above</p></td>
@@ -1561,7 +1601,7 @@ necessary</p></td>
 <tr class="row-even"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_dp</p></td>
+<td><p>dp</p></td>
 <td><p>256</p></td>
 <td><p>256</p></td>
 <td><p>Same as above</p></td>
@@ -1570,7 +1610,7 @@ necessary</p></td>
 <tr class="row-odd"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_dq</p></td>
+<td><p>dq</p></td>
 <td><p>256</p></td>
 <td><p>256</p></td>
 <td><p>Same as above</p></td>
@@ -1579,16 +1619,16 @@ necessary</p></td>
 <tr class="row-even"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_qinv</p></td>
+<td><p>qinv</p></td>
 <td><p>256</p></td>
 <td><p>256</p></td>
 <td><p>Same as above</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>rsa</p></td>
-<td><p>rsa3072</p></td>
-<td><p>rsa_n</p></td>
+<td><p>RSA</p></td>
+<td><p>RSA3072</p></td>
+<td><p>n</p></td>
 <td><p>384</p></td>
 <td><p>384</p></td>
 <td><p>Same as above</p></td>
@@ -1597,7 +1637,7 @@ necessary</p></td>
 <tr class="row-even"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_e</p></td>
+<td><p>e</p></td>
 <td><p>32</p></td>
 <td><p>32</p></td>
 <td><p>Same as above</p></td>
@@ -1606,7 +1646,7 @@ necessary</p></td>
 <tr class="row-odd"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_p</p></td>
+<td><p>p</p></td>
 <td><p>192</p></td>
 <td><p>192</p></td>
 <td><p>Same as above</p></td>
@@ -1615,7 +1655,7 @@ necessary</p></td>
 <tr class="row-even"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_q</p></td>
+<td><p>q</p></td>
 <td><p>192</p></td>
 <td><p>192</p></td>
 <td><p>Same as above</p></td>
@@ -1624,7 +1664,7 @@ necessary</p></td>
 <tr class="row-odd"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_dp</p></td>
+<td><p>dp</p></td>
 <td><p>192</p></td>
 <td><p>192</p></td>
 <td><p>Same as above</p></td>
@@ -1633,7 +1673,7 @@ necessary</p></td>
 <tr class="row-even"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_dq</p></td>
+<td><p>dq</p></td>
 <td><p>192</p></td>
 <td><p>192</p></td>
 <td><p>Same as above</p></td>
@@ -1642,16 +1682,16 @@ necessary</p></td>
 <tr class="row-odd"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_qinv</p></td>
+<td><p>qinv</p></td>
 <td><p>192</p></td>
 <td><p>192</p></td>
 <td><p>Same as above</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p>rsa</p></td>
-<td><p>rsa2048</p></td>
-<td><p>rsa_n</p></td>
+<td><p>RSA</p></td>
+<td><p>RSA2048</p></td>
+<td><p>n</p></td>
 <td><p>256</p></td>
 <td><p>256</p></td>
 <td><p>Same as above</p></td>
@@ -1660,7 +1700,7 @@ necessary</p></td>
 <tr class="row-odd"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_e</p></td>
+<td><p>e</p></td>
 <td><p>32</p></td>
 <td><p>32</p></td>
 <td><p>Same as above</p></td>
@@ -1669,7 +1709,7 @@ necessary</p></td>
 <tr class="row-even"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_p</p></td>
+<td><p>p</p></td>
 <td><p>128</p></td>
 <td><p>128</p></td>
 <td><p>Same as above</p></td>
@@ -1678,7 +1718,7 @@ necessary</p></td>
 <tr class="row-odd"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_q</p></td>
+<td><p>q</p></td>
 <td><p>128</p></td>
 <td><p>128</p></td>
 <td><p>Same as above</p></td>
@@ -1687,7 +1727,7 @@ necessary</p></td>
 <tr class="row-even"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_dp</p></td>
+<td><p>dp</p></td>
 <td><p>128</p></td>
 <td><p>128</p></td>
 <td><p>Same as above</p></td>
@@ -1696,7 +1736,7 @@ necessary</p></td>
 <tr class="row-odd"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_dq</p></td>
+<td><p>dq</p></td>
 <td><p>128</p></td>
 <td><p>128</p></td>
 <td><p>Same as above</p></td>
@@ -1705,14 +1745,14 @@ necessary</p></td>
 <tr class="row-even"><td></td>
 <td></td>
 <td></td>
-<td><p>rsa_qinv</p></td>
+<td><p>qinv</p></td>
 <td><p>128</p></td>
 <td><p>128</p></td>
 <td><p>Same as above</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>ecdsa</p></td>
+<td><p>ECDSA</p></td>
 <td><p>p256</p></td>
 <td><p>pub</p></td>
 <td><p>64</p></td>
@@ -1766,8 +1806,8 @@ necessary</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>ed25519</p></td>
-<td><p>ed25519</p></td>
+<td><p>Ed25519</p></td>
+<td><p>Ed25519</p></td>
 <td><p>pub</p></td>
 <td><p>32</p></td>
 <td><p>32</p></td>
@@ -1784,8 +1824,8 @@ necessary</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>x25519</p></td>
-<td><p>x25519</p></td>
+<td><p>X25519</p></td>
+<td><p>X25519</p></td>
 <td><p>pub</p></td>
 <td><p>32</p></td>
 <td><p>32</p></td>
@@ -1802,8 +1842,8 @@ necessary</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>sm2</p></td>
-<td><p>sm2</p></td>
+<td><p>SM2</p></td>
+<td><p>SM2</p></td>
 <td><p>pub</p></td>
 <td><p>65</p></td>
 <td><p>68</p></td>
@@ -1820,9 +1860,9 @@ necessary</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>aes</p></td>
+<td><p>AES</p></td>
 <td><p>128</p></td>
-<td><p>aes128</p></td>
+<td><p>AES128</p></td>
 <td><p>16</p></td>
 <td><p>16</p></td>
 <td><p>Same as above</p></td>
@@ -1831,7 +1871,7 @@ necessary</p></td>
 <tr class="row-even"><td></td>
 <td></td>
 <td><p>192</p></td>
-<td><p>aes192</p></td>
+<td><p>AES192</p></td>
 <td><p>24</p></td>
 <td><p>24</p></td>
 <td><p>Same as above</p></td>
@@ -1840,16 +1880,16 @@ necessary</p></td>
 <tr class="row-odd"><td></td>
 <td></td>
 <td><p>256</p></td>
-<td><p>aes256</p></td>
+<td><p>AES256</p></td>
 <td><p>32</p></td>
 <td><p>32</p></td>
 <td><p>Same as above</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p>sm4</p></td>
-<td><p>sm4</p></td>
-<td><p>sm4</p></td>
+<td><p>SM4</p></td>
+<td><p>SM4</p></td>
+<td><p>SM4</p></td>
 <td><p>16</p></td>
 <td><p>16</p></td>
 <td><p>Same as above</p></td>
@@ -1859,7 +1899,7 @@ necessary</p></td>
 </table>
 </section>
 <section id="auth-tag-layout-in-key-management-input-parameters">
-<h4 id="auth-tag-layout-in-key-management-input-parameters"><span class="section-number">3.3.5.6.3.2. </span>Auth Tag Layout in Key Management Input Parameters<a class="headerlink" href="#auth-tag-layout-in-key-management-input-parameters" title="Link to this heading">¶</a></h4>
+<h4 id="auth-tag-layout-in-key-management-input-parameters"><span class="section-number">3.3.5.5.3.2. </span>Auth Tag Layout in Key Management Input Parameters<a class="headerlink" href="#auth-tag-layout-in-key-management-input-parameters" title="Link to this heading">¶</a></h4>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Key container</p></th>
@@ -1878,8 +1918,8 @@ alignment</p></th>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>AuthDataPtr</p></td>
-<td><p>rsa</p></td>
-<td><p>rsa4096</p></td>
+<td><p>RSA</p></td>
+<td><p>RSA4096</p></td>
 <td><p>signature</p></td>
 <td><p>512</p></td>
 <td><p>512</p></td>
@@ -1891,8 +1931,8 @@ pad with zeros if
 necessary</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>rsa</p></td>
-<td><p>rsa3072</p></td>
+<td><p>RSA</p></td>
+<td><p>RSA3072</p></td>
 <td><p>signature</p></td>
 <td><p>384</p></td>
 <td><p>384</p></td>
@@ -1900,8 +1940,8 @@ necessary</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p>rsa</p></td>
-<td><p>rsa2048</p></td>
+<td><p>RSA</p></td>
+<td><p>RSA2048</p></td>
 <td><p>signature</p></td>
 <td><p>256</p></td>
 <td><p>256</p></td>
@@ -1909,7 +1949,7 @@ necessary</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>ecdsa</p></td>
+<td><p>ECDSA</p></td>
 <td><p>p256</p></td>
 <td><p>r</p></td>
 <td><p>64</p></td>
@@ -1963,8 +2003,8 @@ necessary</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>ed25519</p></td>
-<td><p>ed25519</p></td>
+<td><p>Ed25519</p></td>
+<td><p>Ed25519</p></td>
 <td><p>r</p></td>
 <td><p>32</p></td>
 <td><p>32</p></td>
@@ -1981,8 +2021,8 @@ necessary</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>sm2</p></td>
-<td><p>sm2</p></td>
+<td><p>SM2</p></td>
+<td><p>SM2</p></td>
 <td><p>signature</p></td>
 <td><p>64</p></td>
 <td><p>64</p></td>
@@ -1990,8 +2030,8 @@ necessary</p></td>
 <td><p>Same as above</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p>hmac</p></td>
-<td><p>sha256</p></td>
+<td><p>HMAC</p></td>
+<td><p>SHA256</p></td>
 <td></td>
 <td><p>32</p></td>
 <td><p>32</p></td>
@@ -2000,7 +2040,7 @@ necessary</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
-<td><p>sha384</p></td>
+<td><p>SHA384</p></td>
 <td></td>
 <td><p>48</p></td>
 <td><p>48</p></td>
@@ -2009,7 +2049,7 @@ necessary</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td></td>
-<td><p>sha512</p></td>
+<td><p>SHA512</p></td>
 <td></td>
 <td><p>64</p></td>
 <td><p>64</p></td>
@@ -2038,7 +2078,7 @@ necessary</p></td>
 </table>
 </section>
 <section id="gcm-cipher-tag-arrangement">
-<h4 id="gcm-cipher-tag-arrangement"><span class="section-number">3.3.5.6.3.3. </span>gcm Cipher tag arrangement<a class="headerlink" href="#gcm-cipher-tag-arrangement" title="Link to this heading">¶</a></h4>
+<h4 id="gcm-cipher-tag-arrangement"><span class="section-number">3.3.5.5.3.3. </span>gcm Cipher tag arrangement<a class="headerlink" href="#gcm-cipher-tag-arrangement" title="Link to this heading">¶</a></h4>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>CipherScheme-&gt;
@@ -2058,8 +2098,8 @@ alignment</p></th>
 </thead>
 <tbody>
 <tr class="row-even"><td></td>
-<td><p>aes/sm4</p></td>
-<td><p>aes/sm4</p></td>
+<td><p>AES/SM4</p></td>
+<td><p>AES/SM4</p></td>
 <td><p>tag</p></td>
 <td><p>16</p></td>
 <td><p>16</p></td>
@@ -2075,15 +2115,37 @@ necessary</p></td>
 </section>
 </section>
 <section id="keystore-function-convention">
-<h3 id="keystore-function-convention"><span class="section-number">3.3.5.6.4. </span>KeyStore Function Convention<a class="headerlink" href="#keystore-function-convention" title="Link to this heading">¶</a></h3>
+<h3 id="keystore-function-convention"><span class="section-number">3.3.5.5.4. </span>KeyStore Function Convention<a class="headerlink" href="#keystore-function-convention" title="Link to this heading">¶</a></h3>
 <p>Crypto_ImportKeyElementFromFls and Crypto_InstallKeyElement both use the global variable EleSecStoreInfoGlobal. Concurrent calls are not allowed. The caller must ensure serialized access.</p>
 </section>
+<section id="crypto-functions-usage-guide">
+<h3 id="crypto-functions-usage-guide"><span class="section-number">3.3.5.5.5. </span>Crypto Functions Usage Guide<a class="headerlink" href="#crypto-functions-usage-guide" title="Link to this heading">¶</a></h3>
+<section id="importing-rsa-keys-in-plaintext">
+<h4 id="importing-rsa-keys-in-plaintext"><span class="section-number">3.3.5.5.5.1. </span>Importing RSA Keys in Plaintext<a class="headerlink" href="#importing-rsa-keys-in-plaintext" title="Link to this heading">¶</a></h4>
+<p>Users can use the Crypto_KeyElementSet interface to import RSA keys in plaintext format.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm">* @brief Sets the given key element bytes to the key identified by cryptoKeyId.</span>
+<span class="cm">* @param[in] cryptoKeyId: Holds the identifier of the key whose key element shall be set.</span>
+<span class="cm">* @param[in] keyElementId: Holds the identifier of the key element which shall be set.</span>
+<span class="cm">* @param[in] keyPtr: Holds the pointer to the key data which shall be set as key element.</span>
+<span class="cm">* @param[in] keyLength: Contains the length of the key element in bytes.</span>
+<span class="cm">*/</span>
+<span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Crypto_KeyElementSet</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="n">cryptoKeyId</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">keyElementId</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">keyPtr</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">keyLength</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Users must pass the RSA key’s memory address via the keyPtr input parameter, and the RSA key’s memory size via the keyLength input parameter. Since MCUs don’t support .pem format, users must convert keys to components n, e, p, q, dp, dq, qinv (see section: <a class="reference internal" href="#section-keymaterial"><span class="std std-ref">KeyMaterial Layout of Imported Parameter for Key Management</span></a> ), then pass the data to the Crypto driver in specified formats.</p>
+<p>As an example of importing an RSA-2048 public key with exponent e=0x10001, the user must combine n and e according to the diagram below and pass them via keyPtr to the Crypto driver, where keyLength will be 288.</p>
+<img alt="../../../_images/rsa-2048-public.png" class="align-center" src="../../../_images/rsa-2048-public.png"/>
+<p>As an example of importing an RSA-2048 key pair with exponent e=0x10001, the user must combine n, e, p, q, dp, dq, and qinv according to the diagram below and pass them via keyPtr to the Crypto driver. In this case, keyLength is 928.</p>
+<img alt="../../../_images/rsa-2048-pair.png" class="align-center" src="../../../_images/rsa-2048-pair.png"/>
+</section>
+</section>
 <section id="hsm-log-function-convention">
-<h3 id="hsm-log-function-convention"><span class="section-number">3.3.5.6.5. </span>HSM Log Function Convention<a class="headerlink" href="#hsm-log-function-convention" title="Link to this heading">¶</a></h3>
+<h3 id="hsm-log-function-convention"><span class="section-number">3.3.5.5.6. </span>HSM Log Function Convention<a class="headerlink" href="#hsm-log-function-convention" title="Link to this heading">¶</a></h3>
 <section id="hardware-resources">
-<h4 id="hardware-resources"><span class="section-number">3.3.5.6.5.1. </span>Hardware Resources<a class="headerlink" href="#hardware-resources" title="Link to this heading">¶</a></h4>
-<p>By default, HSM log uses the following resources. Users must adapt these settings based on their deployment environment:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HSM_LOG_SRAM_BUF_BASE_FORMCU       (0x3FFF6000u)   /* mcu sram address to store mcu log*/</span>
+<h4 id="hardware-resources"><span class="section-number">3.3.5.5.6.1. </span>Hardware Resources<a class="headerlink" href="#hardware-resources" title="Link to this heading">¶</a></h4>
+<p>By default, HSM log uses the following resources. Users must adapt these settings based on their deployment environment. Code Path: <code class="docutils literal notranslate"><span class="pre">Service/HsmLog/inc/HsmLog.h</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HSM_LOG_SRAM_BUF_BASE_FORMCU       (0x3FFF6000u)   /* mcu sram address to store hsm log*/</span>
 <span class="c1">#define HSM_LOG_SRAM_MCUBUF_SIZE           (0x1000u)       /* mcu sram size*/</span>
 <span class="c1">#define HSM_LOG_FLASH_START                (0xE60000u)     /* flash address of log partition*/</span>
 <span class="c1">#define HSM_LOG_FLASH_PART_SIZE            (0x40000u)      /* flash size of log partition*/</span>
@@ -2091,24 +2153,24 @@ necessary</p></td>
 </div>
 </section>
 <section id="erase-log-partition">
-<span id="section-hlerase-en"></span><h4 id="erase-log-partition"><span class="section-number">3.3.5.6.5.2. </span>Erase Log Partition<a class="headerlink" href="#erase-log-partition" title="Link to this heading">¶</a></h4>
+<span id="section-hlerase-en"></span><h4 id="erase-log-partition"><span class="section-number">3.3.5.5.6.2. </span>Erase Log Partition<a class="headerlink" href="#erase-log-partition" title="Link to this heading">¶</a></h4>
 <p>After erasing the log partition, call the Log_HsmLogPartFormat interface to retrieve partition header data, then write it to flash using the flash interface. After writing the partition header, if a reboot is not performed, Log_HsmFlashLogSizeGet must be called to refresh the internal state before logs can be stored normally.</p>
 </section>
 <section id="write-the-log-from-sram-to-flash">
-<h4 id="write-the-log-from-sram-to-flash"><span class="section-number">3.3.5.6.5.3. </span>Write the log from SRAM to flash.<a class="headerlink" href="#write-the-log-from-sram-to-flash" title="Link to this heading">¶</a></h4>
+<h4 id="write-the-log-from-sram-to-flash"><span class="section-number">3.3.5.5.6.3. </span>Write the log from SRAM to flash.<a class="headerlink" href="#write-the-log-from-sram-to-flash" title="Link to this heading">¶</a></h4>
 <p>To write logs from SRAM to flash, first call Log_HsmLogRead to retrieve the logs from SRAM, then call Log_HsmLogWriteFlash to write the retrieved data to flash.</p>
 </section>
 <section id="abnormal-log">
-<h4 id="abnormal-log"><span class="section-number">3.3.5.6.5.4. </span>Abnormal Log<a class="headerlink" href="#abnormal-log" title="Link to this heading">¶</a></h4>
+<h4 id="abnormal-log"><span class="section-number">3.3.5.5.6.4. </span>Abnormal Log<a class="headerlink" href="#abnormal-log" title="Link to this heading">¶</a></h4>
 <p>In secure boot scenarios, when the following log appears on the MCU serial port, it indicates an anomaly in the HSM logs in the MCU SRAM. At this time, the MCU will report an error, discard all logs in the current MCU SRAM, and the logs in flash may be incomplete. In non-secure boot scenarios, ignore the following log.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="m">0540</span>.714905<span class="w"> </span><span class="m">0</span><span class="o">]</span>HSM<span class="w"> </span>logs<span class="w"> </span>out<span class="w"> </span>of<span class="w"> </span>order,<span class="w"> </span>discard
 </pre></div>
 </div>
 </section>
 <section id="api-usage-notes">
-<h4 id="api-usage-notes"><span class="section-number">3.3.5.6.5.5. </span>API Usage Notes<a class="headerlink" href="#api-usage-notes" title="Link to this heading">¶</a></h4>
+<h4 id="api-usage-notes"><span class="section-number">3.3.5.5.6.5. </span>API Usage Notes<a class="headerlink" href="#api-usage-notes" title="Link to this heading">¶</a></h4>
 <ul>
-<li><p>The HSM log API involves time-consuming flash read/write operations. It is recommended to call these APIs in low-priority tasks. HSM log function must be placed in the same task as other flash operations. For flash usage restrictions, see the <a class="reference internal" href="../fls/mcu_mcallcdd_fls_1_overview_en.html#section-fls-constraints-en"><span class="std std-ref">Assumptions and Limitations</span></a> and <a class="reference internal" href="../fls/mcu_mcallcdd_fls_4_integration_en.html#section-fls-multicore-en"><span class="std std-ref">Multicore Support</span></a> sections in the Flash documentation.</p></li>
+<li><p>The HSM log API involves time-consuming flash read/write operations. It is recommended to call these APIs in low-priority Tasks. HSM log function must be placed in the same Task as other flash operations. For flash usage restrictions, see the <a class="reference internal" href="../fls/mcu_mcallcdd_fls_1_overview_en.html#section-fls-constraints-en"><span class="std std-ref">Assumptions and Limitations</span></a> and <a class="reference internal" href="../fls/mcu_mcallcdd_fls_4_integration_en.html#section-fls-multicore-en"><span class="std std-ref">Multicore Support</span></a> sections in the Flash documentation.</p></li>
 <li><p>The HSM log API does not support concurrent operations and is not designed for multi-core deployment.</p></li>
 <li><p>When using the HSM log function Log_HsmLogWriteFlash, it must be ensured that the value of the last parameter is 0. For example, in the code snippet below, the last parameter of Log_HsmLogWriteFlash is &amp;WrSize, and WrSize must be initialized to 0.</p>
 <blockquote>
@@ -2150,18 +2212,32 @@ necessary</p></td>
 </section>
 </section>
 <section id="provision-feature-limitations-and-remarks">
-<h3 id="provision-feature-limitations-and-remarks"><span class="section-number">3.3.5.6.6. </span>Provision Feature: Limitations and Remarks<a class="headerlink" href="#provision-feature-limitations-and-remarks" title="Link to this heading">¶</a></h3>
+<h3 id="provision-feature-limitations-and-remarks"><span class="section-number">3.3.5.5.7. </span>Provision Feature: Limitations and Remarks<a class="headerlink" href="#provision-feature-limitations-and-remarks" title="Link to this heading">¶</a></h3>
 <section id="efuse-operations">
-<h4 id="efuse-operations"><span class="section-number">3.3.5.6.6.1. </span>Efuse operations<a class="headerlink" href="#efuse-operations" title="Link to this heading">¶</a></h4>
+<h4 id="efuse-operations"><span class="section-number">3.3.5.5.7.1. </span>Efuse operations<a class="headerlink" href="#efuse-operations" title="Link to this heading">¶</a></h4>
 <p>In normal mode, all eFuse operations are irreversible. Before performing any operation, ensure that the value to be written is correct. During software debugging, you can use the Provision_SetMode API to set the current mode to debug mode.</p>
+<p>If the hardware design requires powering on before writing eFuse and powering off after writing eFuse, then power sequencing operations must be performed before and after calling the following interfaces. Please refer to the <a class="reference internal" href="../../../sample_doc/platform_samples/sample_doc_platform_samples_mcu_provision_sample_en.html#section-efusepwr"><span class="std std-ref">eFuse Power Control</span></a> section in the MCU Provision Sample for related information.</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Crypto_EfuseOperate</span><span class="p">(</span><span class="n">Crypto_EfuseOperateType</span><span class="w"> </span><span class="o">*</span><span class="n">efuseOperateParam</span><span class="p">);</span>
+<span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Crypto_LifecycleOperate</span><span class="p">(</span><span class="n">Crypto_LifecycleOperateType</span><span class="w"> </span><span class="o">*</span><span class="n">LifecycleOperateParam</span><span class="p">);</span>
+<span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Crypto_ProvisionFinish</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Crypto_ProvisionEfuse</span><span class="p">(</span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">EfuseMap</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Size</span><span class="p">);</span>
+<span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Provision_ImageEfuse</span><span class="p">(</span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
+</pre></div>
+</div>
+</div></blockquote>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>Due to hardware characteristics, a delay is generally required after the CPU executes the power sequencing commands to ensure the power state transition is fully completed. Therefore, it is recommended to use methods such as ADC or PVT monitoring to confirm that the power supply is fully stabilized before programming the eFuse. Otherwise, eFuse programming may result in irrecoverable errors due to power issues.</p>
+</div>
 </section>
 <section id="id1">
-<h4 id="id1"><span class="section-number">3.3.5.6.6.2. </span>API Usage Notes<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
+<h4 id="id1"><span class="section-number">3.3.5.5.7.2. </span>API Usage Notes<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
 <ul class="simple">
-<li><p>The provision API involves time-consuming flash read/write operations. It is recommended to call these APIs in low-priority tasks. HSM log function must be placed in the same task as other flash operations. For flash usage restrictions, see the <a class="reference internal" href="../fls/mcu_mcallcdd_fls_1_overview_en.html#section-fls-constraints-en"><span class="std std-ref">Assumptions and Limitations</span></a> and <a class="reference internal" href="../fls/mcu_mcallcdd_fls_4_integration_en.html#section-fls-multicore-en"><span class="std std-ref">Multicore Support</span></a> sections in the Flash documentation.</p></li>
+<li><p>The provision API involves time-consuming flash read/write operations. It is recommended to call these APIs in low-priority Tasks. HSM log function must be placed in the same Task as other flash operations. For flash usage restrictions, see the <a class="reference internal" href="../fls/mcu_mcallcdd_fls_1_overview_en.html#section-fls-constraints-en"><span class="std std-ref">Assumptions and Limitations</span></a> and <a class="reference internal" href="../fls/mcu_mcallcdd_fls_4_integration_en.html#section-fls-multicore-en"><span class="std std-ref">Multicore Support</span></a> sections in the flash documentation.</p></li>
 <li><p>The provision feature depends on the partition table obtained by the MCU OTA during the initialization phase and is independent of Acore’s OTA. After each power-on, before performing provisioning, you must first call Provision_GetPartitionTable to retrieve the partition table. Only after this interface returns E_OK can subsequent operations proceed normally.</p></li>
 <li><p>The APIs of the provision feature do not support concurrent usage or multi-core operation. They must reside on the same core as the Crypto driver, and therefore can only be used on Core 0.</p></li>
-<li><p>The provision feature requires that the A/B/R three partitions have been successfully flashed with images on the board; otherwise, the provision functionality may behave abnormally.</p></li>
+<li><p>If the board has three partitions (A, B, and R), the provision function requires that images for all three partitions (A, B, and R) have been successfully programmed. Otherwise, the provision function may behave abnormally. If the board only has two partitions (A and B), the provision function requires that images for both partitions (A and B) have been successfully programmed. Otherwise, the provision function may behave abnormally.</p></li>
 </ul>
 </section>
 </section>
@@ -2215,7 +2291,7 @@ necessary</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -34,7 +34,7 @@ int32_t ipc_shm_poll_channels(const int32_t instance);
 #if defined(IPC_LINUX_KERNEL) || defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(__QNX__)
 void ipc_shm_mutex_init(void);
 #endif
-#if defined(IPC_LINUX_KERNEL)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 int32_t ipc_shm_resume_element(int32_t instance);
 #endif
 

@@ -47,7 +47,7 @@
   
   
     <title>1.3. Compilation of Tuning Parameters</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.4. Tool Function Introduction" href="pc_tools_tuning_tool_function_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -235,7 +235,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -266,7 +266,7 @@
     <li class="md-nav__item">
     
     
-      <a href="pc_tools_tuning_tool_start_up_en.html" class="md-nav__link">1.1. Starting the tuning tool</a>
+      <a href="pc_tools_tuning_tool_start_up_en.html" class="md-nav__link">1.1. Starting the Tuning tool</a>
       
     
     </li>
@@ -293,7 +293,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#parameter-saving" class="md-nav__link">1.3.1. Parameter Saving</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-compilation" class="md-nav__link">1.3.2. Parameter Compilation</a>
+        <li class="md-nav__item"><a href="#compilation-process" class="md-nav__link">1.3.2. Compilation Process</a>
         </li>
         <li class="md-nav__item"><a href="#parameter-deployment" class="md-nav__link">1.3.3. Parameter Deployment</a>
         </li></ul>
@@ -312,7 +312,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#parameter-compilation" class="md-nav__link">1.3.2. Parameter Compilation</a>
+      <a href="#compilation-process" class="md-nav__link">1.3.2. Compilation Process</a>
       
     
     </li>
@@ -360,14 +360,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -389,7 +396,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#parameter-saving" class="md-nav__link">1.3.1. Parameter Saving</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-compilation" class="md-nav__link">1.3.2. Parameter Compilation</a>
+        <li class="md-nav__item"><a href="#compilation-process" class="md-nav__link">1.3.2. Compilation Process</a>
         </li>
         <li class="md-nav__item"><a href="#parameter-deployment" class="md-nav__link">1.3.3. Parameter Deployment</a>
         </li></ul>
@@ -411,24 +418,23 @@ The compilation method is divided into two processes: parameter saving and param
 <section id="parameter-saving">
 <h2 id="parameter-saving"><span class="section-number">1.3.1. </span>Parameter Saving<a class="headerlink" href="#parameter-saving" title="Link to this heading">¶</a></h2>
 <p>Open the control-tool utility and click on save static/dynamic calibration parameters to save the json file. The saving illustration is shown in the figure below.</p>
-<p><img alt="image9" src="../../_images/image910.png"/></p>
-<p>The saved json parameters are named by default as <cite>static-calibrations.json</cite> and <cite>dynamic-calibrations.json</cite>.
-Since these names are difficult to identifiable, renaming is required.
-For example, you can name them based on the module name + pattern count + imaging mode + module manufacturer + dynamic/static.json.
-Customers can also name them according to their preferences. However, it’s important to note that the naming should follow the format *_dynamic.json and *_static.json.</p>
+<p><img alt="image9" src="../../_images/image99.png"/></p>
+<p>The saved json parameters are named static-calibrations.json and dynamic-calibrations.json by default. Since the default names are not easily recognizable, it is recommended to rename them in the format of module name + number of patterns + output mode + module manufacturer + dynamic/static.json.
+Customers can also name them according to their own preferences, but they must end with _dynamic.json or _static.json.</p>
 </section>
-<section id="parameter-compilation">
-<h2 id="parameter-compilation"><span class="section-number">1.3.2. </span>Parameter Compilation<a class="headerlink" href="#parameter-compilation" title="Link to this heading">¶</a></h2>
+<section id="compilation-process">
+<h2 id="compilation-process"><span class="section-number">1.3.2. </span>Compilation Process<a class="headerlink" href="#compilation-process" title="Link to this heading">¶</a></h2>
 <p>Each version of the SDK provides a complete compilation tool. Execute ‘make’ in the directory hbre/camsys/libcam/src/tools/host_calibration/json2c to compile the j2cf tool, and then copy it to the directory hbre/camsys/libcam/src/tools/host_calibration/generate_lib.
 After configuring the environment variables, run the compilation command: bd sys “cd hbre/camsys/libcam/src/tools/host_calibration/generate_lib; make all”, which will generate the dynamic link library *.so, intermediate files *.c, and backup files *.tar.gz.
 The compiled files are illustrated in the figure below.</p>
-<p><img alt="image10" src="../../_images/image108.png"/></p>
+<p><img alt="image10" src="../../_images/image103.png"/></p>
 <p>Illustration of Compiled Files</p>
 </section>
 <section id="parameter-deployment">
 <h2 id="parameter-deployment"><span class="section-number">1.3.3. </span>Parameter Deployment<a class="headerlink" href="#parameter-deployment" title="Link to this heading">¶</a></h2>
-<p>After compilation, place the dynamic link library *.so into the development board. When calib_lname is not set or is empty, the system defaults to the tuning parameter library. If the user needs to use a custom tuning parameter library, modify the calib_lname field as shown in the figure.</p>
-<p><img alt="image11" src="../../_images/image1113.png"/></p>
+<p>After compilation, place the dynamic link library *.so into the development board. When calib_lname is not set or is empty, the system defaults to the tuning parameter library.
+If users need to use a custom tuning parameter library, modify the calib_lname field in hb_j6dev.json, as shown in the figure.</p>
+<p><img alt="image11" src="../../_images/image1110.png"/></p>
 <p>Illustration of Modifications for Parameter Deployment</p>
 </section>
 </section>
@@ -480,7 +486,7 @@ The compiled files are illustrated in the figure below.</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

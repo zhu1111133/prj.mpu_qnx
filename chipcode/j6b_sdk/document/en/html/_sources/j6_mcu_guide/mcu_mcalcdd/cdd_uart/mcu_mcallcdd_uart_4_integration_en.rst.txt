@@ -26,13 +26,13 @@ GeneralConfiguration
     :align: center
 
 * UART Timeout Duration (0 -> 4294967295): Represents the range for UART timeout.
-* UART System Clk (0 -> 4294967295): Specifies the clock frequency passed to the UART for baud rate calculation.
+* UART System Clk (0 -> 4294967295): Specifies the clock frequency passed to the UART for baud rate calculation(The Uart module's reference clock frequency is: :ref:`Reference Clock Frequency <Clock Config>`).
 * UART DMA Enable: Enables or disables DMA functionality, affecting whether DMA-related functions are compiled.
 * UART Enable User Mode Support: Enables user mode (reserved macro).
 * UART Multicore Support: Enables multicore support.
 * UART Development Error Detection: Enables error detection support.
 * Disable UART Runtime Error Detection: Disables runtime error detection.
-* Provide UART Versionlnfo Api: Specifies whether to provide the UART version API.
+* Provide UART VersionInfo Api: Specifies whether to provide the UART version Api.
 * UART Callback Capability: Enables or disables callback functionality.
 * UART Callback: Sets the name of the callback function.
 
@@ -63,7 +63,7 @@ UartChannel Page
 * UART Channel ID: Identifier for the UART channel.
 * UART Hardware channel: Represents the physical channel corresponding to a specific UART.
 * UART Stop Bit Number: Configures the stop bits.
-* UART World Length: Configures the data bit.
+* UART Word Length: Configures the data bit.
 * DesireBaudrate: Configures the baud rate.
 * UART Parity Type:  Configures parity.
 * UART Asynchronous Method: Selects between interrupt mode and DMA mode.
@@ -155,14 +155,15 @@ The use of the UART module in multicore environments comes with the following re
 * The initialization function must be called only once, initializing all UART channels.
 * A single UART channel can only be used on one core and cannot span across multiple cores.
 * Different UART channels can be used independently on different cores.
-* When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to the section `UART Interrupt Core Binding` for details.
+* When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to: :ref:`UART Interrupt Core Binding <UART Interrupt Core Binding>`。
 * UART supports multi-core configuration under the AUTOSAR specification through the EcuC and Os modules of the EB tool.
+
+.. _UART Interrupt Core Binding:
 
 UART Interrupt Core Binding
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The UART asynchronous mode is divided into interrupt mode and DMA mode.  
-The core binding methods for each are as follows: UART Asynchronous Interrupt Mode Core Binding and UART Asynchronous DMA Mode Core Binding.
+The UART asynchronous mode is divided into two modes: interrupt mode and DMA mode. The description of the core connection is as follows:
 
 UART Asynchronous Interrupt Mode Core Binding
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -186,13 +187,13 @@ Then, integrate the corresponding UART interrupt processing function into the UA
     }
 
 .. attention::
-    UART0 is by default used by the Shell and Log functions of the Service in the Horizon reference project, and has been bound to a core.
+    In the reference project, UART0 is by default used by the Shell and Log functions of the Service, and core binding has been added.
 
 UART Asynchronous DMA Mode Core Binding
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In DMA mode, all UART channels are fixed to use `pdmach0`. Thus, `pdmach0_isr` only needs to be bound to any core.
+In DMA mode, all UART channels are fixed to use `pdmach0`. Thus, `PDMA0_Ch0Isr` only needs to be bound to any core.
 
-Additionally, integrate the DMA interrupt processing function into the `pdmach0` interrupt handler:
+Additionally, integrate the DMA interrupt processing function into the `PDMA0_Ch0Isr` interrupt handler:
 
 
 .. code:: c
@@ -211,7 +212,7 @@ Asynchronous Data Receive Notes
 .. image:: media_en/Uart_AsyncDataReceive.png
     :align: center
 
-Refer to Horizon sample code: mcu/samples/Uart_Async_Receive.
+For sample code reference, please refer to ``mcu/samples/Uart_Async_Receive``.
 
 1. Uart_AsyncDataReceive() enables the UART receive interrupt and waits for data input.
 
@@ -225,14 +226,14 @@ Refer to Horizon sample code: mcu/samples/Uart_Async_Receive.
 
     Since the execution occurs in an interrupt context, the system also expects the internal design of the callback function to consume as little time as possible.
 
-5. The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length, i.e., BufferSize > max(n, m). Otherwise, data truncation may occur.
+5. The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length. Otherwise, data truncation may occur.
 
 Asynchronous Data Transmit Notes
 ---------------------------------------------------------------------
 
 1. Uart_AsyncDataTrans() enables the UART transmission empty interrupt and waits for data output.
 
-2. None data wrote to the Tx signal line triggers an idle interrupt, then data will be wrote in the interrupt handling function.
+2. An idle interrupt is generated when the Tx line has no data to transmit. Subsequent data is written within the interrupt service routine.
 
 .. attention::
 

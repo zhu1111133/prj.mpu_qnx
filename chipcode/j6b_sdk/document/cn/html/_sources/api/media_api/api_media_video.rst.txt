@@ -31,7 +31,7 @@ int32_t hb_vio_init(const char \*cfg_file);
 【功能描述】
 
 初始化VIO模块，包括cim & isp & pym &
-gdc & ynr，初始化配置文件配置的所有pipeline，多路场景时配置文件对应包含多路配置，vio
+gdc，初始化配置文件配置的所有pipeline，多路场景时配置文件对应包含多路配置，vio
 init必须最先调用，再调用hb_cam_init。该API非线程安全，用户多线程调用需要加锁保护。
 
 配置文件不向下兼容。
@@ -247,7 +247,7 @@ HB_VIO_PYM_DATA_V2：J6X不支持；
 
 HB_VIO_PYM_COMMON_DATA：J6X不支持；
 
-HB_VIO_PYM_FEEDBACK_SRC_DATA：获取pym回灌地址，用来写入需要回灌的数据(nv12)，给hb_vio_run_pym使用；
+HB_VIO_PYM_FEEDBACK_SRC_DATA：获取pym回灌地址，用来写入需要回灌的数据（nv12），给hb_vio_run_pym使用；
 
 HB_VIO_GDC_DATA：获取gdc处理结果；
 
@@ -319,7 +319,7 @@ HB_VIO_SIF_FEEDBACK_SRC_DATA：获取isp raw回灌地址，用来写入需要回
 			TestContext[id].work_info.running = 1;
 			TestContext[id].work_info.work_count = 0;
 			TestContext[id].error[TestContext[id].work_info.data_type] = 0;
-			ret = pthread_create(&TestContext[id].work_info.thid, NULL, pym_gdc_data_worker_thread,
+			(void)pthread_create(&TestContext[id].work_info.thid, NULL, pym_gdc_data_worker_thread,
 						 (void *)(&TestContext[id]));
 			vio_gtest_dbg("pipe(%d)Test pym work thread %lu---running.\n", id, TestContext[id].work_info.thid);
 		}
@@ -599,7 +599,7 @@ HB_VIO_SIF_FEEDBACK_SRC_DATA：获取isp raw回灌地址，用来写入需要回
 +----------------------------------------------+------------------------------------------------------------------------------+
 | 9（AXI\_OUTPUT\_MODE\_YUV420）               | 输出YUV420数据                                                               |
 +----------------------------------------------+------------------------------------------------------------------------------+
-| 10（AXI\_OUTPUT\_MODE\_IR8）                 | 输出IR8数据 (注：VPS暂不支持该类型获取)                                      |
+| 10（AXI\_OUTPUT\_MODE\_IR8）                 | 输出IR8数据 （注：VPS暂不支持该类型获取）                                    |
 +----------------------------------------------+------------------------------------------------------------------------------+
 | 11（AXI\_OUTPUT\_MODE\_YUV420\_RAW12）       | 同时输出YUV420+RAW12数据（RAW数据放在buf结构最后一个plane，见buf结构信息）   |
 +----------------------------------------------+------------------------------------------------------------------------------+
@@ -634,11 +634,11 @@ data_type, void \*data, int32_t times);
 
 - [IN] int32_t times：表示获取满足time要求的帧数据，获取的帧始终满足time_need >= time_curr - diff。
 
-   =0 立即清空queue，等待下一帧;
+   =0： 立即清空queue，等待下一帧;
 
-   >0 查找queue中时间“大于等于”当前时间-time要求，“最早”的一帧;
+   >0：查找queue中时间“大于等于”当前时间-time要求，“最早”的一帧;
    
-   <0 立即清空queue，等待下一个时间“大于等于”当前时间+time的一帧。
+   <0：立即清空queue，等待下一个时间“大于等于”当前时间+time的一帧。
 
 【返回值】
 
@@ -881,12 +881,12 @@ pym和isp同时获取：
 			TestContext[id].work_info.running = 1;
 			TestContext[id].work_info.work_count = 0;
 			TestContext[id].error[TestContext[id].work_info.data_type] = 0;
-			ret = pthread_create(&TestContext[id].work_info.thid, NULL, pym_data_cond_worker_thread,
+			(void)pthread_create(&TestContext[id].work_info.thid, NULL, pym_data_cond_worker_thread,
 						 (void *)(&TestContext[id]));
 			vio_gtest_info("pipe(%d)Test pym work thread %lu---running.\n", id, TestContext[id].work_info.thid);
 
 			if (TestContext[id].isp_show > 0 && id == 0) {
-				ret = pthread_create(&TestContext[id].work_info.thid_second, NULL,
+				(void)pthread_create(&TestContext[id].work_info.thid_second, NULL,
 							 isp_data_condition_worker_thread, (void *)(&TestContext[id]));
 				vio_gtest_info("pipe(%d)Test isp work thread %lu---running.\n", id,
 						   TestContext[id].work_info.thid_second);
@@ -1458,7 +1458,7 @@ int32_t hb_vio_free_ispbuf(uint32_t pipeline_id, hb_vio_buffer_t
 			return -1;
 		}
 
-		//time out now is invaild param
+		//time out now is invalid param
 		ret = hb_vio_run_raw(info->pipe_id, &fb_buf, 1000);
 		if (ret < 0) {
 			vio_gtest_err("Get pipe(%u) raw feedback failed. !\n", info->pipe_id);
@@ -1556,7 +1556,7 @@ data_type, void \*img_info);
 
 - [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是已经初始化并使能的通路。
 
-- [IN] VIO_DATA_TYPE_E data_type：表示需要释放的信息类型(类型说明参考 :ref:`hb_vio_get_data<hb_vio_get_data>` )。
+- [IN] VIO_DATA_TYPE_E data_type：表示需要释放的信息类型（类型说明参考 :ref:`hb_vio_get_data<hb_vio_get_data>` ）。
 
 - [IN] hb_vio_buffer_t \*img_info：需要释放的pym结果，和hb_vio_get_data获取的结果对应，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
 
@@ -1854,6 +1854,7 @@ wnd_num, void \**cfg_buf, uint64_t \*cfg_size);
 		if (gdc_parse_json(json, &gdc_param, &windows, &wnd_num)) {
 			vio_gtest_err("ERROR: Can't process json\n");
 			gdc_parse_json_clean(&windows, wnd_num);
+			free(json);
 			return -1;
 		}
 
@@ -1928,7 +1929,7 @@ uint32_t \*cfg_buf, uint64_t cfg_size);
 - [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
 
 
-- [IN] uint32_t gdc_id：gdc硬件标识号，取值0或1(J6B只支持0)。
+- [IN] uint32_t gdc_id：gdc硬件标识号，取值0或1（J6B只支持0）。
 
 
 - [IN] uint32_t \*cfg_buf：gdc cfg bin的buf。
@@ -2050,7 +2051,7 @@ int32_t rotate);
 - [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
 
 
-- [IN] uint32_t gdc_id：gdc硬件标识号，取值0或1(J6B只支持0)。
+- [IN] uint32_t gdc_id：gdc硬件标识号，取值0或1（J6B只支持0）。
 
 
 - [IN] hb_vio_buffer_t \*src_img_info：需要处理gdc的buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
@@ -2100,7 +2101,7 @@ int32_t rotate);
 - [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
 
 
-- [IN] uint32_t gdc_id：gdc硬件标识号，取值0或1(J6B只支持0)。
+- [IN] uint32_t gdc_id：gdc硬件标识号，取值0或1（J6B只支持0）。
 
 
 - [IN] const gdc_config_t \*gdc_cfg：用户自定义的gdc配置，layout json文件的输入输出不需要16bit对齐，但是这里需要保证输入和输出的宽的16bit对齐，数据结构参考 :ref:`gdc_config_t <gdc_config_t>` 。
@@ -2502,6 +2503,9 @@ int32_t rotate);
 - [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
 
 
+- [IN] uint32_t gdc_id：对应gdc模块id，取值0（J6B只支持0）。
+
+
 - [IN] const gdc_config_t \*gdc_cfg：用户自定义的gdc配置，layout json文件的输入输出不需要16bit对齐，但是这里需要保证输入和输出的宽的16bit对齐，数据结构参考 :ref:`gdc_config_t <gdc_config_t>` 。
 
 - [IN] hb_vio_buffer_t \*src_img_info：需要处理gdc的buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
@@ -2517,6 +2521,9 @@ int32_t rotate);
 - 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
 
 【功能描述】
+
+
+使能gdc进行处理（gdc offline模式使用，并传入cfg bin 参数，J6B只支持gdc id 0），用户需要通过 hb_mem 相关接口或hb_vio_get_data对应
 
 HB_VIO_GDC_FEEDBACK_SRC_DATA获取需要处理数据写入地址src_img_info，通过
 hb_mem相关接口获取处理结果地址dst_img_info，gdc处理完成的结果会存入dst_img_info中。
@@ -2755,7 +2762,7 @@ int32_t hb_cam_init(uint32_t cfg_index, const char \*cfg_file);
 
 【功能描述】
 
-初始化cam模块中的sensor & mipi rx(mipi tx)。该API非线程安全，用户多线程调用需要加锁保护。
+初始化cam模块中的sensor & mipi rx（mipi tx）。该API非线程安全，用户多线程调用需要加锁保护。
 
 
 
@@ -3243,7 +3250,7 @@ int32_t hb_cam_set_mclk(uint32_t entry_num, uint32_t mclk);
 
 - [IN] uint32_t entry_num：表示对应的mipi_host。
 
-- [IN] uint32_t mclk：mclk值，单位HZ。
+- [IN] uint32_t mclk：mclk值，单位Hz。
 
 【返回值】
 
@@ -3479,7 +3486,7 @@ hb_cam_i2c_write_byte
 
 【函数声明】
 
-int32_t hb_cam_i2c_write_byte(uint32_t port, uint32_t reg_addr，uint16_t
+int32_t hb_cam_i2c_write_byte(uint32_t port, uint32_t reg_addr, uint16_t
 value);
 
 【参数描述】
@@ -4923,7 +4930,7 @@ int32_t hb_isp_set_calibration_param(uint32_t pipeline, const char
 
 - [IN] uint32_t pipeline：pipeline，取值范围0到23。
 
-- [IN] const char \*name：calibraion参数名字，参考calibration相关json文件中name。
+- [IN] const char \*name：calibration参数名字，参考calibration相关json文件中name。
 
 - [IN] uint32_t param_type：数据类型所占字节，参考calibration相关json文件中width，取值范围0到4294967295。
 
@@ -4965,7 +4972,7 @@ int32_t hb_isp_get_calibration_param(uint32_t pipeline, const char
 
 - [IN] uint32_t pipeline：pipeline，取值范围0到23。
 
-- [IN] const char \*name：calibraion参数名字，参考calibration相关json文件中name。
+- [IN] const char \*name：calibration参数名字，参考calibration相关json文件中name。
 
 - [IN] uint32_t param_type：数据类型所占字节，参考calibration相关json文件中width，取值范围0到4294967295。
 
@@ -5011,7 +5018,7 @@ hb_isp_get_command_range
 
 【函数声明】
 
-hb_isp_get_command_range(uint32_t pipeline, uint32_t section, uint32_t
+int32_t hb_isp_get_command_range(uint32_t pipeline, uint32_t section, uint32_t
 command, uint32_t \*max, uint32_t \*min);
 
 【参数描述】
@@ -5079,7 +5086,7 @@ uint32_t command, uint32_t data);
 
 - [IN] uint32_t command：固定值，参考command相关json文件中的command，取值范围0到4294967295。
 
-- [IN] uint32_t\* data：参数存放地址。
+- [IN] uint32_t data：参数存放地址。
 
 【返回值】
 
@@ -5105,7 +5112,7 @@ hb_isp_get_command_param
 
 【函数声明】
 
-hb_isp_get_command_param(uint32_t pipeline, uint32_t section, uint32_t
+int32_t hb_isp_get_command_param(uint32_t pipeline, uint32_t section, uint32_t
 command, uint32_t \*data);
 
 【参数描述】
@@ -5576,7 +5583,7 @@ VIO 数据结构及说明
 
 关于时钟源的选择详见 :ref:`全局时间源配置 <global_time>`。
 
-关于trig_tv的详细说明见 :ref:`LPWM trigger 时间 <LPWM_trigger_time>`。
+关于trig_tv的详细说明见 :ref:`LPWM trigger time <LPWM_trigger_time>`。
 
 **chn_img_info_s**
 
@@ -6669,7 +6676,7 @@ Cam返回值说明
 			}
 
 			pipe_id[id] = id;
-			ret = pthread_create(&thid[id], NULL, vio_worker_thread,
+			(void)pthread_create(&thid[id], NULL, vio_worker_thread,
 						 (void *)(&pipe_id[id]));
 
 			vio_print_dbg("pipe(%d)Test vio work thread---running.\n", id);
@@ -6727,7 +6734,19 @@ VIO API流程
 VPM提供管理相关硬件IP的通路控制，信息以及数据获取，最终的数据以及信息会通过上层的image
 module传递给使用者BPU以及MEDIA进行相应处理。
 
-VPM下的硬件IP的输入输出可以有不同工作模式，部分IP可以支持OTF(online)/DMA(offline)两种方式，部分IP只能工作在online模式，部分IP可以工作在online或offline模式，整体的数据通路参考 :ref:`视频通路硬件示意 <vio_scenario_hardware>` 。通过选择不同的模块连接方式，可以组成不同的使用场景，以支持不同输入数据处理。
+VPM下的硬件IP的输入输出可以有不同工作模式，部分IP可以支持OTF（online）/DMA（offline）两种方式，部分IP只能工作在online模式，部分IP可以工作在online或offline模式，整体的数据通路参考 :ref:`视频通路硬件示意 <vio_scenario_hardware>` 。通过选择不同的模块连接方式，可以组成不同的使用场景，以支持不同输入数据处理。
+
+
+================= =================== ====================
+ IP                输入方式             输出方式
+================= =================== ====================
+ MIPI    		       OTF                  OTF
+ CIM               OTF  		            OTF/DMA
+ ISP（0）          OTF/DMA		          OTF/DMA
+ PYM（0）          OTF/DMA              DMA
+ PYM 4             DMA  		            DMA
+ GDC               DMA                  DMA
+================= =================== ====================
 
 
 下面4个章节是典型的api调用流程展示，推荐用户参照API调用顺序使用，避免引入其他问题。

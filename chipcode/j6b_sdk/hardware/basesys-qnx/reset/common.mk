@@ -9,7 +9,11 @@ endef
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
+ifeq ($(HR_TARGET_PROJECT),j6b)
+LIBS+=regmap of slog2 qh pwr_mgmt
+else
 LIBS+=regmap of slog2 qh
+endif
 
 
 CCFLAGS+= -g

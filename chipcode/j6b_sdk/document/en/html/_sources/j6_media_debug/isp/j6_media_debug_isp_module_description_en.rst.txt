@@ -55,5 +55,5 @@ RAW Domain:
 RGB Domain:
 	This domain handles RGB image processing and includes modules for: purple fringe correction, color matrix, gamma RGB forward SQ, crop, CNR, gamma RGB reverse SQ, RGB gamma, etc.
 Output Formatter:
-	Color Space (CS) conversion: Converts RGB channel data into YUV and other formats.
-	Output control: Manages the output process.
+	Color Space (CS) conversion converts RGB channel data into YUV and other formats.
+	Output control manages the output process.

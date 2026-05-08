@@ -5,11 +5,15 @@ MediaCodec Interface Description
 ---------------------------------------------------------------
 
 
-The MediaCodec module is mainly used for the encoding and decoding of audio, video. It provides a set of interfaces that allow users to input data to be processed and retrieve the processed data. This module supports multiple instances of encoding or decoding working simultaneously. The encoding and decoding of video is implemented by hardware, and users need to call libmultimedia.so. The audio encoding and decoding are implemented by software based on FFMPEG's interface, and users need to call libffmedia.so. The following shows the video encoding and decoding specifications and audio encoding and decoding specifications supported by J6X. It should be noted that AAC encoding and decoding requires a license authorization, so users need to obtain authorization before enabling the relevant code.
+The MediaCodec module is mainly used for the encoding and decoding of audio, video. It provides a set of interfaces that allow users to input data to be processed and retrieve the processed data. This module supports multiple instances of encoding or decoding working simultaneously. The encoding and decoding of video are implemented by hardware, and users need to call libmultimedia.so. The audio encoding and decoding are implemented by software based on FFMPEG's interface, and users need to call libffmedia.so. The following shows the video encoding and decoding specifications and audio encoding and decoding specifications supported by J6X. It should be noted that AAC encoding and decoding requires a license authorization, so users need to obtain authorization before enabling the relevant code.
 
 .. code:: shell
-    
-    H265 profile supports up to Main profile, Level supports up to L5.1, and Tier supports Main-tier. H264 profile supports up to High profile, Level supports up to L5.2. Audio supports G.711 A-law/Mu-law, G.729 ADPCM, ADPCM IMA WAV, FLAC, AAC LC, AAC Main, AAC SSR, AAC LTP, AAC LD, AAC HE, and AAC HEv2 (AAC requires license authorization).
+
+    Video: supports H265/H264.
+        H265 profile supports up to Main profile, Level supports up to L5.1, and Tier supports Main-tier.
+        H264 profile supports up to High profile, Level supports up to L5.2.
+    Audio: supports G.711 A-law/Mu-law, G.729 ADPCM, ADPCM IMA WAV, FLAC, AAC LC, AAC Main, AAC SSR, AAC LTP, AAC LD, AAC HE, and AAC HEv2.
+        Note: AAC requires license authorization.
 
 In addition, the data sources for video and image include two types: VIO input images and user-input YUV data. User-input YUV data can be loaded from files or obtained through network transmission. As for audio, the data sources include two types: audio input from MIC and user-input PCM data. The audio input from MIC is a digital signal captured by the Audio Codec, while the user-input PCM data can be obtained from files or through network transmission.
 
@@ -24,27 +28,27 @@ H264/H265 encoding supports the setting of GOP structure, where users can choose
 Preset GOP Structures
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-+-------+-------+-----------+------+----------------+---------+---------+---------------+
-| Index | GOP   | Low       | GOP  | Encoding Order | Minimum | Minimum | Intra         |
-|       | Stru  | Delay     | Size |                | Source  | Decoded | Period        |
-|       | cture | (encoding |      |                | Frame   | Picture | (I            |
-|       |       | order and |      |                | Buffer  | Buffer  | Frame         |
-|       |       | display   |      |                |         |         | Interval)     |
-|       |       | order     |      |                |         |         | Requirement   |
-|       |       | are same) |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-+-------+-------+-----------+------+----------------+---------+---------+---------------+
-| 1     | I     |           | 1    | I0-I1-I2…      | 1       | 1       |               |
-|       |       | Yes       |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-+-------+-------+-----------+------+----------------+---------+---------+---------------+
-| 9     | P     |           | 1    | P0             | 1       | 2       |               |
-|       |       | Yes       |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-+-------+-------+-----------+------+----------------+---------+---------+---------------+
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
+| Index | GOP       | Low       | GOP  | Encoding Order | Minimum | Minimum | Intra       |
+|       | Structure | Delay     | Size |                | Source  | Decoded | Period      |
+|       |           | (encoding |      |                | Frame   | Picture | (I          |
+|       |           | order and |      |                | Buffer  | Buffer  | Frame       |
+|       |           | display   |      |                |         |         | Interval)   |
+|       |           | order     |      |                |         |         | Requirement |
+|       |           | are same) |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
+| 1     | I         |           | 1    | I0-I1-I2…      | 1       | 1       |             |
+|       |           | Yes       |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
+| 9     | P         |           | 1    | P0             | 1       | 2       |             |
+|       |           | Yes       |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
 
 The following section describes the 2 preset GOP structures.
 
@@ -92,12 +96,12 @@ Bitrate Control
 MediaCodec supports bitrate control for H264, H265. For H264 and H265 encoding channels, five bitrate control modes are supported: CBR, VBR, AVBR, FixQp, and QpMap. CBR ensures stable overall encoding bitrate, VBR ensures stable quality of the encoded images, and AVBR balances both bitrate and image quality to produce a relatively stable bitstream. FixQp fixes the QP value for each I-frame and P-frame, while QpMap specifies the QP value for each block in a frame. The block size for H265 is 32x32 and H264 is 16x16.
 
 
-For CBR and AVBR, the encoder internally finds a suitable QP value for each frame to maintain a constant bitrate. The encoder supports three levels of bitrate control: frame-level, CTU/MB-level, and subCTU/subMB-level. Frame-level control generates a QP value for each frame based on the target bitrate to ensure constant bitrate. CTU/MB-level control generates a QP value for each block based on the target bitrate of each 64x64 CTU or 16x16 MB, providing better bitrate control. However, frequent QP value adjustments can lead to unstable image quality. subCTU/subMB-level control generates a QP value for each 32x32 subCTU or 8x8 subMB. Complex blocks receive higher QP values, while static blocks receive lower QP values because the human eye is more sensitive to static regions compared to complex regions. The detection of complex and static regions relies on internal hardware modules. This level of control aims to improve subjective image quality while ensuring constant bitrate. Under this mode, SSIM score is higher, but PSNR score may decrease.
+For CBR and AVBR, the encoder internally finds a suitable QP value for each frame to maintain a constant bitrate. The encoder supports three levels of bitrate control: frame-level, CTU/MB-level, and Sub-CTU/Sub-MB-level. Frame-level control generates a QP value for each frame based on the target bitrate to ensure constant bitrate. CTU/MB-level control generates a QP value for each block based on the target bitrate of each 64x64 CTU or 16x16 MB, providing better bitrate control. However, frequent QP value adjustments can lead to unstable image quality. Sub-CTU/Sub-MB-level control generates a QP value for each 32x32 Sub-CTU or 8x8 Sub-MB. Complex blocks receive higher QP values, while static blocks receive lower QP values because the human eye is more sensitive to static regions compared to complex regions. The detection of complex and static regions relies on internal hardware modules. This level of control aims to improve subjective image quality while ensuring constant bitrate. Under this mode, SSIM score is higher, but PSNR score may decrease.
 
 ROI
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The implementation of ROI encoding relies on a similar approach to QPMap, where users need to set QP values for each block in raster scan order, as shown in the following figure:
+The implementation of ROI encoding relies on a similar approach to QpMap, where users need to set QP values for each block in raster scan order, as shown in the following figure:
 
 |roi_map|
 
@@ -105,7 +109,7 @@ For H264 encoding, the size of each block is 16x16, while in H265 it is 32x32. I
 
 QP(i) =  MQP(i)+ RQP(i) - ROIAvgQP
 
-Among them, MQP is the value in the ROI map, RQP is the value obtained by internal rate control of the encoder, and ROIAvaQP is the average value of QP in the ROI map.
+Among them, MQP is the value in the ROI map, RQP is the value obtained by internal rate control of the encoder, and ROIAvgQP is the average value of QP in the ROI map.
 
 Input and Output Buffer Management
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -133,7 +137,7 @@ hb_mm_mc_get_descriptor
 
 [Function Declaration]
 
-const media_codec_descriptor_t*hb_mm_mc_get_descriptor(media_codec_id_t
+const media_codec_descriptor_t \*hb_mm_mc_get_descriptor(media_codec_id_t
 codec_id)
 
 [Parameter Description]
@@ -200,7 +204,7 @@ Get the default properties of the specified codec.
         int ret = 0;
         media_codec_context_t context;
         memset(&context, 0x00, sizeof(context));
-        ret = hb_mm_mc_get_default_context(MEDIA_CODEC_ID_H265, 1, &context)
+        ret = hb_mm_mc_get_default_context(MEDIA_CODEC_ID_H265, 1, &context);
         return 0;
     }
 
@@ -226,8 +230,7 @@ hb_s32 hb_mm_mc_initialize(media_codec_context_t \*context)
 - HB_MEDIA_ERR_OPERATION_NOT_ALLOWED: Operation not allowed.
 
 - HB_MEDIA_ERR_INSUFFICIENT_RES: Insufficient internal memory resources.
-
-- HB_MEDIA_ERR_NO_FREE_INSTANCE: No available instance (up to 32 for Video, 64 for MJPEG/JPEG, and 32 for Audio).
+- HB_MEDIA_ERR_NO_FREE_INSTANCE: No available instance (up to 32 for Video, and 32 for Audio).
 
 [Feature Description]
 
@@ -273,18 +276,18 @@ Initialize the encoder or decoder. After a successful call, MediaCodec enters th
                 inputBuffer->vframe_buf.size, asyncCtx->inFile);
                 if (ret <= 0) {
                     if(fseek(asyncCtx->inFile, 0, SEEK_SET)) {
-                    printf("Failed to rewind input filen");
+                    printf("Failed to rewind input file\n");
                 } else {
                     ret = fread(inputBuffer->vframe_buf.vir_ptr[0], 1,
                     inputBuffer->vframe_buf.size, asyncCtx->inFile);
                     if (ret <= 0) {
-                        printf("Failed to read input filen");
+                        printf("Failed to read input file\n");
                     }
                 }
             }
         }
         if (!ret) {
-            printf("%s There is no more input data!n", TAG);
+            printf("%s There is no more input data!\n", TAG);
             inputBuffer->vframe_buf.frame_end = TRUE;
             noMoreInput = 1;
         } else {
@@ -300,7 +303,7 @@ Initialize the encoder or decoder. After a successful call, MediaCodec enters th
         fwrite(outputBuffer->vstream_buf.vir_ptr,
         outputBuffer->vstream_buf.size, 1, asyncCtx->outFile);
         if (outputBuffer->vstream_buf.stream_end) {
-            printf("There is no more output data!n");
+            printf("There is no more output data!\n");
             asyncCtx->lastStream = 1;
         }
     }
@@ -309,13 +312,13 @@ Initialize the encoder or decoder. After a successful call, MediaCodec enters th
         AsyncMediaCtx *asyncCtx = (AsyncMediaCtx *)userdata;
         if (error) {
             asyncCtx->lastStream = 1;
-            printf("ERROR happened!n");
+            printf("ERROR happened!\n");
         }
     }
     static void on_vlc_buffer_message(hb_ptr userdata, hb_s32 * vlc_buf)
     {
         MediaCodecTestContext *ctx = (MediaCodecTestContext *)userdata;
-        printf("%s %s VLC Buffer size = %d; Reset to %d.n", TAG,
+        printf("%s %s VLC Buffer size = %d; Reset to %d.\n", TAG,
         __FUNCTION__,
         *vlc_buf, ctx->vlc_buf_size);
         *vlc_buf = ctx->vlc_buf_size;
@@ -464,6 +467,40 @@ media_codec_callback_t \*callback, hb_ptr userdata)
 [Feature Description]
 
 Set the callback function pointer. After calling this function, MediaCodec will enter the asynchronous working mode.
+
+[Sample Code]
+
+Refer to :ref:`hb_mm_mc_initialize <hb_mm_mc_initialize>`.
+
+hb_mm_mc_set_vlc_buffer_listener
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[Function Declaration]
+
+hb_s32 hb_mm_mc_set_vlc_buffer_listener(media_codec_context_t \*context, const
+media_codec_callback_t \*callback, hb_ptr userdata)
+
+[Parameter Description]
+
+- [IN] media_codec_context_t \*context: Context of the specified codec type.
+
+- [IN] const media_codec_callback_t \*callback: User callback function, only callback.on_vlc_buffer_message is useful.
+
+- [IN] hb_ptr userdata: Pointer to user data. This value will be passed as an input parameter when the callback function is called.
+
+[Return Value]
+
+- 0: Success.
+
+- HB_MEDIA_ERR_UNKNOWN: Unknown error.
+
+- HB_MEDIA_ERR_INVALID_PARAMS: Invalid parameters.
+
+- HB_MEDIA_ERR_OPERATION_NOT_ALLOWED: Operation not allowed.
+
+[Feature Description]
+
+The function pointer for setting the VLC buffer size is called. After calling this function, MediaCodec will allocate an instance of the VLC buffer based on the user-defined value. Note: The default VLC buffer size is the result of firmware security redundancy calculation. If the user changes the value too small, errors may occur during buffer registration or encoding. Therefore, it is recommended to use this function only for debugging scenarios.
 
 [Sample Code]
 
@@ -654,6 +691,35 @@ Release all internal resources of MediaCodec. Users need to call hb_mm_mc_stop b
 
 Refer to :ref:`hb_mm_mc_initialize <hb_mm_mc_initialize>`.
 
+hb_mm_strerror
+~~~~~~~~~~~~~~~~~~~~~
+
+[Function Declaration]
+
+hb_s32 hb_mm_strerror(hb_s32 err_num, hb_string err_buf, size_t errbuf_size)
+
+[Parameter Description]
+
+- [IN] hb_s32 err_num: error code to describe
+
+- [OUT] hb_string err_buf: buffer to which description is written
+
+- [IN] size_t errbuf_size: the size in bytes of errbuf
+
+
+[Return Value]
+
+- 0: Success.
+- <0: Query failed.
+
+[Feature Description]
+
+Query a description of the HB_MEDIA_ERR code.
+
+[Sample Code]
+
+Refer to :ref:`hb_mm_mc_get_user_data <hb_mm_mc_get_user_data>`
+
 hb_mm_mc_get_state
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -833,31 +899,31 @@ Fill the buffer that needs to be processed into MediaCodec.
                         inputBuffer.vframe_buf.size, inFile);
                         if (ret <= 0) {
                             if(fseek(inFile, 0, SEEK_SET)) {
-                                printf("Failed to rewind input filen");
+                                printf("Failed to rewind input file\n");
                             } else {
                             ret = fread(inputBuffer.vframe_buf.vir_ptr[0], 1,
                             inputBuffer.vframe_buf.size, inFile);
                             if (ret <= 0) {
-                                printf("Failed to read input filen");
+                                printf("Failed to read input file\n");
                             }
                     }
                 }
             } else {
-                printf("Time up(%d)n",ctx->duration);
+                printf("Time up(%d)\n",ctx->duration);
                 ret = 0;
             }
             if (!ret) {
-                printf("There is no more input data!n");
+                printf("There is no more input data!\n");
                 inputBuffer.vframe_buf.frame_end = TRUE;
                 noMoreInput = 1;
             }
             ret = hb_mm_mc_queue_input_buffer(context, &inputBuffer, 100);
             if (ret) {
-                printf("Queue input buffer fail.n");
+                printf("Queue input buffer fail.\n");
                 break;
             } else {
                 if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                    printf("Dequeue input buffer fail.n");
+                    printf("Dequeue input buffer fail.\n");
                     break;
                 }
             }
@@ -874,17 +940,17 @@ Fill the buffer that needs to be processed into MediaCodec.
                     outputBuffer.vstream_buf.size, 1, outFile);
                     ret = hb_mm_mc_queue_output_buffer(context, &outputBuffer, 100);
                     if (ret) {
-                        printf("Queue output buffer fail.n");
+                        printf("Queue output buffer fail.\n");
                         break;
                     }
                     if (outputBuffer.vstream_buf.stream_end) {
-                        printf("There is no more output data!n");
+                        printf("There is no more output data!\n");
                         lastStream = 1;
                         break;
                     }
                 } else {
                     if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                        printf("Dequeue output buffer fail.n");
+                        printf("Dequeue output buffer fail.\n");
                         break;
                     }
                 }
@@ -1138,7 +1204,9 @@ Get the parameters for the long-term reference frame mode, applicable to H264/H2
         ENC_CONFIG_3DNR = (1 << 22),
         ENC_CONFIG_REQUEST_IDR_HEADER = (1 << 23),
         ENC_CONFIG_ENABLE_IDR = (1 << 24),
-        ENC_CONFIG_TOTAL = (1 << 25),
+        ENC_CONFIG_ENABLE_EXP_HEADER = (1 << 25),
+        ENC_CONFIG_ROI_AVG_QP = (1 << 26),
+        ENC_CONFIG_TOTAL = (1 << 27),
     } ENC_CONFIG_MESSAGE;
     
     typedef struct MediaCodecTestContext {
@@ -1162,6 +1230,8 @@ Get the parameters for the long-term reference frame mode, applicable to H264/H2
         mc_video_transform_params_t transform;
         mc_video_roi_params_t roi;
         mc_video_mode_decision_params_t mode_decision;
+        hb_s32 enable_explicit_header;
+        hb_u32 roi_avg_qp;
     } MediaCodecTestContext;
     
     Uint64 osal_gettime(void)
@@ -1442,6 +1512,14 @@ Get the parameters for the long-term reference frame mode, applicable to H264/H2
         if (ctx->message & ENC_CONFIG_REQUEST_IDR_HEADER) {
             ret = hb_mm_mc_request_idr_header(context, ctx->force_idr_header);
         }
+
+        if (ctx->message & ENC_CONFIG_ENABLE_EXP_HEADER) {
+            ret = hb_mm_mc_set_explicit_header_config(context, ctx->enable_explicit_header);
+        }
+
+        if (ctx->message & ENC_CONFIG_ROI_AVG_QP) {
+            ret = hb_mm_mc_set_roi_avg_qp(context, ctx->roi_avg_qp);
+        }
     }
     
     static void do_sync_encoding(void *arg) {
@@ -1628,6 +1706,19 @@ Get the parameters for the long-term reference frame mode, applicable to H264/H2
         ctx.inputFileName = inputFileName;
         ctx.outputFileName = outputFileName;
         ctx.duration = 5;
+
+        ret = hb_mm_mc_get_explicit_header_config(context, &ctx.enable_explicit_header);
+        if (ret) {
+            return -1;
+        }
+        ctx.enable_explicit_header = 1;
+        ret = hb_mm_mc_get_roi_avg_qp(context, &ctx.roi_avg_qp);
+        if (ret) {
+            return -1;
+        }
+        ctx.roi_avg_qp = 10;
+        ctx.message = ENC_CONFIG_ENABLE_EXP_HEADER | ENC_CONFIG_ROI_AVG_QP;
+
         do_sync_encoding(&ctx);
     }
 
@@ -1757,7 +1848,7 @@ mc_rate_control_params_t \*params)
 
 [Feature Description]
 
-Get the rate control parameters. These parameters are dynamic and applicable to H264/H265/MJPEG.
+Get the rate control parameters. These parameters are dynamic and applicable to H264/H265.
 
 [Sample Code]
 
@@ -1791,7 +1882,7 @@ const mc_rate_control_params_t \*params)
 
 [Feature Description]
 
-Set the rate control parameters. These parameters are dynamic and applicable to H264/H265/MJPEG.
+Set the rate control parameters. These parameters are dynamic and applicable to H264/H265.
 
 [Sample Code]
 
@@ -3379,7 +3470,7 @@ Get the device node file descriptor, which can be used for select operations to 
                         ret = hb_mm_mc_queue_output_buffer(context, &outputBuffer, 100);
     
                         if (outputBuffer.vstream_buf.stream_end) {
-                            printf("%There is no more output data!\n");
+                            printf("There is no more output data!\n");
                             lastStream = 1;
                             break;
                         }
@@ -3801,32 +3892,32 @@ By default, the color range in the header information during video encoding is s
                     inputBuffer.vframe_buf.size, inFile);
                     if (ret <= 0) {
                         if(fseek(inFile, 0, SEEK_SET)) {
-                            printf("Failed to rewind input filen");
+                            printf("Failed to rewind input file\n");
                         } else {
                             ret = fread(inputBuffer.vframe_buf.vir_ptr[0], 1,
                             inputBuffer.vframe_buf.size, inFile);
                             if (ret <= 0) {
-                                printf("Failed to read input filen");
+                                printf("Failed to read input file\n");
                             }
                         }
                     }
                 } else {
-                    printf("Time up(%d)n",ctx->duration);
+                    printf("Time up(%d)\n",ctx->duration);
                     ret = 0;
                 }
                 if (!ret) {
-                    printf("There is no more input data!n");
+                    printf("There is no more input data!\n");
                     inputBuffer.vframe_buf.frame_end = TRUE;
                     noMoreInput = 1;
                 }
                 ret = hb_mm_mc_queue_input_buffer(context, &inputBuffer, 100);
                 if (ret) {
-                    printf("Queue input buffer fail.n");
+                    printf("Queue input buffer fail.\n");
                     break;
                 }
             } else {
                 if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                    printf("Dequeue input buffer fail.n");
+                    printf("Dequeue input buffer fail.\n");
                     break;
                 }
             }
@@ -3843,17 +3934,17 @@ By default, the color range in the header information during video encoding is s
                     outputBuffer.vstream_buf.size, 1, outFile);
                 ret = hb_mm_mc_queue_output_buffer(context, &outputBuffer, 100);
                 if (ret) {
-                    printf("Queue output buffer fail.n");
+                    printf("Queue output buffer fail.\n");
                     break;
                 }
                 if (outputBuffer.vstream_buf.stream_end) {
-                    printf("There is no more output data!n");
+                    printf("There is no more output data!\n");
                     lastStream = 1;
                     break;
                 }
             } else {
                 if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                    printf("Dequeue output buffer fail.n");
+                    printf("Dequeue output buffer fail.\n");
                     break;
                 }
             }
@@ -4121,32 +4212,32 @@ Get the 3DNR parameters. These parameters are dynamic and applicable to H265.
                     inputBuffer.vframe_buf.size, inFile);
                     if (ret <= 0) {
                         if(fseek(inFile, 0, SEEK_SET)) {
-                            printf("Failed to rewind input filen");
+                            printf("Failed to rewind input file\n");
                         } else {
                             ret = fread(inputBuffer.vframe_buf.vir_ptr[0], 1,
                             inputBuffer.vframe_buf.size, inFile);
                             if (ret <= 0) {
-                                printf("Failed to read input filen");
+                                printf("Failed to read input file\n");
                             }
                         }
                     }
                 } else {
-                    printf("Time up(%d)n",ctx->duration);
+                    printf("Time up(%d)\n",ctx->duration);
                     ret = 0;
                 }
                 if (!ret) {
-                    printf("There is no more input data!n");
+                    printf("There is no more input data!\n");
                     inputBuffer.vframe_buf.frame_end = TRUE;
                     noMoreInput = 1;
                 }
                 ret = hb_mm_mc_queue_input_buffer(context, &inputBuffer, 100);
                 if (ret) {
-                    printf("Queue input buffer fail.n");
+                    printf("Queue input buffer fail.\n");
                     break;
                 }
             } else {
                 if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                    printf("Dequeue input buffer fail.n");
+                    printf("Dequeue input buffer fail.\n");
                     break;
                 }
             }
@@ -4163,17 +4254,17 @@ Get the 3DNR parameters. These parameters are dynamic and applicable to H265.
                     outputBuffer.vstream_buf.size, 1, outFile);
                 ret = hb_mm_mc_queue_output_buffer(context, &outputBuffer, 100);
                 if (ret) {
-                    printf("Queue output buffer fail.n");
+                    printf("Queue output buffer fail.\n");
                     break;
                 }
                 if (outputBuffer.vstream_buf.stream_end) {
-                    printf("There is no more output data!n");
+                    printf("There is no more output data!\n");
                     lastStream = 1;
                     break;
                 }
             } else {
                 if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                    printf("Dequeue output buffer fail.n");
+                    printf("Dequeue output buffer fail.\n");
                     break;
                 }
             }
@@ -4767,6 +4858,14 @@ Define the codec ID supported by MediaCodec.
         MEDIA_CODEC_ID_OPUS,
         MEDIA_CODEC_ID_CELT,
         MEDIA_CODEC_ID_MOV_TEXT,
+        MEDIA_CODEC_ID_H264_HW1,
+        MEDIA_CODEC_ID_H264_HW2,
+        MEDIA_CODEC_ID_H265_HW1,
+        MEDIA_CODEC_ID_H265_HW2,
+        MEDIA_CODEC_ID_MJPEG_HW1,
+        MEDIA_CODEC_ID_MJPEG_HW2,
+        MEDIA_CODEC_ID_JPEG_HW1,
+        MEDIA_CODEC_ID_JPEG_HW2,
         MEDIA_CODEC_ID_TOTAL,
     } media_codec_id_t;
 
@@ -4775,7 +4874,7 @@ mc_video_rate_control_mode_t
 
 [Description]
 
-Define the rate control modes for video. Currently, rate control is only supported for H264, H265, and MJPEG encoding channels.
+Define the rate control modes for video. Currently, rate control is only supported for H264 and H265 encoding channels.
 
 [Definition]
 
@@ -5033,22 +5132,6 @@ Define the adjustable parameter set for H265 under the QpMap control mode.
         hb_u32 qp_map_array_count;
     } mc_h265_qp_map_params_t;
 
-mc_mjpeg_fix_qp_params_t
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-[Description]
-
-Define the adjustable parameter set for MJPEG under the FixQp control mode.
-
-[Definition]
-
-.. code:: C
-
-    typedef struct _mc_mjpeg_fix_qp_params {
-        hb_u32 frame_rate;
-        hb_u32 quality_factor;
-    } mc_mjpeg_fix_qp_params_t;
-
 
 mc_video_custom_gop_pic_params_t
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -5126,7 +5209,7 @@ mc_video_codec_enc_params_t
 
 [Description]
 
-Defines the encoding parameters for video encoders. Supported video encoder types include H264, H265, MJPEG, and JPEG.
+Defines the encoding parameters for video encoders. Supported video encoder types include H264 and H265.
 
 [Definition]
 
@@ -5160,7 +5243,7 @@ mc_video_codec_dec_params_t
 
 [Description]
 
-Define the decoding parameters for video decoders. Supported video decoder types include H264, H265, MJPEG, and JPEG.
+Define the decoding parameters for video decoders. Supported video decoder types include H264 and H265.
 
 [Definition]
 
@@ -5232,13 +5315,13 @@ MediaMuxer Interface Description
 
 The MediaMuxer module is mainly used to package encoded video and audio streams into an MP4 container. This module will provide a series of interfaces to support adding audio and video tracks and filling data streams. Users can add audio or video tracks to MediaMuxer, and then feed the audio or video streams, allowing MediaMuxer to multiplex the raw streams into an MP4 file. The table below shows the formats supported by MediaMuxer.
 
-+------------+----------------+--------+-----------------+--------+---------------+
-| Module     | Audio Stream   |        | Video Stream    |        | Output Format |
-+============+================+========+=================+========+===============+
-|            | Format         | Tracks | Format          | Tracks |               |
-+------------+----------------+--------+-----------------+--------+---------------+
-| MediaMuxer | FLAC/AAC       | 1      | H264/H265       | 1      | MP4           |
-+------------+----------------+--------+-----------------+--------+---------------+
++------------+--------------+--------+--------------+--------+---------------+
+|   Module   | Audio Stream |        | Video Stream |        | Output Format |
++============+==============+========+==============+========+===============+
+|            | Format       | Tracks | Format       | Tracks |               |
++------------+--------------+--------+--------------+--------+---------------+
+| MediaMuxer | FLAC/AAC     | 1      | H264/H265    | 1      | MP4           |
++------------+--------------+--------+--------------+--------+---------------+
 
 MediaMuxer API
 -------------------------------------------------------------
@@ -5837,13 +5920,13 @@ MediaRecorder Interface Description
 
 The MediaRecorder module also provides a set of interfaces for audio and video recording. Users can configure audio and video input sources and encoding specifications, and specify the output format and file. Internally, MediaRecorder uses MediaCodec to encode the input sources and then uses MediaMuxer to multiplex and package the encoded streams, thus completing the entire recording process. The table below shows the formats supported by MediaRecorder.
 
-+---------------+---------------+--------+-----------------+--------+---------------+
-| Module        | Audio Stream  |        | Video Stream    |        | Output Format |
-+===============+===============+========+=================+========+===============+
-|               | Format        | Tracks | Format          | Tracks |               |
-+---------------+---------------+--------+-----------------+--------+---------------+
-| MediaRecorder | FLAC/AAC      | MIC    | H264/H265       | Camera | MP4           |
-+---------------+---------------+--------+-----------------+--------+---------------+
++---------------+--------------+--------+--------------+--------+---------------+
+|    Module     | Audio Stream |        | Video Stream |        | Output Format |
++===============+==============+========+==============+========+===============+
+|               | Format       | Tracks | Format       | Tracks |               |
++---------------+--------------+--------+--------------+--------+---------------+
+| MediaRecorder | FLAC/AAC     | MIC    | H264/H265    | Camera | MP4           |
++---------------+--------------+--------+--------------+--------+---------------+
 
 MediaRecorder API
 --------------------
@@ -5984,8 +6067,8 @@ Get the default context parameter values.
             return -1;
         }
     
-        mr_ret = hb_mm_mr_set_camera(recorderCtx, mr_ctx->pipeline,
-                    mr_ctx->channel_id);
+        mr_ret = hb_mm_mr_set_camera_pym(recorderCtx, mr_ctx->pipeline,
+                    mr_ctx->channel_id, PYM_SRC_DATA);
         if (mr_ret) {
             hb_mm_mr_release(recorderCtx);
             printf("%s Failed to set camera.\n", TAG);
@@ -6400,7 +6483,7 @@ Set the encoding parameters for the Camera input source.
 
 [Sample Code]
 
-Refer to :ref:`hb_mm_mr_get_default_context <hb_mm_mr_get_default_context>`.
+Refer to :ref:`hb_mm_mr_get_mr_video_source_ex <hb_mm_mr_get_mr_video_source_ex>`.
 
 hb_mm_mr_set_camera_pym
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

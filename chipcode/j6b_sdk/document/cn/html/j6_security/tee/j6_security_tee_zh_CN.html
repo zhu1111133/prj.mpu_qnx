@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.1. ARM TrustZone</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="4. 安全存储" href="../secure_storage/index.html" />
+    <link rel="prev" title="3. OP-TEE开发使用手册" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_security/tee/j6_security_tee_zh_CN" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 3.1. ARM TrustZone </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X信息安全指导手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3. </span>OP-TEE开发使用手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../security_intergration.html" class="md-nav__link">1. Security功能集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cybersecurity/index.html" class="md-nav__link">2. 信息安全整体介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3. OP-TEE开发使用手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.1. ARM TrustZone </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.1. ARM TrustZone</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-tee-j6-security-tee-zh-cn--page-root" class="md-nav__link">3.1. ARM TrustZone</a>
+        </li>
+        <li class="md-nav__item"><a href="#op-tee" class="md-nav__link">3.2. OP-TEE总体架构</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.3. 关于 OP-TEE</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.3.1. 编译OP-TEE</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.3.2. 运行内存和生命周期</a>
+        </li>
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">3.3.3. 开启Log示例</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.3.4. 固件版本号识别</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ta" class="md-nav__link">3.4. TA开发</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.4.1. 密钥</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.4.2. 签名</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.4.2.1. 替换密钥</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.4.3. 加密</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.4.3.1. 加密配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.4.3.2. 替换密钥</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#sdk" class="md-nav__link">3.4.4. SDK准备</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.4.5. 编译</a>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.4.6. 调试方法</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.4.6.1. 错误码</a>
+        </li>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">3.4.6.2. 调用栈</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#hobot-ta" class="md-nav__link">3.4.7. Hobot TA</a>
+        </li>
+        <li class="md-nav__item"><a href="#pkcs11-ta" class="md-nav__link">3.4.8. Pkcs11 TA</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#op-tee" class="md-nav__link">3.2. OP-TEE总体架构</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">3.3. 关于 OP-TEE</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">3.3.1. 编译OP-TEE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">3.3.2. 运行内存和生命周期</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#log" class="md-nav__link">3.3.3. 开启Log示例</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">3.3.4. 固件版本号识别</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ta" class="md-nav__link">3.4. TA开发</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id6" class="md-nav__link">3.4.1. 密钥</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id7" class="md-nav__link">3.4.2. 签名</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id10" class="md-nav__link">3.4.3. 加密</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#sdk" class="md-nav__link">3.4.4. SDK准备</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id14" class="md-nav__link">3.4.5. 编译</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id15" class="md-nav__link">3.4.6. 调试方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hobot-ta" class="md-nav__link">3.4.7. Hobot TA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#pkcs11-ta" class="md-nav__link">3.4.8. Pkcs11 TA</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_storage/index.html" class="md-nav__link">4. 安全存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fbe/index.html" class="md-nav__link">5. FBE文件加密</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto_algo/index.html" class="md-nav__link">6. 密码学算法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../Security_Policies/index.html" class="md-nav__link">7. Security Policy</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_boot/index.html" class="md-nav__link">8. 安全启动</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../efuse/index.html" class="md-nav__link">9. eFuse介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../provision/index.html" class="md-nav__link">10. provision_tool使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lifecycle/index.html" class="md-nav__link">11. Lifecycle介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../key_manager/index.html" class="md-nav__link">12. 密钥管理介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">13. Hsm log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">14. OP-TEE log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">15. IVT和XSPICP打包方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">16. Secure Debug</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_app/index.html" class="md-nav__link">17. Secure App说明</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-tee-j6-security-tee-zh-cn--page-root" class="md-nav__link">3.1. ARM TrustZone</a>
+        </li>
+        <li class="md-nav__item"><a href="#op-tee" class="md-nav__link">3.2. OP-TEE总体架构</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.3. 关于 OP-TEE</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.3.1. 编译OP-TEE</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.3.2. 运行内存和生命周期</a>
+        </li>
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">3.3.3. 开启Log示例</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.3.4. 固件版本号识别</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ta" class="md-nav__link">3.4. TA开发</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.4.1. 密钥</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.4.2. 签名</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.4.2.1. 替换密钥</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.4.3. 加密</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.4.3.1. 加密配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.4.3.2. 替换密钥</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#sdk" class="md-nav__link">3.4.4. SDK准备</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.4.5. 编译</a>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.4.6. 调试方法</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.4.6.1. 错误码</a>
+        </li>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">3.4.6.2. 调用栈</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#hobot-ta" class="md-nav__link">3.4.7. Hobot TA</a>
+        </li>
+        <li class="md-nav__item"><a href="#pkcs11-ta" class="md-nav__link">3.4.8. Pkcs11 TA</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="arm-trustzone">
+<h1 id="j6-security-tee-j6-security-tee-zh-cn--page-root"><span class="section-number">3.1. </span>ARM TrustZone<a class="headerlink" href="#j6-security-tee-j6-security-tee-zh-cn--page-root" title="Link to this heading">¶</a></h1>
+<p>ARM TrustZone技术是所有Cortex-A类处理器的基本功能，是通过ARM架构安全扩展引入的。这些扩展可在供应商、平台和应用程序中提供一致的程序员模型，同时提供真实的硬件支持的安全环境。</p>
+<p>ARM TrustZone技术是系统范围的安全方法，针对高性能计算平台上的大量应用，包括安全支付、数字版权管理(DRM)、企业服务和基于Web的服务。TrustZone技术与Cortex-A处理器紧密集成，并通过AMBA AXI总线和特定的TrustZone系统IP块在系统中进行扩展，所以ARM TrustZone技术是从硬件层次上提供的安全机制。此系统方法意味着可以保护安全内存、加密块、键盘和屏幕等外设，从而可确保它们免遭软件攻击。</p>
+</section>
+<section id="op-tee">
+<h1 id="op-tee"><span class="section-number">3.2. </span>OP-TEE总体架构<a class="headerlink" href="#op-tee" title="Link to this heading">¶</a></h1>
+<p>从系统架构角度看，如下是启用了ARM TrustZone技术后的64位平台系统架构图。整个系统被分成了两个世界：左边是非安全世界，右边是安全世界。安全世界可以访问两个世界的所有资源，非安全世界只能访问非安全世界的资源，如果非安全世界访问安全世界的资源，则将产生系统硬件总线报错等异常，是无法获取到资源的。</p>
+<p>这两个世界之间的往来需要通过ARM Trusted Firmware作为桥梁。当CPU处于非安全世界时，如果想进入安全世界则需要先进入ARM Trusted Firmware（通过ARM的SMC硬件指令），在ARM Trusted Firmware里的Secure Monitor代码会把CPU从非安全身份切换成安全的身份，然后再以安全身份进入安全世界。反之亦然。这个是完全从硬件级别上进行的安全和非安全身份转变。</p>
+<img alt="" class="align-center" src="../../_images/image01.png"/>
+<p>目前用于ARM TrustZone技术的开源项目中，使用比较广泛的是OP-TEE。OP-TEE是一个开源工程，完整的实现了一个可信执行环境（TEE），可以配合非安全的OS运行。OP-TEE包含optee_os、optee_client、optee_driver三部分。总体架构图如下图所示：</p>
+<img alt="" class="align-center" src="../../_images/image02_qnx.png"/>
+</section>
+<section id="id1">
+<h1 id="id1"><span class="section-number">3.3. </span>关于 OP-TEE<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>SOC采用的TEE方案为OP-TEE。Horizon基于OP-TEE v3.19版本开发，为SOC提供安全执行环境。</p>
+<section id="id2">
+<span id="id3"></span><h2 id="id2"><span class="section-number">3.3.1. </span>编译OP-TEE<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>OP-TEE源代码路径为<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/optee/</span></code>，编译前先建立编译环境，参考: <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build_qnx.html#id1"><span class="std std-ref">Build环境建立</span></a>。</p>
+<p>编译命令:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>进入SDK所在目录<span class="o">{</span>sdk_dir<span class="o">}</span>，并source构建环境（参见上）。
+<span class="gp"># </span>编译:
+<span class="go">bdm optee</span>
+<span class="gp"># </span>输出elf:
+<span class="gp">$</span><span class="o">{</span>OUTPUT_BUILD_DIR<span class="o">}</span>/optee/core/tee.elf
+<span class="gp"># </span>打包:
+<span class="go">bd img optee_a</span>
+<span class="gp"># </span>输出img:
+<span class="gp">$</span><span class="o">{</span>TARGET_PRODUCT_DIR<span class="o">}</span>/img_packages/optee.img
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">3.3.2. </span>运行内存和生命周期<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>OP-TEE OS运行在memory中，地址为0x4200_0000~0x43E0_0000与0xA200_0000~0xA200_8000。</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>注意在OS DTS中需要将这一部分内存保留，否则会出现不可预知的错误，比如系统崩溃。</p>
+</div>
+<p>OP-TEE OS使用的内存分布如下图所示，包含以下几部分：</p>
+<p>IPC：预留64KB，HSM和TEE都可以访问，用于TEE和HSM进行IPC通信。</p>
+<p>share memory：预留10176KB，REE和TEE都可以访问，可用于在REE和TEE之间传递数据。</p>
+<p>TEE core：为OP-TEE内核运行空间，总大小6MB，其中heap段为2MB，用于在运行时使用malloc分配内存。</p>
+<p>TA：预留14MB，为TA的运行空间。每个TA都有自己的独立地址空间，分配某一个TA的内存只能由该TA和OP-TEE内核访问，其他TA无法访问。</p>
+<p>Log：预留32KB，TEE可以访问，用于TEE保存日志。</p>
+<img alt="" class="align-center" src="../../_images/image03_j6bqnx.png"/>
+<p>OP-TEE OS启动后，会一直常驻于内存中运行。</p>
+</section>
+<section id="log">
+<h2 id="log"><span class="section-number">3.3.3. </span>开启Log示例<a class="headerlink" href="#log" title="Link to this heading">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>I/TC: OP-TEE version: 8850482 (gcc version 12.2.1 20221205 (Arm GNU Toolchain 12.2.Rel1 (Build arm-12.24))) #2 Mon Jul 29 14:25:07 UTC 2024 aarch64
+I/TC: Primary CPU initializing
+I/TC: Primary CPU switching to normal world boot
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">3.3.4. </span>固件版本号识别<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>OP-TEE OS的版本号可以通过下面几种方法获取：</p>
+<ul class="simple">
+<li><p>从上述开机log中获取:</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>I/TC: OP-TEE version: 8850482
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/version_optee</span></code></p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">root@hobot:~# </span>cat<span class="w"> </span>/proc/version_optee
+<span class="go">optee revision 3.19 (8850482b)</span>
+</pre></div>
+</div>
+<p>（注：如上打印仅供参考，版本号及日期可能随着SDK发布有变化）</p>
+</section>
+</section>
+<section id="ta">
+<h1 id="ta"><span class="section-number">3.4. </span>TA开发<a class="headerlink" href="#ta" title="Link to this heading">¶</a></h1>
+<p>OP-TEE OS支持动态加载和运行可信应用程序(TA)，TA是运行在安全世界的应用程序，可以访问安全世界的资源。</p>
+<p>为了TA的安全运行，通常需要对TA进行签名和加密，签名保证TA完整性，加密保证TA的机密性。其中，TA签名为强制开启，TA加密用户可根据自身需求选择是否开启。</p>
+<p>为了开发方便，当前SDK中内置了一组密钥，在实际开发中，用户需要将签名密钥替换为自己的密钥。</p>
+<section id="id6">
+<h2 id="id6"><span class="section-number">3.4.1. </span>密钥<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>TA签名和加密功能需要配合keyimage使用。在keyimage中，预留了两个slot，用于存放TA签名和加密的密钥。secureboot启动过程中，HSM会解析keyimage并将密钥导入到HSM中保存，OP-TEE加载TA时，通过IPC从HSM中获取TA加密和签名密钥，对TA进行解析。</p>
+<img alt="" class="align-center" src="../../_images/image04.png"/>
+<p>关于keyimage的详细使用介绍，参考  <a class="reference internal" href="../secure_storage/j6_security_secure_storage_zh_CN.html#keyimage"><span class="std std-ref">keyimage</span></a>。</p>
+</section>
+<section id="id7">
+<h2 id="id7"><span class="section-number">3.4.2. </span>签名<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<p>OP-TEE编译TA时默认对TA进行签名，OP-TEE在加载TA时会对TA进行验签，保证TA完整性。签名算法默认为RSA，密钥长度支持2048、3072、4096，单位为bits。</p>
+<section id="id8">
+<span id="id9"></span><h3 id="id8"><span class="section-number">3.4.2.1. </span>替换密钥<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>利用openssl生成一组密钥对，并保存在<code class="docutils literal notranslate"><span class="pre">default_ta.pem</span></code>中。</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">openssl genrsa -out default_ta.pem 2048</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>替换OP-TEE签名TA的密钥：将生成的<code class="docutils literal notranslate"><span class="pre">default_ta.pem</span></code>拷贝到<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/device/horizon/${HR_CHIP_DIR}/secure_keys_files/optee/</span></code>覆盖原文件。</p></li>
+<li><p>替换keyimage中TA验签密钥：将<code class="docutils literal notranslate"><span class="pre">default_ta.pem</span></code>的公钥重命名为<code class="docutils literal notranslate"><span class="pre">RSA_2048_pub_for_ta_verify.pem</span></code>，并拷贝到keyimage密钥目录下面，路径为：<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/device/horizon/${HR_CHIP_DIR}/secure_keys_files/keyimage/rsa/</span></code>。</p></li>
+<li><p>重新生成<code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>，打包生成<code class="docutils literal notranslate"><span class="pre">keyimage.img</span></code>。</p></li>
+</ul>
+</section>
+</section>
+<section id="id10">
+<h2 id="id10"><span class="section-number">3.4.3. </span>加密<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<p>OP-TEE编译TA时可以配置是否对TA进行加密，OP-TEE在加载TA时能够自动识别TA是否加密，如果是加密TA会先对TA验签再解密。加密算法默认为AES-GCM，密钥默认长度为256bits。</p>
+<section id="id11">
+<h3 id="id11"><span class="section-number">3.4.3.1. </span>加密配置<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<p>OP-TEE已默认打开TA加密选项，如不加密，需要关闭此功能，修改<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/optee/core/arch/arm/plat-hobot/conf.mk</span></code>文件，删除<code class="docutils literal notranslate"><span class="pre">CFG_ENCRYPT_TA</span> <span class="pre">?=</span> <span class="pre">y</span></code>。</p>
+</section>
+<section id="id12">
+<span id="id13"></span><h3 id="id12"><span class="section-number">3.4.3.2. </span>替换密钥<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<p>如果需要TA加密，按照下面的步骤替换密钥：</p>
+<ul class="simple">
+<li><p>生成32字节密钥，hex格式表示，例如：</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1b481a093c12bd74d1dfc99d62026706f8e5d4c2bf59273e000ad4823ed207bd
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>替换OP-TEE加密TA的密钥：打开<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/optee/ta/arch/arm/link.mk</span></code>，将CFG_USE_MINI_HSM不为’y’情况下的TA_ENC_KEY后面的密钥替换。</p></li>
+</ul>
+<img alt="" class="align-center" src="../../_images/image05.png"/>
+<ul class="simple">
+<li><p>替换keyimage中TA验签密钥：打开<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/device/horizon/${HR_CHIP_DIR}/secure_keys_files/keyimage/sym/AES_256_for_loadta_in_keyimage.txt</span></code>，将里面的内容替换为自己密钥。</p></li>
+<li><p>重新生成<code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>，打包生成<code class="docutils literal notranslate"><span class="pre">keyimage.img</span></code>。</p></li>
+</ul>
+</section>
+</section>
+<section id="sdk">
+<h2 id="sdk"><span class="section-number">3.4.4. </span>SDK准备<a class="headerlink" href="#sdk" title="Link to this heading">¶</a></h2>
+<p>按照上述步骤替换完密钥之后，需要重新编译OP-TEE，编译步骤参考  <a class="reference internal" href="#id2"><span class="std std-ref">编译OP-TEE</span></a>。</p>
+<p>编译完成之后，会在<code class="docutils literal notranslate"><span class="pre">${TARGET_PRODUCT_DIR}</span></code>路径下生成<code class="docutils literal notranslate"><span class="pre">hobot_tee_devkit.7z</span></code>。基于此TEE SDK，用户可以开发自己的可信应用程序(TA)。</p>
+<p>解压<code class="docutils literal notranslate"><span class="pre">hobot_tee_devkit.7z</span></code>后，在<code class="docutils literal notranslate"><span class="pre">ta/test</span></code>目录下面已经包含一些demo，可作为参考。</p>
+</section>
+<section id="id14">
+<h2 id="id14"><span class="section-number">3.4.5. </span>编译<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h2>
+<p>获取到<code class="docutils literal notranslate"><span class="pre">hobot_tee_devkit.7z</span></code>并解压缩，切换到目录<code class="docutils literal notranslate"><span class="pre">hobot_tee_devkit</span></code>下按照以下步骤进行编译:</p>
+<ul class="simple">
+<li><p>将TA源代码放在<code class="docutils literal notranslate"><span class="pre">ta/customer</span></code>目录中。</p></li>
+<li><p>打开位于<code class="docutils literal notranslate"><span class="pre">ta/customer</span></code>目录中的<code class="docutils literal notranslate"><span class="pre">Makefile</span></code>。</p></li>
+<li><p>在<code class="docutils literal notranslate"><span class="pre">Makefile</span></code>文件中将新建的目录名添加到TA_SUBDIRS变量中。</p></li>
+<li><p>检查<code class="docutils literal notranslate"><span class="pre">build.sh</span></code>文件中环境变量CROSS_COMPILE是否为当前编译工具链所在路径，确保路径正确。</p></li>
+<li><p>执行<code class="docutils literal notranslate"><span class="pre">./build.sh</span> <span class="pre">all</span></code>编译TA。</p></li>
+<li><p>编译完成后，在<code class="docutils literal notranslate"><span class="pre">hobot_tee_devkit/out/ta/customer</span></code>目录中可以看到与TA源代码同名目录，里面就是对应的TA程序，以.ta为后缀的二进制文件。</p></li>
+<li><p>如果您需要清理构建并重新开始，您可以切换到<code class="docutils literal notranslate"><span class="pre">hobot_tee_devkit</span></code>目录使用以下命令：<code class="docutils literal notranslate"><span class="pre">./build.sh</span> <span class="pre">clean</span></code>。</p></li>
+<li><p>将编译完成的TA程序放置到板端<code class="docutils literal notranslate"><span class="pre">/system/lib/optee_armtz</span></code>目录中，在CA中通过uuid可以调用到此TA。</p></li>
+</ul>
+</section>
+<section id="id15">
+<h2 id="id15"><span class="section-number">3.4.6. </span>调试方法<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
+<section id="id16">
+<h3 id="id16"><span class="section-number">3.4.6.1. </span>错误码<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<p>出现异常时，通过查看错误码可以知道错误类型，OP-TEE常见错误码如下：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define TEE_SUCCESS                       0x00000000</span>
+<span class="cp">#define TEE_ERROR_CORRUPT_OBJECT          0xF0100001</span>
+<span class="cp">#define TEE_ERROR_CORRUPT_OBJECT_2        0xF0100002</span>
+<span class="cp">#define TEE_ERROR_STORAGE_NOT_AVAILABLE   0xF0100003</span>
+<span class="cp">#define TEE_ERROR_STORAGE_NOT_AVAILABLE_2 0xF0100004</span>
+<span class="cp">#define TEE_ERROR_CIPHERTEXT_INVALID      0xF0100006</span>
+<span class="cp">#define TEE_ERROR_GENERIC                 0xFFFF0000</span>
+<span class="cp">#define TEE_ERROR_ACCESS_DENIED           0xFFFF0001</span>
+<span class="cp">#define TEE_ERROR_CANCEL                  0xFFFF0002</span>
+<span class="cp">#define TEE_ERROR_ACCESS_CONFLICT         0xFFFF0003</span>
+<span class="cp">#define TEE_ERROR_EXCESS_DATA             0xFFFF0004</span>
+<span class="cp">#define TEE_ERROR_BAD_FORMAT              0xFFFF0005</span>
+<span class="cp">#define TEE_ERROR_BAD_PARAMETERS          0xFFFF0006</span>
+<span class="cp">#define TEE_ERROR_BAD_STATE               0xFFFF0007</span>
+<span class="cp">#define TEE_ERROR_ITEM_NOT_FOUND          0xFFFF0008</span>
+<span class="cp">#define TEE_ERROR_NOT_IMPLEMENTED         0xFFFF0009</span>
+<span class="cp">#define TEE_ERROR_NOT_SUPPORTED           0xFFFF000A</span>
+<span class="cp">#define TEE_ERROR_NO_DATA                 0xFFFF000B</span>
+<span class="cp">#define TEE_ERROR_OUT_OF_MEMORY           0xFFFF000C</span>
+<span class="cp">#define TEE_ERROR_BUSY                    0xFFFF000D</span>
+<span class="cp">#define TEE_ERROR_COMMUNICATION           0xFFFF000E</span>
+<span class="cp">#define TEE_ERROR_SECURITY                0xFFFF000F</span>
+<span class="cp">#define TEE_ERROR_SHORT_BUFFER            0xFFFF0010</span>
+<span class="cp">#define TEE_ERROR_EXTERNAL_CANCEL         0xFFFF0011</span>
+<span class="cp">#define TEE_ERROR_OVERFLOW                0xFFFF300F</span>
+<span class="cp">#define TEE_ERROR_TARGET_DEAD             0xFFFF3024</span>
+<span class="cp">#define TEE_ERROR_STORAGE_NO_SPACE        0xFFFF3041</span>
+<span class="cp">#define TEE_ERROR_MAC_INVALID             0xFFFF3071</span>
+<span class="cp">#define TEE_ERROR_SIGNATURE_INVALID       0xFFFF3072</span>
+<span class="cp">#define TEE_ERROR_TIME_NOT_SET            0xFFFF5000</span>
+<span class="cp">#define TEE_ERROR_TIME_NEEDS_RESET        0xFFFF5001</span>
+</pre></div>
+</div>
+</section>
+<section id="id17">
+<h3 id="id17"><span class="section-number">3.4.6.2. </span>调用栈<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
+<p>当TEE core或者TA出现异常时，通常会打印panic信息，利用SDK中提供的脚本，可以将panic的调用栈显示出来。脚本路径为<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/optee/scripts/symbolize.py</span></code>，脚本在编译环境中运行。</p>
+<p>使用步骤如下：</p>
+<ul class="simple">
+<li><p>板端出现panic信息，例如：</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>E/TC:? 0
+E/TC:? 0 TA panicked with code 0xffff0006
+E/LD:  Status of TA e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304
+E/LD:   arch: aarch64
+E/LD:  region  0: va 0x40004000 pa 0xa2600000 size 0x002000 flags rw-s (ldelf)
+E/LD:  region  1: va 0x40006000 pa 0xa2602000 size 0x011000 flags r-xs (ldelf)
+E/LD:  region  2: va 0x40017000 pa 0xa2613000 size 0x001000 flags rw-s (ldelf)
+E/LD:  region  3: va 0x40018000 pa 0xa2614000 size 0x004000 flags rw-s (ldelf)
+E/LD:  region  4: va 0x4001c000 pa 0xa2618000 size 0x001000 flags r--s
+E/LD:  region  5: va 0x4001d000 pa 0xa2646000 size 0x001000 flags rw-s (stack)
+E/LD:  region  6: va 0x4001e000 pa 0xa5e30000 size 0x001000 flags rw-- (param)
+E/LD:  region  7: va 0x4001f000 pa 0xa5e40000 size 0x001000 flags rw-- (param)
+E/LD:  region  8: va 0x40028000 pa 0x00001000 size 0x021000 flags r-xs [0]
+E/LD:  region  9: va 0x40049000 pa 0x00022000 size 0x00c000 flags rw-s [0]
+E/LD:   [0] e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304 @ 0x40028000
+E/LD:  Call stack:
+E/LD:   0x40034518
+E/LD:   0x40029030
+E/LD:   0x40028510
+E/LD:   0x40028644
+E/LD:   0x40035c78
+E/LD:   0x40035d2c
+E/LD:   0x4002910c
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>在编译环境下执行脚本，其中-d参数后面跟二进制文件的路径，分为两种：TEE core panic时为tee.elf的路径；TA panic时为对应TA elf的路径：</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">core: {sdk_dir}/optee/scripts/symbolize.py -d path/to/tee.elf</span>
+<span class="go">或</span>
+<span class="go">TA: {sdk_dir}/optee/scripts/symbolize.py -d path/to/ta.elf</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>将panic信息复制到脚本终端下，得到调用栈：</p></li>
+</ul>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">:~/root$ {sdk_dir}/optee/scripts/symbolize.py -d path/to/ta.elf</span>
+<span class="go">E/TC:? 0</span>
+<span class="go">E/TC:? 0 TA panicked with code 0xffff0006 (TEE_ERROR_BAD_PARAMETERS)</span>
+<span class="go">E/LD:  Status of TA e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304</span>
+<span class="go">E/LD:   arch: aarch64</span>
+<span class="go">E/LD:  region  0: va 0x40004000 pa 0xa2600000 size 0x002000 flags rw-s (ldelf)</span>
+<span class="go">E/LD:  region  1: va 0x40006000 pa 0xa2602000 size 0x011000 flags r-xs (ldelf)</span>
+<span class="go">E/LD:  region  2: va 0x40017000 pa 0xa2613000 size 0x001000 flags rw-s (ldelf)</span>
+<span class="go">E/LD:  region  3: va 0x40018000 pa 0xa2614000 size 0x004000 flags rw-s (ldelf)</span>
+<span class="go">E/LD:  region  4: va 0x4001c000 pa 0xa2618000 size 0x001000 flags r--s</span>
+<span class="go">E/LD:  region  5: va 0x4001d000 pa 0xa2646000 size 0x001000 flags rw-s (stack)</span>
+<span class="go">E/LD:  region  6: va 0x4001e000 pa 0xa5e30000 size 0x001000 flags rw-- (param)</span>
+<span class="go">E/LD:  region  7: va 0x4001f000 pa 0xa5e40000 size 0x001000 flags rw-- (param)</span>
+<span class="go">E/LD:  region  8: va 0x40028000 pa 0x00001000 size 0x021000 flags r-xs [0] .ta_head .text .rodata .gnu.hash .dynsym .dynstr .hash .rela.dyn</span>
+<span class="go">E/LD:  region  9: va 0x40049000 pa 0x00022000 size 0x00c000 flags rw-s [0] .dynamic .got .rela.got .data .bss</span>
+<span class="go">E/LD:   [0] e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304 @ 0x40028000 (bin/debug/ta/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.elf)</span>
+<span class="go">E/LD:  Call stack:</span>
+<span class="go">E/LD:   0x40034518 TEE_Panic at optee/lib/libutee/tee_api_panic.c:24</span>
+<span class="go">E/LD:   0x40029030 crypto_skcipher_update at optee/ta/skcipher/skcipher_ta_api.c:322</span>
+<span class="go">E/LD:   0x40028510 TA_skcipher_update at optee/ta/skcipher/skcipher_ta.c:300</span>
+<span class="go">E/LD:   0x40028644 TA_InvokeCommandEntryPoint at optee/ta/skcipher/skcipher_ta.c:384</span>
+<span class="go">E/LD:   0x40035c78 entry_invoke_command at optee/lib/libutee/arch/arm/user_ta_entry.c:370</span>
+<span class="go">E/LD:   0x40035d2c __utee_entry at optee/lib/libutee/arch/arm/user_ta_entry.c:390</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="hobot-ta">
+<h2 id="hobot-ta"><span class="section-number">3.4.7. </span>Hobot TA<a class="headerlink" href="#hobot-ta" title="Link to this heading">¶</a></h2>
+<p>在<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/optee/ta/</span></code>目录下，地平线已经开发了多个HSM加解密和安全存储相关的TA，用户可以参考来开发用户自己的TA，也可以直接在自己的TA中调用地平线的TA，实现在TA中使用安全存储以及调用HSM进行加解密。</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>如果用户需要在TEE使用基于HSM实现的密码学算法，建议直接使用地平线提供的TA。如果用户需要自研基于HSM加解密的TA，GP接口的使用方式必须按地平线定义的规则进行使用，使用示例可参考地平线提供的TA（见Hobot TA）的实现方式。</p>
+</div>
+<p>Hobot TA：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>TA</p></th>
+<th class="head"><p>description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>aead</p></td>
+<td><p>认证加密算法TA，支持算法：ccm、gcm</p></td>
+</tr>
+<tr class="row-odd"><td><p>akcipher</p></td>
+<td><p>非对称算法TA，
+包含签名验签、加解密，支持算法：rsa、ecdsa、sm2</p></td>
+</tr>
+<tr class="row-even"><td><p>hb_secure_save</p></td>
+<td><p>安全存储TA，提供密钥管理功能</p></td>
+</tr>
+<tr class="row-odd"><td><p>hb_secure_storage</p></td>
+<td><p>安全存储TA，提供REE FS和RPMB的读写功能</p></td>
+</tr>
+<tr class="row-even"><td><p>kpp</p></td>
+<td><p>密钥协商TA，支持算法：ecdh、x25519、x448、sm2</p></td>
+</tr>
+<tr class="row-odd"><td><p>md</p></td>
+<td><p>摘要算法TA，支持算法：HASH、hmac、cmac</p></td>
+</tr>
+<tr class="row-even"><td><p>skcipher</p></td>
+<td><p>对称加密算法TA，支持算法：aes、sm4</p></td>
+</tr>
+</tbody>
+</table>
+<p>在编译OP-TEE时，会同步编译上述TA，并将编译后的.ta文件拷贝到根文件系统中，镜像烧录之后，用户可以在板端<code class="docutils literal notranslate"><span class="pre">/system/lib/optee_armtz/</span></code>找到此类TA。</p>
+</section>
+<section id="pkcs11-ta">
+<h2 id="pkcs11-ta"><span class="section-number">3.4.8. </span>Pkcs11 TA<a class="headerlink" href="#pkcs11-ta" title="Link to this heading">¶</a></h2>
+<p>TEE底层加解密算法有2种实现方式：一种是基于HSM实现，如Hobot TA中使用的密码学算法；另一种是基于OP-TEE OS内部算法库实现，即本节介绍的Pkcs11 TA中使用的密码学算法。</p>
+<ul class="simple">
+<li><p>TEE基于OP-TEE OS算法库实现的TA，支持的算法类型包括：AES/RSA/ECDSA/SHA224/SHA256/SHA384/SHA512/HMAC。</p></li>
+<li><p>TEE基于OP-TEE OS算法库实现的TA，GP接口的使用方式符合GP标准。</p></li>
+<li><p>用户使用Pkcs11 TA，需要在REE侧自研（或移植）上层用户库，地平线不提供上层库的支持。</p></li>
+<li><p>移植开源pkcs11_tool工具，作为Pkcs11 TA的调试Sample，客户可以使用该工具进行功能调试，且其使用方式遵循开源标准。使用示例如下：<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E08_Crypto/optee_pkcs11_sample/bin/pkcs11-tool</span> <span class="pre">--module</span> <span class="pre">/system/lib/libckteec.so</span> <span class="pre">--slot-index</span> <span class="pre">0</span> <span class="pre">--init-token</span> <span class="pre">--label</span> <span class="pre">softtoken0</span> <span class="pre">--so-pin</span> <span class="pre">123456</span> <span class="pre">--init-pin</span> <span class="pre">--pin</span> <span class="pre">654321</span></code>。</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>如果有服务需要访问OP-TEE，比如使用加解密、安全存储等，需要在tee-supplicant之后启动。</p>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="3. OP-TEE开发使用手册"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3. </span>OP-TEE开发使用手册 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../secure_storage/index.html" title="4. 安全存储"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4. </span>安全存储 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -47,7 +47,7 @@
   
   
     <title>7.2.1. 概况</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -62,11 +62,11 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="7.2.2. 特性" href="j6_sysdev_soc_watchdog_feature.html" />
-    <link rel="prev" title="7.2. watchdog" href="index.html" />
+    <link rel="prev" title="7.2. Watchdog" href="index.html" />
   
    
 
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -162,8 +162,8 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SoC</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.2. </span>watchdog</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SOC</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.2. </span>Watchdog</a></li>
       </ul>
     </div>
   </nav>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -249,7 +249,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">7. SoC</a>
+      <a href="../index.html" class="md-nav__link">7. SOC</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -261,7 +261,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">7.2. watchdog</a>
+      <a href="index.html" class="md-nav__link">7.2. Watchdog</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -384,7 +384,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -481,6 +481,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -505,9 +519,8 @@
             
   <section id="id1">
 <h1 id="j6-sysdev-soc-watchdog-j6-sysdev-soc-watchdog-summary-qnx--page-root"><span class="section-number">7.2.1. </span>概况<a class="headerlink" href="#j6-sysdev-soc-watchdog-j6-sysdev-soc-watchdog-summary-qnx--page-root" title="Link to this heading">¶</a></h1>
-<p>J6X
-Watchdog需要在计时器减为0之前喂狗；若在计时器减为0仍然没有喂狗，将产生FCHM信号至MCU，由MCU来控制重启。</p>
-<p>J6B SoC包含9个看门狗，分布如下：Acore共4个、MCU共2个、VDSP共1个、BPU共1个、HSM共1个，Acore Watchdog具体使用情况如下表所示，其中Watchdog3未配置重启，需要客户自行配置：</p>
+<p>J6X Watchdog需要在计时器减为0之前喂狗；若在计时器减为0仍然没有喂狗，将产生FCHM信号至MCU，由MCU来控制重启。</p>
+<p>J6B SOC包含9个看门狗，分布如下：Acore共4个、MCU共2个、VDSP共1个、BPU共1个、HSM共1个，Acore Watchdog具体使用情况如下表所示，其中Watchdog3未配置重启，需要客户自行配置：</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"></th>
@@ -519,13 +532,13 @@ Watchdog需要在计时器减为0之前喂狗；若在计时器减为0仍然没�
 <td><p>监控QNX进程调度</p></td>
 </tr>
 <tr class="row-odd"><td><p>Watchdog 1</p></td>
-<td><p>Reserved for Users</p></td>
+<td><p>预留给用户</p></td>
 </tr>
 <tr class="row-even"><td><p>Watchdog 2</p></td>
-<td><p>Reserved for Users</p></td>
+<td><p>预留给用户</p></td>
 </tr>
 <tr class="row-odd"><td><p>Watchdog 3</p></td>
-<td><p>Reserved for Users</p></td>
+<td><p>预留给用户</p></td>
 </tr>
 </tbody>
 </table>
@@ -541,7 +554,7 @@ Watchdog需要在计时器减为0之前喂狗；若在计时器减为0仍然没�
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="7.2. watchdog"
+            <a href="index.html" title="7.2. Watchdog"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -550,7 +563,7 @@ Watchdog需要在计时器减为0之前喂狗；若在计时器减为0仍然没�
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.2. </span>watchdog </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.2. </span>Watchdog </span>
               </div>
             </a>
           
