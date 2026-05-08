@@ -17,13 +17,11 @@
     ],
 
     "HELPER_SUPPRESS_FILE_LIST_S": [
-    ".cpp",
 	"chipcode/j6b_sdk/out",
     ".conan2"
     ],
 
     "QAC_SYNC_PATH_BLACKLIST": [
-    ".cpp",
 	"chipcode/j6b_sdk/out",
     ".conan2"
     ],
