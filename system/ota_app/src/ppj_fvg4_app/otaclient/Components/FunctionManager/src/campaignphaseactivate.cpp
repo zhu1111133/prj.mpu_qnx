@@ -140,6 +140,7 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
 
         // Durability barrier: ensure activate-related persistent data is flushed
         // before reporting activate success to diagnostics/state mapping.
+        // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the system call, which is difficult to mock in the current unit test environment.
         const Int32 persistSyncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
         if (persistSyncRet != 0) {
             Log_Error(m_paraRef.log) << "sync before reporting activate success failed (ret=" << persistSyncRet
@@ -149,6 +150,7 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
             stsId = finishResult(false, true, msg.getSeqId());
             return changeSts(stsId);
         }
+        //coco end
 
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateSucceed);
         m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(25));

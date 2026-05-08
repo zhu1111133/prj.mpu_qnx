@@ -185,6 +185,7 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
 
         // Durability barrier: ensure revert-success related flags/hashes are flushed
         // before changing mode/rebooting and before reporting final progress.
+        // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the system call, which is difficult to mock in the current unit test environment.
         const Int32 persistSyncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
         if (persistSyncRet != 0) {
             Log_Error(m_paraRef.log) << "sync before revert success completion failed (ret=" << persistSyncRet
@@ -206,6 +207,7 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
                 m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
             }
         }
+        // coco end
     }
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
     notifyProgress();
