@@ -27,6 +27,9 @@
 #include "jsonpersistence.hpp"
 #include "fileUtility.hpp"
 
+// PRQA S 2328, 2336, 2445, 3803 EOF 
+// 2328, 2336, 2445 # Small immutable local lookup table keeps the key classification self-contained; runtime init and elided braces are acceptable here
+// 3803 # save(config) returns a stream reference for chaining; persistence outcome is checked through stream state immediately after the call
 namespace bosch
 {
 namespace bsw
