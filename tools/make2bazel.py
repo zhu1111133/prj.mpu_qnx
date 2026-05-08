@@ -292,6 +292,78 @@ def parse_kconfig(path):
     return deps
 
 
+def resolve_kconfig_deps(target, comp_dir, ws_root):
+    """Resolve raw Kconfig dep names to proper Bazel labels or drop them.
+
+    Kconfig 'select HB_PKG_FOO_DEV' produces raw name 'foo_dev'.
+    This function searches the workspace for a matching directory and
+    converts it to a label like '//path/to/foo:foo_headers'.
+    If the dep is already covered by an existing label, it is skipped.
+    """
+    resolved = []
+    for dep in target.deps:
+        # Already a proper Bazel label — keep as-is
+        if dep.startswith('//') or dep.startswith(':'):
+            resolved.append(dep)
+            continue
+
+        # Raw Kconfig name — try to resolve
+        # Strip _dev suffix (dpkg packaging concept, not a real target)
+        base = re.sub(r'_dev$', '', dep)
+        # Try name variants: as-is, with hyphens, with lib prefix stripped
+        variants = [base]
+        if '_' in base:
+            variants.append(base.replace('_', '-'))
+        if base.startswith('lib'):
+            variants.append(base[3:])
+
+        # Search directories relative to the component
+        search_roots = []
+        # Sibling dirs (e.g. hbre/libefuse -> hbre/*)
+        parent = os.path.dirname(comp_dir)
+        if os.path.isdir(parent):
+            search_roots.append(parent)
+        # external/ sibling
+        ext_dir = os.path.join(parent, '..', 'external')
+        if os.path.isdir(ext_dir):
+            search_roots.append(os.path.normpath(ext_dir))
+        # Also search deeper (e.g. hbre/camsys/libvpf)
+        grandparent = os.path.dirname(parent)
+        if os.path.isdir(grandparent):
+            search_roots.append(grandparent)
+
+        label = None
+        for variant in variants:
+            for root in search_roots:
+                # Direct child
+                candidate = os.path.join(root, variant)
+                if os.path.isdir(candidate):
+                    rel = os.path.relpath(candidate, ws_root).replace(os.sep, '/')
+                    pkg_name = os.path.basename(rel)
+                    label = '//' + rel + ':' + pkg_name + '_headers'
+                    break
+                # Search one level deeper
+                for sub in os.listdir(root) if os.path.isdir(root) else []:
+                    candidate = os.path.join(root, sub, variant)
+                    if os.path.isdir(candidate):
+                        rel = os.path.relpath(candidate, ws_root).replace(os.sep, '/')
+                        pkg_name = os.path.basename(rel)
+                        label = '//' + rel + ':' + pkg_name + '_headers'
+                        break
+                if label:
+                    break
+            if label:
+                break
+
+        if label:
+            # Skip if already covered by an existing dep
+            if label not in resolved:
+                resolved.append(label)
+        # else: unresolvable (external system lib like libssl) — silently drop
+
+    target.deps = resolved
+
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # Main Analysis
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -691,6 +763,9 @@ def post_process_target(target, comp_dir, workspace_root):
     if ext_inc_copts:
         target.copts = ext_inc_copts + list(target.copts)
 
+    # Resolve raw Kconfig dep names to proper Bazel labels
+    resolve_kconfig_deps(target, comp_dir, ws_root)
+
     # Add dep labels
     for info in sorted(dep_map.values(), key=lambda x: x['label']):
         if info['label'] not in target.deps:
@@ -708,6 +783,7 @@ def post_process_target(target, comp_dir, workspace_root):
     # SDK -L paths are already set by toolchain default_link_flags
     if linkopts:
         target.linkopts = linkopts
+
 
     return dep_map
 
@@ -1108,11 +1184,74 @@ def _generate_single_target(target, comp_dir):
 # Directory Walker (recursive mode)
 # ═══════════════════════════════════════════════════════════════════════════════
 
+def _delegation_targets(dirpath):
+    """If the Makefile in dirpath only delegates building to subdirectories
+    (no local source files to compile), return the list of subdir names it
+    delegates to. Otherwise return [].
+
+    The component's BUILD.bazel should live at the parent (delegating) level
+    rather than inside each delegated subdir, since the parent represents the
+    logical component.
+    """
+    # If the directory has any local C/C++ sources, it's a real build dir
+    try:
+        for f in os.listdir(dirpath):
+            if f.endswith(('.c', '.cpp', '.cc', '.cxx', '.S', '.s')):
+                return []
+    except OSError:
+        return []
+
+    text = ''
+    for mf_name in ('Makefile', 'makefile', 'GNUmakefile'):
+        mf_path = os.path.join(dirpath, mf_name)
+        if os.path.isfile(mf_path):
+            try:
+                text += Path(mf_path).read_text(errors='replace') + '\n'
+            except Exception:
+                pass
+
+    if not text:
+        return []
+
+    targets = set()
+    # "$(MAKE) -C <subdir>" or "${MAKE} -C <subdir>"
+    for m in re.finditer(r'\$[\(\{]MAKE[\)\}]\s+(?:[\w=\-]+\s+)*-C\s+(\S+)', text):
+        sub = m.group(1).strip().rstrip('/')
+        # Skip variable references
+        if sub and not sub.startswith('$') and not sub.startswith('-'):
+            targets.add(sub)
+
+    # SUBDIRS/EARLY_DIRS/LATE_DIRS = a b c   (with recurse.mk)
+    if 'recurse.mk' in text or '$(MAKE)' in text or '${MAKE}' in text:
+        for m in re.finditer(
+            r'^\s*(?:SUB(?:_)?DIRS|EARLY_DIRS|LATE_DIRS|DIRS)\s*[:+]?=\s*([^\n#]+)',
+            text, re.MULTILINE):
+            for tok in m.group(1).split():
+                tok = tok.strip().rstrip('/')
+                if tok and not tok.startswith('$') and not tok.startswith('-'):
+                    targets.add(tok)
+
+    # Only treat as delegating if the listed subdirs actually exist
+    valid = []
+    for t in sorted(targets):
+        sub_path = os.path.join(dirpath, t)
+        if os.path.isdir(sub_path):
+            valid.append(t)
+    return valid
+
+
 def find_makefile_dirs(root_dir):
-    """Find all directories containing Makefiles under root_dir."""
+    """Find directories containing Makefiles under root_dir.
+
+    When a directory's Makefile only delegates to subdirectories (e.g.
+    "$(MAKE) -C src"), keep the PARENT (component-level) directory and
+    SKIP the delegated subdirectories. This keeps one BUILD.bazel per
+    logical component rather than one per Makefile.
+    """
     makefile_names = {'Makefile', 'makefile', 'GNUmakefile', 'Makefile.qnx',
                      'common.mk', 'Makefile.in'}
     dirs = []
+    skip_paths = set()
     for dirpath, dirnames, filenames in os.walk(root_dir):
         base = os.path.basename(dirpath)
         if base in ('out', 'build', '.git', 'DEBIAN', '__pycache__', 'node_modules'):
@@ -1120,7 +1259,17 @@ def find_makefile_dirs(root_dir):
             continue
         if makefile_names.intersection(filenames):
             dirs.append(dirpath)
-    return sorted(dirs)
+            # If this dir delegates to subdirs, mark them for skipping
+            for sub in _delegation_targets(dirpath):
+                skip_paths.add(os.path.abspath(os.path.join(dirpath, sub)))
+    # Filter out delegated subdirs (and any deeper dirs under them)
+    filtered = []
+    for d in dirs:
+        d_abs = os.path.abspath(d)
+        if any(d_abs == sp or d_abs.startswith(sp + os.sep) for sp in skip_paths):
+            continue
+        filtered.append(d)
+    return sorted(filtered)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
