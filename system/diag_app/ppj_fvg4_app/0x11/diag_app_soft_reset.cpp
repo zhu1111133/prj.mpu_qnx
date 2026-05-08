@@ -15,28 +15,28 @@
 #include <chrono> 
 #include <thread> 
 
-
-namespace {
-
-ara::core::Future<void> MakeGeneralProgrammingFailureFuture() noexcept
-{
-    try {
-        ara::core::Promise<void, ara::core::ErrorCode> promise;
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
-        return promise.get_future();
-    } catch (const std::exception&) {
-        return {};
-    }
-}
-
-} // namespace
-
 using diagapp::SID_ECU_RESET;
 using diagapp::POS_RESP_ECU_RESET;
 using diagapp::ARRAY_INDEX_0;
 using diagapp::MAX_RESP_BUFFER_SIZE;
 
 namespace diagapp { 
+
+namespace {
+
+ara::core::Future<void> MakeGeneralProgrammingFailureFuture() noexcept
+{
+    ara::core::Promise<void, ara::core::ErrorCode> promise;
+    promise.SetError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure);
+    return promise.get_future();
+}
+
+void LogException(const char* function_name, const std::exception& exception) noexcept
+{
+    std::cerr << "[ERROR] " << function_name << " failed: " << exception.what() << std::endl;
+}
+
+} // namespace
 
 
 EcuResetSoftResetHandler::EcuResetSoftResetHandler( const ara::core::StringView& root_ctx )
@@ -55,15 +55,19 @@ EcuResetSoftResetHandler::~EcuResetSoftResetHandler() noexcept = default;
 // PRQA S 2008 ++# Signature required by base class/interface; cannot change to reference.
 ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
-    std::ignore = enable;
-    std::ignore = metaInfo;
-    std::ignore = cancellationHandler;
-    try {
+    try
+    {
+        std::ignore = enable;
+        std::ignore = metaInfo;
+        std::ignore = cancellationHandler;
         std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
-        ara::core::Promise<void, ara::core::ErrorCode> promise;
+        ara::core::Promise<void> promise;
         promise.set_value();
         return promise.get_future();
-    } catch (const std::exception&) {
+    }
+    catch (const std::exception& exception)
+    {
+        LogException("EcuResetSoftResetHandler::EnableRapidShutdown", exception);
         return MakeGeneralProgrammingFailureFuture();
     }
 }
@@ -73,7 +77,8 @@ ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enab
 ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
-    try {
+    try
+    {
         std::cout << "[INFO] EcuResetSoftResetHandler::RequestReset called, resetType: "
                   << static_cast<uint32_t>(resetType) << ", id: ";
 
@@ -82,11 +87,12 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
         std::ignore = cancellationHandler;
 
         ara::core::Promise<void, ara::core::ErrorCode> promise;
-
+          
         // UDS ECU Reset request (SID + subfunction)
         std::vector<std::uint8_t> request_msg;
         request_msg.push_back(SID_ECU_RESET); // Service ID for ECU Reset
         request_msg.push_back(SUBFUNC_SOFT_RESET); // Soft-reset subfunction
+    
 
         std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
         // Send request over IPC and wait for the response buffer to be filled
@@ -104,16 +110,20 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
             promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         }
 
+
         return promise.get_future();
-    } catch (const std::exception&) {
+    }
+    catch (const std::exception& exception)
+    {
+        LogException("EcuResetSoftResetHandler::RequestReset", exception);
         return MakeGeneralProgrammingFailureFuture();
     }
 }
 // PRQA S 2008 --
 
 void EcuResetSoftResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo) {
-
-    try {
+    try
+    {
         std::cout << "[INFO] EcuResetSoftResetHandler::ExecuteReset called." << std::endl;
         std::ignore = metaInfo;
         // Send back the same tx_id received earlier(in RequestReset method) so the MCU can match this ACK to the original request.
@@ -121,13 +131,21 @@ void EcuResetSoftResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo)
         ack_msg.push_back(SID_ACK);
         ack_msg.push_back(this->tx_id_from_response);
         // Send the ACK over IPC to trigger the actual soft-reset on the MCU
-        std::ignore = ipc_send_msg(ack_msg);
+        const diagapp::IpcResult ack_result = ipc_send_msg(ack_msg);
+        if (ack_result != diagapp::IpcResult::Ok)
+        {
+            std::cerr << "[ERROR] EcuResetSoftResetHandler::ExecuteReset ACK IPC send failed with code: "
+                      << static_cast<std::uint32_t>(ack_result) << std::endl;
+        }
 
         std::cout << "[INFO] Soft reset trigger on MCU via IPC." << std::endl;
-    } catch (const std::exception&) {
-        return;
+    }
+    catch (const std::exception& exception)
+    {
+        LogException("EcuResetSoftResetHandler::ExecuteReset", exception);
     }
 
+    
 }
 
 

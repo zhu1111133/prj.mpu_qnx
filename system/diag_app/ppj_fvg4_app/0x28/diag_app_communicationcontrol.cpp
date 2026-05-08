@@ -15,23 +15,20 @@
 #include <thread> 
 
 namespace diagapp { 
-
-namespace {
-
-ara::core::Future<ara::diag::GenericUDSService::OperationOutput> MakeGeneralProgrammingFailureFuture() noexcept
+//PRQA S 2017,2323,4632,4331,2008,1800,4117,4102,3008,3010,4687,2427 EOF
+namespace
 {
-    try {
-        ara::core::Promise<ara::diag::GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
-        promise.SetError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure);
-        return promise.get_future();
-    } catch (const std::exception&) {
-        return {};
-    }
+constexpr std::size_t kCommunicationControlRequestLength{2U};
+
+ara::core::Future<ara::diag::GenericUDSService::OperationOutput>
+MakeGeneralProgrammingFailureFuture() noexcept
+{
+    ara::core::Promise<ara::diag::GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
+    promise.SetError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure);
+    return promise.get_future();
+}
 }
 
-} // namespace
-
-//PRQA S 2017,2323,4632,4331,2008,1800,4117,4102,3008,3010,4687,2427 EOF
 GenericCommunicationControlUdsServiceAppl::GenericCommunicationControlUdsServiceAppl(const ara::core::StringView& context)
    : ara::diag::GenericUDSService{ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x28")}
 {
@@ -40,40 +37,53 @@ GenericCommunicationControlUdsServiceAppl::GenericCommunicationControlUdsService
 
 GenericCommunicationControlUdsServiceAppl::~GenericCommunicationControlUdsServiceAppl() noexcept = default;
 
-// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
+// PRQA S 2008 ++ # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunicationControlUdsServiceAppl::HandleMessage(
     std::uint8_t sid,
     ara::core::Span<const std::uint8_t> request_data,
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
+// PRQA S 2008 --
+
 {
-    try {
+    try
+    {
         std::ignore = meta_info;
         std::ignore = cancellation_handler;
 
         ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
+
+        if (request_data.size() != kCommunicationControlRequestLength)
+        {
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+            return promise.get_future();
+        }
+
         std::vector<std::uint8_t> request_msg;
         request_msg.push_back(sid);
         for (const auto& byte : request_data) {
             request_msg.push_back(byte);
         }
+   
 
         std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
         const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
-
+      
         if (result == diagapp::IpcResult::Ok)
         {
             if(response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT) 
             {
+             
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
                 return promise.get_future();
 
             }  
             else if(response_msg[ARRAY_INDEX_0] == NRC_REQUEST_OUT_OF_RANGE) 
             {
+                
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
                 return promise.get_future();
-
+        
             }
             else
             {
@@ -84,12 +94,15 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
                 return promise.get_future();
             } 
         }
-
-        promise.SetError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure);
-        return promise.get_future();
-    } catch (const std::exception&) {
+        else
+        {
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure);
+            return promise.get_future();
+        }
+    }
+    catch (const std::exception&)
+    {
         return MakeGeneralProgrammingFailureFuture();
     }
 }
 } // namespace diagapp
-
