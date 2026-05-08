@@ -35,7 +35,7 @@ namespace bsw
 namespace otaclient
 {
 using bosch::bsw::swupdate::per::Persistence;
-static const String TRANSFERID_DELIM = " ";
+const String TRANSFERID_DELIM = " ";
 
 class OtaPersistence
 {
@@ -434,6 +434,25 @@ public:
     static UInt64 getFileDownloadedSize(const Persistence::Ptr& per, UInt64 defaultValue)
     {
         const String FLAG{"FileDownloadedSize"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
+    // - test for system mode
+    // enum class ModeType : UInt8
+    // {
+    //     kUpdate = 0,
+    //     kNormal = 1,
+    //     kInvalid = 0xFF,
+    // };
+    static void setSystemMode(const Persistence::Ptr& per, UInt8 value)
+    {
+        const String FLAG{"SystemMode"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+
+    static UInt8 getSystemMode(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"SystemMode"};
         return per->GetValue(FLAG, defaultValue);
     }
 

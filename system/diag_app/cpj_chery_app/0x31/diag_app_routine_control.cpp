@@ -17,10 +17,10 @@ bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
                                    std::vector<uint8_t>& response_msg,
                                    ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode>& promise)
 {
-    const int result = ipc_request_response(request_msg, response_msg);
+    const std::int32_t result = diagapp::ipc_request_response(request_msg, response_msg);
     if (result != 0)
     {
-        std::cout << "ipc_request_response:" << result << std::endl;
+        std::cout << "diagapp::ipc_request_response:" << result << std::endl;
     }
 
     if (result <= 0 || response_msg.empty())
@@ -63,10 +63,10 @@ bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
         poll_msg.push_back(txid);
 
         response_msg.resize(MAX_RESP_BUFFER_SIZE);
-        const int poll_result = ipc_request_response(poll_msg, response_msg);
+        const std::int32_t poll_result = diagapp::ipc_request_response(poll_msg, response_msg);
         if (poll_result != 0)
         {
-            std::cout << "[INFO] ipc_request_response:" << poll_result << std::endl;
+            std::cout << "[INFO] diagapp::ipc_request_response:" << poll_result << std::endl;
             std::cout << "[INFO] response_msg 1: " << static_cast<int>(response_msg[ARRAY_INDEX_1]) << std::endl;
         }
 
@@ -133,6 +133,21 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         reqDataLen = 2U;
         resDataLen = 3U;
     }
+    else if (RID_4082 == routineId)
+    {
+        reqDataLen = 2U;
+        resDataLen = 3U;
+    }
+    else if (RID_800B == routineId)
+    {
+        reqDataLen = 12U;
+        resDataLen = 1U;
+    }
+    else if (RID_800C == routineId)
+    {
+        reqDataLen = 0U;
+        resDataLen = 1U;
+    }
     else
     {
         /// do nothing
@@ -155,10 +170,10 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             request_msg.push_back(static_cast<uint8_t>(routineId & G_CONST_MASK_VALUE));
 
             std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-            const int result = ipc_request_response(request_msg, response_msg);
+            const std::int32_t result = diagapp::ipc_request_response(request_msg, response_msg);
             if (result != 0)
             {
-                std::cout << "ipc_request_response:" << result << std::endl;
+                std::cout << "diagapp::ipc_request_response:" << result << std::endl;
             }
 
             if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_ROUTINE_CONTROL)
@@ -174,6 +189,9 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         }
         case RID_4081:
         case RID_4084:
+        case RID_4082:
+        case RID_800B:
+        case RID_800C:
         {
             const std::vector<std::uint8_t> reqData{requestData.begin(), requestData.end()};
 
@@ -224,31 +242,22 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         }
         case RID_4085:
         {
-            ara::diag::GenericRoutine::OperationOutput operationOutput{};
-
-            std::vector<std::uint8_t> data(6, 0x00);
-            operationOutput.responseData.assign(data.begin(), data.end());
-            promise.set_value(operationOutput);
+            /// Ethernet will link down and link up, so perform the ethernet diag by CAN
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
 
             break;
         }
         case RID_4086:
         {
-            ara::diag::GenericRoutine::OperationOutput operationOutput{};
-
-            std::vector<std::uint8_t> data(1, 0x00);
-            operationOutput.responseData.assign(data.begin(), data.end());
-            promise.set_value(operationOutput);
+            /// Ethernet will link down and link up, so perform the ethernet diag by CAN
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
 
             break;
         }
         case RID_4087:
         {
-            ara::diag::GenericRoutine::OperationOutput operationOutput{};
-
-            std::vector<std::uint8_t> data(2, 0x00);
-            operationOutput.responseData.assign(data.begin(), data.end());
-            promise.set_value(operationOutput);
+            /// Ethernet will link down and link up, so perform the ethernet diag by CAN
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
 
             break;
         }
@@ -276,6 +285,9 @@ DiagCustomerRid::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_
     {
         case RID_4081:
         case RID_4084:
+        case RID_4082:
+        case RID_800B:
+        case RID_800C:
         {
             if (g_ipc_is_ready.load() == false)
             {
@@ -335,10 +347,36 @@ DiagCustomerRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
 
+    uint8_t resDataLen = 0U;
+
+    if ((RID_4081 == routineId) || (RID_4084 == routineId))
+    {
+        resDataLen = 5U;
+    }
+    else if (RID_4082 == routineId)
+    {
+        resDataLen = 9U;
+    }
+    else if (RID_800B == routineId)
+    {
+        resDataLen = 3U;
+    }
+    else if (RID_800C == routineId)
+    {
+        resDataLen = 7U;
+    }
+    else
+    {
+        /// do nothing
+    }
+
     switch (routineId)
     {
         case RID_4081:
         case RID_4084:
+        case RID_4082:
+        case RID_800B:
+        case RID_800C:
         {
             if (g_ipc_is_ready.load() == false)
             {
@@ -368,7 +406,7 @@ DiagCustomerRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
                 else
                 {
                     std::cout << "[INFO] response_msg 0 is 71 " << std::endl;
-                    std::ignore = SetPositiveResponse(response_msg, 5U, promise);
+                    std::ignore = SetPositiveResponse(response_msg, resDataLen, promise);
                 }
             }
             else

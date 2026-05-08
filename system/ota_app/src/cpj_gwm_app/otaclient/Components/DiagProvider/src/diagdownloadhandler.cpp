@@ -29,6 +29,12 @@
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
 #include "otaclientpath.hpp"
+#include <cstdint>
+
+// PRQA S 5003, 2442 EOF
+// PRQA S 2442, 5003 EOF
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
 namespace bosch
 {
@@ -36,6 +42,21 @@ namespace bsw
 {
 namespace otaclient
 {
+
+namespace
+{
+uint64_t updateFileSize = 0;
+}  // namespace
+
+uint64_t getUpdateFileSize()
+{
+    return updateFileSize;
+}
+
+void setUpdateFileSize(uint64_t size)
+{
+    updateFileSize = size;
+}
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
@@ -91,6 +112,8 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
+    setUpdateFileSize(transferReq.fileSize);
+    Log_Info(m_paraRef.log) << "[OTA] updateFileSize set to: " << getUpdateFileSize();
     if(transferReq.fileSize > 0x1400000)// 20MB
     {
         const std::string ucmDirPath = "/ota/bsw/ucm";
@@ -117,6 +140,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
         msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
         // ToDo get the file size
         msgPtr->setFileSize(transferReq.fileSize);
+        m_providerPtr->setCRCdContext(100);  // update
     }
     else
     {
@@ -133,6 +157,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
         msgPtr->setFilepath(ota_paths::SEC_SIGN_PATH);
         // ToDo get the file size
         msgPtr->setFileSize(transferReq.fileSize);
+        m_providerPtr->setCRCdContext(101);  // sign
     }
     const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
@@ -248,7 +273,6 @@ void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
 void DiagDownloadHandler::diagRequestingtoTransferFileRes(Message& msg)
 {
     STUB;
-    UInt16 servicemode = 0;
     UDS_38_RequestingtoTransferFileAck udsRequestingtoTransferFileAck{};
 
     if (!msg.isError()) {

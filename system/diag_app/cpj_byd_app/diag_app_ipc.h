@@ -40,6 +40,17 @@ namespace diagapp {
   //Service identifier for Control DTC Setting
   constexpr uint8_t SID_CONTROL_DTC = 0x85;
 
+  //Service identifier for Routine service
+  constexpr uint8_t SID_ROUTINE_CONTROL = 0x31;
+  //subfunction for start routine
+  constexpr uint8_t SUBFUNC_START_ROUTINE = 0x01;
+  //subfunction for stop routine
+  constexpr uint8_t SUBFUNC_STOP_ROUTINE = 0x02;
+  //subfunction for request routine results
+  constexpr uint8_t SUBFUNC_REQUEST_ROUTINE_RESULTS = 0x03;
+  //POSITIVE RESPONSE for Routine control
+  constexpr uint8_t POS_RESP_ROUTINE_CONTROL = 0x71;
+
  //subfunction for soft reset
  constexpr uint8_t SUBFUNC_SOFT_RESET = 0x03;
 
@@ -73,6 +84,7 @@ namespace diagapp {
  constexpr uint8_t ARRAY_INDEX_1 = 0x01U;
  constexpr uint8_t ARRAY_INDEX_2 = 0x02U;
  constexpr uint8_t ARRAY_INDEX_3 = 0x03U;
+ constexpr uint8_t ARRAY_INDEX_4 = 0x04U;
 
  //Security access service SID
  constexpr uint8_t SID_SECURITY_ACCESS = 0x27;

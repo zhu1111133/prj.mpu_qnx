@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <string>
 #include <vector>
 #include <cstdint>
@@ -10,6 +11,8 @@
 #undef protected
 #undef private
 
+#include "otaclient_cmdline.hpp"
+
 #include "gtest/gtest.h"
 
 using namespace bosch::bsw;
@@ -18,6 +21,7 @@ using namespace bosch::bsw::otaclient;
 class DiagProviderTest : public ::testing::Test {
 protected:
     void SetUp() override {
+        stubResetSecurebootResult();
         m_log = std::make_shared<swupdate::log::Logger>();
         m_per = std::make_shared<swupdate::per::Persistence>();
         m_per2 = std::make_shared<swupdate::per::Persistence>();
@@ -25,6 +29,14 @@ protected:
         m_event = std::make_shared<swupdate::com::Event>();
         m_provider = std::make_shared<DiagProvider>(*m_paraRef, m_event);
     }
+
+    void TearDown() override {
+        OtaPersistence::resetOverrides();
+        ara::core::stubResetFutureTimeoutCount();
+        m_provider->getEvent().clearSentEvents();
+        m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::Idle);
+    }
+
     swupdate::log::Logger::Ptr m_log;
     swupdate::per::Persistence::Ptr m_per;
     swupdate::per::Persistence::Ptr m_per2;
@@ -251,10 +263,61 @@ TEST_F(DiagProviderTest, DiagProgramDepedenceCheck_ReturnsFuture) {
     EXPECT_NO_THROW(f.get());
 }
 
+TEST_F(DiagProviderTest, DiagProgramDepedenceCheck_TimeoutReturnsVehicleStatusFailAck) {
+    ara::core::stubSetFutureTimeoutCount(1U);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagProgramDepedenceCheck(payload);
+    const auto ack = f.get();
+
+    EXPECT_EQ(ack.getIndicates(),
+              static_cast<UInt8>(RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::VehicleStatusFail));
+    EXPECT_TRUE(m_provider->m_promiseMap.empty());
+}
+
 TEST_F(DiagProviderTest, DiagVersionInstallation_ReturnsFuture) {
     Vector<UInt8> payload{};
     auto f = m_provider->diagVersionInstallation(payload);
     EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagProviderTest, DiagVersionInstallation_WhenSecurebootDisabledParseSuccess_ReturnsFuture) {
+    stubSetSecurebootResult(false, CmdlineParseError::Success);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagVersionInstallation(payload);
+
+    EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagProviderTest, DiagVersionInstallation_WhenSecurebootDisabledParseOpenFailed_ReturnsFuture) {
+    stubSetSecurebootResult(false, CmdlineParseError::OpenFailed);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagVersionInstallation(payload);
+
+    EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagProviderTest, DiagVersionInstallation_WhenSecurebootEnabled_ReturnsFuture) {
+    stubSetSecurebootResult(true, CmdlineParseError::Success);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagVersionInstallation(payload);
+
+    EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagProviderTest, DiagVersionInstallation_TimeoutReturnsFailureAck) {
+    ara::core::stubSetFutureTimeoutCount(1U);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagVersionInstallation(payload);
+    const auto ack = f.get();
+
+    EXPECT_EQ(ack.getIndicates(),
+              static_cast<UInt8>(RID_DD03_VersionInstallationStartAck::IndicatesType::Failure));
+    EXPECT_TRUE(m_provider->m_promiseMap.empty());
 }
 
 TEST_F(DiagProviderTest, DiagSecuritySignatureVerify_ReturnsFuture) {
@@ -263,9 +326,32 @@ TEST_F(DiagProviderTest, DiagSecuritySignatureVerify_ReturnsFuture) {
     EXPECT_NO_THROW(f.get());
 }
 
+TEST_F(DiagProviderTest, DiagSecuritySignatureVerify_TimeoutReturnsOemSignatureFailsAck) {
+    ara::core::stubSetFutureTimeoutCount(1U);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagSecuritySignatureVerify(payload);
+    const auto ack = f.get();
+
+    EXPECT_EQ(ack.getIndicates(),
+              static_cast<UInt8>(RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails));
+    EXPECT_TRUE(m_provider->m_promiseMap.empty());
+}
+
 TEST_F(DiagProviderTest, DiagSecurityVerify_ReturnsFuture) {
     auto f = m_provider->diagSecurityVerify();
     EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagProviderTest, DiagSecurityVerify_TimeoutReturnsSignatureVerifyFailAck) {
+    ara::core::stubSetFutureTimeoutCount(1U);
+
+    auto f = m_provider->diagSecurityVerify();
+    const auto ack = f.get();
+
+    EXPECT_EQ(ack.getIndicates(),
+              static_cast<UInt8>(SecurityVerifyStartAck::IndicatesType::SignatureVerifyResult_FAIL));
+    EXPECT_TRUE(m_provider->m_promiseMap.empty());
 }
 
 TEST_F(DiagProviderTest, DiagInstallProgressObtaining_ReturnsFuture) {
@@ -276,6 +362,16 @@ TEST_F(DiagProviderTest, DiagInstallProgressObtaining_ReturnsFuture) {
 TEST_F(DiagProviderTest, DiagGetActiveBootChainReq_ReturnsFuture) {
     auto f = m_provider->diagGetActiveBootChainReq();
     EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagProviderTest, DiagGetActiveBootChainReq_TimeoutReturnsDefaultOutput) {
+    ara::core::stubSetFutureTimeoutCount(1U);
+
+    auto f = m_provider->diagGetActiveBootChainReq();
+    const auto out = f.get();
+
+    EXPECT_TRUE(out.bootchain.empty());
+    EXPECT_TRUE(m_provider->m_promiseMap.empty());
 }
 
 // ── Res callbacks ──
@@ -317,6 +413,20 @@ TEST_F(DiagProviderTest, DiagVersionInstallationRes_Success) {
     EXPECT_NO_THROW(m_provider->diagVersionInstallationRes(msg));
     EXPECT_EQ(m_provider->m_promiseMap.count(50), 0u);
     EXPECT_EQ(m_provider->m_installStatus, DiagGetResultInd::DiagGetResultDef::kInstalling);
+}
+
+TEST_F(DiagProviderTest, DiagVersionInstallationRes_UnknownSeq_DropsResponse) {
+    Promise<RID_DD03_VersionInstallationStartAck> p;
+    auto f = p.get_future();
+    m_provider->safeMapEmplace(60, std::move(p));
+
+    swupdate::com::Message msg;
+    msg.seqId_ = 61;
+    msg.error_ = false;
+
+    EXPECT_NO_THROW(m_provider->diagVersionInstallationRes(msg));
+    EXPECT_EQ(m_provider->m_promiseMap.count(60), 1u);
+    EXPECT_TRUE(m_provider->getEvent().sentEvents.empty());
 }
 
 TEST_F(DiagProviderTest, DiagSecuritySignatureVerifyRes_Success) {
@@ -399,6 +509,177 @@ TEST_F(DiagProviderTest, DiagInstallProgressInd_DynamicCastFail) {
     swupdate::com::Message msg;
     msg.error_ = false;
     EXPECT_NO_THROW(m_provider->diagInstallationProgressandResultObtainingInd(msg));
+}
+
+TEST_F(DiagProviderTest, DiagPartitionSwitch_ReturnsPendingWhenAlreadyInProgress) {
+    m_provider->m_partitionSwitchStatus = DiagProvider::PartitionSwitchStatus::InProgress;
+    Vector<UInt8> payload{};
+    auto future = m_provider->diagPartitionSwitch(payload);
+    EXPECT_NO_THROW(future.get());
+    EXPECT_TRUE(m_provider->getEvent().sentEvents.empty());
+    EXPECT_EQ(m_provider->m_partitionSwitchStatus, DiagProvider::PartitionSwitchStatus::InProgress);
+}
+
+TEST_F(DiagProviderTest, DiagPartitionSwitch_SendsBootChainEventOnSuccess) {
+    m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::Idle);
+    Vector<UInt8> payload{};
+    auto& event = m_provider->getEvent();
+    event.clearSentEvents();
+    auto future = m_provider->diagPartitionSwitch(payload);
+    EXPECT_NO_THROW(future.get());
+
+    const bool hasBootChainEvent = std::any_of(
+        event.sentEvents.begin(),
+        event.sentEvents.end(),
+        [](const swupdate::com::Event::SentEvent& recorded) {
+            return recorded.eventId == swupdate::com::EventId::EventBootChainProvider;
+        });
+    EXPECT_TRUE(hasBootChainEvent);
+    EXPECT_EQ(m_provider->m_partitionSwitchStatus, DiagProvider::PartitionSwitchStatus::InProgress);
+}
+
+TEST_F(DiagProviderTest, DiagPartitionSwitch_CatchesSendExceptionSetsFailure) {
+    m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::Idle);
+    auto& event = m_provider->getEvent();
+    event.setThrowOnNextSend(true);
+    Vector<UInt8> payload{};
+    auto future = m_provider->diagPartitionSwitch(payload);
+    EXPECT_NO_THROW(future.get());
+    EXPECT_EQ(m_provider->m_partitionSwitchStatus, DiagProvider::PartitionSwitchStatus::Failure);
+}
+
+TEST_F(DiagProviderTest, DiagPartitionSwitch_CatchesUnknownExceptionSetsFailure) {
+    m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::Idle);
+    auto& event = m_provider->getEvent();
+    event.setThrowUnknownOnNextSend(true);
+    Vector<UInt8> payload{};
+    auto future = m_provider->diagPartitionSwitch(payload);
+    EXPECT_NO_THROW(future.get());
+    EXPECT_EQ(m_provider->m_partitionSwitchStatus, DiagProvider::PartitionSwitchStatus::Failure);
+}
+
+TEST_F(DiagProviderTest, GetPartitionSwitchResultAck_SuccessMapsToCompleted) {
+    m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::Success);
+    const auto ack = m_provider->getPartitionSwitchResultAck();
+    EXPECT_EQ(
+        ack.getIndicates(),
+        static_cast<UInt8>(RID_DD04_PartitionSwitchResultAck::IndicatesType::Completed));
+}
+
+TEST_F(DiagProviderTest, GetPartitionSwitchResultAck_FailureMapsToFailed) {
+    m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::Failure);
+    const auto ack = m_provider->getPartitionSwitchResultAck();
+    EXPECT_EQ(
+        ack.getIndicates(),
+        static_cast<UInt8>(RID_DD04_PartitionSwitchResultAck::IndicatesType::Failed));
+}
+
+TEST_F(DiagProviderTest, GetPartitionSwitchResultAck_InProgressMapsToInProgress) {
+    m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::InProgress);
+    const auto ack = m_provider->getPartitionSwitchResultAck();
+    EXPECT_EQ(
+        ack.getIndicates(),
+        static_cast<UInt8>(RID_DD04_PartitionSwitchResultAck::IndicatesType::InProgress));
+}
+
+TEST_F(DiagProviderTest, GetPartitionSwitchResultAck_IdleDefaultsToCompleted) {
+    m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::Idle);
+    const auto ack = m_provider->getPartitionSwitchResultAck();
+    EXPECT_EQ(
+        ack.getIndicates(),
+        static_cast<UInt8>(RID_DD04_PartitionSwitchResultAck::IndicatesType::Completed));
+}
+
+TEST_F(DiagProviderTest, DiagBlockPartitionSwitch_FlagAlreadySet) {
+    OtaPersistence::setBlockPartitionSwitchFlag(m_paraRef->persistence, true);
+    Vector<UInt8> payload{};
+    auto future = m_provider->diagBlockPartitionSwitch(payload);
+    EXPECT_NO_THROW(future.get());
+    EXPECT_TRUE(OtaPersistence::getBlockPartitionSwitchFlag(m_paraRef->persistence, false));
+}
+
+TEST_F(DiagProviderTest, DiagBlockPartitionSwitch_SetsFlagWhenNotSet) {
+    OtaPersistence::resetOverrides();
+    Vector<UInt8> payload{};
+    auto future = m_provider->diagBlockPartitionSwitch(payload);
+    EXPECT_NO_THROW(future.get());
+    EXPECT_TRUE(OtaPersistence::getBlockPartitionSwitchFlag(m_paraRef->persistence, false));
+}
+
+TEST_F(DiagProviderTest, DiagChangeBootChainRes_UpdatesStatusOnSuccess) {
+    Promise<RID_DD04_PartitionSwitchStartAck> promise;
+    auto future = promise.get_future();
+    DiagProvider::DoPromiseType variant{std::move(promise)};
+    const swupdate::com::SeqId seqId = 101u;
+    m_provider->safeMapEmplace(seqId, std::move(variant));
+
+    DiagChangeBootChainRes msg(true);
+    msg.seqId_ = seqId;
+    msg.error_ = false;
+
+    EXPECT_NO_THROW(m_provider->diagChangeBootChainRes(msg));
+    EXPECT_EQ(m_provider->m_partitionSwitchStatus, DiagProvider::PartitionSwitchStatus::Success);
+    EXPECT_FALSE(m_provider->safeMapContains(seqId));
+    EXPECT_NO_THROW(future.get());
+}
+
+TEST_F(DiagProviderTest, DiagChangeBootChainRes_SetsFailureOnNegativeResult) {
+    Promise<RID_DD04_PartitionSwitchStartAck> promise;
+    auto future = promise.get_future();
+    DiagProvider::DoPromiseType variant{std::move(promise)};
+    const swupdate::com::SeqId seqId = 102u;
+    m_provider->safeMapEmplace(seqId, std::move(variant));
+
+    DiagChangeBootChainRes msg(false);
+    msg.seqId_ = seqId;
+    msg.error_ = false;
+
+    EXPECT_NO_THROW(m_provider->diagChangeBootChainRes(msg));
+    EXPECT_EQ(m_provider->m_partitionSwitchStatus, DiagProvider::PartitionSwitchStatus::Failure);
+    EXPECT_FALSE(m_provider->safeMapContains(seqId));
+    EXPECT_NO_THROW(future.get());
+}
+
+TEST_F(DiagProviderTest, DiagChangeBootChainRes_NoPendingPromiseHandledGracefully) {
+    DiagChangeBootChainRes msg(true);
+    msg.seqId_ = 999u;
+    msg.error_ = false;
+    EXPECT_NO_THROW(m_provider->diagChangeBootChainRes(msg));
+}
+
+TEST_F(DiagProviderTest, DiagChangeBootChainRes_ErrorMessageSetsFailure) {
+    swupdate::com::Message msg;
+    msg.seqId_ = 77u;
+    msg.error_ = true;
+    EXPECT_NO_THROW(m_provider->diagChangeBootChainRes(msg));
+    EXPECT_EQ(m_provider->m_partitionSwitchStatus, DiagProvider::PartitionSwitchStatus::Failure);
+}
+
+TEST_F(DiagProviderTest, DiagChangeBootChainRes_DynamicCastFailureSetsFailure) {
+    swupdate::com::Message msg;
+    msg.seqId_ = 310u;
+    msg.error_ = false;
+    EXPECT_NO_THROW(m_provider->diagChangeBootChainRes(msg));
+    EXPECT_EQ(m_provider->m_partitionSwitchStatus, DiagProvider::PartitionSwitchStatus::Failure);
+}
+
+TEST_F(DiagProviderTest, GetPartitionSwitchResultAck_AllStatusesCovered) {
+    using ResultAck = RID_DD04_PartitionSwitchResultAck;
+    m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::Success);
+    EXPECT_EQ(ResultAck::IndicatesType::Completed,
+              static_cast<ResultAck::IndicatesType>(m_provider->getPartitionSwitchResultAck().getIndicates()));
+
+    m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::Failure);
+    EXPECT_EQ(ResultAck::IndicatesType::Failed,
+              static_cast<ResultAck::IndicatesType>(m_provider->getPartitionSwitchResultAck().getIndicates()));
+
+    m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::InProgress);
+    EXPECT_EQ(ResultAck::IndicatesType::InProgress,
+              static_cast<ResultAck::IndicatesType>(m_provider->getPartitionSwitchResultAck().getIndicates()));
+
+    m_provider->setPartitionSwitchStatus(DiagProvider::PartitionSwitchStatus::Idle);
+    EXPECT_EQ(ResultAck::IndicatesType::Completed,
+              static_cast<ResultAck::IndicatesType>(m_provider->getPartitionSwitchResultAck().getIndicates()));
 }
 
 // ── safeMap operations ──

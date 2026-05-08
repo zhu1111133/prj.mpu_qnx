@@ -81,6 +81,7 @@
 		"stdout=serial\0" 				\
 		"stdin=serial\0" 				\
 		"stderr=serial\0"				\
+		"silent=1\0"  \
 		"scriptaddr=0xA8200000\0"     \
 		"kernel_comp_addr_r=0x8a000000\0"  \
 		"kernel_comp_size=0x6000000\0"   \
@@ -120,6 +121,7 @@
 		"tftpboot_initramfs=tftpboot $ramdisk_addr_r ${tftp_path}/$img_ramfs\0"	\
 		"tftpboot_dtb=tftpboot $fdt_addr_r ${tftp_path}/$img_dtb\0"	\
 		"tftpboot_cmd=run ensure_ip; run tftpboot_kernel; run tftpboot_initramfs; run tftpboot_dtb; run hb_fdt_cmd; run hb_tftpboot\0"     \
+		"bootdelay=0\0" \
 		ENV_AB_SELECT_CMD "=" AB_SELECT "\0"   \
 		ENV_AVB_VERIFY_BOOT_CMD "=hb_avb_helper $bootintf $bootdev ${slot_suffix} \0"                         \
 		ENV_ENTER_SAFETY_CMD "=echo \"enter safety mode\"; btype reboot recovery;\0"		\

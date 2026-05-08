@@ -13,6 +13,9 @@
 #include "diag_app_hard_reset.h"
 #include "diag_app_soft_reset.h"
 #include "diag_app_secure_access.h"
+#include "diag_app_routine_control.h"
+#include "diag_app_reportsupportdtc.h"
+#include "diag_app_cleardtc.h"
 #include "diag_app_communicationcontrol.h"
 #include "diag_app_controldtcsetting.h"
 
@@ -77,6 +80,19 @@
 #define DWCEQOS_CMD_TESTMODE7_1120  1126
 #define DWCEQOS_CMD_SQI             1007 // write command
 #define DWCEQOS_CMD_CABLE_TEST      1011
+
+// Define ETH Device Master/Slave
+#define DWCEQOS_CMD_TESTMODE1    1000
+#define DWCEQOS_CMD_TESTMODE2    1001
+#define DWCEQOS_CMD_TESTMODE3    1002
+#define DWCEQOS_CMD_TESTMODE4    1003
+#define DWCEQOS_CMD_TESTMODE5    1004
+#define DWCEQOS_CMD_EXITTESTMODE    1005
+#define DWCEQOS_CMD_LINKSTATUS    1006
+#define DWCEQOS_CMD_SQI    1007
+#define DWCEQOS_CMD_MASTER_SLAVE    1008
+#define DWCEQOS_CMD_READ_TESTMODE  1017
+#define DWCEQOS_CMD_READ_MASTER_SLAVE  1018
 
 static bool g_thread_running = false;
 static char g_link_status;    //PRQA S 2300,2313 //Dv test
@@ -641,6 +657,8 @@ namespace Executable
     public:
         App(const ara::core::StringView& root_ctx)
             : mMyReadWrite(root_ctx)
+            , mGwmReadWrite(root_ctx)
+            , mGwmGenericRid(root_ctx)
             , mEcuResetHandlerHard(root_ctx)
             , mEcuResetHandlerSoft(root_ctx)
             , mSecurityAccessAppl(ara::core::String{root_ctx})
@@ -656,8 +674,10 @@ namespace Executable
                                        "PPortPrototype_SecaLvl29",
                                        SEC_LEVEL29_SUBFUN_29,
                                        SEC_LEVEL29_SUBFUN_2A)
-			, mGenericCommunicationControlUdsServiceAppl(root_ctx)
-			, mGenericControlDtcSettingUdsServiceAppl(root_ctx)
+            , mGenericReadDtcUdsServiceAppl(root_ctx)
+            , mGenericClearDtcUdsServiceAppl(root_ctx)
+            , mGenericCommunicationControlUdsServiceAppl(root_ctx)
+            , mGenericControlDtcSettingUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -666,12 +686,16 @@ namespace Executable
         {
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
+            mGwmReadWrite.Offer();
+            mGwmGenericRid.Offer();
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
 			mSecurityAccessAppl.Offer();
 			mSecurityAccessApplLvl35.Offer();
             mSecurityAccessApplLvl19.Offer();
             mSecurityAccessApplLvl29.Offer();
+			mGenericReadDtcUdsServiceAppl.Offer();
+            mGenericClearDtcUdsServiceAppl.Offer();
 			mGenericCommunicationControlUdsServiceAppl.Offer();
             mGenericControlDtcSettingUdsServiceAppl.Offer();
             printf("[INFO] Service offered\n");
@@ -683,12 +707,16 @@ namespace Executable
 
     private:
         diagapp::MyReadWrite mMyReadWrite;
+        diagapp::GwmReadWrite mGwmReadWrite;
+        diagapp::DiagCustomerRid mGwmGenericRid;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessApplLvl35;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessApplLvl19;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessApplLvl29;
+		diagapp::GenericReadDtcUdsServiceAppl mGenericReadDtcUdsServiceAppl;
+        diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
         diagapp::GenericCommunicationControlUdsServiceAppl mGenericCommunicationControlUdsServiceAppl;
         diagapp::GenericControlDtcSettingUdsServiceAppl mGenericControlDtcSettingUdsServiceAppl;
     };
@@ -975,6 +1003,32 @@ int main(int argc, char **argv)
         ara::core::Deinitialize();
         return EXIT_FAILURE;
     }
+
+    // Set ETH Device to Master
+    int fd;
+    struct ifdrv ifd;
+ 
+    fd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (fd < 0) {
+        perror("socket");
+        return 1;
+    }
+   
+    char mode[] = "1";   // master: 1, slave: 0
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_MASTER_SLAVE;          
+    ifd.ifd_len = sizeof(char);                             // for DWCEQOS_CMD_LINKSTATUS and DWCEQOS_CMD_SQI must add ifd_len and ifd_data!!!!!!! for testmode, ifd_len is 0 and ifd_data is null
+    ifd.ifd_data = mode;
+ 
+    if (ioctl(fd, SIOCSDRVSPEC, &ifd) < 0) {
+        perror("ioctl SIOCSDRVSPEC");
+        return 1;
+    }
+ 
+    printf("set master slave ioctl sent successfully!\n");
+    close(fd);
+    // Set ETH Device to Master
 
     while (Executable::stopMain == false)
     {

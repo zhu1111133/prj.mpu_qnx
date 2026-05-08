@@ -277,7 +277,7 @@ variants:
     compiler_warnings:
       datastore_path: .std_tools_config/sca/warnings/warnings_config.json
       datastore_target_full: cpj_chery_e0va_full
-      datastore_target_diff: cpj_chery_e0va_full
+      datastore_target_diff: cpj_chery_e0va_diff
       artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
       artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_chery_e0va/compiler_warning/baseline/
       local_baseline_folder: build/cpj_chery_e0va/warnings/baseline
@@ -387,6 +387,48 @@ variants:
       datastore_target_full: cpj_chery_t18d_CPP_full
       datastore_target_diff: cpj_chery_t18d_CPP_diff
       input_folder: build/cpj_chery_t18d/  
+
+  cpj_byd:
+    compiler_warnings:
+      datastore_path: .std_tools_config/sca/warnings/warnings_config.json
+      datastore_target_full: cpj_byd_full
+      datastore_target_diff: cpj_byd_diff
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_byd/compiler_warning/baseline/
+      local_baseline_folder: build/cpj_byd/warnings/baseline
+      threshold_file: THRESHOLDS
+    coverity:
+      config_path: .std_tools_config/sca/coverity/coverity_config.json
+      target_branch: origin/develop
+      enable_filter_result: true
+
+  cpj_byd_C:
+    helix:
+      datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
+                       .std_tools_config/sca/qac/qac_config_cpj_byd.json,
+                       .std_tools_config/sca/qac/qac_config_cct_QNX_C.json,
+                       .std_tools_config/sca/qac/qac_config_ruleset_C.json"
+      merge_base: origin/develop
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_byd_C/helix/baseline/
+      local_baseline_folder: build/baselines/qac/cpj_byd_C
+      datastore_target_full: cpj_byd_C_full
+      datastore_target_diff: cpj_byd_C_diff
+      input_folder: build/cpj_byd/
+
+  cpj_byd_CPP: 
+    helix:
+      datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
+                       .std_tools_config/sca/qac/qac_config_cpj_byd.json,
+                       .std_tools_config/sca/qac/qac_config_cct_QNX8_CPP.json,
+                       .std_tools_config/sca/qac/qac_config_ruleset_CPP.json"
+      merge_base: origin/develop
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_byd_CPP/helix/baseline/
+      local_baseline_folder: build/baselines/qac/cpj_byd_CPP
+      datastore_target_full: cpj_byd_CPP_full
+      datastore_target_diff: cpj_byd_CPP_diff
+      input_folder: build/cpj_byd/     
 
   sdk_patched_C:
     helix:

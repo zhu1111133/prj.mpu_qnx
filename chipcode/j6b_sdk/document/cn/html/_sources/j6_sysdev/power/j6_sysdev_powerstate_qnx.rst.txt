@@ -48,7 +48,7 @@ C1 (Off->MCU only)
 - 过程：
 
   1. KL15等触发VR5510上电流程，VR5510按照OTP设计，给AON及MCU域供电。
-  2. Romcode引导HSM以及SBL。
+  2. ROM Code引导HSM以及SBL。
   3. SBL引导AUTOSAR，至此SOC处于MCU only状态。
 
 - API方法：无。
@@ -102,15 +102,11 @@ C9 (Working->MCU only)
 
 .. important::
 
-  hb_powman框架通过INET Socket实现各client与server之间的通信，故需要放开对应的网络端口权限，目前默认使用端口定义如下：
+  hb_powman框架通过UNIX Socket实现各client与server之间的通信，故需要放开对应的Socket文件目录访问权限，目前默认使用路径定义如下：
 
-  文件路径： ``hbre/power-ctl/src/hb_powman/os/qnx/connect.c``
+  代码路径： ``hbre/power-ctl/src/hb_powman/os/qnx/connect.c``
 
-  .. code:: c
-
-    #define HB_POWMAN_SERVER_IP   ("127.0.0.1")
-    #define HB_POWMAN_SERVER_PORT (50000)
-    #define HB_POWMAN_SERVER_PATH ("127.0.0.1:50000")
+  Socket路径： ``/var/log/hb_powman.socket``
 
 
 

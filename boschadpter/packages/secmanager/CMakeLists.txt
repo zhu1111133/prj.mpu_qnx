@@ -2,6 +2,11 @@ cmake_minimum_required(VERSION 3.12)
 project(SECMANAGER)
 set(PROJ_ROOT ${CMAKE_CURRENT_LIST_DIR})
 
+message("CCache fix - clear CMAKE_DEPFILE_FLAGS_C (original value: ${CMAKE_DEPFILE_FLAGS_C})")
+set(CMAKE_DEPFILE_FLAGS_C "")
+message("CCache fix - clear CMAKE_DEPFILE_FLAGS_C (original value: ${CMAKE_DEPFILE_FLAGS_CXX})")
+set(CMAKE_DEPFILE_FLAGS_CXX "")
+
 message(STATUS ">>>> ------------------------------------------")
 message(STATUS ">>>>              PROJECT: ${PROJECT_NAME}")
 message(STATUS ">>>> ------------------------------------------")
@@ -38,3 +43,5 @@ message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 # Add firewall subdirectory - customer variation handled in security firewall CMakeLists.txt
 add_subdirectory(${ROOT_PROJECT_PATH}/system/security/firewall SecurityFirewall_Cfg)
 add_subdirectory(${ROOT_PROJECT_PATH}/system/security/keyinjection keyinjectionapp)
+add_subdirectory(${ROOT_PROJECT_PATH}/system/security/qtd security_qtdPubKey)
+add_subdirectory(${ROOT_PROJECT_PATH}/system/security/security_policy secpolgen_activation)

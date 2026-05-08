@@ -29,29 +29,29 @@ Example showing ChipId distribution in eFuse.
     +--------------+---------------+------------+-----------------+------------+
     | **Bank No.** | **Size(bit)** | **Name**   | **Description** | **Default**|
     +--------------+---------------+------------+-----------------+------------+
-    |          0   | 32            | Unique Id  |UniqueId[31:0]   |    0       |
+    |          0   | 32            | Unique Id  |UniqueId[31:0]   | 0          |
     +--------------+---------------+------------+-----------------+------------+
-    |          1   | 32            |  Unique Id |UniqueId[31:0]   |     0      |
+    |          1   | 32            |  Unique Id |UniqueId[31:0]   | 0          |
     +--------------+---------------+------------+-----------------+------------+
     |          2   | 32            |  Unique Id |UniqueId[31:0]   | 0          |
     +--------------+---------------+------------+-----------------+------------+
-    |          3   | 32            |  Unique Id | UniqueId[31:0]  |  0         |
+    |          3   | 32            |  Unique Id | UniqueId[31:0]  | 0          |
     +--------------+---------------+------------+-----------------+------------+
-    |              |               |            |ChipId0[3:0]     |       0    |
+    |              |               |            |ChipId0[3:0]     | 0          |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId1[7:4]     |      0     |
+    |              |               |            |ChipId1[7:4]     | 0          |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId2[11:8]    |      0     |
+    |              |               |            |ChipId2[11:8]    | 0          |
     +              +               +            +-----------------+------------+
-    |     4        |   32          |  Chip Id   |ChipId3[15:12]   |4=M;5=E;7=B |
+    |     4        |   32          |  Chip Id   |ChipId3[15:12]   | 7=B        |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId4[19:16]   |      0     |
+    |              |               |            |ChipId4[19:16]   | 0          |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId5[23:20]   |      0     |
+    |              |               |            |ChipId5[23:20]   | 0          |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId6[27:24]   |      0     |
+    |              |               |            |ChipId6[27:24]   | 0          |
     +              +               +            +-----------------+------------+
-    |              |               |            |ChipId7[31:28]   |      0     |    
+    |              |               |            |ChipId7[31:28]   | 0          |
     +--------------+---------------+------------+-----------------+------------+
 
 J6X eFuse Usage
@@ -284,8 +284,8 @@ hb_efuse_host_anti_write
 
 【Function Declaration】
 
-uint32_t hb_efuse_host_anti_write(const uint32_t anti_num, uint8_t \*nouce,
-				  uint32_t nouce_size, uint8_t \*iv,
+uint32_t hb_efuse_host_anti_write(const uint32_t anti_num, uint8_t \*nonce,
+				  uint32_t nonce_size, uint8_t \*iv,
 				  uint32_t iv_size, uint8_t \*gmac,
 				  uint32_t gmac_size);
 
@@ -293,9 +293,9 @@ uint32_t hb_efuse_host_anti_write(const uint32_t anti_num, uint8_t \*nouce,
 
 - [IN] anti_num: Anti-rollback number to write.
 
-- [IN] nouce: Address holding random number.
+- [IN] nonce: Address holding random number.
 
-- [IN] nouce_size: Length of random number.
+- [IN] nonce_size: Length of random number.
 
 - [IN] iv: Address holding IV for GMAC calculation on random number.
 
@@ -325,7 +325,7 @@ Write host firmware anti-rollback number; authentication required. Irreversible 
     #include <hb_efuse.h>
 
     uint8_t hsm_debug_ktk_iv[] = {0xd6,0x9b,0xca,0xee,0xc3,0x92,0xaf,0x9a,0x54,0x86,0xde,0xee};
-    uint8_t hsm_debug_nouce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,
+    uint8_t hsm_debug_nonce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,
 				0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44};
     uint8_t hsm_debug_gmac[] = { 0x93, 0x27, 0x4e, 0xd0, 0x47, 0x75, 0xa8, 0x27, 0x20, 0xa0, 0x7b, 0xcb, 0xc3, 0xe8, 0xe9, 0xb2 };
 
@@ -334,7 +334,7 @@ Write host firmware anti-rollback number; authentication required. Irreversible 
         uint32_t anti_num = 0;
         uint32_t res;
 
-        res = hb_efuse_host_anti_write(anti_num, hsm_debug_nouce,32,
+        res = hb_efuse_host_anti_write(anti_num, hsm_debug_nonce,32,
 								hsm_debug_ktk_iv,12,hsm_debug_gmac,16);
         if(res != 0)
         {
@@ -446,15 +446,15 @@ hb_efuse_destroy_key
 
 【Function Declaration】
 
-uint32_t hb_efuse_destroy_key(uint8_t \*nouce, uint32_t nouce_size,
+uint32_t hb_efuse_destroy_key(uint8_t \*nonce, uint32_t nonce_size,
 			    uint8_t \*iv, uint32_t iv_size,
 			    uint8_t \*gmac, uint32_t gmac_size);
 
 【Parameters】
 
-- [IN] nouce: Address holding random number.
+- [IN] nonce: Address holding random number.
 
-- [IN] nouce_size: Length of random number.
+- [IN] nonce_size: Length of random number.
 
 - [IN] iv: Address holding IV for GMAC calculation on random number.
 
@@ -484,7 +484,7 @@ Destroy key in eFuse; authentication required. Once executed software cannot boo
     #include <hb_efuse.h>
     
     uint8_t hsm_debug_ktk_iv[] = {0xd6,0x9b,0xca,0xee,0xc3,0x92,0xaf,0x9a,0x54,0x86,0xde,0xee};
-    uint8_t hsm_debug_nouce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,
+    uint8_t hsm_debug_nonce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,
 				0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44};
     uint8_t hsm_debug_gmac[] = { 0x93, 0x27, 0x4e, 0xd0, 0x47, 0x75, 0xa8, 0x27, 0x20, 0xa0, 0x7b, 0xcb, 0xc3, 0xe8, 0xe9, 0xb2 };
 
@@ -492,7 +492,7 @@ Destroy key in eFuse; authentication required. Once executed software cannot boo
     {
         uint32_t res;
 
-        res = hb_efuse_destroy_key(hsm_debug_nouce, 32,
+        res = hb_efuse_destroy_key(hsm_debug_nonce, 32,
                         hsm_debug_ktk_iv, 12,
                         hsm_debug_gmac, 16);
         if(res != 0)
@@ -529,7 +529,7 @@ uint32_t hb_efuse_get_uid(uint8_t \*uid_buf, uint8_t uid_buf_len);
 
 【Description】
 
-get device unique id。
+Get the device unique id.
 
 【Example】
 

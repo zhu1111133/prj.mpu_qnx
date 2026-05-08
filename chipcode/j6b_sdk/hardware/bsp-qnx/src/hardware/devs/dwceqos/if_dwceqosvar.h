@@ -12,7 +12,8 @@
 #ifndef __IF_DWCVAR_H__
 #define __IF_DWCVAR_H__
 
-#include <dev/mii/miivar.h>
+// #include <dev/mii/miivar.h>
+#include "miivar.h"
 
 /*
  * Driver data and defines.

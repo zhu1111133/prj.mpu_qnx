@@ -47,7 +47,7 @@
   
   
     <title>1. Security Feature Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -500,7 +500,26 @@
 <span class="nb">echo</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/kernel/debug/pd_notify/gpio_notify<span class="w">  </span><span class="c1"># eFuse power-down</span>
 </pre></div>
 </div>
-<p>Adaptation of eFuse power-on GPIO in MCU implementation, refer to: <a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_mcu_provision_sample_en.html#section-efusepwr"><span class="std std-ref">eFuse Power Control</span></a> .</p>
+<p>The eFuse power-on/off GPIO control logic is implemented on the MCU side. The relevant adaptation information needs to be configured in the corresponding configuration file.
+The configuration file path is as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mcu/Config/McalCdd/gen_boardname/Pmic/inc/Pmic_PBcfg.h<span class="w">  </span><span class="c1"># Header file (configuration declaration)</span>
+</pre></div>
+</div>
+<p>Users need to adapt the following parameters according to the actual board-level hardware design and electrical characteristics:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Enable switch for EFUSE power-down control:</span>
+<span class="cm">* - STD_ON:         Enable EFUSE power-down control</span>
+<span class="cm">* - STD_OFF/Undefined: Disable EFUSE power-down control</span>
+<span class="cm">*/</span>
+<span class="w">     </span><span class="cp">#define PMIC_EFUSE_PWR_CTRL_ENABLE            (STD_ON)</span>
+
+<span class="cm">/* The delay required for the power-up and power-down operations on the EFUSE before the power supply becomes stable.</span>
+<span class="cm">   The specific value needs to be determined based on the board-level electrical characteristics assessment. Unit: us */</span>
+<span class="w">     </span><span class="cp">#define EFUSE_POWER_OPS_DELAY                 (5000U)</span>
+
+<span class="cm">/* The GPIO pin number for controlling the power on/off of the EFUSE */</span>
+<span class="w">     </span><span class="cp">#define PMIC_GPIO_EFUSE_PWR_EN                (75U)</span>
+</pre></div>
+</div>
 <p>Functions that involve eFuse operations include lifecycle and provision; see the sections: <a class="reference internal" href="lifecycle/index.html"><span class="doc">Lifecycle</span></a> and <a class="reference internal" href="provision/index.html"><span class="doc">provision_tool User Manual</span></a>.</p>
 </section>
 <section id="op-tee-feature-integration-guide">
@@ -557,7 +576,7 @@
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

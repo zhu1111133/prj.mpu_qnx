@@ -47,7 +47,7 @@
   
   
     <title>4.1. 引言</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -833,10 +833,10 @@
 <h1 id="id4"><span class="section-number">4.2. </span>方案描述<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h1>
 <section id="j6x">
 <h2 id="j6x"><span class="section-number">4.2.1. </span>J6X 信息安全整体架构<a class="headerlink" href="#j6x" title="Link to this heading">¶</a></h2>
-<img alt="" class="img-zoomable align-center" src="../../_images/image120.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image15.png"/>
 <p>Acore在REE中提供安全存储的对外库，客户可以直接使用安全存储、加解密等信息安全相关接口。</p>
 <p>Acore在SEL0提供安全存储的TA，客户不需要二次开发；客户也可以定制自己的TA，完成自身定制化功能。</p>
-<p>MCU侧支持AutoSar标准接口。</p>
+<p>MCU侧支持AUTOSAR标准接口。</p>
 <p>MCU侧通过keyimage进行安全存储，keyimage暂时只能通过OTA升级，不支持MCU运行过程中动态存储、更新密钥。</p>
 </section>
 </section>
@@ -846,7 +846,7 @@
 <h2 id="id5"><span class="section-number">4.3.1. </span>整体方案<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>J6X
 Acore安全存储方案，通过libsecure_storage库对外提供API，完成密钥注入、导出、生成等功能。密钥明文保存在HSM或OP-TEE里，用户可通过openssl接口，以keyid方式使用密钥进行密码学相关运算。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image220.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image24.png"/>
 <p>详解：</p>
 <table>
 <thead>
@@ -913,7 +913,7 @@ hb_secure_save TA
 <p>hb_st_key_store接口支持将密钥保存到RPMB或OP-TEE使用的REE FS，接口信息参考 <a class="reference internal" href="../../api/basic_api/api_basic_Security_API.html#hb-st-key-store"><span class="std std-ref">hb_st_key_store</span></a>。将密钥保存到RPMB或OP-TEE使用的REE FS当中时，密钥的内容可以是明文也可以是密文，可以包含签名内容，这些内容在经过KEK加密后保存到RPMB或OP-TEE使用的REE FS当中，在保存时的头信息中需要标记加密和签名情况，以便在导入到HSM时使用。</p>
 <p>hb_st_key_import接口支持将保存到RPMB或OP-TEE使用的REE FS当中的密钥导入到HSM当中，接口信息参考 <a class="reference internal" href="../../api/basic_api/api_basic_Security_API.html#hb-st-key-import"><span class="std std-ref">hb_st_key_import</span></a>。在导入HSM的过程中，首先使用KEK对整体进行解密，然后根据头信息中的标记信息对密钥内容进行处理，最后将其导入到HSM当中。</p>
 <p>工作流程示意如下：</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image146.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image141.png"/>
 </section>
 <section id="hb-secure-save-ta">
 <h2 id="hb-secure-save-ta"><span class="section-number">4.3.3. </span>hb_secure_save TA<a class="headerlink" href="#hb-secure-save-ta" title="Link to this heading">¶</a></h2>
@@ -925,7 +925,7 @@ hb_secure_save TA
 <section id="hsm">
 <h3 id="hsm"><span class="section-number">4.3.3.2. </span>HSM密钥导出后导入<a class="headerlink" href="#hsm" title="Link to this heading">¶</a></h3>
 <p>以下为hb_secure_save TA中实现的在HSM中使用的密钥从HSM当中导出与导出后导入到HSM的流程。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image127.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image121.png"/>
 <p>详解：</p>
 <table>
 <thead>
@@ -936,7 +936,7 @@ hb_secure_save TA
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Kek</p></td>
+<tr class="row-even"><td><p>KEK</p></td>
 <td><p>AES</p></td>
 <td><p>为OP-TEE内部导出的密钥进行加密</p></td>
 <td><p>HSM派生</p></td>
@@ -948,7 +948,7 @@ hb_secure_save TA
 <section id="op-tee">
 <h2 id="op-tee"><span class="section-number">4.3.4. </span>OP-TEE安全存储方案<a class="headerlink" href="#op-tee" title="Link to this heading">¶</a></h2>
 <p>使用说明：J6X直接使用开源OP-TEE的安全存储方案，用户了解即可，不需要二次开发。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image411.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image45.png"/>
 </section>
 <section id="id8">
 <h2 id="id8"><span class="section-number">4.3.5. </span>密文密钥与一机一密<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
@@ -959,7 +959,7 @@ id等信息派生出一个密钥，在产线上将其烧写到EMMC RPMB分区中
 <li><p>一机一密：key本身是HSM 通过HUK（Hardware Unique Key）结合unique id等信息派生而成，保证每颗芯片都有不同的密钥。</p></li>
 <li><p>密文性：在芯片host端本身不存储该派生密钥，而是在使用时再次由HSM派生出来。这样可以保证外部攻击者无法直接获取到该密钥信息。</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image510.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image56.png"/>
 </section>
 <section id="api">
 <h2 id="api"><span class="section-number">4.3.6. </span>安全存储API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
@@ -1011,7 +1011,7 @@ id等信息派生出一个密钥，在产线上将其烧写到EMMC RPMB分区中
 <td><p>ecdsa-p256公钥</p></td>
 <td><p>ecdsa-p256</p></td>
 <td><p>Secure boot</p></td>
-<td><p>Secure boot过程sbl使用该密钥对下一级镜像进行验签。</p></td>
+<td><p>Secure boot过程SBL使用该密钥对下一级镜像进行验签。</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>keyimage</p></td>
@@ -1076,13 +1076,13 @@ id等信息派生出一个密钥，在产线上将其烧写到EMMC RPMB分区中
 <section id="id12">
 <h2 id="id12"><span class="section-number">4.4.2. </span>打包<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
 <p>地平线发布的sdk中，有打包keyimage的DEMO。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image77.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image73.png"/>
 <section id="id13">
 <h3 id="id13"><span class="section-number">4.4.2.1. </span>软件包介绍<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <section id="keyimage-bin-header">
 <h4 id="keyimage-bin-header"><span class="section-number">4.4.2.1.1. </span>keyimage.bin.header<a class="headerlink" href="#keyimage-bin-header" title="Link to this heading">¶</a></h4>
-<p>keyimage.bin头部信息，可以通过build_tools中json文件进行配置，一般情况，客户直接使用默认配置即可。</p>
-<p>keyimage_tool编译过程自动生成keyimage.bin头部信息。</p>
+<p><code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>头部信息，可以通过build_tools中json文件进行配置，一般情况，客户直接使用默认配置即可。</p>
+<p>keyimage_tool编译过程自动生成<code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>头部信息。</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Address offset</p></th>
@@ -1132,7 +1132,7 @@ id等信息派生出一个密钥，在产线上将其烧写到EMMC RPMB分区中
 </section>
 <section id="keymaterial-header">
 <h4 id="keymaterial-header"><span class="section-number">4.4.2.1.2. </span>keymaterial.header<a class="headerlink" href="#keymaterial-header" title="Link to this heading">¶</a></h4>
-<p>keyimage.bin头部信息，可以通过build_tools中json文件进行配置，一般情况，客户直接使用默认配置即可。</p>
+<p><code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>头部信息，可以通过build_tools中json文件进行配置，一般情况，客户直接使用默认配置即可。</p>
 <p>keyimage_tool编译过程自动生成。</p>
 <table>
 <thead>
@@ -1250,11 +1250,11 @@ device/horizon/${HR_CHIP_DIR}/secure_keys_files/keyimage/rsa/RSA_2048_pub_for_ta
 <ol class="arabic simple">
 <li><p>修改如下字段：”KeyCount”: “0xa”，0xa表示当前keyimage里包含10把密钥。</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image136.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image132.png"/>
 <ol class="arabic simple" start="2">
 <li><p>key_image.json文件中，诸如”key_material_header_element_1”的配置可参考 <a class="reference internal" href="../key_manager/index.html"><span class="doc">key_manager</span></a> 的密钥属性章节。</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image99.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image93.png"/>
 </section>
 <section id="ktk">
 <span id="ktkmanage"></span><h4 id="ktk"><span class="section-number">4.4.2.2.3. </span>ktk管理<a class="headerlink" href="#ktk" title="Link to this heading">¶</a></h4>
@@ -1266,20 +1266,19 @@ J6X keyimage方案使用ktk对软件包中的keyimage.img 进行机密性保护�
 <section id="id17">
 <h3 id="id17"><span class="section-number">4.4.2.3. </span>打包命令<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
 <p>密钥替换完成后，可以在 <code class="docutils literal notranslate"><span class="pre">build_tools/hobot_tools/keyimage_tools</span></code> 目录中使用如下步骤重新打包：</p>
-<p>编译keyimage.bin。
-默认提供了json配置：key_image_j6pb.json。</p>
-<p>编译命令：./key_image.sh debug key_image_j6pb.json</p>
-<p>生成镜像：keyimage.bin</p>
-<p>用新生成的keyimage.bin替换hbbin/keyimage当中的keyimage.bin文件。
-替换hbbin/keyimage/fips/keyimage.bin。</p>
-<p>重新打包J6X镜像，即可生成keyimage.img。</p>
+<p>编译<code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>默认提供了json配置：<code class="docutils literal notranslate"><span class="pre">key_image_j6pb.json</span></code>。</p>
+<p>编译命令：<code class="docutils literal notranslate"><span class="pre">./key_image.sh</span> <span class="pre">debug</span> <span class="pre">key_image_j6pb.json</span></code></p>
+<p>生成镜像：<code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code></p>
+<p>用新生成的<code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>替换<code class="docutils literal notranslate"><span class="pre">hbbin/keyimage</span></code>当中的<code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>文件。
+替换<code class="docutils literal notranslate"><span class="pre">hbbin/keyimage/fips/keyimage.bin</span></code>。</p>
+<p>重新打包J6X镜像，即可生成<code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>。</p>
 </section>
 </section>
 <section id="id18">
 <h2 id="id18"><span class="section-number">4.4.3. </span>升级<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h2>
 <p>keyimage升级介绍，这部分了解即可，用户可以直接复用地平线方案，不需要修改软件，只需替换 <a class="reference internal" href="#keychange"><span class="std std-ref">密钥替换</span></a> 所涉及的密钥。</p>
 <p>值得注意的是，产线第一次裸板升级，需要使用地平线提供的provision_tool工具升级keyimage及ktk，之后可以使用OTA升级。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image1110.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image115.png"/>
 </section>
 </section>
 <section id="lifecycle">

@@ -47,7 +47,7 @@
   
   
     <title>3.26.4. OTA自定义功能添加</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -780,7 +780,7 @@ Name</strong></p></td>
 <section id="amcu-ota">
 <h2 id="amcu-ota"><span class="section-number">3.26.4.2. </span>A核控制MCU OTA流程<a class="headerlink" href="#amcu-ota" title="Link to this heading">¶</a></h2>
 <p>整体的A核控制MCU OTA流程如下：</p>
-<img alt="../../../_images/image54.png" class="align-center" src="../../../_images/image54.png"/>
+<img alt="../../../_images/image5.png" class="align-center" src="../../../_images/image5.png"/>
 <ul class="simple">
 <li><p>当开始OTA时，A核会发送start_ota的cmd给MCU，MCU侧会调用 start_ota_callback。</p></li>
 <li><p>当OTA过程中出现异常，A核收到异常返回包，会发送abandon_ota的cmd给MCU，MCU侧会调用 abandon_ota_callback。</p></li>

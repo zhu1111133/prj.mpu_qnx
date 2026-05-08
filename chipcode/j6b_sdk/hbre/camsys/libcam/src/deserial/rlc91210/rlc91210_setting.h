@@ -152,7 +152,7 @@ uint32_t rlc91210_base_setting[] = {
 
 	// 0x0018, 0x01, //routing div #01(8G 6.4G/2) 02(4G以下/4)
 	// 0x0017, 0x01, //Router 时钟 div
-	// 0x1437, 0x00, //des iic safety
+	0x1437, 0x00, //des iic safety, unlock master mode
 	// 0x1745, 0x02, //des iic safety
 	0x9c00, 0x01, //ana pd
 };
@@ -382,6 +382,7 @@ uint32_t rlc91210_stream_on_setting[] = {
 	0x0500, 0x00,
 };
 uint32_t rlc91210_stream_off_setting[] = {
+	0x0000, 0x02, //clear fifo
 	0x0040, 0x0c,
 	0x0031, 0x82,
 };
@@ -391,6 +392,7 @@ uint32_t rlc91210_stream_on_setting_v0[] = {
 	0x0031, 0x80,
 };
 uint32_t rlc91210_stream_off_setting_v0[] = {
+	0x0000, 0x02, //clear fifo
 	0x003f, 0x0f,
 	0x0031, 0x82,
 };

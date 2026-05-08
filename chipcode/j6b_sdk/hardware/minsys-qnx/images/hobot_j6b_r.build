@@ -23,7 +23,7 @@
     # Options specific to this BSP:
     #
     # [+raw]
-    [+keeplinked] startup-hobotj6x-evm -u arg -vvvvv -P4 -c clst0:0x03,clst1:0x0C,clst2:0x07,clst3:0x0B,clst4:0x0D,clst5:0x0E
+    [+keeplinked] ../../../install/aarch64le/boot/sys/startup-hobotj6x-evm -u arg -vvvvv -P4 -c clst0:0x03,clst1:0x0C,clst2:0x07,clst3:0x0B,clst4:0x0D,clst5:0x0E
     kdumper -C -v -w external
     #kdumper-mem -b0x480000000 -l384 -v -c
 
@@ -484,7 +484,7 @@ libbz2.so.1
 libiconv.so.1
 
 
-[+raw]/lib/libof.so.1=libof.so
+[+raw]/lib/libof.so.1=../../../install/aarch64le/lib/libof.so
 [type=link]/lib/libof.so=libof.so.1
 [uid=0 gid=0 perms=0644] /lib/libfusa-driver.so = ../../../install/aarch64le/lib/libfusa-driver.so
 [uid=0 gid=0 perms=644] /lib/libdevc_stl.so=../../../install/aarch64le/lib/libdevc_stl.so
@@ -501,12 +501,12 @@ libiconv.so.1
 ###########################################################################
 ## reboot
 ###########################################################################
-[uid=0 gid=0 perms=755] /usr/sbin/hb_reboot=hb_reboot
-[uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=reboot_ipc
-[uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=libhb_shutdown.so
-[uid=0 gid=0 perms=644] /lib/libhb_powman.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhb_powman.so.1
-[uid=0 gid=0 perms=755] /usr/sbin/hb_powman_bridge=hb_powman_bridge
-[uid=0 gid=0 perms=755] /usr/sbin/hb_powman_server=hb_powman_server
+[uid=0 gid=0 perms=755] /usr/sbin/hb_reboot=../../../install/aarch64le/sbin/hb_reboot
+[uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=../../../install/aarch64le/sbin/reboot_ipc
+[uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=../../../install/aarch64le/lib/libhb_shutdown.so
+[uid=0 gid=0 perms=644] /lib/libhb_powman.so.1=../../../install/aarch64le/lib/libhb_powman.so.1
+[uid=0 gid=0 perms=755] /usr/sbin/hb_powman_bridge=../../../install/aarch64le/sbin/hb_powman_bridge
+[uid=0 gid=0 perms=755] /usr/sbin/hb_powman_server=../../../install/aarch64le/sbin/hb_powman_server
 
 [type=link] /usr/sbin/reboot=/usr/sbin/hb_reboot
 [type=link] /usr/sbin/poweroff=/usr/sbin/hb_reboot
@@ -568,7 +568,7 @@ libiconv.so.1
 /sbin/devb-ram=devb-ram
 /usr/bin/iperf3=iperf3
 
-/bin/devmem=devmem
+[uid=0 gid=0 perms=755] /bin/devmem=../../../install/aarch64le/bin/devmem
 /bin/uptime=uptime
 
 

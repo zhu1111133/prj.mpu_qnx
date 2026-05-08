@@ -152,7 +152,7 @@ uint32_t rlc91206_base0_setting[] = {
 
       // 0x0018, 0x02,  //routing div //01(8G 6.4G/2) 02(4G以下/4)
       // 0x0017, 0x01,  //Router 时钟 div
-      // 0x1437, 0x00, //des iic safety
+      0x1437, 0x00, //des iic safety, unlock master mode
       // 0x1745, 0x02, //des iic safety
       0x9c00, 0x01, //ana pd
       

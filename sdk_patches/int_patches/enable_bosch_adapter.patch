@@ -71,15 +71,15 @@ index d77e88defd..ad5f4e4f84 100644
  test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/aarch64/le/vio_full_link_sample
  test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_typical_sample/aarch64/le/vio_typical_sample
 diff --git a/build_tools/hobot_tools/core/build.sh b/build_tools/hobot_tools/core/build.sh
-index 9e694c45bf..a49535417e 100755
+index b88abfb9d3..522324c458 100755
 --- a/build_tools/hobot_tools/core/build.sh
 +++ b/build_tools/hobot_tools/core/build.sh
 @@ -2,6 +2,10 @@
  #Copyright: Horizon Robotic
  #Function: This script is the build highlevel interface.
  
-+if [ -f ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh ]; then
-+    source ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh
++if [ -f ${HR_TOP_DIR}/../../boschadpter/scripts/extbuild.sh ]; then
++    source ${HR_TOP_DIR}/../../boschadpter/scripts/extbuild.sh
 +fi
 +
  # Does the capture script fail to execute
@@ -105,7 +105,7 @@ index 4b1321fb0f..c5034be713 100755
  		fi
 diff --git a/device/horizon/j6/kconfigs/bosch_ppj_fvg4_Kconfig b/device/horizon/j6/kconfigs/bosch_ppj_fvg4_Kconfig
 new file mode 100755
-index 0000000000..616815fcbf
+index 0000000000..ce3f10bfab
 --- /dev/null
 +++ b/device/horizon/j6/kconfigs/bosch_ppj_fvg4_Kconfig
 @@ -0,0 +1,35 @@
@@ -117,23 +117,23 @@ index 0000000000..616815fcbf
 +    bool "Build package vrtes"
 +    default y
 +
-+source "boschadpter/packages/vrte/Kconfig"
++source "../../boschadpter/packages/vrte/Kconfig"
 +
 +# Place VRTE based app below
 +
-+source "boschadpter/packages/diag_app/Kconfig"
++source "../../boschadpter/packages/diag_app/Kconfig"
 +
-+source "boschadpter/packages/persistency_manager/Kconfig"
++source "../../boschadpter/packages/persistency_manager/Kconfig"
 +
-+source "boschadpter/packages/ota/Kconfig"
++source "../../boschadpter/packages/ota/Kconfig"
 +
 +endmenu
 +
 +# Place Non-VRTE based app below
 +
-+source "boschadpter/packages/secmanager/Kconfig"
++source "../../boschadpter/packages/secmanager/Kconfig"
 +
-+source "boschadpter/packages/emmcdvtestapp/Kconfig"
++source "../../boschadpter/packages/emmcdvtestapp/Kconfig"
 +
 +menu "dbg"
 +

@@ -174,6 +174,7 @@ std::vector<uint8_t> read_file_data(ComponentParameterRef &m_paraRef, const std:
 {
     std::vector<uint8_t> buffer;
  
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ifstream fp(file_path, std::ios::binary);
     if (!fp.is_open()) {
         Log_Debug(m_paraRef.log) << "Cannot open file: " << file_path << " (check if file exists and is readable)" << std::endl;
@@ -225,33 +226,6 @@ std::vector<uint8_t> read_file_data(ComponentParameterRef &m_paraRef, const std:
     return buffer;
 }
 
-EcdsaVerifyResult init_ImportKey(ComponentParameterRef& m_paraRef,
-                                         const char* key_path,
-                                         int64_t& key_id) {
-    // PRQA S 4678, 4287 --
-    int64_t hb_res = HBST_OK;
-
-    Log_Debug(m_paraRef.log) << "Initializing secure storage for key management" << std::endl;
-    // Initialize secure storage
-    hb_res = hb_st_key_init(nullptr, nullptr);
-    if (hb_res != 0) {
-        Log_Debug(m_paraRef.log) << "Failed to initialize secure storage, error code: 0x" << std::hex << hb_res << std::endl;
-        return EcdsaVerifyResult::E_KEY_INIT_FAIL;
-    }
-    Log_Debug(m_paraRef.log) << "Secure storage initialized successfully" << std::endl;
-
-    Log_Debug(m_paraRef.log) << "Importing ECDSA key and getting key ID" << std::endl;
-    key_id = hb_st_key_import(key_path, nullptr);
-
-    if (key_id < 0) {
-        Log_Debug(m_paraRef.log) << "Failed to import ECDSA key, error code: 0x" << std::hex << key_id << std::endl;
-        hb_st_key_deinit();
-        return EcdsaVerifyResult::E_KEY_IMPORT_FAIL;
-    }
-    Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << key_id << std::endl;
-    return EcdsaVerifyResult::E_SUCCESS;
-}
-
 // --- Key management responsibility ---
 // Initialises secure storage, allocates key metadata, stores and imports the ECDSA public key.
 // On success returns E_SUCCESS, populates out_key_id and out_key_meta_data.
@@ -294,12 +268,14 @@ EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
     if (out_key_id < 0) {
         Log_Debug(m_paraRef.log) << "Failed to import ECDSA key, error code: 0x" << std::hex << out_key_id << "\n";
         free(out_key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
+        out_key_meta_data = nullptr;
         hb_st_key_deinit();
         return EcdsaVerifyResult::E_KEY_IMPORT_FAIL;
     }
 
     Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << out_key_id << "\n";
     free(out_key_meta_data);
+    out_key_meta_data = nullptr;
 
     return EcdsaVerifyResult::E_SUCCESS;
 }
@@ -409,6 +385,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
             return rv;
         }
        
+        /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
         std::ifstream file{temp_file_path, std::ios::binary};
         // coco begin validated: file open cannot fail after access(F_OK) succeeds on temp files in UT; no race condition possible
         if (!(file.is_open())) {
@@ -447,7 +424,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
         // coco end
        
         if (remainingBytes > 0) {
-            // coco begin validated: g_stub_evp_digest_update_ret controls all EVP_DigestUpdate calls; through Otacontainer_Signature_Verify, setting it to 0 causes the first calculateHash call (array mode, line 545) to fail before the file-mode call is reached; identical cleanup pattern validated by CalculateHash_DigestFinalFail
+            // coco begin validated: g_stub_evp_digest_update_ret controls all EVP_DigestUpdate calls; through Otacontainer_Signature_Verify, setting it to 0 causes the first calculateHash call (array mode, step 3 user cert hash) to fail before the file-mode call (step 6 container hash) is reached; identical cleanup pattern validated by CalculateHash_DigestFinalFail
             if (EVP_DigestUpdate(ctx, buffer.data(), remainingBytes) != 1) { // PRQA S 3000 # buffer is valid and contains remainingBytes of data from last read
                 Log_Debug(m_paraRef.log)  << "EVP_DigestUpdate failed.\n";
                 file.close();
@@ -468,7 +445,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
         // coco end
        
         Log_Debug(m_paraRef.log)  << "Processing array data of size " << arraySize << " bytes\n";
-        // coco begin validated: g_stub_evp_digest_update_ret controls all EVP_DigestUpdate calls uniformly; through Otacontainer_Signature_Verify this produces the expected hash_result!=0 at line 547; identical cleanup pattern (EVP_MD_CTX_free, return rv) validated by CalculateHash_DigestFinalFail
+        // coco begin validated: g_stub_evp_digest_update_ret controls all EVP_DigestUpdate calls uniformly; through Otacontainer_Signature_Verify this produces hash_result!=0 at the step 3 user cert hash check, preventing step 6 from being reached; identical cleanup pattern (EVP_MD_CTX_free, return rv) validated by CalculateHash_DigestFinalFail
         if (EVP_DigestUpdate(ctx, arrayData, arraySize) != 1) {
             Log_Debug(m_paraRef.log)  << "EVP_DigestUpdate failed.\n";
             EVP_MD_CTX_free(ctx);
@@ -509,14 +486,12 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
 SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_paraRef,
                          const std::string& package_file_path,
                          const std::string& ecdsa_file_path) {
-   // m_paraRef =m_paraRef1;
+
     // Input validation
     if (package_file_path.empty() || ecdsa_file_path.empty()) {
         Log_Debug(m_paraRef.log)  << "Invalid file paths provided\n";
         return SignatureVerifyResult::E_INVALID_FILE_PATHS;
     }
- 
-    constexpr char root_key_path[] = "/storage/secure/RB_SEC_STORAGE_2";
  
     const std::vector<uint8_t> ecdsa_hex = read_file_data(m_paraRef, ecdsa_file_path);
    
@@ -557,28 +532,25 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
         return SignatureVerifyResult::E_USER_CERT_HASH_FAIL;
     }
  
-    // Step 4: Verify certificate signature using hardcoded root public key
-    // Step 4a: Import root public key into HSM
-    int64_t root_key_id = -1;
-    const EcdsaVerifyResult root_import_result = init_ImportKey(m_paraRef,
-        &root_key_path[0],
-        root_key_id);
-    // coco begin validated: init_ImportKey error paths are tested by dedicated unit tests (InitImportKey_KeyInitFail, InitImportKey_KeyImportFail); the root import failure returns E_CERT_SIGNATURE_VERIFY_FAIL identical to the certificate verify failure path at line 643
-    if (root_import_result != EcdsaVerifyResult::E_SUCCESS) {
-        Log_Debug(m_paraRef.log) << "Failed to import root public key\n";
-        return SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
-    }
-    // coco end
+    // Step 4: Verify certificate signature using root public key from key image
 
-    // Step 4b: Verify certificate signature using the imported root key ID
+    int64_t root_key_id = -1;
+
+    constexpr uint32_t root_key_flag = 0x8U;
+    constexpr uint32_t root_key_usage = 0x20U;
+    root_key_id = hb_st_get_keyid_by_usage(root_key_flag, root_key_usage);
+    if (root_key_id < 0) {
+        Log_Debug(m_paraRef.log) << "Failed to get root key ID from HSM, error code: 0x" << std::hex << root_key_id << "\n";
+        return SignatureVerifyResult::E_ROOT_KEY_FETCH_FAIL;
+    }
+
+    // Verify certificate signature using the imported root key ID
     const EcdsaVerifyResult verify_result = hsm_akcipher_ecdsa_verify(m_paraRef,
         cert_signature_buffer.data(),
         cert_signature_buffer.size(),
         user_cert_hash.data(),
         user_cert_hash.size(),
         root_key_id);
-
-    hb_st_key_deinit();
  
     // Step 5: If certificate signature is verified, extract public key and verify container
     if (verify_result == EcdsaVerifyResult::E_SUCCESS) {
@@ -601,7 +573,7 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
         // Step 6: Calculate hash of the container/package file
         std::vector<uint8_t> hash_str_container;
         const uint8_t container_hash = calculateHash(m_paraRef,package_file_path, EVP_sha256(), hash_str_container);
-        // coco begin validated: calculateHash uses shared global stubs (g_stub_evp_ctx_new_ok, g_stub_evp_digest_init_ret, g_stub_evp_digest_update_ret, g_stub_evp_digest_final_ret); any failure setting causes the first calculateHash call (array mode, line 545) to fail at line 547 before this point is reached
+        // coco begin validated: calculateHash uses shared global stubs (g_stub_evp_ctx_new_ok, g_stub_evp_digest_init_ret, g_stub_evp_digest_update_ret, g_stub_evp_digest_final_ret); any failure setting causes the first calculateHash call (array mode, step 3 user cert hash) to return non-zero before this point (step 6 container hash) is reached
         if (container_hash != 0) {
             Log_Debug(m_paraRef.log)  << "Failed to calculate container file hash\n";
             return SignatureVerifyResult::E_CONTAINER_HASH_FAIL;
@@ -624,12 +596,10 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
             public_key_pem_vector.size(),
             user_key_id,
             user_key_meta_data);
-        // coco begin validated: import_ecdsa_key uses same stubs (g_stub_key_init_ret, g_stub_key_import_ret) as init_ImportKey at step 4a; any stub failure is caught by the earlier root key import. Only malloc failure could reach here, which cannot be triggered in UT
         if (user_import_result != EcdsaVerifyResult::E_SUCCESS) {
             Log_Debug(m_paraRef.log) << "Failed to import user public key\n";
             return SignatureVerifyResult::E_CONTAINER_SIGNATURE_VERIFY_FAIL;
         }
-        // coco end
 
         // Step 8b: Verify container signature using the imported user key ID
         const EcdsaVerifyResult verify_result_container = hsm_akcipher_ecdsa_verify(m_paraRef,
@@ -641,7 +611,7 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
 
         hb_st_key_deinit();
  
-        // coco begin validated: verify_result_container false outcome requires g_stub_akcipher_verify_ret to fail only on the second hsm_akcipher_ecdsa_verify call; shared stub controls both calls so failure at step 4b prevents reaching step 8b
+        // coco begin validated: verify_result_container false outcome requires g_stub_akcipher_verify_ret to fail only on the second hsm_akcipher_ecdsa_verify call (step 8b); shared stub controls both calls so failure at step 4 (cert signature verify) prevents reaching step 8b
         if (verify_result_container == EcdsaVerifyResult::E_SUCCESS) {
             Log_Debug(m_paraRef.log)  << "Container signature verification successful\n";
             return SignatureVerifyResult::E_SUCCESS;        

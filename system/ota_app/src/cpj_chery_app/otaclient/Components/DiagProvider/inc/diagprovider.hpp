@@ -41,6 +41,13 @@ namespace bsw
 namespace otaclient
 {
 class DiagDownloadRequester;
+using DiagReadMcuDidOutput = struct DiagReadMcuDid
+{
+    UInt16 did{0};
+    Vector<UInt8> data{};
+    Bool success{false};
+};
+
 using swupdate::app::EventService;
 using swupdate::com::Event;
 using swupdate::com::Message;
@@ -68,6 +75,7 @@ public:
         Promise<RID_DD0F_PreventPartitionSwitchStartAck>,
         Promise<RID_DD04_VersionSwitchoverStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
+        Promise<DiagReadMcuDidOutput>,
         Promise<void>>;  /// using ara::core::Variant
 
     /// Explicit parameterized constructor
@@ -100,6 +108,8 @@ public:
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
 
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
+    Future<DiagReadMcuDidOutput> diagReadDidFromMcuReq(UInt16 did);
+    RID_DD04_PartitionSwitchResultAck getPartitionSwitchResultAck() const;
 
     void diagVersionInstallationRes(const Message& msg);
     void diagSecuritySignatureVerifyRes(Message& msg);
@@ -108,10 +118,12 @@ public:
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
+    void diagReadDidFromMcuRes(Message& msg);
     //void diagGetVehicleStatusRes(Message& msg);
 
     Future<SecurityVerifyStartAck> diagSecurityVerify();
     void diagSecurityVerifyRes(Message& msg);
+    void diagChangeBootChainRes(Message& msg);
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagProvider"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
@@ -125,12 +137,22 @@ private:
     void incTransferDataTotalResetCounter();
     Bool judgeDiagTransmittingDataSequence(UInt8 seq);
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
+    bool safeMapContains(SeqId seqId) const;
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
+    enum class PartitionSwitchStatus : UInt8
+    {
+        Idle,
+        InProgress,
+        Success,
+        Failure
+    };
+    void setPartitionSwitchStatus(PartitionSwitchStatus status);
+    PartitionSwitchStatus getPartitionSwitchStatus() const;
 
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
-    std::mutex m_promiseMapMutex{};            /// protects m_promiseMap
+    mutable std::mutex m_promiseMapMutex{}; /// protects m_promiseMap
     ComponentParameterRef& m_paraRef;
     DiagDownloadRequester::Ptr m_diagDownloadRequest;
     UInt8 m_expectedTransferDataSeq;
@@ -144,6 +166,8 @@ private:
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};
+    mutable std::mutex m_partitionSwitchStatusMutex{};
+    PartitionSwitchStatus m_partitionSwitchStatus{PartitionSwitchStatus::Idle};
 };
 
 }  // namespace otaclient

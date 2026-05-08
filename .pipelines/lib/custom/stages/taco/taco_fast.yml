@@ -58,7 +58,9 @@ stages:
       ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
         condition: always()
       ${{ else }}:
-        dependsOn: build_${{ parameters.VARIANT.name }}
+        dependsOn:
+          - build_${{ parameters.VARIANT.name }}
+          - taco_docs_build_${{ parameters.VARIANT.name }}
         condition: succeeded()
       variables:
         - template: /.pipelines/vars/global_variables.yml
@@ -101,10 +103,46 @@ stages:
             additionalParams: '{"repository_url":"$(Build.Repository.Uri)", "commit_hash":"$(Build.SourceVersion)" }'
             tacoInput: $[ dependencies.taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}.outputs['taco_trigger.taco_input'] ]
 
+        # Wait for all dynamically triggered FAST workflow execution jobs
+        - job: wait_for_workflows_${{ parameters.VARIANT.name }}_${{ fast_variant }}
+          displayName: "Wait for FAST workflow execution (${{ fast_variant }})"
+          pool:
+            name: $(small_pool)
+          container: ${{ parameters.VARIANT.taco.docker_image }}
+          dependsOn:
+            - manual_trigger_ct_${{ fast_variant }}
+            - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
+              - manual_trigger_ct_${{ fast_variant }}_${{ job }}
+          variables:
+            - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
+              - name: result_${{ job }}
+                value: $[ dependencies.manual_trigger_ct_${{ fast_variant }}_${{ job }}.result ]
+          condition: |
+            and(
+              not(canceled()),
+              in(stageDependencies.build_${{ parameters.VARIANT.name }}.build_${{ parameters.VARIANT.name }}.result, 'Succeeded')
+            )
+          steps:
+            - checkout: none
+            - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
+              - bash: |
+                  RESULT="$(result_${{ job }})"
+                  echo "Workflow job ${{ job }} result: $RESULT"
+                  if [ "$RESULT" = "Succeeded" ] || [ "$RESULT" = "Skipped" ] || [ -z "$RESULT" ]; then
+                    echo "${{ job }}: OK"
+                  else
+                    echo "##[error] Workflow execution job ${{ job }} did not succeed! Result: $RESULT"
+                    exit 1
+                  fi
+                displayName: Check result of ${{ job }}
+            - bash: |
+                echo "All triggered FAST workflow execution jobs have finished successfully."
+              displayName: Confirm workflow execution completed
+
         - job: taco_${{ parameters.VARIANT.name }}_fetch
           timeoutInMinutes: 120
           dependsOn: 
-            - SendHealthKPI
+            - wait_for_workflows_${{ parameters.VARIANT.name }}_${{ fast_variant }}
             - manual_trigger_ct_${{ fast_variant }}
           variables:
             - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
@@ -133,7 +171,7 @@ stages:
 
         - job: publish_smoke_reports
           displayName: "Upload Smoke Test Reports"
-          dependsOn: SendHealthKPI
+          dependsOn: wait_for_workflows_${{ parameters.VARIANT.name }}_${{ fast_variant }}
           condition: and( succeeded(), eq(${{ parameters.VARIANT.taco.fast.smoketest_upload }}, true) )
           pool:
             name: pfint_testbench

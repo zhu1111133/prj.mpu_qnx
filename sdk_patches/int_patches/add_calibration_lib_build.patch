@@ -1,0 +1,363 @@
+diff --git a/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/.gitignore b/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/.gitignore
+new file mode 100644
+index 0000000000..1355386572
+--- /dev/null
++++ b/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/.gitignore
+@@ -0,0 +1,6 @@
++lib_*.so
++*.c
++*.o
++*.tar.gz
++j2cf
++*.json
+diff --git a/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/BUILD.bazel b/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/BUILD.bazel
+new file mode 100644
+index 0000000000..0c4d43c972
+--- /dev/null
++++ b/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/BUILD.bazel
+@@ -0,0 +1,9 @@
++# DO NOT REMOVE THIS FILE!
++filegroup(
++    name = "all",
++    srcs = glob(["**"]),
++    data = [],
++    output_group = "",
++    tags = [""],
++    visibility = ["//visibility:public"],
++)
+\ No newline at end of file
+diff --git a/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/build_calibration_lib.sh b/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/build_calibration_lib.sh
+new file mode 100755
+index 0000000000..87c5fa169e
+--- /dev/null
++++ b/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/build_calibration_lib.sh
+@@ -0,0 +1,46 @@
++#!/bin/bash
++# Exit immediately if a command exits with a non-zero status
++set -e
++CURRENT_DIR=$(pwd)
++
++DOWNLOAD_DIR_NAME="mpc4_omnivision_ox08d_isp_configs"
++CONFIG_NAME="mpc4_omnivision_ox08d_pwl2_v04.1"
++ARCHIVE_NAME="$CONFIG_NAME.tar.gz"
++
++ARTIFACTORY_URL_IN="https://artifactory-02.boschdevcloud.com/artifactory/rbadas-shared-generic-dev-local/viper/teams/imp/isp/arm_mali_c78ae/configs/$ARCHIVE_NAME"
++GENERATE_DIR=$(dirname "$(readlink -f "$0")")
++ROOT_DIR=${GENERATE_DIR}/../../../../../../../../../
++DOWNLOAD_DIR=${GENERATE_DIR}/${DOWNLOAD_DIR_NAME}
++CONFIG_LIBRARY_NAME="lib_$CONFIG_NAME.so"
++ARTIFACTORY_URL_OUT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/prj.mpu_qnx/isp_configs/$CONFIG_LIBRARY_NAME"
++
++# download json config files
++DOWNLOAD_ENABLED=true
++if [ "$DOWNLOAD_ENABLED" = true ] ; then
++    echo "Downloading ISP config files for MPC4 Omnivision OX08D from Artifactory to ${DOWNLOAD_DIR}"
++    mkdir -p $DOWNLOAD_DIR
++    wget $ARTIFACTORY_URL_IN --directory-prefix $DOWNLOAD_DIR --timestamping
++    tar xvf $DOWNLOAD_DIR/$ARCHIVE_NAME --directory=$DOWNLOAD_DIR/
++    cp ${DOWNLOAD_DIR}/${CONFIG_NAME}_static.json ${GENERATE_DIR}/${CONFIG_NAME}_static.json
++    cp ${DOWNLOAD_DIR}/${CONFIG_NAME}_dynamic.json ${GENERATE_DIR}/${CONFIG_NAME}_dynamic.json
++else
++    echo "Download disabled"
++    if [ ! -f "${GENERATE_DIR}/${CONFIG_NAME}_static.json" ] || [ ! -f "${GENERATE_DIR}/${CONFIG_NAME}_dynamic.json" ]; then
++        echo "isp configs not found locally!"
++        exit 1
++    fi
++fi
++
++# build calibration library
++cd ${ROOT_DIR}/chipcode/j6b_sdk
++echo "3" | make lunch
++source envsetup.sh
++export JLEVEL=15
++./build.sh preaction
++
++cd hbre/camsys/libcam/src/tools/host_calibration/json2c
++make
++mv j2cf ../generate_lib
++cd ../generate_lib
++make all
++cd $CURRENT_DIR
+diff --git a/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/upload_calibration_files.sh b/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/upload_calibration_files.sh
+new file mode 100755
+index 0000000000..db58922c9c
+--- /dev/null
++++ b/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/upload_calibration_files.sh
+@@ -0,0 +1,177 @@
++#!/bin/bash
++# Exit immediately if a command exits with a non-zero status
++set -e
++
++# --- Color Definitions ---
++C_RESET='\033[0m'
++C_RED='\033[0;31m'
++C_GREEN='\033[0;32m'
++C_YELLOW='\033[0;33m'
++C_CYAN='\033[0;36m'
++C_BOLD='\033[1m'
++
++# --- Configuration ---
++ARTIFACTORY_BASE_URL_OUT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/prj.mpu_qnx/isp_configs"
++ARCHIVE_NAME="conan_package.tgz"
++DEFAULT_VERSION="0.0.1"
++MD5_FILE="md5sums.txt"
++DOWNLOAD_TEMP_FILE="latest_package_temp.tgz"
++
++# --- 1. Version Control & .SO File Sync ---
++echo -e "${C_CYAN}Checking for existing versions in Artifactory...${C_RESET}"
++LATEST_VERSION=$(curl --silent --netrc "${ARTIFACTORY_BASE_URL_OUT}/" | \
++    grep -Eo '[0-9]+\.[0-9]+\.[0-9]+/' | \
++    sed 's|/||' | \
++    sort -V | \
++    tail -n1)
++
++if [ -z "$LATEST_VERSION" ]; then
++    echo -e "${C_YELLOW}No existing version found. Using default: $DEFAULT_VERSION${C_RESET}"
++    NEW_VERSION="$DEFAULT_VERSION"
++else
++    echo -e "${C_GREEN}Found latest version: $LATEST_VERSION${C_RESET}"
++    IFS='.' read -r major minor patch <<< "$LATEST_VERSION"
++    patch=$((patch + 1))
++    NEW_VERSION="${major}.${minor}.${patch}"
++    echo -e "${C_GREEN}Incremented to new version: $NEW_VERSION${C_RESET}"
++
++    # --- Sync .so files ---
++    echo -e "${C_CYAN}Downloading latest package ($LATEST_VERSION) to sync missing .so files...${C_RESET}"
++    LATEST_ARCHIVE_URL="${ARTIFACTORY_BASE_URL_OUT}/${LATEST_VERSION}/${ARCHIVE_NAME}"
++
++    # Download the latest package
++    curl --silent --netrc -o "$DOWNLOAD_TEMP_FILE" "$LATEST_ARCHIVE_URL"
++
++    # Check if download was successful (file exists and has size)
++    if [ ! -s "$DOWNLOAD_TEMP_FILE" ]; then
++        echo -e "${C_BOLD}${C_RED}ERROR: Failed to download latest package from $LATEST_ARCHIVE_URL${C_RESET}"
++        echo -e "${C_RED}This could be a network error or the file is missing.${C_RESET}"
++        rm -f "$DOWNLOAD_TEMP_FILE"
++        exit 1
++    else
++        echo -e "${C_GREEN}Download complete. Checking for existing .so files...${C_RESET}"
++
++        # Check if archive contains any .so files BEFORE trying to extract
++        # This prevents 'tar' from erroring if no files match the wildcard
++        if tar -tvf "$DOWNLOAD_TEMP_FILE" 2>/dev/null | grep -q "\.so$"; then
++            echo -e "${C_GREEN}Found .so files in archive. Extracting...${C_RESET}"
++            tar -xzvf "$DOWNLOAD_TEMP_FILE" --wildcards "*.so"
++        else
++            echo -e "${C_YELLOW}No .so files found in archive. Skipping extraction.${C_RESET}"
++        fi
++
++        rm -f "$DOWNLOAD_TEMP_FILE"
++        echo -e "${C_GREEN}Sync complete.${C_RESET}"
++    fi
++fi
++
++NEW_VERSION_DIR="$NEW_VERSION"
++echo -e "${C_CYAN}New version directory will be: ${C_BOLD}$NEW_VERSION_DIR${C_RESET}"
++echo -e "${C_CYAN}-----------------------------------${C_RESET}"
++
++# --- 2. File Discovery and MD5 Generation ---
++echo -e "${C_CYAN}Searching for files to package...${C_RESET}"
++
++FILES_TO_ARCHIVE=()
++HAS_ERRORS=0
++
++# Check for mandatory files
++MANDATORY_FILES=("BUILD.bazel" "verify_package_md5_qnx.sh")
++for f in "${MANDATORY_FILES[@]}"; do
++    if [ ! -f "$f" ]; then
++        echo -e "${C_BOLD}${C_RED}ERROR: Mandatory file not found: $f${C_RESET}"
++        HAS_ERRORS=1
++    else
++        echo -e "${C_GREEN}Found mandatory file: $f${C_RESET}"
++        FILES_TO_ARCHIVE+=("$f")
++    fi
++done
++
++if [ "$HAS_ERRORS" -eq 1 ]; then
++    echo -e "${C_BOLD}${C_RED}Errors encountered. Halting before packaging.${C_RESET}"
++    exit 1
++fi
++
++# Find all .so files (synced old ones + locally built new ones)
++echo -e "${C_CYAN}Searching for .so files (excluding 'test.so')...${C_RESET}"
++mapfile -d '' -t SO_FILES < <(find . -type f -name "*.so" ! -name "test.so" -print0)
++
++# Create or clear md5sums.txt
++> "$MD5_FILE"
++
++if [ ${#SO_FILES[@]} -eq 0 ]; then
++    echo -e "${C_YELLOW}Warning: No .so files found (or all were excluded).${C_RESET}"
++    echo -e "${C_YELLOW}$MD5_FILE will be empty.${C_RESET}"
++else
++    echo -e "${C_GREEN}Found ${#SO_FILES[@]} .so file(s).${C_RESET}"
++    FILES_TO_ARCHIVE+=("${SO_FILES[@]}")
++
++    echo -e "${C_CYAN}Generating $MD5_FILE from .so files...${C_RESET}"
++    printf "%s\0" "${SO_FILES[@]}" | xargs -0 md5sum > "$MD5_FILE"
++    echo -e "${C_GREEN}$MD5_FILE generated.${C_RESET}"
++fi
++
++# Always add md5sums.txt to the archive list
++FILES_TO_ARCHIVE+=("$MD5_FILE")
++
++# --- 3. Create the compressed archive ---
++echo -e "${C_CYAN}-----------------------------------${C_RESET}"
++echo -e "${C_BOLD}${C_CYAN}Creating archive: $ARCHIVE_NAME${C_RESET}"
++
++# Use transform to remove leading './' from paths
++printf "%s\0" "${FILES_TO_ARCHIVE[@]}" | tar -czvf "$ARCHIVE_NAME" --null --files-from - --transform='s|^\./||'
++
++if [ $? -ne 0 ]; then
++    echo -e "${C_BOLD}${C_RED}ERROR: Failed to create tgz archive.${C_RESET}"
++    exit 1
++fi
++echo -e "${C_GREEN}Archive created successfully.${C_RESET}"
++
++# --- 4. Move archive to versioned directory ---
++mkdir -p "$NEW_VERSION_DIR"
++mv "$ARCHIVE_NAME" "$NEW_VERSION_DIR/"
++echo -e "${C_GREEN}Moved $ARCHIVE_NAME to $NEW_VERSION_DIR/${C_RESET}"
++sha256sum "${NEW_VERSION_DIR}/${ARCHIVE_NAME}"
++
++# --- 5. Upload the archive ---
++echo -e "${C_CYAN}-----------------------------------${C_RESET}"
++FILE_PATH_TO_UPLOAD="${NEW_VERSION_DIR}/${ARCHIVE_NAME}"
++echo -e "${C_CYAN}--- Processing: $FILE_PATH_TO_UPLOAD ---${C_RESET}"
++
++ARTIFACTORY_URL_OUT="${ARTIFACTORY_BASE_URL_OUT}/${NEW_VERSION_DIR}/${ARCHIVE_NAME}"
++
++echo -e "${C_CYAN}Uploading: $ARCHIVE_NAME${C_RESET}"
++echo -e "${C_CYAN}Target URL: $ARTIFACTORY_URL_OUT${C_RESET}"
++
++ARCHIVE_HASH=$(md5sum "${FILE_PATH_TO_UPLOAD}" | awk '{print $1}')
++echo -e "${C_CYAN}MD5: $ARCHIVE_HASH${C_RESET}"
++
++STATUS_CODE_EXIST=$(curl -o /dev/null --silent --head --write-out '%{http_code}' --netrc $ARTIFACTORY_URL_OUT)
++if [[ "$STATUS_CODE_EXIST" == "200" ]]; then
++    echo -e "${C_YELLOW}File already exists in artifactory! Skipping upload.${C_RESET}"
++elif [[ "$STATUS_CODE_EXIST" != "404" ]]; then
++    echo -e "${C_BOLD}${C_RED}ERROR checking if file exists! HTTP Status: $STATUS_CODE_EXIST${C_RESET}"
++    exit 1
++else
++    echo -e "${C_BOLD}${C_CYAN}Uploading to $ARTIFACTORY_URL_OUT${C_RESET}"
++    RESPONSE_UPLOAD=$(curl --silent --write-out '\n%{http_code}' --netrc --upload-file $FILE_PATH_TO_UPLOAD -H "X-Checksum-Md5: ${ARCHIVE_HASH}" $ARTIFACTORY_URL_OUT)
++    STATUS_CODE=$(echo "$RESPONSE_UPLOAD" | tail -n1)
++
++    if [[ "$STATUS_CODE" == "201" ]]; then
++        echo -e "${C_BOLD}${C_GREEN}Archive uploaded successfully!${C_RESET}"
++    else
++        echo -e "${C_BOLD}${C_RED}ERROR: Unexpected response uploading archive! $RESPONSE_UPLOAD${C_RESET}"
++        exit 1
++    fi
++fi
++
++# --- 6. Cleanup ---
++echo -e "${C_CYAN}-----------------------------------${C_RESET}"
++echo -e "${C_CYAN}Cleaning up local files...${C_RESET}"
++rm -f "$MD5_FILE"
++rm -rf "$NEW_VERSION_DIR"
++rm -f "$DOWNLOAD_TEMP_FILE" # Ensure temp file is gone
++echo -e "${C_GREEN}Cleanup complete.${C_RESET}"
++
++echo -e "${C_BOLD}${C_GREEN}All operations completed successfully.${C_RESET}"
++exit 0
+\ No newline at end of file
+diff --git a/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/verify_package_md5_qnx.sh b/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/verify_package_md5_qnx.sh
+new file mode 100755
+index 0000000000..7a2877de95
+--- /dev/null
++++ b/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/generate_lib/verify_package_md5_qnx.sh
+@@ -0,0 +1,93 @@
++#!/bin/ksh
++
++# ==============================================================================
++# verify_package_md5_qnx.sh
++#
++# Description:
++#   Verifies and corrects file checksums in the /asw/isp_calibration
++#   directory. It checks files listed in md5sums.txt and updates them
++#   from the package if mismatches are found.
++#
++# Usage:
++#   This script is intended to be run by a launcher script (e.g., pre_run.sh).
++#   It must be located in the same directory as the md5sums.txt file.
++#
++# ==============================================================================
++
++# --- Configuration ---
++TARGET_CALIBRATION_DIR="/asw/isp_calibration"
++REPORT_FILE="/asw/verification_report.txt"
++
++# --- Pre-run Checks & Setup ---
++PACKAGE_ROOT=$( cd "$( dirname "${0}" )" > /dev/null 2>&1 && pwd )
++CHECKSUM_FILE="$PACKAGE_ROOT/md5sums.txt"
++
++# Initialize the report file
++echo "Verification Report - $(date)" > "$REPORT_FILE"
++echo "----------------------------------------" >> "$REPORT_FILE"
++
++if [[ ! -f "$CHECKSUM_FILE" ]]; then
++    echo "Error: Checksum file not found at '$CHECKSUM_FILE'." >> "$REPORT_FILE"
++    exit 1
++fi
++
++# Ensure target directory exists
++if [[ ! -d "$TARGET_CALIBRATION_DIR" ]]; then
++    echo "Notice: Target directory '$TARGET_CALIBRATION_DIR' not found. Creating it." >> "$REPORT_FILE"
++    mkdir -p "$TARGET_CALIBRATION_DIR"
++    if [[ $? -ne 0 ]]; then
++        echo "FATAL: Failed to create directory '$TARGET_CALIBRATION_DIR'." >> "$REPORT_FILE"
++        exit 1
++    fi
++fi
++
++# --- Main Logic ---
++overall_status_ok=true
++
++# 1. Perform MD5 Checksum Verification
++# We cd into the target directory to match the relative paths (e.g., ./file.so) in md5sums.txt
++echo "MD5 Checksum Verification (Target: $TARGET_CALIBRATION_DIR):" >> "$REPORT_FILE"
++verification_output=$( (cd "$TARGET_CALIBRATION_DIR" && md5sum --check "$CHECKSUM_FILE") 2>&1 ) || true
++failed_files=$(echo "$verification_output" | grep -E "FAILED|No such file or directory")
++
++# 2. Update files if necessary
++if [[ -n "$failed_files" ]]; then
++    echo "   - FAILED: The following files need updates:" >> "$REPORT_FILE"
++    echo "$failed_files" | sed 's/^/     /' >> "$REPORT_FILE"
++    echo "" >> "$REPORT_FILE"
++    echo "File Update Log:" >> "$REPORT_FILE"
++
++    # This loop runs for any file that failed the check or was missing
++    echo "$failed_files" | sed -e 's/: FAILED.*//' -e 's/: No such file.*//' -e 's/md5sum: //' | sort -u | while read -r rel_path; do
++        clean_rel_path=$(echo "$rel_path" | sed 's|^\./||')
++        source_file="$PACKAGE_ROOT/$clean_rel_path"
++        destination_file="$TARGET_CALIBRATION_DIR/$clean_rel_path"
++
++        if [[ ! -f "$source_file" ]]; then
++            echo "   - FAILURE: Source '$source_file' not found." >> "$REPORT_FILE"
++            overall_status_ok=false
++            continue
++        fi
++
++        cp -L "$source_file" "$destination_file"
++        if [[ $? -ne 0 ]]; then
++            echo "   - FAILURE: Could not copy to '$destination_file'." >> "$REPORT_FILE"
++            overall_status_ok=false
++        else
++            echo "   - SUCCESS: Updated '$destination_file'." >> "$REPORT_FILE"
++        fi
++    done
++else
++    echo "   - OK: All file checksums are correct." >> "$REPORT_FILE"
++fi
++
++# 3. Final status report
++echo "" >> "$REPORT_FILE"
++echo "----------------------------------------" >> "$REPORT_FILE"
++if [[ "$overall_status_ok" == true ]]; then
++    echo "Final Status: All checks and updates completed successfully." >> "$REPORT_FILE"
++    exit 0
++else
++    echo "Final Status: Process completed with one or more errors." >> "$REPORT_FILE"
++    exit 1
++fi

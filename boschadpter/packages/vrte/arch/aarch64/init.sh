@@ -65,19 +65,26 @@ mount -o remount,rw /opt 2>/dev/null
 
 # Key inject APP
 if [ -x /opt/app/secmanager/bin/keyinject_app ]; then
- 	echo "KEYINJECT_APP: Found and executable, starting..."
- 	nohup /opt/app/secmanager/bin/keyinject_app > /dev/slog2/stdout 2>&1 &
+    chmod -R 550 /opt/app/secmanager/bin
+    chmod -R 550 /opt/app/secmanager/etc
+    chown -R 6001:6001 /opt/app/secmanager/bin
+    chown -R 6001:6001 /opt/app/secmanager/etc
+    echo "KEYINJECT_APP: Found and executable, starting..."
+    on -T keyinject_app_t -u 6001:6001 nohup /opt/app/secmanager/bin/keyinject_app > /dev/slog2/stdout 2>&1 &
+    #sleep 1 && pidin users | grep keyinject_app | while read pid uid gid name; do
+    #echo "KEYINJECT_APP: pid=$pid uid=$uid gid=$gid name=$name"
+    #done
 else
- 	echo "KEYINJECT_APP: Not found or not executable, skipping."
+    echo "KEYINJECT_APP: Not found or not executable, skipping."
 fi
 
 # Start VRTE
 case "$board_id" in
-    0x7|0x17)
+    0x2288028|0x2290028)
 		echo "1-Box configuration, Enable vRTE"
 		if [ -x "$vrte_start_script" ]; then
 			echo "VRTE startup found, executing..."
-        	nohup "$vrte_start_script" -3 > "$vrte_start_log" 2>&1 &
+        	nohup "$vrte_start_script" -3 > /dev/null 2>&1 &
     	else
         	echo "VRTE start not found: $vrte_start_script"
     	fi

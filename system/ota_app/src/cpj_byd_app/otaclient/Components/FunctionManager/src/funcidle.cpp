@@ -32,6 +32,8 @@
 #include "otaclientpath.hpp"
 #include "typeconvert.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -149,6 +151,9 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
         OtaPersistence::setRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, reqMsg->getRebootIndependentlyAfterUpdateFlag());
         OtaPersistence::setRebootAfterActivateFlag(m_paraRef.persistence, reqMsg->getRebootAfterActivateFlag());
         OtaPersistence::setAutoFinishFlag(m_paraRef.persistence, reqMsg->getAutoFinishFlag());
+
+        //set system mode to update mode - 0
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 0);
 
         //set update flag
         OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, true);
@@ -413,16 +418,7 @@ FuncId FuncIdle::diagVehicleStatusCheck(Message& msg) const
     m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStartQueryVehicleStatusReq>());
     // wait for query thread start and has received vehicle data
     std::this_thread::sleep_for(std::chrono::seconds(1));
-    UInt8 checkVehicleCondResult = m_paraRef.dataMgr->checkVehicleConditions();
-    
-    if (RESULT_OK != checkVehicleCondResult) {
-        Log_Info(m_paraRef.log) << "Vehicle Condition Check Failed for OTA";
-        m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagGetVehicleStatusRes>(checkVehicleCondResult));
-    }
-    else {
-        Log_Info(m_paraRef.log) << "Vehicle Condition Check Passed for OTA";
-        m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagGetVehicleStatusRes>(checkVehicleCondResult));
-    }
+
     Log_Info(m_paraRef.log) << "conditionCheck done, stop Query thread";
     m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStopQueryVehicleStatusReq>());
     return FuncId::kIdle;

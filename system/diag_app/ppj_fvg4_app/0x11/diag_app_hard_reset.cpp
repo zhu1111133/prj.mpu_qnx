@@ -1,6 +1,8 @@
 #include "diag_app_hard_reset.h" 
 
 #include "ara/diag/diag_error_domain.h"
+// PRQA S 1060 EOF
+// 1060 # Required include for error code enums used in this file; false positive, removal breaks build.
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 
 // Basic C++ includes
@@ -18,34 +20,40 @@ namespace diagapp {
 
 EcuResetHardResetHandler::EcuResetHardResetHandler( const ara::core::StringView& root_ctx )
   
-   : ara::diag::EcuResetRequest(
+   : ara::diag::EcuResetRequest{
         ara::core::InstanceSpecifier(
             ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_EcuHardReset")
-     )
+     }
 {
     std::cout << "[INFO] EcuResetHardResetHandler constructor called" << std::endl;
     //
 }
 
-EcuResetHardResetHandler::~EcuResetHardResetHandler()
-{
-    std::cout << "[INFO] EcuResetHardResetHandler destructor called" << std::endl;
- 
-}
+EcuResetHardResetHandler::~EcuResetHardResetHandler() noexcept = default;
 
+
+// PRQA S 2008 ++ # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
+    std::ignore = enable;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
     std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
     ara::core::Promise<void> promise;
     promise.set_value();
     return promise.get_future();
 }
+// PRQA S 2008 --
 
+// PRQA S 2008 ++ # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
-  
-     std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
+    std::ignore = resetType;
+    std::ignore = id;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
+    std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
 
     if (id.has_value()) {
@@ -56,15 +64,11 @@ ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::Reset
     }
     std::cout << std::endl;
 
-
-
-    std::ignore = metaInfo;
-    std::ignore = cancellationHandler;
-
     ara::core::Promise<void> promise {};
     promise.set_value();
     return promise.get_future();
 }
+// PRQA S 2008 --
 
 
 void EcuResetHardResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo) {

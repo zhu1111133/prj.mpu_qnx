@@ -1,40 +1,76 @@
 import AUTOSAR.StdTypes.uint8_t
+import RB.DFL_DataTypes.DFL_2700_DataType
+import RB.DFL_DataTypes.DFL_F011_DataType
+import RB.DFL_DataTypes.DFL_F012_DataType
+import RB.DFL_DataTypes.DFL_F18C_DataType
+import RB.DFL_DataTypes.DFL_F194_DataType
+import RB.DFL_DataTypes.DFL_F195_DataType
 
-package RB.DiagApp namespace DiagApp {
-    
-    interface<DiagnosticDataIdentifierInterface> DataIdentifier_MyPort 
-    {
-    	read(value of uint8_t)
-    }
+package RB.DiagApp {
+	interface<DiagnosticDataIdentifierInterface> DataIdentifier_2700 namespace DiagApp {
 
-    interface<DiagnosticDataIdentifierInterface> DataIdentifier_F012
-    {
-    	read(value of uint8_t)
-    }
-    
-    interface<DiagnosticDataIdentifierInterface> DataIdentifier_F194
-    {
-    	read(value of uint8_t)
-    }
-    
-    interface<DiagnosticDataIdentifierInterface> DataIdentifier_F195
-    {
-    	read(value of uint8_t)
-    }
+		read(value of DFL_2700_DataType)
 
-    interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface
-    interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
-    
-    component DiagApp {
+		write(value of DFL_2700_DataType)
 
-        provide pMyPort for DataIdentifier_MyPort
-        provide PPortPrototype_DID_F012 for DataIdentifier_F012
-        provide PPortPrototype_DID_F194 for DataIdentifier_F194
-        provide PPortPrototype_DID_F195 for DataIdentifier_F195
-        provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
-        provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
-        provide PPortPrototype_EcuKeyOffOnReset for DiagnosticEcuResetInterface
-    }
+	}
+
+	interface<DiagnosticDataIdentifierInterface> DataIdentifier_F011 namespace DiagApp {
+
+		read(value of DFL_F011_DataType)
+
+	}
+
+	interface<DiagnosticDataIdentifierInterface> DataIdentifier_F012 namespace DiagApp {
+
+		read(value of DFL_F012_DataType)
+
+	}
+
+	interface<DiagnosticDataIdentifierInterface> DataIdentifier_F062 namespace DiagApp {
+
+		read(value of uint8_t)
+
+		write(value of uint8_t)
+
+	}
+
+	interface<DiagnosticDataIdentifierInterface> DataIdentifier_F18C namespace DiagApp {
+
+		read(value of DFL_F18C_DataType)
+
+	}
+
+	interface<DiagnosticDataIdentifierInterface> DataIdentifier_F194 namespace DiagApp {
+
+		read(value of DFL_F194_DataType)
+
+	}
+
+	interface<DiagnosticDataIdentifierInterface> DataIdentifier_F195 namespace DiagApp {
+
+		read(value of DFL_F195_DataType)
+
+	}
+
+	interface<DiagnosticEcuResetInterface> DiagnosticEcuResetInterface namespace DiagApp
+	interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface namespace DiagApp
+	interface<DiagnosticGenericUdsInterface> DiagnosticGenericUdsInterface namespace DiagApp
+
+	component DiagApp {
+		provide PPortPrototype_DID_2700 for DataIdentifier_2700
+		provide PPortPrototype_DID_F011 for DataIdentifier_F011
+		provide PPortPrototype_DID_F012 for DataIdentifier_F012
+		provide PPortPrototype_DID_F062 for DataIdentifier_F062
+		provide PPortPrototype_DID_F18C for DataIdentifier_F18C
+		provide PPortPrototype_DID_F194 for DataIdentifier_F194
+		provide PPortPrototype_DID_F195 for DataIdentifier_F195
+		provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
+		provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
+		provide PPortPrototype_EcuKeyOffOnReset for DiagnosticEcuResetInterface
+		provide PPortPrototype_CustomService_0x19 for DiagnosticGenericUdsInterface
+		provide PPortPrototype_CustomService_0x14 for DiagnosticGenericUdsInterface
+	}
 }
 
 

@@ -419,7 +419,7 @@ allow dumper_t self:ability {
     xprocess_mem_read:0,1001
 };
 allow dumper_t self:ability {
-    channel_connect:testinitrc_t,slogger2_t
+    channel_connect:testinitrc_t,slogger2_t,devb_sdmmc_hobotj6x_t
     settypeid:dumper_t
 };
 derive_type dumper_t run dumper_t;
@@ -626,6 +626,7 @@ allow hobot_vspi_t {
 	devb_sdmmc_hobotj6x_t
     hb_powman_t
     io_sock_t
+    ramdisk_t
 }:channel connect;
 
 # === Rules for type hrut_remoteproc_timesync_t ============
@@ -768,6 +769,7 @@ allow mailbox_t {
 	devb_sdmmc_hobotj6x_t
     hb_powman_t
     io_sock_t
+    ramdisk_t
 }:channel connect;
 
 # === Rules for type tee_supp_sh_t ============
@@ -933,6 +935,7 @@ allow remoteproc_t {
 	devb_sdmmc_hobotj6x_t
     hb_powman_t
     io_sock_t
+    interrupt_t
 }:channel connect;
 
 # === Rules for type reset_t ============
@@ -1195,6 +1198,7 @@ allow fusa_t self:ability {
 };
 allow fusa_t {
     io_sock_t
+    ramdisk_t
 }:channel connect;
 
 # === Rules for type mqueue_t ============
@@ -1705,3 +1709,8 @@ allow pwr_mgmt_t self:ability {
     public_channel
     channel_connect:devb_sdmmc_hobotj6x_t
 };
+
+# === Rules for type interrupt_t ============
+allow interrupt_t {
+    devb_sdmmc_hobotj6x_t
+}:channel connect;

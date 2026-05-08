@@ -277,6 +277,13 @@
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-CONTROL-DTC-SETTING">/Diagnostic_Description/DCM/UDS/ServiceInstances/Enable_DTC</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-CONTROL-DTC-SETTING">/Diagnostic_Description/DCM/UDS/ServiceInstances/Disable_DTC</SERVICE-INSTANCE-REF>
                 <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-COM-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/DISABLE_RX_AND_TX_0</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_400F</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_4010</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_4011</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_0102</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_4082</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_800B</SERVICE-INSTANCE-REF>
+                <SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_800C</SERVICE-INSTANCE-REF>
               </SERVICE-INSTANCE-REFS>
             </DIAGNOSTIC-SERVICE-TABLE>
             <DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING>
@@ -537,6 +544,15 @@
                   </DIAGNOSTIC-SESSION-REFS>
                   <SECURITY-LEVEL-REFS>
                     <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_1_SecurityAccess</SECURITY-LEVEL-REF>
+                  </SECURITY-LEVEL-REFS>
+                </DIAGNOSTIC-ACCESS-PERMISSION>
+                <DIAGNOSTIC-ACCESS-PERMISSION>
+                  <SHORT-NAME>AP_Programming_Lev3</SHORT-NAME>
+                  <DIAGNOSTIC-SESSION-REFS>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
+                  </DIAGNOSTIC-SESSION-REFS>
+                  <SECURITY-LEVEL-REFS>
+                    <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_3_SecurityAccess</SECURITY-LEVEL-REF>
                   </SECURITY-LEVEL-REFS>
                 </DIAGNOSTIC-ACCESS-PERMISSION>
               </ELEMENTS>

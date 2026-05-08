@@ -1,14 +1,14 @@
-.. _06_ASLR:
+.. _07_ASLR:
 
-06. Address Space Layout Randomization (ASLR)
+07. Address Space Layout Randomization (ASLR)
 =============================================
 
 The following chapter describes Address Space Layout Randomization (ASLR) requirements for `system security`.
 
 .. req-sw:: Enable Address Space Layout Randomization.
    :id: REQ_SW_SYSTEM_SECURITY_ASLR_01
-   :da_safety_integrity: ASIL B
-   :derives: CB_595878
+   :da_safety_integrity: QM
+   :derives: CB_595878, CB_507493, CB_507491, CB_276459
    :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -18,6 +18,7 @@ The following chapter describes Address Space Layout Randomization (ASLR) requir
                                 that process memory layouts differ across multiple executions 
                                 of the same binary using "ps -ef | grep procnto" or equivalent QNX tools.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The software shall enable Address Space Layout Randomization (ASLR) in the operating system to randomize process memory layouts at load time.
 
@@ -30,7 +31,7 @@ The following chapter describes Address Space Layout Randomization (ASLR) requir
 
 .. req-sw:: Position Independent Executables and Code.
    :id: REQ_SW_SYSTEM_SECURITY_ASLR_02
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_595878
    :da_general_comment: No
    :da_safety_relevance: No
@@ -39,6 +40,7 @@ The following chapter describes Address Space Layout Randomization (ASLR) requir
    :da_test_platform: Review
    :da_verification_criteria: Code Review
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The software shall ensure that all executable binaries intended to run on the ECU are built as Position Independent Executables (PIE) and 
    Position Independent Code (PIC).
@@ -51,7 +53,7 @@ The following chapter describes Address Space Layout Randomization (ASLR) requir
 
 .. req-sw:: Randomization of Memory Regions.
    :id: REQ_SW_SYSTEM_SECURITY_ASLR_03
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_595878
    :da_general_comment: No
    :da_safety_relevance: No
@@ -64,6 +66,7 @@ The following chapter describes Address Space Layout Randomization (ASLR) requir
                                 Execute "ps -ef" command to list down the process IDs and use the respective PID for 
                                 "pidin -p <PID> mem" command to check memory layout randomization across multiple runs.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The software shall ensure that executable code, data segments, stack, and heap memory regions are randomized across process executions.
 

@@ -102,10 +102,9 @@ class Service34_req{
 };
 
 class Service34_res{
-/* PRQA S 2324 ++ */ // QAC suppression: see line 109
     public:
-    uint8_t sid_resp =0x74;
-    uint8_t nrc;    
+    uint8_t sid_resp{0x74};
+    uint8_t nrc{0};    
 };
 class Service36_req{
     public:
@@ -113,73 +112,64 @@ class Service36_req{
 	uint8_t blockSize;
     uint8_t data[4093];    
 };
-/* PRQA S 2324 ++ */
 class Service36_res{
     public:
-    /* PRQA S 2324 ++ */ // QAC suppression: see line 121
-    uint8_t sid_resp =0x76;
-    uint8_t blockSize;
-    uint8_t nrc;    
+    uint8_t sid_resp{0x76};
+    uint8_t blockSize{0};
+    uint8_t nrc{0};    
 };
 
 class Service37_req{
     public:
     uint8_t sid; 
     uint8_t nrc;       
-/* PRQA S 2324 ++ */ // QAC suppression: see line 135
 };
 
 class Service37_res{
     public:
-    uint8_t sid_resp =0x77;
-    uint8_t nrc;     
+    uint8_t sid_resp{0x77};
+    uint8_t nrc{0};     
 /* PRQA S 1800 ++ */ // QAC suppression: see line 144
 };
 class Service22_req{
     public:
     uint8_t sid;
-    /* PRQA S 2324 ++ */ // QAC suppression: see line 149
     /* PRQA S 1800 ++ */ // QAC suppression: see line 150
     uint16_t did; 
 };
 
 class Service22_res{
     public:
-    uint8_t sid_res =0x62;
-    uint16_t did=0xf0f2; 
-    uint8_t status;
+    uint8_t sid_res{0x62};
+    uint16_t did{0xf0f2}; 
+    uint8_t status{0};
     /* PRQA S 1800 ++ */ // QAC suppression: see line 163
-    uint8_t progress;
+    uint8_t progress{0};
 };
 
 class Service31_req{
-/* PRQA S 2324 ++ */ // QAC suppression: see line 170
     public:
-/* PRQA S 2324 ++ */ // QAC suppression: see line 171
 /* PRQA S 1800 ++ */ // QAC suppression: see line 172
     uint8_t sid;
     uint8_t SubID;
     uint16_t RID; 
 };
-/* PRQA S 2324 ++ */
 /* PRQA S 2313 ++ */
 
 
-/* PRQA S 2324 ++ */
 class Service31_res{
     public:
-    uint8_t sid_res =0x71;
-    uint8_t SubID=0x1;
-    uint16_t RID=0xdd03; 
-    uint8_t results;// 0- Sucessful or other than failure
-    /* PRQA S 2324 ++ */ // QAC suppression: see line 178, 179, 180
+    uint8_t sid_res{0x71};
+    uint8_t SubID{0x1};
+    uint16_t RID{0xdd03}; 
+    uint8_t results{0};// 0- Sucessful or other than failure
 };
 
 class ServiceDefault_res{
     public:
-    uint8_t sid_res =0x7f;
-    uint8_t SubID=0x1;
-    uint8_t results =0x22;// 0- Sucessful or other than failure
+    uint8_t sid_res{0x7f};
+    uint8_t SubID{0x1};
+    uint8_t results{0x22};// 0- Sucessful or other than failure
 };
 constexpr uint16_t RID_DD03 = 0xdd03;
 static constexpr uint16_t DID_F0F2 = 0xf0f2;
@@ -215,7 +205,7 @@ public:
     /// Move Semantics
     McuCanFlash& operator=(McuCanFlash&&) = delete;
  /* PRQA S 2427 ++ */
-    /* PRQA S 2324 ++ */ // QAC suppression: see line 275, 277
+    
 
     /// Virtual destructor
     ~McuCanFlash() override = default;
@@ -275,9 +265,9 @@ private:
     std::condition_variable secRequesterConditionVariable;
     service_context_t g_ctx {SMP_4KB_LEN, SMP_CFG_FILE};
     ipcfhal_chan_t ipcf_generic_ch;
-    bool flag_initialized = false;
+    bool flag_initialized{false};
     ipcfhal_chan_t ipcf_generic_ch_tx;
-    bool flag_initialized_tx = false;
+    bool flag_initialized_tx{false};
     std::atomic<std::uint8_t> g_reply_received{0};
     static constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
     std::atomic<bool> g_ipc_is_ready{false};

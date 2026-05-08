@@ -34,6 +34,8 @@
 #include "didmessage.hpp"
 #include "serviceconditiontypes.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -118,9 +120,8 @@ void DiagDownloadDid::handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8
         day = UDS_F184CMD_DAYS_DEFAULT_VALUE;
     }
     if (data.empty()) {
-        //const String fillData(UDS_F184CMD_FINGERPRINT_DEFAULT_FILL_LEN, ' ');  // fingerprint default value is 0x20(space), total(16) - default("BOSCH") = 11
-        //data = UDS_F184CMD_FINGERPRINT_DEFAULT_VALUE + fillData;               /*PRQA S 3840 EOF*/
-        const String fillData(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, ' ');
+        // Default to 10 bytes filled with 0x00
+        const String fillData(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, '\0');
         data = fillData;
     }
 }
@@ -129,34 +130,35 @@ void DiagDownloadDid::handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8
 void DiagDownloadDid::handleSwVersionRead(String& data)
 {
     constexpr UInt8 SW_VERSION_DID_SIZE = 15;  // Must match ARXML DID-SIZE
+    const String swVersionFilePath{SW_VERSION_FILE_PATH};
     
     if (data.empty()) {
-        std::ifstream file(SW_VERSION_FILE_PATH);
+        std::ifstream file(swVersionFilePath.c_str());
         if (file.is_open()) {
-            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reading SW version from: " << SW_VERSION_FILE_PATH;
+            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reading SW version from: " << swVersionFilePath;
             std::string line;
             bool foundVersion = false;
             
             // Search for line containing "SW_Version:"
             while (std::getline(file, line)) {
-                size_t swVersionPos = line.find("SW_Version:");
+                const size_t swVersionPos = line.find("SW_Version:");
                 if (swVersionPos != std::string::npos) {
                     foundVersion = true;
                     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Found SW_Version: " << line;
                     
                     // Extract value after "SW_Version:"
-                    size_t valueStartPos = swVersionPos + 11;  // Length of "SW_Version:"
+                    const size_t valueStartPos = swVersionPos + 11;  // Length of "SW_Version:"
                     if (valueStartPos < line.length()) {
                         std::string versionValue = line.substr(valueStartPos);
                         
                         // Trim leading whitespace
-                        size_t firstNonSpace = versionValue.find_first_not_of(" \t");
+                        const size_t firstNonSpace = versionValue.find_first_not_of(" \t");
                         if (firstNonSpace != std::string::npos) {
                             versionValue = versionValue.substr(firstNonSpace);
                         }
                         
                         // Trim trailing whitespace
-                        size_t lastNonSpace = versionValue.find_last_not_of(" \n\r\t");
+                        const size_t lastNonSpace = versionValue.find_last_not_of(" \n\r\t");
                         if (lastNonSpace != std::string::npos) {
                             versionValue = versionValue.substr(0, lastNonSpace + 1);
                         }
@@ -170,11 +172,11 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
             file.close();
             
             if (!foundVersion) {
-                Log_Error(m_paraRef.log) << "[DiagDownloadDid] SW_Version: not found in file: " << SW_VERSION_FILE_PATH;
+                Log_Error(m_paraRef.log) << "[DiagDownloadDid] SW_Version: not found in file: " << swVersionFilePath;
             }
         }
         else {
-            Log_Error(m_paraRef.log) << "[DiagDownloadDid] Failed to open file: " << SW_VERSION_FILE_PATH;
+            Log_Error(m_paraRef.log) << "[DiagDownloadDid] Failed to open file: " << swVersionFilePath;
         }
         
         if (data.empty()) {
@@ -191,14 +193,16 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
         // Truncate if too long
         data.resize(SW_VERSION_DID_SIZE);
     }
+    else {
+    }
     
     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Final SW version (size=" << data.size() << "): " << data;
 }
 
 ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
-    std::ignore = dataIdentifier;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
 
@@ -218,8 +222,6 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     }
 
     checker::CheckContext ctx{};
-    ctx.currentSession = 0x02u;         // TODO: m_providerPtr->GetCurrentSession();
-    ctx.currentSecLevel = 0x02u;        // TODO: m_providerPtr->GetCurrentSecurityLevel();
     ctx.hasData = false;
     ctx.progStateMask = 0xFFFFFFFFu;    // TODO: Query actual program state
     ctx.isFunctionalRequest = false;    // TODO: Derive from metaInfo if available
@@ -239,19 +241,45 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     // Response data of positive respone message
     switch (dataIdentifier) {
     case DID_SOFTWARE_FINGERPRINT: {
+        UInt8 readSupplier = 0;
         UInt8 readYear = 0;
         UInt8 readMonth = 0;
         UInt8 readDay = 0;
         String strData{""};
-        readYear = OtaPersistence::getFingerPrintYear(m_paraRef.persistence, readYear);
-        readMonth = OtaPersistence::getFingerPrintMonth(m_paraRef.persistence, readMonth);
-        readDay = OtaPersistence::getFingerPrintDay(m_paraRef.persistence, readDay);
         strData = OtaPersistence::getFingerprintData(m_paraRef.persistence, strData);
 
+        // If persistence returned 10 bytes, parse supplier/year/month/day and serial; otherwise fallback to defaults
+        if (strData.size() >= static_cast<size_t>(UDS_F184CMD_FINGERPRINT_TOTAL_LEN)) {
+            Vector<UInt8> raw(strData.begin(), strData.end());
+            readSupplier = static_cast<UInt8>(raw[0]);
+            readYear = static_cast<UInt8>(raw[1]);
+            readMonth = static_cast<UInt8>(raw[2]);
+            readDay = static_cast<UInt8>(raw[3]);
+            Vector<UInt8> serial{raw.cbegin() + 4, raw.cbegin() + 10};
+            Vector<UInt8> payload{};
+            payload.push_back(readSupplier);
+            payload.push_back(readYear);
+            payload.push_back(readMonth);
+            payload.push_back(readDay);
+            payload.insert(payload.end(), serial.begin(), serial.end());
+            DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readSupplier, readYear, readMonth, readDay, std::move(serial));
+            Vector<UInt8> data{fingerPrintDataReading.getPayload()};
+            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            Log_Trace(m_paraRef.log) << toString(data);
+            break;
+        }
+
+        // fallback: no stored fingerprint, use defaults
         handleFingerPrintReadData(readYear, readMonth, readDay, strData);
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: " << strData;
+        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint (default): " << strData;
         Vector<UInt8> vData(strData.begin(), strData.end());
-        DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readYear, readMonth, readDay, std::move(vData));
+        Vector<UInt8> serial(6, 0x00);
+        if (vData.size() >= 10) {
+            serial.assign(vData.begin() + 4, vData.begin() + 10);
+        }
+        DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readSupplier, readYear, readMonth, readDay, std::move(serial));
         Vector<UInt8> data{fingerPrintDataReading.getPayload()};
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
         operationOutput.responseData.assign(data.begin(), data.end());
@@ -414,9 +442,10 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
         return ret;
     }
 
-    for (const auto item : data) {
-        // pragma m2cpp suppress 5404 "Argument explicitly cast to unsigned char as per C++ standard requirement"
-        if (std::isprint(static_cast<unsigned char>(item)) || std::isspace(static_cast<unsigned char>(item))) { /*PRQA S 3145 EOF*/
+    for (unsigned char item : data) {
+        /* PRQA S 3145, 5404 EOF */
+        if ((std::isprint(item) != 0) || (std::isspace(item) != 0)) {
+            // valid character
             ret = true;
         }
         else {
@@ -429,9 +458,9 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
 }
 
 ara::core::Future<void>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
-    std::ignore = dataIdentifier;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
 
@@ -452,8 +481,6 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     }
 
     checker::CheckContext ctx{};
-    ctx.currentSession = 0x02u;         // TODO: m_providerPtr->GetCurrentSession();
-    ctx.currentSecLevel = 0x02u;        // TODO: m_providerPtr->GetCurrentSecurityLevel();
     ctx.hasData = false;
     ctx.progStateMask = 0xFFFFFFFFu;    // TODO: Retrieve actual program state
     ctx.isFunctionalRequest = false;
@@ -482,23 +509,41 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
             OtaPersistence::setProgrammingAttemptsCounter(m_paraRef.persistence, counter + 1);
             DID_F184_FingerPrintDataWriting fingerPrintDataWriting{};
             std::ignore = fingerPrintDataWriting.deserialzeMsg(reqData);
-            Vector<UInt8> fpData(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, 0x20);
-            if (fingerPrintDataWriting.data.size() < UDS_F184CMD_FINGERPRINT_TOTAL_LEN) {
-                /* PRQA S 3000 EOF # RB_DEVIATION_PJ-W3_qacpp_3000 */
-                std::ignore = fpData.erase(fpData.cbegin(), fpData.cbegin() + fingerPrintDataWriting.data.size());
-                std::ignore = fpData.insert(fpData.cbegin(), fingerPrintDataWriting.data.cbegin(), fingerPrintDataWriting.data.cend());
+
+            // Build 10-byte raw data: supplierId, year, month, day, serial(6)
+            Vector<UInt8> raw(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, 0x00);
+            raw[0] = fingerPrintDataWriting.supplierId;
+            raw[1] = fingerPrintDataWriting.year;
+            raw[2] = fingerPrintDataWriting.month;
+            raw[3] = fingerPrintDataWriting.day;
+            // data vector should contain 6 bytes of serial
+            if (fingerPrintDataWriting.data.size() < 6) {
+                // left-pad serial to 6 bytes with 0x00
+                const auto missing = 6 - fingerPrintDataWriting.data.size();
+                // insert existing data at the end
+                for (size_t i = 0; i < missing; ++i) {
+                    raw[4 + i] = 0x00;
+                }
+                for (size_t i = 0; i < fingerPrintDataWriting.data.size(); ++i) {
+                    raw[4 + missing + i] = fingerPrintDataWriting.data[i];
+                }
             }
             else {
-                fpData.clear();
-                std::ignore = fpData.insert(fpData.cbegin(), fingerPrintDataWriting.data.cbegin(), fingerPrintDataWriting.data.cbegin() + UDS_F184CMD_FINGERPRINT_TOTAL_LEN);
+                for (size_t i = 0; i < 6; ++i) {
+                    raw[4 + i] = fingerPrintDataWriting.data[i];
+                }
             }
 
-            const String data{fpData.begin(), fpData.end()};
-            if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, data)) {
+            // Validation: ensure month/day within allowed ranges and printable serial bytes
+            const String serialStr(raw.cbegin() + 4, raw.cend());
+            const String combinedData(raw.begin(), raw.end());
+            if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, serialStr)) {
+                // Persist year/month/day via existing APIs for compatibility
                 OtaPersistence::setFingerPrintYear(m_paraRef.persistence, fingerPrintDataWriting.year);
                 OtaPersistence::setFingerPrintMonth(m_paraRef.persistence, fingerPrintDataWriting.month);
                 OtaPersistence::setFingerPrintDay(m_paraRef.persistence, fingerPrintDataWriting.day);
-                OtaPersistence::setFingerprintData(m_paraRef.persistence, data);
+                // Persist raw 10-byte fingerprint as string
+                OtaPersistence::setFingerprintData(m_paraRef.persistence, combinedData);
 
                 promise.set_value();
             }

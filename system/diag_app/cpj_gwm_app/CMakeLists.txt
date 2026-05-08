@@ -77,6 +77,11 @@ add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_soft_reset.cpp
     # Local implementations for SecurityAccess handlers (located in 0x27)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x27/diag_app_secure_access.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x31/diag_app_routine_control.cpp
+    # Local implementations for ReportDTC handlers (located in 0x19)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x19/diag_app_reportsupportdtc.cpp
+    # Local implementations for ClearDTC handlers (located in 0x14)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x14/diag_app_cleardtc.cpp
     # Local implementations for Communication control handlers (located in 0x28)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x28/diag_app_communicationcontrol.cpp
     # Local implementations for ControlDTCSetting  handlers (located in 0x85)
@@ -99,6 +104,9 @@ target_include_directories(${PROJECT_NAME}
         ${CMAKE_CURRENT_SOURCE_DIR}
 	${CMAKE_CURRENT_SOURCE_DIR}/0x11
         ${CMAKE_CURRENT_SOURCE_DIR}/0x27
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x19
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x14
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x31
 	${CMAKE_CURRENT_SOURCE_DIR}/0x28
 	${CMAKE_CURRENT_SOURCE_DIR}/0x85
         ${CMAKE_BINARY_DIR}/gen

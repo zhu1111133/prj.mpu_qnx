@@ -23,6 +23,7 @@
 #define MESSAGEINFO_HPP
 
 #include "typesdefine.hpp"
+/* coverity[include_recursion] Circular include guarded by header guards; message.hpp and messageinfo.hpp are co-dependent. */
 #include "message.hpp"
 #include "messageid.hpp"
 

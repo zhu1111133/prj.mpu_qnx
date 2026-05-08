@@ -49,6 +49,9 @@ variables:
   - group: kafka-credentials
   - template: /.pipelines/vars/global_variables.yml
   - template: /.pipelines/vars/containers.yml
+  # Override FORCE_CCACHE_REFRESH with pipeline parameter value
+  - name: FORCE_CCACHE_REFRESH
+    value: ${{ parameters.FORCE_CCACHE_REFRESH }}
 
 resources:
   containers:
@@ -62,6 +65,11 @@ resources:
         
 
 parameters:
+  - name: FORCE_CCACHE_REFRESH
+    displayName: Force ccache refresh (skip restore, regenerate cache)
+    type: boolean
+    default: false
+
   - name: VARIANTS
     displayName: Stage Configuration of Variants
     type: object
@@ -238,7 +246,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -248,14 +256,14 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: false
       coverity:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
         artifactory_upload: false
       compiler_warnings:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -291,7 +299,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -310,7 +318,7 @@ parameters:
         splunk_oem: "CHERY"
         artifactory_upload: false
       compiler_warnings:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -350,7 +358,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -369,7 +377,7 @@ parameters:
         splunk_oem: "CHERY"
         artifactory_upload: false
       compiler_warnings:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool

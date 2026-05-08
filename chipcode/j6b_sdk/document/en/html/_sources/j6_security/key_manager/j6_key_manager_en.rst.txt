@@ -10,20 +10,20 @@ The directory-tree definition based on the software SDK is as follows.
     :header: "Key Category", "Storage Medium", "Storage Location", "SDK Storage Path", "Replacement Method", "Upgrade Method"
     :widths: 5, 10, 10, 10, 10, 15
 
-    "eFuse", "eFuse", "eFuse", "Key storage path: eFuseFile", "Replace the key content specified in efuse_keyregion.json", "Upgraded by provision_tool, only once"
-    "keyimage", "flash", "keyimage partition", "KimgDir/key_image.json", "Replace the key file specified in key_image.json", "OTA upgrade, unlimited times"
-    "flash_key", "flash", "fpt partition", "BdDir/ota/ota_p256_public.pem", "Replace ota_p256_public.pem", "fastboot upgrade, unlimited times"
+    "eFuse", "eFuse", "eFuse", "Key storage path: {eFuseFile}", "Replace the key content specified in efuse_keyregion.json", "Upgraded by provision_tool, only once"
+    "KeyImage", "flash", "KeyImage partition", "{KimgDir}/key_image.json", "Replace the key file specified in key_image.json", "OTA upgrade, unlimited times"
+    "flash_key", "flash", "fpt partition", "{BdDir}/ota/ota_p256_public.pem", "Replace ota_p256_public.pem", "fastboot upgrade, unlimited times"
     "code key", "emmc", "U-Boot, OP-TEE source code", "uboot/;optee/", "Directly change the key content defined in the source code", "OTA upgrade, unlimited times"
-    "build system", "NA", "NA", "BdDir/", "Replace the key files under the keys/ directory", "NA"
+    "build system", "NA", "NA", "{BdDir}/", "Replace the key files under the keys/ directory", "NA"
     "derived key", "SRAM", "HSM/OP-TEE", "NA", "NA", "NA"
 
 .. code:: shell
 
 	# eFuse key storage path: eFuseFile
 	eFuseFile={sdk_dir}/device/horizon/j6/secure_keys_files/efuse/efuse_keyregion.json
-	# keyimage code storage path: KimgDir
+	# KeyImage code storage path: KimgDir
 	KimgDir={sdk_dir}/build_tools/hobot_tools/keyimage_tools/
-	# keyimage key storage path: KmDir
+	# KeyImage key storage path: KmDir
 	KmDir={sdk_dir}/device/horizon/j6/secure_keys_files/keyimage/
 	# build system key storage path: BdDir
 	BdDir={sdk_dir}/device/horizon/j6/secure_keys_files/
@@ -38,16 +38,16 @@ All Key List
 Common Key List
 ---------------------
 
-The same symmetric key may correspond to different usage scenarios and therefore belong to different key categories. For example, some keys are both build-system keys (used to encrypt images) and keyimage keys (used to decrypt images during secure boot). For asymmetric key pairs, the public and private keys may also correspond to different usage scenarios and thus belong to different key categories. For instance, the private key is a build-system key used to sign images, while the public key is a keyimage key used to verify images during secure boot.
+The same symmetric key may correspond to different usage scenarios and therefore belong to different key categories. For example, some keys are both build-system keys (used to encrypt images) and KeyImage keys (used to decrypt images during secure boot). For asymmetric key pairs, the public and private keys may also correspond to different usage scenarios and thus belong to different key categories. For instance, the private key is a build-system key used to sign images, while the public key is a KeyImage key used to verify images during secure boot.
 
 .. code:: shell
 
     Cases where the same key (or key pair) belongs to different categories:
-    2.aes128.repeat: both an eFuse key (used to decrypt keyimage during OTA) and a build-system key (used to encrypt keyimage).
-    1.eccp256: both a keyimage key (used to verify the autosar/SPL image during secure boot) and a build-system key (used to sign autosar/SPL).
-    1.rsa2048: both a keyimage key (used to verify the TA file when loading TA) and a code key (used to sign TA).
-    2.aes256.repeat: both a keyimage key (used to decrypt the TA file when loading TA) and a code key (used to encrypt TA).
-    3.aes256.repeat: both a keyimage key (used to decrypt efuse_map.bin during provision) and a code key (used to encrypt efuse_map.bin).
+    2.aes128.repeat: both an eFuse key (used to decrypt KeyImage during OTA) and a build-system key (used to encrypt KeyImage).
+    1.eccp256: both a KeyImage key (used to verify the autosar/SPL image during secure boot) and a build-system key (used to sign autosar/SPL).
+    1.rsa2048: both a KeyImage key (used to verify the TA file when loading TA) and a code key (used to sign TA).
+    2.aes256.repeat: both a KeyImage key (used to decrypt the TA file when loading TA) and a code key (used to encrypt TA).
+    3.aes256.repeat: both a KeyImage key (used to decrypt efuse_map.bin during provision) and a code key (used to encrypt efuse_map.bin).
     1.rsa4096: both a code key (used by SPL to verify the next-level image) and a build-system key (used to sign U-Boot, OP-TEE, etc.).
     2.eccp256: both a flash key (used to verify the software package during OTA) and a build-system key (used to sign the OTA package).
 
@@ -55,28 +55,28 @@ The same symmetric key may correspond to different usage scenarios and therefore
     :header: "No.", "Name & Meaning", "Key Category", "Key Location", "Usage Scenario", "Replacement Method", "Associated Key Location"
     :widths: 5, 15, 10, 10, 10, 10, 10
 
-    "1", "1.aes128: the 1st AES128 key, part of HUK (128 bit), stored uniquely in the build system", "eFuse", "eFuseFile", "HSM boot: derive huk2/huk3 based on HUK", "Replace with provision tool", "NA"
-    "2", "2.aes128.repeat: the 2nd AES128 key, part of KTK (128 bit), duplicated in different build-system locations", "eFuse", "eFuseFile", "OTA: decrypt Keyimage", "Replace with provision tool", "BdDir/keyimage/header_keyimage_aes128_ohp.key"
-    "3", "3.aes128: the 3rd AES128 key, secure_csight_auth_passwd (128 bit), stored uniquely in the build system", "eFuse", "eFuseFile", "Secure debug: authenticate debug permission", "Replace with provision tool", "NA"
-    "4", "1.ecc.x509: the 1st ECC X.509 certificate", "keyimage", "KmDir/ca/CERT_EC_P256_ROOT_for_host.der", "Secure debug: authenticate debug permission", "Replace target key file", "Customer server"
-    "5", "1.eccp256.pub: the 1st ECC-P256 public key", "keyimage", "KmDir/ecc/EC_P256_for_host_secureboot_verity_pub.pem", "Secure boot: SBL verifies next-level image", "Replace target private-key file", "BdDir/ia_p256_private.pem"
-    "6", "2.eccp256.na: the 3rd ECC-P256 key", "keyimage", "KmDir/ecc/EC_P256_for_hsm_keyimage_verity_pub.pem", "NA: not used, can be deleted", "NA", "NA"
-    "7", "1.rsa2048.pub: the 1st RSA-2048 public key, private key also stored in OP-TEE code", "keyimage", "KmDir/rsa/RSA_2048_pub_for_ta_verify.pem", "Load TA: verify TA", "Replace target private-key file", "optee/keys/default_ta.pem"
-    "8", "2.aes256.repeat: the 2nd AES256 key, duplicated in different build-system locations", "keyimage", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt", "Load TA: decrypt TA", "Replace target key file", "optee/ta/arch/arm/link.mk"
-    "9", "3.aes256.repeat: the 3rd AES256 key, duplicated in different build-system locations", "keyimage", "KmDir/sym/AES_256_for_efusemap_in_keyimage.txt", "Provision: decrypt efuse_map.bin", "Replace target key file", "eFuseMapDir/efusemap_pack.py"
-    "10", "3.aes256.repeat: the 3rd AES256 key, duplicated in different build-system locations", "code key", "eFuseMapDir/efusemap_pack.py", "build: encrypt efuse_map.bin", "Replace target key", "KmDir/sym/AES_256_for_efusemap_in_keyimage.txt"
-    "11", "2.aes256.repeat: the 2nd AES256 key, duplicated in different build-system locations", "code key", "optee/ta/arch/arm/link.mk", "Load TA: encrypt TA", "Replace target key", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt"
-    "12", "1.rsa2048.priv: the 1st RSA-2048 private key, also stored in the build system", "code key", "BdDir/optee/default_ta.pem", "Load TA: sign TA", "Replace target key", "KmDir/rsa/RSA_2048_pub_for_ta_verify.pem"
-    "13", "1.rsa4096.pub: the 1st RSA-4096 public key, private key stored elsewhere in build system", "code key", "uboot/common/spl/hb_sec_boot.c", "Secure boot: SPL verifies next-level image signature", "Replace target key", "BdDir/spl_rsa_common_img_priv.pem"
-    "14", "2.aes128.repeat: the 2nd AES128 key, duplicated in different build-system locations", "build system", "BdDir/keyimage/header_keyimage_aes128_ohp.key", "Encrypt keyimage in OTA package (lc>=ohp)", "NA (cannot replace)", "eFuseFile"
-    "15", "4.aes128.0: the 4th AES128 all-zero key", "build system", "BdDir/keyimage/header_keyimage_aes128.key", "build: encrypt keyimage in OTA package (lc<ohp) (all-zero)", "NA (cannot replace)", "NA"
-    "16", "5.aes128.0: the 5th AES128 all-zero key", "build system", "BdDir/keyimage/header_keyimage_r_aes128.key", "build: encrypt keyimage in recovery software (all-zero)", "Replace target key file", "Keys in recovery keyimage must differ from main/backup partitions to avoid key leakage"
-    "17", "1.eccp256.priv: the 1st ECC-P256 private key", "build system", "BdDir/ia_p256_private.pem", "build: sign autosar/SPL", "Replace target key file", "KmDir/ecc/EC_P256_for_host_secureboot_verity.pem"
-    "18", "1.rsa4096.priv: the 1st RSA-4096 private key, public key stored elsewhere in build system", "build system", "BdDir/spl_rsa_common_img_priv.pem", "build: sign U-Boot/OP-TEE etc.", "Replace target key file", "uboot/common/spl/hb_sec_boot.c"
-    "19", "2.eccp256.priv: the 2nd ECC-P256 private key", "build system", "BdDir/ota/ota_p256_private.pem", "build: sign OTA package", "Replace target key file", "BdDir/ota/ota_p256_public.pem"
-    "20", "2.x509.cert: the 2nd X.509 certificate", "build system", "BdDir/module_signature.x509", "Linux ko module verification", "Replace target key file", "NA"
-    "21", "2.x509.priv: the 2nd X.509 certificate private key", "build system", "BdDir/module_signature.pem", "Linux ko module signing", "Replace target key file", "NA"
-    "22", "2.eccp256.pub: the 2nd ECC-P256 public key", "flash key", "BdDir/ota/ota_p256_public.pem", "OTA: verify OTA package", "Replace target key file", "BdDir/ota/ota_p256_private.pem"
+    "1", "1.aes128: the 1st AES128 key, part of HUK (128 bit), stored uniquely in the build system", "eFuse", "{eFuseFile}", "HSM boot: derive huk2/huk3 based on HUK", "Replace with provision tool", "NA"
+    "2", "2.aes128.repeat: the 2nd AES128 key, part of KTK (128 bit), duplicated in different build-system locations", "eFuse", "{eFuseFile}", "OTA: decrypt Keyimage", "Replace with provision tool", "{BdDir}/keyimage/header_keyimage_aes128_ohp.key"
+    "3", "3.aes128: the 3rd AES128 key, secure_csight_auth_passwd (128 bit), stored uniquely in the build system", "eFuse", "{eFuseFile}", "Secure debug: authenticate debug permission", "Replace with provision tool", "NA"
+    "4", "1.ecc.x509: the 1st ECC X.509 certificate", "KeyImage", "{KmDir}/ca/CERT_EC_P256_ROOT_for_host.der", "Secure debug: authenticate debug permission", "Replace target key file", "Customer server"
+    "5", "1.eccp256.pub: the 1st ECC-P256 public key", "KeyImage", "{KmDir}/ecc/EC_P256_for_host_secureboot_verity_pub.pem", "Secure boot: SBL verifies next-level image", "Replace target private-key file", "{BdDir}/ia_p256_private.pem"
+    "6", "2.eccp256.na: the 3rd ECC-P256 key", "KeyImage", "{KmDir}/ecc/EC_P256_for_hsm_keyimage_verity_pub.pem", "NA: not used, can be deleted", "NA", "NA"
+    "7", "1.rsa2048.pub: the 1st RSA-2048 public key, private key also stored in OP-TEE code", "KeyImage", "{KmDir}/rsa/RSA_2048_pub_for_ta_verify.pem", "Load TA: verify TA", "Replace target private-key file", "optee/keys/default_ta.pem"
+    "8", "2.aes256.repeat: the 2nd AES256 key, duplicated in different build-system locations", "KeyImage", "{KmDir}/sym/AES_256_for_loadta_in_keyimage.txt", "Load TA: decrypt TA", "Replace target key file", "optee/ta/arch/arm/link.mk"
+    "9", "3.aes256.repeat: the 3rd AES256 key, duplicated in different build-system locations", "KeyImage", "{KmDir}/sym/AES_256_for_efusemap_in_keyimage.txt", "Provision: decrypt efuse_map.bin", "Replace target key file", "{eFuseMapDir}/efusemap_pack.py"
+    "10", "3.aes256.repeat: the 3rd AES256 key, duplicated in different build-system locations", "code key", "{eFuseMapDir}/efusemap_pack.py", "build: encrypt efuse_map.bin", "Replace target key", "{KmDir}/sym/AES_256_for_efusemap_in_keyimage.txt"
+    "11", "2.aes256.repeat: the 2nd AES256 key, duplicated in different build-system locations", "code key", "optee/ta/arch/arm/link.mk", "Load TA: encrypt TA", "Replace target key", "{KmDir}/sym/AES_256_for_loadta_in_keyimage.txt"
+    "12", "1.rsa2048.priv: the 1st RSA-2048 private key, also stored in the build system", "code key", "{BdDir}/optee/default_ta.pem", "Load TA: sign TA", "Replace target key", "{KmDir}/rsa/RSA_2048_pub_for_ta_verify.pem"
+    "13", "1.rsa4096.pub: the 1st RSA-4096 public key, private key stored elsewhere in build system", "code key", "uboot/common/spl/hb_sec_boot.c", "Secure boot: SPL verifies next-level image signature", "Replace target key", "{BdDir}/spl_rsa_common_img_priv.pem"
+    "14", "2.aes128.repeat: the 2nd AES128 key, duplicated in different build-system locations", "build system", "{BdDir}/keyimage/header_keyimage_aes128_ohp.key", "Encrypt KeyImage in OTA package (lc>=ohp)", "NA (cannot replace)", "{eFuseFile}"
+    "15", "4.aes128.0: the 4th AES128 all-zero key", "build system", "{BdDir}/keyimage/header_keyimage_aes128.key", "build: encrypt KeyImage in OTA package (lc<ohp) (all-zero)", "NA (cannot replace)", "NA"
+    "16", "5.aes128.0: the 5th AES128 all-zero key", "build system", "{BdDir}/keyimage/header_keyimage_r_aes128.key", "build: encrypt KeyImage in recovery software (all-zero)", "NA (cannot replace)", "NA"
+    "17", "1.eccp256.priv: the 1st ECC-P256 private key", "build system", "{BdDir}/ia_p256_private.pem", "build: sign autosar/SPL", "Replace target key file", "{KmDir}/ecc/EC_P256_for_host_secureboot_verity.pem"
+    "18", "1.rsa4096.priv: the 1st RSA-4096 private key, public key stored elsewhere in build system", "build system", "{BdDir}/spl_rsa_common_img_priv.pem", "build: sign U-Boot/OP-TEE etc.", "Replace target key file", "uboot/common/spl/hb_sec_boot.c"
+    "19", "2.eccp256.priv: the 2nd ECC-P256 private key", "build system", "{BdDir}/ota/ota_p256_private.pem", "build: sign OTA package", "Replace target key file", "{BdDir}/ota/ota_p256_public.pem"
+    "20", "2.x509.cert: the 2nd X.509 certificate", "build system", "{BdDir}/module_signature.x509", "Linux ko module verification", "Replace target key file", "NA"
+    "21", "2.x509.priv: the 2nd X.509 certificate private key", "build system", "{BdDir}/module_signature.pem", "Linux ko module signing", "Replace target key file", "NA"
+    "22", "2.eccp256.pub: the 2nd ECC-P256 public key", "flash key", "{BdDir}/ota/ota_p256_public.pem", "OTA: verify OTA package", "Replace target key file", "{BdDir}/ota/ota_p256_private.pem"
 
 In summary, considering keys that do not need replacement and keys stored in two locations, customers actually need to replace 15 keys: 3 AES128, 4 AES256, 2 ECC-P256 pairs, 1 RSA-4096 pair, 1 RSA-2048 pair, and 2 X.509 certificates.
 
@@ -84,11 +84,11 @@ In summary, considering keys that do not need replacement and keys stored in two
 
     Note:
     1. Customers can adjust the number of keys according to their needs.
-    2. Keys in recovery keyimage must differ from main/backup partitions to avoid key leakage.
+    2. Keys in recovery KeyImage must differ from main/backup partitions to avoid key leakage.
 
 For eFuse key replacement and provisioning, refer to :doc:`provision_tool Function Overview <../provision/j6_security_provision-tool_en>`.
 
-For keyimage key replacement, refer to :doc:`Secure Storage <../secure_storage/j6_security_secure_storage_en>`.
+For KeyImage key replacement, refer to :doc:`Secure Storage <../secure_storage/j6_security_secure_storage_en>`.
 
 
 Derived Key List
@@ -101,7 +101,7 @@ Derived keys do not need to be replaced by customers; they are automatically gen
     :widths: 5, 5, 15, 15, 10, 15
 
     "root-huk", "128", "Customer-defined and burned into eFuse by provision_tool, invisible outside HSM", "Root of derived keys", "NA", "NA"
-    "huk2", "128", "Derived in bootrom, invisible outside HSM, never stored", "Re-encrypt keyimage during OTA", "root-huk", "NA"
+    "huk2", "128", "Derived in bootrom, invisible outside HSM, never stored", "Re-encrypt KeyImage during OTA", "root-huk", "NA"
     "rpmb-huk", "128", "Derived in HSM FW, exported in plaintext to TEE, never stored, unique per device", "Root key for OP-TEE RPMB secure storage", "root-huk, uid, iv", "Derived using AES-CBC and PBKDF2"
     "tee-kek", "256", "Derived in HSM FW, exported in plaintext to TEE, never stored, unique per device", "Root key for OP-TEE key management", "root-huk, uid, iv", "Derived using AES-CBC and PBKDF2"
     "fbe key", "256", "Derived in OP-TEE, plaintext in TEE, never stored, unique per device", "Key for FBE feature", "tee-kek, passwd, salt", "Derived with PBKDF2 then encrypted with AES-ECB"
@@ -147,7 +147,7 @@ Key-type values are defined as follows:
     "ECDSA_PUB", "2", "10/11/12", "256/384/521", "ECC public key, 10: P256; 11: P384; 12: P521."
     "CERT", "50", "NA", "8192", "X.509 certificate, currently only one certificate supported, used only for secure-debug authentication."
 
-Note: The current keyimage supports only AES, SM4, ECDSA-P256, ECDSA private, RSA private, ECDSA public, and RSA public. Horizon will provide support if customers need other types.
+Note: The current KeyImage supports only AES, SM4, ECDSA-P256, ECDSA private, RSA private, ECDSA public, and RSA public. Horizon will provide support if customers need other types.
 
 Key Permission Management
 ----------------------------
@@ -182,14 +182,14 @@ Key permission management is accomplished by combining usage scenarios and permi
 Usage Scenarios
 ~~~~~~~~~~~~~~~~~~
 
-Each key has a unique usage scenario KeyUsage. For newly added keys in keyimage, use KeyUsage values starting from 0x20.
+Each key has a unique usage scenario KeyUsage. For newly added keys in KeyImage, use KeyUsage values starting from 0x20.
 
 .. csv-table::
     :header: "Usage Scenario", "Value", "Description"
     :widths: 15, 10, 35
 
     "General", "0", "Default: used when no specific scenario is assigned."
-    "Upgrade keyimage", "1", "NA."
+    "Upgrade KeyImage", "1", "NA."
     "Secure boot: boot SBL", "2", "Used to boot the SBL image."
     "Secure boot: boot SPL", "3", "Used to boot the Acore image."
     "Secure boot: boot OP-TEE", "4", "NA."
@@ -242,7 +242,7 @@ Key Slot Usage Introduction
 ==============================
 
 .. csv-table::
-    :header: "Key slot type", "Max key length", "Total", "Free", "Fixed occupied", "keyimage occupied", "Other occupied"
+    :header: "Key slot type", "Max key length", "Total", "Free", "Fixed occupied", "KeyImage occupied", "Other occupied"
     :widths: 10, 10, 10, 10, 10, 10, 10
 
     "symmetric", "512bit", "92", "67", "14", "6", "5"
@@ -370,7 +370,7 @@ The eFuse map file is ``{eFuseFile}``; replace the ``HRKRegion`` field:
 KeyImage
 -----------
 
-When lifecycle < OHP, keyimage loading and packaging both use 0key; in the OHP stage, loading uses HUK2 and packaging uses KTK. The corresponding key file is ``{BdDir}/keyimage/header_keyimage_aes128_ohp.key``; when modifying it, the KTK in eFuse must also be replaced. Details are in :doc:`provision_tool Function Overview <../provision/j6_security_provision-tool_en>`.
+When lifecycle < OHP, KeyImage loading and packaging both use 0key; in the OHP stage, loading uses HUK2 and packaging uses KTK. The corresponding key file is ``{BdDir}/keyimage/header_keyimage_aes128_ohp.key``; when modifying it, the KTK in eFuse must also be replaced. Details are in :doc:`provision_tool Function Overview <../provision/j6_security_provision-tool_en>`.
 
 To replace ``{BdDir}/keyimage/header_keyimage_aes128_ohp.key``:
 
@@ -397,7 +397,7 @@ The eFuse map file is ``{eFuseFile}``; replace the field:
 SBL
 --------------
 
-The key used to load SBL is the same as the key used to load keyimage; refer to :ref:`KeyImage <keyimage_key_config>`.
+The key used to load SBL is the same as the key used to load KeyImage; refer to :ref:`KeyImage <keyimage_key_config>`.
 
 nor image IA signature
 -------------------------

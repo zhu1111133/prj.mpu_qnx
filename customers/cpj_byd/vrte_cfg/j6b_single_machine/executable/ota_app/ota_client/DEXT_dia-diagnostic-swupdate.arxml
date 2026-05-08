@@ -491,19 +491,23 @@
                     </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
                     <DIAGNOSTIC-REQUEST-DOWNLOAD>
                       <SHORT-NAME>DataTransfer_34</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_L2</ACCESS-PERMISSION-REF>
                       <REQUEST-DOWNLOAD-CLASS-REF DEST="DIAGNOSTIC-REQUEST-DOWNLOAD-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RequestDownloadClass_0</REQUEST-DOWNLOAD-CLASS-REF>
                     </DIAGNOSTIC-REQUEST-DOWNLOAD>
                     <DIAGNOSTIC-DATA-TRANSFER>
                       <SHORT-NAME>DataTransfer_36</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_L2</ACCESS-PERMISSION-REF>
                       <DATA-TRANSFER-CLASS-REF DEST="DIAGNOSTIC-DATA-TRANSFER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/DataTransferClass_0</DATA-TRANSFER-CLASS-REF>
                     </DIAGNOSTIC-DATA-TRANSFER>
                     <DIAGNOSTIC-TRANSFER-EXIT>
                       <SHORT-NAME>DataTransfer_37</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_L2</ACCESS-PERMISSION-REF>
                       <TRANSFER-EXIT-CLASS-REF DEST="DIAGNOSTIC-TRANSFER-EXIT-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/TransferExitClass_0</TRANSFER-EXIT-CLASS-REF>
                     </DIAGNOSTIC-TRANSFER-EXIT>
                     <DIAGNOSTIC-REQUEST-FILE-TRANSFER>
                       <SHORT-NAME>DataTransfer_38</SHORT-NAME>
                       <CATEGORY></CATEGORY>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_L2</ACCESS-PERMISSION-REF>
                       <REQUEST-FILE-TRANSFER-CLASS-REF DEST="DIAGNOSTIC-REQUEST-FILE-TRANSFER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RequestFileTransferClass_0</REQUEST-FILE-TRANSFER-CLASS-REF>
                     </DIAGNOSTIC-REQUEST-FILE-TRANSFER>
                     <DIAGNOSTIC-ROUTINE-CONTROL>
@@ -541,6 +545,7 @@
                       <ID>65298</ID>
                       <START>
                         <SHORT-NAME>Routine_FF12_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_L2</ACCESS-PERMISSION-REF>
                         <RESPONSES>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -567,6 +572,7 @@
                       <ID>515</ID>
                       <START>
                         <SHORT-NAME>Routine_0203_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended</ACCESS-PERMISSION-REF>
                         <RESPONSES>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -636,6 +642,7 @@
                       <ID>65299</ID>
                       <START>
                         <SHORT-NAME>Routine_FF13_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_L2</ACCESS-PERMISSION-REF>
                         <RESPONSES>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -662,6 +669,7 @@
                       <ID>65300</ID>
                       <START>
                         <SHORT-NAME>Routine_FF14_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended</ACCESS-PERMISSION-REF>
                         <RESPONSES>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -686,6 +694,7 @@
                       <ID>65297</ID>
                       <START>
                         <SHORT-NAME>Routine_FF11_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_L2</ACCESS-PERMISSION-REF>
                         <REQUESTS>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -952,6 +961,7 @@
                       <ID>516</ID>
                       <START>
                         <SHORT-NAME>Routine_204_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_L2</ACCESS-PERMISSION-REF>
                         <REQUESTS>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -4818,6 +4828,7 @@
                       <ID>65301</ID>
                       <START>
                         <SHORT-NAME>Routine_FF15_Start</SHORT-NAME>
+                        <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_L2</ACCESS-PERMISSION-REF>
                         <REQUESTS>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -5218,11 +5229,11 @@
                       <SHORT-NAME>DiagnosticServiceGenericMapping_FF14</SHORT-NAME>
                       <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_FF14</DIAGNOSTIC-SERVICE-INSTANCE-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
-                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
-                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_SW_Install_Status_Check</TARGET-P-PORT-PROTOTYPE-REF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PP_SW_Install_Status_Check</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                     <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                       <SHORT-NAME>DiagnosticServiceGenericMapping_FF11</SHORT-NAME>
@@ -5258,11 +5269,11 @@
                       <SHORT-NAME>DiagnosticServiceGenericMapping_203</SHORT-NAME>
                       <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL">/Diagnostic_Description/DCM/UDS/ServiceInstances/RoutineControl_Routine_203</DIAGNOSTIC-SERVICE-INSTANCE-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_OTAClient/Exe_OTAClient_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
-                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/Exe_OTAClient_Composition/Diag_SWC</CONTEXT-COMPONENT-PROTOTYPE-REF>
-                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/ota_app/Diag_SWC/PP_Program_Dependency_Check</TARGET-P-PORT-PROTOTYPE-REF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_Routine0203</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                   </ELEMENTS>
                 </AR-PACKAGE>

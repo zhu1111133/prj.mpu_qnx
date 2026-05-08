@@ -14,18 +14,25 @@
 #include <net/if.h>
 #include <net/if_media.h>
 
-#include <dev/mii/mii.h>
-#include <dev/mii/miivar.h>
+// #include <dev/mii/mii.h>
+// #include <dev/mii/miivar.h>
+// #include <if_dwceqosvar.h>
 
-#include <if_dwceqosvar.h>
 #include "miibus_if.h"
 #include "miidevs.h"
 #include "dwceqos_pinctrl.h"
+#include "diaglib.h"
+
+#include "mii.h"
+#include "miivar.h"
+#include "if_dwceqosvar.h"
 
 #ifndef BIT
 #define BIT(n) (1U << (n))
 #endif
 #define div_u64(x, y)           ((x) / (y))
+
+#define XDOMAIN_B_Rserved   0x41B00000  /* size 0x01 */
 
 #define	MII_OUI_xxNXP				0x006037
 #define	MII_MODEL_xxNXP_1103	0x1
@@ -121,6 +128,12 @@
 #define VEND1_MONITOR_CONFIG		0xAC86
 #define LOST_FRAMES_CNT_EN		BIT(9)
 #define ALL_FRAMES_CNT_EN		BIT(8)
+
+#define ALWAYS_ACCESSIBLE 0x801F
+
+#define FUSA_STATUS 0x1202
+
+#define CORE_SUPPLY_STATUS 0x313
 
 #define RGMII_PERIOD_PS			8000U
 #define PS_PER_DEGREE			div_u64(RGMII_PERIOD_PS, 360)

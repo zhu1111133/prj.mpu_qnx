@@ -395,8 +395,6 @@ public:
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagUpgradeStart)}
     {
     }
-
-private:
 };
 
 class DiagGetVehicleStatusReq : public MessageDiag
@@ -798,6 +796,33 @@ public:
 
 private:
     String m_activeBootChain;
+};
+
+class DiagChangeBootChainReq : public MessageDiag
+{
+public:
+    explicit DiagChangeBootChainReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagChangeBootChain)}
+    {
+    }
+};
+
+class DiagChangeBootChainRes : public MessageDiag
+{
+public:
+    explicit DiagChangeBootChainRes(Bool switchResult)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagChangeBootChain)}
+        , m_switchResult{switchResult}
+    {
+    }
+
+    Bool getSwitchResult() const
+    {
+        return m_switchResult;
+    }
+
+private:
+    Bool m_switchResult{false};
 };
 
 }  // namespace otaclient

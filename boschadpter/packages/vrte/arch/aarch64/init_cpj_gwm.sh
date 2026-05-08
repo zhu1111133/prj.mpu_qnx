@@ -22,6 +22,31 @@ pfctl -d
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
 
+# Key inject APP
+if [ -x /opt/app/secmanager/bin/keyinject_app ]; then
+ 	echo "KEYINJECT_APP: Found and executable, starting..."
+ 	nohup /opt/app/secmanager/bin/keyinject_app > /dev/slog2/stdout 2>&1 &
+else
+ 	echo "KEYINJECT_APP: Not found or not executable, skipping."
+fi
+
+REBOOT_GAP_FILE="/ota/bsw/persist/reboot_gap"
+if [ ! -f "$REBOOT_GAP_FILE" ]; then
+	echo "0" > "$REBOOT_GAP_FILE"
+	echo "REBOOT_GAP: created $REBOOT_GAP_FILE with 0"
+fi
+GAP_VAL=$(cat "$REBOOT_GAP_FILE")
+if [ "$GAP_VAL" != "0" ]; then
+	GAP_VAL=$((GAP_VAL + 1))
+	echo "$GAP_VAL" > "$REBOOT_GAP_FILE"
+	echo "REBOOT_GAP: incremented to $GAP_VAL"
+fi
+
+if [ "$GAP_VAL" -eq 2 ]; then
+	echo "REBOOT_GAP: GAP_VAL=2, vlan2 down"
+	ifconfig vlan2 destroy
+fi
+
 if [ -f /opt/vrte/etc/startup.sh ]; then
 	echo "VRTE: startup found, executing..."
 	/opt/vrte/etc/startup.sh

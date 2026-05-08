@@ -34,11 +34,10 @@
 
 /* PRQA S 2442,5003 EOF */
 
-// PRQA S 2311, 2427, 2641, 4117 EOF 
+// PRQA S 2311, 2427, 2641 EOF 
 // 2311 # Global atomic flag for IPC status synchronization across modules.
 // 2427 # Casting to 'int' is required to match the signature of the underlying HAL function 'hb_ipcfhal_send'.
 // 2641 # Global atomic flag for IPC status synchronization across modules.
-// 4117 # variable is intentionally immutable. It serves as a safe unsigned intermediate
 // PRQA S 1014, 1060, 3000, 3803, 4211, 4212, 4677, 5186 EOF # 1014 variable shadowing; 1060 included header not used directly; 3000 signed/unsigned conversion; 3803 return value intentionally unused; 4211 inline function in header; 4212 non-inline function in header; 4677 exception specification; 5186 ctime library used for IPC
 
 /******************************************************************************/
@@ -46,17 +45,8 @@
 /******************************************************************************/
 namespace
 {
-constexpr int32_t SMP_1KB_LEN = 1024;          /**< sample send and recv data length*/
 constexpr int32_t SMP_4KB_LEN = 1024 * 4;      /**< sample send and recv data length*/
-constexpr int32_t PAYLOAD_LENGTH = 4;
-constexpr int32_t SMP_TIMEOUT_VAL = 1000;      /**< sample recv timeout value*/
 constexpr uint32_t SMP_SLEEP_1S = 1U;          /**< sample sleep 1s*/
-constexpr uint32_t SMP_SLEEP_10S = 10U;        /**< sample sleep 10s*/
-constexpr uint32_t SMP_100CNT = 100U;          /**< sample 100 counts*/
-constexpr int32_t SMP_CHAN_NUM = 2;            /**< sample channel number*/
-constexpr int32_t SMP_THREAD_NUM_IPC = 2;      /**< sample thread number*/
-constexpr int32_t SMP_THREAD_NUM_MAX = 2;      /**< sample thread number*/
-constexpr int32_t SMP_ROLL_POS = 4;            /**< sample rolling count position*/
 constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json";  // need to be checked
 constexpr int32_t RES_TIMEOUT_VAL = 1000;      /**< recv timeout value*/
 
@@ -237,7 +227,7 @@ void VehicleDataRequester::queryMcuVehicleData()
         
         const ActualGearEnum actualGear = static_cast<ActualGearEnum>(reqGearPosition());
         //Log_Debug(m_paraRef.log) << "[resp] Gear Position: " << std::hex << static_cast<int>(actualGear) << std::dec;
-        const char* gearText = gearToString(actualGear);
+        const char* const gearText = gearToString(actualGear);
         if (gearText != nullptr) {
             vectorVehicleData.push_back({"Gear", gearText});
         }
@@ -259,12 +249,12 @@ UInt32 VehicleDataRequester::reqVehicleSpeed()
     request_msg.push_back(static_cast<UInt8>(IPCRequesID::VehicleSpeed));
     Vector<UInt8> response_msg(kVehicleDataMaxRespBufferSize);
 
-    Int32 result = ipc_request_response(request_msg, response_msg);
+    const Int32 result = ipc_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::VehicleSpeed)) {
         UInt8 resp_length = response_msg[1];
         if(resp_length == 4) {
-            UInt32 l_vehicleSpeedRaw = ((static_cast<UInt32>(response_msg[2]) << 24) |
+            const UInt32 l_vehicleSpeedRaw = ((static_cast<UInt32>(response_msg[2]) << 24) |
                                          (static_cast<UInt32>(response_msg[3]) << 16) |
                                          (static_cast<UInt32>(response_msg[4]) << 8)  |
                                          (static_cast<UInt32>(response_msg[5])));      
@@ -288,12 +278,12 @@ UInt8 VehicleDataRequester::reqGearPosition()
     request_msg.push_back(static_cast<UInt8>(IPCRequesID::GearPosition));
     Vector<UInt8> response_msg(kVehicleDataMaxRespBufferSize);
 
-    Int32 result = ipc_request_response(request_msg, response_msg);
+    const Int32 result = ipc_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::GearPosition)) {
         UInt8 resp_length = response_msg[1];
         if(resp_length == 1) {
-            UInt8 l_gearPosition = static_cast<UInt8>(response_msg[2]);
+            const UInt8 l_gearPosition = static_cast<UInt8>(response_msg[2]);
             return l_gearPosition;
         } else {
             Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
@@ -316,7 +306,7 @@ void VehicleDataRequester::reqMcuSoftwareVersion()
     request_msg.push_back(static_cast<UInt8>(IPCRequesID::McuSoftwareVersion));
     Vector<UInt8> response_msg(kVehicleDataMaxRespBufferSize);
 
-    Int32 result = ipc_request_response(request_msg, response_msg);
+    const Int32 result = ipc_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::McuSoftwareVersion)) {
         UInt8 resp_length = response_msg[1];
@@ -353,7 +343,7 @@ void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg)
 Bool VehicleDataRequester::initialize_ipc()
 {
     bool is_ok = true; 
-    const char *json_path = g_vehicleDataCtx.ipcfhal_config;
+    const char* const json_path = g_vehicleDataCtx.ipcfhal_config;
     Int32 ret = 0;
 
     // --- Initialize RX channel ---
@@ -476,7 +466,7 @@ void VehicleDataRequester::cleanup_ipc()
 Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& request_msg, std::vector<UInt8>& response_msg) {
     
     // 1. Send the request to MCU
-    Int32 send_ret = ipcfhal_send(&g_vehicleDataIpcTxChan, request_msg.data(), static_cast<int>(request_msg.size()));
+    const Int32 send_ret = ipcfhal_send(&g_vehicleDataIpcTxChan, request_msg.data(), static_cast<int>(request_msg.size()));
     // coco begin validated: requires ipcfhal_send to fail which involves 5 retry-with-sleep cycles on real IPC hardware; not feasible in unit test
     if (send_ret < 0) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
@@ -485,7 +475,7 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
     // coco end
 
     // 2. Wait for the response from MCU
-    Int32 timeout_ms = RES_TIMEOUT_VAL;
+    const Int32 timeout_ms = RES_TIMEOUT_VAL;
     Int32 recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<uint32_t>(response_msg.size()), timeout_ms, &g_vehicleDataIpcRxChan);
   
     // coco begin validated: requires IPC hardware hb_ipcfhal_recv to return non-timeout error; not replicable in unit test without dedicated error injection
@@ -509,7 +499,7 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
 
 void VehicleDataRequester::write_int32(UInt8 * s, int num)
 {
-    bosch::bsw::UInt32 u_num = static_cast<bosch::bsw::UInt32>(num);
+    const bosch::bsw::UInt32 u_num = static_cast<bosch::bsw::UInt32>(num);
     s[0] = static_cast<bosch::bsw::UInt8>((u_num >> 0) & 0xFFu);
     s[1] = static_cast<bosch::bsw::UInt8>((u_num >> 8) & 0xFFu);
     s[2] = static_cast<bosch::bsw::UInt8>((u_num >> 16) & 0xFFu);

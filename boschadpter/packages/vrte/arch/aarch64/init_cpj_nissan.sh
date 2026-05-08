@@ -15,39 +15,17 @@ echo "BSW: App initialization"
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
 
+# Key inject APP
+if [ -x /opt/app/secmanager/bin/keyinject_app ]; then
+ 	echo "KEYINJECT_APP: Found and executable, starting..."
+ 	nohup /opt/app/secmanager/bin/keyinject_app > /dev/slog2/stdout 2>&1 &
+else
+ 	echo "KEYINJECT_APP: Not found or not executable, skipping."
+fi
+
 if [ -f /opt/vrte/etc/startup.sh ]; then
 	echo "VRTE: startup found, executing..."
 	/opt/vrte/etc/startup.sh
 else
 	echo "VRTE: startup not found"
 fi
-
-# VLAN setup
-board_name_file="/sys/class/boardinfo/board_name"
-if [ ! -r "$board_name_file" ]; then
-	echo "ERROR: cannot read $board_name_file" >&2
-	exit 1
-fi
-board_name="$(cat "$board_name_file")"
-
-if echo "$board_name" | grep -q "1B"; then
-	# 1 box. Ex: PK2C
-	vlanip="192.168.18.7"
-	
-elif echo "$board_name" | grep -q "2B"; then
-	# 2 box. Ex: L42P
-	vlanip="172.31.18.6"
-else
-	echo "ERROR: unsupported board_name: $board_name" >&2
-	exit 1
-fi
-vlanid="180"
-vlanpcp="3"
-ifname="vlan${vlanid}"
-echo "Configuring $ifname (VLAN $vlanid, IP $vlanip, PCP $vlanpcp)..."
-ifconfig $ifname create
-ifconfig $ifname vlan $vlanid vlandev dwceqos0
-ifconfig $ifname vlanpcp $vlanpcp
-ifconfig $ifname $vlanip/24 up
-
-pfctl -d

@@ -42,57 +42,108 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
 
    bool    subfunctionAvailable { false };
    uint8_t subFunction { 0U };
-
+   uint8_t suppressPosRspMsgIndicationBit { 0U };
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
 
-//    if( !request_data.empty() )
-//    {
-//         subFunction          = request_data[0] & 0x7FU; // mask out SPR bit
-//         subfunctionAvailable = true;
-//    }
-//    if( subfunctionAvailable )
-//    {
-//        switch( subFunction )
-//        {
-//         case 0x01:
-//         {
-//            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
-//         }
-//         break;
-//         case 0x02:
-//         {
-//            request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
-//            request_msg.push_back(0x02);
+   if( !request_data.empty() )
+   {
+        subFunction          = request_data[0] & 0x7FU; // mask out SPR bit
+        suppressPosRspMsgIndicationBit = request_data[0] & 0x80U; // SPR bit
+        if((subFunction == 0x01U) || (subFunction == 0x02U))
+        {
+            subfunctionAvailable = true;
+        }
+   }
+   if( subfunctionAvailable )
+   {
+        std::cout << "85: 1." << std::endl;
+        switch( subFunction )
+        {
+            case 0x01:
+            {
+                request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
+                request_msg.push_back(0x01); // Keep the SPR bit cleared in the request message
+                int result = ipc_request_response(request_msg, response_msg);
 
-//            std::int32_t result = ipc_request_response(request_msg, response_msg);
-//            if (result > 0 && response_msg[0] == POS_RESP_CONTROL_DTC)
-//            {
-//                 ara::diag::GenericUDSService::OperationOutput output;
-//                 output.responseData = { response_msg[1] };
+                result = ipc_request_response(request_msg, response_msg);
+                if (result > 0 && response_msg[0] == POS_RESP_CONTROL_DTC)
+                {
+                    std::cout << "85: 2." << std::endl;
+                    ara::diag::GenericUDSService::OperationOutput output;
+                    if (suppressPosRspMsgIndicationBit == 0x00U)
+                    {
+                        output.responseData = { response_msg[1] };
+                    }
 
-//                 promise.set_value(output);
-//            }
-//            else
-//            {
-//                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-//            }
-//            break;
-//         }
-//         default:
-//         {
-//            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
-//            break;
-//         }
-//         }
-//     }
-//     else
-//     {
-//         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
-//     }
-//     return promise.get_future();
+                    promise.set_value(output);
+                }
+                else
+                {
+                    std::cout << "85: 3." << std::endl;
+                    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+                }
+                break;
+            }
+            break;
+            case 0x02:
+            {
+                request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
+                request_msg.push_back(0x02); // Keep the SPR bit cleared in the request message
+                int result = ipc_request_response(request_msg, response_msg);
 
-       ara::diag::GenericUDSService::OperationOutput output;
-       promise.set_value(output);
-       return promise.get_future();
+                result = ipc_request_response(request_msg, response_msg);
+                if (result > 0 && response_msg[0] == POS_RESP_CONTROL_DTC)
+                {
+                    std::cout << "85: 4." << std::endl;
+                    ara::diag::GenericUDSService::OperationOutput output;
+                    if (suppressPosRspMsgIndicationBit == 0x00U)
+                    {
+                        output.responseData = { response_msg[1] };
+                    }
+
+                    promise.set_value(output);
+                }
+                else
+                {
+                    std::cout << "85: 5." << std::endl;
+                    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+                }
+                break;
+            }
+            case 0x81:
+            {
+                std::cout << "85: 6." << std::endl;
+                request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
+                request_msg.push_back(0x81); // Keep the SPR bit cleared in the request message
+                int result = ipc_request_response(request_msg, response_msg);
+
+                result = ipc_request_response(request_msg, response_msg);
+                break;
+            }
+            break;
+            case 0x82:
+            {
+                std::cout << "85: 7." << std::endl;
+                request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
+                request_msg.push_back(0x82); // Keep the SPR bit cleared in the request message
+                int result = ipc_request_response(request_msg, response_msg);
+
+                result = ipc_request_response(request_msg, response_msg);
+                break;
+            }
+            default:
+            {
+                std::cout << "85: 8." << std::endl;
+                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+                break;
+            }
+        }
+    }
+    else
+    {
+        std::cout << "85: 9." << std::endl;
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+    }
+    return promise.get_future();
 }
 } // namespace diagapp

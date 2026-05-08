@@ -10,9 +10,9 @@
 		u-boot,dm-spl;
 		#address-cells = <2>;
 		#size-cells = <2>;
-		j6b_mpc4_1b_b0 {
+		j6b_mpc4_1b_b1 {
 			u-boot,dm-spl;
-			boardid = <0x0000007>;            /* adc0 adc1 adc2 adc4 adc5 adc6 adc7 */
+			boardid = <0x02288028>;            /* adc0 adc1 adc2 adc4 adc5 adc6 adc7 */
 			soc_name = "J6B";                 /* soc name: as <J6P>, limit no more than 7 character */
 			hw_name = "MPC4_1B_B0";               /* hw_name: board hardware name. limit no more than 15 character */
 			version = "V1.0";                 /* version: board version. limit no more than 15 character */
@@ -24,7 +24,7 @@
 
 		j6b_mpc4_1b_b2 {
 			u-boot,dm-spl;
-			boardid = <0x0000017>;
+			boardid = <0x02290028>;
 			soc_name = "J6B";
 			hw_name = "MPC4_1BB_B2";
 			version = "V1.0";
@@ -33,10 +33,34 @@
 			pxe_label = "j6b-mpc4-1b-b2-kernel";
 			bootsrc = "emmc";
 		};
+
+		j6b_mpc4_1b_c0 {
+			u-boot,dm-spl;
+			boardid = <0x02300028>;
+			soc_name = "J6B";
+			hw_name = "MPC4_1BB_C0";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-1b-b0";
+			pxe_label = "j6b-mpc4-1b-c0-kernel";
+			bootsrc = "emmc";
+		};
+
+		j6b_mpc4_1b_ion_ext {
+			u-boot,dm-spl;
+			boardid = <0x2290020>;
+			soc_name = "J6B";
+			hw_name = "MPC4_1BB_B2";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-1b-b0";
+			pxe_label = "j6b-mpc4-1b-ion-ext-kernel";
+			bootsrc = "emmc";
+		};
 		
 		j6b_mpc4_2b_b0 {
 			u-boot,dm-spl;
-			boardid = <0x0000005>;
+			boardid = <0x02880848>;
 			soc_name = "J6B";
 			hw_name = "MPC4_2B_B0";
 			version = "V1.0";
@@ -48,7 +72,7 @@
 
 		j6b_mpc4_2b_b1 {
 			u-boot,dm-spl;
-			boardid = <0x0000004>;
+			boardid = <0x02888A48>;
 			soc_name = "J6B";
 			hw_name = "MPC4_2B_B1";
 			version = "V1.0";
@@ -60,7 +84,7 @@
 
 		j6b_mpc4_2b_b2 {
 			u-boot,dm-spl;
-			boardid = <0x0000014>;
+			boardid = <0x02890A28>;
 			soc_name = "J6B";
 			hw_name = "MPC4_2BB_B2";
 			version = "V1.0";
@@ -70,9 +94,21 @@
 			bootsrc = "emmc";
 		};
 
+		j6b_mpc4_2b_c0 {
+			u-boot,dm-spl;
+			boardid = <0x02900A28>;
+			soc_name = "J6B";
+			hw_name = "MPC4_2BB_C0";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-2b-b0";
+			pxe_label = "j6b-mpc4-2b-c0-kernel";
+			bootsrc = "emmc";
+		};
+
 		j6b_mpc4_2bb1_4GB_svc {
 			u-boot,dm-spl;
-			boardid = <0x0000104>;
+			boardid = <0x02888A58>;
 			soc_name = "J6B";
 			hw_name = "MPC4_2B_B1";
 			version = "V1.0";
@@ -84,7 +120,7 @@
 
 		j6b_mpc4_2bb2_4GB_svc {
 			u-boot,dm-spl;
-			boardid = <0x0000114>;
+			boardid = <0x02890A38>;
 			soc_name = "J6B";
 			hw_name = "MPC4_2BB_B2";
 			version = "V1.0";
@@ -94,27 +130,15 @@
 			bootsrc = "emmc";
 		};
 		
-		j6b_mpc4_2b_b2_chery1 {
+		j6b_mpc4_2b_b2_chery {
 			u-boot,dm-spl;
-			boardid = <0x0000CC1>;
+			boardid = <0x48890AA8>;
 			soc_name = "J6B";
-			hw_name = "MPC4_2BB_B2";
+			hw_name = "MPC4_2BB_CHERY";
 			version = "V1.0";
 			pcie_mode = "rc";
 			fdt_feat = "hobot-j6b-mpc4-2b-b0";
-			pxe_label = "j6b-mpc4-2b-b2-kernel";
-			bootsrc = "emmc";
-		};
-
-		j6b_mpc4_2b_b2_chery2 {
-			u-boot,dm-spl;
-			boardid = <0x0000CC2>;
-			soc_name = "J6B";
-			hw_name = "MPC4_2BB_B2";
-			version = "V1.0";
-			pcie_mode = "rc";
-			fdt_feat = "hobot-j6b-mpc4-2b-b0";
-			pxe_label = "j6b-mpc4-2b-b2-kernel";
+			pxe_label = "j6b-mpc4-chery-kernel";
 			bootsrc = "emmc";
 		};
 	};

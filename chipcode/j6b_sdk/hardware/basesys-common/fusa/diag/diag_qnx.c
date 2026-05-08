@@ -30,6 +30,10 @@ static osal_atomic_t stl_wait_periodic_signal[ModuleId_Max];
 static osal_waitqueue_t stl_poll;
 static osal_atomic_t stl_poll_signal;
 static osal_spinlock_t spin_ops_info_list;
+/* Global flag indicating whether periodic self-check shutdown is enabled in QNX.
+ * When set to true, periodic selfcheck is disabled and no other operations will be responded to.
+ */
+static bool period_shutdown_flag;
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int32_t g_diag_cf_instance;
 extern int32_t g_diag_ncf_instance;
@@ -161,12 +165,13 @@ int32_t diag_qnx_pm_close_period(void) {
     return ret;
 }
 
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t diag_qnx_handle_set_permit_ops(unsigned long arg) {
     int32_t ret = 0;
     struct diaglib_period_permit period_permit = {0};
     ktime_t ns;
     int64_t ms;
+
     ns = ktime_get_boottime();
     ms = ktime_to_ms(ns);
     osal_pr_info("diag dev: Set stl period check func start![%lld s, %lld ms]\n",
@@ -178,6 +183,16 @@ int32_t diag_qnx_handle_set_permit_ops(unsigned long arg) {
         ret = -EINVAL;
         return ret;
     }
+
+    if (period_shutdown_flag) {
+        osal_pr_info("diag dev: Ready to shutdown\n");
+        return ret;
+    }
+    if (period_permit.all_period_permit == SHUTDOWN_STL_PERIOD_FLAG) {
+        period_shutdown_flag = true;
+        period_permit.all_period_permit = TURN_OFF_STL_PERIOD_CHECK;
+    }
+
     diag_set_stl_period(&period_permit);
     diag_notify_stl_period_info();
     diag_set_stl_service_period(&period_permit);
@@ -907,6 +922,7 @@ int32_t diag_qnx_init(void)
 
     osal_waitqueue_init(&stl_poll);
     osal_spin_init(&spin_ops_info_list);
+    period_shutdown_flag = false;
 
     pdev = qnx_drv_register_device(NULL, "hobot,diag", diag_qnx_probe);
     if (pdev != NULL) {

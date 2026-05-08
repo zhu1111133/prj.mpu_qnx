@@ -9,7 +9,7 @@ Preparation
 
 1. Obtain BlackBerry’s ``kdumper-mem`` binary and place it in ``build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys/kdumper-mem`` (it must be placed in this exact path).
 
-2. Uncomment the ``kdumper-mem -b0xB0000000 -l32 -v -c`` line in hobot_j6b.build.
+2. Uncomment the kdumper and kdumper-mem line of dump kernel panic region in hobot_j6b.build.
 
 3. Uncomment the ``hobot_qnx_kdump`` service in ``init_qnx.rc``.
 
