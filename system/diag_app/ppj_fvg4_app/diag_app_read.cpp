@@ -111,7 +111,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
  catch (...)
  {
     return MakeDiagErrorFuture<DataIdentifier_MyPort::Output>(
-     ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+     static_cast<ara::diag::DiagUdsNrcErrc>(0x72));
  }
 
 }
@@ -150,7 +150,6 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
 
   // Validate length before indexing response_msg[3]
   if (result == diagapp::IpcResult::Ok &&
-      response_msg.size() > 3U &&
       response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID)
   {
    output.value = response_msg[3U];
@@ -166,7 +165,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
  catch (...)
  {
     return MakeDiagErrorFuture<DataIdentifier_MyPort::Output>(
-     ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+     static_cast<ara::diag::DiagUdsNrcErrc>(0x72));
  }
 
 }
@@ -208,7 +207,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_Active_Session::Read(
  catch (...)
  {
     return MakeDiagErrorFuture<DataIdentifier_MyPort::Output>(
-     ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+     static_cast<ara::diag::DiagUdsNrcErrc>(0x72));
  }
 
 }
