@@ -209,12 +209,6 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 		return ret;
 	}
 
-	ret = ovx1f_serial_crossbar_init(sensor_info);
-	if (ret < 0) {
-		vin_err("ovx1f init crossbar error\n");
-		return ret;
-	}
-
 	return ret;
 }
 
