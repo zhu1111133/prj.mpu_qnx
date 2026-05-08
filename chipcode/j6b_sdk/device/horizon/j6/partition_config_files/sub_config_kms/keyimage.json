@@ -1,3 +1,4 @@
+
 {
     "keyimage_common": {
         "components":["${ROOT_CUSTOMER_PATH}/security/keyimage/keyimage.bin:32k"],
