@@ -17,7 +17,7 @@ The following chapter describes all requirements for `board variant`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    Variants: 1B_B0 B1
@@ -40,7 +40,7 @@ The following chapter describes all requirements for `board variant`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    Variants: 1B_B0 B2
@@ -63,7 +63,7 @@ The following chapter describes all requirements for `board variant`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    Variants: 2B_B B0
@@ -86,7 +86,7 @@ The following chapter describes all requirements for `board variant`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    Variants: 2B_B B1
@@ -109,7 +109,7 @@ The following chapter describes all requirements for `board variant`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    Variants: 2B_B B2
@@ -132,7 +132,7 @@ The following chapter describes all requirements for `board variant`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    Variants: 2B_B B1 4GB SVC
@@ -155,7 +155,7 @@ The following chapter describes all requirements for `board variant`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    Variants: 2B_B B2 4GB SVC
@@ -178,7 +178,7 @@ The following chapter describes all requirements for `board variant`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    Variants: 2B_B B2 Chery 1
@@ -201,7 +201,7 @@ The following chapter describes all requirements for `board variant`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    Variants: 2B_B B2 Chery 2
@@ -224,7 +224,7 @@ The following chapter describes all requirements for `board variant`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    Variants: 1B_B0 C0
@@ -247,7 +247,7 @@ The following chapter describes all requirements for `board variant`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    Variants: 2B_B C0

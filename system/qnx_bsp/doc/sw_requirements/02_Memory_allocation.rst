@@ -16,7 +16,7 @@ The following chapter describes all requirements for `memory allocation`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/kernel/debug/ion/heaps/all_heap_info"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
 	1b_b0 b1 and 1b_b0 b2 and 1b_b0 c0 and 2b_b b0 and 2b_b b1 and 2b_b b2 and 2b_b c0:
@@ -54,7 +54,7 @@ The following chapter describes all requirements for `memory allocation`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/kernel/debug/ion/heaps/all_heap_info"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    There are two types of MPC4 MPU DDR memory: 2GB and 4GB.

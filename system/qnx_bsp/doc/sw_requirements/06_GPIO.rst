@@ -14,7 +14,7 @@ The following chapter describes all requirements for `GPIO`.
    :da_status: Agreed
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    The system shall  execute  /system/sbin/gpio, the driver will provide these APIs for application:
@@ -62,7 +62,7 @@ The following chapter describes all requirements for `GPIO`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "use gpio_debug" to get know how for detail verification
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: ADAS_HiL
    :da_req_category: REQ
 
    1. CAM_PINT: 480
