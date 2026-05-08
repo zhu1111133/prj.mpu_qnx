@@ -4,8 +4,8 @@ cc_library(
     name = "install_headers",
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
-        ".",
         "usr/include",
+        ".",
     ],
     visibility = ["//visibility:public"],
 )
