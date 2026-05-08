@@ -126,7 +126,6 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes_v02.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes_v03.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_secpol_changes.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v02.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/flash_patchs/security_fpt_recovery_removal_changes.patch --whitespace=nowarn
 ```
 ## BSP V2 patches
