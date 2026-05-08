@@ -32,6 +32,7 @@ cc_library(
     ],
     implementation_deps = [
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:libvpf_headers",
         "//chipcode/j6b_sdk/hbre/camsys:camsys_headers",
         "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
         "//chipcode/j6b_sdk/install:install_headers",

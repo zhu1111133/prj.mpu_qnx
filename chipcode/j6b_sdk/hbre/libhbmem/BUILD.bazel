@@ -36,6 +36,9 @@ cc_library(
     defines = [
         "ENABLE_QNX_SMMU",
         "QNX710",
+        "USER_API_VERSION_MAJOR=0",
+        "USER_API_VERSION_MINOR=2",
+        "USER_API_VERSION_PATCH=0",
     ],
     copts = [
         "-Ichipcode/j6b_sdk/external/liblog/include",
@@ -44,9 +47,14 @@ cc_library(
         "-g",
     ],
     implementation_deps = [
-        "liblog",
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
     ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "hbmem_headers",
+    actual = ":hbmem",
     visibility = ["//visibility:public"],
 )
 

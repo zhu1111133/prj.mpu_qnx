@@ -2,7 +2,7 @@ load("@rules_cc//cc:defs.bzl", "cc_library")
 
 cc_library(
     name = "hbutils_headers",
-    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["boardinfo/**", "hrut_ddr_ecc/**", "hrut_ipfull/**"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["boardinfo/**", "hrut_ddr/**", "hrut_ddr_ecc/**", "hrut_ipfull/**"], allow_empty = True),
     includes = [
         ".",
         "qveeprom",

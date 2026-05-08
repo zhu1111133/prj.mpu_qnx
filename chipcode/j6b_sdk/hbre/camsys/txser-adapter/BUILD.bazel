@@ -34,15 +34,14 @@ cc_library(
         "-Wall",
     ],
     implementation_deps = [
-        "libvpf",
-        "libcam",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:libvpf_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libcam:libcam_headers",
         "//chipcode/j6b_sdk/external/cjson:cjson_headers",
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
         "//chipcode/j6b_sdk/hardware/osal:osal_headers",
-        "//chipcode/j6b_sdk/hbre/camsys/libcam:libcam_headers",
-        "//chipcode/j6b_sdk/hbre/camsys/libvpf:libvpf_headers",
         "//chipcode/j6b_sdk/hbre/camsys:camsys_headers",
         "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/gpio/gpio_client:gpio_client_headers",
     ],
     visibility = ["//visibility:public"],
 )

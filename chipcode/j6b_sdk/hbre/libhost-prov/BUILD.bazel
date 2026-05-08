@@ -18,8 +18,7 @@ cc_library(
         "-Wall",
     ],
     implementation_deps = [
-        "liblog",
-        "optee_client_dev",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
         "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
     ],
     visibility = ["//visibility:public"],

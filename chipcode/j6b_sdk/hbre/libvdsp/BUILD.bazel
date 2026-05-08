@@ -14,10 +14,16 @@ cc_library(
     ],
     copts = [
         "-Wall",
+        "-DQH_LOG_USER_CONTEXT_NAME=\\\"libvdsp\\\"",
+    ],
+    defines = [
+        "VDSP_API_VERSION_MAJOR=1",
+        "VDSP_API_VERSION_MINOR=0",
+        "VDSP_API_VERSION_PATCH=0",
     ],
     implementation_deps = [
-        "liblog",
-        "libhbmem",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
     ],
     visibility = ["//visibility:public"],
 )

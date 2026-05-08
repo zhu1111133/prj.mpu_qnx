@@ -27,8 +27,6 @@ cc_library(
         "-g",
     ],
     implementation_deps = [
-        "liblog",
-        "libhbpcie",
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
         "//chipcode/j6b_sdk/hardware/basesys-qnx:basesys-qnx_headers",
         "//chipcode/j6b_sdk/hardware/osal:osal_headers",

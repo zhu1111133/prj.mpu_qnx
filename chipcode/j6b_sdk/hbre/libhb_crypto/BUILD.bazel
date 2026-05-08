@@ -24,11 +24,8 @@ cc_library(
         "-Wall",
     ],
     implementation_deps = [
-        "optee_client_dev",
-        "liblog",
-        "secure_storage",
-        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
         "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
         "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_headers",
     ],
     visibility = ["//visibility:public"],

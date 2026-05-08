@@ -10,14 +10,17 @@ cc_library(
     includes = [
         ".",
     ],
-    implementation_deps = [
-        "external",
-    ],
     visibility = ["//visibility:public"],
 )
 
 alias(
     name = "hrut_remoteproc_log_headers",
+    actual = ":hrut_remoteproc_log",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "log_headers",
     actual = ":hrut_remoteproc_log",
     visibility = ["//visibility:public"],
 )

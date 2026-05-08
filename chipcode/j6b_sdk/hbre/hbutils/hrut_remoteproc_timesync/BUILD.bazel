@@ -12,7 +12,7 @@ cc_library(
         "./",
     ],
     implementation_deps = [
-        "external",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
     ],
     visibility = ["//visibility:public"],
 )

@@ -14,15 +14,20 @@ cc_library(
     ],
     defines = [
         "IPC_QNX",
+        "USER_API_VERSION_MAJOR=1",
+        "USER_API_VERSION_MINOR=1",
+        "USER_API_VERSION_PATCH=0",
     ],
     copts = [
+        "-Ichipcode/j6b_sdk/external/jsoncpp/include",
         "-Wall",
         "-Wno-deprecated-declarations",
         "-g",
     ],
     implementation_deps = [
-        "liblog",
-        "libjsoncpp",
+        "//chipcode/j6b_sdk/hbre/hbutils/log:log_headers",
+        "//chipcode/j6b_sdk/external/jsoncpp:jsoncpp",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
     ],
     visibility = ["//visibility:public"],
 )

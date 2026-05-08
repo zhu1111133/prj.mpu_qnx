@@ -16,7 +16,7 @@ cc_library(
         "-Ichipcode/j6b_sdk/hbre/hbutils/qveeprom",
     ],
     implementation_deps = [
-        "//chipcode/j6b_sdk/hbre/hbutils:hbutils_headers",
+        "//chipcode/j6b_sdk/hbre/hbutils/qveeprom:qveeprom_headers",
     ],
     visibility = ["//visibility:public"],
 )
