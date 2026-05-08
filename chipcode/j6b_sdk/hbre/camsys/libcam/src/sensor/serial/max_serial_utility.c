@@ -205,6 +205,13 @@ uint32_t dvp_serializer_pipex_setting[] = {
 	0x0308, 0x61,	/* csi-b */
 };
 
+uint32_t dvp_serializer_max96701_setting[] = {
+	0x07, 0x84,
+	0x47, 0x33,
+	0x67, 0xc4,
+	0x43, 0x25,
+};
+
 uint32_t serial_rclk_output_enable[] = {
 	0x0003, 0x03,	 // Reference PLL output
 	0x0006, 0xb0,	 // RCLK output enabale
@@ -304,12 +311,21 @@ int32_t dvp_sensor_serial_init(sensor_info_t *sensor_info)
 	if (ser_model == MAX9295A) {
 		pdata = dvp_serializer_pipex_setting;
 		setting_size = sizeof(dvp_serializer_pipex_setting) / sizeof(uint32_t) / 2;
-	}
-	ret = vin_write_array(deserial_if->bus_num, sensor_info->serial_addr,
-							REG16_VAL8, setting_size, pdata);
-	if (ret < 0) {
-		vin_err("write serial with dvp sensor register error\n");
-		return ret;
+		ret = vin_write_array(deserial_if->bus_num, sensor_info->serial_addr,
+								REG16_VAL8, setting_size, pdata);
+		if (ret < 0) {
+			vin_err("write serial with dvp sensor register error\n");
+			return ret;
+		}
+	} else if (ser_model == MAX96701) {
+		pdata = dvp_serializer_max96701_setting;
+		setting_size = sizeof(dvp_serializer_max96701_setting) / sizeof(uint32_t) / 2;
+		ret = vin_write_array(deserial_if->bus_num, sensor_info->serial_addr,
+								REG8_VAL8, setting_size, pdata);
+		if (ret < 0) {
+			vin_err("write max96701 base register error\n");
+			return ret;
+		}
 	}
 
 	return ret;
@@ -582,6 +598,8 @@ int32_t serial_pipeline_init(sensor_info_t *sensor_info)
 				}
 			}
 			break;
+		case MAX96701:
+			break;
 		default:
 			vin_err("sensor%d %s Don't support serial 0x%x\n",
 				sensor_info->port, sensor_info->sensor_name, ser_model);
@@ -624,6 +642,22 @@ int32_t serial_i2c_addr_map(uint32_t bus, uint8_t dst_addr, uint8_t src_addr)
 	return ret;
 }
 
+int32_t gmsl1_serial_i2c_addr_map(uint32_t bus, uint8_t dst_addr, uint8_t src_addr)
+{
+	int32_t ret = RET_OK;
+	uint8_t val = 0;
+	if (dst_addr == src_addr)
+		return ret;
+
+	val = (uint8_t)(src_addr << 1);
+	ret = hb_vin_i2c_write_reg8_data8(bus, dst_addr, SER_I2C_MAP_REG, val);
+	if (ret < 0)
+		vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+			dst_addr, SER_I2C_MAP_REG, val);
+
+	return ret;
+}
+
 int32_t sensor_i2c_addr_map(uint32_t bus, uint8_t serial_addr,
 		uint8_t dst_addr, uint8_t src_addr)
 {
@@ -647,6 +681,29 @@ int32_t sensor_i2c_addr_map(uint32_t bus, uint8_t serial_addr,
 	return ret;
 }
 
+int32_t gmsl1_sensor_i2c_addr_map(uint32_t bus, uint8_t serial_addr,
+		uint8_t dst_addr, uint8_t src_addr)
+{
+	int32_t ret = RET_OK;
+	uint8_t val = 0;
+
+	if (dst_addr == src_addr)
+		return ret;
+	val = (uint8_t)(src_addr << 1);
+	ret = vin_i2c_write_retry(bus, serial_addr, REG8_VAL8, GMSL1_SENSOR_I2C_SRC_REG, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+			src_addr, SENSOR_I2C_SRC_REG, val);
+		return ret;
+	}
+	val = (uint8_t)(dst_addr << 1);
+	ret = vin_i2c_write_retry(bus, serial_addr, REG8_VAL8, GMSL1_SENSOR_I2C_DST_REG, val);
+	if (ret < 0)
+		vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+			serial_addr, SENSOR_I2C_DST_REG, val);
+	return ret;
+}
+
 int32_t eeprom_i2c_addr_map(uint32_t bus, uint8_t serial_addr,
 		uint8_t dst_addr, uint8_t src_addr)
 {
@@ -664,6 +721,29 @@ int32_t eeprom_i2c_addr_map(uint32_t bus, uint8_t serial_addr,
 	}
 	val = (uint8_t)(dst_addr << 1);
 	ret = vin_i2c_write_retry(bus, serial_addr, REG16_VAL8, EEPROM_I2C_DST_REG, val);
+	if (ret < 0)
+		vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+				serial_addr, EEPROM_I2C_DST_REG, val);
+	return ret;
+}
+
+int32_t gmsl1_eeprom_i2c_addr_map(uint32_t bus, uint8_t serial_addr,
+		uint8_t dst_addr, uint8_t src_addr)
+{
+	int32_t ret = RET_OK;
+	uint8_t val = 0;
+
+	if ((dst_addr == src_addr) || (src_addr == 0))
+		return ret;
+	val = (uint8_t)(src_addr << 1);
+	ret = vin_i2c_write_retry(bus, serial_addr, REG8_VAL8, GMSL1_EEPROM_I2C_SRC_REG, val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+				src_addr, EEPROM_I2C_SRC_REG, val);
+		return ret;
+	}
+	val = (uint8_t)(dst_addr << 1);
+	ret = vin_i2c_write_retry(bus, serial_addr, REG8_VAL8, GMSL1_EEPROM_I2C_DST_REG, val);
 	if (ret < 0)
 		vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
 				serial_addr, EEPROM_I2C_DST_REG, val);
@@ -885,6 +965,7 @@ static int32_t dual_serial_i2c_addr_map(sensor_info_t *sensor_info, maxdes_ops_t
 	int32_t lock_timeout;
 	uint32_t enable_mask, check_id;
 	deserial_pipe_info_t epipe_info;
+	int32_t serial_type = vin_sensor_emode_parse(sensor_info, 'S');
 	(void)memset((void *)&epipe_info, 0, sizeof(epipe_info));
 
 	vin_info("sensor%d %s seriai i2c map 0x%x begain\n",
@@ -931,28 +1012,56 @@ static int32_t dual_serial_i2c_addr_map(sensor_info_t *sensor_info, maxdes_ops_t
 		hb_vin_i2c_write_reg16_data8(bus, serial_addr, SERIAL_RESET_REG, SERIAL_RESET_VALUE);
 		usleep(50*1000);
 	}
-	ret = serial_i2c_addr_map(bus, serial_addrh, serial_addr);
-	if (ret < 0) {
-		vin_err("sensor%d %s serial i2c addr 0x%02x map 0x%02x fail\n",
-			sensor_info->port, sensor_info->sensor_name, serial_addrh, serial_addr);
-		hb_vin_i2c_unlock(bus);
-		return ret;
+
+	if (serial_type == MAX96701) {
+		ret = gmsl1_serial_i2c_addr_map(bus, serial_addrh, serial_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s serial i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, serial_addrh, serial_addr);
+			hb_vin_i2c_unlock(bus);
+			return ret;
+		}
+		/* Map sensor addr */
+		ret  = gmsl1_sensor_i2c_addr_map(bus, serial_addr, sensor_addrh, sensor_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s sensor i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, sensor_addrh, sensor_addr);
+			hb_vin_i2c_unlock(bus);
+			return ret;
+		}
+		/* Map eeprom addr */
+		ret  = gmsl1_eeprom_i2c_addr_map(bus, serial_addr, eeprom_addrh, eeprom_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s eeprom i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, eeprom_addrh, eeprom_addr);
+			hb_vin_i2c_unlock(bus);
+		}
+	} else {
+		/* Map serial addr */
+		ret = serial_i2c_addr_map(bus, serial_addrh, serial_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s serial i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, serial_addrh, serial_addr);
+			hb_vin_i2c_unlock(bus);
+			return ret;
+		}
+		/* Map sensor addr */
+		ret  = sensor_i2c_addr_map(bus, serial_addr, sensor_addrh, sensor_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s sensor i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, sensor_addrh, sensor_addr);
+			hb_vin_i2c_unlock(bus);
+			return ret;
+		}
+		/* Map eeprom addr */
+		ret  = eeprom_i2c_addr_map(bus, serial_addr, eeprom_addrh, eeprom_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s eeprom i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, eeprom_addrh, eeprom_addr);
+			hb_vin_i2c_unlock(bus);
+		}
 	}
-	/* Map sensor addr */
-	ret  = sensor_i2c_addr_map(bus, serial_addr, sensor_addrh, sensor_addr);
-	if (ret < 0) {
-		vin_err("sensor%d %s sensor i2c addr 0x%02x map 0x%02x fail\n",
-			sensor_info->port, sensor_info->sensor_name, sensor_addrh, sensor_addr);
-		hb_vin_i2c_unlock(bus);
-		return ret;
-	}
-	/* Map eeprom addr */
-	ret  = eeprom_i2c_addr_map(bus, serial_addr, eeprom_addrh, eeprom_addr);
-	if (ret < 0) {
-		vin_err("sensor%d %s eeprom i2c addr 0x%02x map 0x%02x fail\n",
-			sensor_info->port, sensor_info->sensor_name, eeprom_addrh, eeprom_addr);
-		hb_vin_i2c_unlock(bus);
-	}
+
 	/* max9296 reverse splitter mode patch config */
 	if (strcmp(deserial_if->deserial_name, "max9296") == 0) {
 		ret = dual_patch_set(sensor_info, dual_patch_flag);
@@ -991,6 +1100,7 @@ static int32_t quad_serial_i2c_addr_map(sensor_info_t *sensor_info, maxdes_ops_t
 	deserial_pipe_info_t epipe_info;
 	uint32_t enable_mask;
 	int32_t i;
+	int32_t serial_type = vin_sensor_emode_parse(sensor_info, 'S');
 	(void)memset((void *)&epipe_info, 0, sizeof(epipe_info));
 
 	vin_info("sensor%d %s serial i2c map 0x%x begin\n",
@@ -1045,13 +1155,25 @@ static int32_t quad_serial_i2c_addr_map(sensor_info_t *sensor_info, maxdes_ops_t
 			return ret;
 		}
 	}
-	ret = serial_i2c_addr_map(bus, serial_addrh, serial_addr);
-	if (ret < 0) {
-		vin_err("sensor%d %s serial i2c addr 0x%02x map 0x%02x fail\n",
-			sensor_info->port, sensor_info->sensor_name, serial_addrh, serial_addr);
-		hb_vin_i2c_unlock(bus);
-		return ret;
+	if (serial_type == MAX96701) {
+		ret = gmsl1_serial_i2c_addr_map(bus, serial_addrh, serial_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s serial i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, serial_addrh, serial_addr);
+			hb_vin_i2c_unlock(bus);
+			return ret;
+		}
+
+	} else {
+		ret = serial_i2c_addr_map(bus, serial_addrh, serial_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s serial i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, serial_addrh, serial_addr);
+			hb_vin_i2c_unlock(bus);
+			return ret;
+		}
 	}
+
 	if (maxops->remote_control != NULL) {
 		ret = maxops->remote_control(deserial_if, REMTCH_MASK_ALL);
 		if (ret < 0) {
@@ -1062,20 +1184,39 @@ static int32_t quad_serial_i2c_addr_map(sensor_info_t *sensor_info, maxdes_ops_t
 		}
 	}
 	hb_vin_i2c_unlock(bus);
-	/* Map sensor addr */
-	ret  = sensor_i2c_addr_map(bus, serial_addr, sensor_addrh, sensor_addr);
-	if (ret < 0) {
-		vin_err("sensor%d %s sensor i2c addr 0x%02x map 0x%02x fail\n",
-			sensor_info->port, sensor_info->sensor_name, sensor_addrh, sensor_addr);
-		return ret;
+
+	if (serial_type == MAX96701) {
+		/* Map sensor addr */
+		ret  = gmsl1_sensor_i2c_addr_map(bus, serial_addr, sensor_addrh, sensor_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s sensor i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, sensor_addrh, sensor_addr);
+			return ret;
+		}
+		/* Map eeprom addr */
+		ret  = gmsl1_eeprom_i2c_addr_map(bus, serial_addr, eeprom_addrh, eeprom_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s eeprom i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, eeprom_addrh, eeprom_addr);
+			return ret;
+		}
+	} else {
+		/* Map sensor addr */
+		ret  = sensor_i2c_addr_map(bus, serial_addr, sensor_addrh, sensor_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s sensor i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, sensor_addrh, sensor_addr);
+			return ret;
+		}
+		/* Map eeprom addr */
+		ret  = eeprom_i2c_addr_map(bus, serial_addr, eeprom_addrh, eeprom_addr);
+		if (ret < 0) {
+			vin_err("sensor%d %s eeprom i2c addr 0x%02x map 0x%02x fail\n",
+				sensor_info->port, sensor_info->sensor_name, eeprom_addrh, eeprom_addr);
+			return ret;
+		}
 	}
-	/* Map eeprom addr */
-	ret  = eeprom_i2c_addr_map(bus, serial_addr, eeprom_addrh, eeprom_addr);
-	if (ret < 0) {
-		vin_err("sensor%d %s eeprom i2c addr 0x%02x map 0x%02x fail\n",
-			sensor_info->port, sensor_info->sensor_name, eeprom_addrh, eeprom_addr);
-		return ret;
-	}
+
 	ret = vin_deserial_state_confirm(deserial_if, sensor_info->deserial_port);
 	if (ret < 0)
 		vin_err("deserial%d %s confirm %d state fail\n",

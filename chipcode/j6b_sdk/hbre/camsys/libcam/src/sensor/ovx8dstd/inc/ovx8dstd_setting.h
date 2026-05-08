@@ -5345,6 +5345,7 @@ uint32_t ovx8d_hdr_4exp_30fps_init_setting_r1d[] = {
 
 	0x5003, 0x20, // HCG and LCG disable
 	0x500d, 0x03, // AWB copy mode: HCG/LCG/LOFIC/VS
+    0x4311, 0x16,	//disable rowid/colid output
 };
 
 uint32_t ovx8d_hdr_4exp_30fps_init_setting_r1b_bs_25m[] = {
@@ -7007,6 +7008,7 @@ uint32_t ovx8d_hdr_4exp_30fps_init_setting_r1b_bs_25m[] = {
     //  HTS2
     0x388c, 0x04,  //0x5a8
     0x388d, 0xeb,
+    0x4311, 0x16,	//disable rowid/colid output
 
     // 0x0100,0x01,
 };
