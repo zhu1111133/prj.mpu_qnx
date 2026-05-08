@@ -4,16 +4,10 @@
 #
 #  Trigger  : Manual only
 #  Flow     :
-#    Stage 1a — Build + Conan 1 Package : ./build.sh -P <customer>
-#                                          make_sdk_package.sh <SDK_VERSION>_conan1
-#    Stage 1b — Build + Conan 2 Package : ./build.sh -P <customer>
-#                                          make_sdk_package.sh <SDK_VERSION>_conan2
-#    Stage 2a — Conan 1 Upload          : conan upload → Artifactory mpc4-develop
-#    Stage 2b — Conan 2 Upload          : conan upload → Artifactory mpc4-develop
-#
-#  NOTE: build.sh runs on the same agent as make_sdk_package.sh so that
-#        build artifacts (out/debug-qnx-64/, install/) are available for packaging.
-#        When CONAN_VERSION=both, build.sh runs twice (once per stage).
+#    Stage 1a — Build + Conan 1 Package + Upload
+#    Stage 1b — Build + Conan 2 Package + Upload
+#    Stage 2a — Verify Conan 1 Upload
+#    Stage 2b — Verify Conan 2 Upload
 #
 #=================================================================================
 
@@ -53,7 +47,6 @@ resources:
 # ===========================================================================
 parameters:
 
-  # ── Pick one customer (dropdown) ─────────────────────────────────────────
   - name: CUSTOMER
     displayName: "Customer Variant"
     type: string
@@ -68,17 +61,12 @@ parameters:
       - cpj_nissan
       - ppj_fvg4
 
-  # ── SDK version — passed to make_sdk_package.sh as $1 ───────────────────
   # The _conan1 / _conan2 suffix is automatically appended per stage.
-  # Example: entering "0.8.0.trim_1.2.0" results in:
-  #   Conan 1 → make_sdk_package.sh 0.8.0.trim_1.2.0_conan1
-  #   Conan 2 → make_sdk_package.sh 0.8.0.trim_1.2.0_conan2
   - name: SDK_VERSION
     displayName: "SDK Version (without _conan1/_conan2 suffix)"
     type: string
     default: "0.8.0.trim_1.2.0"
 
-  # ── Conan version ────────────────────────────────────────────────────────
   - name: CONAN_VERSION
     displayName: "Conan Version"
     type: string
@@ -88,7 +76,6 @@ parameters:
       - conan2
       - both
 
-  # ── Upload toggle ─────────────────────────────────────────────────────────
   - name: UPLOAD_TO_ARTIFACTORY
     displayName: "Upload Conan package(s) to Artifactory?"
     type: boolean
@@ -100,12 +87,11 @@ parameters:
 stages:
 
   # =========================================================================
-  # STAGE 1a — SW Build + Conan 1 Package
-  # Runs build.sh and make_sdk_package.sh (Conan 1) on the same agent
-  # so build artifacts are available for packaging.
+  # STAGE 1a — SW Build + Conan 1 Package + Upload
+  # All steps run on the same agent so build artifacts are available.
   # =========================================================================
   - stage: Build_Conan1_Package
-    displayName: "Stage 1a — Build + Conan 1 Package (${{ parameters.SDK_VERSION }}_conan1)"
+    displayName: "Stage 1a — Build + Conan 1 Package + Upload (${{ parameters.SDK_VERSION }}_conan1)"
     condition: |
       or(
         eq('${{ parameters.CONAN_VERSION }}', 'conan1'),
@@ -113,7 +99,7 @@ stages:
       )
     jobs:
       - job: Build_And_Package_Conan1
-        displayName: "build.sh + conan1/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan1"
+        displayName: "build.sh + conan1/make_sdk_package.sh + upload"
         container: default_image
         pool:
           name: $(default_pool)
@@ -124,7 +110,7 @@ stages:
 
           - script: |
               echo "================================================"
-              echo " SW Build + Conan 1 Package"
+              echo " SW Build + Conan 1 Package + Upload"
               echo " Customer    : ${{ parameters.CUSTOMER }}"
               echo " SDK Version : ${{ parameters.SDK_VERSION }}_conan1"
               echo "================================================"
@@ -169,8 +155,6 @@ stages:
               # Pull LFS files and set up toolchain
               git lfs pull
               echo "LFS pull complete"
-              file chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb
-
               echo "Setting up toolchain files..."
               mkdir -p chipcode/j6b_sdk/prebuilt/toolchain
               cp chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb \
@@ -205,8 +189,21 @@ stages:
               echo "Package reference: ${PKG_REF}"
               echo "##vso[task.setvariable variable=CONAN1_PKG_REF;isOutput=true]${PKG_REF}"
 
+              # Upload immediately while build artifacts are available
+              if [ "${{ parameters.UPLOAD_TO_ARTIFACTORY }}" = "true" ]; then
+                echo "Uploading to Artifactory..."
+                conan remote add $(remote_name) $(artifactory_conan_url) --force
+                conan user -r $(remote_name) \
+                  -p $(technical-user-token-bdc-artifactory-02) \
+                  $(technical-user-name-artifactory-02)
+                conan upload -r $(remote_name) --all "${PKG_REF}" --confirm
+                echo "Upload complete."
+              else
+                echo "Upload skipped (UPLOAD_TO_ARTIFACTORY=false)."
+              fi
+
               deactivate
-            displayName: "Run build.sh + make_sdk_package.sh (Conan 1)"
+            displayName: "Run build.sh + make_sdk_package.sh + upload (Conan 1)"
             name: conan1_pkg
             env:
               ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
@@ -216,12 +213,11 @@ stages:
               TERM: xterm
 
   # =========================================================================
-  # STAGE 1b — SW Build + Conan 2 Package
-  # Runs build.sh and make_sdk_package.sh (Conan 2) on the same agent
-  # so build artifacts are available for packaging.
+  # STAGE 1b — SW Build + Conan 2 Package + Upload
+  # All steps run on the same agent so build artifacts are available.
   # =========================================================================
   - stage: Build_Conan2_Package
-    displayName: "Stage 1b — Build + Conan 2 Package (${{ parameters.SDK_VERSION }}_conan2)"
+    displayName: "Stage 1b — Build + Conan 2 Package + Upload (${{ parameters.SDK_VERSION }}_conan2)"
     dependsOn: []
     condition: |
       or(
@@ -230,7 +226,7 @@ stages:
       )
     jobs:
       - job: Build_And_Package_Conan2
-        displayName: "build.sh + conan2/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan2"
+        displayName: "build.sh + conan2/make_sdk_package.sh + upload"
         container: default_image
         pool:
           name: $(default_pool)
@@ -241,7 +237,7 @@ stages:
 
           - script: |
               echo "================================================"
-              echo " SW Build + Conan 2 Package"
+              echo " SW Build + Conan 2 Package + Upload"
               echo " Customer    : ${{ parameters.CUSTOMER }}"
               echo " SDK Version : ${{ parameters.SDK_VERSION }}_conan2"
               echo "================================================"
@@ -281,7 +277,6 @@ stages:
               # Pull LFS files and set up toolchain
               git lfs pull
               echo "LFS pull complete"
-              file chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb
               echo "Setting up toolchain files..."
               mkdir -p chipcode/j6b_sdk/prebuilt/toolchain
               cp chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb \
@@ -314,7 +309,19 @@ stages:
               PKG_REF=$(conan list j6bsdk --format=text 2>/dev/null | grep "j6bsdk/" | head -1 | tr -d '[:space:]')
               echo "Package reference: ${PKG_REF}"
               echo "##vso[task.setvariable variable=CONAN2_PKG_REF;isOutput=true]${PKG_REF}"
-            displayName: "Run build.sh + make_sdk_package.sh (Conan 2)"
+
+              # Upload immediately while build artifacts are available
+              if [ "${{ parameters.UPLOAD_TO_ARTIFACTORY }}" = "true" ]; then
+                echo "Uploading to Artifactory..."
+                conan remote add $(remote_name) $(artifactory_conan_url) --force
+                conan remote login $(remote_name) $(technical-user-name-artifactory-02) \
+                  --password $(technical-user-token-bdc-artifactory-02)
+                conan upload -r $(remote_name) "${PKG_REF}" --confirm
+                echo "Upload complete."
+              else
+                echo "Upload skipped (UPLOAD_TO_ARTIFACTORY=false)."
+              fi
+            displayName: "Run build.sh + make_sdk_package.sh + upload (Conan 2)"
             name: conan2_pkg
             env:
               ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
@@ -323,10 +330,10 @@ stages:
               TERM: xterm
 
   # =========================================================================
-  # STAGE 2a — Upload Conan 1 to Artifactory
+  # STAGE 2a — Verify Conan 1 Upload
   # =========================================================================
-  - stage: Upload_Conan1
-    displayName: "Stage 2a — Upload Conan 1 → Artifactory"
+  - stage: Verify_Conan1
+    displayName: "Stage 2a — Verify Conan 1 Upload"
     dependsOn: Build_Conan1_Package
     condition: |
       and(
@@ -338,59 +345,42 @@ stages:
         )
       )
     jobs:
-      - job: Upload_Conan1
-        displayName: "conan upload --all → $(remote_name)"
+      - job: Verify_Conan1
+        displayName: "Verify Conan 1 package on Artifactory"
         container: default_image
         pool:
           name: $(default_pool)
         variables:
           CONAN1_PKG_REF: $[ stageDependencies.Build_Conan1_Package.Build_And_Package_Conan1.outputs['conan1_pkg.CONAN1_PKG_REF'] ]
         steps:
-          - checkout: self
-            clean: true
-
           - script: |
               echo "================================================"
-              echo " Conan 1 — Upload"
+              echo " Conan 1 — Verify Upload"
               echo " Remote      : $(remote_name)"
               echo " Package ref : $(CONAN1_PKG_REF)"
               echo "================================================"
 
               source /opt/python/conan1/bin/activate
 
-              # Set up Conan 1 profiles on this fresh agent
-              mkdir -p /tmp/.cache/conan/.conan/profiles
-              cp tools/conan/profiles/neutrino_armv8_qcc122 /tmp/.cache/conan/.conan/profiles/neutrino_armv8_qcc122
-              cp tools/sdk_package_generate/conan_profiles/build.profile /tmp/.cache/conan/.conan/profiles/default
-              cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 /tmp/.cache/conan/.conan/profiles/gcc-8-linux-x86_64
-              cp tools/sdk_package_generate/conan_profiles/settings.yml /tmp/.cache/conan/.conan/settings.yml
-
-              # Re-create package on this fresh agent
-              sed -i "s/version = \".*\"/version = \"${{ parameters.SDK_VERSION }}_conan1\"/" $(sdk_tools_root)/conan1/conanfile_sdk.py
-              chmod +x $(sdk_tools_root)/conan1/make_sdk_package.sh
-              export SDK_VERSION="${{ parameters.SDK_VERSION }}_conan1"
-              $(sdk_tools_root)/conan1/make_sdk_package.sh
-
-              # Add remote and authenticate
               conan remote add $(remote_name) $(artifactory_conan_url) --force
               conan user -r $(remote_name) \
                 -p $(technical-user-token-bdc-artifactory-02) \
                 $(technical-user-name-artifactory-02)
 
-              # Upload
-              conan upload -r $(remote_name) --all "$(CONAN1_PKG_REF)" --confirm
+              echo "Searching for package on remote..."
+              conan search "$(CONAN1_PKG_REF)" -r $(remote_name)
 
-              echo "Upload complete."
+              echo "Verification complete."
               deactivate
-            displayName: "conan upload --all (Conan 1)"
+            displayName: "Verify Conan 1 on Artifactory"
             env:
               CONAN_USER_HOME: $(Pipeline.Workspace)/.conan1
 
   # =========================================================================
-  # STAGE 2b — Upload Conan 2 to Artifactory
+  # STAGE 2b — Verify Conan 2 Upload
   # =========================================================================
-  - stage: Upload_Conan2
-    displayName: "Stage 2b — Upload Conan 2 → Artifactory"
+  - stage: Verify_Conan2
+    displayName: "Stage 2b — Verify Conan 2 Upload"
     dependsOn: Build_Conan2_Package
     condition: |
       and(
@@ -402,38 +392,17 @@ stages:
         )
       )
     jobs:
-      - job: Upload_Conan2
-        displayName: "conan upload → $(remote_name)"
+      - job: Verify_Conan2
+        displayName: "Verify Conan 2 package on Artifactory"
         container: default_image
         pool:
           name: $(default_pool)
         variables:
           CONAN2_PKG_REF: $[ stageDependencies.Build_Conan2_Package.Build_And_Package_Conan2.outputs['conan2_pkg.CONAN2_PKG_REF'] ]
         steps:
-          - checkout: self
-            clean: true
-
-          - script: |
-              # Set up profiles and re-create package on this fresh agent
-              mkdir -p /home/AzDevOps_azpcontainer/.conan2/profiles
-              cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 /home/AzDevOps_azpcontainer/.conan2/profiles/gcc-8-linux-x86_64
-              cp tools/sdk_package_generate/conan_profiles/build.profile /home/AzDevOps_azpcontainer/.conan2/profiles/default
-              cp tools/sdk_package_generate/conan_profiles/settings.yml /home/AzDevOps_azpcontainer/.conan2/settings.yml
-              cp tools/conan/profiles/neutrino_armv8_qcc122 /home/AzDevOps_azpcontainer/.conan2/profiles/neutrino_armv8_qcc122
-
-              sed -i "s/version = \".*\"/version = \"${{ parameters.SDK_VERSION }}_conan2\"/" $(sdk_tools_root)/conan2/conanfile_sdk.py
-              conan remote add $(remote_name) $(artifactory_conan_url) --force
-              conan remote login $(remote_name) $(technical-user-name-artifactory-02) --password $(technical-user-token-bdc-artifactory-02)
-              chmod +x $(sdk_tools_root)/conan2/make_sdk_package.sh
-              export SDK_VERSION="${{ parameters.SDK_VERSION }}_conan2"
-              $(sdk_tools_root)/conan2/make_sdk_package.sh
-            displayName: "Re-create Conan 2 package for upload"
-            env:
-              CONAN_HOME: /home/AzDevOps_azpcontainer/.conan2
-
           - script: |
               echo "================================================"
-              echo " Conan 2 — Upload"
+              echo " Conan 2 — Verify Upload"
               echo " Remote      : $(remote_name)"
               echo " Package ref : $(CONAN2_PKG_REF)"
               echo "================================================"
@@ -442,8 +411,10 @@ stages:
               conan remote login $(remote_name) $(technical-user-name-artifactory-02) \
                 --password $(technical-user-token-bdc-artifactory-02)
 
-              conan upload -r $(remote_name) "$(CONAN2_PKG_REF)" --confirm
+              echo "Searching for package on remote..."
+              conan list "$(CONAN2_PKG_REF)" -r $(remote_name)
 
-              echo "Upload complete."
-            displayName: "conan upload (Conan 2)"
-            
+              echo "Verification complete."
+            displayName: "Verify Conan 2 on Artifactory"
+            env:
+              CONAN_HOME: /home/AzDevOps_azpcontainer/.conan2
