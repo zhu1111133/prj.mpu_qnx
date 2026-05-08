@@ -100,3 +100,12 @@ alias(
     actual = ":multimedia",
     visibility = ["//visibility:public"],
 )
+
+load("@rules_cc//cc:defs.bzl", "cc_import")
+
+cc_import(
+    name = "ffmedia",
+    shared_library = "lib/aarch64/so.le/libffmedia.so",
+    static_library = "lib/aarch64/so.le/libffmediaS.a",
+    visibility = ["//visibility:public"],
+)
