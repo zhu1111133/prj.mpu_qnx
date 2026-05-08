@@ -1,3 +1,303 @@
 # A sample buildfile for mkqnx6fsimg
 [num_sectors=128k]
 [sector_size=4096]
+
+#[uid=0 gid=0 type=dir dperms=0755] /opt
+
+[uid=0 gid=0 perms=0755] /etc/buildinfo.txt=${DEPLOY_BSW_DIR}/buildinfo.txt
+[uid=0 gid=0 perms=0755] /etc/init.sh==${DEPLOY_BSW_DIR}/init.sh
+#[uid=0 gid=0 perms=0755] /etc/ip_config_override.txt=${DEPLOY_BSW_DIR}/ip_config_override.txt
+#[uid=0 gid=0 perms=0755] /etc/ip_dwceqos0=${DEPLOY_BSW_DIR}/ip_dwceqos0
+#[uid=0 gid=0 perms=0755] /etc/ip_dwceqos1=${DEPLOY_BSW_DIR}/ip_dwceqos1
+#[uid=0 gid=0 perms=0755] /etc/ip_mask_dwceqos0=${DEPLOY_BSW_DIR}/ip_mask_dwceqos0
+#[uid=0 gid=0 perms=0755] /etc/ip_mask_dwceqos1=${DEPLOY_BSW_DIR}/ip_mask_dwceqos1
+#[uid=0 gid=0 perms=0755] /etc/mac_addr_dwceqos0=${DEPLOY_BSW_DIR}/mac_addr_dwceqos0
+#[uid=0 gid=0 perms=0755] /etc/mac_addr_dwceqos1=${DEPLOY_BSW_DIR}/mac_addr_dwceqos1
+[uid=0 gid=0 perms=0755] /etc/version=${DEPLOY_BSW_DIR}/version
+
+[uid=0 gid=0 type=dir dperms=0755] /vrte
+[uid=0 gid=500 type=dir dperms=0550] vrte/lib
+[uid=0 gid=500 perms=0440] /vrte/lib/libidsm.so=${DEPLOY_BSW_DIR}/vrte/lib/libidsm.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libddsc.so.0.10.4=${DEPLOY_BSW_DIR}/vrte/lib/libddsc.so.0.10.4
+[uid=0 gid=500 perms=0440] /vrte/lib/libddscxx.so=${DEPLOY_BSW_DIR}/vrte/lib/libddscxx.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libddsc.so=${DEPLOY_BSW_DIR}/vrte/lib/libddsc.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libddscxx.so.0.10.4=${DEPLOY_BSW_DIR}/vrte/lib/libddscxx.so.0.10.4
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-diag.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-diag.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libcrypto_api.so=${DEPLOY_BSW_DIR}/vrte/lib/libcrypto_api.so
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-tls.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-tls.so
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-phm-recovery-notification.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-phm-recovery-notification.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libxaap-processstate-client.so=${DEPLOY_BSW_DIR}/vrte/lib/libxaap-processstate-client.so
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-thclt.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-thclt.so
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-ara-exec.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-ara-exec.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libgmock_main.so=${DEPLOY_BSW_DIR}/vrte/lib/libgmock_main.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libgmock_main.so.1.15.2=${DEPLOY_BSW_DIR}/vrte/lib/libgmock_main.so.1.15.2
+[uid=0 gid=500 perms=0440] /vrte/lib/libgtest.so=${DEPLOY_BSW_DIR}/vrte/lib/libgtest.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libgtest.so.1.15.2=${DEPLOY_BSW_DIR}/vrte/lib/libgtest.so.1.15.2
+[uid=0 gid=500 perms=0440] /vrte/lib/libgtest_main.so=${DEPLOY_BSW_DIR}/vrte/lib/libgtest_main.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libgmock.so.1.15.2=${DEPLOY_BSW_DIR}/vrte/lib/libgmock.so.1.15.2
+[uid=0 gid=500 perms=0440] /vrte/lib/libgmock.so=${DEPLOY_BSW_DIR}/vrte/lib/libgmock.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libgtest_main.so.1.15.2=${DEPLOY_BSW_DIR}/vrte/lib/libgtest_main.so.1.15.2
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/librb-dlt.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-dlt.so
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/librb-dlt.so.6=${DEPLOY_BSW_DIR}/vrte/lib/librb-dlt.so.6
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-dlt.so.6.0.2=${DEPLOY_BSW_DIR}/vrte/lib/librb-dlt.so.6.0.2
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-json-parser.so.3.0.1=${DEPLOY_BSW_DIR}/vrte/lib/librb-json-parser.so.3.0.1
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/librb-json-parser.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-json-parser.so
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/librb-json-parser.so.3=${DEPLOY_BSW_DIR}/vrte/lib/librb-json-parser.so.3
+[uid=0 gid=500 perms=0440] /vrte/lib/libara-ucms-safe-tar.so=${DEPLOY_BSW_DIR}/vrte/lib/libara-ucms-safe-tar.so
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/librb-per.so.8=${DEPLOY_BSW_DIR}/vrte/lib/librb-per.so.8
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-per.so.8.2.0=${DEPLOY_BSW_DIR}/vrte/lib/librb-per.so.8.2.0
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/librb-per.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-per.so
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-aralog-if.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-aralog-if.so
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-aralog-core.so.6=${DEPLOY_BSW_DIR}/vrte/lib/librb-aralog-core.so.6
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-aralog-if.so.6.0.4=${DEPLOY_BSW_DIR}/vrte/lib/librb-aralog-if.so.6.0.4
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-aralog-core.so.6.0.4=${DEPLOY_BSW_DIR}/vrte/lib/librb-aralog-core.so.6.0.4
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-aralog-if.so.6=${DEPLOY_BSW_DIR}/vrte/lib/librb-aralog-if.so.6
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-aralog-core.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-aralog-core.so
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-phm.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-phm.so
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/libcore-types.so=${DEPLOY_BSW_DIR}/vrte/lib/libcore-types.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libcore-types.so.7.0.3=${DEPLOY_BSW_DIR}/vrte/lib/libcore-types.so.7.0.3
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/libcore-types.so.7=${DEPLOY_BSW_DIR}/vrte/lib/libcore-types.so.7
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/librb-tsync.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-tsync.so
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-tsync.so.7.1.1=${DEPLOY_BSW_DIR}/vrte/lib/librb-tsync.so.7.1.1
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/librb-tsync.so.7=${DEPLOY_BSW_DIR}/vrte/lib/librb-tsync.so.7
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/librb-tsync-ptp.so.7=${DEPLOY_BSW_DIR}/vrte/lib/librb-tsync-ptp.so.7
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-tsync-ptp.so.7.1.1=${DEPLOY_BSW_DIR}/vrte/lib/librb-tsync-ptp.so.7.1.1
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/librb-tsync-ptp.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-tsync-ptp.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libara-ucms-ipc-processing.so=${DEPLOY_BSW_DIR}/vrte/lib/libara-ucms-ipc-processing.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libara-ucms-ipc.so=${DEPLOY_BSW_DIR}/vrte/lib/libara-ucms-ipc.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libwolfssl.so.44.0.1=${DEPLOY_BSW_DIR}/vrte/lib/libwolfssl.so.44.0.1
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/libwolfssl.so=${DEPLOY_BSW_DIR}/vrte/lib/libwolfssl.so
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/libwolfssl.so.44=${DEPLOY_BSW_DIR}/vrte/lib/libwolfssl.so.44
+[uid=0 gid=500 perms=0440] /vrte/lib/libExMConfig.so=${DEPLOY_BSW_DIR}/vrte/lib/libExMConfig.so
+[uid=0 gid=500 perms=0440] /vrte/lib/librb-ara-exec-state-client.so=${DEPLOY_BSW_DIR}/vrte/lib/librb-ara-exec-state-client.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libheap_trace_preload.so=${DEPLOY_BSW_DIR}/vrte/lib/libheap_trace_preload.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libstm-project.a=${DEPLOY_BSW_DIR}/vrte/lib/libstm-project.a
+[uid=0 gid=500 perms=0440] /vrte/lib/libstm-generic.so=${DEPLOY_BSW_DIR}/vrte/lib/libstm-generic.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libregex.so.1=${DEPLOY_BSW_DIR}/vrte/lib/libregex.so.1
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/libc++.so.2=${DEPLOY_BSW_DIR}/vrte/lib/libc++.so.2
+[uid=0 gid=500 perms=0440] /vrte/lib/libz.so.2=${DEPLOY_BSW_DIR}/vrte/lib/libz.so.2
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/libz.so=${DEPLOY_BSW_DIR}/vrte/lib/libz.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libcatalog.so.1=${DEPLOY_BSW_DIR}/vrte/lib/libcatalog.so.1
+[uid=0 gid=500 perms=0440] /vrte/lib/libjson.so.1=${DEPLOY_BSW_DIR}/vrte/lib/libjson.so.1
+[uid=0 gid=500 perms=0440] /vrte/lib/libc++.so.2.0=${DEPLOY_BSW_DIR}/vrte/lib/libc++.so.2.0
+[uid=0 gid=500 perms=0440] /vrte/lib/libflatcfg.so.6.2.0=${DEPLOY_BSW_DIR}/vrte/lib/libflatcfg.so.6.2.0
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/libflatcfg.so.6=${DEPLOY_BSW_DIR}/vrte/lib/libflatcfg.so.6
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/libflatcfg.so=${DEPLOY_BSW_DIR}/vrte/lib/libflatcfg.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libvrte_crc_lib.so.4.0.1=${DEPLOY_BSW_DIR}/vrte/lib/libvrte_crc_lib.so.4.0.1
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/libvrte_crc_lib.so=${DEPLOY_BSW_DIR}/vrte/lib/libvrte_crc_lib.so
+[uid=0 gid=500 perms=0440 -followlink] /vrte/lib/libvrte_crc_lib.so.4=${DEPLOY_BSW_DIR}/vrte/lib/libvrte_crc_lib.so.4
+[uid=0 gid=500 perms=0440] /vrte/lib/libcom-communication-manager.so=${DEPLOY_BSW_DIR}/vrte/lib/libcom-communication-manager.so
+[uid=0 gid=500 perms=0440] /vrte/lib/libpipc.so=${DEPLOY_BSW_DIR}/vrte/lib/libpipc.so
+
+
+
+[uid=0 gid=0 type=dir dperms=0500] /vrte/rb-aptpd2
+[uid=0 gid=0 type=dir dperms=0500] /vrte/rb-aptpd2/bin
+[uid=0 gid=0 perms=0500] /vrte/rb-aptpd2/bin/rb-aptpd2=${DEPLOY_BSW_DIR}/vrte/rb-aptpd2/bin/rb-aptpd2
+[uid=0 gid=0 perms=0500] /vrte/rb-aptpd2/bin/rb-aptpd2-2.0.1=${DEPLOY_BSW_DIR}/vrte/rb-aptpd2/bin/rb-aptpd2-2.0.1
+
+
+[uid=2009 gid=4000 type=dir dperms=0550] /vrte/dia-diagnostic-manager
+[uid=2009 gid=2009 type=dir dperms=0500] /vrte/dia-diagnostic-manager/lib
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_plugin_persistence.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_plugin_persistence.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/librb-dm-dem-vrte.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/librb-dm-dem-vrte.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_coreplugin_udd.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_udd.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_coreplugin_roe.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_roe.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-eventmanagement-vrte.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-eventmanagement-vrte.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_ukernel.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_ukernel.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/librb-dm-flatcfg.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/librb-dm-flatcfg.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_coreplugin_routines.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_routines.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_coreplugin_ecureset.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_ecureset.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_plugin_crypto.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_plugin_crypto.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_coreplugin_doip.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_doip.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/librb-dm-dcm-vrte.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/librb-dm-dcm-vrte.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_coreplugin_engine.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_engine.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_coreplugin_props.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_props.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/librb-dm-crypto-vrte.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/librb-dm-crypto-vrte.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-diagnosticservices-vrte.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-diagnosticservices-vrte.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_coreplugin_dem_srvhdl.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_dem_srvhdl.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-udsservices-vrte.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/librb-dm-rbdiag-udsservices-vrte.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/librb-dm-service-interfaces-vrte.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/librb-dm-service-interfaces-vrte.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_coreplugin_dem_base.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_dem_base.so
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/lib/libdia_coreplugin_security.so=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/lib/libdia_coreplugin_security.so
+
+[uid=2009 gid=4000 type=dir dperms=0550] /vrte/dia-diagnostic-manager/bin
+[uid=2009 gid=4000 perms=0550] /vrte/dia-diagnostic-manager/bin/rb-dm=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/bin/rb-dm
+
+[uid=2009 gid=2009 type=dir dperms=0500] /vrte/dia-diagnostic-manager/etc
+[uid=2009 gid=2009 type=dir dperms=0500] /vrte/dia-diagnostic-manager/etc/ecu-cfg
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/etc/ecu-cfg/log_rb_dm__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/etc/ecu-cfg/log_rb_dm__prp_class1_SWCL_flatcfg.bin
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/etc/ecu-cfg/aradiagd__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/etc/ecu-cfg/aradiagd__prp_class1_SWCL_flatcfg.bin
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/etc/ecu-cfg/comclient_rb_dm__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/etc/ecu-cfg/comclient_rb_dm__prp_class1_SWCL_flatcfg.bin
+[uid=2009 gid=2009 perms=0400] /vrte/dia-diagnostic-manager/etc/ecu-cfg/str_rb_dm__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/dia-diagnostic-manager/etc/ecu-cfg/str_rb_dm__prp_class1_SWCL_flatcfg.bin
+
+
+[uid=2006 gid=2006 type=dir dperms=0500] /vrte/exm-aap-execution-manager
+[uid=2006 gid=2006 type=dir dperms=0500] /vrte/exm-aap-execution-manager/etc
+[uid=2006 gid=2006 type=dir dperms=0500] /vrte/exm-aap-execution-manager/etc/ecu-cfg
+[uid=2006 gid=2006 perms=0400] /vrte/exm-aap-execution-manager/etc/ecu-cfg/phm_rb_exmd__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/exm-aap-execution-manager/etc/ecu-cfg/phm_rb_exmd__prp_class1_SWCL_flatcfg.bin
+[uid=2006 gid=2006 perms=0400] /vrte/exm-aap-execution-manager/etc/ecu-cfg/exm__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/exm-aap-execution-manager/etc/ecu-cfg/exm__prp_class1_SWCL_flatcfg.bin
+[uid=2006 gid=2006 perms=0400] /vrte/exm-aap-execution-manager/etc/ecu-cfg/log_rb_exmd__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/exm-aap-execution-manager/etc/ecu-cfg/log_rb_exmd__prp_class1_SWCL_flatcfg.bin
+
+[uid=2006 gid=2006 type=dir dperms=0500] /vrte/exm-aap-execution-manager/bin
+[uid=2006 gid=2006 perms=0500] /vrte/exm-aap-execution-manager/bin/rb-exmd=${DEPLOY_BSW_DIR}/vrte/exm-aap-execution-manager/bin/rb-exmd
+
+[uid=2014 gid=4000 type=dir dperms=0550] /vrte/saf-aap-platform-health-management
+[uid=2014 gid=2014 type=dir dperms=0500] /vrte/saf-aap-platform-health-management/etc
+[uid=2014 gid=2014 type=dir dperms=0500] /vrte/saf-aap-platform-health-management/etc/ecu-cfg
+[uid=2014 gid=2014 perms=0400] /vrte/saf-aap-platform-health-management/etc/ecu-cfg/log_rb_phmd__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/saf-aap-platform-health-management/etc/ecu-cfg/log_rb_phmd__prp_class1_SWCL_flatcfg.bin
+[uid=2014 gid=2014 perms=0400] /vrte/saf-aap-platform-health-management/etc/ecu-cfg/phm__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/saf-aap-platform-health-management/etc/ecu-cfg/phm__prp_class1_SWCL_flatcfg.bin
+[uid=2014 gid=2014 perms=0400] /vrte/saf-aap-platform-health-management/etc/ecu-cfg/phmcore__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/saf-aap-platform-health-management/etc/ecu-cfg/phmcore__prp_class1_SWCL_flatcfg.bin
+
+[uid=2014 gid=4000 type=dir dperms=0550] /vrte/saf-aap-platform-health-management/bin
+[uid=2014 gid=4000 perms=0550] /vrte/saf-aap-platform-health-management/bin/rb-phmd=${DEPLOY_BSW_DIR}/vrte/saf-aap-platform-health-management/bin/rb-phmd
+
+[uid=2000 gid=4000 type=dir dperms=0550] /vrte/ucm-pkgmanager
+[uid=2000 gid=4000 type=dir dperms=0550] /vrte/ucm-pkgmanager/bin
+[uid=2000 gid=4000 perms=0550] /vrte/ucm-pkgmanager/bin/ara-pkgmanagerd=${DEPLOY_BSW_DIR}/vrte/ucm-pkgmanager/bin/ara-pkgmanagerd
+
+
+[uid=2004 gid=4000 type=dir dperms=0550] /vrte/rb-com
+[uid=2004 gid=2004 type=dir dperms=0500] /vrte/rb-com/etc
+[uid=2004 gid=2004 type=dir dperms=0500] /vrte/rb-com/etc/ecu-cfg
+[uid=2004 gid=2004 perms=0400] /vrte/rb-com/etc/ecu-cfg/someip__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/rb-com/etc/ecu-cfg/someip__prp_class1_SWCL_flatcfg.bin
+[uid=2004 gid=2004 perms=0400] /vrte/rb-com/etc/ecu-cfg/com__SWCL_1_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/rb-com/etc/ecu-cfg/com__SWCL_1_flatcfg.bin
+[uid=2004 gid=2004 perms=0400] /vrte/rb-com/etc/ecu-cfg/comclient_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/rb-com/etc/ecu-cfg/comclient_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin
+[uid=2004 gid=2004 perms=0400] /vrte/rb-com/etc/ecu-cfg/log_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/rb-com/etc/ecu-cfg/log_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin
+[uid=2004 gid=2004 perms=0400] /vrte/rb-com/etc/ecu-cfg/log_arapipcd__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/rb-com/etc/ecu-cfg/log_arapipcd__prp_class1_SWCL_flatcfg.bin
+
+[uid=2004 gid=4000 type=dir dperms=0550] /vrte/rb-com/bin
+[uid=2004 gid=4000 perms=0550] /vrte/rb-com/bin/arapipcd=${DEPLOY_BSW_DIR}/vrte/rb-com/bin/arapipcd
+[uid=2004 gid=4000 perms=0550] /vrte/rb-com/bin/someip_domain_gateway=${DEPLOY_BSW_DIR}/vrte/rb-com/bin/someip_domain_gateway
+
+[uid=2002 gid=4000 type=dir dperms=0550] /vrte/dev-aap-dlt
+[uid=2002 gid=2002 type=dir dperms=0500] /vrte/dev-aap-dlt/etc
+[uid=2002 gid=2002 perms=0400] /vrte/dev-aap-dlt/etc/dlt_gateway.conf=${DEPLOY_BSW_DIR}/vrte/dev-aap-dlt/etc/dlt_gateway.conf
+[uid=2002 gid=2002 perms=0400] /vrte/dev-aap-dlt/etc/dlt_message_filter.conf=${DEPLOY_BSW_DIR}/vrte/dev-aap-dlt/etc/dlt_message_filter.conf
+[uid=2002 gid=2002 perms=0400] /vrte/dev-aap-dlt/etc/dlt.conf=${DEPLOY_BSW_DIR}/vrte/dev-aap-dlt/etc/dlt.conf
+
+[uid=2002 gid=2002 type=dir dperms=0500] /vrte/dev-aap-dlt/etc/ecu-cfg
+[uid=2002 gid=2002 perms=0400] /vrte/dev-aap-dlt/etc/ecu-cfg/log_dltd__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/dev-aap-dlt/etc/ecu-cfg/log_dltd__prp_class1_SWCL_flatcfg.bin
+[uid=2002 gid=2002 perms=0400] /vrte/dev-aap-dlt/etc/ecu-cfg/dltd__FlexibleSafety_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/dev-aap-dlt/etc/ecu-cfg/dltd__FlexibleSafety_flatcfg.bin
+
+[uid=2002 gid=4000 type=dir dperms=0550] /vrte/dev-aap-dlt/bin
+[uid=2002 gid=4000 perms=0550] /vrte/dev-aap-dlt/bin/rb-dltd=${DEPLOY_BSW_DIR}/vrte/dev-aap-dlt/bin/rb-dltd
+[uid=2002 gid=4000 perms=0550] /vrte/dev-aap-dlt/bin/dlt-qnx-system=${DEPLOY_BSW_DIR}/vrte/dev-aap-dlt/bin/dlt-qnx-system
+
+[uid=2002 gid=2002 perms=0400] /vrte/dev-aap-dlt/etc/dlt-qnx-system.conf=${DEPLOY_BSW_DIR}/vrte/dev-aap-dlt/etc/dlt-qnx-system.conf
+[uid=2002 gid=2002 perms=0400] /vrte/dev-aap-dlt/etc/dlt-slog2ctxt.json=${DEPLOY_BSW_DIR}/vrte/dev-aap-dlt/etc/dlt-slog2ctxt.json
+
+[uid=2001 gid=4000 type=dir dperms=0550] /vrte/crypto_daemon
+[uid=2001 gid=2001 type=dir dperms=0700] /vrte/crypto_daemon/data
+[uid=2001 gid=2001 type=dir dperms=0500] /vrte/crypto_daemon/etc
+[uid=2001 gid=2001 type=dir dperms=0700] /vrte/crypto_daemon/data/certstore
+[uid=2001 gid=2001 type=dir dperms=0500] /vrte/crypto_daemon/etc/ecu-cfg
+[uid=2001 gid=2001 perms=0600] /vrte/crypto_daemon/data/certstore/SecureAuth_root_cert.bin=${DEPLOY_BSW_DIR}/vrte/crypto_daemon/data/certstore/SecureAuth_root_cert.bin
+[uid=2001 gid=2001 perms=0400] /vrte/crypto_daemon/etc/ecu-cfg/log_crypto_daemon__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/crypto_daemon/etc/ecu-cfg/log_crypto_daemon__prp_class1_SWCL_flatcfg.bin
+[uid=2001 gid=2001 perms=0400] /vrte/crypto_daemon/etc/ecu-cfg/crypto__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/crypto_daemon/etc/ecu-cfg/crypto__prp_class1_SWCL_flatcfg.bin
+
+[uid=2001 gid=4000 type=dir dperms=0550] /vrte/crypto_daemon/bin
+[uid=2001 gid=4000 perms=0550] /vrte/crypto_daemon/bin/crypto_daemon=${DEPLOY_BSW_DIR}/vrte/crypto_daemon/bin/crypto_daemon
+
+[uid=2005 gid=4000 type=dir dperms=0550] /vrte/stm-project
+[uid=2005 gid=2005 type=dir dperms=0500] /vrte/stm-project/lib
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/lib/librb-sm-plugin-phmrecoveryaction.so=${DEPLOY_BSW_DIR}/vrte/stm-project/lib/librb-sm-plugin-phmrecoveryaction.so
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/lib/librb-sm-plugin-if-update-request.so=${DEPLOY_BSW_DIR}/vrte/stm-project/lib/librb-sm-plugin-if-update-request.so
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/lib/librb-sm-plugin-if-network-state.so=${DEPLOY_BSW_DIR}/vrte/stm-project/lib/librb-sm-plugin-if-network-state.so
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/lib/librb-sm-plugin-if-ecureset-request.so=${DEPLOY_BSW_DIR}/vrte/stm-project/lib/librb-sm-plugin-if-ecureset-request.so
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/lib/librb-sm-plugin-if-diagmonitor.so=${DEPLOY_BSW_DIR}/vrte/stm-project/lib/librb-sm-plugin-if-diagmonitor.so
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/lib/librb-sm-plugin-if-update-allowed.so=${DEPLOY_BSW_DIR}/vrte/stm-project/lib/librb-sm-plugin-if-update-allowed.so
+
+[uid=2005 gid=4000 type=dir dperms=0550] /vrte/stm-project/bin
+[uid=2005 gid=4000 perms=0550] /vrte/stm-project/bin/rb-stm=${DEPLOY_BSW_DIR}/vrte/stm-project/bin/rb-stm
+[uid=2005 gid=4000 perms=0550] /vrte/stm-project/bin/rb-stm-shutdown-os=${DEPLOY_BSW_DIR}/vrte/stm-project/bin/rb-stm-shutdown-os
+
+[uid=2005 gid=2005 type=dir dperms=0500] /vrte/stm-project/etc
+[uid=2005 gid=2005 type=dir dperms=0500] /vrte/stm-project/etc/ecu-cfg
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/etc/ecu-cfg/log_rb_stm__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/stm-project/etc/ecu-cfg/log_rb_stm__prp_class1_SWCL_flatcfg.bin
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/etc/ecu-cfg/stm__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/stm-project/etc/ecu-cfg/stm__prp_class1_SWCL_flatcfg.bin
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/etc/ecu-cfg/phm_rb_stm__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/stm-project/etc/ecu-cfg/phm_rb_stm__prp_class1_SWCL_flatcfg.bin
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/etc/ecu-cfg/str_rb_stm__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/stm-project/etc/ecu-cfg/str_rb_stm__prp_class1_SWCL_flatcfg.bin
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/etc/ecu-cfg/comclient_rb_stm__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/stm-project/etc/ecu-cfg/comclient_rb_stm__prp_class1_SWCL_flatcfg.bin
+[uid=2005 gid=2005 perms=0400] /vrte/stm-project/etc/ecu-cfg/libaradiag_rb_stm__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/vrte/stm-project/etc/ecu-cfg/libaradiag_rb_stm__prp_class1_SWCL_flatcfg.bin
+
+[uid=2010 gid=4000 type=dir dperms=0550] /vrte/ara-timesync
+[uid=2010 gid=4000 type=dir dperms=0550] /vrte/ara-timesync/bin
+[uid=2010 gid=4000 perms=0550] /vrte/ara-timesync/bin/rb-tsyncd=${DEPLOY_BSW_DIR}/vrte/ara-timesync/bin/rb-tsyncd
+
+[uid=2013 gid=4000 type=dir dperms=0550] /vrte/idsm
+[uid=2013 gid=4000 type=dir dperms=0550] /vrte/idsm/bin
+[uid=2013 gid=4000 perms=0550] /vrte/idsm/bin/idsm_daemon=${DEPLOY_BSW_DIR}/vrte/idsm/bin/idsm_daemon
+
+[uid=2007 gid=4000 type=dir dperms=0550] /vrte/nm-network-manager
+[uid=2007 gid=4000 type=dir dperms=0550] /vrte/nm-network-manager/bin
+[uid=2007 gid=4000 perms=0550] /vrte/nm-network-manager/bin/rb-nm=${DEPLOY_BSW_DIR}/vrte/nm-network-manager/bin/rb-nm
+
+[uid=0 gid=0 type=dir dperms=0500] /vrte/prp-os-addons
+[uid=0 gid=0 type=dir dperms=0500] /vrte/prp-os-addons/bin
+[uid=0 gid=0 perms=0500] /vrte/prp-os-addons/bin/mqueue=${DEPLOY_BSW_DIR}/vrte/prp-os-addons/bin/mqueue
+[uid=0 gid=0 perms=0500] /vrte/prp-os-addons/bin/devb-loopback=${DEPLOY_BSW_DIR}/vrte/prp-os-addons/bin/devb-loopback
+[uid=0 gid=0 perms=0500] /vrte/prp-os-addons/bin/chown=${DEPLOY_BSW_DIR}/vrte/prp-os-addons/bin/chown
+
+[uid=0 gid=0 type=dir dperms=0500] /vrte/etc
+[uid=0 gid=0 perms=0400] /vrte/etc/issue=${DEPLOY_BSW_DIR}/vrte/etc/issue
+[uid=0 gid=0 perms=0400] /vrte/etc/issue.json=${DEPLOY_BSW_DIR}/vrte/etc/issue.json
+[uid=0 gid=0 perms=0500] /vrte/etc/startup.sh=${DEPLOY_BSW_DIR}/vrte/etc/startup.sh
+
+[uid=0 gid=0 type=dir dperms=0755] /app
+
+[uid=2500 gid=4000 type=dir dperms=0550] /app/aracom_gateway
+[uid=2500 gid=2500 type=dir dperms=0500] /app/aracom_gateway/etc  
+[uid=2500 gid=2500 type=dir dperms=0500] /app/aracom_gateway/etc/ecu-cfg  
+[uid=2500 gid=2500 perms=0400] /app/aracom_gateway/etc/ecu-cfg/comclient_proc_exe_aracom_gateway__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/aracom_gateway/etc/ecu-cfg/comclient_proc_exe_aracom_gateway__prp_class1_SWCL_flatcfg.bin
+
+[uid=2504 gid=4000 type=dir dperms=0550] /app/diag_app
+[uid=2504 gid=4000 type=dir dperms=0550] /app/diag_app/bin  
+[uid=2504 gid=4000 perms=0550] /app/diag_app/bin/Exe_Diag_App=${DEPLOY_BSW_DIR}/app/diag_app/bin/Exe_Diag_App
+  
+[uid=2504 gid=2504 type=dir dperms=0500] /app/diag_app/etc
+[uid=2504 gid=2504 type=dir dperms=0500] /app/diag_app/etc/ecu-cfg  
+[uid=2504 gid=2504 perms=0400] /app/diag_app/etc/EvM_ipcfhal_config.json=${DEPLOY_BSW_DIR}/app/diag_app/etc/EvM_ipcfhal_config.json    
+[uid=2504 gid=2504 perms=0400] /app/diag_app/etc/ecu-cfg/comclient_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/diag_app/etc/ecu-cfg/comclient_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin  
+[uid=2504 gid=2504 perms=0400] /app/diag_app/etc/ecu-cfg/libaradiag_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/diag_app/etc/ecu-cfg/libaradiag_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin  
+[uid=2504 gid=2504 perms=0400] /app/diag_app/etc/ecu-cfg/log_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/diag_app/etc/ecu-cfg/log_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin
+
+[uid=0 gid=0 type=dir dperms=0755] /app/ota_app  
+[uid=2501 gid=4000 type=dir dperms=0550] /app/ota_app/ota_client  
+[uid=2501 gid=4000 type=dir dperms=0550] /app/ota_app/ota_client/bin  
+[uid=2501 gid=4000 perms=0550] /app/ota_app/ota_client/bin/Exe_OTAClient=${DEPLOY_BSW_DIR}/app/ota_app/ota_client/bin/Exe_OTAClient
+  
+[uid=2501 gid=2501 type=dir dperms=0500] /app/ota_app/ota_client/etc  
+[uid=2501 gid=2501 type=dir dperms=0500] /app/ota_app/ota_client/etc/ecu-cfg  
+[uid=2501 gid=2501 perms=0400] /app/ota_app/ota_client/etc/ecu-cfg/comclient_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/ota_app/ota_client/etc/ecu-cfg/comclient_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin  
+[uid=2501 gid=2501 perms=0400] /app/ota_app/ota_client/etc/ecu-cfg/libaradiag_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/ota_app/ota_client/etc/ecu-cfg/libaradiag_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin  
+[uid=2501 gid=2501 perms=0400] /app/ota_app/ota_client/etc/ecu-cfg/log_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/ota_app/ota_client/etc/ecu-cfg/log_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin  
+[uid=2501 gid=2501 perms=0400] /app/ota_app/ota_client/etc/ecu-cfg/str_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/ota_app/ota_client/etc/ecu-cfg/str_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin  
+[uid=2501 gid=2501 perms=0400] /app/ota_app/ota_client/etc/ota_ipcfhal_config.json=${DEPLOY_BSW_DIR}/app/ota_app/ota_client/etc/ota_ipcfhal_config.json
+  
+[uid=2502 gid=4000 type=dir dperms=0550] /app/ota_app/pkg_manager  
+[uid=2502 gid=4000 type=dir dperms=0550] /app/ota_app/pkg_manager/bin  
+[uid=2502 gid=4000 perms=0550] /app/ota_app/pkg_manager/bin/Exe_PkgManager=${DEPLOY_BSW_DIR}/app/ota_app/pkg_manager/bin/Exe_PkgManager  
+
+[uid=2502 gid=2502 type=dir dperms=0500] /app/ota_app/pkg_manager/etc  
+[uid=2502 gid=2502 type=dir dperms=0500] /app/ota_app/pkg_manager/etc/ecu-cfg  
+[uid=2502 gid=2502 perms=0400] /app/ota_app/pkg_manager/etc/ecu-cfg/log_proc_exe_pkgmanager__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/ota_app/pkg_manager/etc/ecu-cfg/log_proc_exe_pkgmanager__prp_class1_SWCL_flatcfg.bin
+[uid=2502 gid=2502 perms=0400] /app/ota_app/pkg_manager/etc/ecu-cfg/str_proc_exe_pkgmanager__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/ota_app/pkg_manager/etc/ecu-cfg/log_proc_exe_pkgmanager__prp_class1_SWCL_flatcfg.bin
+
+[uid=2503 gid=4000 type=dir dperms=0550] /app/ota_app/vpkg_manager  
+[uid=2503 gid=4000 type=dir dperms=0550] /app/ota_app/vpkg_manager/bin  
+[uid=2503 gid=4000 perms=0550] /app/ota_app/vpkg_manager/bin/Exe_VpkgManager=${DEPLOY_BSW_DIR}/app/ota_app/vpkg_manager/bin/Exe_VpkgManager
+  
+[uid=2503 gid=2503 type=dir dperms=0500] /app/ota_app/vpkg_manager/etc  
+[uid=2503 gid=2503 type=dir dperms=0500] /app/ota_app/vpkg_manager/etc/ecu-cfg  
+[uid=2503 gid=2503 perms=0400] /app/ota_app/vpkg_manager/etc/ecu-cfg/log_proc_exe_vpkgmanager__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/ota_app/vpkg_manager/etc/ecu-cfg/log_proc_exe_vpkgmanager__prp_class1_SWCL_flatcfg.bin  
+[uid=2503 gid=2503 perms=0400] /app/ota_app/vpkg_manager/etc/ecu-cfg/str_proc_exe_vpkgmanager__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/ota_app/vpkg_manager/etc/ecu-cfg/log_proc_exe_vpkgmanager__prp_class1_SWCL_flatcfg.bin  
+
+#[uid=2505 gid=4000 type=dir dperms=0550] /app/persistency_manager  
+#[uid=2505 gid=4000 type=dir dperms=0550] /app/persistency_manager/bin  
+#[uid=2505 gid=4000 perms=0550] /app/persistency_manager/bin/persistency_manager=${DEPLOY_BSW_DIR}/app/persistency_manager/bin/persistency_manager
+  
+#[uid=2505 gid=2505 type=dir dperms=0500] /app/persistency_manager/etc  
+#[uid=2505 gid=2505 type=dir dperms=0500] /app/persistency_manager/etc/ecu-cfg  
+#[uid=2505 gid=2505 perms=0400] /app/persistency_manager/etc/ecu-cfg/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/persistency_manager/etc/ecu-cfg/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
+
