@@ -1,0 +1,39 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "parser_raw_bin",
+    srcs = [
+        "parser_raw_bin.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    copts = [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "parser_raw_bin_headers",
+    actual = ":parser_raw_bin",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "parser_ddr_log_headers",
+    actual = ":parser_raw_bin",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "parser_raw_bin_libs",
+    srcs = [
+        ":parser_raw_bin",
+    ],
+    visibility = ["//visibility:public"],
+)

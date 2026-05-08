@@ -64,7 +64,7 @@ platform_build()
 		ret=$?
     elif [ "$action" = "clean" ]; then
         if [ "$modulename" = "all" ]; then
-            build.sh cleanall
+            $HR_TOP_DIR/bazel_build.sh cleanall
             ret=$?
             if [ $ret -eq 0 ]; then
                 #bd clean_ccache
@@ -77,22 +77,22 @@ platform_build()
         fi
     elif [ "$action" = "build" ]; then
         if [ "$modulename" = "all" ]; then
-            source ${ROOT_PATH}/build/core/copy_rpu_bin.sh "$project_variant"
+            source ${ROOT_PATH}/build/core/bazel/copy_rpu_bin.sh "$project_variant"
             copy_rpu_bin 
             if [ "${BUILD_MODULES_ONLY}" = 'true' ]; then
                 echo "Compile all modules only!"
-                $HR_TOP_DIR/build.sh allmodules
+                $HR_TOP_DIR/bazel_build.sh allmodules
                 ret=$?
             else
-                $HR_TOP_DIR/build.sh allwithvrte
+                $HR_TOP_DIR/bazel_build.sh allwithvrte
                 ret=$?
 
                 echo "Build recovery image"
-                build.sh img recovery
+                $HR_TOP_DIR/bazel_build.sh img recovery
                 ret=$?
 
                 if [ $ret -eq 0 ]; then
-                    $HR_TOP_DIR/build.sh installsymbols
+                    $HR_TOP_DIR/bazel_build.sh installsymbols
                     ret=$?
                 fi
             fi

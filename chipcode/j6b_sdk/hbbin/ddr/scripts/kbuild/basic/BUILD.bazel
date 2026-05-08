@@ -1,0 +1,28 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "basic",
+    srcs = [
+        "fixdep.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "basic_headers",
+    actual = ":basic",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "basic_libs",
+    srcs = [
+        ":basic",
+    ],
+    visibility = ["//visibility:public"],
+)

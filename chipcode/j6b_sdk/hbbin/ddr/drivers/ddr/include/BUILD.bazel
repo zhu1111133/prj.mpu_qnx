@@ -1,0 +1,26 @@
+"""
+chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/include — DDR driver include headers.
+
+Provides header files for DDR driver components.
+"""
+
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+# Header-only library providing DDR driver includes
+cc_library(
+    name = "ddr_driver_headers",
+    hdrs = glob(
+        [
+            "**/*.h",
+            "**/*.hpp",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    includes = [
+        ".",
+    ],
+    visibility = ["//visibility:public"],
+)

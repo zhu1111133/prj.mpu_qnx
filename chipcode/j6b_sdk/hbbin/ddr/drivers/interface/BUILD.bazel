@@ -1,0 +1,32 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "interface",
+    srcs = [
+        "i_ops.c",
+    ] + glob(["serial/**/*.h", "timer/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/include:ddr_driver_headers",
+        "//chipcode/j6b_sdk/hbbin/ddr/include:ddr_common_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "interface_headers",
+    actual = ":interface",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "interface_libs",
+    srcs = [
+        ":interface",
+    ],
+    visibility = ["//visibility:public"],
+)

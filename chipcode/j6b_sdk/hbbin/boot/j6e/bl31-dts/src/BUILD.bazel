@@ -1,0 +1,38 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "src",
+    srcs = glob(["*.c"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+    ],
+    copts = [
+        "-Wall",
+        "-Wno-int-to-pointer-cast",
+        "-Wno-pointer-to-int-cast",
+        "-Wno-sizeof-pointer-memaccess",
+        "-g",
+        # "-Wno-unused-variable",
+    ],
+    linkopts = [
+        "-lfdt",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "src_headers",
+    actual = ":src",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "src_libs",
+    srcs = [
+        ":src",
+    ],
+    visibility = ["//visibility:public"],
+)

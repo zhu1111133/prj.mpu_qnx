@@ -1,0 +1,57 @@
+load("//chipcode/j6b_sdk/hbbin/ddr:ddr_cc_rules.bzl", "ddr_cc_library")
+
+# v8r_timer.c  → obj-$(CONFIG_R52): Cortex-R52, 32-bit ARMv8-R CP15 instructions
+#                 Requires arm-none-eabi-gcc (CONFIG_R52_TOOLCHAIN).
+# v8a_timer.c  → obj-$(CONFIG_A78): Cortex-A78, AArch64 system registers.
+# Both files use architecture-specific inline assembly that cannot be compiled
+# by the host (x86) or QNX aarch64 toolchain.  They are excluded here and
+# must be compiled separately with the arm-none-eabi toolchain when the full
+# R52 firmware is assembled.
+ddr_cc_library(
+    name = "timer",
+    srcs = glob(
+        ["*.c"],
+        allow_empty = True,
+        exclude = [
+            "v8a_timer.c",
+            "v8r_timer.c",
+        ],
+    ),
+    hdrs = glob(
+        [
+            "**/*.h",
+            "**/*.hpp",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    includes = [
+        ".",
+    ],
+    textual_hdrs = glob(
+        [
+            "**/*.c",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+    deps = [
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/include:ddr_driver_headers",
+        "//chipcode/j6b_sdk/hbbin/ddr/include:ddr_common_headers",
+    ],
+)
+
+alias(
+    name = "timer_headers",
+    actual = ":timer",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "timer_libs",
+    srcs = [
+        ":timer",
+    ],
+    visibility = ["//visibility:public"],
+)

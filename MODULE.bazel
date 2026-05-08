@@ -14,13 +14,13 @@ register_toolchains(
     "//tools/bazel/toolchains/aarch64_linux:aarch64_linux_toolchain",
 )
 
-qnx_sdp_detect = use_extension("//tools/bazel/toolchains/qnx_aarch64_new:extensions.bzl", "qnx_sdp_detect")
-use_repo(qnx_sdp_detect, "qnx_sdp")
+# qnx_sdp_detect = use_extension("//tools/bazel/toolchains/qnx_aarch64_new:extensions.bzl", "qnx_sdp_detect")
+# use_repo(qnx_sdp_detect, "qnx_sdp")
 
-aarch64_linux_tc_detect = use_extension(
-    "//tools/bazel/toolchains/aarch64_linux_new:extensions.bzl",
-    "aarch64_linux_tc_detect",
-)
-use_repo(aarch64_linux_tc_detect, "aarch64_linux_tc")
+# aarch64_linux_tc_detect = use_extension(
+#     "//tools/bazel/toolchains/aarch64_linux_new:extensions.bzl",
+#     "aarch64_linux_tc_detect",
+# )
+# use_repo(aarch64_linux_tc_detect, "aarch64_linux_tc")
 
 include("//chipcode/j6b_sdk:chipcode_deps.MODULE.bazel")

@@ -1,0 +1,31 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+load("//tools/bazel:transitions.bzl", "linux_aarch64_binary")
+
+# Private cc_binary — the transition rule below selects the linux_aarch64
+# toolchain for it, regardless of the outer --config.
+cc_binary(
+    name = "_fill_img_bin",
+    srcs = [
+        "fill_img.c",
+    ],
+    includes = [
+        ".",
+    ],
+    visibility = ["//visibility:private"],
+)
+
+# Public target — always built for linux_aarch64.
+# Depend on this label from other targets; do NOT depend on _fill_img_bin.
+linux_aarch64_binary(
+    name = "pkgtool",
+    binary = ":_fill_img_bin",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "pkgtool_libs",
+    srcs = [
+        ":pkgtool",
+    ],
+    visibility = ["//visibility:public"],
+)

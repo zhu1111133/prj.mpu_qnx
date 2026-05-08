@@ -1,0 +1,46 @@
+load("//chipcode/j6b_sdk/hbbin/ddr:ddr_cc_rules.bzl", "ddr_cc_library")
+
+# Makefile: obj-${CONFIG_IORETENTION} += snps_ddrp_phy_get_ioretention_phy_reg_list.o
+# The source references symbols gated by #if defined(CONFIG_IORETENTION) in snps_phy_api.h.
+# For j6b_r52 CONFIG_IORETENTION is not set, so compile no sources (header-only).
+ddr_cc_library(
+    name = "ioretention",
+    srcs = [],
+    hdrs = glob(
+        [
+            "**/*.h",
+            "**/*.hpp",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    includes = [
+        ".",
+    ],
+    textual_hdrs = glob(
+        [
+            "**/*.c",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+    deps = [
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/include:ddr_driver_headers",
+        "//chipcode/j6b_sdk/hbbin/ddr/include:ddr_common_headers",
+    ],
+)
+
+alias(
+    name = "ioretention_headers",
+    actual = ":ioretention",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "ioretention_libs",
+    srcs = [
+        ":ioretention",
+    ],
+    visibility = ["//visibility:public"],
+)

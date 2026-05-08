@@ -4,7 +4,7 @@ export ROOT_PATH=$(pwd)
 export ROOT_BUILD_PATH=${ROOT_PATH}/build
 export SERIES
 
-source ${ROOT_BUILD_PATH}/core/early_common_init.sh
+source ${ROOT_BUILD_PATH}/core/bazel/early_common_init.sh
 
 init_early_variables
 

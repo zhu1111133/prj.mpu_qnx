@@ -1,0 +1,33 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "ddr",
+    srcs = [
+        "snps_ddrp_all.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/include:ddr_driver_headers",
+        "//chipcode/j6b_sdk/hbbin/ddr/include:ddr_common_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "ddr_headers",
+    actual = ":ddr",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "ddr_libs",
+    srcs = [
+        ":ddr",
+    ],
+    visibility = ["//visibility:public"],
+)

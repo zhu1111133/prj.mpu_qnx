@@ -1,0 +1,31 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "bl31-dts",
+    srcs = glob(["src/*.c", "src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    copts = [
+        "-Wall",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "bl31-dts_headers",
+    actual = ":bl31-dts",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "bl31-dts_libs",
+    srcs = [
+        ":bl31-dts",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,30 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "phyinit",
+    srcs = glob(["*.c"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/include:ddr_driver_headers",
+        "//chipcode/j6b_sdk/hbbin/ddr/include:ddr_common_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "phyinit_headers",
+    actual = ":phyinit",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "phyinit_libs",
+    srcs = [
+        ":phyinit",
+    ],
+    visibility = ["//visibility:public"],
+)

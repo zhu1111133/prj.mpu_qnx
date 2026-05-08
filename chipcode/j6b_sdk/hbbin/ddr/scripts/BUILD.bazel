@@ -1,0 +1,19 @@
+"""
+chipcode/j6b_sdk/hbbin/ddr/scripts — DDR scripts and tools.
+
+Build all DDR scripts:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/ddr/scripts:scripts_libs
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "scripts_libs",
+    srcs = [
+        "//chipcode/j6b_sdk/hbbin/ddr/scripts/kbuild/basic:basic_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/scripts/kbuild/kconfig:kconfig_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/scripts/parser_ddr_log:parser_raw_bin_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/scripts/pkgtool:pkgtool_libs",
+    ],
+    visibility = ["//visibility:public"],
+)

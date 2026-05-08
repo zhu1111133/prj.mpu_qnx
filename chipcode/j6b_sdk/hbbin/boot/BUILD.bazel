@@ -1,0 +1,19 @@
+"""
+chipcode/j6b_sdk/hbbin/boot — Boot components.
+
+Build all boot components:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/boot:boot_libs
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "boot_libs",
+    srcs = [
+        "//chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts:bl31-dts_libs",
+        "//chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/src:src_libs",
+        "//chipcode/j6b_sdk/hbbin/boot/j6e/bl31-dts:bl31-dts_libs",
+        "//chipcode/j6b_sdk/hbbin/boot/j6e/bl31-dts/src:src_libs",
+    ],
+    visibility = ["//visibility:public"],
+)

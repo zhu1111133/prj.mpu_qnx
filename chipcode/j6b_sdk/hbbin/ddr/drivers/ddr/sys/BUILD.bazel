@@ -1,0 +1,53 @@
+load("//chipcode/j6b_sdk/hbbin/ddr:ddr_cc_rules.bzl", "ddr_cc_library")
+
+# Common sources + the SIGIB platform-variant file (mirrors Makefile obj-$(CONFIG_SIGIB)).
+# sys_byte_lane_config_sigie.c and sys_byte_lane_config_sigip.c define the same
+# symbols and must be excluded to avoid multiple-definition link errors.
+ddr_cc_library(
+    name = "sys",
+    srcs = glob(
+        ["*.c"],
+        allow_empty = True,
+        exclude = [
+            "sys_byte_lane_config_sigie.c",
+            "sys_byte_lane_config_sigip.c",
+        ],
+    ),
+    hdrs = glob(
+        [
+            "**/*.h",
+            "**/*.hpp",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    includes = [
+        ".",
+    ],
+    textual_hdrs = glob(
+        [
+            "**/*.c",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+    deps = [
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/include:ddr_driver_headers",
+        "//chipcode/j6b_sdk/hbbin/ddr/include:ddr_common_headers",
+    ],
+)
+
+alias(
+    name = "sys_headers",
+    actual = ":sys",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "sys_libs",
+    srcs = [
+        ":sys",
+    ],
+    visibility = ["//visibility:public"],
+)

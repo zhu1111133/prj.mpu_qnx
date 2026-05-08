@@ -1,0 +1,18 @@
+"""
+chipcode/j6b_sdk/hbbin/ddr — DDR components.
+
+Build all DDR components:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/ddr:ddr_libs
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "ddr_libs",
+    srcs = [
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers:drivers_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/libs:s_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/scripts:scripts_libs",
+    ],
+    visibility = ["//visibility:public"],
+)

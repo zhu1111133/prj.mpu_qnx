@@ -1,0 +1,25 @@
+"""
+chipcode/j6b_sdk/hbbin — Bazel filegroup for all migrated hbbin components.
+
+Provides a single BUILD label to build every migrated hbbin component at once.
+Extend the filegroup as more components are migrated from native qtargets.mk.
+
+Build all migrated hbbin components:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin:hbbin_module
+
+  # Or via bazel_build.sh:
+  ./bazel_build.sh -m hbbin
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+# Each entry represents a component that has been migrated to Bazel.
+# Add new entries here as each component's BUILD.bazel is created.
+filegroup(
+    name = "hbbin_module",
+    srcs = [
+        # Active components with BUILD.bazel files
+        "//chipcode/j6b_sdk/hbbin/boot:boot_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr:ddr_libs",
+    ],
+)

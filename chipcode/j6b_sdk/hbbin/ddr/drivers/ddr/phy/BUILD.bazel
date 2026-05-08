@@ -1,0 +1,33 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "phy",
+    srcs = [
+        "snps_ddrp_phy_all.c",
+    ],
+    hdrs = glob(["api/**/*.h", "api/**/*.hpp", "api/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "api",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/include:ddr_driver_headers",
+        "//chipcode/j6b_sdk/hbbin/ddr/include:ddr_common_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "phy_headers",
+    actual = ":phy",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "phy_libs",
+    srcs = [
+        ":phy",
+    ],
+    visibility = ["//visibility:public"],
+)

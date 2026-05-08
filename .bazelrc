@@ -1,5 +1,6 @@
 # Redirect all Bazel convenience symlinks into a single build folder
 common --symlink_prefix=build_bazel/
+common --lockfile_mode=off
 
 # Fail verbosely by default
 build --verbose_failures

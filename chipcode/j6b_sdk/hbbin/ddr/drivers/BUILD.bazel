@@ -1,0 +1,45 @@
+"""
+chipcode/j6b_sdk/hbbin/ddr/drivers — DDR driver components.
+
+Build all DDR drivers:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/ddr/drivers:drivers_libs
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "drivers_libs",
+    srcs = [
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr:ddr_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/ctl:ctl_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy:phy_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/api/diags:diags_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/api/ioretention:ioretention_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/api/phyinit:phyinit_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/api/quickboot:quickboot_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/common/diags:diags_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2306/lpddr5/diags:diags_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2306/lpddr5/ioretention:ioretention_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2306/lpddr5/phyinit:phyinit_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2306/lpddr5/phyinit/6400/dual:dual_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2306/lpddr5/phyinit/6400/single:single_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2306/lpddr5/quickboot:quickboot_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2311/lpddr5/diags:diags_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2311/lpddr5/ioretention:ioretention_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2311/lpddr5/phyinit:phyinit_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2311/lpddr5/phyinit/6400/dual:dual_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2311/lpddr5/phyinit/6400/single:single_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2311/lpddr5/quickboot:quickboot_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2409/lpddr5/diags:diags_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2409/lpddr5/ioretention:ioretention_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2409/lpddr5/phyinit:phyinit_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2409/lpddr5/phyinit/6400/dual:dual_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2409/lpddr5/phyinit/6400/single:single_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/phy/config/2409/lpddr5/quickboot:quickboot_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/sys:sys_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/interface:interface_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/interface/serial:serial_libs",
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/interface/timer:timer_libs",
+    ],
+    visibility = ["//visibility:public"],
+)

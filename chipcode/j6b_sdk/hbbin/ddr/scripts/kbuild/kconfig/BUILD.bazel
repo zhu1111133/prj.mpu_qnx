@@ -1,0 +1,107 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+# Use the pre-generated "_shipped" files from the kbuild source tree.
+# These are committed alongside zconf.y/zconf.l/zconf.gperf and are the
+# standard Linux kbuild fallback when flex/bison/gperf are unavailable.
+genrule(
+    name = "gen_zconf_tab_c",
+    srcs = ["zconf.tab.c_shipped"],
+    outs = ["zconf.tab.c"],
+    cmd = "cp $< $@",
+)
+
+genrule(
+    name = "gen_lex_zconf_c",
+    srcs = ["lex.zconf.c_shipped"],
+    outs = ["lex.zconf.c"],
+    cmd = "cp $< $@",
+)
+
+genrule(
+    name = "gen_zconf_hash_c",
+    srcs = ["zconf.hash.c_shipped"],
+    outs = ["zconf.hash.c"],
+    cmd = "cp $< $@",
+)
+
+genrule(
+    name = "gen_lkc_defs_h",
+    srcs = ["lkc_proto.h"],
+    outs = ["lkc_defs.h"],
+    cmd = "sed 's/P(\\([^,]*\\),.*/##define \\1 (*\\1_p)/' $< > $@".replace("##", "#"),
+)
+
+# zconf.tab.c #includes ALL of the following as textual includes:
+#   zconf.hash.c, lex.zconf.c, util.c, confdata.c, expr.c, symbol.c, menu.c
+# None of these are standalone TUs — use textual_hdrs so Bazel stages them
+# without compiling them separately.
+cc_library(
+    name = "zconf_textual_includes",
+    copts = [
+        "-I$(GENDIR)/chipcode/j6b_sdk/hbbin/ddr/scripts/kbuild/kconfig",
+        "-Ichipcode/j6b_sdk/hbbin/ddr/scripts/kbuild/kconfig",
+    ],
+    textual_hdrs = [
+        ":gen_lex_zconf_c",
+        ":gen_zconf_hash_c",
+        ":gen_lkc_defs_h",
+        "confdata.c",
+        "expr.c",
+        "menu.c",
+        "symbol.c",
+        "util.c",
+    ],
+)
+
+# The conf binary runs on the host (exec platform), not the target.
+# Only conf.c and zconf.tab.c are real translation units.
+cc_binary(
+    name = "conf",
+    srcs = [
+        "conf.c",
+        ":gen_zconf_tab_c",
+    ] + glob(["*.h"]),
+    copts = [
+        # Generated files (zconf.tab.c, lkc_defs.h) live here:
+        "-I$(GENDIR)/chipcode/j6b_sdk/hbbin/ddr/scripts/kbuild/kconfig",
+        # Source headers (lkc.h, lkc_proto.h, etc.) live here:
+        "-Ichipcode/j6b_sdk/hbbin/ddr/scripts/kbuild/kconfig",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":zconf_textual_includes"],
+)
+
+cc_library(
+    name = "kconfig",
+    hdrs = glob(
+        [
+            "**/*.h",
+            "**/*.hpp",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    copts = [
+        "-I$(GENDIR)/chipcode/j6b_sdk/hbbin/ddr/scripts/kbuild/kconfig",
+        "-Ichipcode/j6b_sdk/hbbin/ddr/scripts/kbuild/kconfig",
+    ],
+    includes = [
+        ".",
+    ],
+    textual_hdrs = [":gen_lkc_defs_h"],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "kconfig_headers",
+    actual = ":kconfig",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "kconfig_libs",
+    srcs = [
+        ":kconfig",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,46 @@
+load("//chipcode/j6b_sdk/hbbin/ddr:ddr_cc_rules.bzl", "ddr_cc_library")
+
+ddr_cc_library(
+    name = "ctl",
+    srcs = glob(
+        ["*.c"],
+        allow_empty = True,
+    ),
+    hdrs = glob(
+        [
+            "**/*.h",
+            "**/*.hpp",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    includes = [
+        ".",
+    ],
+    textual_hdrs = glob(
+        [
+            "**/*.c",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+    deps = [
+        "//chipcode/j6b_sdk/hbbin/ddr/drivers/ddr/include:ddr_driver_headers",
+        "//chipcode/j6b_sdk/hbbin/ddr/include:ddr_common_headers",
+    ],
+)
+
+alias(
+    name = "ctl_headers",
+    actual = ":ctl",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "ctl_libs",
+    srcs = [
+        ":ctl",
+    ],
+    visibility = ["//visibility:public"],
+)
