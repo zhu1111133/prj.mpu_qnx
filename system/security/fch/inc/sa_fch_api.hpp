@@ -65,100 +65,48 @@
 /** KDF diversifier byte for RSKEY: RSKEY = SHA-256(SSK || UID || NONCE || SA_FCH_KDF_DIV_RSKEY) */
 #define SA_FCH_KDF_DIV_RSKEY        0x02U
 
-/** Sentinel value indicating an invalid or unset HSM key serial handle */
-#define SA_FCH_HSM_INVALID_KEY_ID   (-1L)
-
-/* -------------------------------------------------------------------------
- * Error code infrastructure
- *
- * 16-bit status word layout  (embedded in the lower half of int32_t):
- *
- *   Nibble:  [3]  [2]  [1][0]
- *            0x3   1    C  EE
- *                  |    |   |
- *      fixed prefix    |   └── error id  (bits  7:0)
- *               fixed  └────── error class (bits 11:8)
- *
- *   Middle nibble (class field) meaning:
- *     0x0  Success
- *     0x1  HSM status codes
- *     0x3  Security status codes
- *
- *   Positive value → success  (SA_FCH_MAKE_SUCCESS)
- *   Negative value → error    (SA_FCH_MAKE_ERROR)
- * ------------------------------------------------------------------------- */
-
-/** Base prefix for all SA_FCH status values */
-static constexpr int32_t SA_FCH_BASE = 0x3100;
-
-/**
- * Build a negative (error) SA_FCH status code.
- * Value = -(SA_FCH_BASE | ((cls) << 8) | (id))
- */
-#define SA_FCH_MAKE_ERROR(cls, id) \
-    (-(static_cast<int32_t>(static_cast<uint32_t>(SA_FCH_BASE)     \
-                            | (static_cast<uint32_t>(cls) << 8U)   \
-                            | static_cast<uint32_t>(id))))
-
-/**
- * Build a non-negative (success) SA_FCH status code.
- * Value = SA_FCH_BASE | (id)
- */
-#define SA_FCH_MAKE_SUCCESS(id) \
-    (static_cast<int32_t>(static_cast<uint32_t>(SA_FCH_BASE) \
-                          | static_cast<uint32_t>(id)))
-
-/** Error class encoded in bits [11:8] of the SA_FCH status word */
-enum SA_FCH_ERR_CLASS : uint8_t
-{
-    SA_FCH_CLASS_SUCCESS  = 0x0U,  /**< Success codes (SA_FCH_MAKE_SUCCESS) */
-    SA_FCH_CLASS_HSM      = 0x1U,  /**< HSM status codes                   */
-    SA_FCH_CLASS_SECURITY = 0x3U,  /**< Security status codes              */
-};
-
 /* -------------------------------------------------------------------------
  * Return codes
+ *
+ * Zero means success; any non-zero value is an error.
  * ------------------------------------------------------------------------- */
 
+namespace {
+
+/** Sentinel value indicating an invalid or unset HSM key serial handle */
+constexpr long SA_FCH_HSM_INVALID_KEY_ID = -1L;
+
 /** Operation completed successfully */
-static constexpr int32_t SA_FCH_SUCCESS =
-    SA_FCH_MAKE_SUCCESS(0x00U);                                      /* 0x3100 */
+constexpr int32_t SA_FCH_SUCCESS               =  0;
 
 /** Invalid parameter (NULL pointer or out-of-range argument) */
-static constexpr int32_t SA_FCH_ERR_INVALID_PARAM =
-    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x01U);                 /* -0x3401 */
+constexpr int32_t SA_FCH_ERR_INVALID_PARAM     = -1;
 
 /** Hardware TRNG call failed */
-static constexpr int32_t SA_FCH_ERR_TRNG_FAILED =
-    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x02U);                 /* -0x3402 */
+constexpr int32_t SA_FCH_ERR_TRNG_FAILED       = -2;
 
 /** HSM key generation, import, or export failed */
-static constexpr int32_t SA_FCH_ERR_HSM_FAILED =
-    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_HSM,      0x01U);                 /* -0x3201 */
+constexpr int32_t SA_FCH_ERR_HSM_FAILED        = -3;
 
 /** Certificate parse or verification failed */
-static constexpr int32_t SA_FCH_ERR_CERT_INVALID =
-    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x03U);                 /* -0x3403 */
+constexpr int32_t SA_FCH_ERR_CERT_INVALID      = -4;
 
 /** Per-frame GMAC authentication tag mismatch */
-static constexpr int32_t SA_FCH_ERR_FRAME_AUTH_FAILED =
-    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x04U);                 /* -0x3404 */
+constexpr int32_t SA_FCH_ERR_FRAME_AUTH_FAILED = -5;
 
 /** Sensor ECDH public key signature verification failed */
-static constexpr int32_t SA_FCH_ERR_ECDH_VERIFY_FAILED =
-    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x05U);                 /* -0x3405 */
+constexpr int32_t SA_FCH_ERR_ECDH_VERIFY_FAILED = -6;
 
 /** ECDH shared secret (SSK) computation failed */
-static constexpr int32_t SA_FCH_ERR_SSK_COMPUTE_FAILED =
-    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x06U);                 /* -0x3406 */
+constexpr int32_t SA_FCH_ERR_SSK_COMPUTE_FAILED = -7;
 
 /** Keyimage fetch failed (OmniVision CA cert unavailable) */
-static constexpr int32_t SA_FCH_ERR_KEYIMAGE_FAILED =
-    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x07U);                 /* -0x3407 */
+constexpr int32_t SA_FCH_ERR_KEYIMAGE_FAILED   = -8;
 
 /** SSK key rotation is required (FN >= ssk_fc_limit) */
-static constexpr int32_t SA_FCH_ERR_SSK_ROTATION_NEEDED =
-    SA_FCH_MAKE_ERROR(SA_FCH_CLASS_SECURITY, 0x08U);                 /* -0x3408 */
+constexpr int32_t SA_FCH_ERR_SSK_ROTATION_NEEDED = -9;
+
+} // namespace
 
 #ifdef __cplusplus
 extern "C" {
