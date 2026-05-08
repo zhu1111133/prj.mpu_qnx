@@ -74,9 +74,8 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
       std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
       const diagapp::IpcResult result = diagapp::ipc_request_response(request_msg, response_msg);
 
-      if (result == diagapp::IpcResult::Ok &&
-          response_msg.size() > 3U &&
-          response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
+        if (result == diagapp::IpcResult::Ok &&
+           response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
       {
          m_OEMSeed = {response_msg[2], response_msg[3]};
          const ara::core::Span<std::uint8_t> getSeed_output(m_OEMSeed.data(), m_OEMSeed.size());
@@ -95,7 +94,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    {
       m_getSeedCalled = 0U;
       return MakeDiagErrorFuture<ara::core::Span<std::uint8_t>>(
-         ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+         ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure);
    }
 }
 
@@ -139,7 +138,6 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
       const diagapp::IpcResult result = diagapp::ipc_request_response(request_msg, response_msg);
 
       if (result == diagapp::IpcResult::Ok &&
-          response_msg.size() > 1U &&
           response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS &&
           response_msg[ARRAY_INDEX_1] == subfunc_to_request)
       {
@@ -157,7 +155,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    {
       m_getSeedCalled = 0U;
       return MakeDiagErrorFuture<KeyCompareResultType>(
-          ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+          ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure);
    }
 }
 
