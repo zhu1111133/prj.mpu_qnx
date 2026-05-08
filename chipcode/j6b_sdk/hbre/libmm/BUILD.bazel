@@ -1,0 +1,108 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "multimedia",
+    srcs = [
+        "src/media_codec/component/media_codec_video.c",
+    ] + glob(["firmware/**/*.h", "lib/**/*.h", "src/**/*.h"], allow_empty = True),
+    hdrs = glob(["inc/**/*.h", "inc/**/*.hpp", "inc/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "inc",
+        "lib",
+        "lib/ffmpeg_audio/include",
+        "lib/yuv2yuv/include",
+        "src",
+        "src/aarch64",
+        "src/aarch64/so.le",
+        "src/jdi",
+        "src/jdi/linux",
+        "src/jdi/linux/include",
+        "src/jdi/qnx",
+        "src/jpuapi",
+        "src/jpuapi/codaj12",
+        "src/media_codec",
+        "src/media_codec/component",
+        "src/media_codec/component/audio_component_decoder",
+        "src/media_codec/component/audio_component_encoder",
+        "src/media_codec/component/jpeg_component_decoder",
+        "src/media_codec/component/jpeg_component_encoder",
+        "src/media_codec/component/video_component_decoder",
+        "src/media_codec/component/video_component_encoder",
+        "src/media_muxer",
+        "src/media_recorder",
+        "src/utils",
+        "src/utils/comparator",
+        "src/utils/misc",
+        "src/vdi",
+        "src/vdi/linux",
+        "src/vdi/linux/include",
+        "src/vdi/qnx",
+        "src/vpuapi",
+        "src/vpuapi/wave4",
+        "src/vpuapi/wave4/common",
+        "src/vpuapi/wave4/wave",
+        "src/vpuapi/wave5",
+        "src/vpuapi/wave5/wave",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "CONFIG_PREEMPT_RT",
+        "ENABLE_AUDIO",
+        "ENABLE_JPEG",
+        "ENABLE_MUXER",
+        "ENABLE_RECODER",
+        "ENABLE_SYSTEM_LOG",
+        "J6",
+        "USER_API_VERSION_MAJOR=1",
+        "USER_API_VERSION_MINOR=2",
+        "USER_API_VERSION_PATCH=3",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Ichipcode/j6b_sdk/prebuilt/usr/include",
+        "-Ichipcode/j6b_sdk/prebuilt/usr/include/ffmpeg",
+        "-Ichipcode/j6b_sdk/hbre/camsys/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libcam/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvio/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/utils",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/vin",
+        "-Ichipcode/j6b_sdk/hbre/libhbmem/inc",
+        "-Wall",
+        "-Wno-deprecated-declarations",
+        "-Wno-format",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hbre/camsys:camsys_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/prebuilt:prebuilt_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "multimedia_headers",
+    actual = ":multimedia",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libmm_headers",
+    actual = ":multimedia",
+    visibility = ["//visibility:public"],
+)
+
+load("@rules_cc//cc:defs.bzl", "cc_import")
+
+cc_import(
+    name = "ffmedia",
+    shared_library = "lib/aarch64/so.le/libffmedia.so",
+    static_library = "lib/aarch64/so.le/libffmediaS.a",
+    visibility = ["//visibility:public"],
+)
