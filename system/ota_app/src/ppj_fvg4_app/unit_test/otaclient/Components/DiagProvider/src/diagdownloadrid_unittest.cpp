@@ -257,6 +257,8 @@ TEST_F(DiagDownloadRidTest, Start_RoutineControlPolicyRejectedWhenPayloadTooLarg
 TEST_F(DiagDownloadRidTest, Start_RidDD03_RejectsWhenAwaitingNotifyResult) {
     m_paraRef->dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kFinalSucceed);
     OtaPersistence::setNeedNotifyResultFlag(m_paraRef->persistence, true);
+    // Keep one campaign marker active so DD03 must be rejected instead of stale-notify relaxation.
+    OtaPersistence::setDoingCampaignFlag(m_paraRef->persistence, true);
 
     const std::vector<uint8_t> payload = {0x01u, 0x00u};
     ara::core::Span<const uint8_t> span(payload.data(), payload.size());
