@@ -138,4 +138,4 @@ test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/key_store_sample/a
 test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/libhb_crypto_sample/aarch64/le/libhb_crypto_sample
 test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/openssl_provider_sample/aarch64/le/openssl_provider_sample
 test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/aarch64/le/timesync_sample
-tools/viotool/tuning_tool/aarch64/le/tuning_bin
+tools/viotool/tuning_tool/aarch64/le/tuning_bin!install/BUILD.bazel
