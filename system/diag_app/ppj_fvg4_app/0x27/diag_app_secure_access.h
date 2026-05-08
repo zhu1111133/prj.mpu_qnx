@@ -14,9 +14,9 @@ class SecurityAccessAppl
    : public ara::diag::SecurityAccess
 {
 public:
-   explicit SecurityAccessAppl( const ara::core::String& context );
+   explicit SecurityAccessAppl( ara::core::String context );
 
-   ~SecurityAccessAppl() override;
+   ~SecurityAccessAppl() noexcept override;
 
    ara::core::Future<ara::core::Span<std::uint8_t>> GetSeed(
        ara::core::Span<const std::uint8_t> security_access_data_record,
