@@ -190,7 +190,7 @@ stages:
               echo "##vso[task.setvariable variable=CONAN1_PKG_REF;isOutput=true]${PKG_REF}"
 
               # Upload immediately while build artifacts are available
-              if [ "${{ parameters.UPLOAD_TO_ARTIFACTORY }}" = "true" ]; then
+              if [ "${{ parameters.UPLOAD_TO_ARTIFACTORY }}" = "true" ] || [ "${{ parameters.UPLOAD_TO_ARTIFACTORY }}" = "True" ]; then
                 echo "Uploading to Artifactory..."
                 conan remote add $(remote_name) $(artifactory_conan_url) --force
                 conan user -r $(remote_name) \
@@ -311,7 +311,7 @@ stages:
               echo "##vso[task.setvariable variable=CONAN2_PKG_REF;isOutput=true]${PKG_REF}"
 
               # Upload immediately while build artifacts are available
-              if [ "${{ parameters.UPLOAD_TO_ARTIFACTORY }}" = "true" ]; then
+              if [ "${{ parameters.UPLOAD_TO_ARTIFACTORY }}" = "true" ] || [ "${{ parameters.UPLOAD_TO_ARTIFACTORY }}" = "True" ]; then
                 echo "Uploading to Artifactory..."
                 conan remote add $(remote_name) $(artifactory_conan_url) --force
                 conan remote login $(remote_name) $(technical-user-name-artifactory-02) \
