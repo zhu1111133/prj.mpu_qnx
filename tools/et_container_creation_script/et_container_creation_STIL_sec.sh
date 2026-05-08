@@ -139,6 +139,7 @@ extract_img_packages() {
         elif [[ "$input_file" == *.zip ]]; then
             echo "Extracting zip: $input_file"
             unzip "$input_file" -d "$base_tmp_path/"
+
         else
             echo "Error: Unsupported file type for: $input_file (expected .tar.gz or .zip)"
             exit 1
@@ -151,6 +152,22 @@ extract_img_packages() {
             echo "Found img_packages.tar.gz in $input_file, extracting..."
             tar -xzf "${img_packages_dir}" -C "$base_tmp_path/"
             echo "Extracted to: $base_tmp_path/"
+        fi
+
+        # If extraction produced a STIL_IMG.zip, extract it and copy asw.img to img_packages
+        local stil_img_zip
+        stil_img_zip="$(find "$base_tmp_path/" -name STIL_IMG.zip | head -1)"
+        if [ -f "$stil_img_zip" ]; then
+            echo "Found STIL_IMG.zip, extracting..."
+            unzip -o "$stil_img_zip" -d "$base_tmp_path/"
+            echo "Extracted STIL_IMG.zip to: $base_tmp_path/"
+            if [ -f "$base_tmp_path/STIL_IMG/asw.img" ]; then
+                echo "Copying STIL_IMG/asw.img to $tmp_path/"
+                cp "$base_tmp_path/STIL_IMG/asw.img" "$tmp_path/"
+                echo "Copied asw.img to: $tmp_path/"
+            else
+                echo "Warning: STIL_IMG/asw.img not found after extracting STIL_IMG.zip"
+            fi
         fi
     fi
 }
@@ -268,6 +285,7 @@ mv "${TMP_STIL_PATH}/vbmeta.img"     "${TMP_STIL_PATH}/vbmeta_B.img"
 mv "${TMP_STIL_PATH}/boot.img"       "${TMP_STIL_PATH}/boot_B.img"
 mv "${TMP_STIL_PATH}/system.img"     "${TMP_STIL_PATH}/system_B.img"
 mv "${TMP_STIL_PATH}/basesystem.img" "${TMP_STIL_PATH}/basesystem_B.img"
+mv "${TMP_STIL_PATH}/asw.img" "${TMP_STIL_PATH}/asw_B.img"
 BANK_B_MCU_FLASH_TYPE="${BANK_B_MCU_FLASH_TYPE%.img}_B.img"
 echo "STIL image files renamed successfully"
 
@@ -343,6 +361,7 @@ dd if="${TMP_ET_PATH}/basesystem.img" of="${FLASHED_OUT_IMG_PATH}/emmc_flash.dat
 dd if="${TMP_STIL_PATH}/basesystem_B.img" of="${FLASHED_OUT_IMG_PATH}/emmc_flash.dataio" bs=512 seek=1606656 conv=notrunc
 
 dd if="${TMP_ET_PATH}/asw.img" of="${FLASHED_OUT_IMG_PATH}/emmc_flash.dataio" bs=512 seek=1647616 conv=notrunc
+dd if="${TMP_STIL_PATH}/asw_B.img" of="${FLASHED_OUT_IMG_PATH}/emmc_flash.dataio" bs=512 seek=4793344 conv=notrunc
 
 dd if="${TMP_ET_PATH}/bsw.img" of="${FLASHED_OUT_IMG_PATH}/emmc_flash.dataio" bs=512 seek=7939072 conv=notrunc
 
@@ -536,6 +555,7 @@ generate_emmc_xml() {
     local md5_system_a md5_system_b
     local md5_basesystem_a md5_basesystem_b
     local md5_asw_a
+    local md5_asw_b
     local md5_bsw_a
     local md5_calib
     local md5_dataset
@@ -558,6 +578,7 @@ generate_emmc_xml() {
     md5_basesystem_a=$(md5sum "${et_path}/basesystem.img" 2>/dev/null | awk '{print $1}')
     md5_basesystem_b=$(md5sum "${stil_path}/basesystem_B.img" 2>/dev/null | awk '{print $1}')
     md5_asw_a=$(md5sum "${et_path}/asw.img" 2>/dev/null | awk '{print $1}')
+    md5_asw_b=$(md5sum "${stil_path}/asw_B.img" 2>/dev/null | awk '{print $1}')
     md5_bsw_a=$(md5sum "${et_path}/bsw.img" 2>/dev/null | awk '{print $1}')
     md5_calib=$(md5sum "${et_path}/${BANK_CALIB}" 2>/dev/null | awk '{print $1}')
     md5_dataset=$(md5sum "${et_path}/dataset.img" 2>/dev/null | awk '{print $1}')
@@ -712,6 +733,14 @@ generate_emmc_xml() {
         <Device>eMMC</Device>
       </SESSION>
 
+      <SESSION name="asw_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>asw_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00492400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00792400</TARGET-END-ADR>
+        <MD5SUM>${md5_asw_b}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
       <SESSION name="bsw_image_a" isCertificate="False">
         <BUILD-ARTEFACT>bsw.img</BUILD-ARTEFACT>
         <TARGET-START-ADR>0x00792400</TARGET-START-ADR>
@@ -813,6 +842,7 @@ cp "${TMP_STIL_PATH}/vbmeta_B.img"          "${TMP_CONTAINER_TEST}/" 2>/dev/null
 cp "${TMP_STIL_PATH}/boot_B.img"            "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 cp "${TMP_STIL_PATH}/system_B.img"          "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 cp "${TMP_STIL_PATH}/basesystem_B.img"      "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/asw_B.img"           "${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 echo "Image files copied to: ${TMP_CONTAINER_TEST}"
 
 # Run flash container verification and store output in log files
