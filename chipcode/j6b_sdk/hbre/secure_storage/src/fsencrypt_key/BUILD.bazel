@@ -1,0 +1,46 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "fsencrypt_key",
+    srcs = [
+        "fsencrypt_key.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/fsencrypt_key",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/fsencrypt_key/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/fsencrypt_key/aarch64/le",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lsocket",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "fsencrypt_key_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+    ],
+    visibility = ["//visibility:public"],
+)

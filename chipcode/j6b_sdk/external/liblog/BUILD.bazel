@@ -16,7 +16,14 @@ cc_library(
         "NDEBUG",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-iquote",
+        "chipcode/j6b_sdk/external/liblog",
+        "-iquote",
+        "chipcode/j6b_sdk/external/liblog/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/external/liblog/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/external/liblog/include",
         "-O2",
         "-Wall",
         "-Wno-format",
@@ -28,8 +35,14 @@ cc_library(
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "liblog_headers",
-    actual = ":log",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+    ],
     visibility = ["//visibility:public"],
 )

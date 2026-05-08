@@ -14,11 +14,18 @@ cc_library(
         "EXT_LF64SRC",
         "__EXT_LF64SRC",
     ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external/cjson",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "cjson_headers",
-    actual = ":cjson",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
     visibility = ["//visibility:public"],
 )

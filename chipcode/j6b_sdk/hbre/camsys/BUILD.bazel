@@ -1,0 +1,11 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "camsys_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["libcam/**", "libvio/**", "libvpf/**", "libvpfhl/**", "txser-adapter/**"], allow_empty = True),
+    includes = [
+        "include",
+        ".",
+    ],
+    visibility = ["//visibility:public"],
+)

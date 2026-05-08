@@ -1,0 +1,70 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "ipcfhal",
+    srcs = [
+        "src/hb_ipcf_hal.cpp",
+    ] + glob(["src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "IPC_QNX",
+        "USER_API_VERSION_MAJOR=1",
+        "USER_API_VERSION_MINOR=1",
+        "USER_API_VERSION_PATCH=0",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/libipcfhal",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/libipcfhal/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/libipcfhal/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/libipcfhal/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/libipcfhal/src",
+        "-Wall",
+        "-Wno-deprecated-declarations",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/prebuilt:prebuilt_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "ipcfhal_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libipcfhal_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
