@@ -25,6 +25,8 @@ cc_library(
     textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
+        "aarch64",
+        "aarch64/so.le",
         "inc",
         "src",
         "src/mem_allocator",
@@ -34,18 +36,29 @@ cc_library(
         "src/utils",
     ],
     defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
         "ENABLE_QNX_SMMU",
         "QNX710",
+        "USER_API_VERSION_MAJOR=0",
+        "USER_API_VERSION_MINOR=2",
+        "USER_API_VERSION_PATCH=0",
     ],
     copts = [
         "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/install/usr/include",
         "-O2",
         "-Wall",
-        "-g",
     ],
     implementation_deps = [
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
     ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "hbmem_headers",
+    actual = ":hbmem",
     visibility = ["//visibility:public"],
 )
 

@@ -1,0 +1,59 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "vpfhl",
+    srcs = [
+        "src/vpfhl/gdc/gdc_ex.c",
+    ] + glob(["src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src/vpfhl",
+        "src/vpfhl/gdc",
+        "src/vpfhl/pym",
+        "src/vpfhl/sth",
+        "src/vpfhl/utils",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Ichipcode/j6b_sdk/hbre/libhbmem/inc",
+        "-Ichipcode/j6b_sdk/hbre/camsys/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/gdc",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/pym",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/sth",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/utils",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/vin",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:libvpf_headers",
+        "//chipcode/j6b_sdk/hbre/camsys:camsys_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "vpfhl_headers",
+    actual = ":vpfhl",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libvpfhl_headers",
+    actual = ":vpfhl",
+    visibility = ["//visibility:public"],
+)

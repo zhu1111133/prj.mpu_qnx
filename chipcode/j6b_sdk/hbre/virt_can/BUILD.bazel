@@ -1,0 +1,47 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "virt_can",
+    srcs = [
+        "src/basic_comp/channel_impl/channel_ctor.cpp",
+        "src/basic_comp/channel_impl/ipcf_dev.cpp",
+    ] + glob(["can_config/**/*.h", "src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "include/canhal",
+        "qnx",
+        "qnx/aarch64",
+        "qnx/aarch64/so.le",
+        "src",
+        "src/basic_comp",
+        "src/basic_comp/channel_impl",
+        "src/basic_comp/protocol_impl",
+        "src/utils",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "J6E",
+        "NDEBUG",
+        "USER_API_VERSION_MAJOR=1",
+        "USER_API_VERSION_MINOR=0",
+        "USER_API_VERSION_PATCH=0",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Wall",
+        "-Wno-deprecated-declarations",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "virt_can_headers",
+    actual = ":virt_can",
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,56 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "armce",
+    srcs = glob(["src/*.c", "src/**/*.h"], exclude = ["src/asm.S", "src/aes_modes_armv8a_ce_a64.S", "src/sha256_armv8a_ce_a64.S", "src/arm64_bti.S"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+        "USER_API_VERSION_MAJOR=0",
+        "USER_API_VERSION_MINOR=1",
+        "USER_API_VERSION_PATCH=0",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Wa,--defsym,BUILDENV_qss=1",
+        "-Wa,--defsym,VARIANT_le=1",
+        "-Wa,--defsym,VARIANT_so=1",
+        "-Wa,-I.",
+        "-Wa,-I/home/qbb1cob/.conan2/p/qnx_b3f21a67855a22/p/qos802/target/qnx/usr/include",
+        "-Wa,-I/home/qbb1cob/mnt/ws/chipcode/j6b_sdk/hbre/libarmce",
+        "-Wa,-I/home/qbb1cob/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/../../install/usr/include",
+        "-Wa,-I/home/qbb1cob/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/aarch64",
+        "-Wa,-I/home/qbb1cob/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/aarch64/so.le",
+        "-Wa,-I/home/qbb1cob/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/include",
+        "-Wa,-I/home/qbb1cob/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/include/",
+        "-Wa,-I/home/qbb1cob/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/src",
+        "-Wa,-I/home/qbb1cob/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/src/",
+        "-Wall",
+        "-Wno-address",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "armce_headers",
+    actual = ":armce",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libarmce_headers",
+    actual = ":armce",
+    visibility = ["//visibility:public"],
+)

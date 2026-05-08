@@ -78,6 +78,9 @@ cc_library(
     ],
     implementation_deps = [
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libcam:libcam_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libvio:libvio_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:libvpf_headers",
         "//chipcode/j6b_sdk/hbre/camsys:camsys_headers",
         "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
         "//chipcode/j6b_sdk/install:install_headers",
@@ -95,14 +98,5 @@ alias(
 alias(
     name = "libmm_headers",
     actual = ":multimedia",
-    visibility = ["//visibility:public"],
-)
-
-load("@rules_cc//cc:defs.bzl", "cc_import")
-
-cc_import(
-    name = "ffmedia",
-    shared_library = "lib/aarch64/so.le/libffmedia.so",
-    static_library = "lib/aarch64/so.le/libffmediaS.a",
     visibility = ["//visibility:public"],
 )
