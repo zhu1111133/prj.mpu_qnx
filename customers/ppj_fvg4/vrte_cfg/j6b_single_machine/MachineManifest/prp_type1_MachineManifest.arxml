@@ -103,6 +103,14 @@
                                       <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Startup</SD>
                                       <SD GID="StateManagementRequestRule_nextState">S_Restart</SD>
                                     </SDG>
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_2</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">1002</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Startup</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_ShutdownVrte</SD>
+                                    </SDG>
                                     <SDG GID="errorHandler">
                                       <SDG-CAPTION>
                                         <SHORT-NAME>errorHandler0</SHORT-NAME>
@@ -143,6 +151,11 @@
                                     <SDG GID="state">
                                       <SDG-CAPTION>
                                         <SHORT-NAME>S_Verify</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_ShutdownVrte</SHORT-NAME>
                                       </SDG-CAPTION>
                                     </SDG>
                                   </SDG>
@@ -511,6 +524,48 @@
                                   <SDG-CAPTION>
                                     <SHORT-NAME>ActionItemList_6</SHORT-NAME>
                                   </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_ShutdownVrte</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/stop</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent2/stop</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_3</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_4</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SLEEP/5</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_5</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/ShutdownVrte</SD>
+                                  </SDG>                          
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_7</SHORT-NAME>
+                                  </SDG-CAPTION>
                                   <SD GID="affectedState">Agent1/S_Off</SD>
                                   <SDG GID="actionItem">
                                     <SDG-CAPTION>
@@ -521,7 +576,7 @@
                                 </SDG>
                                 <SDG GID="ActionItemList">
                                   <SDG-CAPTION>
-                                    <SHORT-NAME>ActionItemList_7</SHORT-NAME>
+                                    <SHORT-NAME>ActionItemList_8</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="affectedState">Agent1/S_On</SD>
                                   <SDG GID="actionItem">
@@ -533,7 +588,7 @@
                                 </SDG>
                                 <SDG GID="ActionItemList">
                                   <SDG-CAPTION>
-                                    <SHORT-NAME>ActionItemList_8</SHORT-NAME>
+                                    <SHORT-NAME>ActionItemList_9</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="affectedState">Agent1/S_Verify</SD>
                                   <SDG GID="actionItem">
@@ -545,7 +600,7 @@
                                 </SDG>
                                 <SDG GID="ActionItemList">
                                   <SDG-CAPTION>
-                                    <SHORT-NAME>ActionItemList_9</SHORT-NAME>
+                                    <SHORT-NAME>ActionItemList_10</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="affectedState">Agent2/S_Off</SD>
                                   <SDG GID="actionItem">
@@ -557,7 +612,7 @@
                                 </SDG>
                                 <SDG GID="ActionItemList">
                                   <SDG-CAPTION>
-                                    <SHORT-NAME>ActionItemList_10</SHORT-NAME>
+                                    <SHORT-NAME>ActionItemList_11</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="affectedState">Agent2/S_On</SD>
                                   <SDG GID="actionItem">
@@ -569,7 +624,7 @@
                                 </SDG>                                
                                 <SDG GID="ActionItemList">
                                   <SDG-CAPTION>
-                                    <SHORT-NAME>ActionItemList_11</SHORT-NAME>
+                                    <SHORT-NAME>ActionItemList_12</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="affectedState">Agent2/S_Ota</SD>
                                   <SDG GID="actionItem">
@@ -581,7 +636,7 @@
                                 </SDG>
                                 <SDG GID="ActionItemList">
                                   <SDG-CAPTION>
-                                    <SHORT-NAME>ActionItemList_12</SHORT-NAME>
+                                    <SHORT-NAME>ActionItemList_13</SHORT-NAME>
                                   </SDG-CAPTION>
                                   <SD GID="affectedState">Agent2/S_Verify</SD>
                                   <SDG GID="actionItem">
