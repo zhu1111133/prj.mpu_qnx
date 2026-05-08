@@ -27,7 +27,14 @@ set(QNX_INSTALL_PATH "$ENV{HR_TOP_DIR}/install/etc")
 add_custom_target(
     copy_firewall_conf ALL
     COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_SOURCE_FILE} ${QNX_INSTALL_PATH}/pf_bosch.conf
-    COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_PLANT_SOURCE_FILE} ${QNX_INSTALL_PATH}/pf_plant.conf
     COMMENT "Copying pf_bosch.conf to ${QNX_INSTALL_PATH}/pf_bosch.conf"
-    COMMENT "Copying pf_plant.conf to ${QNX_INSTALL_PATH}/pf_plant.conf"
 )
+
+# Only add the plant firewall copy if the variable is set
+if(DEFINED FIREWALL_PLANT_SOURCE_FILE)
+    add_custom_command(
+        TARGET copy_firewall_conf POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_PLANT_SOURCE_FILE} ${QNX_INSTALL_PATH}/pf_plant.conf
+        COMMENT "Copying pf_plant.conf to ${QNX_INSTALL_PATH}/pf_plant.conf"
+    )
+endif()
