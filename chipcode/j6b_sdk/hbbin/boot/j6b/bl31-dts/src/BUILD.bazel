@@ -1,14 +1,19 @@
-load("@rules_cc//cc:defs.bzl", "cc_library")
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
 
 cc_library(
     name = "src",
-    srcs = glob(["*.c"], allow_empty = True),
-    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
-    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
-    includes = [
-        ".",
-        "include",
-    ],
+    srcs = glob(
+        ["*.c"],
+        allow_empty = True,
+    ),
+    hdrs = glob(
+        [
+            "include/**/*.h",
+            "include/**/*.hpp",
+            "include/**/*.inl",
+        ],
+        allow_empty = True,
+    ),
     copts = [
         "-Wall",
         "-Wno-int-to-pointer-cast",
@@ -17,9 +22,20 @@ cc_library(
         "-g",
         # "-Wno-unused-variable",
     ],
+    includes = [
+        ".",
+        "include",
+    ],
     linkopts = [
         "-lfdt",
     ],
+    textual_hdrs = glob(
+        [
+            "**/*.c",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
     visibility = ["//visibility:public"],
 )
 
@@ -34,5 +50,33 @@ filegroup(
     srcs = [
         ":src",
     ],
+    visibility = ["//visibility:public"],
+)
+
+# ---------------------------------------------------------------------------
+# bl31_config_parse — host x86-64 tool that post-processes the BL31 DTB.
+#
+# Sources: all *.c in src/ plus src/common/fdt_wrappers.c.
+# When referenced in a genrule(tools = ...), Bazel automatically builds this
+# target for the exec (host) platform regardless of the outer --config.
+# ---------------------------------------------------------------------------
+cc_binary(
+    name = "bl31_config_parse",
+    srcs = glob([
+        "*.c",
+        "common/*.c",
+        "include/**/*.h",
+    ]),
+    copts = [
+        "-Wall",
+        "-g",
+        "-Wno-int-to-pointer-cast",
+        "-Wno-pointer-to-int-cast",
+        "-Wno-sizeof-pointer-memaccess",
+        "-Wno-maybe-uninitialized",
+        "-Wno-unused-variable",
+    ],
+    includes = ["include"],
+    linkopts = ["-lfdt"],
     visibility = ["//visibility:public"],
 )

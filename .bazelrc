@@ -19,6 +19,8 @@ build:qnx_aarch64 --action_env=QNX_HOST
 build:qnx_aarch64 --action_env=QNX_TARGET
 build:qnx_aarch64 --action_env=QNX_BASE
 build:qnx_aarch64 --action_env=MKFILES_ROOT
+# Used by bl31_config_parse to embed the chip name in the BL31 DTB version string.
+build:qnx_aarch64 --action_env=HR_TARGET_PROJECT
 
 # Debug: verbose subcommands + sandbox inspection
 common:debug --output_filter=ALL

@@ -1,8 +1,8 @@
 load("@rules_cc//cc:defs.bzl", "cc_binary")
-load("//tools/bazel:transitions.bzl", "linux_aarch64_binary")
+load("//tools/bazel:transitions.bzl", "exec_binary")
 
-# Private cc_binary — the transition rule below selects the linux_aarch64
-# toolchain for it, regardless of the outer --config.
+# Private cc_binary — exec_binary below forces it to build for the exec
+# (host) platform so the resulting binary can run on the developer's machine.
 cc_binary(
     name = "_fill_img_bin",
     srcs = [
@@ -14,9 +14,9 @@ cc_binary(
     visibility = ["//visibility:private"],
 )
 
-# Public target — always built for linux_aarch64.
+# Public target — always built for the exec (host) platform.
 # Depend on this label from other targets; do NOT depend on _fill_img_bin.
-linux_aarch64_binary(
+exec_binary(
     name = "pkgtool",
     binary = ":_fill_img_bin",
     visibility = ["//visibility:public"],

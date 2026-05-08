@@ -1,0 +1,28 @@
+"""
+chipcode/j6b_sdk/hbbin/static_indicator_benchmark
+
+Packs the pre-built benchmark binaries and shell scripts from src/ into a
+7z archive, mirroring the native build.sh behaviour.
+
+Native output:
+  out/debug-qnx-64/build/hbbin/static_indicator_benchmark/
+      static_indicator_benchmark_tool.7z
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "static_indicator_benchmark_tool",
+    srcs = glob(
+        ["src/**"],
+        allow_empty = False,
+    ),
+    outs = ["static_indicator_benchmark_tool.7z"],
+    cmd = """
+        set -e
+        WSROOT=$$PWD
+        SRC=$$WSROOT/chipcode/j6b_sdk/hbbin/static_indicator_benchmark/src
+        7z a "$@" "$$SRC"/* > /dev/null
+    """,
+    local = True,
+)

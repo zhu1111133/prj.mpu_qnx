@@ -7,13 +7,12 @@ Build all boot components:
 
 package(default_visibility = ["//visibility:public"])
 
+# boot_libs is a convenience alias listing all boot DTB targets.
+# Only j6b is built in debug-qnx-64; j6e has no native build/hbbin output.
 filegroup(
     name = "boot_libs",
     srcs = [
-        "//chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts:bl31-dts_libs",
-        "//chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/src:src_libs",
-        "//chipcode/j6b_sdk/hbbin/boot/j6e/bl31-dts:bl31-dts_libs",
-        "//chipcode/j6b_sdk/hbbin/boot/j6e/bl31-dts/src:src_libs",
+        "//chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts:bl31_dtb",
     ],
     visibility = ["//visibility:public"],
 )
