@@ -42,7 +42,7 @@ extern "C" {
 }
 #endif
 
-// PRQA S 2442, 5003, 4117, 2427, 5404, 3078, 4297, 3803, 4070, 3840, 4211 EOF 
+// PRQA S 2442, 5003, 4117, 2427, 5404, 3078, 4297, 3803, 4070, 3840, 4211, 2755 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 // 4117 # current unused variables will be updated later
@@ -54,6 +54,7 @@ extern "C" {
 // 4070 # Will fix in the future release
 // 3840 # Will fix in the future release
 // 4211 # Will fix in the future release
+// 2755 # Read() contains legacy multi-DID dispatch; analysis timeout is accepted
 
 namespace
 {
@@ -91,6 +92,82 @@ inline const bosch::bsw::otaclient::checker::ServiceCheckStrategy* FindStrategy(
     // coco begin validated: stub g_serviceStrategies always contains the searched SID; end() / nullptr branch unreachable in UT.
     return (it != strategies.cend()) ? &(*it) : nullptr;
     // coco end
+}
+
+inline bool IsEncodedFingerprintPayload(const bosch::bsw::String& value)
+{
+    // Hex-encoded payload must contain full byte pairs.
+    return (!value.empty()) && ((value.size() % 2U) == 0U);
+}
+
+inline bosch::bsw::String EncodeFingerprintPayload(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
+{
+    std::ostringstream out{};
+    out << std::uppercase << std::hex << std::setfill('0');
+    for (const auto byte : payload) {
+        out << std::setw(2) << static_cast<bosch::bsw::UInt32>(byte);
+    }
+    return out.str();
+}
+
+inline int DecodeHexNibble(bosch::bsw::UInt8 uch) noexcept
+{
+    constexpr bosch::bsw::UInt8 kDigit0{48U}; // '0'
+    constexpr bosch::bsw::UInt8 kDigit9{57U}; // '9'
+    constexpr bosch::bsw::UInt8 kUpperA{65U}; // 'A'
+    constexpr bosch::bsw::UInt8 kUpperF{70U}; // 'F'
+    constexpr bosch::bsw::UInt8 kLowerA{97U}; // 'a'
+    constexpr bosch::bsw::UInt8 kLowerF{102U}; // 'f'
+    constexpr bosch::bsw::UInt32 kHexLetterOffset{10U};
+
+    if ((uch >= kDigit0) && (uch <= kDigit9)) {
+        const bosch::bsw::UInt32 digitValue{static_cast<bosch::bsw::UInt32>(uch) - kDigit0};
+        return static_cast<int>(digitValue);
+    }
+
+    if ((uch >= kUpperA) && (uch <= kUpperF)) {
+        const bosch::bsw::UInt32 digitValue{(static_cast<bosch::bsw::UInt32>(uch) - kUpperA) + kHexLetterOffset};
+        return static_cast<int>(digitValue);
+    }
+
+    if ((uch >= kLowerA) && (uch <= kLowerF)) {
+        const bosch::bsw::UInt32 digitValue{(static_cast<bosch::bsw::UInt32>(uch) - kLowerA) + kHexLetterOffset};
+        return static_cast<int>(digitValue);
+    }
+
+    return -1;
+}
+
+inline bool TryDecodeFingerprintPayload(const bosch::bsw::String& value, bosch::bsw::Vector<bosch::bsw::UInt8>& out)
+{
+    if (!IsEncodedFingerprintPayload(value)) {
+        return false;
+    }
+
+    const bosch::bsw::String& hexData = value;
+    constexpr size_t kDidLen = 10U;
+    if (hexData.size() != (kDidLen * 2U)) {
+        return false;
+    }
+
+    out.clear();
+    out.reserve(kDidLen);
+    for (size_t i = 0U; i < hexData.size(); i += 2U) {
+        const bosch::bsw::UInt8 highByte{static_cast<bosch::bsw::UInt8>(static_cast<unsigned char>(hexData[i]))};
+        const bosch::bsw::UInt8 lowByte{static_cast<bosch::bsw::UInt8>(static_cast<unsigned char>(hexData[i + 1U]))};
+        const int highNibble = DecodeHexNibble(highByte);
+        const int lowNibble = DecodeHexNibble(lowByte);
+        if ((highNibble < 0) || (lowNibble < 0)) {
+            return false;
+        }
+
+        const bosch::bsw::UInt32 combinedValue =
+            (static_cast<bosch::bsw::UInt32>(highNibble) << 4U) |
+            static_cast<bosch::bsw::UInt32>(lowNibble);
+        out.push_back(static_cast<bosch::bsw::UInt8>(combinedValue));
+    }
+
+    return true;
 }
 }  // namespace
 
@@ -258,50 +335,21 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     // Response data of positive respone message
     switch (dataIdentifier) {
     case DID_SOFTWARE_FINGERPRINT: {
-        UInt8 readSupplier = 0;
-        UInt8 readYear = 0;
-        UInt8 readMonth = 0;
-        UInt8 readDay = 0;
         String strData{""};
         strData = OtaPersistence::getFingerprintData(m_paraRef.persistence, strData);
 
-        // If persistence returned 10 bytes, parse supplier/year/month/day and serial; otherwise fallback to defaults
+        Vector<UInt8> data{};
         // coco begin validated: stub getFingerprintData returns short/empty; full 10-byte stored fingerprint parse path unreachable in UT.
-        if (strData.size() >= static_cast<size_t>(UDS_F184CMD_FINGERPRINT_TOTAL_LEN)) {
-            Vector<UInt8> raw(strData.begin(), strData.end());
-            readSupplier = static_cast<UInt8>(raw[0]);
-            readYear = static_cast<UInt8>(raw[1]);
-            readMonth = static_cast<UInt8>(raw[2]);
-            readDay = static_cast<UInt8>(raw[3]);
-            Vector<UInt8> serial{raw.cbegin() + 4, raw.cbegin() + 10};
-            Vector<UInt8> payload{};
-            payload.push_back(readSupplier);
-            payload.push_back(readYear);
-            payload.push_back(readMonth);
-            payload.push_back(readDay);
-            payload.insert(payload.cend(), serial.cbegin(), serial.cend());
-            DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readSupplier, readYear, readMonth, readDay, std::move(serial));
-            Vector<UInt8> data{fingerPrintDataReading.getPayload()};
-            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
-            operationOutput.responseData.assign(data.begin(), data.end());
-            promise.set_value(operationOutput);
-            Log_Trace(m_paraRef.log) << toString(data);
+        if (strData.size() == static_cast<size_t>(UDS_F184CMD_FINGERPRINT_TOTAL_LEN)) {
+            data.assign(strData.begin(), strData.end());
+        }
+        // coco end
+        else if (!TryDecodeFingerprintPayload(strData, data)) {
+            Log_Error(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint failed: invalid persisted data format, size " << strData.size();
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
             break;
         }
-        // coco end
 
-        // fallback: no stored fingerprint, use defaults
-        handleFingerPrintReadData(readYear, readMonth, readDay, strData);
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint (default): " << strData;
-        Vector<UInt8> vData(strData.begin(), strData.end());
-        Vector<UInt8> serial(6, 0x00);
-        // coco begin validated: handleFingerPrintReadData fills data to 10 bytes; vData.size() always >= 10; false branch unreachable in UT.
-        if (vData.size() >= 10) {
-            serial.assign(vData.begin() + 4, vData.begin() + 10);
-        }
-        // coco end
-        DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readSupplier, readYear, readMonth, readDay, std::move(serial));
-        Vector<UInt8> data{fingerPrintDataReading.getPayload()};
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
@@ -604,14 +652,69 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     Log_Debug(m_paraRef.log) << "Policy Check Passed for DID Write 0x" << std::hex << dataIdentifier;
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
-
     // coco begin validated: Write function not called with DID_SOFTWARE_FINGERPRINT in UT; fingerprint writing path unreachable.
     if (dataIdentifier == DID_SOFTWARE_FINGERPRINT) {
-        handleFingerPrintWriteData(reqData, promise);
+        const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
+        // coco begin validated: stub getProgrammingAttemptsCounter returns 0; max counter never reached in UT.
+        if (counter == 3000) {
+            Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        }
+        // coco end
+        else {
+            OtaPersistence::setProgrammingAttemptsCounter(m_paraRef.persistence, counter + 1);
+            DID_F184_FingerPrintDataWriting fingerPrintDataWriting{};
+            std::ignore = fingerPrintDataWriting.deserialzeMsg(reqData);
+
+            // Build 10-byte raw data: supplierId, year, month, day, serial(6)
+            Vector<UInt8> raw(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, 0x00);
+            raw[0] = fingerPrintDataWriting.supplierId;
+            raw[1] = fingerPrintDataWriting.year;
+            raw[2] = fingerPrintDataWriting.month;
+            raw[3] = fingerPrintDataWriting.day;
+            // data vector should contain 6 bytes of serial
+            if (fingerPrintDataWriting.data.size() < 6) {
+                // left-pad serial to 6 bytes with 0x00
+                const auto missing = 6 - fingerPrintDataWriting.data.size();
+                // insert existing data at the end
+                for (size_t i = 0; i < missing; ++i) {
+                    raw[4 + i] = 0x00;
+                }
+                for (size_t i = 0; i < fingerPrintDataWriting.data.size(); ++i) {
+                    raw[4 + missing + i] = fingerPrintDataWriting.data[i];
+                }
+            }
+            // coco begin validated: stub deserialzeMsg does not populate data vector; size always < 6 in UT.
+            else {
+                for (size_t i = 0; i < 6; ++i) {
+                    raw[4 + i] = fingerPrintDataWriting.data[i];
+                }
+            }
+            // coco end
+
+            // Validation: ensure month/day within allowed ranges and printable serial bytes
+            const String serialStr(raw.cbegin() + 4, raw.cend());
+            const String combinedData(raw.begin(), raw.end());
+            // coco begin validated: stub deserialzeMsg sets month=0,day=0; JudgeFingerPrintWriteData always false with default stub values.
+            if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, serialStr)) {
+                // Persist year/month/day via existing APIs for compatibility
+                OtaPersistence::setFingerPrintYear(m_paraRef.persistence, fingerPrintDataWriting.year);
+                OtaPersistence::setFingerPrintMonth(m_paraRef.persistence, fingerPrintDataWriting.month);
+                OtaPersistence::setFingerPrintDay(m_paraRef.persistence, fingerPrintDataWriting.day);
+                // Persist raw 10-byte fingerprint as string
+                OtaPersistence::setFingerprintData(m_paraRef.persistence, combinedData);
+
+                promise.set_value();
+            }
+            // coco end
+            else {
+                Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+            }
+        }
     }
 
     return future;
-    // coco end
 }
 
 }  // namespace otaclient

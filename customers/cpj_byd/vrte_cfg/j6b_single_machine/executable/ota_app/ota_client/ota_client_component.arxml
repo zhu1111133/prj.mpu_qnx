@@ -109,13 +109,6 @@
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>
             <P-PORT-PROTOTYPE>
-              <SHORT-NAME>PP_SW_Install_Status_Check</SHORT-NAME>
-              <DESC>
-                <L-2 L="FOR-ALL">Port for Software install status check rid FF14</L-2>
-              </DESC>
-              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
-            </P-PORT-PROTOTYPE>
-            <P-PORT-PROTOTYPE>
               <SHORT-NAME>PP_File_MD5_Validation</SHORT-NAME>
               <DESC>
                 <L-2 L="FOR-ALL">Port for File MD5 validation rid FF11</L-2>
