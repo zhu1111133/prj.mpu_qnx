@@ -1,0 +1,61 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hsm_provider",
+    srcs = glob(["src/*.c"], exclude = ["hsm_private/**", "src/openssl_patch.c"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], exclude = ["hsm_private/**"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], exclude = ["hsm_private/**"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+        "USER_API_VERSION_MAJOR=0",
+        "USER_API_VERSION_MINOR=1",
+        "USER_API_VERSION_PATCH=0",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/src",
+        "-Ichipcode/j6b_sdk/hbre/openssl-engine/include/openssl/crypto",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto:hsm_crypto_headers",
+        "//chipcode/j6b_sdk/hbre/openssl-engine/include:include_headers",
+        "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lcrypto",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hsm_provider_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["hsm_private/**"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

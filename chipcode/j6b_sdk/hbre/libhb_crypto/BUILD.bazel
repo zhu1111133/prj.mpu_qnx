@@ -1,0 +1,73 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hb_crypto",
+    srcs = [
+        "src/hb_crypto_ecies.c",
+        "src/hb_crypto_gmac.c",
+        "src/hb_trng.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "CONFIG_HB_SM9_NOT_SUPPORT",
+        "NDEBUG",
+        "USER_API_VERSION_MAJOR=0",
+        "USER_API_VERSION_MINOR=1",
+        "USER_API_VERSION_PATCH=0",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhb_crypto",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhb_crypto/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhb_crypto/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhb_crypto/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhb_crypto/src",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hb_crypto_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libhb_crypto_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

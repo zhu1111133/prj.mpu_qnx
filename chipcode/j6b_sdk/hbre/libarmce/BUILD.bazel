@@ -1,0 +1,79 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "armce",
+    srcs = glob(["src/*.c", "src/**/*.h"], exclude = ["src/aes_modes_armv8a_ce_a64.S", "src/arm64_bti.S", "src/asm.S", "src/sha256_armv8a_ce_a64.S"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+        "USER_API_VERSION_MAJOR=0",
+        "USER_API_VERSION_MINOR=1",
+        "USER_API_VERSION_PATCH=0",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libarmce",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libarmce/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libarmce/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libarmce/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libarmce/src",
+        "-Wa,--defsym,BUILDENV_qss=1",
+        "-Wa,--defsym,VARIANT_le=1",
+        "-Wa,--defsym,VARIANT_so=1",
+        "-Wa,-I.",
+        "-Wa,-I/home/izc1kor/.conan2/p/qnx_tc22605ccc1ba3/p/target/qnx/usr/include",
+        "-Wa,-I/home/izc1kor/mnt/ws/chipcode/j6b_sdk/hbre/libarmce",
+        "-Wa,-I/home/izc1kor/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/../../install/usr/include",
+        "-Wa,-I/home/izc1kor/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/aarch64",
+        "-Wa,-I/home/izc1kor/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/aarch64/so.le",
+        "-Wa,-I/home/izc1kor/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/include",
+        "-Wa,-I/home/izc1kor/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/include/",
+        "-Wa,-I/home/izc1kor/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/src",
+        "-Wa,-I/home/izc1kor/mnt/ws/chipcode/j6b_sdk/hbre/libarmce/src/",
+        "-Wall",
+        "-Wno-address",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "armce_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libarmce_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

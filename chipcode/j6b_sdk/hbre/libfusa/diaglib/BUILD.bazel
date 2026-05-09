@@ -1,0 +1,54 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "diaglib",
+    srcs = [
+        "src/diag_lib.c",
+        "src/diag_mq.c",
+        "src/diag_netlink.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "IPC_QNX",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libfusa/diaglib",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libfusa/diaglib/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libfusa/diaglib/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libfusa/diaglib/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libfusa/diaglib/src",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "diaglib_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

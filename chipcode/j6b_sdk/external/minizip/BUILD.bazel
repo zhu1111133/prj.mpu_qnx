@@ -16,13 +16,18 @@ cc_library(
         "MINIZIP_FOPEN_NO_64",
     ],
     copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external/minizip",
         "-Wall",
     ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "minizip_headers",
-    actual = ":minizip",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
     visibility = ["//visibility:public"],
 )

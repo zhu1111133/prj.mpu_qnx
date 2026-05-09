@@ -1,0 +1,59 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "fusa-driver",
+    srcs = [
+        "src/fusa_lib_driver.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    defines = [
+        "ENABLE_OSAL_PR_SLOG2",
+        "IPC_QNX",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver/src",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"libfusa-driver\\"',
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lqh",
+        "-lslog2",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libfusa-driver_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,19 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "osal_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        "qnx",
+        ".",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/dynamic_debug:dynamic_debug_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/liblinux_compat/regmap:regmap_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:sysfs_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["qnx/osal_io.c"])

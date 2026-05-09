@@ -1,0 +1,60 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "hb_st_server",
+    srcs = [
+        "hb_st_server.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/service",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/service/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/service/aarch64/le",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lsocket",
+        "-lqcrypto",
+        "-lcrypto",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hb_st_server_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "service_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+    ],
+    visibility = ["//visibility:public"],
+)
