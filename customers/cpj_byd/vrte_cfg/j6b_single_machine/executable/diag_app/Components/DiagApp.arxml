@@ -74,13 +74,6 @@
                   </DESC>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
-                <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PP_SW_Install_Status_Check</SHORT-NAME>
-                  <DESC>
-                    <L-2 L="FOR-ALL">Port for Software install status check rid FF14</L-2>
-                  </DESC>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
-                </P-PORT-PROTOTYPE>
               </PORTS>
             </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
             <DIAGNOSTIC-SECURITY-LEVEL-INTERFACE>

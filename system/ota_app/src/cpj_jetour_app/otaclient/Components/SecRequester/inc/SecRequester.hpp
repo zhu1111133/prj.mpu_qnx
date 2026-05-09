@@ -84,21 +84,19 @@ private:
                                    const String& ecdsa_file_path,
                                    Array<UInt8, kSecureHeaderIvSizeBytes>& iv,
                                    Array<UInt8, kSecureHeaderContainerHashSizeBytes>& container_hash,
-                                   DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult) const;
+                                   DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult);
     bool ProcessSecureContainerHeader(const String& secureContainerPath,
                                       const String& headerPath,
-                                      const String& encryptedContainerPath) const;
+                                      const String& encryptedContainerPath);
     bool ProcessDummySecureContainerPayload(const String& containerFilePath,
-                                            const String& decryptedFilePath) const;
-    bool VerifySecureHeaderCrc(const String& headerPath) const;
-    bool ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath) const;
+                                            const String& decryptedFilePath);
+    bool VerifySecureHeaderCrc(const String& headerPath);
+    bool ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath);
     bool ExtractIvFromSecureHeader(const String& headerPath,
                                    Array<UInt8, kSecureHeaderIvSizeBytes>& iv) const;
-    static bool isDummySecurityContainer(const Array<UInt8, kSecureHeaderIvSizeBytes>& iv);
     bool ExtractContainerHashFromSecureHeader(const String& headerPath,
                                               Array<UInt8, kSecureHeaderContainerHashSizeBytes>& containerHash) const;
-    static UInt32 CalculateCrc32(const Vector<UInt8>& data, std::size_t length);
-    
+    UInt32 CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const;
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "SecRequester"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
@@ -117,4 +115,3 @@ private:
 }  // namespace bosch
 
 #endif  //STMREQUESTER_HPP
-

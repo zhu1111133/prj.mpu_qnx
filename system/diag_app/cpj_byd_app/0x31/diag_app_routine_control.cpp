@@ -7,7 +7,6 @@
 #include <cstdint>
 #include <chrono>
 #include <thread>
-#include <fstream>
 
 namespace diagapp {
 
@@ -152,60 +151,6 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             {
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
             }
-
-            // Try to set OTA flag if precondition check passed (vehicle speed, voltage, etc.) 
-            if (response_msg[ARRAY_INDEX_4] == 0x00U)
-            {
-                const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
-                if (ret != 0)
-                {
-                    std::cout << "Write ABFC to ota_mode_signature.txt failed!"<< std::endl;
-                }
-                g_reset_flag = true;
-            }
-
-
-            break;
-        }
-        case RID_FF14:
-        {
-            constexpr std::uint8_t kFf14Successful = 0x00U;
-            constexpr std::uint8_t kFf14InProgress = 0x01U;
-            constexpr std::uint8_t kFf14Failure = 0x03U;
-
-            // These values are persisted by ota_app into /ota/ota_install_status.txt.
-            constexpr std::int32_t kUpdateSucceed = 0x00;
-            constexpr std::int32_t kInstalling = 0x01;
-            constexpr std::int32_t kInstallSucceed = 0x03;
-            constexpr std::int32_t kVerifying = 0x04;
-
-            std::ifstream statusFile("/ota/ota_install_status.txt");
-            std::int32_t installStatus = -1;
-            if (!statusFile.is_open() || !(statusFile >> installStatus))
-            {
-                std::cout << "[WARN] Failed to read /ota/ota_install_status.txt, fallback to FF14 Failure" << std::endl;
-                installStatus = -1;
-            }
-
-            std::uint8_t ff14Status = kFf14Failure;
-            if (installStatus == kUpdateSucceed)
-            {
-                ff14Status = kFf14Successful;
-            }
-            else if ((installStatus == kInstalling)
-                  || (installStatus == kVerifying)
-                  || (installStatus == kInstallSucceed))
-            {
-                ff14Status = kFf14InProgress;
-            }
-            else
-            {
-                ff14Status = kFf14Failure;
-            }
-
-            ara::diag::GenericRoutine::OperationOutput operationOutput{};
-            operationOutput.responseData.push_back(ff14Status);
-            promise.set_value(operationOutput);
 
             break;
         }

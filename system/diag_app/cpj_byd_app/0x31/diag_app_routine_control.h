@@ -1,9 +1,6 @@
 #ifndef SRC_DIAG_APP_ROUTINE_CONTROL_H_
 #define SRC_DIAG_APP_ROUTINE_CONTROL_H_
 
-//PRQA S 2300,1800,2120,2203 EOF
-extern bool g_reset_flag;
-
 #include <ara/diag/generic_routine.h> /*PRQA S 1012 ++*/
 #include <ara/core/error_code.h>
 #include <ara/core/promise.h>
@@ -12,7 +9,6 @@ extern bool g_reset_flag;
 namespace diagapp {
 
 constexpr std::uint16_t RID_0203 = 0x0203;
-constexpr std::uint16_t RID_FF14 = 0xFF14;
 
 class DiagCustomerRid : public ara::diag::GenericRoutine
 {

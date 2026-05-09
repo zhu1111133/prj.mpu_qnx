@@ -92,6 +92,7 @@ public:
     UDS_37_RequestingtoExitDownloadingModeAck handlerDiagRequestingtoExitDownloadingMode(UInt64 size) const;
     Future<RID_FF12_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
     Future<RID_FF13_SoftwareInstallProgressCheckStartAck> diagSoftwareInstallProgressCheck();
+    Future<RID_FF14_SoftwareInstallStatusCheckStartAck> diagSoftwareInstallStatusCheck();
     Future<RID_FF11_FileMD5ValidationStartAck> diagFileMd5Validation(const Vector<UInt8>& payload, const std::string& filePath);
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
 

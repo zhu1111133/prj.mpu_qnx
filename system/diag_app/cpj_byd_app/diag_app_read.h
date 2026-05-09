@@ -1,7 +1,5 @@
 #ifndef SRC_DIAG_APP_READ_H_
 #define SRC_DIAG_APP_READ_H_
-//PRQA S 2300,1800,2120,2203 EOF
-extern bool g_reset_flag;
 
 #include <diagapp/dataidentifier_myport.h>
 #include <diagapp/dataidentifier_f18c.h>

@@ -309,8 +309,8 @@ Bool DriveUpdate::clone()
 {
     STUB;
     if (!checkClonePackage()) {
-        // if there is no clone package, skip clone and return false
-        return false;
+        // if there is no clone package, do not clone and return true now
+        return true;
     }
     const Bool ret = processUpdate(ota_paths::CLONE_ZIP.c_str());
     return ret;

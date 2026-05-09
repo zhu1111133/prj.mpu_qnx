@@ -1,15 +1,3 @@
 # A sample buildfile for mkqnx6fsimg
 [num_sectors=384k]
 [sector_size=4096]
-
-[type=link] /lib/system/libvpf.so=libvpf.so.1
-[type=link] /lib/system/libvpfhl.so=libvpfhl.so.1
-[uid=0 gid=0 perms=644] /lib/system/libvpfhl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libvpfhl.so.1
-[type=link] /lib/system/libcamera.so=libcamera.so.1
-[uid=0 gid=0 perms=644] /lib/system/libvpf.so.1=${DEPLOY_ROOTFS_DIR}/lib/libvpf.so.1
-[uid=0 gid=0 perms=644] /lib/system/libtxser_adapter.so.1=${DEPLOY_ROOTFS_DIR}/lib/libtxser-adapter.so.1
-[uid=0 gid=0 perms=644] /lib/system/libcamera.so.1=${DEPLOY_ROOTFS_DIR}/lib/libcamera.so.1
-[type=link] /lib/system/libvio.so=libvio.so.1
-[uid=0 gid=0 perms=644] /lib/system/libvio.so.1=${DEPLOY_ROOTFS_DIR}/lib/libvio.so.1
-[type=link] /lib/system/libtxser_adapter.so=libtxser-adapter.so.1
-[uid=0 gid=0 perms=644] /lib/system/libtxser-adapter.so.1=${DEPLOY_ROOTFS_DIR}/lib/libtxser-adapter.so.1

@@ -967,12 +967,12 @@
                                 <SD GID="ecuresetResponseTimeoutDuration">10</SD>
                                 <SD GID="prepareshutdownToShutdownTimeoutDuration">60</SD>
                                 <SD GID="eventLoopTimeout">10</SD>
-                                <SD GID="rejectUpdateFGList">MachineFG;PlatformFG;UpdateFG</SD>
+                                <SD GID="rejectUpdateFGList">MachineFG;PlatformFG</SD>
                                 <SD GID="startupTimeout">30</SD>
                                 <SD GID="actionListTimeout">30</SD>
                                 <SD GID="safeMemoryInMB">5</SD>
                                 <SD GID="loadDiagMonitorIf">false</SD>
-                                <SD GID="loadEcuResetIf">false</SD>
+				<SD GID="loadEcuResetIf">false</SD>
                                 <SD GID="loadUpdateAllowedIfAndUpdateRequestIf">false</SD>
                                 <SD GID="loadNetworkStateIf">false</SD>
                                 <SD GID="loadPhmRecoveryIf">true</SD>
@@ -1126,92 +1126,6 @@
                                     </SDG>
                                   </SDG>
                                 </SDG>
-                                <SDG GID="StateMachineDefinition">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Agent2</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="Functionality_Type">Agent</SD>
-                                  <SD GID="InitialMode">S_On</SD>
-                                  <SD GID="FinalMode">S_Off</SD>
-                                  <SD GID="PrepareUpdate">S_Off</SD>
-                                  <SD GID="PrepareRollback">S_Off</SD>
-                                  <SD GID="VerifyUpdate">S_Verify</SD>
-                                  <SD GID="AfterUpdate">None</SD>
-                                  <SD GID="ContinueUpdate">None</SD>
-                                  <SD GID="RestartState">None</SD>
-                                  <SDG GID="ServiceInstanceToPortPrototypeMappingRef">
-                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/Agent_02_Skel_PP_SMS_Agent_02</SDX-REF>
-                                  </SDG>
-                                  <SDG GID="LookupTable">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>LookupTable</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SDG GID="transition">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>transition_0</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="trigger">3000</SD>
-                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_On</SD>
-                                      <SD GID="StateManagementRequestRule_nextState">S_Off</SD>
-                                    </SDG>                                    
-                                    <SDG GID="transition">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>transition_1</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="trigger">3001</SD>
-                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_On</SD>
-                                      <SD GID="StateManagementRequestRule_nextState">S_Ota</SD>
-                                    </SDG>                                    
-                                    <SDG GID="transition">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>transition_2</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="trigger">3002</SD>
-                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Ota</SD>
-                                      <SD GID="StateManagementRequestRule_nextState">S_Off</SD>
-                                    </SDG>
-                                    <SDG GID="transition">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>transition_3</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="trigger">3003</SD>
-                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Off</SD>
-                                      <SD GID="StateManagementRequestRule_nextState">S_On</SD>
-                                    </SDG>
-                                    <SDG GID="errorHandler">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>errorHandler0</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                      <SD GID="trigger">ANY</SD>
-                                      <SD GID="StateManagementRequestError_nextState">S_Off</SD>
-                                    </SDG>
-                                  </SDG>
-                                  <SDG GID="States">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>States</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SDG GID="state">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>S_Off</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                    </SDG>
-                                    <SDG GID="state">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>S_On</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                    </SDG>
-                                    <SDG GID="state">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>S_Ota</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                    </SDG>
-                                    <SDG GID="state">
-                                      <SDG-CAPTION>
-                                        <SHORT-NAME>S_Verify</SHORT-NAME>
-                                      </SDG-CAPTION>
-                                    </SDG>
-                                  </SDG>
-                                </SDG>
                               </SDG>
                               <SDG GID="ActionItemLists">
                                 <SDG-CAPTION>
@@ -1239,12 +1153,6 @@
                                       <SHORT-NAME>actionItem_2</SHORT-NAME>
                                     </SDG-CAPTION>
                                     <SD GID="value">Agent1/start</SD>
-                                  </SDG>
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_3</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">Agent2/start</SD>
                                   </SDG>
                                 </SDG>
                                 <SDG GID="ActionItemList">
@@ -1287,12 +1195,6 @@
                                       <SHORT-NAME>actionItem_5</SHORT-NAME>
                                     </SDG-CAPTION>
                                     <SD GID="value">MachineFG/ShutdownOS</SD>
-                                  </SDG>                                  
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_6</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">Agent2/stop</SD>
                                   </SDG>
                                 </SDG>
                                 <SDG GID="ActionItemList">
@@ -1335,12 +1237,6 @@
                                       <SHORT-NAME>actionItem_5</SHORT-NAME>
                                     </SDG-CAPTION>
                                     <SD GID="value">MachineFG/RestartOS</SD>
-                                  </SDG>                                  
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_6</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">Agent2/stop</SD>
                                   </SDG>
                                 </SDG>
                                 <SDG GID="ActionItemList">
@@ -1360,12 +1256,6 @@
                                     </SDG-CAPTION>
                                     <SD GID="value">MachineFG/Startup</SD>
                                   </SDG>
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">Agent2/stop</SD>
-                                  </SDG>
                                 </SDG>
                                 <SDG GID="ActionItemList">
                                   <SDG-CAPTION>
@@ -1383,12 +1273,6 @@
                                       <SHORT-NAME>actionItem_1</SHORT-NAME>
                                     </SDG-CAPTION>
                                     <SD GID="value">Agent1/stop</SD>
-                                  </SDG>                                  
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">Agent2/stop</SD>
                                   </SDG>
                                 </SDG>
                                 <SDG GID="ActionItemList">
@@ -1413,12 +1297,6 @@
                                       <SHORT-NAME>actionItem_2</SHORT-NAME>
                                     </SDG-CAPTION>
                                     <SD GID="value">Agent1/start/S_Verify</SD>
-                                  </SDG>                                  
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_3</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">Agent2/start/S_Verify</SD>
                                   </SDG>
                                 </SDG>
                                 <SDG GID="ActionItemList">
@@ -1457,54 +1335,6 @@
                                     <SD GID="value">PlatformFG/Verify</SD>
                                   </SDG>
                                 </SDG>
-                                <SDG GID="ActionItemList">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>ActionItemList_9</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="affectedState">Agent2/S_Off</SD>
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">UpdateFG/Off</SD>
-                                  </SDG>
-                                </SDG>
-                                <SDG GID="ActionItemList">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>ActionItemList_10</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="affectedState">Agent2/S_On</SD>
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">UpdateFG/On</SD>
-                                  </SDG>
-                                </SDG>                                
-                                <SDG GID="ActionItemList">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>ActionItemList_11</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="affectedState">Agent2/S_Ota</SD>
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">UpdateFG/Ota</SD>
-                                  </SDG>
-                                </SDG>
-                                <SDG GID="ActionItemList">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>ActionItemList_12</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SD GID="affectedState">Agent2/S_Verify</SD>
-                                  <SDG GID="actionItem">
-                                    <SDG-CAPTION>
-                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
-                                    </SDG-CAPTION>
-                                    <SD GID="value">UpdateFG/Verify</SD>
-                                  </SDG>
-                                </SDG>
                               </SDG>
                               <SDG GID="StateManagementStateNotifications">
                                 <SDG-CAPTION>
@@ -1530,17 +1360,6 @@
                                   </SDG>
                                   <SDG GID="NotificationServiceReference">
                                     <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/TriggerOutAgent_01_Skel_PP_TriggerOut_Agent_01_StateMachine</SDX-REF>
-                                  </SDG>
-                                </SDG>                                
-                                <SDG GID="StateManagementStateNotification">
-                                  <SDG-CAPTION>
-                                    <SHORT-NAME>Agent2Notification</SHORT-NAME>
-                                  </SDG-CAPTION>
-                                  <SDG GID="StateMachineReference">
-                                    <SDX-REF DEST="SDG-CAPTION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1/Agent2</SDX-REF>
-                                  </SDG>
-                                  <SDG GID="NotificationServiceReference">
-                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/TriggerOutAgent_02_Skel_PP_TriggerOut_Agent_02_StateMachine</SDX-REF>
                                   </SDG>
                                 </SDG>
                               </SDG>
@@ -1702,7 +1521,7 @@
                       <SHORT-NAME>PlatformFG</SHORT-NAME>
                       <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/PlatformFG</TYPE-TREF>
                     </MODE-DECLARATION-GROUP-PROTOTYPE>
-                    <MODE-DECLARATION-GROUP-PROTOTYPE>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE S="">
                       <SHORT-NAME>UpdateFG</SHORT-NAME>
                       <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/UpdateFG</TYPE-TREF>
                     </MODE-DECLARATION-GROUP-PROTOTYPE>

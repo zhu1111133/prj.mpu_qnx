@@ -260,7 +260,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         };
 
         strategy.globalChecks = {
-            // Length check not needed, will be handled by VRTE
+            MakeDataLengthCheck(3u, 255u) 
         };
 
         strategy.subFunctionRules[0xF184u] = {

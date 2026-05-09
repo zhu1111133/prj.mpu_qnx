@@ -24,13 +24,12 @@ GenericReadDtcUdsServiceAppl::GenericReadDtcUdsServiceAppl(const ara::core::Stri
 
 GenericReadDtcUdsServiceAppl::~GenericReadDtcUdsServiceAppl() noexcept = default;
 
-// PRQA S 2008 ++ # Signature required by base class/interface; cannot change to reference.
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcUdsServiceAppl::HandleMessage(
     std::uint8_t sid,
     ara::core::Span<const std::uint8_t> request_data,
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
-// PRQA S 2008 --
 {
     std::ignore = meta_info;
     std::ignore = cancellation_handler;

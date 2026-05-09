@@ -10,7 +10,7 @@ package RB.DiagApp namespace DiagApp {
     interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
     interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface
     interface<DiagnosticGenericUdsInterface> DiagnosticGenericUdsInterface
-    interface<DiagnosticServiceValidationInterface>DiagnosticServiceValidationInterface
+    
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
@@ -23,7 +23,6 @@ package RB.DiagApp namespace DiagApp {
         provide PPortPrototype_CustomService_0x14 for DiagnosticGenericUdsInterface
         provide PPortPrototype_CustomService_0x28 for DiagnosticGenericUdsInterface
         provide PPortPrototype_CustomService_0x85 for DiagnosticGenericUdsInterface
-        provide validation for DiagnosticServiceValidationInterface
     }
 }
 

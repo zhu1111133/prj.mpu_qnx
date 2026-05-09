@@ -328,7 +328,7 @@ TEST(ServiceConditionCheckTest, WriteDataByIdentifierCoversSuccessAndFailures)
     CheckContext lengthFail{};
     lengthFail.reqDataLen = 2u;
     lengthFail.identifiedSubId = 0xF184u;
-    EXPECT_EQ(ExecuteChecks(*strategy, lengthFail), UdsNrc::kServiceNotSupportedInActiveSession);
+    EXPECT_EQ(ExecuteChecks(*strategy, lengthFail), UdsNrc::kIncorrectMessageLengthOrInvalidFormat);
 
     CheckContext securityFail{};
     securityFail.reqDataLen = 3u;

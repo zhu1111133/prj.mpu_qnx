@@ -33,195 +33,6 @@
 #include <unistd.h>
 #include <sys/socket.h>
 
-// Add for STM state request
-#include "sm_manager.hpp"
-
-bool g_reset_flag = false;
-#include <ara/diag/conversation.h>  
-//PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038,4126,2839,5223 EOF
-namespace
-{
-constexpr std::uint8_t kProgrammingSession{0x02U};
-std::atomic_bool g_enteredProgrammingSession{false};
-std::atomic_uint8_t g_lastSession{0U};
-} // anonymous namespace
-// PRQA S 2000, 2642, 2012 ++
-
-namespace sm
-{
-    using SystemCallResult = int;
-}
-
-void RewriteOtaFile(void)
-{  
-    const sm::SystemCallResult ret = system("echo 5C91 > /ota/ota_mode_signature.txt");
-    if (ret != 0)
-    {
-        /* Handle error */
-    }
-}
-
-// PRQA S 2000, 2642, 2012 --
-// Register session-change notifiers for all active diagnostic conversations.
-//
-// - Reads the current diagnostic session at registration time and stores it in g_lastSession.
-// - Registers a callback that is invoked whenever the diagnostic session changes.
-// - Detects the first transition into Programming Session and sets a one-shot flag
-//   (g_enteredProgrammingSession) so the rest of the system can react (e.g., enter OTA Mode,
-//   restrict services, enable special flows, etc.).
-
-namespace
-{
-void RegisterSessionChangeNotifiers()
-{
-    // Retrieve all currently active diagnostic conversations (sessions/clients).
-    const ara::core::Vector<ara::diag::Conversation::ConversationRef> rbdy_session =
-        ara::diag::Conversation::GetAllConversations();
-
-    if (!rbdy_session.empty())
-    {
-        for (ara::diag::Conversation& conversation : rbdy_session)
-        {
-            const std::uint8_t initSess =
-                static_cast<std::uint8_t>(conversation.GetDiagnosticSession().Value());
-            g_lastSession.store(initSess, std::memory_order_relaxed);
-
-            (void)conversation.SetDiagnosticSessionNotifier(
-                [](ara::diag::SessionControlType s)
-                {
-                    // Persistent previous-session tracking
-                    static std::atomic<std::uint8_t> prev{0U}; //PRQA S 2336 #Persistent state required across calls
-
-                    const std::uint8_t curr = static_cast<std::uint8_t>(s);
-                    g_lastSession.store(curr, std::memory_order_relaxed);
-                    // Detect change: fetch old value and update prev to curr atomically.
-                    const std::uint8_t old = prev.exchange(curr, std::memory_order_acq_rel);
-                    if ((curr == kProgrammingSession) && (old != kProgrammingSession))
-                    {
-                        g_enteredProgrammingSession.store(true, std::memory_order_release);
-                    }
-                });
-        }
-    }
-}
-} // anonymous namespace
-
-
-
-namespace
-{
-void EnableOTA(void)
-{
-    // ============================================================
-    // Once Session changes to Programming session, check current state
-    // if S_On  -> trigger S_On -> S_Ota
-    // if S_Ota -> do nothing
-    // ============================================================
-
-    if (SMManager::Instance().IsReady() == true)
-    {
-        // 1. Get current state
-        std::string currentState{};
-        bool inTransition{false};
-
-        const bool getStateSuccess = SMManager::Instance().GetCurrentState(currentState, inTransition);
-
-        if (getStateSuccess == true)
-        {
-            const bool isAlreadyOta =
-                (currentState.find("S_Ota") != std::string::npos);
-
-            if (isAlreadyOta == true)
-            {
-                // qacpp-3804: return value explicitly discarded
-                (void)std::printf(
-                    "[DIAG_SM]: Already in OTA mode ('%s'). "
-                    "Skipping transition.\n",
-                    currentState.c_str());
-            }
-            else
-            {
-                (void)std::printf(
-                    "[DIAG_SM]: Current state is '%s'. "
-                    "Triggering ON->OTA...\n",
-                    currentState.c_str());
-
-                // qacpp-4117 / 4126: return value explicitly handled
-                const std::string switchResult =
-                    SMManager::Instance().TriggerOnToOta();
-
-                (void)std::printf(
-                    "[DIAG_SM]: Transition Result=%s\n",
-                    switchResult.c_str());
-            }
-        }
-        else
-        {
-            (void)std::printf(
-                "[DIAG_SM]: Failed to read current state. "
-                "Attempting transition anyway...\n");
-
-            const std::string switchResult =
-                SMManager::Instance().TriggerOnToOta();
-
-            (void)std::printf(
-                "[DIAG_SM]: Transition Result=%s\n",
-                switchResult.c_str());
-        }
-    }
-    else
-    {
-        (void)std::printf(
-            "[DIAG_SM]: Warning: State Machine not ready, "
-            "skipping transition logic.\n");
-    }
-}
-
-//PRQA S 2410 ++ 
-bool IsOtaUpdateRequested(void)
-{
-    bool flag = false;
-    char buf[32];
-
-    FILE* fp = fopen("/ota/ota_mode_signature.txt", "r");
-    if (fp != nullptr)
-    {
-        if (fgets(buf, sizeof(buf), fp) != nullptr)
-        {
-            /* remove newline if present */
-            //PRQA S 5029, 5223, 2839, 2956 ++
-            buf[strcspn(buf, "\r\n")] = '\0';
-            //PRQA S 5029, 5223, 2839, 2956 --
-
-            constexpr std::size_t CMD_LEN = 4U;
-            if (std::strncmp(buf, "FDE8", CMD_LEN) == 0)
-            {
-                flag = true;
-            }
-        }
-        (void)fclose(fp);
-    }
-
-    return flag;
-}
-//PRQA S 2410 --
-
-void CyclicCheckAndSetFlag()
-{
-    // If there is a transition into programming since last cycle, handle once
-    if(g_enteredProgrammingSession.exchange(false, std::memory_order_acq_rel))
-    {
-        bool otaUpdateRequested = IsOtaUpdateRequested();
-        if(otaUpdateRequested == true)
-       {
-            EnableOTA();
-            RewriteOtaFile();
-        }
-    }
-}
-
-} // unnamed namespace
-
 // Define logging macros if not already defined
 #ifndef pr_debug_with_tag
 #define pr_debug_with_tag(tag, fmt, ...) printf("[DEBUG] " tag ": " fmt, ##__VA_ARGS__)
@@ -854,9 +665,6 @@ namespace Executable
             auto CheckProgrammingPreconditionsPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine0203"));
             m_diagCustomerRidVector.push_back(std::move(CheckProgrammingPreconditionsPtr));
 
-            auto softwareInstallStatusCheckPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_SW_Install_Status_Check"));
-            m_diagCustomerRidVector.push_back(std::move(softwareInstallStatusCheckPtr));
-
             for (auto& diagCustomerRid : m_diagCustomerRidVector)
             {
                 std::ignore = diagCustomerRid->Offer();
@@ -867,21 +675,6 @@ namespace Executable
 
         void Run()
         {
-            
-            // Check whether a system reset has been requested.
-            // If so, clear the reset flag to avoid repeated resets
-            // and trigger a system reboot
-            if (g_reset_flag != 0)
-            {
-                g_reset_flag = 0;
-                const int ret = system("reboot");
-                if (ret != 0)
-                {
-                    /* Handle error */
-                }
-            }
-            // Execute cyclic monitoring logic for session change and update internal flags
-            CyclicCheckAndSetFlag();
         }
 
     private:
@@ -1181,18 +974,6 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-    // Add for STM state request
-    SMManager::Instance().Initialize(); // PRQA S 4038
-
-    if (!SMManager::Instance().IsReady()) {
-       // (void)std::fprintf(
-           // stderr,
-           // "[MAIN] WARNING: State Machine Manager failed to connect! "
-          //  "Diag will log errors.\n");
-    } else {
-       // printf("[MAIN] State Machine Manager is READY.\n");
-    }
-
     Executable::App app(Executable::COMPONENT_CONTEXT);
     app.Init();
 
@@ -1203,14 +984,6 @@ int main(int argc, char **argv)
         fprintf(stderr, "[ERROR] Failed to report running state\n");
         ara::core::Deinitialize();
         return EXIT_FAILURE;
-    }
-
-    RegisterSessionChangeNotifiers();
-    const bool otaUpdateRequested = IsOtaUpdateRequested();
-    if(otaUpdateRequested == true)
-    {
-        EnableOTA();
-        RewriteOtaFile();
     }
 
     while (Executable::stopMain == false)

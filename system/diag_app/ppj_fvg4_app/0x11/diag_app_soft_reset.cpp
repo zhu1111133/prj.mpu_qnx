@@ -35,7 +35,7 @@ EcuResetSoftResetHandler::EcuResetSoftResetHandler( const ara::core::StringView&
 
 EcuResetSoftResetHandler::~EcuResetSoftResetHandler() noexcept = default;
 
-// PRQA S 2008 ++# Signature required by base class/interface; cannot change to reference.
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
     std::ignore = enable;
@@ -46,9 +46,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enab
     promise.set_value();
     return promise.get_future();
 }
-// // PRQA S 2008 --
 
-// PRQA S 2008 ++ # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
@@ -87,7 +85,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
     
     return promise.get_future();
 }
-// PRQA S 2008 --
+
 
 void EcuResetSoftResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo) {
     std::cout << "[INFO] EcuResetSoftResetHandler::ExecuteReset called." << std::endl;
@@ -100,7 +98,6 @@ void EcuResetSoftResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo)
     std::ignore = ipc_send_msg(ack_msg);
 
     std::cout << "[INFO] Soft reset trigger on MCU via IPC." << std::endl;
-
     
 }
 

@@ -32,7 +32,6 @@ enum class SignatureVerifyResult : uint8_t {
     E_CERT_SIGNATURE_EXTRACTION_FAIL,
     E_CONTENT_EXTRACTION_FAIL,
     E_USER_CERT_HASH_FAIL,
-    E_ROOT_KEY_FETCH_FAIL,
     E_CERT_SIGNATURE_VERIFY_FAIL,
     E_PUBLIC_KEY_EXTRACTION_FAIL,
     E_CONTAINER_HASH_FAIL,
@@ -56,6 +55,12 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
 std::vector<uint8_t> read_file_data(ComponentParameterRef& m_paraRef,
                                     const std::string& file_path);
 
+EcdsaVerifyResult init_ImportKey(ComponentParameterRef& m_paraRef,
+                                         const char* key_path,
+                                         int64_t& key_id);
+
+// Key management: initialises secure storage, stores and imports the key, returns key_id.
+// Caller must call hb_st_key_deinit() and free() on key_meta_data after use.
 EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
                                        const uint8_t* key, size_t keylen,
                                        int64_t& out_key_id,

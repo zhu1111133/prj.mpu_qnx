@@ -310,7 +310,7 @@ TEST_F(DriveUpdaterProviderTest, FmStartFinishingWithClone)
     ASSERT_EQ(event->sentEvents.size(), 1U);
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartFinishingRes*>(event->sentEvents.front().message.get());
     ASSERT_NE(res, nullptr);
-    EXPECT_FALSE(res->success);
+    EXPECT_TRUE(res->success);
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRevertNullMessage)
@@ -389,7 +389,7 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertSucceeds)
         }
     }
     ASSERT_NE(found, nullptr);
-    EXPECT_EQ(found->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kCloneError);
+    EXPECT_EQ(found->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kSucceed);
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRollbackNullMessage)
