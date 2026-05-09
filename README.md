@@ -230,6 +230,7 @@ To build Series variant add option **-b true** to the build commands. Refer belo
 
 ```sh
 ./build.sh -P ppj_fvg4 -b true
+./build.sh -P cpj_byd -b true
 ```
 
 #### cpj_nissan variant
