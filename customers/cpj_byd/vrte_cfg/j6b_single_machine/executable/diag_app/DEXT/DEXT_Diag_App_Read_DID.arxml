@@ -108,6 +108,8 @@
                           <DATA-ELEMENTS>
                             <DIAGNOSTIC-DATA-ELEMENT>
                               <SHORT-NAME>DID_F18C_PARAM_0_DDE_0</SHORT-NAME>
+                              <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                              <MAX-NUMBER-OF-ELEMENTS>19</MAX-NUMBER-OF-ELEMENTS>
                               <SW-DATA-DEF-PROPS>
                                 <SW-DATA-DEF-PROPS-VARIANTS>
                                   <SW-DATA-DEF-PROPS-CONDITIONAL>
