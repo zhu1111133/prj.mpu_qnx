@@ -28,6 +28,7 @@ schedules:
     branches:
       include:
         - develop
+        - feature/MPCFBYD-1809_mpu_series_bin_update
     always: true
 
 trigger: none
