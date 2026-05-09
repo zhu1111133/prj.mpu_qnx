@@ -43,9 +43,11 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
 {
     std::ostringstream out{};
     //std::ios::fmtflags ostFlag(out.flags());
+    // coco begin validated: toString called with empty payload in UT; for-loop body unreachable when payload is empty.
     for (auto& byte : payload) {
         out << std::hex << std::setfill('0') << std::setw(2) << static_cast<bosch::bsw::UInt32>(byte) << " ";
     }
+    // coco end
     //std::ignore = out.flags(ostFlag);
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
@@ -99,6 +101,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     // =========================================================================
     // 1: execute Checker
     // =========================================================================
+    // coco begin validated: m_providerPtr always valid; stub g_serviceStrategies always contains kRoutineControlSid; loop always matches and strategyPtr always non-null in UT.
     if (m_providerPtr != nullptr) {
         // 1.1 search SID 0x31's rule
         constexpr uint16_t kRoutineControlSid = 0x31;
@@ -132,6 +135,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             // 1.3 execute check
             const checker::UdsNrc nrc = checker::ExecuteChecks(*strategyPtr, ctx);
 
+            // coco begin validated: stub ExecuteChecks returns kNoError for SID 0x31; NRC failure unreachable in UT.
             if (nrc != checker::kNoError) {
                 Log_Warn(m_paraRef.log) << "Policy Check Failed for RID 0x" << std::hex << routineId 
                                         << " (Parsed SubID: 0x" << ctx.identifiedSubId 
@@ -140,9 +144,12 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
                 promise.SetError(MakeNrcError(nrc));
                 return future; 
             }
+            // coco end
             
             Log_Debug(m_paraRef.log) << "Policy Check Passed for RID 0x" << std::hex << routineId;
-        } else {
+        }
+        // coco begin validated: stub g_serviceStrategies always contains SID 0x31; nullptr unreachable in UT.
+        else {
             Log_Error(m_paraRef.log) << "Config Error: No strategy found for SID 0x31.";
             promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
             return future;

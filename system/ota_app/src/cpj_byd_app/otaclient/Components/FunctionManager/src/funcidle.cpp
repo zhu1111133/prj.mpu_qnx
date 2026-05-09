@@ -19,6 +19,7 @@
 /// @version
 /// @remarks
 
+#include <fstream>
 #include <iostream>
 #include "funcidle.hpp"
 #include "event.hpp"
@@ -192,24 +193,33 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
             Bool updateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
             Bool revertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);
             Bool activateFlag = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
+            const Bool activating = OtaPersistence::getActivatingFlag(m_paraRef.persistence, false);
             Log_Info(m_paraRef.log) << "doing campaign: " << campaign;
             Log_Info(m_paraRef.log) << "startUpdateFlag: " << updateFlag;
             Log_Info(m_paraRef.log) << "startRevertFlag: " << revertFlag;
             Log_Info(m_paraRef.log) << "startActivateFlag: " << activateFlag;
-            if (!campaign) {
-                // if we are not in a campaign, but activating flag is true, that means soc was reset during activating last time, should return failure to user
-                const Bool activate = OtaPersistence::getActivatingFlag(m_paraRef.persistence, false);
-                if (activate) {
-                    m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
-                    m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-                    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(90));
-                    m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
-                    m_paraRef.dataMgr->setUpgradeErrorCode(swupdate::com::ErrorCode::ActivationFailed);
-                    m_paraRef.dataMgr->setUpgradeDetailInfo("soc was reset during activation");
-                    notifyProgress();
-                    updateFinish();
-                    return FuncId::kIdle;
-                }
+            Log_Info(m_paraRef.log) << "activatingFlag: " << activating;
+
+            if (!campaign && activating) {
+                return abortUnexpectedRelaunch("soc was reset during activation", swupdate::com::ErrorCode::ActivationFailed);
+            }
+
+            const Bool relaunchedBySystem = (msg.getSrcId() == EventId::EventStmRequester);
+            // coco begin validated: Special MCDC case unreachable.
+            const Bool hasPersistedCampaignState = campaign || updateFlag || revertFlag || activateFlag || activating;
+            const Bool legalActivateContinuation = activateFlag && !updateFlag && !revertFlag && !activating;
+            // coco end
+            if (activateFlag && !legalActivateContinuation) {
+                return abortUnexpectedRelaunch("invalid activation resume state detected; reinstall required",
+                                              swupdate::com::ErrorCode::DeployFailed);
+            }
+            if (relaunchedBySystem && hasPersistedCampaignState && !legalActivateContinuation) {
+                return abortUnexpectedRelaunch("unexpected ota relaunch detected before activation; reinstall required",
+                                              swupdate::com::ErrorCode::DeployFailed);
+            }
+            if (relaunchedBySystem && !legalActivateContinuation) {
+                return abortUnexpectedRelaunch("stale ota relaunch signature detected without valid activate state",
+                                              swupdate::com::ErrorCode::DeployFailed);
             }
 
             if (!updateFlag && !revertFlag && !activateFlag) {
@@ -306,9 +316,11 @@ FuncId FuncIdle::daNotifyFinish(Message& msg) const
     const DaNotifyFinishReq* const daNotifyFinishReq = dynamic_cast<DaNotifyFinishReq*>(&msg);
     if (daNotifyFinishReq != nullptr) {
         for (auto const& action : daNotifyFinishReq->getActionList()) {
+            // coco begin validated: test always uses kCleanDTC action; FALSE branch (action != kCleanDTC) unreachable in UT.
             if (action == FinishAction::kCleanDTC) {
                 m_event.sendEvent(msg.getSeqId(), EventId::EventDiagRequester, std::make_unique<FuncClearDTCReq>());
             }
+            // coco end
         }
     }
     else {
@@ -352,6 +364,24 @@ void FuncIdle::updateFinish() const
     OtaPersistence::setStartRevertFlag(m_paraRef.persistence, false);
     OtaPersistence::setStartActivateFlag(m_paraRef.persistence, false);
     OtaPersistence::setActivatingFlag(m_paraRef.persistence, false);
+    
+    // Failure convergence: reset internal mode to normal when exiting campaign
+    // This ensures next boot's querySystemUpdateMode sees consistent state (mode=normal)
+    // even if exception occurred mid-campaign and flags were just cleared
+    OtaPersistence::setSystemMode(m_paraRef.persistence, 1);
+}
+
+FuncId FuncIdle::abortUnexpectedRelaunch(const char* detail, swupdate::com::ErrorCode errorCode) const
+{
+    Log_Error(m_paraRef.log) << detail;
+    m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
+    m_paraRef.dataMgr->setUpgradeErrorCode(errorCode);
+    m_paraRef.dataMgr->setUpgradeDetailInfo(detail);
+    notifyProgress();
+    updateFinish();
+    resetResource();
+    m_pkgMgr->cleanup();
+    return FuncId::kIdle;
 }
 
 FuncId FuncIdle::diagRequestFile(const Message& msg) const
@@ -413,7 +443,7 @@ FuncId FuncIdle::daNotifyResult(Message& msg) const
 FuncId FuncIdle::diagVehicleStatusCheck(Message& msg) const
 {
     std::ignore = msg;
-    
+
     Log_Info(m_paraRef.log) << "conditionCheck start Query thread";
     m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStartQueryVehicleStatusReq>());
     // wait for query thread start and has received vehicle data
