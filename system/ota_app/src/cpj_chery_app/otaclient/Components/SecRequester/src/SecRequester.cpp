@@ -25,8 +25,6 @@
 #include "message_da.hpp"
 #include "message_diag.hpp"
 
-#define PACKAGE_FILE_PATH "/ota/bsw/update.zip"
-#define RSA_PUBKEY_FILE_PATH "/opt/app/ota_app/ota_client/bin/rsa_pubkey.pem"
 #define USE_DIAG_SIGNATURE true
 
 // PRQA S 2442, 5003 EOF 
@@ -452,7 +450,7 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
 
     std::ignore = msg;
 
-    const auto sendVerifyResult = [&](SecurityVerifyResult result) {
+    const auto sendVerifyResult = [this, &msg](SecurityVerifyResult result) {
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagSecurityVerifyRes>(result));
     };
         
@@ -562,7 +560,7 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
 
     // //step 2: verify signature
     // const auto startTime = std::chrono::steady_clock::now();
-    // const SignatureVerifyResult sign_result = Otacontainer_OEM_Signature_Verify(m_paraRef, PACKAGE_FILE_PATH, RSA_PUBKEY_FILE_PATH, signature);
+    // const SignatureVerifyResult sign_result = Otacontainer_OEM_Signature_Verify(m_paraRef, ota_paths::SW_PACKAGE_PATH, ota_paths::RSA_PUBKEY_FILE_PATH, signature);
     // const auto endTime = std::chrono::steady_clock::now();
     // const auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime);
     // Log_Debug(m_paraRef.log) << "Time taken: " << std::dec << duration.count() << "ms\n";
