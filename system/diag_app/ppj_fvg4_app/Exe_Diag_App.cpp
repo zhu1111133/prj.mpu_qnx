@@ -398,12 +398,12 @@ namespace Executable
               mGenericControlDtcSettingUdsServiceAppl{root_ctx},
 			  mServiceValidationAppl{root_ctx}
         {
-            std::cout << "[INFO] App constructor called" << std::endl;   
+            std::cout << "[INFO] Diag App constructor called" << std::endl;   
         }
         
         void Init() const
         {
-            std::cout << "[INFO] Initializing application" << std::endl;
+            std::cout << "[INFO] Initializing Diag application" << std::endl;
             std::ignore = mMyReadWrite.Offer();
             std::ignore = mRead_OTA_Mode.Offer();
             std::ignore = mRead_Active_Session.Offer();
@@ -439,6 +439,8 @@ namespace Executable
             EnsureProgrammingSessionDuringOta();
             // Execute cyclic monitoring logic for session change and update internal flags
             CyclicCheckAndSetFlag();
+            // Cyclic call to receive any incoming requests from MCU
+            diagapp::ProcessIncomingMcuMessage();
         }
 
     private:
