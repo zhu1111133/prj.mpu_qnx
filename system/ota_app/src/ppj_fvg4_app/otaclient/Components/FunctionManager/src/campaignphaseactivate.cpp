@@ -22,6 +22,7 @@
 #include "campaignphaseactivate.hpp"
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
+#include <cstdlib>
 
 /* PRQA S 2442,5003 EOF */
 // PRQA S 3600 EOF # 3600 operator precedence is correct as intended
@@ -136,6 +137,21 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
         else {
             OtaPersistence::setPackageHashB(m_paraRef.persistence, tempHash);
         }
+
+        // Durability barrier: ensure activate-related persistent data is flushed
+        // before reporting activate success to diagnostics/state mapping.
+        // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the system call, which is difficult to mock in the current unit test environment.
+        const Int32 persistSyncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
+        if (persistSyncRet != 0) {
+            Log_Error(m_paraRef.log) << "sync before reporting activate success failed (ret=" << persistSyncRet
+                                     << "), degrade to activate failed handling.";
+            m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
+            notifyProgress();
+            stsId = finishResult(false, true, msg.getSeqId());
+            return changeSts(stsId);
+        }
+        //coco end
+
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateSucceed);
         m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(25));
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartFinishingReq>());
