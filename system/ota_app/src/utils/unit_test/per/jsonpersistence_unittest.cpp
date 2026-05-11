@@ -1,6 +1,8 @@
 #include "gtest/gtest.h"
 #include "jsonpersistence.hpp"
 #include <sstream>
+#include <cstdio>
+#include <cstring>
 
 using namespace bosch::bsw::swupdate::per;
 using bosch::bsw::UInt8;
@@ -8,6 +10,18 @@ using bosch::bsw::UInt16;
 using bosch::bsw::UInt32;
 using bosch::bsw::UInt64;
 using bosch::bsw::Bool;
+
+namespace {
+int g_sync_system_ret = 0;
+}
+
+extern "C" int system(const char* cmd)
+{
+    if (cmd != nullptr && std::strcmp(cmd, "sync") == 0) {
+        return g_sync_system_ret;
+    }
+    return 0;
+}
 
 TEST(JsonPersistenceTest, GetValueReturnsDefaultForMissingKey)
 {
@@ -77,4 +91,36 @@ TEST(JsonPersistenceTest, RemoveNonExistentKey)
 {
     JsonPersistence jp("{}", JsonType::kStr);
     jp.Remove("nonexistent");
+}
+
+TEST(JsonPersistenceTest, StoreValueCriticalKeySyncSuccess)
+{
+    g_sync_system_ret = 0;
+    const char* path = "ut_jsonpersistence_sync_success.json";
+    JsonPersistence jp(path, JsonType::kFile);
+
+    EXPECT_TRUE(jp.StoreValue("StartUpdateFlagField", static_cast<UInt16>(1)));
+    std::remove(path);
+}
+
+TEST(JsonPersistenceTest, StoreValueCriticalKeySyncFailed)
+{
+    g_sync_system_ret = 1;
+    const char* path = "ut_jsonpersistence_sync_failed.json";
+    JsonPersistence jp(path, JsonType::kFile);
+
+    EXPECT_FALSE(jp.StoreValue("StartUpdateFlagField", static_cast<UInt16>(1)));
+    g_sync_system_ret = 0;
+    std::remove(path);
+}
+
+TEST(JsonPersistenceTest, StoreValueNonCriticalKeyIgnoresSyncFailure)
+{
+    g_sync_system_ret = 1;
+    const char* path = "ut_jsonpersistence_noncritical.json";
+    JsonPersistence jp(path, JsonType::kFile);
+
+    EXPECT_TRUE(jp.StoreValue("NonCriticalField", static_cast<UInt16>(1)));
+    g_sync_system_ret = 0;
+    std::remove(path);
 }

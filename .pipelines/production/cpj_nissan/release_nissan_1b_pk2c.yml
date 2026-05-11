@@ -38,12 +38,12 @@ variables:
 parameters:
   - name: sw_release_version
     type: string
-    default: 'CPJ_NISSAN_1B_PK2C'
+    default: 'DFL_PK2C_MPC4_1BOX_BLLxxVyy'
 
   - name: upload_release
     type: boolean
     default: false
-  
+
   - name: VARIANTS
     displayName: Stage Configuration of Variants
     type: object
@@ -60,35 +60,46 @@ parameters:
         docker_image: default_image
         pool: default_pool
         qac_variants: ["cpj_nissan_CPP"]
-        splunk_upload: false
-        splunk_variant: "cpj_nissan"
-        splunk_oem: "Customer"
+        quality_diff_check: false
+        jira_ticket_automation: false
+        quality_diff_check_dry_run: false
+        qac_min_severity: 2
+        splunk_upload: true
+        splunk_variant: "cpj_nissan_pk2c"
+        splunk_oem: "NISSAN"
         artifactory_upload: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
-        splunk_upload: false
+        quality_diff_check: false
+        jira_ticket_automation: false
+        quality_diff_check_dry_run: false
+        coverity_min_impact: "Medium" # for quality diff check tool
+        splunk_upload: true
+        splunk_variant: "cpj_nissan_pk2c"
+        splunk_oem: "NISSAN"
         artifactory_upload: false
       compiler_warnings:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
+        quality_diff_check: false
+        jira_ticket_automation: false
+        quality_diff_check_dry_run: false
+        warning_min_severity: 0
+        splunk_upload: true
+        splunk_variant: "cpj_nissan_pk2c"
+        splunk_oem: "NISSAN"
         artifactory_upload: false
       doxygen:
         enabled: false
-        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
+        setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
-      coverage:
-        enabled: false
-        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
-        docker_image: default_image
-        pool: default_pool
-        coverage_variants: ["dummy"]
-        splunk_coverage_variants: ["dummy"]
+        doxygen_variants: ["doxygen_cpj_nissan_pk2c"]
         splunk_upload: false
         artifactory_upload: false
       unittests:
@@ -96,19 +107,27 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["dummy"]
+        unittest_variants: ["ut_gcc_cpj_nissan_pk2c"]
+        splunk_upload: false
+        splunk_variant: "cpj_nissan_pk2c"
+        splunk_oem: "NISSAN"
         artifactory_upload: false
-      taco:
+      coverage:
         enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        gtest:
-          enabled: false
-          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
-          preset: dummy
-          target: dummy
-        fast:
-          enabled: false
+        coverage_variants: ["coco_gcc_cpj_nissan_pk2c"]
+        splunk_coverage_variants: ["coco_gcc_cpj_nissan_pk2c"]
+        splunk_upload: false
+        splunk_variant: "cpj_nissan_pk2c"
+        splunk_oem: "NISSAN"
+        artifactory_upload: true
+
+  - name: UPLOAD_DOXYGEN_ARTIFACTS
+    displayName: 'Upload Doxygen Artifacts to Artifactory'
+    type: boolean
+    default: true
 
 resources:
   containers:
@@ -119,7 +138,8 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-
+        
+ 
 stages:
   - stage: build_mpu_qnx_version_info
     displayName: 'MPU QNX Build Version Info' 
@@ -151,4 +171,26 @@ stages:
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
       ARTIFACT_PATH: $(artifactory_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
-    #  ./build.sh -P cpj_nissan -v pk2c -s ${{parameters.sw_release_version}}
+  
+  - ${{ each variant in parameters.VARIANTS }}:
+    - template: /.pipelines/lib/sofa/stages/sca/sca_full.yml
+      parameters:
+        VARIANT: ${{ variant }}
+        RELEASE_VERSION: ${{ parameters.sw_release_version }}
+
+    - template: /.pipelines/lib/custom/stages/unittest/unittest.yml
+      parameters:
+        VARIANT: ${{ variant }}
+        RELEASE_VERSION: ${{ parameters.sw_release_version }}
+
+    - template: /.pipelines/lib/custom/stages/coverage/coverage_full.yml
+      parameters:
+        VARIANT: ${{ variant }}
+        RELEASE_VERSION: ${{ parameters.sw_release_version }}
+
+    - ${{ if eq(variant.doxygen.enabled, true) }}:
+        - template: /.pipelines/lib/custom/stages/doxygen/doxygen.yml
+          parameters:
+            VARIANT: ${{ variant }}
+            RELEASE_VERSION: ${{ parameters.sw_release_version }}
+            UPLOAD_DOXYGEN_ARTIFACTS: ${{ parameters.UPLOAD_DOXYGEN_ARTIFACTS }}

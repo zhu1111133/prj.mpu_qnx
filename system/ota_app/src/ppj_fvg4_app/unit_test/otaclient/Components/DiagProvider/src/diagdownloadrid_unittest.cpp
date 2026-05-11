@@ -27,6 +27,8 @@ protected:
     void SetUp() override {
         stubResetSecurebootResult();
         stubResetSecurityVerifyIndicates();
+        ara::core::stubResetFutureTimeoutCount();
+        swupdate::utl::stubSetDirExistsResult(false);
         m_log = std::make_shared<swupdate::log::Logger>();
         m_per = std::make_shared<swupdate::per::Persistence>();
         m_per2 = std::make_shared<swupdate::per::Persistence>();
@@ -38,6 +40,8 @@ protected:
 
     void TearDown() override {
         OtaPersistence::resetOverrides();
+        ara::core::stubResetFutureTimeoutCount();
+        swupdate::utl::stubSetDirExistsResult(false);
         if (m_paraRef && m_paraRef->dataMgr) {
             m_paraRef->dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kSuccess);
         }
@@ -161,6 +165,37 @@ TEST_F(DiagDownloadRidTest, Start_RidDD03_WhenSecurebootDisabledParseOpenFailed_
     auto future = m_rid->Start(RID_VERSION_INSTALLATION, span, metaInfo, cancel);
     EXPECT_NO_THROW(future.get());
 }
+
+TEST_F(DiagDownloadRidTest, Start_RidDD03_RejectsWhenCampaignFlagsSet) {
+    const std::vector<uint8_t> payload = {0x01u, 0x00u, 0x00u, 0x00u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    const auto expectRejected = [this, &span, &metaInfo, &cancel]() {
+        m_event->clearSentEvents();
+        m_provider->m_promiseMap.clear();
+        auto future = m_rid->Start(RID_VERSION_INSTALLATION, span, metaInfo, cancel);
+        EXPECT_NO_THROW(future.get());
+        EXPECT_TRUE(m_event->sentEvents.empty());
+        EXPECT_TRUE(m_provider->m_promiseMap.empty());
+    };
+
+    OtaPersistence::setDoingCampaignFlag(m_per, true);
+    expectRejected();
+
+    OtaPersistence::resetOverrides();
+    OtaPersistence::setStartUpdateFlag(m_per, true);
+    expectRejected();
+
+    OtaPersistence::resetOverrides();
+    OtaPersistence::setStartActivateFlag(m_per, true);
+    expectRejected();
+
+    OtaPersistence::resetOverrides();
+    OtaPersistence::setStartRevertFlag(m_per, true);
+    expectRejected();
+}
 // ── Start with unknown RID ──
 
 TEST_F(DiagDownloadRidTest, Start_UnknownRid_ReturnsError) {
@@ -224,6 +259,8 @@ TEST_F(DiagDownloadRidTest, Start_RoutineControlPolicyRejectedWhenPayloadTooLarg
 TEST_F(DiagDownloadRidTest, Start_RidDD03_RejectsWhenAwaitingNotifyResult) {
     m_paraRef->dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kFinalSucceed);
     OtaPersistence::setNeedNotifyResultFlag(m_paraRef->persistence, true);
+    // Keep one campaign marker active so DD03 must be rejected instead of stale-notify relaxation.
+    OtaPersistence::setDoingCampaignFlag(m_paraRef->persistence, true);
 
     const std::vector<uint8_t> payload = {0x01u, 0x00u};
     ara::core::Span<const uint8_t> span(payload.data(), payload.size());
@@ -233,6 +270,35 @@ TEST_F(DiagDownloadRidTest, Start_RidDD03_RejectsWhenAwaitingNotifyResult) {
     auto future = m_rid->Start(RID_VERSION_INSTALLATION, span, metaInfo, cancel);
     auto output = future.get();
     EXPECT_TRUE(output.responseData.empty());
+}
+
+TEST_F(DiagDownloadRidTest, Start_RidDD03_AllowsStaleAwaitingNotifyResult) {
+    m_paraRef->dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kFinalSucceed);
+    OtaPersistence::setNeedNotifyResultFlag(m_paraRef->persistence, true);
+
+    const std::vector<uint8_t> payload = {0x01u, 0x00u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_rid->Start(RID_VERSION_INSTALLATION, span, metaInfo, cancel);
+    auto output = future.get();
+
+    EXPECT_FALSE(output.responseData.empty());
+    EXPECT_FALSE(OtaPersistence::getNeedNotifyResultFlag(m_paraRef->persistence, true));
+}
+
+TEST_F(DiagDownloadRidTest, Start_RidDD03_CleanupRunsWhenWorkDirsPresent) {
+    swupdate::utl::stubSetDirExistsResult(true);
+
+    const std::vector<uint8_t> payload = {0x01u, 0x00u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_rid->Start(RID_VERSION_INSTALLATION, span, metaInfo, cancel);
+    auto output = future.get();
+    EXPECT_FALSE(output.responseData.empty());
 }
 
 TEST_F(DiagDownloadRidTest, Start_RidDD03_SecureBootModeTriggersSecurityVerifyEvent) {

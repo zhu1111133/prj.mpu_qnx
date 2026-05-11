@@ -16,6 +16,8 @@ using bosch::bsw::otaclient::DummyDataMgr;
 using bosch::bsw::otaclient::DummyPersistence;
 using bosch::bsw::otaclient::FuncGetActiveBootChainReq;
 using bosch::bsw::otaclient::FuncChangeBootChainReq;
+using bosch::bsw::otaclient::FuncRestoreBootChainReq;
+using bosch::bsw::otaclient::FuncRestoreBootChainRes;
 using bosch::bsw::otaclient::DaGetActiveBootChainReq;
 using bosch::bsw::otaclient::DiagGetActiveBootChainReq;
 using bosch::bsw::otaclient::DiagChangeBootChainReq;
@@ -188,6 +190,37 @@ TEST_F(BootChainProviderTest, ChangeBootChain_SetPartitionRetry)
 	g_otaSetPartitionFailUntil = 1;
 	FuncChangeBootChainReq req;
 	provider->changeBootChain(req);
+}
+
+TEST_F(BootChainProviderTest, RestoreBootChain_InvalidMessage)
+{
+	Message msg;
+	provider->restoreBootChain(msg);
+	EXPECT_TRUE(event->sentEvents.empty());
+}
+
+TEST_F(BootChainProviderTest, RestoreBootChain_Success)
+{
+	g_otaGetPartitionValue = 0;
+	FuncRestoreBootChainReq req;
+	provider->restoreBootChain(req);
+	ASSERT_FALSE(event->sentEvents.empty());
+	EXPECT_EQ(event->sentEvents.back().eventId, bosch::bsw::swupdate::com::EventId::EventFunctionManager);
+	const auto* const res = dynamic_cast<const FuncRestoreBootChainRes*>(event->sentEvents.back().message.get());
+	ASSERT_NE(res, nullptr);
+	EXPECT_TRUE(res->getResult());
+}
+
+TEST_F(BootChainProviderTest, RestoreBootChain_Failure)
+{
+	g_otaGetPartitionFailUntil = 3;
+	FuncRestoreBootChainReq req;
+	provider->restoreBootChain(req);
+	ASSERT_FALSE(event->sentEvents.empty());
+	EXPECT_EQ(event->sentEvents.back().eventId, bosch::bsw::swupdate::com::EventId::EventFunctionManager);
+	const auto* const res = dynamic_cast<const FuncRestoreBootChainRes*>(event->sentEvents.back().message.get());
+	ASSERT_NE(res, nullptr);
+	EXPECT_FALSE(res->getResult());
 }
 
 TEST_F(BootChainProviderTest, DiagChangeBootChain_ValidMessage)
