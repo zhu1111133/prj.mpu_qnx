@@ -17,31 +17,42 @@ cc_library(
         "TIMESYNC_QNX",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/external/liblog/include",
-        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/helper",
-        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/pps",
-        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/ptp",
-        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/rtc",
-        "-Ichipcode/j6b_sdk/hardware/osal/qnx",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/timesync",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/timesync/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/timesync/src",
         "-Wall",
         "-g",
     ],
     implementation_deps = [
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
         "//chipcode/j6b_sdk/hardware/basesys-qnx:basesys-qnx_headers",
         "//chipcode/j6b_sdk/hardware/osal:osal_headers",
     ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "hbtimesynchal_headers",
-    actual = ":hbtimesynchal",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "timesync_headers",
-    actual = ":hbtimesynchal",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )

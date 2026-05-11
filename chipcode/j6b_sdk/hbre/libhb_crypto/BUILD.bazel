@@ -18,9 +18,12 @@ cc_library(
         "CONFIG_HB_SM9_NOT_SUPPORT",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/external/liblog/include",
-        "-Ichipcode/j6b_sdk/external/optee_client/public",
-        "-Ichipcode/j6b_sdk/hbre/secure_storage/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhb_crypto",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhb_crypto/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhb_crypto/src",
         "-Wall",
     ],
     implementation_deps = [
@@ -31,14 +34,24 @@ cc_library(
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "hb_crypto_headers",
-    actual = ":hb_crypto",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "libhb_crypto_headers",
-    actual = ":hb_crypto",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )

@@ -13,6 +13,14 @@ cc_library(
         "src",
     ],
     copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhsm-update",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhsm-update/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhsm-update/src",
+        "-D_QNX_SOURCE",
+        "-Du_int8_t=uint8_t",
         "-Wall",
         "-g",
     ],
@@ -23,14 +31,24 @@ cc_library(
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "hsm-update_headers",
-    actual = ":hsm-update",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "libhsm-update_headers",
-    actual = ":hsm-update",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )

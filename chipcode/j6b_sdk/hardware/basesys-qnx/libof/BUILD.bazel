@@ -1,0 +1,42 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "of",
+    srcs = ["//chipcode/j6b_sdk/hardware/osal:qnx/osal_io.c"] + glob(["libfdt/*.c", "src/*.c", "libfdt/**/*.h", "src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "libfdt",
+        "src",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libof/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libof/libfdt",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libof/src",
+        "-g",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libof_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "libfdt",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

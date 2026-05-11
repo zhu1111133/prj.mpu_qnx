@@ -25,9 +25,18 @@ cc_library(
         "OTA_USE_IVF",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/external/liblog/include",
-        "-Ichipcode/j6b_sdk/external/minizip",
-        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate/src/common",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate/src/common/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate/src/common/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate/src/inc",
         "-Wall",
     ],
     implementation_deps = [
@@ -41,14 +50,30 @@ cc_library(
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "ota_common_headers",
-    actual = ":ota_common",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src/common",
+        "src/common/aarch64",
+        "src/common/aarch64/so.le",
+        "src/inc",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "otaupdate_headers",
-    actual = ":ota_common",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src/common",
+        "src/common/aarch64",
+        "src/common/aarch64/so.le",
+        "src/inc",
+    ],
     visibility = ["//visibility:public"],
 )

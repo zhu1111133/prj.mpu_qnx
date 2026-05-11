@@ -2,7 +2,7 @@ load("@rules_cc//cc:defs.bzl", "cc_library")
 
 cc_library(
     name = "armce",
-    srcs = glob(["src/*.c", "src/**/*.h"], exclude = ["src/arm64_bti.S", "src/aes_modes_armv8a_ce_a64.S", "src/sha256_armv8a_ce_a64.S", "src/asm.S"], allow_empty = True),
+    srcs = glob(["src/*.c", "src/**/*.h"], exclude = ["src/aes_modes_armv8a_ce_a64.S", "src/arm64_bti.S", "src/asm.S", "src/sha256_armv8a_ce_a64.S"], allow_empty = True),
     hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
     textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
     includes = [
@@ -13,19 +13,43 @@ cc_library(
         "src/",
     ],
     copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libarmce",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libarmce/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libarmce/include/",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libarmce/src",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libarmce/src/",
         "-Wno-address",
     ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "armce_headers",
-    actual = ":armce",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "include/",
+        "src",
+        "src/",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "libarmce_headers",
-    actual = ":armce",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "include/",
+        "src",
+        "src/",
+    ],
     visibility = ["//visibility:public"],
 )

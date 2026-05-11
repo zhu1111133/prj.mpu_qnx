@@ -4,38 +4,78 @@ cc_library(
     name = "vdsp",
     srcs = [
         "src/hb_vdsp_mgr.c",
+        "src/utils/rb_tree.c",
+        "src/utils/vdsp_rb_tree_op.c",
     ] + glob(["src/**/*.h"], allow_empty = True),
     hdrs = glob(["inc/**/*.h", "inc/**/*.hpp", "inc/**/*.inl"], allow_empty = True),
     textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
         "inc",
+        "qnx",
+        "qnx/aarch64",
+        "qnx/aarch64/so.le",
         "src",
-    ],
-    copts = [
-        "-Wall",
-        "-DQH_LOG_USER_CONTEXT_NAME=\\\"libvdsp\\\"",
+        "src/utils",
     ],
     defines = [
+        "NDEBUG",
         "VDSP_API_VERSION_MAJOR=1",
         "VDSP_API_VERSION_MINOR=0",
         "VDSP_API_VERSION_PATCH=0",
     ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libvdsp",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libvdsp/inc",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libvdsp/qnx",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libvdsp/qnx/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libvdsp/qnx/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libvdsp/src",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libvdsp/src/utils",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"libvdsp\\"',
+    ],
     implementation_deps = [
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
         "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
     ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "vdsp_headers",
-    actual = ":vdsp",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "inc",
+        "qnx",
+        "qnx/aarch64",
+        "qnx/aarch64/so.le",
+        "src",
+        "src/utils",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "libvdsp_headers",
-    actual = ":vdsp",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "inc",
+        "qnx",
+        "qnx/aarch64",
+        "qnx/aarch64/so.le",
+        "src",
+        "src/utils",
+    ],
     visibility = ["//visibility:public"],
 )

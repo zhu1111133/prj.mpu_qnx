@@ -25,6 +25,8 @@ cc_library(
     textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
+        "aarch64",
+        "aarch64/so.le",
         "inc",
         "src",
         "src/mem_allocator",
@@ -41,25 +43,68 @@ cc_library(
         "USER_API_VERSION_PATCH=0",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhbmem",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhbmem/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhbmem/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhbmem/inc",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhbmem/src",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhbmem/src/mem_allocator",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhbmem/src/mem_allocator/qnx",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhbmem/src/mem_pool",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhbmem/src/mem_queue",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhbmem/src/utils",
         "-O2",
         "-Wall",
-        "-g",
     ],
     implementation_deps = [
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
     ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "hbmem_headers",
-    actual = ":hbmem",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "inc",
+        "src",
+        "src/mem_allocator",
+        "src/mem_allocator/qnx",
+        "src/mem_pool",
+        "src/mem_queue",
+        "src/utils",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "libhbmem_headers",
-    actual = ":hbmem",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "inc",
+        "src",
+        "src/mem_allocator",
+        "src/mem_allocator/qnx",
+        "src/mem_pool",
+        "src/mem_queue",
+        "src/utils",
+    ],
     visibility = ["//visibility:public"],
 )
