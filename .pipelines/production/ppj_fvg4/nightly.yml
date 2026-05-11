@@ -149,7 +149,7 @@ parameters:
         pool: default_pool
         target: ppj_fvg4
         test_selection: test/test_management/platform/test_selections/sw_int_test/test_selections/nightly/testselection_nightly.tl.yaml
-        test_suite: test/test_management/platform/test_suites/sw_int_test/test_suites/smoke-tests
+        test_suite: test/test_management/platform/test_suites/sw_int_test/test_suites
         gtest:
           enabled: true
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
