@@ -426,10 +426,13 @@ namespace Executable
             if (g_reset_flag != 0)
             {
                 g_reset_flag = 0;
-                const int ret = system("reboot");
+                // const int ret = system("reboot");
+                const int ret = system("sh /system/bin/enable_uart.sh rx_enabled");
                 if (ret != 0)
                 {
                     /* Handle error */
+                    std::cerr << "[ERROR] From DiagApp Failed to enable UART: " << ret << std::endl;
+
                 }
             }
 
