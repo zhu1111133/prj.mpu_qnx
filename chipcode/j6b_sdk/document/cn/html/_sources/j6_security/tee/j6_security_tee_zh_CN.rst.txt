@@ -363,11 +363,11 @@ Hobot TA：
 Pkcs11 TA
 -----------------
 
-TEE底层加解密算法有2种实现方式：一种是基于HSM实现，如Hobot TA中使用的密码学算法；另一种是基于Optee OS内部算法库实现，即本节介绍的Pkcs11 TA中使用的密码学算法。
+TEE底层加解密算法有2种实现方式：一种是基于HSM实现，如Hobot TA中使用的密码学算法；另一种是基于OP-TEE OS内部算法库实现，即本节介绍的Pkcs11 TA中使用的密码学算法。
 
-- TEE基于Optee Os算法库实现的TA，支持的算法类型包括：AES/RSA/ECDSA/SHA224/SHA256/SHA384/SHA512/HMAC。
+- TEE基于OP-TEE OS算法库实现的TA，支持的算法类型包括：AES/RSA/ECDSA/SHA224/SHA256/SHA384/SHA512/HMAC。
 
-- TEE基于Optee Os算法库实现的TA，GP接口的使用方式符合GP标准。
+- TEE基于OP-TEE OS算法库实现的TA，GP接口的使用方式符合GP标准。
 
 - 用户使用Pkcs11 TA，需要在REE侧自研（或移植）上层用户库，地平线不提供上层库的支持。
 

@@ -21,8 +21,9 @@ Software Requirements Summary
     02_Security_Policy.rst
     03_Secure_Boot.rst
     04_Security_Ota.rst
-    05_Security_Keyinjection_RPMB.rst
+    05_security_keyinjection_rpmb.rst
     06_DAC.rst
     07_ASLR.rst
     08_Keyimage.rst
-    09_Security_FCH.rst
+    09_qnx_trusted_disk.rst
+    10_Security_FCH.rst

@@ -222,8 +222,6 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     }
 
     checker::CheckContext ctx{};
-    ctx.currentSession = 0x02u;         // TODO: m_providerPtr->GetCurrentSession();
-    ctx.currentSecLevel = 0x02u;        // TODO: m_providerPtr->GetCurrentSecurityLevel();
     ctx.hasData = false;
     ctx.progStateMask = 0xFFFFFFFFu;    // TODO: Query actual program state
     ctx.isFunctionalRequest = false;    // TODO: Derive from metaInfo if available
@@ -483,8 +481,6 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     }
 
     checker::CheckContext ctx{};
-    ctx.currentSession = 0x02u;         // TODO: m_providerPtr->GetCurrentSession();
-    ctx.currentSecLevel = 0x02u;        // TODO: m_providerPtr->GetCurrentSecurityLevel();
     ctx.hasData = false;
     ctx.progStateMask = 0xFFFFFFFFu;    // TODO: Retrieve actual program state
     ctx.isFunctionalRequest = false;

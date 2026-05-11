@@ -241,6 +241,27 @@ static int sdhci_hobot_peripheral_reset(struct udevice *dev)
 }
 #endif
 
+#if defined(CONFIG_SPL_BUILD) && defined(CONFIG_HOBOT_J6B)
+static int sdhci_hobot_device_reset(void)
+{
+	u32 val = 0;
+
+	val = readl(PERI_SD_DEVICE_RST);
+	val &= ~(1 << PERI_SD_DEVICE_RST_BIT);
+	writel(val, PERI_SD_DEVICE_RST);
+
+	udelay(50);
+
+	val = readl(PERI_SD_DEVICE_RST);
+	val |= (1 << PERI_SD_DEVICE_RST_BIT);
+	writel(val, PERI_SD_DEVICE_RST);
+
+	udelay(1000);
+
+	return 0;
+}
+#endif
+
 static int sdhci_hobot_write_phy_reg(struct sdhci_hobot_plat *plat, u8 addr, u8 data)
 {
 	void __iomem *reg = plat->hrs_addr + SDHCI_HOBOT_HRS04;
@@ -543,23 +564,20 @@ static int sdhci_hobot_probe(struct udevice *dev)
 #endif
 
 	struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
-	if ((boot_flags_p->boardid_adc_ch0 == 0x07)          // for 1B-B0 [B1]
-	   || (boot_flags_p->boardid_adc_ch0 == 0x05))       // for 2B-B  [B0]
+	if ((boot_flags_p->boardid_adc_ch0 == 0x02288048)          // for 1B-B0 [B1]
+	   || (boot_flags_p->boardid_adc_ch0 == 0x02880848))       // for 2B-B  [B0]
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_4, ARRAY_SIZE(sdemmc_pins_DS_4), true, true);
 	}
-	else if ((boot_flags_p->boardid_adc_ch0 == 0x17)     // for 1B-B  [B2]
-			|| (boot_flags_p->boardid_adc_ch0 == 0x04)   // for 2B-B  [B1]
-			|| (boot_flags_p->boardid_adc_ch0 == 0x14)   // for 2B-B  [B2]
-			|| (boot_flags_p->boardid_adc_ch0 == 0xCC1)  // for 2B-B  [B2] Chery
-			|| (boot_flags_p->boardid_adc_ch0 == 0xCC2)) // for 2B-B  [B2] Chery
-	{
-		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);
-	}	
 	else // for others
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);
 	}
+
+#if defined(CONFIG_SPL_BUILD) && defined(CONFIG_HOBOT_J6B)
+	sdhci_hobot_device_reset();
+#endif
+
 	// enable sd internal clock
 	ret = sdhci_hobot_enable_internal_clk(host);
 	if (ret)

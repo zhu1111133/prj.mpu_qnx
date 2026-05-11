@@ -47,7 +47,7 @@
   
   
     <title>1.6.3. Camera Topic: Multi-Camera Synchronization</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -569,7 +569,7 @@
 <h3 id="lpwm-synchronization-source"><span class="section-number">1.6.3.2.2. </span>LPWM Synchronization Source<a class="headerlink" href="#lpwm-synchronization-source" title="Link to this heading">¶</a></h3>
 <p>LPWM working principle: LPWM is triggered by a PPS source and acts as a target-side device on the Trigger Bus. Each LPWM device can be independently configured to select a trigger source.</p>
 <p>The transmission process of the PPS signal to the camera trigger is shown in the figure below. The PPS trigger connects to the LPWM module, which then triggers the LPWM output. The LPWM output connects to the camera:</p>
-<p><img alt="image35" src="../../../_images/image351.jpeg"/></p>
+<p><img alt="image35" src="../../../_images/image35.jpeg"/></p>
 <p>For more on PPS synchronization sources, refer to <a class="reference internal" href="../../../j6_sysdev/timesync/j6_pps_en.html"><span class="doc">PPS Descriptions</span></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -583,7 +583,7 @@
 <section id="multi-camera-synchronization-connection">
 <h3 id="multi-camera-synchronization-connection"><span class="section-number">1.6.3.2.3. </span>Multi-Camera Synchronization Connection<a class="headerlink" href="#multi-camera-synchronization-connection" title="Link to this heading">¶</a></h3>
 <p>For the camera connection scenario of a single J6, general connection method is as follows:</p>
-<p><img alt="image36" src="../../../_images/image361.jpeg"/></p>
+<p><img alt="image36" src="../../../_images/image36.jpeg"/></p>
 <p>Where:</p>
 <ul class="simple">
 <li><p>J6’s trigger source can come from an external GPS device or ETH PPS.</p></li>
@@ -609,10 +609,10 @@
 <h3 id="camera-synchronization-mode-selection"><span class="section-number">1.6.3.3.2. </span>Camera Synchronization Mode Selection<a class="headerlink" href="#camera-synchronization-mode-selection" title="Link to this heading">¶</a></h3>
 <p>Sensor exposure output usually supports Master mode (active exposure output. According to configurations, frames are captured/output as long as the stream is enabled) and Slave mode (waits for trigger to output; only outputs after being triggered). Master mode is used by default during general operation, while Slave mode is used for synchronized output.</p>
 <p>The following shows a description of the AR0820 module’s Slave mode:</p>
-<p><img alt="image50" src="../../../_images/image501.png"/></p>
+<p><img alt="image50" src="../../../_images/image50.png"/></p>
 <p>Slave mode has various sync methods, with Shutter Sync being commonly used:
 In this method, the image is output at a fixed time after the trigger (ensuring FS timestamp alignment). Trigger signals are not missed, even if they arrive during image output.</p>
-<p><img alt="image51" src="../../../_images/image512.png"/></p>
+<p><img alt="image51" src="../../../_images/image51.png"/></p>
 <p>Configurations include:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">Refer</span> <span class="n">to</span><span class="p">:</span> <span class="n">utility</span><span class="o">/</span><span class="n">sensor</span><span class="o">/</span><span class="n">inc</span><span class="o">/</span><span class="n">ar0820_setting</span><span class="o">.</span><span class="n">h</span>
 <span class="n">uint16_t</span> <span class="n">ar0820_trigger_standard_setting</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
@@ -839,7 +839,7 @@ In this method, the image is output at a fixed time after the trigger (ensuring 
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

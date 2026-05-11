@@ -47,7 +47,7 @@
   
   
     <title>3.17.2. 概览</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -679,7 +679,7 @@
 <li><p>Temperature Sensor和Voltage Sensor的数据获取。</p></li>
 <li><p>部分sensor阈值配置，包括软件alarm和硬件alarm。</p></li>
 </ol>
-<img alt="../../../_images/J6B_PVT.png" class="align-center" src="../../../_images/J6B_PVT.png"/>
+<img alt="../../../_images/J6B_PVT1.png" class="align-center" src="../../../_images/J6B_PVT1.png"/>
 <section id="id7">
 <h3 id="id7"><span class="section-number">3.17.2.4.1. </span>传感器说明<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <p>温度数值单位：m℃</p>
@@ -808,13 +808,13 @@ pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="
 <div><p>针对HighHyst和LowHyst，地平线在EB工程中提供了默认值。</p>
 <p>实际监测机制（例如Rising Alarm），只有温度值从小于HighHyst，到最终大于HighAlarm，才能触发硬件alarm。</p>
 </div></blockquote>
-<img alt="../../../_images/image110.png" class="align-center" src="../../../_images/image110.png"/>
+<img alt="../../../_images/image128.png" class="align-center" src="../../../_images/image128.png"/>
 </section>
 <section id="id9">
 <h3 id="id9"><span class="section-number">3.17.2.4.4. </span>软件Alarm<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <p>软件alarm是在硬件alarm基础上，为了提早发现温度电压异常，而设置的方案。</p>
 <p>MCU侧会在一个周期Task检查温度与电压，详见集成指导章节。</p>
-<img alt="../../../_images/image214.png" class="align-center" src="../../../_images/image214.png"/>
+<img alt="../../../_images/image218.png" class="align-center" src="../../../_images/image218.png"/>
 </section>
 <section id="id10">
 <h3 id="id10"><span class="section-number">3.17.2.4.5. </span>电压阈值配置<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>

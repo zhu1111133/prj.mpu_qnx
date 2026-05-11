@@ -24,19 +24,21 @@
 
 #include <ara/diag/generic_uds_service.h>       /*PRQA S 1012 ++*/
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
+#include <filesystem>
 #include <memory>
 #include <ostream>
 #include "serviceconditiontypes.hpp"
 #include <algorithm> // for find_if
 #include "otaclient_cmdline.hpp"
+#include "fileUtility.hpp"
 
-// PRQA S 2442, 5003, 4117, 2427, 4018 EOF 
+// PRQA S 2442, 5003, 4117, 2427, 4018, 4691 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 // 4117 # current unused variables will be updated later
 // 2427 # False positive: Vector copy constructor used, no direct fundamental type access
 // 4018 # Use switch for RIDs which need support SID 03 request result  
-
+// 4691 # Local initializer list contains two already-initialized path values; keeping the loop form is clearer than introducing a temporary container only for QAC
 namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
@@ -62,6 +64,31 @@ inline ara::core::ErrorCode MakeNrcError(ara::diag::DiagUdsNrcErrc nrc)
         domain,
         0
     );
+}
+
+inline bool cleanupInstallWorkDirs(const bosch::bsw::swupdate::log::Logger::Ptr& log)
+{
+    const bosch::bsw::String ucmmDir = "/ota/bsw/ucmm";
+    const bosch::bsw::String ucmDir = "/ota/bsw/ucm";
+    bool cleanupOk = true;
+    // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment.
+    for (const auto& dir : {ucmmDir, ucmDir}) {
+        if (!bosch::bsw::swupdate::utl::dirExists(dir)) {
+            continue;
+        }
+
+        std::error_code ec;
+        const auto removed = std::filesystem::remove_all(dir.c_str(), ec);
+        if (ec) {
+            cleanupOk = false;
+            Log_Warn(log) << "failed to clean install dir: " << dir << ", ec=" << ec.message();
+        }
+        else {
+            Log_Info(log) << "cleaned install dir: " << dir << ", removed=" << removed;
+        }
+    }
+    // coco end
+    return cleanupOk;
 }
 }  // namespace
 
@@ -228,18 +255,45 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
         const swupdate::com::UpgradeResultType currentUpgradeResult = m_paraRef.dataMgr->getUpgradeResult();
         const Bool awaitingNotify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
+        Bool doingCampaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
+        Bool startUpdateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
+        Bool startActivateFlag = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
+        Bool startRevertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);
         // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment. It is a configuration-dependent feature.
         const Bool finishState = (currentUpgradeResult == swupdate::com::UpgradeResultType::kCloneSucceed
                                   || currentUpgradeResult == swupdate::com::UpgradeResultType::kFinalSucceed
                                   || currentUpgradeResult == swupdate::com::UpgradeResultType::kActivateSucceed
                                   || currentUpgradeResult == swupdate::com::UpgradeResultType::kInstallSucceed);
         if (awaitingNotify && finishState) {
+        
+            // Minimal relaxation: if campaign markers are all cleared, treat this as stale notify state
+            // and allow a new DD03 instead of blocking forever when DA notify ack is unavailable.
+            if (!doingCampaign && !startUpdateFlag && !startActivateFlag && !startRevertFlag) {
+                Log_Warn(m_paraRef.log) << "Start() Install found stale NeedNotifyResult in finished state, clear and continue.";
+                OtaPersistence::setNeedNotifyResultFlag(m_paraRef.persistence, false);
+            }
+            else {
+                Log_Warn(m_paraRef.log) << "Start() Install rejected: previous campaign finished and awaiting reboot acknowledgement.";
+                promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
+                break;
+            }
+        }
         // coco end
+        // DD03 re-entrance check, if campaign is already running, give NRC 0x24
+        if (doingCampaign || startUpdateFlag || startActivateFlag || startRevertFlag) {
             Log_Warn(m_paraRef.log) << "Start() Install rejected: previous campaign finished and awaiting reboot acknowledgement.";
             promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
             break;
         }
-        
+
+        // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment.
+        if (!cleanupInstallWorkDirs(m_paraRef.log)) {
+            Log_Warn(m_paraRef.log) << "Start() Install rejected: pre-install cleanup failed.";
+            promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
+            break;
+        }
+        // coco end
+
         // coco begin validated: stub getSecureBootMode returns 0; secure boot install path and nested security-verify failure branch unreachable in UT.
         auto secureboot_result = ota_is_secureboot();
         if (secureboot_result.is_secureboot == false) {
@@ -301,7 +355,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     default: {
         // should not reach here, but give print and NRC
         Log_Error(m_paraRef.log) << "Unhandled RID 0x" << std::hex << routineId;
-        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
+        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
         break;
     }
     // coco end
@@ -311,6 +365,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 }
 
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+// coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release.
 DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     Log_Debug(m_paraRef.log) << "RequestResults() rid is " << routineId;

@@ -47,7 +47,7 @@
   
   
     <title>3.16.4. 集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -608,8 +608,8 @@
 <li><p>MCU上电后，MCU各个Firewall的每个region都默认开放secure master读写权限；non-secure master无读写权限。</p></li>
 <li><p>MCU这边的Firewall所有的master默认都被remap到ID31。如果要单独控制某个master的访问权限，需要先将其remap到一个新的单独的Remap_ID上。</p></li>
 <li><p>Acore在启动过程中，在BL31/U-Boot阶段是secure master；进入kernel之后会变成non-secure master。</p></li>
-<li><p>Firewall的region首地址需要4K对齐，同时整个region保护的范围需要是4K整数倍。保护的范围是[start， end+4K)，这里start和end表示从region寄存器读出来的值。</p></li>
-<li><p>一个master对一个地址空间的访问，经过的firewall可能有多个，访问链路上任何一个firewall对该master的权限检测不过，访问就会失败。</p></li>
+<li><p>Firewall的region首地址需要4KB对齐，同时整个region保护的范围需要是4KB整数倍。保护的范围是[start， end+4KB)，这里start和end表示从region寄存器读出来的值。</p></li>
+<li><p>一个master对一个地址空间的访问，经过的firewall可能有多个，访问链路上任何一个firewall对该master的权限检测不通过，访问就会失败。</p></li>
 <li><p>如果一个master是secure master，那么就只判断该master是否有读写权限；如果一个master是non-secure master，既要判断该master是否有读写权限，也要看该区域non-secure master读写权限是否也检查通过。</p></li>
 <li><p>如果firewall配置上两个region重叠了一部分区域，这个重叠部分区域的权限会是按照两者中更严格的权限进行判断；比如可读可写和只读，就会按照只读权限判断。</p></li>
 <li><p>Firewall上可以锁一个region的寄存器，这种情况除非reset，否则该region的寄存器不可再修改。也可以锁某个firewall的整体寄存器，这种情况可通过相关API解锁。</p></li>
@@ -657,11 +657,11 @@
 <span class="n">Firewall_RegionAddress</span><span class="w"> </span><span class="n">addr</span><span class="p">;</span>
 <span class="n">addr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
 
-<span class="c1">// 注意起始地址需要是4K对齐的</span>
+<span class="c1">// 注意起始地址需要是4KB对齐的</span>
 <span class="n">addr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">SRAM_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
 <span class="n">Firewall_SetRegionStartAddr</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">addr</span><span class="p">);</span>
 
-<span class="c1">// 注意region的end和start得到的长度需要是4K的整数倍</span>
+<span class="c1">// 注意region的end和start得到的长度需要是4KB的整数倍</span>
 <span class="n">addr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">NON_SECURE_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
 <span class="n">Firewall_SetRegionEndAddr</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">addr</span><span class="p">);</span>
 
@@ -695,11 +695,11 @@
 <span class="n">setting</span><span class="p">.</span><span class="n">WriteAttr</span><span class="p">.</span><span class="n">ID_Attr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0000000F</span><span class="p">;</span>
 
 <span class="n">setting</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
-<span class="c1">// 注意起始地址需要是4K对齐的</span>
+<span class="c1">// 注意起始地址需要是4KB对齐的</span>
 <span class="n">setting</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">SRAM_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
 
 <span class="n">setting</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
-<span class="c1">// 注意region的end和start得到的长度需要是4K的整数倍</span>
+<span class="c1">// 注意region的end和start得到的长度需要是4KB的整数倍</span>
 <span class="n">setting</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">NON_SECURE_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
 
 <span class="c1">// bit0对应non-secure master读的权限配置；bit1对应non-secure master写权限配置</span>

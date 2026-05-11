@@ -168,33 +168,18 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         };
 
         strategy.subFunctionRules[0xFF12u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0xFF13u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
-        };
-
-        strategy.subFunctionRules[0xFF14u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0xFF11u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0x0204u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0xFF15u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.defaultSubFunctionRule = { unknownRidCheck };
@@ -300,8 +285,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
         strategy.globalChecks = {
             MakeDataLengthCheck(4u, 4096u),
-            MakeSessionCheck({PROGRAMMING_SESSION}),      
-            MakeSecurityCheck(SECURITY_LEVEL2),
             businessLogicCheck
         };
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };
@@ -316,10 +299,22 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             return kNoError; 
         };
 
+        auto transferDataLengthCheck = [](const CheckContext& ctx) -> UdsNrc {
+            if (!ctx.hasData || ctx.reqDataLen < 1u || ctx.reqDataLen > 4194305u) {
+                return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;// 4194305u = exclude SID 36, index + MAX 4M
+            }
+
+            // Download path (34 / 38 write modes) requires: blockSequenceCounter + payload.
+            // Upload path (38 04) allows tester request with only blockSequenceCounter.
+            if (ctx.transferDirection == TransferDirection::Download && ctx.reqDataLen < 2u) {
+                return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
+            }
+
+            return kNoError;
+        };
+
         strategy.globalChecks = {
-            MakeDataLengthCheck(REQ_DATA_36_MIN, REQ_DATA_36_MAX),
-            MakeSessionCheck({PROGRAMMING_SESSION}),      
-            MakeSecurityCheck(SECURITY_LEVEL2)       
+            transferDataLengthCheck,
         };
 
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };
@@ -335,9 +330,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         };
 
         strategy.globalChecks = {
-            MakeDataLengthCheck(0u, 0u),
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
+            MakeDataLengthCheck(0u, 0u)
         };
 
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };
@@ -405,13 +398,13 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             
             // Check if DFI exists
             if (ctx.reqDataLen <= offsetAfterPath) {
-                return UdsNrc::kRequestOutOfRange;
+                return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
             }
 
             // Offset of FSL
             size_t offsetFSL = offsetAfterPath + 1u;
             if (ctx.reqDataLen <= offsetFSL) {
-                return UdsNrc::kRequestOutOfRange;
+                return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
             }
             
             uint8_t fsl = ctx.reqDataPtr[offsetFSL];
@@ -426,7 +419,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             size_t expectedTotalLen = offsetFSL + 1u + (1u * static_cast<size_t>(fsl));//BYD requirement, only one file size
             
             if (ctx.reqDataLen < expectedTotalLen) {
-                return UdsNrc::kRequestOutOfRange;
+                return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
             }
 
             // Parse File Size Uncompressed (FSUC) for range check
@@ -478,26 +471,65 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
             // Read operation length must be exact
             if (ctx.reqDataLen != expectedLen) {
-                return UdsNrc::kRequestOutOfRange;
+                return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
             }
 
             return kNoError;
         };
 
+        // --- Checkers for Delete Operation (Mode 02: Delete) ---
+        // Structure: MoOP(1) + FPL(2) + Path(FPL)
+        auto deleteOpLengthCheck = [](const CheckContext& ctx) -> UdsNrc {
+            // Min: MoOP(1) + FPL(2) = 3 bytes to read FPL
+            if (!ctx.hasData || ctx.reqDataLen < 3u) {
+                return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
+            }
+            return kNoError;
+        };
+
+        auto deleteOpLogicCheck = [](const CheckContext& ctx) -> UdsNrc {
+            const uint16_t fpl = (static_cast<uint16_t>(ctx.reqDataPtr[1]) << 8u) | ctx.reqDataPtr[2];
+
+            if (fpl == 0u || fpl > 255u) {
+                return UdsNrc::kRequestOutOfRange;
+            }
+
+            // Expected exact length for delete mode (no DFI / file-size fields)
+            const size_t expectedLen = 3u + static_cast<size_t>(fpl);
+            if (ctx.reqDataLen != expectedLen) {
+                return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
+            }
+
+            return kNoError;
+        };
+
+        // --- Mode 01: Add File ---
+        strategy.subFunctionRules[0x01u] = {
+            writeOpLengthCheck,  // NRC 0x13 
+            writeOpLogicCheck,   // NRC 0x31 
+        };
+
+        // --- Mode 02: Delete File ---
+        strategy.subFunctionRules[0x02u] = {
+            deleteOpLengthCheck,
+            deleteOpLogicCheck
+        };
         // --- Mode 03: Replace File ---
         strategy.subFunctionRules[0x03u] = {
             writeOpLengthCheck,
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2),
             writeOpLogicCheck            
         };
 
         // --- Mode 06: Resume File ---
         strategy.subFunctionRules[0x06u] = {
             writeOpLengthCheck,
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2),
             writeOpLogicCheck
+        };
+
+        // --- Mode 04: Read File ---
+        strategy.subFunctionRules[0x04u] = {
+            readOpLengthCheck,   // NRC 0x13 if fail
+            readOpLogicCheck    // NRC 0x31 if fail
         };
 
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };

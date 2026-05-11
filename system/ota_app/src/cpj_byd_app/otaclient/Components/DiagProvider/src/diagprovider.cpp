@@ -24,6 +24,7 @@
 #include "message_diag.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
+#include "otaclient_cmdline.hpp"
 
 /* PRQA S 2442,5003 EOF */
 
@@ -32,10 +33,11 @@ namespace
 inline std::string toString(const bosch::bsw::otaclient::UDS_38_RequestingtoTransferFile& requestingtoTransferFile)
 {
     std::ostringstream out;
+    const std::string safeFilePath(requestingtoTransferFile.filePath.begin(), requestingtoTransferFile.filePath.end());
     out << "requestingtoTransferFile= ";
     //std::ios::fmtflags ostFlag(out.flags());
     out << "workmode: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoTransferFile.workmode) << " ";
-    out << "filePath: " << requestingtoTransferFile.filePath.data() << " ";
+    out << "filePath: " << safeFilePath << " ";
     out << "dataForamt: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoTransferFile.dataForamt) << " ";
     out << "fileSizeParameterLen: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoTransferFile.fileSizeParameterLen) << " ";
     out << "fileSize: " << std::hex << requestingtoTransferFile.fileSize << " ";
@@ -147,14 +149,15 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     //    m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
     //}
     Log_Info(m_paraRef.log) << "sync update state to --> " << static_cast<UInt32>(m_installStatus) << " " << DiagGetResultInd::str(m_installStatus);
+    const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str()); //PRQA S 2427, 5024, 5031, 5368
+    if (ret != 0)
+    {
+        Log_Error(m_paraRef.log) << "Write m_installStatus to ota_install_status.txt failed!";
+    }
 
     //reset the flag for resume feature, NRC24- When file transfer finished and 38 06 return NRC24
     OtaPersistence::setFileTransferFinishedFlag(m_paraRef.persistence, false);
     Log_Info(m_paraRef.log) << "Reset File transfer finished flag to false";
-
-    //temp change, init value of SecureBootMode and DummySecurityContainer flag
-    OtaPersistence::setSecureBootMode(m_paraRef.persistence, true);
-    OtaPersistence::setDummySecurityContainer(m_paraRef.persistence, true);
 
     registerEventCallback(MsgId::kDiagGetResultInd,
 // PRQA S 2755    ++ // Auto-added QAC suppression
@@ -169,7 +172,7 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagMd5Check,
                           std::bind(&DiagProvider::diagFileMd5ValidationRes, this, std::placeholders::_1));
-	registerEventCallback(MsgId::kDiagSecurityVerify,
+    registerEventCallback(MsgId::kDiagSecurityVerify,
                           std::bind(&DiagProvider::diagSecurityVerifyRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
@@ -218,9 +221,6 @@ void DiagProvider::startServer()
 
     auto softwareInstallProgressCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Install_Progress_Check"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(softwareInstallProgressCheckPtr));
-
-    auto softwareInstallStatusCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Install_Status_Check"), this->shared_from_this());
-    m_diagDownloadRidVector.push_back(std::move(softwareInstallStatusCheckPtr));
 
     auto fileMD5ValidationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_File_MD5_Validation"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(fileMD5ValidationPtr));
@@ -519,15 +519,24 @@ Future<RID_FF12_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
-    const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-    auto msgPtr = (SecureBootMode == 0U) ? std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SW_PACKAGE_PATH):
-                                           std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH);
+    auto secureboot_result = ota_is_secureboot();
+    if (secureboot_result.is_secureboot == false) {
+        if (secureboot_result.error != CmdlineParseError::Success) {
+            Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", install with non-sec container path:" << ota_paths::SW_PACKAGE_PATH;
+        } else {
+            Log_Debug(m_paraRef.log) << "Secureboot disabled, install with non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        }
+    } else {
+        Log_Debug(m_paraRef.log) << "Secureboot enabled, install with decrypted container path:" << ota_paths::SECURE_DECRYPT_CONTAINER_PATH;
+    }
+    auto msgPtr = (secureboot_result.is_secureboot) ? std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH):
+                                           std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SW_PACKAGE_PATH);
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    // Do NOT wait here — result arrives asynchronously via diagVersionInstallationRes callback
+    // Do NOT wait here,result arrives asynchronously via diagVersionInstallationRes callback
     return f;
 }
 
@@ -540,6 +549,11 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
+    const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str()); //PRQA S 2427, 5024, 5031, 5368
+    if (ret != 0)
+    {
+        Log_Error(m_paraRef.log) << "Write m_installStatus to ota_install_status.txt failed!";
+    }
     const RID_FF12_VersionInstallationStartAck ridFF12VersionInstallationStartAck{RID_FF12_VersionInstallationStartAck::IndicatesType::Successful};
     // if (!msg.isError()) {
     //     DiagUpgradeStartRes& diagUpgradeStartRes = static_cast<DiagUpgradeStartRes&>(msg);
@@ -631,32 +645,6 @@ Future<RID_FF13_SoftwareInstallProgressCheckStartAck> DiagProvider::diagSoftware
 
     return f;
 }
-
-Future<RID_FF14_SoftwareInstallStatusCheckStartAck> DiagProvider::diagSoftwareInstallStatusCheck()
-{
-    Promise<RID_FF14_SoftwareInstallStatusCheckStartAck> p;
-    Future<RID_FF14_SoftwareInstallStatusCheckStartAck> f = p.get_future();
-
-    RID_FF14_SoftwareInstallStatusCheckStartAck ridFF14SoftwareInstallStatusCheckAck{};
-    Log_Info(m_paraRef.log) << "diagSoftwareInstallStatusCheck " << DiagGetResultInd::str(m_installStatus);
-    if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kUpdateSucceed)
-    {
-        ridFF14SoftwareInstallStatusCheckAck.installStatus = RID_FF14_SoftwareInstallStatusCheckStartAck::IndicatesType::Successful;
-    }
-    else if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstalling
-        || m_installStatus == DiagGetResultInd::DiagGetResultDef::kVerifying
-        || m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallSucceed)
-    {
-        ridFF14SoftwareInstallStatusCheckAck.installStatus = RID_FF14_SoftwareInstallStatusCheckStartAck::IndicatesType::InProgress;
-    }
-    else 
-    {
-        ridFF14SoftwareInstallStatusCheckAck.installStatus = RID_FF14_SoftwareInstallStatusCheckStartAck::IndicatesType::Failure;
-    }
-    p.set_value(ridFF14SoftwareInstallStatusCheckAck);
-
-    return f;
-}
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
@@ -674,6 +662,11 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
             m_installStatus = diagGetResultInd->installStatus();
             Log_Trace(m_paraRef.log) << "Progress:" << std::hex << static_cast<UInt32>(m_installProgress);
             Log_Trace(m_paraRef.log) << "Status:" << DiagGetResultInd::str(m_installStatus);
+            const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str()); //PRQA S 2427, 5024, 5031, 5368
+            if (ret != 0)
+            {
+                Log_Error(m_paraRef.log) << "Write m_installStatus to ota_install_status.txt failed!";
+            }
         }
         else {
             Log_Warn(m_paraRef.log) << "not DiagGetResultInd msg";
@@ -749,6 +742,11 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
                 Log_Error(m_paraRef.log) << "diagSecurityVerifyRes: security verify failed, marking progress 0xFF";
                 m_installProgress = 0xFFU;
                 m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifyFailed;
+                const Int32 ret = system(("echo " + std::to_string(static_cast<UInt32>(m_installStatus)) + " > /ota/ota_install_status.txt").c_str()); //PRQA S 2427, 5024, 5031, 5368
+                if (ret != 0)
+                {
+                    Log_Error(m_paraRef.log) << "Write m_installStatus to ota_install_status.txt failed!";
+                }
             }
         }
         else {

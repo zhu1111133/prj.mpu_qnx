@@ -75,7 +75,7 @@ STRUCT_END(HighPriFrame)
 	.align	16
 LABEL(_Pri_,_Stack):	.space	PRI_N_STACK_SIZE + HESF_TOTALSIZE
 
-	.extern _NMI_Handler
+	// .extern _NMI_Handler
 
 #if HAVE_XSR
 	.data

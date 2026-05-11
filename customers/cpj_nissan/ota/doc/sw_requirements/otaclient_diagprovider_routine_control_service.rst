@@ -287,6 +287,33 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x21 = Failure
                0x22 = Inprogress
 
+   Internal processing flow:
+
+   .. code-block:: text
+
+      Case 1: Current state is Idle
+         Tester 02A4 -> DiagProvider (already Idle, no cancel needed)
+            -> send NissanDiagReprogrammingReq to NSM
+            -> NSM: kIdle -> kIdle (no-op, success)
+            -> DiagProvider responds 71 01 02 A4 20 00
+
+      Case 2: Current state is non-Idle (e.g. CopyingInProgress, ErrorDetected)
+         Tester 02A4 -> DiagProvider
+            -> Step 1: send FuncCancelAsRevertReq to FunctionManager
+            -> Step 2: FuncIdle acks DiagProvider immediately (DiagUpgradeStartRes)
+            -> Step 3: FuncIdle forwards FuncCancelAsRevertReq to UCMMRequester
+            -> Step 4: UCMMRequester calls UCMM Revert()
+               - If Revert succeeds: set kRevertSucceed
+               - If Revert fails (e.g. NotAbleToRevertPackages after cold boot): set kRevertFailed
+            -> Step 5: UCMMRequester calls UCMM Finish() to reset UCMM back to idle state
+               (without Finish(), UCMM stays busy and subsequent TransferVehiclePackage fails with ServiceBusy)
+            -> Step 6: UCMMRequester sends FuncCancelAsRevertRes to FuncIdle
+            -> Step 7: DiagProvider receives FM ack, sets force-idle hold flag
+               (blocks any async FOTA status updates like kUpdateErrorDetected during 02A4)
+            -> Step 8: DiagProvider sends NissanDiagReprogrammingReq to NSM
+            -> Step 9: NSM: current state -> kIdle (kDiagnosticReprogrammingRequest)
+            -> Step 10: DiagProvider responds 71 01 02 A4 20 00, clears force-idle hold
+
 
 .. req-sw:: RoutineControl service for switch A/B bank (RID 02A2)
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_09
@@ -308,6 +335,69 @@ The following chapter describes all requirements for `OTA dia routine control se
    allowing the tester to switch the active A/B flash bank. On success, the FOTA status shall transition to
    SwitchInProgress (0x05). The routineInfo byte indicates the result and the bankNumber byte reflects the
    active bank actually set.
+
+   Internal processing flow:
+
+   .. code-block:: text
+
+      Tester 02A2 -> DiagRoutine::Start()
+         -> DiagProvider::diagRid02A2SwitchAbBankStart()
+            -> Step 1: send NissanSwitchRequestReq to NSM (EventNissanStateMgr)
+            -> Step 2: NissanStateMachine::SwitchRequest() receives msg
+            -> Step 3: handleEvent(kSwitchRequest) -> processEventInternal()
+            -> Step 4: Guard check: checkVehicleConditionCached()
+               - Returns m_vehicleConditionMet (cached by cyclic monitor thread)
+               - If false -> guard fails -> NRC22
+               - If true  -> transition kReadyForActivation -> kSwitchInProgress
+            -> Step 5: switchInProgressHandler() executes
+            -> Step 6: NissanSwitchRequestRes sent back to DiagProvider
+            -> Step 7: DiagProvider calls ota_tool to set boot chain
+            -> Step 8: DiagProvider responds 71 01 02 A2 20 XX
+
+   Vehicle condition monitoring (background):
+
+   .. code-block:: text
+
+      When NSM enters kVehicleConditionCheckInProgress or kReadyForActivation,
+      a cyclic monitor thread is started:
+
+         vehicleConditionMonitorThread() runs every 1s:
+            -> checkVehicleCondition() sends DiagGetVehicleStatusReq to FunctionManager
+            -> FunctionManager starts VehicleDataRequester query thread
+            -> Queries MCU: Vehicle Speed, Vehicle State, SW Version
+            -> Returns DiagGetVehicleStatusRes (pass/fail)
+            -> Updates m_vehicleConditionMet (cached flag)
+
+         If in kVehicleConditionCheckInProgress and condition met:
+            -> handleEvent(kVehicleConditionMet)
+            -> transition to kReadyForActivation
+            -> readyForActivationHandler() starts new monitor thread
+
+         If in kReadyForActivation and condition degraded:
+            -> handleEvent(kVehicleConditionNotMet)
+            -> transition back to kVehicleConditionCheckInProgress
+
+   Bug fixes applied:
+
+   .. code-block:: text
+
+      Fix 1 - Guard deadlock (GetVehicleStatus timeout):
+         Problem: checkVehicleCondition() was used as the guard for kSwitchRequest.
+                  It sends DiagGetVehicleStatusReq and waits for response on the
+                  same NSM message handler thread -> deadlock -> 5s timeout.
+         Fix:     Added checkVehicleConditionCached() that reads m_vehicleConditionMet
+                  (atomic bool updated by the cyclic monitor thread).
+                  Guard for kSwitchRequest now uses the cached version.
+
+      Fix 2 - Monitor thread race condition:
+         Problem: When monitor thread A transitions kVehicleConditionCheckInProgress
+                  -> kReadyForActivation, readyForActivationHandler() starts new
+                  thread B. Thread A then exits the while loop and sets
+                  m_vehicleMonitorRunning = false, killing thread B.
+         Fix:     Added m_monitorGeneration counter. Each thread captures its
+                  generation at start. On exit, only clears m_vehicleMonitorRunning
+                  if generation still matches (no newer thread was started).
+
 
    The request and response message format is as below:
 

@@ -1,19 +1,19 @@
 diff --git a/hardware/minsys-qnx/images/hobot_j6b.build b/hardware/minsys-qnx/images/hobot_j6b.build
-index 4383556e23..50e2457d11 100755
+index 4b3230518e..1e5b95839d 100644
 --- a/hardware/minsys-qnx/images/hobot_j6b.build
 +++ b/hardware/minsys-qnx/images/hobot_j6b.build
-@@ -62,8 +62,8 @@
+@@ -67,8 +67,8 @@
  	waitfor /dev/service_ctl 10
  
  	waitfor /dev/pf
 -	pfctl -f /etc/pf.conf
 -	pfctl -e
-+	#enable firewall
-+	p/etc/init.d/firewall.sh &
++	#enable firewal
++	etc/init.d/firewall.sh &
  
  	[+session] ksh &
  
-@@ -291,6 +291,7 @@ fi
+@@ -300,6 +300,7 @@ fi
  [uid=0 gid=0 perms=644] /etc/runtime_config=../../../install/etc/runtime_config
  [uid=0 gid=0 perms=644] /etc/pf.os=../../../install/etc/pf.os
  [uid=0 gid=0 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
@@ -21,7 +21,7 @@ index 4383556e23..50e2457d11 100755
  [uid=0 gid=0 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
  [uid=0 gid=0 perms=755] /usr/bin/safety_check.sh=../../../install/aarch64le/bin/safety_check.sh
  ################################################################################################
-@@ -410,6 +411,7 @@ qnxdriver:x:1001
+@@ -434,6 +435,7 @@ qnxdriver:x:1001
  [uid=0 gid=0 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
  [uid=0 gid=0 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
  [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh

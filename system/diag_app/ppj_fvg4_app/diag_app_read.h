@@ -9,7 +9,7 @@ namespace diagapp {
 
 class MyReadWrite : public DataIdentifier_MyPort {
 public:
-     MyReadWrite(const ara::core::StringView& root_ctx);
+    MyReadWrite(const ara::core::StringView& root_ctx);
     
     ara::core::Future<DataIdentifier_MyPort::Output> Read(
         const ara::diag::MetaInfo& meta_info,
@@ -18,13 +18,21 @@ public:
 
 class Read_OTA_Mode : public DataIdentifier_MyPort {
 public:
-     Read_OTA_Mode(const ara::core::StringView& root_ctx);
+    Read_OTA_Mode(const ara::core::StringView& root_ctx);
     
     ara::core::Future<DataIdentifier_MyPort::Output> Read(
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 };
 
+class Read_Active_Session : public DataIdentifier_MyPort {
+public:
+     Read_Active_Session(const ara::core::StringView& root_ctx);
+    
+    ara::core::Future<DataIdentifier_MyPort::Output> Read(
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+};
 } // namespace diagapp
 
 #endif
