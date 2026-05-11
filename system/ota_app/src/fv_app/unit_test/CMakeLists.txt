@@ -140,17 +140,49 @@ add_gtest_rabbit(
     NAME "ota_app_FvApp_Ucm_Executable_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucm/Executable/src/componentsmanager_unittest.cpp
-        ${FV_APP_TEST_ROOT}/Ucm/Executable/src/Exe_PkgManager_unittest.cpp
     SOURCES_UNDER_TEST
         ${FV_APP_SOURCE_ROOT}/Ucm/Executable/src/componentsmanager.cpp
-        # Exe_PkgManager.cpp: not appearing in Coco coverage report (no instrumentable code or excluded)
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Executable/src/Exe_PkgManager.cpp
     LIBRARIES
         fv_app_executable_ut_test
         int::unittest_settings
 )
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Executable_unittest)
+
+add_library(fv_app_exe_pkgmanager_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucm/Executable/src/Exe_PkgManager.cpp
+)
+target_include_directories(fv_app_exe_pkgmanager_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucm/Executable/src/exe_stub
+        ${FV_APP_TEST_ROOT}/Ucm/Executable/src/exe_stub/ara
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
+target_compile_options(fv_app_exe_pkgmanager_ut_test
+    PRIVATE
+    -fkeep-inline-functions
+        -include
+        ${FV_APP_TEST_ROOT}/Ucm/Executable/src/exe_stub/exe_types.hpp
+)
+target_compile_definitions(fv_app_exe_pkgmanager_ut_test
+    PRIVATE
+        main=Exe_PkgManager_main
+        COMPONENTSMANAGER_HPP
+        sleep=exe_stub_sleep
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucm_Executable_ExePkgManager_unittest"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucm/Executable/src/Exe_PkgManager_main_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucm/Executable/src/Exe_PkgManager.cpp
+    LIBRARIES
+        fv_app_exe_pkgmanager_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Executable_ExePkgManager_unittest)
 
 add_library(fv_app_ucmprovider_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/UcmProvider/src/ucmprovider.cpp
@@ -486,6 +518,40 @@ add_gtest_rabbit(
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Executable_unittest)
 
+add_library(fv_app_exe_vpkgmanager_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Executable/src/Exe_VpkgManager.cpp
+)
+target_include_directories(fv_app_exe_vpkgmanager_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucmm/Executable/src/exe_stub
+        ${FV_APP_TEST_ROOT}/Ucmm/Executable/src/exe_stub/ara
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
+target_compile_options(fv_app_exe_vpkgmanager_ut_test
+    PRIVATE
+        -include
+        ${FV_APP_TEST_ROOT}/Ucmm/Executable/src/exe_stub/exe_types.hpp
+)
+target_compile_definitions(fv_app_exe_vpkgmanager_ut_test
+    PRIVATE
+        main=Exe_VpkgManager_main
+        COMPONENTSMANAGER_HPP
+        sleep=exe_stub_sleep
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucmm_Executable_ExeVpkgManager_unittest"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucmm/Executable/src/Exe_VpkgManager_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Executable/src/Exe_VpkgManager.cpp
+    LIBRARIES
+        fv_app_exe_vpkgmanager_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Executable_ExeVpkgManager_unittest)
+
 if(TARGET test)
     add_dependencies(test
         ota_app_FvApp_Ucm_Components_DriveUpdater_unittest
@@ -503,6 +569,8 @@ if(TARGET test)
         ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_unittest
         ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_FuncMgr_unittest
         ota_app_FvApp_Ucm_Executable_unittest
+        ota_app_FvApp_Ucm_Executable_ExePkgManager_unittest
         ota_app_FvApp_Ucmm_Executable_unittest
+        ota_app_FvApp_Ucmm_Executable_ExeVpkgManager_unittest
     )
 endif()
