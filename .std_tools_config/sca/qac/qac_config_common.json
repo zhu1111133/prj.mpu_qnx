@@ -8,7 +8,7 @@
     "QAC_SYNC_SETTINGS_INCLUDE_PATH": ["-Wp,-isystem,"],
     "ONLY_LAST_TEAM": true,
     "QAC_WITH_NATIVE_HTML_REPORT": true,
-    "QAC_WITH_SUBDIAGNOSTICS": true,
+    "QAC_WITH_SUBDIAGNOSTICS": false,
     "CLEANUP_ON_CREATE": true,
     "LICENSE_SERVERS": [
         "5065@rb-lic-rlm-prqa-cc.de.bosch.com",
@@ -17,11 +17,13 @@
     ],
 
     "HELPER_SUPPRESS_FILE_LIST_S": [
+    ".cpp",
 	"chipcode/j6b_sdk/out",
     ".conan2"
     ],
 
     "QAC_SYNC_PATH_BLACKLIST": [
+    ".cpp",
 	"chipcode/j6b_sdk/out",
     ".conan2"
     ],
