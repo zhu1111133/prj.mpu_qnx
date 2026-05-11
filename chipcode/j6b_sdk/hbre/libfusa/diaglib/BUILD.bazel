@@ -20,8 +20,16 @@ cc_library(
         "IPC_QNX",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/external/liblog/include",
-        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libfusa/diaglib",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libfusa/diaglib/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libfusa/diaglib/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libfusa/diaglib/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libfusa/diaglib/src",
         "-Wall",
     ],
     implementation_deps = [
@@ -31,8 +39,15 @@ cc_library(
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "diaglib_headers",
-    actual = ":diaglib",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )

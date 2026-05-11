@@ -23,17 +23,24 @@ cc_library(
         "NDEBUG",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/external/liblog/include",
-        "-Ichipcode/j6b_sdk/install/usr/include",
-        "-Ichipcode/j6b_sdk/hbre/libhbmem/inc",
-        "-Ichipcode/j6b_sdk/hbre/camsys/include",
-        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/include",
-        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf",
-        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/gdc",
-        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/pym",
-        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/sth",
-        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/utils",
-        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/vin",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/src/vpfhl",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/src/vpfhl/gdc",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/src/vpfhl/pym",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/src/vpfhl/sth",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/src/vpfhl/utils",
         "-Wall",
     ],
     implementation_deps = [
@@ -46,14 +53,36 @@ cc_library(
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "vpfhl_headers",
-    actual = ":vpfhl",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src/vpfhl",
+        "src/vpfhl/gdc",
+        "src/vpfhl/pym",
+        "src/vpfhl/sth",
+        "src/vpfhl/utils",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "libvpfhl_headers",
-    actual = ":vpfhl",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src/vpfhl",
+        "src/vpfhl/gdc",
+        "src/vpfhl/pym",
+        "src/vpfhl/sth",
+        "src/vpfhl/utils",
+    ],
     visibility = ["//visibility:public"],
 )

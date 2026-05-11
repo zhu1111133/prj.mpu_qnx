@@ -12,11 +12,24 @@ cc_library(
         "include",
         "src",
     ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/boardinfo",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/boardinfo/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/boardinfo/src",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "boardinfo_headers",
-    actual = ":boardinfo",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )

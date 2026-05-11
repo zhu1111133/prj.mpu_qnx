@@ -10,17 +10,18 @@ cc_library(
     includes = [
         ".",
     ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "hrut_remoteproc_log_headers",
-    actual = ":hrut_remoteproc_log",
-    visibility = ["//visibility:public"],
-)
-
-alias(
-    name = "log_headers",
-    actual = ":hrut_remoteproc_log",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
     visibility = ["//visibility:public"],
 )

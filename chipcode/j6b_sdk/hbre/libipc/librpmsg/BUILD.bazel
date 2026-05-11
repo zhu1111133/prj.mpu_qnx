@@ -9,6 +9,8 @@ cc_library(
     textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
+        "aarch64",
+        "aarch64/so.le",
         "include",
         "src",
     ],
@@ -19,25 +21,47 @@ cc_library(
         "USER_API_VERSION_PATCH=0",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/librpmsg",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/librpmsg/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/librpmsg/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/librpmsg/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/librpmsg/src",
         "-Wall",
-        "-g",
     ],
     implementation_deps = [
-        "//chipcode/j6b_sdk/hbre/hbutils/log:log_headers",
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
     ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "rpmsg_headers",
-    actual = ":rpmsg",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "librpmsg_headers",
-    actual = ":rpmsg",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )

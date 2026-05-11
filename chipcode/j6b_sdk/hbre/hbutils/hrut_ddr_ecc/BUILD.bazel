@@ -12,13 +12,18 @@ cc_library(
         ".",
     ],
     copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_ddr_ecc",
         "-march=armv8-a+crc",
     ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "hrut_ddr_ecc_headers",
-    actual = ":hrut_ddr_ecc",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
     visibility = ["//visibility:public"],
 )

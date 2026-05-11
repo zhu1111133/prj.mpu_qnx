@@ -10,11 +10,18 @@ cc_library(
     includes = [
         ".",
     ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/qveeprom",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "qveeprom_headers",
-    actual = ":qveeprom",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
     visibility = ["//visibility:public"],
 )

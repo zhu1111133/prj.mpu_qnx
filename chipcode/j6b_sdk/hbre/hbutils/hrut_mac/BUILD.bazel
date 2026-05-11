@@ -13,16 +13,26 @@ cc_library(
         "./../veeprom/include",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/hbre/hbutils/qveeprom",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_mac",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_mac/./",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_mac/./../veeprom/include",
     ],
     implementation_deps = [
-        "//chipcode/j6b_sdk/hbre/hbutils/qveeprom:qveeprom_headers",
+        "//chipcode/j6b_sdk/hbre/hbutils:hbutils_headers",
     ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "hrut_mac_headers",
-    actual = ":hrut_mac",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "./",
+        "./../veeprom/include",
+    ],
     visibility = ["//visibility:public"],
 )

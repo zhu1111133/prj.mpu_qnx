@@ -11,11 +11,12 @@ cc_library(
         "src",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/external/liblog/include",
-        "-Ichipcode/j6b_sdk/external/optee_client/public",
-        "-Ichipcode/j6b_sdk/hbre/secure_storage/include",
-        "-Ichipcode/j6b_sdk/hbre/openssl-engine/include/openssl",
-        "-Ichipcode/j6b_sdk/hbre/openssl-engine/include/openssl/internal",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto/src",
     ],
     implementation_deps = [
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
@@ -26,8 +27,13 @@ cc_library(
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "hsm_crypto_headers",
-    actual = ":hsm_crypto",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )

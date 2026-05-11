@@ -1,7 +1,7 @@
 load("@rules_cc//cc:defs.bzl", "cc_library")
 
 cc_library(
-    name = "hbipcfhal",
+    name = "ipcfhal",
     srcs = [
         "src/hb_ipcf_hal.cpp",
     ] + glob(["src/**/*.h"], allow_empty = True),
@@ -9,6 +9,8 @@ cc_library(
     textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
+        "aarch64",
+        "aarch64/so.le",
         "include",
         "src",
     ],
@@ -19,27 +21,49 @@ cc_library(
         "USER_API_VERSION_PATCH=0",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/external/jsoncpp/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/libipcfhal",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/libipcfhal/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/libipcfhal/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/libipcfhal/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/libipcfhal/src",
         "-Wall",
         "-Wno-deprecated-declarations",
-        "-g",
     ],
     implementation_deps = [
-        "//chipcode/j6b_sdk/hbre/hbutils/log:log_headers",
-        "//chipcode/j6b_sdk/external/jsoncpp:jsoncpp",
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/prebuilt:prebuilt_headers",
     ],
     visibility = ["//visibility:public"],
 )
 
-alias(
-    name = "hbipcfhal_headers",
-    actual = ":hbipcfhal",
+cc_library(
+    name = "ipcfhal_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "libipcfhal_headers",
-    actual = ":hbipcfhal",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
     visibility = ["//visibility:public"],
 )
