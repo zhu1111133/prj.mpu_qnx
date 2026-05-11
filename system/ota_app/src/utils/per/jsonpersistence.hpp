@@ -74,7 +74,7 @@ private:
     JsonType m_type;
 
 private:
-    Bool saveConfigToFile() const;
+    Bool saveConfigToFile(const String& key) const;
 
     
 };

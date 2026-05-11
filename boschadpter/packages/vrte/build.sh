@@ -50,8 +50,8 @@ function install_package()
     mkdir -p ${RB_INSTALL_PATH}/opt/app/aracom_gateway/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/aracom_gateway/* ${RB_INSTALL_PATH}/opt/app/aracom_gateway/
     # copy ecu-cfg files of persistency_manager
-    mkdir -p ${RB_INSTALL_PATH}/opt/app/persistency_manager/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/* ${RB_INSTALL_PATH}/opt/app/persistency_manager/
+    # mkdir -p ${RB_INSTALL_PATH}/opt/app/persistency_manager/
+    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/* ${RB_INSTALL_PATH}/opt/app/persistency_manager/
 
     cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
     
@@ -61,28 +61,12 @@ function install_package()
         cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
     fi
 
-    # if ip_config override files available?
-    if [ -d "ip_config_override/$RB_CUSTOMER_NAME" ]; then
-        if [ -d "ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}" ]; then
-            echo "Customer $RB_CUSTOMER_NAME has special ip_config_override files, copy them to opt folder."
-            cp ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}/* ${RB_INSTALL_PATH}/opt/
-        else
-            echo "Customer $RB_CUSTOMER_NAME has ip_config_override files, copy them to opt folder."
-            cp ip_config_override/${RB_CUSTOMER_NAME}/* ${RB_INSTALL_PATH}/opt/
-        fi
-    fi
-
-    # copy "ip_config_override.txt" as how to
-    if [ -f "ip_config_override/ip_config_override.txt" ]; then
-        cp -f ip_config_override/ip_config_override.txt ${RB_INSTALL_PATH}/opt/ip_config_override.txt
-    fi
-
     #DV_ test variant overrides the init.sh
     if [ "$DV_TEST" = "y" ]; then
         if [ "$RB_CUSTOMER_NAME" = "cpj_chery" ]; then
-            cp -f arch/$TARGET_ARCHITECTURE/init_dv.sh ${RB_INSTALL_PATH}/opt/init.sh
+            cp -f arch/$TARGET_ARCHITECTURE/init_dv_cpj_chery.sh ${RB_INSTALL_PATH}/opt/init.sh
             mkdir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
-            cp -rfP "${ROOT_PROJECT_PATH}/chipcode/j6b_sdk/rb/test_sample/2_box/camera_dv_test_Chery/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
+            cp -rfP "${ROOT_PROJECT_PATH}/test/camera_dv_test_cpj_chery_e0va/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
         else
             cp -f arch/$TARGET_ARCHITECTURE/init_dv.sh ${RB_INSTALL_PATH}/opt/init.sh
             mkdir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/

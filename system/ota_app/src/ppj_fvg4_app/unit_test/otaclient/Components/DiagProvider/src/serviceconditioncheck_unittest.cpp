@@ -13,6 +13,7 @@ using bosch::bsw::otaclient::checker::MakeProgStateCheck;
 using bosch::bsw::otaclient::checker::MakeSecurityCheck;
 using bosch::bsw::otaclient::checker::MakeSessionCheck;
 using bosch::bsw::otaclient::checker::ServiceCheckStrategy;
+using bosch::bsw::otaclient::checker::TransferDirection;
 using bosch::bsw::otaclient::checker::UdsNrc;
 using bosch::bsw::otaclient::checker::g_serviceStrategies;
 using bosch::bsw::otaclient::checker::kNoError;
@@ -278,7 +279,7 @@ TEST(ServiceConditionCheckTest, RoutineControlRejectsUnknownRid)
     ctx.isFunctionalRequest = false;
     ctx.identifiedSubId = 0x2222u;
 
-    EXPECT_EQ(ExecuteChecks(*strategy, ctx), UdsNrc::kSubfunctionNotSupported);
+    EXPECT_EQ(ExecuteChecks(*strategy, ctx), UdsNrc::kRequestOutOfRange);
 }
 
 TEST(ServiceConditionCheckTest, ReadDataByIdentifierCoversKnownDidAndFailures)
@@ -327,7 +328,7 @@ TEST(ServiceConditionCheckTest, WriteDataByIdentifierCoversSuccessAndFailures)
     CheckContext lengthFail{};
     lengthFail.reqDataLen = 2u;
     lengthFail.identifiedSubId = 0xF184u;
-    EXPECT_EQ(ExecuteChecks(*strategy, lengthFail), UdsNrc::kIncorrectMessageLengthOrInvalidFormat);
+    EXPECT_EQ(ExecuteChecks(*strategy, lengthFail), UdsNrc::kServiceNotSupportedInActiveSession);
 
     CheckContext securityFail{};
     securityFail.reqDataLen = 3u;
@@ -424,24 +425,39 @@ TEST(ServiceConditionCheckTest, TransferAndExitDownloadChecks)
     ASSERT_NE(transfer, nullptr);
     ASSERT_NE(exitDownload, nullptr);
 
+    const std::uint8_t transferOnlyCounter[] = {0x01u};
+    const std::uint8_t transferWithPayload[] = {0x01u, 0xAAu};
+
     CheckContext transferLenFail{};
+    transferLenFail.hasData = true;
     transferLenFail.reqDataLen = 1u;
+    transferLenFail.reqDataPtr = transferOnlyCounter;
+    transferLenFail.transferDirection = TransferDirection::Download;
     EXPECT_EQ(ExecuteChecks(*transfer, transferLenFail), UdsNrc::kIncorrectMessageLengthOrInvalidFormat);
 
     CheckContext transferSessionFail{};
+    transferSessionFail.hasData = true;
     transferSessionFail.reqDataLen = 2u;
+    transferSessionFail.reqDataPtr = transferWithPayload;
+    transferSessionFail.transferDirection = TransferDirection::Download;
     transferSessionFail.currentSession = 0x01u;
     transferSessionFail.currentSecLevel = 0x02u;
     EXPECT_EQ(ExecuteChecks(*transfer, transferSessionFail), UdsNrc::kServiceNotSupportedInActiveSession);
 
     CheckContext transferSecurityFail{};
+    transferSecurityFail.hasData = true;
     transferSecurityFail.reqDataLen = 2u;
+    transferSecurityFail.reqDataPtr = transferWithPayload;
+    transferSecurityFail.transferDirection = TransferDirection::Download;
     transferSecurityFail.currentSession = 0x02u;
     transferSecurityFail.currentSecLevel = 0x01u;
     EXPECT_EQ(ExecuteChecks(*transfer, transferSecurityFail), UdsNrc::kSecurityAccessDenied);
 
     CheckContext transferOk{};
+    transferOk.hasData = true;
     transferOk.reqDataLen = 2u;
+    transferOk.reqDataPtr = transferWithPayload;
+    transferOk.transferDirection = TransferDirection::Download;
     transferOk.currentSession = 0x02u;
     transferOk.currentSecLevel = 0x02u;
     EXPECT_EQ(ExecuteChecks(*transfer, transferOk), kNoError);
@@ -486,14 +502,14 @@ TEST(ServiceConditionCheckTest, RequestTransferFileWriteModeLogicCoverage)
     missingDfiCtx.hasData = true;
     missingDfiCtx.reqDataLen = sizeof(missingDfi);
     missingDfiCtx.reqDataPtr = missingDfi;
-    EXPECT_EQ(writeLogic(missingDfiCtx), UdsNrc::kRequestOutOfRange);
+    EXPECT_EQ(writeLogic(missingDfiCtx), UdsNrc::kIncorrectMessageLengthOrInvalidFormat);
 
     const std::uint8_t missingFsl[] = {0x01u, 0x00u, 0x01u, 'a', 0x00u};
     CheckContext missingFslCtx{};
     missingFslCtx.hasData = true;
     missingFslCtx.reqDataLen = sizeof(missingFsl);
     missingFslCtx.reqDataPtr = missingFsl;
-    EXPECT_EQ(writeLogic(missingFslCtx), UdsNrc::kRequestOutOfRange);
+    EXPECT_EQ(writeLogic(missingFslCtx), UdsNrc::kIncorrectMessageLengthOrInvalidFormat);
 
     const std::uint8_t fslZero[] = {0x01u, 0x00u, 0x01u, 'a', 0x00u, 0x00u};
     CheckContext fslZeroCtx{};
@@ -507,7 +523,7 @@ TEST(ServiceConditionCheckTest, RequestTransferFileWriteModeLogicCoverage)
     shortForFileSizesCtx.hasData = true;
     shortForFileSizesCtx.reqDataLen = sizeof(shortForFileSizes);
     shortForFileSizesCtx.reqDataPtr = shortForFileSizes;
-    EXPECT_EQ(writeLogic(shortForFileSizesCtx), UdsNrc::kRequestOutOfRange);
+    EXPECT_EQ(writeLogic(shortForFileSizesCtx), UdsNrc::kIncorrectMessageLengthOrInvalidFormat);
 
     const std::uint8_t fsucZero[] = {0x01u, 0x00u, 0x01u, 'a', 0x00u, 0x01u, 0x00u, 0x01u};
     CheckContext fsucZeroCtx{};
@@ -577,7 +593,7 @@ TEST(ServiceConditionCheckTest, RequestTransferFileReadModeAndExecutePaths)
     readLenMismatchCtx.hasData = true;
     readLenMismatchCtx.reqDataLen = sizeof(readLenMismatch);
     readLenMismatchCtx.reqDataPtr = readLenMismatch;
-    EXPECT_EQ(readLogic(readLenMismatchCtx), UdsNrc::kRequestOutOfRange);
+    EXPECT_EQ(readLogic(readLenMismatchCtx), UdsNrc::kIncorrectMessageLengthOrInvalidFormat);
 
     const std::uint8_t readOk[] = {0x04u, 0x00u, 0x01u, 'a', 0x00u};
     CheckContext readOkCtx{};

@@ -264,6 +264,7 @@ enum class ErrorCode : UInt16 {
     DeployFailed = 9,
     UpgradeTimeout = 10,
     RevertSucceed = 11,
+    FileNotOpen = 12,
 };
 
 enum class UpgradeResultType : UInt8 {

@@ -67,28 +67,21 @@ public:
     Bool diagTransferData(Vector<UInt8>& data, UInt32 requestCount);
     Bool diagTransferExit();
 
-    void slaveFileTransferUploadRes(Message& msg);
-    void slaveFileTransferDataRes(Message& msg);
-    void slaveFileTransferExitRes(Message& msg);
-
 private:
     Bool setBlockCounter(UInt32 blockCounter);
     Bool isInWhilteList(const Vector<String>& whiltelist, const String& filePath);
-    Vector<String> m_pathSlaveWhileList{
-        "/tmp/slave_",
-        "/log/SLAVE_"};
+
     Vector<String> m_pathMasterWhileList{
-        "/tmp/cam_",
-        "/tmp/master_",
-        "/ota/bsw/log/ota",
-        "/log/MASTER_"};
+        "/ota/bsw/log/error.log",
+        "/ota/bsw/log/otaclient.log",
+        "/ota/bsw/log/pkg_manager.log",
+        "/ota/bsw/log/vpkg_manager.log"};
 
 private:
     std::fstream m_fs{};
     const UInt32 BLOCK_COUNTER_MAX{0x100u};
     UInt32 m_blockCounter{0};
     std::shared_ptr<DiagProvider> m_providerPtr;
-    bool m_diagSlaveRequester{false};
 };
 
 }  // namespace otaclient

@@ -4,13 +4,14 @@
 #include <csignal>
 #include <thread>
 #include <atomic>
-#include <cstdint> // PRQA S 1060 # std::intXX_t / std::uintXX_t / std::size_t types are used throughout this translation unit
 #include <iostream>
 #include "diag_app_read.h"
 #include "diag_app_ipc.h"
 #include "diag_app_hard_reset.h"
 #include "diag_app_keyoffon_reset.h"
 #include "diag_app_secure_access.h"
+#include "diag_app_cleardtc.h"
+#include "diag_app_readdtc.h"
 
 // ipc header files
 #include "hb_ipcf_hal.h"
@@ -77,7 +78,7 @@ namespace Executable
 
         void signalHandler(std::int32_t sig) noexcept
         {
-            static_cast<void>(sig); // PRQA S 3242,4632 # signal handler parameter unused; void-cast has no side-effect by design
+            std::ignore = sig; // PRQA S 4632 # signal handler parameter unused
             // std::cout << "[INFO] Received signal, shutting down...\n";
             stopMain = true;
         }
@@ -95,7 +96,25 @@ namespace Executable
     class App
     {
     public:
-        explicit App(const ara::core::StringView &root_ctx) : mDid2700{root_ctx}, mDidF011{root_ctx}, mDidF012{root_ctx}, mDidF062{root_ctx}, mDidF18C{root_ctx}, mDidF194{root_ctx}, mDidF195{root_ctx}, mEcuResetHandlerHard{root_ctx}, mEcuResetHandlerKeyOffOn{root_ctx}, mSecurityAccessAppl{ara::core::String{root_ctx}}
+        explicit App(const ara::core::StringView &root_ctx) : 
+            mDid2700{root_ctx},
+            mDidF011{root_ctx},
+            mDidF012{root_ctx},
+            mDidF062{root_ctx},
+            mDidF188{root_ctx},
+            mDidF18C{root_ctx},
+            mDidF190{root_ctx},
+            mDidF191{root_ctx},
+            mDidF194{root_ctx},
+            mDidF195{root_ctx},
+            mDidF1A1{root_ctx},
+            mDidF1A2{root_ctx},
+            mDidFD45{root_ctx},
+            mEcuResetHandlerHard{root_ctx}, 
+            mEcuResetHandlerKeyOffOn{root_ctx}, 
+            mSecurityAccessAppl{ara::core::String{root_ctx}},
+            mGenericClearDtcUdsServiceAppl{root_ctx},
+            mGenericReadDtcUdsServiceAppl{root_ctx}
         {
             std::cout << "[INFO] App constructor called\n";
         }
@@ -107,12 +126,20 @@ namespace Executable
             static_cast<void>(mDidF011.Offer());
             static_cast<void>(mDidF012.Offer());
             static_cast<void>(mDidF062.Offer());
+            static_cast<void>(mDidF188.Offer());
             static_cast<void>(mDidF18C.Offer());
+            static_cast<void>(mDidF190.Offer());
+            static_cast<void>(mDidF191.Offer());
             static_cast<void>(mDidF194.Offer());
             static_cast<void>(mDidF195.Offer());
+            static_cast<void>(mDidF1A1.Offer());
+            static_cast<void>(mDidF1A2.Offer());
+            static_cast<void>(mDidFD45.Offer());
             static_cast<void>(mEcuResetHandlerHard.Offer());
             static_cast<void>(mEcuResetHandlerKeyOffOn.Offer());
             static_cast<void>(mSecurityAccessAppl.Offer());
+            static_cast<void>(mGenericClearDtcUdsServiceAppl.Offer());
+            static_cast<void>(mGenericReadDtcUdsServiceAppl.Offer());
             std::cout << "[INFO] Service offered\n";
         }
 
@@ -125,12 +152,20 @@ namespace Executable
         diagapp::DID_F011 mDidF011;
         diagapp::DID_F012 mDidF012;
         diagapp::DID_F062 mDidF062;
+        diagapp::DID_F188 mDidF188;
         diagapp::DID_F18C mDidF18C;
+        diagapp::DID_F190 mDidF190;
+        diagapp::DID_F191 mDidF191;
         diagapp::DID_F194 mDidF194;
         diagapp::DID_F195 mDidF195;
+        diagapp::DID_F1A1 mDidF1A1;
+        diagapp::DID_F1A2 mDidF1A2;
+        diagapp::DID_FD45 mDidFD45;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetKeyOffOnResetHandler mEcuResetHandlerKeyOffOn;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
+        diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
+        diagapp::GenericReadDtcUdsServiceAppl mGenericReadDtcUdsServiceAppl;
     };
 } // namespace Executable
 
@@ -239,6 +274,9 @@ bool diagapp::initialize_ipc()
  */
 std::int32_t diagapp::ipc_diag_request_response(const std::vector<uint8_t> &request_msg, std::vector<uint8_t> &response_msg) // PRQA S 4678,4287 # response_msg is the established IPC output buffer for the Nissan diagnostics API
 {
+    /// avoid qac warning 4678,4287
+    std::ignore = response_msg;
+
     /// initial variable to hold the response from IPC, pre-allocated with max buffer size
     std::vector<uint8_t> poll_response(MAX_RESP_BUFFER_SIZE);
 
@@ -423,12 +461,10 @@ int main()
             return EXIT_FAILURE;
         }
 
-        // PRQA S 2976 # app is fully constructed before use; Init() registers AUTOSAR service handlers
-        // PRQA S 4117 # app members are mutated internally by the AUTOSAR framework via registered handlers
         const Executable::App app(Executable::COMPONENT_CONTEXT);
         app.Init(); // PRQA S 2976 # app is fully constructed by its constructor; Init() registers AUTOSAR service handlers
 
-        ara::exec::ExecutionClient exec_client; // PRQA S 4117 # execution client is a framework handle used for reporting only
+        const ara::exec::ExecutionClient exec_client; // PRQA S 4117 # execution client is a framework handle used for reporting only
         const auto ret = exec_client.ReportExecutionState(ara::exec::ExecutionState::kRunning);
         if (!ret)
         {

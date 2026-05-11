@@ -47,7 +47,7 @@
   
   
     <title>3.3.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -2145,7 +2145,7 @@ necessary</p></td>
 <section id="hardware-resources">
 <h4 id="hardware-resources"><span class="section-number">3.3.5.5.6.1. </span>Hardware Resources<a class="headerlink" href="#hardware-resources" title="Link to this heading">¶</a></h4>
 <p>By default, HSM log uses the following resources. Users must adapt these settings based on their deployment environment. Code Path: <code class="docutils literal notranslate"><span class="pre">Service/HsmLog/inc/HsmLog.h</span></code>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HSM_LOG_SRAM_BUF_BASE_FORMCU       (0x3FFF6000u)   /* mcu sram address to store mcu log*/</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HSM_LOG_SRAM_BUF_BASE_FORMCU       (0x3FFF6000u)   /* mcu sram address to store hsm log*/</span>
 <span class="c1">#define HSM_LOG_SRAM_MCUBUF_SIZE           (0x1000u)       /* mcu sram size*/</span>
 <span class="c1">#define HSM_LOG_FLASH_START                (0xE60000u)     /* flash address of log partition*/</span>
 <span class="c1">#define HSM_LOG_FLASH_PART_SIZE            (0x40000u)      /* flash size of log partition*/</span>
@@ -2291,7 +2291,7 @@ necessary</p></td>
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

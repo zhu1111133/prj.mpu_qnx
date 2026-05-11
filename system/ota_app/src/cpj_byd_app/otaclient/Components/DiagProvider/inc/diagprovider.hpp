@@ -92,7 +92,6 @@ public:
     UDS_37_RequestingtoExitDownloadingModeAck handlerDiagRequestingtoExitDownloadingMode(UInt64 size) const;
     Future<RID_FF12_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
     Future<RID_FF13_SoftwareInstallProgressCheckStartAck> diagSoftwareInstallProgressCheck();
-    Future<RID_FF14_SoftwareInstallStatusCheckStartAck> diagSoftwareInstallStatusCheck();
     Future<RID_FF11_FileMD5ValidationStartAck> diagFileMd5Validation(const Vector<UInt8>& payload, const std::string& filePath);
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
 
@@ -102,7 +101,7 @@ public:
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
-	Future<SecurityVerifyStartAck> diagSecurityVerify();
+    Future<SecurityVerifyStartAck> diagSecurityVerify();
     void diagSecurityVerifyRes(Message& msg);
     void setPendingInstallPayload(const Vector<UInt8>& payload) { m_pendingInstallPayload = payload; }
 

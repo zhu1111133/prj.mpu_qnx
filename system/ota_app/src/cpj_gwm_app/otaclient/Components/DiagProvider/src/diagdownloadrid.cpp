@@ -18,6 +18,7 @@
 /// @remarks
 
 #include "diagdownloadrid.hpp"
+#include "diagdownloadhandler.hpp"
 #include "diagprovider.hpp"
 #include "typesdefine.hpp"
 #include "ridmessage.hpp"
@@ -28,7 +29,6 @@
 #include <ostream>
 #include <cstdint>
 
-extern uint64_t updateFileSize;
 // static std::string s_sendMd5Data;
 
 // PRQA S 5003, 2442 EOF
@@ -62,7 +62,7 @@ inline std::string bytesToHex(const bosch::bsw::Vector<bosch::bsw::UInt8>& data)
 
 bosch::bsw::UInt8 getSecureBootStatus()
 {
-    const char* path = "/sys/class/boardinfo/cmdline";
+    const char* const path = "/sys/class/boardinfo/cmdline";
     std::ifstream file(path);
 
     if (!file.is_open()) {
@@ -74,17 +74,17 @@ bosch::bsw::UInt8 getSecureBootStatus()
     file.close();
 
     const std::string key = "hobotboot.secureboot=";
-    size_t pos = cmdline.find(key);
+    const size_t pos = cmdline.find(key);
     if (pos == std::string::npos) {
         return 3;
     }
 
-    size_t val_pos = pos + key.length();
+    const size_t val_pos = pos + key.length();
     if (val_pos >= cmdline.size()) {
         return 4;
     }
 
-    char c = cmdline[val_pos];
+    const char c = cmdline[val_pos];
     if (c == '0') {
         return 0;
     }
@@ -284,26 +284,57 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_CRC_CKECK:
     {
         std::string swPackagePath = "/ota/bsw/update.zip";
-        if(updateFileSize > 0x1400000)
+        UInt8 CRCdContext = m_providerPtr->getCRCdContext();
+        if(CRCdContext == 100)
         {
             swPackagePath = "/ota/bsw/update.zip";
             Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: update.zip";
         }
-        else
+        else if(CRCdContext == 101)
         {
             swPackagePath = "/ota/bsw/sign";
             Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: sign file";
+        }
+        else if(CRCdContext ==0)
+        {
+            swPackagePath = "/ota/bsw/log/otaclient.log1";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: otaclient.log1";
+        }
+        else if(CRCdContext ==1)
+        {
+            swPackagePath = "/ota/bsw/log/pkg_manager.log1";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: pkg_manager.log1";
+        }
+        else if(CRCdContext ==2)
+        {
+            swPackagePath = "/ota/bsw/log/vpkg_manager.log1";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: vpkg_manager.log1";
+        }
+        else if(CRCdContext ==3)
+        {
+            swPackagePath = "/ota/bsw/log/rb_dm.log1";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: rb_dm.log1";
+        }
+        else
+        {
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] bad CRCdContext";
         }
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         // RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
         RID_0211_CRCCheckAck fileMD5Validation = m_providerPtr->diagFileMd5Validation(reqData, swPackagePath).get();
         Vector<UInt8> data{fileMD5Validation.getPayload()};
+        if(0<=CRCdContext && CRCdContext<=3)
+        {
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRCdContext for log"<<CRCdContext<<"actual crc :"<<(int)data[0];
+            RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
+            data = crccheckack.getPayload();
+        }
         operationOutput.responseData.assign(data.begin(), data.end());
 
-        Log_Warn(m_paraRef.log) << "Start() crc check end, updateFileSize: " << updateFileSize;
+        Log_Warn(m_paraRef.log) << "Start() crc check end";
         if(data[0] == 0)
         {
-            if(updateFileSize > 0x1400000)
+            if(CRCdContext == 100)
             {
                 Vector<UInt8> sendMd5Binary;
                 sendMd5Binary.assign(reqData.begin(), reqData.begin() + 16);

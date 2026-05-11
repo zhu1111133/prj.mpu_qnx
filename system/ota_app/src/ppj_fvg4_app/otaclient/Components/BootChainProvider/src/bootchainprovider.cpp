@@ -52,6 +52,7 @@ BootChainProvider::BootChainProvider(ComponentParameterRef& paraRef, Event::Ptr 
     registerEventCallback(MsgId::kDiagGetActiveBootChain, std::bind(&BootChainProvider::diagGetActiveBootChain, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagChangeBootChain, std::bind(&BootChainProvider::diagChangeBootChain, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncChangeBootChain, std::bind(&BootChainProvider::changeBootChain, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kFuncRestoreBootChain, std::bind(&BootChainProvider::restoreBootChain, this, std::placeholders::_1));
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -132,6 +133,7 @@ void BootChainProvider::changeBootChain(Message& msg) const
     m_event.sendEvent(msg.getSeqId(), EventId::EventDaProvider, std::make_unique<DaChangeBootChainRes>(ret));
 }
 
+// coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release.
 void BootChainProvider::diagChangeBootChain(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -149,6 +151,23 @@ void BootChainProvider::diagChangeBootChain(Message& msg) const
                             << ", targetBootChain: " << static_cast<UInt32>(targetBootChain);
 
     m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagChangeBootChainRes>(ret));
+}
+
+void BootChainProvider::restoreBootChain(Message& msg) const
+{
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const FuncRestoreBootChainReq* const msgReq = dynamic_cast<FuncRestoreBootChainReq*>(&msg);
+    if (nullptr == msgReq) {
+        Log_Error(m_paraRef.log) << "not FuncRestoreBootChainReq message";
+        return;
+    }
+
+    UInt8 targetBootChain = BootChain_INVALID_ID;
+    const Bool ret = toggleBootChain(targetBootChain);
+    Log_Info(m_paraRef.log) << "restoreBootChain result: " << std::boolalpha << ret
+                            << ", targetBootChain: " << static_cast<UInt32>(targetBootChain);
+
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncRestoreBootChainRes>(ret));
 }
 
 Bool BootChainProvider::toggleBootChain(UInt8& targetBootChain) const

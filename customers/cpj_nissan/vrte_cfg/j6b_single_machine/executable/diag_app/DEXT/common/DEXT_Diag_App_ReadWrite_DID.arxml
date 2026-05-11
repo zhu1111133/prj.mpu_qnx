@@ -12,7 +12,7 @@
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
-              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass</DIAGNOSTIC-COMMON-ELEMENT-REF>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_2700</DIAGNOSTIC-COMMON-ELEMENT-REF>
@@ -57,6 +57,18 @@
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F062</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F188</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F188</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_F188</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F188</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F18C</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
@@ -64,6 +76,27 @@
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F18C</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F190</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F190</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_F190</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F190</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F191</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F191</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F191</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F194</DIAGNOSTIC-COMMON-ELEMENT-REF>
@@ -82,6 +115,39 @@
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F195</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1A1</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F1A1</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F1A1</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1A2</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F1A2</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_F1A2</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F1A2</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_FD45</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_FD45</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_FD45</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_FD45</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
           </ELEMENTS>
         </DIAGNOSTIC-CONTRIBUTION-SET>
@@ -192,6 +258,30 @@
                       <DID-SIZE>1</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                     <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_F188</SHORT-NAME>
+                      <ID>61832</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_F188_PARAM_0_DDE_0</SHORT-NAME>
+                              <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                              <MAX-NUMBER-OF-ELEMENTS>10</MAX-NUMBER-OF-ELEMENTS>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>10</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
                       <SHORT-NAME>DID_F18C</SHORT-NAME>
                       <ID>61836</ID>
                       <DATA-ELEMENTS>
@@ -214,6 +304,54 @@
                         </DIAGNOSTIC-PARAMETER>
                       </DATA-ELEMENTS>
                       <DID-SIZE>20</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_F190</SHORT-NAME>
+                      <ID>61840</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_F190_PARAM_0_DDE_0</SHORT-NAME>
+                              <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                              <MAX-NUMBER-OF-ELEMENTS>17</MAX-NUMBER-OF-ELEMENTS>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>17</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_F191</SHORT-NAME>
+                      <ID>61841</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_F191_PARAM_0_DDE_0</SHORT-NAME>
+                              <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                              <MAX-NUMBER-OF-ELEMENTS>10</MAX-NUMBER-OF-ELEMENTS>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>10</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                     <DIAGNOSTIC-DATA-IDENTIFIER>
                       <SHORT-NAME>DID_F194</SHORT-NAME>
@@ -248,6 +386,78 @@
                           <DATA-ELEMENTS>
                             <DIAGNOSTIC-DATA-ELEMENT>
                               <SHORT-NAME>DID_F195_PARAM_0_DDE_0</SHORT-NAME>
+                              <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                              <MAX-NUMBER-OF-ELEMENTS>32</MAX-NUMBER-OF-ELEMENTS>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>32</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_F1A1</SHORT-NAME>
+                      <ID>61857</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_F1A1_PARAM_0_DDE_0</SHORT-NAME>
+                              <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                              <MAX-NUMBER-OF-ELEMENTS>10</MAX-NUMBER-OF-ELEMENTS>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>10</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_F1A2</SHORT-NAME>
+                      <ID>61858</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_F1A2_PARAM_0_DDE_0</SHORT-NAME>
+                              <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                              <MAX-NUMBER-OF-ELEMENTS>10</MAX-NUMBER-OF-ELEMENTS>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>10</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_FD45</SHORT-NAME>
+                      <ID>64837</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_FD45_PARAM_0_DDE_0</SHORT-NAME>
                               <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
                               <MAX-NUMBER-OF-ELEMENTS>32</MAX-NUMBER-OF-ELEMENTS>
                               <SW-DATA-DEF-PROPS>
@@ -312,12 +522,42 @@
                       <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-DATA-PORT-MAPPING>
                     <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_F188</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F188</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_F188</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
                       <SHORT-NAME>DiagnosticDataPortMapping_F18C</SHORT-NAME>
                       <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F18C</DIAGNOSTIC-DATA-IDENTIFIER-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                         <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
                         <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
                         <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_F18C</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_F190</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F190</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_F190</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_F191</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F191</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_F191</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                       <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-DATA-PORT-MAPPING>
@@ -338,6 +578,36 @@
                         <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
                         <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
                         <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_F195</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_F1A1</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1A1</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_F1A1</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_F1A2</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1A2</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_F1A2</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_FD45</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_FD45</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_FD45</TARGET-P-PORT-PROTOTYPE-REF>
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                       <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
                     </DIAGNOSTIC-DATA-PORT-MAPPING>

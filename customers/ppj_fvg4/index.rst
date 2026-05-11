@@ -46,7 +46,7 @@ Software Test Case Documentation
    :caption: Software Test Case Documentation
 
    doc_symlink/tools/taco_mpu/docs/index.rst
-
+   ota/doc/test_cases/index
 
 System
 ------
@@ -59,6 +59,8 @@ System
    doc_symlink/system/persistency_manager/doc/index.rst
    doc_symlink/system/security/doc/index.rst
    doc_symlink/system/qnx_bsp/doc/index.rst
+   doc_symlink/system/diag_app/ppj_fvg4_app/stm/doc/index.rst
+   doc_symlink/system/diag_app/ppj_fvg4_app/stm/test/test_cases/index.rst
 
 .. toctree::
    :numbered:

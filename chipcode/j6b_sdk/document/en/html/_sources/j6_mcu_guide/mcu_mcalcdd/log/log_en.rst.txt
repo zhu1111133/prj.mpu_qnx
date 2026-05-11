@@ -4,15 +4,15 @@ MCU Log System
 Log Instruction
 ---------------------------------------------------------------------
 
-LogSync is used printing logs with lower priority.
+LogSync is used for printing logs with lower priority.
 
 	LogSync will output normally to the serial port in the debug image, but will stop serial port output in the release image, retaining only the function of transferring Acore.
 
-LogNotice is used printing logs with higher priority.
+LogNotice is used for printing logs with higher priority.
 
 	LogNotice will be output to the serial port and transferred to Acore normally for both debug and release images.
 
-LogAsync is used asynchronous printing.
+LogAsync is used for asynchronous printing.
 
 	LogAsync will output to the buffer normally in the debug image, but in the release image, it will stop writing to the buffer and only retain the function of transferring to Acore.
 
@@ -24,7 +24,7 @@ BuildPath add Service/Log, Code add the header Log.h (under Service/Log/Common/i
 
 	#define LOG_SEND_TO_ACORE  (STD_ON)
 	#ifdef MCU_RELEASE
-		#define LOG_SEND_TO_UART   (STD_OFF)    // LogSync and LogAsync prints when the serial port path is closed, and necessary information will be temporarily opened through LogNotice to print.
+		#define LOG_SEND_TO_UART   (STD_OFF)    // LogSync and LogAsync print when the serial port path is closed, and necessary information will be temporarily opened through LogNotice to print.
 	#else
 		#define LOG_SEND_TO_UART   (STD_ON)     // LogSync LogAsync and LogNotice are always enabled when printing to the serial port path.
 	#endif
@@ -53,7 +53,7 @@ Log serial port output is implemented by calling the UART interface `Uart_SyncDa
 
 * **LogNotice** behaves like LogSync in the first half —— pushing data to the FIFO, after that it continues to occupy the CPU and waits for the UART FIFO to empty.
 
-    Note: Some system performance may sacrificed when waiting for the UART FIFO to empty, but timely output of critical information is ensured.
+    Note: Some system performance may be sacrificed when waiting for the UART FIFO to empty, but timely output of critical information is ensured.
 
 2. **Asynchronous printing (LogAsync and Log_Output)**
 
@@ -91,7 +91,7 @@ MCU-side Log Writing
 
 The MCU-side logic is located in Service/Log/Common/src/Log_Acore.c.
 
-Log_Send_To_Acore continuously updates MCU_Log_WRITE_INDEX_REG to record the current offset position of the log in the MCU SRAM. After filling 6K, it resets to position 0 and starts over:
+Log_Send_To_Acore continuously updates MCU_LOG_WRITE_INDEX_REG to record the current offset position of the log in the MCU SRAM. After filling 6K, it resets to position 0 and starts over:
 
 .. code:: c
 
@@ -325,6 +325,248 @@ However, changing this parameter will impact the CPU usage and also affect the r
 			if (ret < 0) {
 				printf("ERR: output to %s %d\n", g_output_filename, ret);
 			}
+		}
+	}
+
+
+
+Log store to FLASH
+---------------------------------------------------------------------
+
+.. _Log Storage:
+
+.. attention::
+
+    This feature serves as a sample for users' reference only.
+    Users can modify the reference code according to their own needs to achieve deeply customized functionalities.
+
+
+Function code path:
+
+- Service/LogStorage
+
+Users can activate functions through a macro defined in:
+
+- Service/Log/Config/inc/Log_Cfg.h
+
+macro (off by default):
+
+.. code:: bash
+
+	#define LOG_SEND_TO_FLASH  (STD_OFF)
+
+
+Layout of logs within the FLASH partition
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/Log_FlashPartitionScheme.png
+    :align: center
+
+Configuration description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Main configuration macros:
+
+1. The starting address of the FLASH where logs are stored
+(bound to the MCU_LOG_FLASH_ID macro).
+
+
+.. code:: bash
+
+	#define MCU_LOG_FLASH_START_ADDR        (0x00FA0000U)
+
+
+2. The size of the FLASH partition space for storing logs
+(FLASH erasing requires 32K alignment, reading and writing require 8-byte alignment, and Horizon defaults to 64K space).
+
+.. code:: bash
+
+	#define MCU_LOG_FLASH_SIZE              (2U * 32U * 1024U)
+
+3. The number of logs that can be stored in a FLASH partition
+(By default, Horizon retrieves the most recent 6KB of logs from the SRAM buffer in a single operation; a 64KB space is suitable for 10 such retrievals).
+
+.. code:: bash
+
+	#define MCU_LOG_FLASH_SEG_NUM           (10U)
+
+4. The partition ID parameter required by the FLASH driver interface
+(Users can freely configure partitions on the Flash to store logs; by default, Horizon stores them in the test partition).
+
+.. code:: bash
+
+	#define MCU_LOG_FLASH_ID                (MemAccConf_MemAccAddressAreaConfiguration_MemAccTest)
+
+
+User instructions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Erase the partition to store log data.
+
+.. code:: c
+
+	# Pseudocode demonstrates the main logic.
+	void Log_Clear_On_Flash(void)
+	{
+		...
+		# Get partition head information.
+		RetVal = Log_GetFlashPartitionHeader(&PartHeader);
+		...
+		# Check partition head information.
+		LogFlashState = Log_CheckFlashPartitionHeader(PartHeader);
+
+		# Users can adjust the post-processing actions for the inspection results on their own.
+		switch (LogFlashState)
+		{
+			# Erase repeatedly, do not execute erase.
+			case LOG_FLASH_PART_ERASED:
+				PartHeader.HeaderUnit.HistoryErasedNum = 1U;
+				PartHeader.HeaderUnit.HistoryTotalSegmentNum = 0U;
+				break;
+
+			# The partition typically contains a certain amount of log data; Horizon automatically fulfills the erasure requirements and updates the historical data.
+			case LOG_FLASH_NO_FAULT:
+				PartHeader.HeaderUnit.HistoryErasedNum++;
+				for(i = 0; PartHeader.FlagUnit[i].LogSequenceId == i; i++)
+				{
+					PartHeader.HeaderUnit.HistoryTotalSegmentNum++;
+				}
+				RetVal = Log_EraseFlash(MCU_LOG_FLASH_START_ADDR, MCU_LOG_FLASH_SIZE);
+				...
+				break;
+
+			# In other cases (typically data anomalies), perform an erasure action to reset historical data.
+			default:
+				PartHeader.HeaderUnit.HistoryErasedNum = 1U;
+				PartHeader.HeaderUnit.HistoryTotalSegmentNum = 0U;
+				RetVal = Log_EraseFlash(MCU_LOG_FLASH_START_ADDR, MCU_LOG_FLASH_SIZE);
+				...
+				break;
+		}
+		...
+		# After erasure, header unit information is supplemented to the partition header.
+		# When triggering log records in actual scenarios, the partition location is anchored based on the header information.
+		Log_WritePartitionHeaderUnit(PartHeader);
+		...
+	}
+
+2. After parsing the partition header information, write a new log segment at the corresponding position.
+
+.. code:: c
+
+	# Pseudocode demonstrates the main logic.
+	void Log_Save_To_Flash(uint32 LogSize)
+	{
+		...
+		# Get partition head information.
+		RetVal = Log_GetFlashPartitionHeader(&PartHeader);
+		...
+		# Check partition head information.
+		LogFlashState = Log_CheckFlashPartitionHeader(PartHeader);
+
+		# Users can adjust the post-processing actions for the inspection results on their own.
+		switch (LogFlashState)
+		{
+			# The following three types of data anomalies are reported as errors, and Horizon does not handle them by default.
+			# Users can design their own actions to handle them (such as erasure).
+			case LOG_FLASH_DIRTY_DATA:
+				LogNotice("Dirty data in log flash segment\r\n");
+				break;
+			case LOG_FLASH_WRONG_ADDR:
+				LogNotice("Wrong address value in log flash segment\r\n");
+				break;
+			case LOG_FLASH_WRONG_SIZE:
+				LogNotice("Wrong leftsize value in log flash segment\r\n");
+				break;
+
+			# Reported when Log stores has reached the upper limit, and Horizon does not handle it by default.
+			# Users can design their own actions to handle them (such as erasure).
+			case LOG_FLASH_SPACE_FULL:
+				LogNotice("Full data in log flash space\r\n");
+				break;
+
+			# Write Log, FlagUnit in parttion head first, then Log segment.
+			default:
+				// write partition flag unit & log
+				Log_WritePartitionHeaderNextFlagUnit(LastLogHeader);
+				Log_WriteNextLogSegment(LastLogHeader, LogSize);
+				LogNotice("Log save done\r\n");
+				break;
+		}
+	}
+
+1. After parsing the partition header information, obtain the logs corresponding to the log segment
+
+.. code:: c
+
+	# Pseudocode demonstrates the main logic.
+	void Log_Get_From_Flash(uint32 Sequence, uint32 LogSize, uint8 *dstAddr)
+	{
+		...
+		# According to the sequence, obtain the segment header information of the corresponding log in the partition.
+		# Horizon's default sequence ranges from 0 to 9, with a total of 10 log segments.
+		RetVal = Log_GetSpecifiedFlashSegmentHeader(Sequence, &templogSeghead);
+
+		...
+		# The next segment header pointed by the current segment header has returned to the starting address, indicating that the current segment header is invalid.
+		if (templogSeghead.NextSegHeaderAddr == (MCU_LOG_FLASH_START_ADDR + MCU_LOG_FLASH_PART_HEADER_LEN))
+		{
+			LogNotice("Null flash segment header!\r\n");
+			return;
+		}
+
+		# Read the actual log content after the header offset.
+		Log_ReadFlash(templogSeghead.CurrentSegHeaderAddr + MCU_LOG_FLASH_SEG_HEADER_LEN, dstAddr, LogSize);
+	}
+
+Integrated instructions for log storage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Integration reference code path:
+
+
+- Target/Target_J6B/Target-hobot/target/HorizonLogStore.h
+- Target/Target_J6B/Target-hobot/target/HorizonLogStore.c
+
+
+.. attention::
+
+    The function of log store to FLASH requires the integration of the relevant CustomHandle interface from the Safety module.
+
+    When the kernel fails to start, it will generally be reported to Safety's corresponding CustomHandle function, then triggering a restart.
+
+    After enabling the log storage function, logs will be stored before the restart.
+
+
+1. When the CustomHandle find that the ACORE side fails to start until the kernel runs, it will set the log storage flag:
+
+.. code:: c
+
+	if (LoadImage_CheckAcoreBootFailed())
+	{
+		Log_TriggerLogStoreBySafety(MappedModuleId, MappedEventId, EventState, Payload, PayLoadLen);
+	}
+
+2. When the MCU detects the log storage flag been set in periodically task, then trigger a restart after log stored.
+
+.. code:: c
+
+	void CustomSaveLogAndReset(void)
+	{
+		if(LogToFlashInfo.NeedLogToFlash == (boolean)TRUE)
+		{
+			LogSync("Log save flash start\r\n");
+			Log_Save_To_Flash(MCU_LOG_FLASH_SEG_SIZE);
+			LogNotice("Log save flash end\r\n");
+			Safety_MainBootSpecialCfTriggerReset(LogToFlashInfo.LogToFlash_MappedModuleId,
+												 LogToFlashInfo.LogToFlash_MappedEventId,
+												 LogToFlashInfo.LogToFlash_EventState,
+												 LogToFlashInfo.LogToFlash_Payload,
+												 LogToFlashInfo.LogToFlash_PayLoadLen);
+			Safety_PutMappedInfoIntoFifo(LogToFlashInfo.LogToFlash_MappedModuleId,
+										 LogToFlashInfo.LogToFlash_MappedEventId,
+										 LogToFlashInfo.LogToFlash_EventState);
+			LogToFlashInfo.NeedLogToFlash = (boolean)FALSE;
 		}
 	}
 

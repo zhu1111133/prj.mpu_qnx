@@ -47,7 +47,7 @@
   
   
     <title>21.1. Kdump介绍</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -522,7 +522,7 @@
 <h1 id="id1"><span class="section-number">21.2. </span>准备工作<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <ol class="arabic simple">
 <li><p>获取黑莓的 <code class="docutils literal notranslate"><span class="pre">kdumper-mem</span></code> 二进制，放于 <code class="docutils literal notranslate"><span class="pre">build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys/kdumper-mem</span></code> （必须放于该路径）。</p></li>
-<li><p>将 <code class="docutils literal notranslate"><span class="pre">hobot_j6b.build</span></code> 中 <code class="docutils literal notranslate"><span class="pre">kdumper-mem</span> <span class="pre">-b0xB0000000</span> <span class="pre">-l32</span> <span class="pre">-v</span> <span class="pre">-c</span></code> 的注释打开。</p></li>
+<li><p>将 <code class="docutils literal notranslate"><span class="pre">hobot_j6b.build</span></code> 中 dump kernel panic区域的kdumper和kdumper-mem 的注释打开。</p></li>
 <li><p>将 <code class="docutils literal notranslate"><span class="pre">init_qnx.rc</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">hobot_qnx_kdump</span></code> 服务的注释打开。</p></li>
 <li><p>在 <code class="docutils literal notranslate"><span class="pre">qnxdts/hobot-j6b-soc.dtsi</span></code> 中将0xB0000000开始的32MB reserved作为 <code class="docutils literal notranslate"><span class="pre">kdump_region</span></code> ，将status由disabled改为okay。</p></li>
 <li><p>注意：kdump由于需要占用32MB的DDR memory，该功能默认关闭，需要定位问题时自行打开。</p></li>

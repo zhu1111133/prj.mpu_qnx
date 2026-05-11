@@ -85,5 +85,4 @@ else
 			;;
 	esac
 fi
-
 echo "QTD build End"

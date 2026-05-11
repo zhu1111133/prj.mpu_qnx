@@ -3,7 +3,7 @@
 export PATH=/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/app/bin
 
 echo "/etc/init.d/pre_shutdown.sh"
-stl_service_tool -F 10 -o 2
+stl_service_tool -F 10 -o 3
 
 BOARD_NAME_FILE="/sys/class/boardinfo/board_name"
 TARGET_BOARD="J6B_EVM_PLUS_V1.0"

@@ -24,12 +24,12 @@ The following chapter describes all requirements for `OTA dia write data by iden
 .. req-sw:: write data by identifier service of Fingerprint DID F184
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_01
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
-   :da_feature_name:
+   :derives: CB_276524
+   :da_general_comment: Reviewed with AEB2KOR
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -38,7 +38,8 @@ The following chapter describes all requirements for `OTA dia write data by iden
                               c) Send 2E F1 84 <10 byte fingerprint data>
                               d) Expected response is 6E F1 84
 
-   The SW shall send positive response. The response message format is as below:
+   The Exe_OTAClient process shall use DiagProvider to handle the write data by identifier service of DID F1 84 for Fingerprint. 
+   The Exe_OTAClient process shall write the Fingerprint data into persist memory.
 
    .. code-block:: text
 
@@ -50,12 +51,12 @@ The following chapter describes all requirements for `OTA dia write data by iden
 .. req-sw:: write data by identifier service - invalid length
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_02
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
-   :da_feature_name:
+   :derives: CB_276524
+   :da_general_comment: Reviewed with AEB2KOR
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -64,7 +65,7 @@ The following chapter describes all requirements for `OTA dia write data by iden
                               c) Send invalid length for fingerprint DID
                               d) NRC 13 (Response code: 7F 2E 13) is expected
 
-   The SW shall send NRC 13 for invalid length with write data by identifier service.
+   VRTE shall give a NRC 13 for the 'Invalid message length or format', when received any invalid length with supported DID in diagnostic write data by identifier request.
 
    .. code-block:: text
 
@@ -75,21 +76,21 @@ The following chapter describes all requirements for `OTA dia write data by iden
 .. req-sw:: write data by identifier service - Request out of range
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_03
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
-   :da_feature_name:
+   :derives: CB_276524
+   :da_general_comment: Reviewed with AEB2KOR
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a) ECU power up and establish DoIP connection
                               b) Request system to enter OTA mode
-                              c) Send 2E with unknown DID
+                              c) Send 2E with unsupported DID
                               d) NRC 31 (Response code: 7F 2E 31) is expected
 
-   The SW shall send NRC 31 for unknown DID with write data by identifier service.
+   VRTE shall give a NRC 31 for the 'Request out of range', when received any unsupported DID with diagnostic write data by identifier request.
 
    .. code-block:: text
 

@@ -49,6 +49,9 @@
 #define DIAG_DEFAULT_TIME 2000000 //ms
 #define TURN_ON_STL_PERIOD_CHECK 1
 #define TURN_OFF_STL_PERIOD_CHECK 2
+#ifdef __QNX__
+#define SHUTDOWN_STL_PERIOD_FLAG   3u
+#endif
 
 struct diaglib_period_permit {
     uint32_t all_period_permit;

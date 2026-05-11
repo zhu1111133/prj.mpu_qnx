@@ -10,8 +10,6 @@ else
 	echo "APP: start not found"
 fi
 
-ifconfig dwceqos0 delete 10.44.0.28
-ifconfig dwceqos0 0.0.0.0 netmask 255.255.255.0 up
 ifconfig vlan2 create
 if_up -p vlan2
 ifconfig vlan2 vlan 2 vlandev dwceqos0
@@ -23,6 +21,14 @@ pfctl -d
 
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
+
+# Key inject APP
+if [ -x /opt/app/secmanager/bin/keyinject_app ]; then
+ 	echo "KEYINJECT_APP: Found and executable, starting..."
+ 	nohup /opt/app/secmanager/bin/keyinject_app > /dev/slog2/stdout 2>&1 &
+else
+ 	echo "KEYINJECT_APP: Not found or not executable, skipping."
+fi
 
 REBOOT_GAP_FILE="/ota/bsw/persist/reboot_gap"
 if [ ! -f "$REBOOT_GAP_FILE" ]; then

@@ -67,6 +67,7 @@ private:
     PhaseId transferSoftwarePackageDataReq(Message& msg);
     PhaseId transferSoftwarePackageDataRes(Message& msg);
     PhaseId startUpdating(const Message& msg);
+    PhaseId updateFinish(Message& msg);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "PhaseSwp"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
@@ -95,6 +96,7 @@ private:
         {MsgId::kUcmmSoftwarePackageTransfer, std::bind(&CampaignPhaseSwp::transferSoftwarePackageDataReq, this, std::placeholders::_1)},
         {MsgId::kFuncTransferSoftwarePackageData, std::bind(&CampaignPhaseSwp::transferSoftwarePackageDataRes, this, std::placeholders::_1)},
         {MsgId::kUcmmStartUpdating, std::bind(&CampaignPhaseSwp::startUpdating, this, std::placeholders::_1)},
+        {MsgId::kUcmmUpdateFinish, std::bind(&CampaignPhaseSwp::updateFinish, this, std::placeholders::_1)},
 
     };
 

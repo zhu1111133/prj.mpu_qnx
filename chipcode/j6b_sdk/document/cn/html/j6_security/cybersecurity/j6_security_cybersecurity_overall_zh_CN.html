@@ -47,7 +47,7 @@
   
   
     <title>2.1. 引言</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -1033,7 +1033,7 @@
 <section id="id5">
 <h2 id="id5"><span class="section-number">2.2.1. </span>系统架构<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>从安全角度，系统架构如下图所示：</p>
-<img alt="" class="align-center" src="../../_images/image313.png"/>
+<img alt="" class="align-center" src="../../_images/image311.png"/>
 <p>其中，J6X分为3个Security等级，从高到低分别定义如下：</p>
 <img alt="" class="align-center" src="../../_images/secure_level.png"/>
 <p>详解如下：</p>
@@ -1084,15 +1084,15 @@
 </tr>
 <tr class="row-odd"><td><p>Acore EL1</p></td>
 <td><p>OS Kernel</p></td>
-<td><p>OS Kernel支持标准的tee驱动。</p></td>
+<td><p>OS Kernel支持标准的TEE驱动。</p></td>
 </tr>
 <tr class="row-even"><td><p>Acore SEL0</p></td>
-<td><p>Optee-OS Userspace</p></td>
+<td><p>OP-TEE OS Userspace</p></td>
 <td><p>提供安全存储、加解密等TA，客户可以直接使用；同时也支持客户定制自己的TA，完成自身定制化功能。</p></td>
 </tr>
 <tr class="row-odd"><td><p>Acore SEL1</p></td>
-<td><p>Optee-OS Kernel</p></td>
-<td><p>Optee Kernel开源代码，同时包含地平线基于hsm实现的加解密驱动、密钥管理驱动、pta等。</p></td>
+<td><p>OP-TEE OS Kernel</p></td>
+<td><p>OP-TEE Kernel开源代码，同时包含地平线基于HSM实现的加解密驱动、密钥管理驱动、pta等。</p></td>
 </tr>
 <tr class="row-even"><td><p>Acore EL2</p></td>
 <td><p>NA</p></td>
@@ -1103,8 +1103,8 @@
 <td><p>Secure monitor</p></td>
 </tr>
 <tr class="row-even"><td><p>Safety Rcore</p></td>
-<td><p>AutoSar OS</p></td>
-<td><p>Mcal Crypto  Driver支持标准的AutoSar接口，同时也支持Ota等非标准AutoSar接口。</p></td>
+<td><p>AUTOSAR OS</p></td>
+<td><p>Mcal Crypto  Driver支持标准的AUTOSAR接口，同时也支持Ota等非标准AUTOSAR接口。</p></td>
 </tr>
 <tr class="row-odd"><td><p>Hsm Rcore</p></td>
 <td><p>FreeRTOS</p></td>
@@ -1159,7 +1159,7 @@
 <td><p>地平线提供解决方案。</p></td>
 </tr>
 <tr class="row-odd"><td><p>MCU Crypto Driver</p></td>
-<td><p>在MCU侧提供访问HSM服务的接口，既包括加解密相关的标准AutoSar接口，也包括请求Ota/Otp等服务的非标准AutoSar接口。</p></td>
+<td><p>在MCU侧提供访问HSM服务的接口，既包括加解密相关的标准AUTOSAR接口，也包括请求Ota/Otp等服务的非标准AUTOSAR接口。</p></td>
 <td><p>地平线提供解决方案。</p></td>
 </tr>
 <tr class="row-even"><td><p>操作系统安全 (Operating System Security)</p></td>
@@ -1188,7 +1188,7 @@
 <h2 id="id10"><span class="section-number">2.3.2. </span>启动模式<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
 <section id="bootmode1">
 <h3 id="bootmode1"><span class="section-number">2.3.2.1. </span>BootMode1<a class="headerlink" href="#bootmode1" title="Link to this heading">¶</a></h3>
-<img alt="" class="align-center" src="../../_images/image76.png"/>
+<img alt="" class="align-center" src="../../_images/image74.png"/>
 <p>BootMode1是标准的启动方式：</p>
 <p>1.HSM Boot ROM引导HSM Firmware。</p>
 <p>2.HSM Firmware引导Host SBL。</p>
@@ -1196,7 +1196,7 @@
 </section>
 <section id="bootmode3">
 <h3 id="bootmode3"><span class="section-number">2.3.2.2. </span>BootMode3<a class="headerlink" href="#bootmode3" title="Link to this heading">¶</a></h3>
-<img alt="" class="align-center" src="../../_images/image87.png"/>
+<img alt="" class="align-center" src="../../_images/image83.png"/>
 <p>BootMode3是一种旁路HSM Firmware的启动方式：</p>
 <p>1.HSM Boot ROM引导Host SBL。</p>
 <p>结合上述启动介质章节内容，BootMode3可细分为BootMode3.F和BootMode3.S。需要注意的是，由于HSM Firmware被旁路，因此引导Host SBL一定是Non-Secure Mode。</p>
@@ -1206,9 +1206,9 @@
 <h2 id="id11"><span class="section-number">2.3.3. </span>各级校验<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
 <img alt="" class="align-center" src="../../_images/j6b_secureboot.png"/>
 <ol class="arabic simple">
-<li><p>bootrom 加载IVT和HSCP，并使用HCK4对其进行解密认证；bootrom加载HSM_FW，并使用HRK2对其进行解密和验证。</p></li>
+<li><p>bootrom 加载IVT、HSCP和IVF，并使用HCK4对其进行解密认证；bootrom加载HSM_FW，并使用HRK2对其进行解密和验证。</p></li>
 <li><p>HSM_FW 使用HUK2对KeyImage进行解密和验证。KeyImage包含客户定制的密钥，包括后续image固件的真实性完整性所需要的密钥。</p></li>
-<li><p>HSM_FW使用KTK中的密钥对SBL进行解密和验证。</p></li>
+<li><p>HSM_FW使用HUK2对SBL进行解密和验证。</p></li>
 <li><p>SBL加载MCU fw，并对其完整性和真实性做验证。</p></li>
 <li><p>MCU加载SPL，并对其完整性和真实性做验证。</p></li>
 <li><p>SPL加载BL31、OP-TEE、U-Boot，并对其完整性和真实性做验证。</p></li>
@@ -1297,7 +1297,7 @@
 <h2 id="ota"><span class="section-number">2.5.1. </span>OTA前后对比<a class="headerlink" href="#ota" title="Link to this heading">¶</a></h2>
 <p>OTA前：OTA软件包中各固件的排布。
 OTA后：storage上真实烧写的各个固件。</p>
-<p>OTA前后，storage上的数据对比：</p>
+<p>下面是lifecycle等于OHP时OTA前后storage上的数据对比：</p>
 <img alt="" class="align-center" src="../../_images/j6b_ota_fw.png"/>
 <p>OTA前后的，有以下分区发生变化。</p>
 <ul>
@@ -1313,11 +1313,23 @@ OTA后：storage上真实烧写的各个固件。</p>
 <p>OTA后：OTA软件包中的KeyImage使用HUK2重加密后保存到flash中。</p>
 </div></blockquote>
 </li>
+<li><p>SBL固件：</p>
+<blockquote>
+<div><p>OTA软件包中：SBL是使用烧录过eFuse的KTK加密的。</p>
+<p>OTA后：OTA软件包中的SBL使用HUK2重加密后保存到flash中。</p>
+</div></blockquote>
+</li>
+<li><p>MCU/SPL固件：</p>
+<blockquote>
+<div><p>OTA软件包中：MCU/SPL是使用烧录过eFuse的KTK加密的。</p>
+<p>OTA后：OTA软件包中的MCU/SPL使用HUK4重加密后保存到flash中。</p>
+</div></blockquote>
+</li>
 </ul>
 </section>
 <section id="hsm-ota">
 <h2 id="hsm-ota"><span class="section-number">2.5.2. </span>Hsm OTA流程<a class="headerlink" href="#hsm-ota" title="Link to this heading">¶</a></h2>
-<p>本章节主要介绍HSM_FW
+<p>本章节主要介绍lifecycle大于等于OHP时HSM_FW
 和KeyImage的OTA升级流程。</p>
 <p>整个软件包的OTA流程可以参考： <a class="reference internal" href="../../j6_sysdev/ota/index.html"><span class="doc">OTA</span></a> 。</p>
 <p>注意：Hsm OTA过程是在整包OTA升级过程中完成的，不需要客户参与，但是制作OTA包过程，需要客户在build系统中管理打包过程所涉及的密钥。</p>
@@ -1342,12 +1354,12 @@ OTA后：storage上真实烧写的各个固件。</p>
 <p>J6-FBE
 在使用者写数据时将数据自动加密并且存储到eMMC中，在用户读数据时又可以自动将数据从eMMC中读出并且解密呈现给使用者。使用者全程不需要去刻意地调用加密算法。</p>
 <p>FBE可以对文件系统下任意一个文件夹中的内容进行保护，而且它还可以在运行态下选择对某个文件进行加解密。</p>
-<p>FBE详细使用方法可以参考 <a class="reference internal" href="../fbe/index.html"><span class="doc">FBE文件加密介绍</span></a> 。</p>
+<p>FBE详细使用方法可以参考 <a class="reference internal" href="../fbe/index.html"><span class="doc">FBE文件加密</span></a> 。</p>
 </section>
 </section>
 <section id="id18">
 <h1 id="id18"><span class="section-number">2.7. </span>安全调试<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h1>
-<p>Secure Debug具体流程参考 <a class="reference internal" href="../secure_debug/index.html"><span class="doc">secure_debug</span></a>。</p>
+<p>Secure Debug具体流程参考 <a class="reference internal" href="../secure_debug/index.html"><span class="doc">Secure Debug</span></a>。</p>
 <p>J6X开放Host的安全调试，通过HSM DAM模块实现。</p>
 <section id="debug-authentication-mode">
 <h2 id="debug-authentication-mode"><span class="section-number">2.7.1. </span>Debug Authentication Mode<a class="headerlink" href="#debug-authentication-mode" title="Link to this heading">¶</a></h2>
@@ -1376,7 +1388,7 @@ OTA后：storage上真实烧写的各个固件。</p>
 <p>2）      2’b01</p>
 <blockquote>
 <div><p>RIP生命周期无法开启安全调试</p>
-<p>IPD和RMA生命周期需要鉴权才能开启安全调试</p>
+<p>IFD和RMA生命周期需要鉴权才能开启安全调试</p>
 <p>其他生命周期外无需鉴权即可开启安全调试</p>
 </div></blockquote>
 <p>3）      2’b1X</p>
@@ -1395,10 +1407,10 @@ OTA后：storage上真实烧写的各个固件。</p>
 <p>注：</p>
 <ol class="arabic">
 <li><p>tee-supplicant、libteec直接采用TEE开源方案。</p></li>
-<li><p>J6X当前支持Optee Os作为secure world的Trust Os。</p></li>
+<li><p>J6X当前支持OP-TEE OS作为secure world的Trust OS。</p></li>
 <li><p>J6X支持客户采用CA/TA开发模式，定制自己的TrustApp，REE可通过CA/TA模式通过TEE访问到HSM的密码学算法等服务。</p></li>
 <li><p>J6X支持BL31运行在EL3作为secure monitor：完成firewall、secure ctrl、引导OP-TEE启动等功能。</p></li>
-<li><p>J6X TEE开源策略：Bl31闭源，Optee Kernel开源，CA和TA开源。</p>
+<li><p>J6X TEE开源策略：Bl31闭源，OP-TEE Kernel开源，CA和TA开源。</p>
 <p>TEE开发环境可以参考 <a class="reference internal" href="../tee/index.html"><span class="doc">OP-TEE开发使用手册</span></a> 。</p>
 </li>
 </ol>
@@ -1445,7 +1457,7 @@ libarmce
 </section>
 <section id="id21">
 <h2 id="id21"><span class="section-number">2.9.2. </span>系统架构<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h2>
-<img alt="" class="align-center" src="../../_images/image49.png"/>
+<img alt="" class="align-center" src="../../_images/image46.png"/>
 <p>HSM包含下述组件</p>
 <ol class="arabic simple">
 <li><p>Dual Lock R52+：锁步的R52+ CPU核</p></li>
@@ -1479,7 +1491,7 @@ libarmce
 <li><p>Freeze Service：main reset，power down等。</p></li>
 <li><p>Fusa：上报ncf、错误注入等。</p></li>
 <li><p>A/B/R Slot：A 、B、 Recovery slot管理切换。</p></li>
-<li><p>secure boot：KeyImage加载，引导sbl启动，支持CAN、UART 启动。</p></li>
+<li><p>secure boot：KeyImage加载，引导SBL启动，支持CAN、UART 启动。</p></li>
 <li><p>secure debug：HSM和HOST侧鉴权打开。</p></li>
 <li><p>provision：产线工具，包括：客户eFuse灌装、HSM_FW/FPT/KeyImage等固件升级，变砖恢复。</p></li>
 </ol>

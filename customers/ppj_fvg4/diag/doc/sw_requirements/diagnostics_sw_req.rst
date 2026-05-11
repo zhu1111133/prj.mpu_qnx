@@ -24,3 +24,4 @@ Software Requirements Summary
     diagnostic-security_service.rst
     diagnostic-clear-dtc-service.rst
     diagnostic-control-dtc-service.rst
+    diagnostic-read-dtc-service.rst

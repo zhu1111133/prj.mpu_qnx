@@ -47,7 +47,7 @@
   
   
     <title>1.5. gdc correctness sample</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -709,7 +709,7 @@
 <h3 id="id2"><span class="section-number">1.5.1.1. </span>软件架构说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>本文的sample采用回灌流程，即从系统存储中读取文件，作为GDC的输入图像。依赖 <code class="docutils literal notranslate"><span class="pre">libgdcbin.so.1</span></code> <code class="docutils literal notranslate"><span class="pre">libvio.so.1</span></code> 完成GDC处理。另一方面依赖 <code class="docutils literal notranslate"><span class="pre">libopencv_world.so</span></code> 对同样的gdc回灌输入图片进行处理，把这个输出的结果同gdc的输出结果进行对比，确认gdc处理的正确性。</p>
 <p>软件控制图如下：</p>
-<img alt="../../_images/software_arch.png" src="../../_images/software_arch.png"/>
+<img alt="../../_images/software_arch1.png" src="../../_images/software_arch1.png"/>
 </section>
 <section id="id3">
 <h3 id="id3"><span class="section-number">1.5.1.2. </span>代码位置及目录结构<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>

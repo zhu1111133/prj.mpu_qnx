@@ -203,14 +203,6 @@ SECTIONS
     _dram0_data_end = ABSOLUTE(.);
   } >dram0_0_seg :dram0_0_phdr
 
-  .stl.data : ALIGN(4)
-  {
-    _stl_data_start = ABSOLUTE(.);
-    *(.stl.data)
-    . = ALIGN (4);
-    _stl_data_end = ABSOLUTE(.);
-  } >dram0_0_seg :dram0_0_phdr
-
   .dram0.bss (NOLOAD) : ALIGN(8)
   {
     . = ALIGN (8);
@@ -574,6 +566,14 @@ SECTIONS
     *(.stl.literal .stl.text)
     . = ALIGN (4);
     _stl_text_end = ABSOLUTE(.);
+  } >sram23_seg :sram23_phdr
+
+  .stl.data : ALIGN(4)
+  {
+    _stl_data_start = ABSOLUTE(.);
+    *(.stl.data)
+    . = ALIGN (4);
+    _stl_data_end = ABSOLUTE(.);
   } >sram23_seg :sram23_phdr
 
   .stl.poc.text : ALIGN(4)

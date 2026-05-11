@@ -47,7 +47,7 @@
   
   
     <title>7.1. 引言</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -606,7 +606,7 @@
 <p>1.打开Security Policies服务</p>
 <p>Security Policies需要使用的软件有secpol、secpolgenerate、secpollaunch、secpolmonitor、secpolpush以及相应的动态库，这些软件已集成。</p>
 <p>QNX上Security Policies功能依赖initrc，需要开启相应功能。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image119.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image16.png"/>
 <p>默认情况下，Security Policies就是处于开启状态。</p>
 <p>2.重新编译J6X完整镜像</p>
 <p>参考 <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build_qnx.html#id1"><span class="std std-ref">Build环境建立</span></a> 重新编译J6X完整镜像。</p>
@@ -617,7 +617,7 @@
 <h2 id="id4"><span class="section-number">7.2.2. </span>关闭Security Policies<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>在J6X源码的hardware/minsys-qnx/images/hobot_j6b.build当中的启动逻辑中将hbinitrc的-m参数修改为0。</p>
 <p>并且将hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc当中的service secpolpush /bin/secpolpush删除，即可关闭Security Policies。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image312.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image310.png"/>
 <p>开启Security Policies后，只能重新使用未开启Security Policies的镜像升级后，才能够关闭Security Policies。</p>
 </section>
 </section>
