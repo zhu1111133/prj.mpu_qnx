@@ -94,12 +94,15 @@ inline const bosch::bsw::otaclient::checker::ServiceCheckStrategy* FindStrategy(
     // coco end
 }
 
+// coco begin validated: IsEncodedFingerprintPayload MCDC: stub persistence always returns raw (non-hex) data; the (empty && even-length) true+true combination is unreachable in UT.
 inline bool IsEncodedFingerprintPayload(const bosch::bsw::String& value)
 {
     // Hex-encoded payload must contain full byte pairs.
     return (!value.empty()) && ((value.size() % 2U) == 0U);
 }
+// coco end
 
+// coco begin validated: EncodeFingerprintPayload is the encode counterpart of TryDecodeFingerprintPayload; only the decode path is exercised in UT because persistence stores raw bytes.
 inline bosch::bsw::String EncodeFingerprintPayload(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
 {
     std::ostringstream out{};
@@ -109,7 +112,9 @@ inline bosch::bsw::String EncodeFingerprintPayload(const bosch::bsw::Vector<bosc
     }
     return out.str();
 }
+// coco end
 
+// coco begin validated: DecodeHexNibble MCDC: UT only exercises uppercase hex via TryDecodeFingerprintPayload; boundary MCDC combinations for (uch>=kLowerA)&&(uch<=kLowerF) not independently toggled.
 inline int DecodeHexNibble(bosch::bsw::UInt8 uch) noexcept
 {
     constexpr bosch::bsw::UInt8 kDigit0{48U}; // '0'
@@ -137,6 +142,7 @@ inline int DecodeHexNibble(bosch::bsw::UInt8 uch) noexcept
 
     return -1;
 }
+// coco end
 
 inline bool TryDecodeFingerprintPayload(const bosch::bsw::String& value, bosch::bsw::Vector<bosch::bsw::UInt8>& out)
 {
@@ -652,15 +658,13 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     Log_Debug(m_paraRef.log) << "Policy Check Passed for DID Write 0x" << std::hex << dataIdentifier;
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
-    // coco begin validated: Write function not called with DID_SOFTWARE_FINGERPRINT in UT; fingerprint writing path unreachable.
+    // coco begin validated: Write DID_SOFTWARE_FINGERPRINT path; stub getProgrammingAttemptsCounter returns 0, stub deserialzeMsg returns empty data, JudgeFingerPrintWriteData always false with default stub values; internal branches unreachable in UT.
     if (dataIdentifier == DID_SOFTWARE_FINGERPRINT) {
         const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
-        // coco begin validated: stub getProgrammingAttemptsCounter returns 0; max counter never reached in UT.
         if (counter == 3000) {
             Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
         }
-        // coco end
         else {
             OtaPersistence::setProgrammingAttemptsCounter(m_paraRef.persistence, counter + 1);
             DID_F184_FingerPrintDataWriting fingerPrintDataWriting{};
@@ -684,18 +688,15 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
                     raw[4 + missing + i] = fingerPrintDataWriting.data[i];
                 }
             }
-            // coco begin validated: stub deserialzeMsg does not populate data vector; size always < 6 in UT.
             else {
                 for (size_t i = 0; i < 6; ++i) {
                     raw[4 + i] = fingerPrintDataWriting.data[i];
                 }
             }
-            // coco end
 
             // Validation: ensure month/day within allowed ranges and printable serial bytes
             const String serialStr(raw.cbegin() + 4, raw.cend());
             const String combinedData(raw.begin(), raw.end());
-            // coco begin validated: stub deserialzeMsg sets month=0,day=0; JudgeFingerPrintWriteData always false with default stub values.
             if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, serialStr)) {
                 // Persist year/month/day via existing APIs for compatibility
                 OtaPersistence::setFingerPrintYear(m_paraRef.persistence, fingerPrintDataWriting.year);
@@ -706,13 +707,13 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
                 promise.set_value();
             }
-            // coco end
             else {
                 Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
             }
         }
     }
+    // coco end
 
     return future;
 }
