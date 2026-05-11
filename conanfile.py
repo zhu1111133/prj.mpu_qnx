@@ -68,8 +68,8 @@ class Mpc4MpuConanfile(ConanFile):
             # self.requires("qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release")
             self.requires("qnx_toolchain/2.0.0@horizon_sdk/release")
             # integrate VRTE packages: SDK, target and VRTEB
-            self.requires("prp-class1-sdk-package-conan2/23.4.1@vrte-ci-prj13/stable")
-            self.requires("prp-class1-target-package-conan2/23.4.1@vrte-ci-prj13/stable")
+            self.requires("prp-class1-sdk-package-conan2/23.5.0@vrte-ci-prj13/stable")
+            self.requires("prp-class1-target-package-conan2/23.5.0@vrte-ci-prj13/stable")
             self.requires("vrteb-conan2/r26-01@vrte-ci-prj13/tools")
 
             # integrate MCU binaries
