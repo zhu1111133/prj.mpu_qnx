@@ -595,9 +595,16 @@ The following chapter describes all requirements for `OTA dia routine control se
                                  - Expected positive response: 71 01 FF 06 21 01 (error / cannot compute)
    :da_cfr_index: Low
 
-   The SW shall compute the SHA-256 hash of the software package file at ``SW_PACKAGE_PATH`` (``/ota/bsw/update.zip``)
-   using the Poco SHA2Engine library, convert the digest to a 64-character uppercase hex string, and compare it
-   with the value stored in persistence slot ``DID_FD01`` (written by service 2E FD01).
+   The SW shall compute the SHA-256 hash of the software package file using the Poco SHA2Engine library,
+   convert the digest to a 64-character uppercase hex string, and compare it with the value stored in
+   persistence slot ``DID_FD01`` (written by service 2E FD01).
+
+   The file path used for hashing depends on the secureboot state:
+
+   .. code-block:: text
+
+      secureboot disabled  ->  hash /ota/bsw/update.zip      (SW_PACKAGE_PATH)
+      secureboot enabled   ->  hash /ota/bsw/update_dec.zip  (SECURE_DECRYPT_CONTAINER_PATH)
 
    The computed hash shall be printed via Log_Debug for traceability.
 
@@ -641,6 +648,9 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x01 = Failed  (computed SHA-256 does NOT match DID_FD01 stored digest)
 
       Implementation note:
+         - The file path is selected at runtime via ota_is_secureboot():
+              secureboot disabled  ->  SW_PACKAGE_PATH            (/ota/bsw/update.zip)
+              secureboot enabled   ->  SECURE_DECRYPT_CONTAINER_PATH (/ota/bsw/update_dec.zip)
          - SHA-256 is computed with Poco::SHA2Engine256 via Poco::DigestStream and Poco::FileInputStream.
          - The digest is converted to 64 uppercase hex characters before comparison.
          - The stored digest in slot "DID_FD01" is also a 64-character uppercase hex string written by 2E FD01.
