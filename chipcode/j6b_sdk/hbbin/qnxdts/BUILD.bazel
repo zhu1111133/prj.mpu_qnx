@@ -1,0 +1,81 @@
+"""
+chipcode/j6b_sdk/hbbin/qnxdts — QNX device tree sources (debug mode).
+
+Builds 11 debug DTBs from DTS/DTSI sources using the standard Linux DTS
+toolchain: cpp (C preprocessor, for #include / #define expansion) followed
+by dtc (device-tree compiler).
+
+The set of DTBs corresponds to HR_TARGET_MODE=debug in build.sh:
+  • 8 board-specific DTBs  (1b-b0, 1b-b2, 1b-c0, 2b-b0..2b-chery)
+  • 1 ion-ext overlay      (1b-ion-ext)
+  • 2 service-VM DTBs      (2bb-svc, 2bb-b2-svc)
+
+Prerequisites on the host:
+  cpp   — GNU C preprocessor (tested with gcc 11+)
+  dtc   — device-tree compiler (tested with dtc 1.6.1 from libfdt-dev)
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+# ---------------------------------------------------------------------------
+# DTB compilation — single genrule, 11 outputs.
+#
+# Pipeline per DTB:
+#   1. cpp  -nostdinc -I<include> -undef -D__DTS__ -x assembler-with-cpp
+#              <name>.dts → <name>.dts.tmp
+#   2. dtc -O dtb -b 0 -o <name>.dtb <name>.dts.tmp
+#
+# local = True: run without Bazel sandboxing so that cpp can follow the DTS
+# #include chains that reference sibling .dtsi files by workspace-relative
+# path.  The cpp invocations only read from $WSROOT so this is safe.
+# ---------------------------------------------------------------------------
+genrule(
+    name = "qnxdts_dtbs",
+    srcs = glob([
+        "*.dts",
+        "*.dtsi",
+        "include/**",
+    ]),
+    outs = [
+        "hobot-j6b-mpc4-1b-b0.dtb",
+        "hobot-j6b-mpc4-1b-b2.dtb",
+        "hobot-j6b-mpc4-1b-c0.dtb",
+        "hobot-j6b-mpc4-1b-ion-ext.dtb",
+        "hobot-j6b-mpc4-2b-b0.dtb",
+        "hobot-j6b-mpc4-2b-b1.dtb",
+        "hobot-j6b-mpc4-2b-b2.dtb",
+        "hobot-j6b-mpc4-2b-c0.dtb",
+        "hobot-j6b-mpc4-2b-chery.dtb",
+        "hobot-j6b-mpc4-2bb-svc.dtb",
+        "hobot-j6b-mpc4-2bb-b2-svc.dtb",
+    ],
+    cmd = """
+        set -e
+        WSROOT=$$PWD
+        QNXDTS=$$WSROOT/chipcode/j6b_sdk/hbbin/qnxdts
+        INC=$$QNXDTS/include
+        OUT=$(@D)
+
+        build_dtb() {
+            DTS=$$1
+            BASE=$$(basename "$$DTS" .dts)
+            cpp -nostdinc -I"$$INC" -undef -D__DTS__ -x assembler-with-cpp \
+                "$$DTS" -o "$$OUT/$$BASE.dts.tmp"
+            dtc -O dtb -b 0 -o "$$OUT/$$BASE.dtb" "$$OUT/$$BASE.dts.tmp" 2>/dev/null
+            rm -f "$$OUT/$$BASE.dts.tmp"
+        }
+
+        build_dtb $$QNXDTS/hobot-j6b-mpc4-1b-b0.dts
+        build_dtb $$QNXDTS/hobot-j6b-mpc4-1b-b2.dts
+        build_dtb $$QNXDTS/hobot-j6b-mpc4-1b-c0.dts
+        build_dtb $$QNXDTS/hobot-j6b-mpc4-1b-ion-ext.dts
+        build_dtb $$QNXDTS/hobot-j6b-mpc4-2b-b0.dts
+        build_dtb $$QNXDTS/hobot-j6b-mpc4-2b-b1.dts
+        build_dtb $$QNXDTS/hobot-j6b-mpc4-2b-b2.dts
+        build_dtb $$QNXDTS/hobot-j6b-mpc4-2b-c0.dts
+        build_dtb $$QNXDTS/hobot-j6b-mpc4-2b-chery.dts
+        build_dtb $$QNXDTS/hobot-j6b-mpc4-2bb-svc.dts
+        build_dtb $$QNXDTS/hobot-j6b-mpc4-2bb-b2-svc.dts
+    """,
+    local = True,
+)

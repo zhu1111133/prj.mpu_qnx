@@ -1,0 +1,64 @@
+"""
+chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts — BL31 device-tree configuration.
+
+Two deliverables:
+  bl31_config_parse  — host x86-64 tool built in src/ that post-processes the
+                       BL31 DTB (modifies it in-place via libfdt).
+  bl31_dtb           — hobot-j6b-bl31.dtb, produced by:
+                         1. cpp  (preprocess .dts → .dts.tmp)
+                         2. dtc  (compile .dts.tmp → .dtb)
+                         3. bl31_config_parse -f .dtb   (mutate in-place)
+
+Note: The C sources are in the sub-package src/ (which has its own
+BUILD.bazel).  Only .dts/.dtsi files and include/ headers live in this
+package.
+"""
+
+# ---------------------------------------------------------------------------
+# bl31_dtb — compile hobot-j6b-bl31.dts → hobot-j6b-bl31.dtb.
+#
+# Three-step pipeline (mirrors build.sh):
+#   1. cpp  -nostdinc -I<include> -undef -D__DTS__ -x assembler-with-cpp
+#              hobot-j6b-bl31.dts → hobot-j6b-bl31.dts.tmp
+#   2. dtc  -O dtb -b 0 -o hobot-j6b-bl31.dtb  hobot-j6b-bl31.dts.tmp
+#   3. bl31_config_parse -f hobot-j6b-bl31.dtb  (modifies DTB in-place)
+#
+# The tool is defined in src/BUILD.bazel (a separate Bazel package).
+# Bazel automatically builds anything in tools = [...] for the exec (host)
+# platform regardless of the outer --config (e.g. qnx_aarch64).
+#
+# local = True: cpp must follow #include <dt-bindings/…> paths in the real
+# workspace tree, so the sandbox is disabled.
+# ---------------------------------------------------------------------------
+genrule(
+    name = "bl31_dtb",
+    srcs = glob([
+        "*.dts",
+        "*.dtsi",
+        "include/**",
+    ]),
+    outs = ["hobot-j6b-bl31.dtb"],
+    cmd = """
+        set -e
+        WSROOT=$$PWD
+        BL31DTS=$$WSROOT/chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts
+        INC=$$BL31DTS/include
+        OUT=$(@D)
+        DTS=$$BL31DTS/hobot-j6b-bl31.dts
+
+        # Step 1: preprocess
+        cpp -nostdinc -I"$$INC" -undef -D__DTS__ -x assembler-with-cpp \
+            "$$DTS" -o "$$OUT/hobot-j6b-bl31.dts.tmp"
+
+        # Step 2: compile to DTB
+        dtc -O dtb -b 0 -o "$@" "$$OUT/hobot-j6b-bl31.dts.tmp"
+
+        # Step 3: post-process DTB in-place (suppress informational stdout/stderr)
+        $(location //chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/src:bl31_config_parse) -f "$@" > /dev/null 2>&1
+
+        rm -f "$$OUT/hobot-j6b-bl31.dts.tmp"
+    """,
+    local = True,
+    tools = ["//chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/src:bl31_config_parse"],
+    visibility = ["//visibility:public"],
+)

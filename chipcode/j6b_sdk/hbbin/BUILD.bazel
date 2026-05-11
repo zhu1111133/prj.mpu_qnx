@@ -1,0 +1,31 @@
+"""
+chipcode/j6b_sdk/hbbin — Bazel filegroup for all migrated hbbin components.
+
+Provides a single BUILD label to build every migrated hbbin component at once.
+Extend the filegroup as more components are migrated from native qtargets.mk.
+
+Build all migrated hbbin components:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin:hbbin_module
+
+  # Or via bazel_build.sh:
+  ./bazel_build.sh -m hbbin
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+# Each entry corresponds to a native build/hbbin deliverable.
+# add new entries here as each component's BUILD.bazel is created.
+filegroup(
+    name = "hbbin_module",
+    srcs = [
+        # QNX device-tree blobs (debug mode, 11 DTBs)
+        # native: out/debug-qnx-64/build/hbbin/qnxdts/*.dtb
+        "//chipcode/j6b_sdk/hbbin/qnxdts:qnxdts_dtbs",
+        # BL31 device-tree blob (cpp → dtc → bl31_config_parse post-processing)
+        # native: out/debug-qnx-64/build/hbbin/boot/j6b/bl31-dts/hobot-j6b-bl31.dtb
+        "//chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts:bl31_dtb",
+        # Pre-built benchmark binaries packed into a 7z archive
+        # native: out/debug-qnx-64/build/hbbin/static_indicator_benchmark/static_indicator_benchmark_tool.7z
+        "//chipcode/j6b_sdk/hbbin/static_indicator_benchmark:static_indicator_benchmark_tool",
+    ],
+)
