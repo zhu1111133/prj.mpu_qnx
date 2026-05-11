@@ -5,6 +5,7 @@
 #include <fstream>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <cstring>
 
 #define private public
 #define protected public
@@ -27,6 +28,18 @@ using namespace bosch::bsw;
 using namespace bosch::bsw::otaclient;
 using namespace bosch::bsw::swupdate::com;
 
+namespace {
+int g_sync_system_ret = 0;
+}
+
+extern "C" int system(const char* cmd)
+{
+    if (cmd != nullptr && std::strcmp(cmd, "sync") == 0) {
+        return g_sync_system_ret;
+    }
+    return 0;
+}
+
 class CampaignPhasesTest : public ::testing::Test {
 protected:
     void SetUp() override {
@@ -38,6 +51,7 @@ protected:
         pkgMgr = std::make_shared<PkgMgr>(*paraRef);
     }
     void TearDown() override {
+        g_sync_system_ret = 0;
         g_ota_reset_overrides();
     }
     swupdate::log::Logger::Ptr logger;
@@ -1332,6 +1346,7 @@ TEST_F(CampaignPhasesTest, Finish_FinishRes_NullCast) {
 }
 
 TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_ShouldReboot) {
+    g_sync_system_ret = 0;
     g_ota_bool_overrides()["rebootAfterActivate"] = true;
     CampaignPhaseFinish phase(*paraRef, *event, pkgMgr);
     phase.m_rebootByDa = false;
@@ -1340,9 +1355,11 @@ TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_ShouldReboot) {
     Message& msg = resMsg;
     PhaseId result = phase.finishRes(msg);
     EXPECT_EQ(result, PhaseId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kCloneSucceed);
 }
 
 TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_RebootByDa) {
+    g_sync_system_ret = 0;
     g_ota_bool_overrides()["rebootAfterActivate"] = false;
     CampaignPhaseFinish phase(*paraRef, *event, pkgMgr);
     phase.m_rebootByDa = true;
@@ -1351,9 +1368,11 @@ TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_RebootByDa) {
     Message& msg = resMsg;
     PhaseId result = phase.finishRes(msg);
     EXPECT_EQ(result, PhaseId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kCloneSucceed);
 }
 
 TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_NeitherReboot) {
+    g_sync_system_ret = 0;
     g_ota_bool_overrides()["rebootAfterActivate"] = false;
     CampaignPhaseFinish phase(*paraRef, *event, pkgMgr);
     phase.m_rebootByDa = false;
@@ -1362,6 +1381,25 @@ TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_NeitherReboot) {
     Message& msg = resMsg;
     PhaseId result = phase.finishRes(msg);
     EXPECT_EQ(result, PhaseId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kCloneSucceed);
+}
+
+TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_SyncFailed_DegradeToCloneFailed) {
+    g_sync_system_ret = 1;
+    g_ota_bool_overrides()["rebootAfterActivate"] = true;
+    CampaignPhaseFinish phase(*paraRef, *event, pkgMgr);
+    phase.m_rebootByDa = true;
+    event->sentEvents.clear();
+
+    FuncFinishRes resMsg(FuncFinishRes::FinishResult::kSucceed);
+    Message& msg = resMsg;
+    PhaseId result = phase.finishRes(msg);
+
+    EXPECT_EQ(result, PhaseId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kCloneFailed);
+    for (const auto& record : event->sentEvents) {
+        EXPECT_NE(record.eventId, EventId::EventStmRequester);
+    }
 }
 
 TEST_F(CampaignPhasesTest, Finish_FinishRes_Failed) {
