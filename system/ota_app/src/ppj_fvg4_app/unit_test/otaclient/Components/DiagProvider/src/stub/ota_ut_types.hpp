@@ -1147,7 +1147,9 @@ namespace swupdate {
 namespace utl {
 
 inline bool fileExists(const std::string&) { return false; }
-inline bool dirExists(const std::string&) { return false; }
+inline bool& stubDirExistsResult() { static bool v = false; return v; }
+inline void stubSetDirExistsResult(bool value) { stubDirExistsResult() = value; }
+inline bool dirExists(const std::string&) { return stubDirExistsResult(); }
 inline bool createDir(const std::string&) { return false; }
 inline bool deleteFile(const std::string&) { return false; }
 inline std::string fileGetDir(const std::string&) { return ""; }

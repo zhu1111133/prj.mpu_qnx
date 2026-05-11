@@ -1231,6 +1231,19 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
             OtaPersistence::setProgrammingDependencyCheckCounter(m_paraRef.persistence, counter + 1);
 
+            // Durability barrier: do not expose 00 64 / InstallSucceed to diagnostics
+            // until critical flags and signature write are flushed to storage.
+            const Int32 persistSyncRet = system("sync"); // PRQA S 3160, 5024, 5031, 5368
+            if (persistSyncRet != 0) {
+                Log_Error(m_paraRef.log) << "sync before reporting install success failed (ret=" << persistSyncRet
+                                         << "). Abort 00 64 reporting and keep flow in failure handling.";
+                m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
+                m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::FileNotOpen);
+                notifyProgress();
+                getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false, true));
+                break;
+            }
+
             // For doip, the reboot action is triggered by tester, the tester send 11 01 when the Progress = 100 and Result is succeed.
             m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
             m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));

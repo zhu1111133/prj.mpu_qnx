@@ -4,6 +4,7 @@
 #include <fstream>
 #include <cstdio>
 #include <cstdlib>
+#include <filesystem>
 
 #define private public
 #define protected public
@@ -30,10 +31,8 @@ protected:
         paraRef = std::make_unique<ComponentParameterRef>(logger, persist, dataMgr);
         mgr = std::make_shared<PkgMgr>(*paraRef);
 
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-result"
-        system("mkdir -p /tmp/ut_fm_work /tmp/ut_work");
-#pragma GCC diagnostic pop
+    std::filesystem::create_directories("/tmp/ut_fm_work");
+    std::filesystem::create_directories("/tmp/ut_work");
         { std::ofstream f("/tmp/ut_fm_work/manifest.json"); f << "{}"; }
         { std::ofstream f("/tmp/ut_work/manifest.json"); f << "{}"; }
         { std::ofstream f("/tmp/ut_fm_sig_text"); f << "0xAB,\n0xCD,\n"; }
@@ -57,10 +56,13 @@ protected:
         utl::g_stub_files_and_dirs_ref().clear();
         json::g_stub_json_null_ref() = false;
         json::g_stub_json_uint64_ref() = 0;
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-result"
-        system("rm -rf /tmp/ut_fm_work /tmp/ut_work /tmp/ut_fm_sig_text /tmp/ut_fm_sig_bad /tmp/ut_fm_sig_bin /tmp/ut_fm_sig_dest");
-#pragma GCC diagnostic pop
+
+        std::filesystem::remove_all("/tmp/ut_fm_work");
+        std::filesystem::remove_all("/tmp/ut_work");
+        std::ignore = std::remove("/tmp/ut_fm_sig_text");
+        std::ignore = std::remove("/tmp/ut_fm_sig_bad");
+        std::ignore = std::remove("/tmp/ut_fm_sig_bin");
+        std::ignore = std::remove("/tmp/ut_fm_sig_dest");
     }
     swupdate::log::Logger::Ptr logger;
     swupdate::per::Persistence::Ptr persist;

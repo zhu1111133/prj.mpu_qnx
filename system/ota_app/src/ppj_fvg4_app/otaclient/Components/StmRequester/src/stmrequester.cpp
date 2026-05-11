@@ -470,11 +470,18 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // Log_Info(m_paraRef.log) << "Request reset";
     // std::ignore = m_ecu_resetProxy->CustomResetRequest.Set(set_SysMode);
     
-    // ECU reset temp solution for SW install post steps
-    Log_Info(m_paraRef.log) << "Sleep 5s and request reset.";
-    std::this_thread::sleep_for(std::chrono::seconds(5));
+    // Persisted flags are written via filesystem I/O; force a sync before reboot to reduce loss risk.
+    Log_Info(m_paraRef.log) << "Flush filesystem caches and request reset.";
+    const Int32 syncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
+    if (syncRet != 0) {
+        Log_Warn(m_paraRef.log) << "sync command failed, continue reboot anyway";
+    }
+    std::this_thread::sleep_for(std::chrono::seconds(3));
+
     const Int32 ret = system("reboot"); // PRQA S 5031, 5368, 5024 EOF
-    static_cast<void>(ret); /* PRQA S 3242 # Intentionally discard return value to suppress warn_unused_result */
+    if (ret != 0) {
+        Log_Error(m_paraRef.log) << "request reboot failed";
+    }
 }
 // coco end
 
