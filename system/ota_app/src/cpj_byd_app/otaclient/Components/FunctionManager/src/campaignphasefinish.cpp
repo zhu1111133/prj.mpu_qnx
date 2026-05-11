@@ -24,6 +24,7 @@
 #include "message_ucmm.hpp"
 #include "message_da.hpp"
 #include "message_diag.hpp"
+#include <cstdlib>
 
 /* PRQA S 2442,5003 EOF */
 
@@ -140,6 +141,18 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
         return failAndIdle("CampaignPhaseFinish::finishRes");
     }
     if (rmsg->getFinishResult() == FuncFinishRes::FinishResult::kSucceed) {
+        // Durability barrier: ensure finish/clone related filesystem changes are flushed
+        // before reporting clone success and before potential mode switch/reboot.
+        const Int32 persistSyncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
+        if (persistSyncRet != 0) {
+            Log_Error(m_paraRef.log) << "sync before reporting clone success failed (ret=" << persistSyncRet
+                                     << "), degrade to clone failed handling.";
+            m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneFailed);
+            std::ignore = finishResult(false, true, rmsg->getSeqId());
+            notifyProgress();
+            return changeSts(stsId);
+        }
+
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneSucceed);
         m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
         notifyProgress();

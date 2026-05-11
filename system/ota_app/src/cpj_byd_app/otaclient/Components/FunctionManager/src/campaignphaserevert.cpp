@@ -22,6 +22,7 @@
 #include "campaignphaserevert.hpp"
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
+#include <cstdlib>
 
 /* PRQA S 2442,5003 EOF */
 
@@ -180,18 +181,33 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
             OtaPersistence::setPackageHashA(m_paraRef.persistence, tempHash);
         }
 
-        // request enter normal mode
-        Log_Info(m_paraRef.log) << "UCMMRequester request system mode change --> normal";
-        m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));
         OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, true);
-        Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode.";        
 
-        // For OTA, should request reboot system by ourself
-        const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
-        if (shouldReboot) {
-            Log_Info(m_paraRef.log) << "reboot system for OTA";
-            m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+        // Durability barrier: ensure revert-success related flags/hashes are flushed
+        // before changing mode/rebooting and before reporting final progress.
+        // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the system call, which is difficult to mock in the current unit test environment.
+        const Int32 persistSyncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
+        if (persistSyncRet != 0) {
+            Log_Error(m_paraRef.log) << "sync before revert success completion failed (ret=" << persistSyncRet
+                                     << "), degrade to revert failed handling.";
+            m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRevertFailed);
+            result = false;
         }
+
+        if (result) {
+            // request enter normal mode
+            Log_Info(m_paraRef.log) << "UCMMRequester request system mode change --> normal";
+            m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));
+            Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode.";
+
+            // For OTA, should request reboot system by ourself
+            const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
+            if (shouldReboot) {
+                Log_Info(m_paraRef.log) << "reboot system for OTA";
+                m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+            }
+        }
+        // coco end
     }
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
     notifyProgress();
