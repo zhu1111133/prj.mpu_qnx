@@ -36,8 +36,20 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F062</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_DID_F188</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F188</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_DID_F18C</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F18C</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_DID_F190</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F190</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_DID_F191</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F191</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_DID_F194</SHORT-NAME>
@@ -46,6 +58,18 @@
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_DID_F195</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F195</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_DID_F1A1</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F1A1</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_DID_F1A2</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_F1A2</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_DID_FD45</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_FD45</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_SecaLvl1</SHORT-NAME>
@@ -193,6 +217,35 @@
               </WRITE>
             </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
             <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+              <SHORT-NAME>DataIdentifier_F188</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <READ>
+                <SHORT-NAME>read</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F188_DataType</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </READ>
+              <WRITE>
+                <SHORT-NAME>write</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F188_DataType</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </WRITE>
+            </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+            <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
               <SHORT-NAME>DataIdentifier_F18C</SHORT-NAME>
               <NAMESPACES>
                 <SYMBOL-PROPS>
@@ -206,6 +259,54 @@
                   <ARGUMENT-DATA-PROTOTYPE>
                     <SHORT-NAME>value</SHORT-NAME>
                     <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F18C_DataType</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </READ>
+            </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+            <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+              <SHORT-NAME>DataIdentifier_F190</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <READ>
+                <SHORT-NAME>read</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F190_DataType</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </READ>
+              <WRITE>
+                <SHORT-NAME>write</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F190_DataType</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </WRITE>
+            </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+            <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+              <SHORT-NAME>DataIdentifier_F191</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <READ>
+                <SHORT-NAME>read</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F191_DataType</TYPE-TREF>
                     <DIRECTION>OUT</DIRECTION>
                   </ARGUMENT-DATA-PROTOTYPE>
                 </ARGUMENTS>
@@ -249,6 +350,83 @@
                 </ARGUMENTS>
               </READ>
             </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+            <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+              <SHORT-NAME>DataIdentifier_F1A1</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <READ>
+                <SHORT-NAME>read</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F1A1_DataType</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </READ>
+            </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+            <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+              <SHORT-NAME>DataIdentifier_F1A2</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <READ>
+                <SHORT-NAME>read</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F1A2_DataType</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </READ>
+              <WRITE>
+                <SHORT-NAME>write</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F1A2_DataType</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </WRITE>
+            </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+            <DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+              <SHORT-NAME>DataIdentifier_FD45</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <READ>
+                <SHORT-NAME>read</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_FD45_DataType</TYPE-TREF>
+                    <DIRECTION>OUT</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </READ>
+              <WRITE>
+                <SHORT-NAME>write</SHORT-NAME>
+                <ARGUMENTS>
+                  <ARGUMENT-DATA-PROTOTYPE>
+                    <SHORT-NAME>value</SHORT-NAME>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_FD45_DataType</TYPE-TREF>
+                    <DIRECTION>IN</DIRECTION>
+                  </ARGUMENT-DATA-PROTOTYPE>
+                </ARGUMENTS>
+              </WRITE>
+            </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
           </ELEMENTS>
         </AR-PACKAGE>
         <AR-PACKAGE>
@@ -285,9 +463,39 @@
               </TEMPLATE-ARGUMENTS>
             </STD-CPP-IMPLEMENTATION-DATA-TYPE>
             <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+              <SHORT-NAME>DFL_F188_DataType</SHORT-NAME>
+              <CATEGORY>ARRAY</CATEGORY>
+              <ARRAY-SIZE>10</ARRAY-SIZE>
+              <TEMPLATE-ARGUMENTS>
+                <CPP-TEMPLATE-ARGUMENT>
+                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                </CPP-TEMPLATE-ARGUMENT>
+              </TEMPLATE-ARGUMENTS>
+            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
               <SHORT-NAME>DFL_F18C_DataType</SHORT-NAME>
               <CATEGORY>ARRAY</CATEGORY>
               <ARRAY-SIZE>20</ARRAY-SIZE>
+              <TEMPLATE-ARGUMENTS>
+                <CPP-TEMPLATE-ARGUMENT>
+                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                </CPP-TEMPLATE-ARGUMENT>
+              </TEMPLATE-ARGUMENTS>
+            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+              <SHORT-NAME>DFL_F190_DataType</SHORT-NAME>
+              <CATEGORY>ARRAY</CATEGORY>
+              <ARRAY-SIZE>17</ARRAY-SIZE>
+              <TEMPLATE-ARGUMENTS>
+                <CPP-TEMPLATE-ARGUMENT>
+                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                </CPP-TEMPLATE-ARGUMENT>
+              </TEMPLATE-ARGUMENTS>
+            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+              <SHORT-NAME>DFL_F191_DataType</SHORT-NAME>
+              <CATEGORY>ARRAY</CATEGORY>
+              <ARRAY-SIZE>10</ARRAY-SIZE>
               <TEMPLATE-ARGUMENTS>
                 <CPP-TEMPLATE-ARGUMENT>
                   <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
@@ -306,6 +514,36 @@
             </STD-CPP-IMPLEMENTATION-DATA-TYPE>
             <STD-CPP-IMPLEMENTATION-DATA-TYPE>
               <SHORT-NAME>DFL_F195_DataType</SHORT-NAME>
+              <CATEGORY>ARRAY</CATEGORY>
+              <ARRAY-SIZE>32</ARRAY-SIZE>
+              <TEMPLATE-ARGUMENTS>
+                <CPP-TEMPLATE-ARGUMENT>
+                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                </CPP-TEMPLATE-ARGUMENT>
+              </TEMPLATE-ARGUMENTS>
+            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+              <SHORT-NAME>DFL_F1A1_DataType</SHORT-NAME>
+              <CATEGORY>ARRAY</CATEGORY>
+              <ARRAY-SIZE>10</ARRAY-SIZE>
+              <TEMPLATE-ARGUMENTS>
+                <CPP-TEMPLATE-ARGUMENT>
+                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                </CPP-TEMPLATE-ARGUMENT>
+              </TEMPLATE-ARGUMENTS>
+            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+              <SHORT-NAME>DFL_F1A2_DataType</SHORT-NAME>
+              <CATEGORY>ARRAY</CATEGORY>
+              <ARRAY-SIZE>10</ARRAY-SIZE>
+              <TEMPLATE-ARGUMENTS>
+                <CPP-TEMPLATE-ARGUMENT>
+                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
+                </CPP-TEMPLATE-ARGUMENT>
+              </TEMPLATE-ARGUMENTS>
+            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+              <SHORT-NAME>DFL_FD45_DataType</SHORT-NAME>
               <CATEGORY>ARRAY</CATEGORY>
               <ARRAY-SIZE>32</ARRAY-SIZE>
               <TEMPLATE-ARGUMENTS>
