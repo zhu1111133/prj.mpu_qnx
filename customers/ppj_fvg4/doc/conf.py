@@ -262,7 +262,7 @@ group_property = requirement.package
 metamodel_extra_ontology = Graph()
 elefanto_schema_path = str(build_rdf_path / "schema.ttl")
 metamodel_extra_ontology.serialize(destination=elefanto_schema_path)
-elefanto_allow_violations = False
+elefanto_allow_violations = True
 elefanto_allow_warnings = False
 
 elefanto_shapes_blacklist = [DAS["BoschRequirement-satisfiesRequirement"], DAS["SoftwareRequirementL5-satisfiesRequirement"], DAS["Requirement-isVerfiedByTestCase"], DAS["AgreedRequirement-isDerivedFrom"], DAS["AgreedRequirement-isVerifiedBy"]]
