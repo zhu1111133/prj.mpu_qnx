@@ -41,12 +41,19 @@ void ProcessIncomingMcuMessage()
     {
         return;
     }
-
+    std::cout << "[IPC MCU RX] Diag App Received MCU message byte1" << std::hex << std::uppercase << static_cast<unsigned int>(rxBuffer[0]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App Received MCU message byte2" << std::hex << std::uppercase << static_cast<unsigned int>(rxBuffer[1]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App Received MCU message byte3" << std::hex << std::uppercase << static_cast<unsigned int>(rxBuffer[2]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App Received MCU message byte4" << std::hex << std::uppercase << static_cast<unsigned int>(rxBuffer[3]) << std::endl;    
+    std::cout << "[IPC MCU RX] Diag App Received MCU message byte5" << std::hex << std::uppercase << static_cast<unsigned int>(rxBuffer[4]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App Received MCU message byte6" << std::hex << std::uppercase << static_cast<unsigned int>(rxBuffer[5]) << std::endl;        
     // unpack received message
     switch(rxBuffer[ARRAY_INDEX_0]) {
         case kMcuRxServiceId_2F: // Received data via IPC is from 0x2F service
         {
             // fwd request to respective DID handler
+            std::cout << "[IPC MCU RX] Diag App Entered switch for 2f" << std::endl;
+            std::cout << "[IPC MCU RX] Diag App Entered switch for 2f byte1" << std::hex << std::uppercase << static_cast<unsigned int>(rxBuffer[0]) << std::endl;
             IOCBIHandler_main(rxBuffer);
             break;
         }
@@ -62,19 +69,6 @@ void ProcessIncomingMcuMessage()
         }
     }
     return;
-    std::ostringstream payloadHex{};
-    payloadHex << std::hex << std::uppercase << std::setfill('0');
-    for (std::size_t idx = 0U; idx < rxBuffer.size(); ++idx)
-    {
-        payloadHex << std::setw(2) << static_cast<unsigned int>(rxBuffer[idx]);
-        if ((idx + 1U) < rxBuffer.size())
-        {
-            payloadHex << ' ';
-        }
-    }
-
-    std::cout << "[IPC RX] MCU->MPU payload(" << rxBuffer.size() << " bytes): "
-              << payloadHex.str() << std::endl;
 }
 
 } // namespace diagapp

@@ -9,15 +9,27 @@ namespace diagapp {
 
 void IOCBIHandler_main(const std::vector<std::uint8_t>& rxDataFromMCU)
 {
+    std::cout << "[IPC MCU RX] Diag App Entered IOCBIHandler_main byte1" << std::hex << std::uppercase << static_cast<unsigned int>(rxDataFromMCU[0]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App Entered IOCBIHandler_main byte2" << std::hex << std::uppercase << static_cast<unsigned int>(rxDataFromMCU[1]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App Entered IOCBIHandler_main byte3" << std::hex << std::uppercase << static_cast<unsigned int>(rxDataFromMCU[2]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App Entered IOCBIHandler_main byte4" << std::hex << std::uppercase << static_cast<unsigned int>(rxDataFromMCU[3]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App Entered IOCBIHandler_main byte5" << std::hex << std::uppercase << static_cast<unsigned int>(rxDataFromMCU[4]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App Entered IOCBIHandler_main byte6" << std::hex << std::uppercase << static_cast<unsigned int>(rxDataFromMCU[5]) << std::endl;        
+    // unpack received message
     const std::uint16_t did = static_cast<std::uint16_t>((static_cast<std::uint16_t>(rxDataFromMCU[1U]) << 8U) |
                                                                  static_cast<std::uint16_t>(rxDataFromMCU[2U]));
     const std::uint8_t controlParameter = rxDataFromMCU[3U];
     const std::vector<std::uint8_t> controlStateInfo(rxDataFromMCU.begin() + 4U, rxDataFromMCU.end());
-
+    std::cout << "[IPC MCU RX] Diag App IOCBIHandler_main did" << std::hex << std::uppercase << static_cast<unsigned int>(did) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App IOCBIHandler_main controlParameter" << std::hex << std::uppercase << static_cast<unsigned int>(controlParameter) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App IOCBIHandler_main controlStateInfo byte1" << std::hex << std::uppercase << static_cast<unsigned int>(controlStateInfo[0]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App IOCBIHandler_main controlStateInfo byte2" << std::hex << std::uppercase << static_cast<unsigned int>(controlStateInfo[1]) << std::endl;
+    
     switch (did)
     {
         case kDidF1EE:
         {
+            std::cout << "[IPC MCU RX] Diag App Entered IOCBIHandler_main case f1ee" << std::endl;
             IOCBIHandler_0xF1EE(did, controlParameter, controlStateInfo);
             break;
         }
@@ -43,11 +55,13 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
               << static_cast<unsigned int>(controlParameter) << std::dec
               << ", CSI length=" << controlStateInfo.size() << std::endl;
     // Place holder for response byte
-    std::uint8_t l_responseByte = 0x00U;
+    std::uint8_t l_responseByte_SSH = 0x00U;
+    std::uint8_t l_responseByte_UART = 0x00U;
     
     std::vector<std::uint8_t> response_msg;
     // Prepare response message to be sent to MCU.       
-    if((l_responseByte == CONST_VALUE_ZERO) || (l_responseByte == CONST_VALUE_ONE)) 
+    if(((l_responseByte_SSH == CONST_VALUE_ZERO) || (l_responseByte_SSH == CONST_VALUE_ONE)) && 
+       ((l_responseByte_UART == CONST_VALUE_ZERO) || (l_responseByte_UART == CONST_VALUE_ONE)))
     {
         // Positive response message
         const std::uint16_t responseMsg_did = did;
@@ -55,7 +69,8 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
         response_msg.push_back(static_cast<uint8_t>(responseMsg_did >> BITS_PER_BYTE));  // DID high byte 
         response_msg.push_back(static_cast<uint8_t>(responseMsg_did & G_CONST_MASK_VALUE)); // DID low byte
         response_msg.push_back(controlParameter); // Control Parameter
-        response_msg.push_back(l_responseByte);
+        response_msg.push_back(l_responseByte_SSH);
+        response_msg.push_back(l_responseByte_UART);
     }
     else 
     {
@@ -65,6 +80,12 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
         response_msg.push_back(0x31U); // replace with proper NRC       
     }
     // Send response message to MCU via IPC
+    std::cout << "[IPC MCU RX] Diag App IOCBIHandler_f1ee RB1" << std::hex << std::uppercase << static_cast<unsigned int>(response_msg[0]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App IOCBIHandler_f1ee RB2" << std::hex << std::uppercase << static_cast<unsigned int>(response_msg[1]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App IOCBIHandler_f1ee RB3" << std::hex << std::uppercase << static_cast<unsigned int>(response_msg[2]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App IOCBIHandler_f1ee RB4" << std::hex << std::uppercase << static_cast<unsigned int>(response_msg[3]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App IOCBIHandler_f1ee RB5" << std::hex << std::uppercase << static_cast<unsigned int>(response_msg[4]) << std::endl;
+    std::cout << "[IPC MCU RX] Diag App IOCBIHandler_f1ee RB6" << std::hex << std::uppercase << static_cast<unsigned int>(response_msg[5]) << std::endl;
     const IpcResult sendResult = ipc_send_msg(response_msg);
     if (sendResult != IpcResult::Ok)
     {        

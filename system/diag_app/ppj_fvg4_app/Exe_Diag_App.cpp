@@ -398,12 +398,12 @@ namespace Executable
               mGenericControlDtcSettingUdsServiceAppl{root_ctx},
 			  mServiceValidationAppl{root_ctx}
         {
-            std::cout << "[INFO] App constructor called" << std::endl;   
+            std::cout << "[INFO] Diag App constructor called" << std::endl;   
         }
         
         void Init() const
         {
-            std::cout << "[INFO] Initializing application" << std::endl;
+            std::cout << "[INFO] Initializing Diag application" << std::endl;
             std::ignore = mMyReadWrite.Offer();
             std::ignore = mRead_OTA_Mode.Offer();
             std::ignore = mRead_Active_Session.Offer();
