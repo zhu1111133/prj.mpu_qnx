@@ -650,10 +650,6 @@ Future<RID_FF13_SoftwareInstallProgressCheckStartAck> DiagProvider::diagSoftware
 {
     static UInt32 installProgress{0};
 
-    // 100 would case vflash/tester stop, should report kInstallSucceed and 100 at the same time
-    if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
-        m_installProgress = 99;
-    }
     if (m_installProgress != 0x00U)
     {
         if ((m_installStatus == DiagGetResultInd::DiagGetResultDef::kOtherFailures) 
@@ -662,7 +658,12 @@ Future<RID_FF13_SoftwareInstallProgressCheckStartAck> DiagProvider::diagSoftware
         || (m_installStatus == DiagGetResultInd::DiagGetResultDef::kRevertFailed)
         || (m_installStatus == DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed))
         {
-            m_installProgress = 0xFF;
+            m_installProgress = 0xFFU;
+        }
+        else if ((m_installStatus == DiagGetResultInd::DiagGetResultDef::kVerifying) 
+        || (m_installStatus == DiagGetResultInd::DiagGetResultDef::kUpdateSucceed)) // when status is verifying or update succeed, progress is set to 100% directly, to make sure the installation process can be completed as soon as possible, and avoid potential issue that progress is still less than 100% when installation is actually completed.
+        {
+            m_installProgress = 0x64U;
         }
         else
         {
