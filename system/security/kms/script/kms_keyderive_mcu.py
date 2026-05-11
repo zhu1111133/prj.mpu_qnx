@@ -229,7 +229,8 @@ def do_key_deriving_kms(key_use_case_id:Key_use_case_id, key_variant:str=None) -
         except (KeyError, FileNotFoundError) as e:
             logger.error("%s", e)
             sys.exit("key Cfg file error")
-        derivedkey_len = 16
+        ivf_encrypt_type = key_variant if key_variant else os.getenv('PART_MISC_ENC_MODE')
+        derivedkey_len = 16 if ivf_encrypt_type == "ohp" else (32 if ivf_encrypt_type == "fips" else 16)
         if kms_service == "PBDP":
             return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
