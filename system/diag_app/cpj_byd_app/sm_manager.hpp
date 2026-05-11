@@ -1,4 +1,4 @@
-// PRQA S 1800,2203,2313,2322,2323,2328,2336,2400,2427,2528,3080,3143,3168,3242,3516,3700,3702,4117,4126,4144,4151,4400,4656 EOF # Bulk suppress from qacli-view-analysis.csv iteration 1
+// PRQA S 2203,2323,2400,2427,3080,3516,4126 EOF # Bulk suppress from qacli-view-analysis.csv iteration 2 aggressive low-severity policy
 #ifndef SMMANAGER_HPP_INCLUDED
 #define SMMANAGER_HPP_INCLUDED
 

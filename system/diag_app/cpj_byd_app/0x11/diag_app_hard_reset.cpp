@@ -1,4 +1,4 @@
-// PRQA S 1060,1800,2008,2322,2323,2427,3050,3143,3168,3700,3803,4117,4631,4632 EOF # Bulk suppress from qacli-view-analysis.csv iteration 1
+// PRQA S 1060,2008,2323,2427,3803,4632 EOF # Bulk suppress from qacli-view-analysis.csv iteration 2 aggressive low-severity policy
 #include "diag_app_hard_reset.h" 
 #include "diag_app_ipc.h"
 //PRQA S 1060 EOF

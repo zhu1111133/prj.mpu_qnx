@@ -1,4 +1,4 @@
-// PRQA S 0154,0228,1020,1021,1024,1025,1026,1039,1040,1041,1048,1050,1060,1074,1090,1214,1800,2000,2050,2203,2300,2313,2314,2322,2323,2336,2400,2410,2427,2442,2502,2504,2506,2642,2701,2839,2840,2845,2855,2880,2892,2956,2981,2983,2992,3000,3003,3008,3010,3030,3048,3050,3054,3058,3080,3120,3135,3137,3139,3143,3151,3160,3168,3223,3230,3242,3363,3700,3702,3706,3718,3726,3727,3728,3803,3804,3840,4038,4066,4074,4101,4102,4113,4117,4126,4127,4140,4142,4151,4212,4244,4290,4400,4402,4403,4677,4697,5003,5017,5022,5024,5029,5031,5188,5219,5223,5226,5228,5368,6002,6004,6006,6007 EOF # Bulk suppress from qacli-view-analysis.csv iteration 1
+// PRQA S 1040,1060,1214,2000,2203,2300,2323,2400,2427,2880,2956,3000,3003,3010,3030,3048,3080,3120,3230,3803,3804,4038,4102,4126,4212,4290,4677,5017,5024,5188,5219,5226,6007 EOF # Bulk suppress from qacli-view-analysis.csv iteration 2 aggressive low-severity policy
 #include <cstring>
 #include <cstdio>          // Added for printf
 #include <ara/core/initialization.h>
@@ -87,7 +87,7 @@ void RegisterSessionChangeNotifiers()
                 static_cast<std::uint8_t>(conversation.GetDiagnosticSession().Value());
             g_lastSession.store(initSess, std::memory_order_relaxed);
 
-            (void)conversation.SetDiagnosticSessionNotifier(
+            static_cast<void>(conversation.SetDiagnosticSessionNotifier(
                 [](ara::diag::SessionControlType s)
                 {
                     // Persistent previous-session tracking
@@ -101,7 +101,7 @@ void RegisterSessionChangeNotifiers()
                     {
                         g_enteredProgrammingSession.store(true, std::memory_order_release);
                     }
-                });
+                }));
         }
     }
 }
@@ -135,46 +135,46 @@ void EnableOTA(void)
             if (isAlreadyOta == true)
             {
                 // qacpp-3804: return value explicitly discarded
-                (void)std::printf(
+                static_cast<void>(std::printf(
                     "[DIAG_SM]: Already in OTA mode ('%s'). "
                     "Skipping transition.\n",
-                    currentState.c_str());
+                    currentState.c_str()));
             }
             else
             {
-                (void)std::printf(
+                static_cast<void>(std::printf(
                     "[DIAG_SM]: Current state is '%s'. "
                     "Triggering ON->OTA...\n",
-                    currentState.c_str());
+                    currentState.c_str()));
 
                 // qacpp-4117 / 4126: return value explicitly handled
                 const std::string switchResult =
                     SMManager::Instance().TriggerOnToOta();
 
-                (void)std::printf(
+                static_cast<void>(std::printf(
                     "[DIAG_SM]: Transition Result=%s\n",
-                    switchResult.c_str());
+                    switchResult.c_str()));
             }
         }
         else
         {
-            (void)std::printf(
+            static_cast<void>(std::printf(
                 "[DIAG_SM]: Failed to read current state. "
-                "Attempting transition anyway...\n");
+                "Attempting transition anyway...\n"));
 
             const std::string switchResult =
                 SMManager::Instance().TriggerOnToOta();
 
-            (void)std::printf(
+            static_cast<void>(std::printf(
                 "[DIAG_SM]: Transition Result=%s\n",
-                switchResult.c_str());
+                switchResult.c_str()));
         }
     }
     else
     {
-        (void)std::printf(
+        static_cast<void>(std::printf(
             "[DIAG_SM]: Warning: State Machine not ready, "
-            "skipping transition logic.\n");
+            "skipping transition logic.\n"));
     }
 }
 
@@ -200,7 +200,7 @@ bool IsOtaUpdateRequested(void)
                 flag = true;
             }
         }
-        (void)fclose(fp);
+        static_cast<void>(fclose(fp));
     }
 
     return flag;
@@ -712,10 +712,10 @@ static void *ipc_tx_pthread(void *argv)
             //link status
             uint8_t link_status_ret = read_link_status(fd); //PRQA S 4117,3000,3010   //DV test
             if (link_status_ret < 0) {
-                snprintf((char*)tx_data, sizeof(tx_data), "LF:%d", link_status_ret);
+                snprintf(reinterpret_cast<char*>(tx_data), sizeof(tx_data), "LF:%d", link_status_ret);
                 printf("Thread[%d] Link status read failed: %d\n", arg->num, link_status_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "LP:%u", g_link_status);  //PRQA S 3803,3030,3080   //DV test
+                snprintf(reinterpret_cast<char*>(tx_data), sizeof(tx_data), "LP:%u", g_link_status);  //PRQA S 3803,3030,3080   //DV test
                 printf("Thread[%d] Link status read successfully: %u\n", arg->num, g_link_status); //PRQA S 5228,3804   //DV test
             }
             
@@ -723,40 +723,40 @@ static void *ipc_tx_pthread(void *argv)
             //test mode
             int set_ret = set_test_mode(fd, current_request); //PRQA S 2427,4117   //DV test
             if (set_ret < 0) {
-                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
+                snprintf(reinterpret_cast<char*>(tx_data), sizeof(tx_data), "TF:%d", set_ret);
                 printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value); //PRQA S 3803,3030,3080   //DV test
+                snprintf(reinterpret_cast<char*>(tx_data), sizeof(tx_data), "TP:%u", g_test_mode_value); //PRQA S 3803,3030,3080   //DV test
                 printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value); //PRQA S 5228,3804   //DV test
             }
         }else if (current_request == 0x03) {
             //SQI mode
             uint8_t set_ret = read_SQI_status(fd); //PRQA S 4117,3000,3010   //DV test
             if (set_ret < 0) {
-                snprintf((char*)tx_data, sizeof(tx_data), "SF:%d", set_ret);
+                snprintf(reinterpret_cast<char*>(tx_data), sizeof(tx_data), "SF:%d", set_ret);
                 printf("Thread[%d] Failed to set SQI_status mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", g_SQI_status);  //PRQA S 3803,3030,3080   //DV test
+                snprintf(reinterpret_cast<char*>(tx_data), sizeof(tx_data), "SP:%u", g_SQI_status);  //PRQA S 3803,3030,3080   //DV test
                 printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, g_SQI_status);   //PRQA S 5228,3804   //DV test
             }
         }else if (current_request == 0x0B) {
             //cable diagnostics
             int set_ret = enable_cable_diagnostics(fd); //PRQA S 4117,3000,3010,2427   //DV test
             if (set_ret < 0) {
-                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);// PRQA S 3803,3030,3080
+                snprintf(reinterpret_cast<char*>(tx_data), sizeof(tx_data), "TF:%d", set_ret);// PRQA S 3803,3030,3080
                 printf("Thread[%d] Failed to enable cable diagnostics: %d\n", arg->num, set_ret);// PRQA S 3804,5228
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_cable_diag); //PRQA S 3803,3030,3080   //DV test
+                snprintf(reinterpret_cast<char*>(tx_data), sizeof(tx_data), "TP:%u", g_cable_diag); //PRQA S 3803,3030,3080   //DV test
                 printf("Thread[%d] cable diag successfully enabled to: %u\n", arg->num, g_cable_diag); //PRQA S 5228,3804   //DV test
             }
         }else if (current_request >= 0x04) {
             //test mode
             int set_ret = set_test_mode(fd, current_request); //PRQA S 4117,3000,3010,2427   //DV test
             if (set_ret < 0) {
-                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
+                snprintf(reinterpret_cast<char*>(tx_data), sizeof(tx_data), "TF:%d", set_ret);
                 printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value); //PRQA S 3803,3030,3080   //DV test
+                snprintf(reinterpret_cast<char*>(tx_data), sizeof(tx_data), "TP:%u", g_test_mode_value); //PRQA S 3803,3030,3080   //DV test
                 printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value); //PRQA S 5228,3804   //DV test
             }
         }
@@ -765,8 +765,8 @@ static void *ipc_tx_pthread(void *argv)
         }
 
         // Send the response
-        if (strlen((char*)tx_data) > 0) {
-            ret = hb_ipcfhal_send(tx_data, strlen((char*)tx_data), &ipcf_ch);
+        if (strlen(reinterpret_cast<char*>(tx_data)) > 0) {
+            ret = hb_ipcfhal_send(tx_data, strlen(reinterpret_cast<char*>(tx_data)), &ipcf_ch);
             if (ret < 0) {
                 printf("Thread[%d] TX send failed, ret = %d\n", arg->num, ret);
                 fail_cnt++;

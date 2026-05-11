@@ -1,4 +1,4 @@
-// PRQA S 1041,2400,4405 EOF # Bulk suppress from qacli-view-analysis.csv iteration 1
+// PRQA S 2400 EOF # Bulk suppress from qacli-view-analysis.csv iteration 2 aggressive low-severity policy
 #ifndef STATEMACHINEINOUTPROXY_HPP_INCLUDED
 #define STATEMACHINEINOUTPROXY_HPP_INCLUDED
 
