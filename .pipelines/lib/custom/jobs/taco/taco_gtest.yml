@@ -49,7 +49,7 @@ steps:
       # Run taco
       tools/taco_mpu/src/taco_mpu/scripts/taco.sh gtest \
         --test-selection ${{ coalesce(replace(parameters.VARIANT.taco.test_selection, '\', '/'), '""') }} \
-        --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }} \
+        --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.gtest.test_suite, '\', '/'), coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""')) }} \
         --preset ${{ parameters.VARIANT.taco.gtest.preset }} \
         --target ${{ parameters.VARIANT.taco.target }} \
         --test-object-version ${{ parameters.VARIANT.name }}
