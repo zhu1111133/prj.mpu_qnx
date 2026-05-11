@@ -67,6 +67,8 @@ FuncId FuncIdle::proc(Message& msg)
     }
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// PRQA S 2755 ++
+// 2755 # Need to set some flag in persist file so the time of function dataflow analysis takes time.
 FuncId FuncIdle::daUpgradeStart(Message& msg) const
 {
     STUB;
@@ -136,6 +138,7 @@ FuncId FuncIdle::daUpgradeStart(Message& msg) const
 
     return FuncId::kCampaign;
 }
+// PRQA S 2755 --
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::diagUpgradeStart(Message& msg) const

@@ -268,6 +268,8 @@ Bool PkgMgr::extractManifest(PkgFormat format) const
 
 //
 //
+// PRQA S 2755 ++
+// 2755 # The container size is large so the time of function dataflow analysis takes time.
 Bool PkgMgr::parseManifest()
 {
     m_config.reset();
@@ -311,7 +313,7 @@ Bool PkgMgr::parseManifest()
     }
     return true;
 }
-
+// PRQA S 2755 --
 //
 //
 void PkgMgr::logManifest() const
