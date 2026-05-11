@@ -1,0 +1,4 @@
+#ifndef COMPONENTPARAMETERREF_STUB_HPP
+#define COMPONENTPARAMETERREF_STUB_HPP
+#include "McuCanFlash.hpp"
+#endif
