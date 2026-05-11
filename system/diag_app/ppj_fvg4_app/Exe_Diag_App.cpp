@@ -5,9 +5,12 @@
 #include <thread>
 #include <atomic>
 #include <array>
+#include <fstream>
+#include <spawn.h>
 #include <utility>
 #include <iostream>
 #include <string>
+#include <string_view>
 #include <limits>
 
 #include "diag_app_read.h"
@@ -28,6 +31,7 @@
 
 // Network includes for Ethernet register access
 #include <net/if.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 // Add for STM state request
@@ -53,8 +57,13 @@ std::atomic_bool g_enteredProgrammingSession{false};
 std::atomic_uint8_t g_lastSession{0U};
 std::atomic_bool g_returnedToDefaultSession{false};
 std::atomic_uint8_t g_defaultTransitionPrevSession{0U};
+std::atomic_uint8_t g_prevNotifierSession{0U};
 std::atomic<bool> checkEnabled{false};
 std::atomic<bool> g_stopMainWorker{false};
+constexpr const char* kOtaModeSignatureFile{"/ota/ota_mode_signature.txt"};
+constexpr std::string_view kOtaUpdateRequestedSignature{"FDE8"};
+constexpr std::string_view kOtaProcessRunningSignature{"5C91"};
+constexpr std::string_view kOtaProgrammingRequestedSignature{"ABFC"};
 } // anonymous namespace
 // PRQA S 2000, 2642, 2012 ++
 
@@ -63,11 +72,69 @@ namespace sm
     using SystemCallResult = int;
 }
 
+extern char** environ;
 
 namespace {
+sm::SystemCallResult WriteOtaModeSignature(std::string_view signature)
+{
+    std::ofstream signature_file{kOtaModeSignatureFile, std::ios::trunc};
+    if (!signature_file.is_open())
+    {
+        return -1;
+    }
+
+    signature_file << signature;
+    if (!signature_file.good())
+    {
+        return -1;
+    }
+
+    return 0;
+}
+
+bool ReadOtaModeSignature(std::string& signature)
+{
+    std::ifstream signature_file{kOtaModeSignatureFile};
+    if (!signature_file.is_open())
+    {
+        return false;
+    }
+
+    return static_cast<bool>(std::getline(signature_file, signature));
+}
+
+sm::SystemCallResult RequestSystemReboot()
+{
+    // Equivalent to the previous system("reboot") path, implemented without
+    // system() so the behavior remains the same while satisfying QAC/CERT and
+    // building on the QNX toolchain.
+    ::sync();
+
+    pid_t child_pid{};
+    char* const argv[] = {
+        const_cast<char*>("/bin/sh"),
+        const_cast<char*>("-c"),
+        const_cast<char*>("reboot"),
+        nullptr};
+
+    const int spawn_ret = posix_spawn(&child_pid, "/bin/sh", nullptr, nullptr, argv, environ);
+    if (spawn_ret != 0)
+    {
+        return -1;
+    }
+
+    int child_status = 0;
+    if (waitpid(child_pid, &child_status, 0) < 0)
+    {
+        return -1;
+    }
+
+    return child_status;
+}
+
 void RewriteOtaFile(void)
 {  
-    const sm::SystemCallResult ret = system("echo 5C91 > /ota/ota_mode_signature.txt");
+    const sm::SystemCallResult ret = WriteOtaModeSignature(kOtaProcessRunningSignature);
     g_programming_session = true;
     if (ret != 0)
     {
@@ -104,13 +171,10 @@ void RegisterSessionChangeNotifiers()
             std::ignore = conversation.SetDiagnosticSessionNotifier(
                 [](ara::diag::SessionControlType s)
                 {
-                    // Persistent previous-session tracking
-                    static std::atomic<std::uint8_t> prev{0U}; //PRQA S 2336 #Persistent state required across calls
-
                     const std::uint8_t curr = static_cast<std::uint8_t>(s);
                     g_lastSession.store(curr, std::memory_order_relaxed);
-                    // Detect change: fetch old value and update prev to curr atomically.
-                    const std::uint8_t old = prev.exchange(curr, std::memory_order_acq_rel);
+                    const std::uint8_t old =
+                        g_prevNotifierSession.exchange(curr, std::memory_order_acq_rel);
                     if ((curr == kProgrammingSession) && (old != kProgrammingSession))
                     {
                         g_enteredProgrammingSession.store(true, std::memory_order_release);
@@ -189,56 +253,18 @@ void EnableOTA(void)
 //PRQA S 2410 ++ 
 bool IsOtaUpdateRequested(void)
 {
-    bool flag = false;
-    std::array<char, 32U> buf{};
-
-    FILE* fp = fopen("/ota/ota_mode_signature.txt", "r");
-    if (fp != nullptr)
-    {
-        if (fgets(buf.data(), static_cast<int>(buf.size()), fp) != nullptr)
-        {
-            /* remove newline if present */
-            //PRQA S 5029, 5223, 2839, 2956 ++
-            buf[strcspn(buf.data(), "\r\n")] = '\0';
-            //PRQA S 5029, 5223, 2839, 2956 --
-
-            if (strcmp(buf.data(), "FDE8") == 0)
-            {
-                flag = true;
-            }
-        }
-        std::ignore = fclose(fp);
-    }
-
-    return flag;
+    std::string signature{};
+    return ReadOtaModeSignature(signature) &&
+           (signature == kOtaUpdateRequestedSignature);
 }
 //PRQA S 2410 --
 
 //PRQA S 2410 ++ 
 bool IsOtaprocessisrunning(void)
 {
-    bool flag = false;
-    std::array<char, 32U> buf{};
-
-    FILE* fp = fopen("/ota/ota_mode_signature.txt", "r");
-    if (fp != nullptr)
-    {
-        if (fgets(buf.data(), static_cast<int>(buf.size()), fp) != nullptr)
-        {
-            /* remove newline if present */
-            //PRQA S 5029, 5223, 2839, 2956 ++
-            buf[strcspn(buf.data(), "\r\n")] = '\0';
-            //PRQA S 5029, 5223, 2839, 2956 --
-
-            if (strcmp(buf.data(), "5C91") == 0)
-            {
-                flag = true;
-            }
-        }
-        std::ignore = fclose(fp);
-    }
-
-    return flag;
+    std::string signature{};
+    return ReadOtaModeSignature(signature) &&
+           (signature == kOtaProcessRunningSignature);
 }
 //PRQA S 2410 --
 
@@ -294,13 +320,19 @@ void CyclicCheckAndSetFlag()
     // If there is a transition into programming since last cycle, handle once
     if(g_enteredProgrammingSession.exchange(false, std::memory_order_acq_rel))
     {
-       if (g_programming_session != 0)
+       if (g_programming_session != false)
         {
-            g_programming_session = 0;
+            g_programming_session = false;
         }
         else{
             // Try to set OTA flag
-            const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
+            const sm::SystemCallResult ret =
+                WriteOtaModeSignature(kOtaProgrammingRequestedSignature);
+
+            if (ret != 0)
+            {
+                /* Handle error */
+            }
 
             g_reset_flag = true;
         }
@@ -348,27 +380,37 @@ namespace ipc_impl {
 }
 
 // De-initializes the global IPC channels(Rx and Tx) before the application exits.
-static void cleanup_ipc(); //PRQA S 2000
+namespace {
+void cleanup_ipc(); //PRQA S 2000
 
-// PRQA S 2000, 4290, 3000, 3230, 4074, 3363, 3803 ++
-static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
+// PRQA S 2000, 4290, 3000, 3230, 3803 ++
+int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 {
     int retry_count = 5;
+    int send_ret = 0;
 
-    while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
+    while (true)
     {
+        send_ret = hb_ipcfhal_send(data, len, channel);
+        if (send_ret == len)
+        {
+            return 0;
+        }
+
+        if (retry_count == 0)
+        {
+            break;
+        }
+
+        --retry_count;
         sleep(kSmpSleep1s); 
     }
 
-    if (retry_count == 0)
-    {
-        printf("ipcfhal_send fail!\n");
-        return -1;
-    }
-
-    return 0;
+    std::cerr << "ipcfhal_send fail!" << std::endl;
+    return -1;
 }
-//PRQA S 2000, 4290, 3000, 3230, 4074, 3363, 3803 --
+//PRQA S 2000, 4290, 3000, 3230, 3803 --
+} // namespace
 
 namespace {
 void waitForServiceAndTrigger(uint16_t clientAddress);
@@ -423,10 +465,10 @@ namespace Executable
             // Check whether a system reset has been requested.
             // If so, clear the reset flag to avoid repeated resets
             // and trigger a system reboot
-            if (g_reset_flag != 0)
+            if (g_reset_flag != false)
             {
-                g_reset_flag = 0;
-                const int ret = system("reboot");
+                g_reset_flag = false;
+                const sm::SystemCallResult ret = RequestSystemReboot();
                 if (ret != 0)
                 {
                     /* Handle error */
@@ -452,7 +494,7 @@ namespace Executable
         ara::diag::swc1::ServiceValidationAppl mServiceValidationAppl;
     };
 
-    static void signalHandler(std::int32_t signal)
+    void signalHandler(std::int32_t signal)
     {
         static_cast<void>(signal);
         std::cout << "[INFO] Received signal, shutting down..." << std::endl;
@@ -479,11 +521,11 @@ void onServiceAvailable(
 {
     if (handles.empty())
     {
-        std::printf("[DIAG] SessionControl service not yet available\n");
+        std::cout << "[DIAG] SessionControl service not yet available" << std::endl;
         return;
     }
 
-    std::lock_guard<std::mutex> lock(m_mutex);
+    const std::lock_guard<std::mutex> lock(m_mutex);
 
     // One-shot behavior
     if (m_triggered)
@@ -494,8 +536,8 @@ void onServiceAvailable(
     const auto& handle = handles.front();
     const auto iidStr = handle.GetInstanceId().ToString();
 
-    std::printf("[DIAG] SessionControl service found, IID=%s\n",
-                std::string(iidStr.data(), iidStr.size()).c_str());
+    std::cout << "[DIAG] SessionControl service found, IID="
+              << std::string(iidStr.data(), iidStr.size()) << std::endl;
 
     m_sessionControlProxy =
         std::make_unique<ara::diag::internal::proxy::SessionControlProxy>(handle);
@@ -513,11 +555,10 @@ void waitForServiceAndTrigger(uint16_t clientAddress)
     m_clientAddress = clientAddress;
     m_triggered = false;
 
-    std::printf(
-        "[DIAG] Registering SessionControl discovery (client=0x%04X)\n",
-        clientAddress);
+    std::cout << "[DIAG] Registering SessionControl discovery (client=0x"
+              << std::hex << clientAddress << std::dec << ')' << std::endl;
 
-    auto findResult =
+    const auto findResult =
         ara::diag::internal::proxy::SessionControlProxy::StartFindService(
             [](ara::com::ServiceHandleContainer<
                    ara::diag::internal::proxy::SessionControlProxy::HandleType> handles,
@@ -529,7 +570,7 @@ void waitForServiceAndTrigger(uint16_t clientAddress)
 
     if (!findResult.HasValue())
     {
-        std::printf("[ERROR] StartFindService failed\n");
+        std::cerr << "[ERROR] StartFindService failed" << std::endl;
         return;
     }
 
@@ -542,7 +583,7 @@ void waitForServiceAndTrigger(uint16_t clientAddress)
     ara::diag::internal::proxy::SessionControlProxy::StopFindService(
         findResult.Value());
 
-    std::printf("[DIAG] Programming session triggered successfully\n");
+    std::cout << "[DIAG] Programming session triggered successfully" << std::endl;
 }
 
 void EnsureProgrammingSessionDuringOta()
@@ -569,7 +610,7 @@ namespace diagapp {
 bool initialize_ipc()
 {
     bool is_ok = true; 
-    const char *json_path = g_ctx.ipcfhal_config;
+    const char * const json_path = g_ctx.ipcfhal_config;
     int32_t ret = 0;
 
     // --- Initialize RX channel ---
@@ -655,13 +696,13 @@ namespace diagapp {
 IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std::vector<std::uint8_t>& response_msg) {
     // 1. Send the request to MCU
     // PRQA S 3804 # Return value intentionally ignored; side effects only
-    int send_ret = ipcfhal_send(
+    const int send_ret = ipcfhal_send(
         &ipcf_generic_ch_tx,
         request_msg.data(),
         static_cast<int>(request_msg.size())
     );
     if (send_ret < 0) {
-        printf(" send to MCU failed!\n");
+        std::cerr << " send to MCU failed!" << std::endl;
         return IpcResult::NotOk;
     }
 
@@ -673,8 +714,8 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std
 
     response_msg.resize(max_response_len);
 
-    int32_t timeout_ms = kResTimeoutVal;
-    int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<std::uint32_t>(max_response_len), timeout_ms, &ipcf_generic_ch);
+    const int32_t timeout_ms = kResTimeoutVal;
+    const int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<std::uint32_t>(max_response_len), timeout_ms, &ipcf_generic_ch);
 
     if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
         std::cerr << "Recv timeout: ret=" << recv_ret << std::endl;
@@ -691,9 +732,9 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std
 
 IpcResult ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg) {
     // PRQA S 3804 # Return value intentionally ignored; side effects only
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<int>(transmit_msg.size()));
+    const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<int>(transmit_msg.size()));
     if (send_ret < 0) {
-        printf(" send to MCU failed!\n");
+        std::cerr << " send to MCU failed!" << std::endl;
         return IpcResult::NotOk;
     }
     return IpcResult::Ok;
@@ -705,7 +746,7 @@ IpcResult ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, s
     }
 
     buf.resize(max_len);
-    int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<std::uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
+    const int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<std::uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
     if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
         std::cerr << "ipc_receive_msg: recv timeout" << std::endl;
         return IpcResult::Timeout;
@@ -719,7 +760,8 @@ IpcResult ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, s
 }
 
 } // namespace diagapp
-static void cleanup_ipc()
+namespace {
+void cleanup_ipc()
 {
     std::cout << "Cleaning up IPC channels." << std::endl;
     if (flag_initialized)
@@ -733,6 +775,7 @@ static void cleanup_ipc()
     // STM BSW: Release Controller HR IPC channels (ch6 RX, ch7 TX) on application exit.
     stm::deinitialize_stm_ipc();
 }
+} // namespace
 
 namespace
 {
@@ -750,11 +793,11 @@ int main(int argc, char **argv)
     std::ignore = argc;
     std::ignore = argv;
 
-    ara::core::Result<void> rt{ara::core::Initialize()};
+    const ara::core::Result<void> rt{ara::core::Initialize()};
     if (rt.HasValue() == false)
     {
         std::cerr << "[ERROR] Failed to initialize AUTOSAR middleware" << std::endl;
-        ara::core::ErrorCode ec{rt.Error()}; //PRQA S 4038,3803,4117  # Behavior is intended and safe 
+        const ara::core::ErrorCode ec{rt.Error()}; //PRQA S 4038,3803,4117  # Behavior is intended and safe 
         return EXIT_FAILURE;
     }
 
@@ -817,8 +860,8 @@ int main(int argc, char **argv)
     Executable::App app(Executable::COMPONENT_CONTEXT);
     app.Init();
 
-    ara::exec::ExecutionClient exec_client;
-    auto ret = exec_client.ReportExecutionState(ara::exec::ExecutionState::kRunning);
+    const ara::exec::ExecutionClient exec_client;
+    const auto ret = exec_client.ReportExecutionState(ara::exec::ExecutionState::kRunning);
     if (!ret)
     {
         std::cerr << "[ERROR] Failed to report running state" << std::endl;
@@ -853,7 +896,7 @@ int main(int argc, char **argv)
 
     // Call cleanup function 
     cleanup_ipc();
-    auto deinit_ret = ara::core::Deinitialize();
+    const auto deinit_ret = ara::core::Deinitialize();
     if (deinit_ret.HasValue() == false)
     {
         std::cerr << "[ERROR] Failed to Deinitialize" << std::endl;

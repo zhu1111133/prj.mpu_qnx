@@ -45,7 +45,7 @@ bool flag_stm_initialized_tx{false};
 std::atomic_uint8_t g_prevControllerState{
 static_cast<std::uint8_t>(ControllerSmState::kUnknown)};
 
-// PRQA S 2000, 4290, 3000, 3230, 4074, 3363, 3803 ++
+// PRQA S 2000, 4290, 3000, 3230, 3803 ++
 /**
  * @brief Retry-wrapper around hb_ipcfhal_send.
  *
@@ -61,21 +61,30 @@ static_cast<std::uint8_t>(ControllerSmState::kUnknown)};
 std::int32_t ipcfhal_send(ipcfhal_chan_t* channel, const std::uint8_t* data, std::int32_t len)
 {
     std::int32_t retry_count = 5;
+    std::int32_t send_ret = 0;
 
-    while ((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
+    do
     {
+        send_ret = hb_ipcfhal_send(data, len, channel);
+        if (send_ret == len)
+        {
+            return 0;
+        }
+
+        if (retry_count == 0)
+        {
+            break;
+        }
+
+        --retry_count;
         std::this_thread::sleep_for(std::chrono::milliseconds(kRetrySleepMs));
     }
+    while (true);
 
-    if (retry_count == 0)
-    {
-        std::cerr << "ipcfhal_send fail!" << std::endl;
-        return -1;
-    }
-
-    return 0;
+    std::cerr << "ipcfhal_send fail!" << std::endl;
+    return -1;
 }
-// PRQA S 2000, 4290, 3000, 3230, 4074, 3363, 3803 --
+// PRQA S 2000, 4290, 3000, 3230, 3803 --
 
 /**
  * @brief Checks whether a received IPC message is a sleep/shutdown request.
@@ -214,7 +223,7 @@ std::thread StartStmHrIpcWorker(std::atomic<bool>& stopMain)
 IpcResult initialize_stm_ipc()
 {
     bool is_ok = true;
-    const char* json_path = kSmpCfgFile;
+    const char* const json_path = kSmpCfgFile;
     int32_t ret = 0;
 
     if (!flag_stm_initialized)
@@ -457,7 +466,7 @@ void ProcessControllerSleepRequest()
     std::this_thread::sleep_for(std::chrono::milliseconds(50));
 
     std::cout << "[STM-IPC] Requesting SM_CORE -> S_ShutdownVrte." << std::endl;
-    (void)SMManager::ControllerInstance().TriggerToOff();
+    SMManager::ControllerInstance().TriggerToOff();
 
     std::cout << "[STM-IPC] Shutdown triggered. Waiting for STM/EM managed shutdown sequence."
               << std::endl;

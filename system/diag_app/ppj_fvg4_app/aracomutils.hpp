@@ -12,21 +12,33 @@
 #include <functional>
 #include <chrono>
 //PRQA S 5188,2300,3722,5024,5204,1213,1214,2008,3881,2000,2009,4117,3803,5228,3152,4117,1107,1041,4126,3242,5202 EOF
-#include <cstdio>
 #include <cstdlib>
 #include <iostream>
+#include <sstream>
 #include <string>
+#include <utility>
 
 constexpr std::chrono::milliseconds c_aracomPollInterval{100}; // 100ms poll interval
 constexpr size_t c_aracomSubcribeRetries{50};                  // Max retries for subscription (5s total)
 constexpr std::chrono::milliseconds c_connectWait{500};
 constexpr std::chrono::milliseconds c_notifierDefaultTimeout{1000};
 
-#define LOG_DEBUG(fmt, ...) do { /* Debug disabled */ } while(0)
-#define LOG_INFO(fmt, ...)  printf("[INFO] AracomUtils: " fmt "\n", ##__VA_ARGS__)
-#define LOG_WARN(fmt, ...)  fprintf(stderr, "[WARN] AracomUtils: " fmt "\n", ##__VA_ARGS__)
-#define LOG_ERROR(fmt, ...) fprintf(stderr, "[ERROR] AracomUtils: " fmt "\n", ##__VA_ARGS__)
-#define LOG_FATAL(fmt, ...) fprintf(stderr, "[FATAL] AracomUtils: " fmt "\n", ##__VA_ARGS__)
+namespace aracomutils
+{
+template <typename... Args>
+void LogStream(std::ostream& stream, const char* level, Args&&... args)
+{
+    std::ostringstream message;
+    (message << ... << std::forward<Args>(args));
+    stream << '[' << level << "] AracomUtils: " << message.str() << std::endl;
+}
+} // namespace aracomutils
+
+#define LOG_DEBUG(...) do { /* Debug disabled */ } while(0)
+#define LOG_INFO(...)  aracomutils::LogStream(std::cout, "INFO", ##__VA_ARGS__)
+#define LOG_WARN(...)  aracomutils::LogStream(std::cerr, "WARN", ##__VA_ARGS__)
+#define LOG_ERROR(...) aracomutils::LogStream(std::cerr, "ERROR", ##__VA_ARGS__)
+#define LOG_FATAL(...) aracomutils::LogStream(std::cerr, "FATAL", ##__VA_ARGS__)
 
 /// @brief Synchronously connect to a service.
 /// Blocks until the service is found or timeout occurs (500ms per attempt internally).
@@ -38,8 +50,8 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
     std::mutex              mut;
     bool                    isServiceFound = false;
 
-    auto handle = ProxyT::StartFindService(
-        [&](ara::com::ServiceHandleContainer<typename ProxyT::HandleType> f_container, ara::com::FindServiceHandle) {  //PRQA S 2442, 2888
+    const auto handle = ProxyT::StartFindService(
+        [&condition, &isServiceFound, &mut, &ret](ara::com::ServiceHandleContainer<typename ProxyT::HandleType> f_container, ara::com::FindServiceHandle) {  //PRQA S 2442, 2888
             if (f_container.empty())
             {
                 LOG_WARN("Expected to get one instance. Got 0.");
@@ -48,8 +60,9 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
             {
                 if (f_container.size() > 1)
                 {
-                    LOG_WARN("Expected to get one instance. Got %lu. Using the first one.",
-                        static_cast<unsigned long>(f_container.size()));
+                    LOG_WARN("Expected to get one instance. Got ",
+                             static_cast<unsigned long>(f_container.size()),
+                             ". Using the first one.");
                 }
 
                 std::unique_lock<std::mutex> lock(mut);
@@ -64,10 +77,6 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
                         /* PRQA S 2983 -- */
                     }
 
-                    // Convert InstanceSpecifier to string for logging
-                    std::string specifierStr = f_container[0].ToString().data();
-                   // LOG_INFO("Connected to %s", specifierStr.c_str());
-
                     isServiceFound = true;
                     lock.unlock();
                     condition.notify_all();
@@ -80,7 +89,7 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
         std::unique_lock<std::mutex> lock(mut);
         const bool isNotified =
             condition.wait_for(lock, c_connectWait,
-                       [&]() -> bool { return isServiceFound; });
+                       [&isServiceFound]() -> bool { return isServiceFound; });
         
         if (isNotified == false)
         {
@@ -104,8 +113,14 @@ std::unique_ptr<ProxyT> ConnectSync_WithRetries(SpecifierT f_specifier, uint32_t
     //LOG_DEBUG("Attempting connection with %d retries...", f_noOfRetry);
     std::unique_ptr<ProxyT> proxy;
     
-    while (nullptr == (proxy = ConnectSync<ProxyT, SpecifierT>(f_specifier)) && (f_noOfRetry > 0)) // PRQA S 3902 # Assignment used intentionally as subexpression; result checked
+    while (true)
     {
+        proxy = ConnectSync<ProxyT, SpecifierT>(f_specifier);
+        if ((nullptr != proxy) || (0U == f_noOfRetry))
+        {
+            break;
+        }
+
         //printf("[INFO] AracomUtils: Retrying connection... (%d attempts left)\n", f_noOfRetry - 1);
         f_noOfRetry--;
         std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -121,10 +136,10 @@ void Subscribe(T& f_obj, std::function<void(const DataT&)> f_callback, std::size
 {
     size_t noOfSubscriptionChecks {c_aracomSubcribeRetries};
     
-    auto subscribeResult = f_obj.Subscribe(f_maxSampleCount);
+    const auto subscribeResult = f_obj.Subscribe(f_maxSampleCount);
     if (!subscribeResult.HasValue())
     {
-        ara::core::ErrorCode ec = subscribeResult.Error();
+        const ara::core::ErrorCode ec = subscribeResult.Error();
         //LOG_ERROR("Subscribe() error: %s [%lu]", ec.Message().data(), static_cast<unsigned long>(ec.SupportData()));
     }
 
@@ -137,12 +152,13 @@ void Subscribe(T& f_obj, std::function<void(const DataT&)> f_callback, std::size
 
     if (0U == noOfSubscriptionChecks)
     {
-        LOG_ERROR("Subscription timeout. Final state: %u", static_cast<uint8_t>(f_obj.GetSubscriptionState()));
+        LOG_ERROR("Subscription timeout. Final state: ",
+                  static_cast<uint8_t>(f_obj.GetSubscriptionState()));
         return; // Do not set handler if not subscribed
     }
 
     // Set Receive Handler
-    auto setHandlerResult = f_obj.SetReceiveHandler([f_callback, &f_obj]() {
+    const auto setHandlerResult = f_obj.SetReceiveHandler([f_callback, &f_obj]() {
         f_obj.GetNewSamples([f_callback](ara::com::SamplePtr<DataT const> f_sample) {
             if (f_sample && f_callback)
             {
@@ -153,7 +169,7 @@ void Subscribe(T& f_obj, std::function<void(const DataT&)> f_callback, std::size
 
     if (!setHandlerResult.HasValue())
     {
-        ara::core::ErrorCode ec = setHandlerResult.Error();
+        const ara::core::ErrorCode ec = setHandlerResult.Error();
         //LOG_ERROR("SetReceiveHandler() error: %s [%lu]", ec.Message().data(), static_cast<unsigned long>(ec.SupportData()));
     }
 }
@@ -163,8 +179,6 @@ void Subscribe(T& f_obj, std::function<void(const DataT&)> f_callback, std::size
 template <class T, typename NotifierT> 
 bool NotifierGet(std::unique_ptr<T>& f_proxy, NotifierT& f_value)
 {
-    (void)f_value;   // <-- QAC fix
-
     bool ret{false};
     if (!f_proxy)
     {
@@ -181,7 +195,7 @@ bool NotifierGet(std::unique_ptr<T>& f_proxy, NotifierT& f_value)
     
     future.wait();
     
-    auto result = future.GetResult(); 
+    const auto result = future.GetResult(); 
     
     if (result.HasValue())
     {
@@ -190,7 +204,7 @@ bool NotifierGet(std::unique_ptr<T>& f_proxy, NotifierT& f_value)
     }
     else
     {
-        LOG_ERROR("Failed to get notifier state: %s",
+        LOG_ERROR("Failed to get notifier state: ",
                   result.Error().Message().data());
     }
 

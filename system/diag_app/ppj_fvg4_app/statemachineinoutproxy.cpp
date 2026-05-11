@@ -1,11 +1,10 @@
 #include "statemachineinoutproxy.hpp"
-//PRQA S 2427,4678,4101,3080,3902,5228,3124,4623,4053 EOF
-// PRQA S 5188 ++ # Required for QNX printf / vprintf logging
-#include <cstdio>
-#include <cstdarg>
-// PRQA S 5188 --
+//PRQA S 2427,4678,4101,3080,4623,4053 EOF
 
+#include <iostream>
+#include <sstream>
 #include <string>
+#include <utility>
 
 namespace
 {
@@ -23,38 +22,34 @@ std::string StringViewToString(const ara::core::StringView sv)
     return std::string(sv.data(), sv.size());
 }
 
-// PRQA S 3160,5148,4919,3080,3902,3124,5228,4632 EOF
-// PRQA S 2012 ++ # Variadic logging required for formatted diagnostics output
-void LogInfo(const std::string& name, const char* fmt, ...)
+template <typename... Args>
+void LogStream(std::ostream& stream,
+               const char* level,
+               const std::string& name,
+               Args&&... args)
 {
-    va_list args{};
-    va_start(args, fmt);
-    (void)printf("[INFO] %s: ", name.c_str());
-    (void)vprintf(fmt, args);
-    (void)printf("\n");
-    va_end(args);
+    std::ostringstream message;
+    (message << ... << std::forward<Args>(args));
+    stream << '[' << level << "] " << name << ": " << message.str() << '\n';
 }
 
-void LogError(const std::string& name, const char* fmt, ...)
+template <typename... Args>
+void LogInfo(const std::string& name, Args&&... args)
 {
-    va_list args{};
-    va_start(args, fmt);
-    (void)fprintf(stderr, "[ERROR] %s: ", name.c_str());
-    (void)vfprintf(stderr, fmt, args);
-    (void)fprintf(stderr, "\n");
-    va_end(args);
+    LogStream(std::cout, "INFO", name, std::forward<Args>(args)...);
 }
 
-void LogWarn(const std::string& name, const char* fmt, ...)
+template <typename... Args>
+void LogError(const std::string& name, Args&&... args)
 {
-    va_list args{};
-    va_start(args, fmt);
-    (void)fprintf(stderr, "[WARN] %s: ", name.c_str());
-    (void)vfprintf(stderr, fmt, args);
-    (void)fprintf(stderr, "\n");
-    va_end(args);
+    LogStream(std::cerr, "ERROR", name, std::forward<Args>(args)...);
 }
-// PRQA S 2012 --
+
+template <typename... Args>
+void LogWarn(const std::string& name, Args&&... args)
+{
+    LogStream(std::cerr, "WARN", name, std::forward<Args>(args)...);
+}
 } // anonymous namespace
 // =======================
 // StateMachineInOutProxy
@@ -75,12 +70,12 @@ StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
     if (!smsSpec.HasValue())
     {
         LogError(m_name,
-                 "Failed to create SMS InstanceSpecifier: %s",
-                 StringViewToString(smsSpec.Error().Message()).c_str());
+                 "Failed to create SMS InstanceSpecifier: ",
+                 StringViewToString(smsSpec.Error().Message()));
         return;
     }
 
-    LogInfo(m_name, "Connecting to SMS (%s)...", f_smsID.c_str());
+    LogInfo(m_name, "Connecting to SMS (", f_smsID, ")...");
 
     m_smsProxy = ConnectSync_WithRetries<smsProxy_t>(*smsSpec);
     if (!m_smsProxy)
@@ -93,12 +88,12 @@ StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
     if (!toSpec.HasValue())
     {
         LogError(m_name,
-                 "Failed to create TO InstanceSpecifier: %s",
-                 StringViewToString(toSpec.Error().Message()).c_str());
+                 "Failed to create TO InstanceSpecifier: ",
+                 StringViewToString(toSpec.Error().Message()));
         return;
     }
 
-    LogInfo(m_name, "Connecting to TriggerOut (%s)...", f_toID.c_str());
+    LogInfo(m_name, "Connecting to TriggerOut (", f_toID, ")...");
 
     m_toProxy = ConnectSync_WithRetries<tOutProxy_t>(*toSpec);
     if (!m_toProxy)
@@ -121,10 +116,11 @@ StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
                     (value.SMError ==
                      ara::sm::StateMachineStateErrorSet::kInTransition);
 
-                (void)printf("[INFO] %s: <NOTIFIER> State: %s | InTransition: %s\n",
-                             m_name.c_str(),
-                             currentState.c_str(),
-                             inTransition ? kTrueString : kFalseString);
+                LogInfo(m_name,
+                    "<NOTIFIER> State: ",
+                    currentState,
+                    " | InTransition: ",
+                    inTransition ? kTrueString : kFalseString);
 
                 // Invoke the registered state-change callback (event-driven).
                 // This fires exactly once per state change from the middleware
@@ -141,7 +137,7 @@ StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
     catch (const std::exception& e)
     {
         LogError(m_name,
-                 "Exception during subscription: %s",
+                 "Exception during subscription: ",
                  e.what());
     }
 }
@@ -171,7 +167,7 @@ bool StateMachineInOutProxy::setState(uint32_t f_targetState,
         return false;
     }
 
-    LogInfo(m_name, "Requesting State Index: %u", f_targetState);
+    LogInfo(m_name, "Requesting State Index: ", f_targetState);
 
     auto futureResult = m_smsProxy->RequestState(f_targetState);
     const auto status = futureResult.wait_for(timeout);
@@ -186,30 +182,31 @@ bool StateMachineInOutProxy::setState(uint32_t f_targetState,
 
             if (errorCode == 0U)
             {
-                LogInfo(m_name,
-                        "RequestState(%u) SUCCESS.",
-                        f_targetState);
+                LogInfo(m_name, "RequestState(", f_targetState, ") SUCCESS.");
                 return true;
             }
 
             LogWarn(m_name,
-                    "RequestState(%u) returned Error Code: %u",
+                    "RequestState(",
                     f_targetState,
+                    ") returned Error Code: ",
                     errorCode);
         }
         catch (const std::exception& e)
         {
             LogError(m_name,
-                     "Exception getting result: %s",
+                     "Exception getting result: ",
                      e.what());
         }
     }
     else
     {
         LogError(m_name,
-                 "RequestState(%u) TIMEOUT after %lld ms",
+                 "RequestState(",
                  f_targetState,
-                 static_cast<long long>(timeout.count()));
+                 ") TIMEOUT after ",
+                 static_cast<long long>(timeout.count()),
+                 " ms");
     }
 
     return false;
@@ -225,10 +222,6 @@ void StateMachineInOutProxy::SetStateChangeCallback(
 bool StateMachineInOutProxy::getState(std::string& out_state,
                                       bool& out_inTransition)
 {
-    /* Read to satisfy QAC */
-    (void)out_state;
-    (void)out_inTransition;
-
     if (!m_isConnected || !m_toProxy)
     {
         LogError(m_name, "Cannot getState: Not connected.");
