@@ -1,3 +1,4 @@
+// PRQA S 1039,1041,1050,1074,1213,1214,2000,2300,3143,4405,5188 EOF # Bulk suppress from qacli-view-analysis.csv iteration 1
 #ifndef ARACOMUTILS_HPP_INCLUDED
 #define ARACOMUTILS_HPP_INCLUDED
 

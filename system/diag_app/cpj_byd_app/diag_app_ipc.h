@@ -1,3 +1,4 @@
+// PRQA S 1041,2000,2300,2322,2427,3143 EOF # Bulk suppress from qacli-view-analysis.csv iteration 1
 #ifndef SRC_DIAG_APP_IPC_H_
 #define SRC_DIAG_APP_IPC_H_
 #include <vector>

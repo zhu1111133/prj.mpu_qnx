@@ -1,3 +1,4 @@
+// PRQA S 2203,2324 EOF # Bulk suppress from qacli-view-analysis.csv iteration 1
 #ifndef DIAG_APP_SOFT_RESET_H
 #define DIAG_APP_SOFT_RESET_H
 

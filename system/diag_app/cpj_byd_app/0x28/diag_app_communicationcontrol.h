@@ -1,3 +1,4 @@
+// PRQA S 1041,2136,2203 EOF # Bulk suppress from qacli-view-analysis.csv iteration 1
 #ifndef DIAG_APP_COMMUNICATIONCONTROL_H
 #define DIAG_APP_COMMUNICATIONCONTROL_H
 

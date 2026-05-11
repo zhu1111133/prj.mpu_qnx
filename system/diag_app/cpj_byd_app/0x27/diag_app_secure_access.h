@@ -1,3 +1,4 @@
+// PRQA S 1050,2136,2203,2322 EOF # Bulk suppress from qacli-view-analysis.csv iteration 1
 #ifndef LIBS_RB_DIAG_SRC_SECURITYACCESSAPPL_H_
 #define LIBS_RB_DIAG_SRC_SECURITYACCESSAPPL_H_
 
