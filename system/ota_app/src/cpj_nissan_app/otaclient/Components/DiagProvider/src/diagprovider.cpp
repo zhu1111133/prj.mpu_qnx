@@ -715,7 +715,18 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     // PRQA S 2442    ++ // Auto-added QAC suppression
     // PRQA S 5003    ++ // Auto-added QAC suppression
 
-    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+    auto secureboot_result = ota_is_secureboot();
+    if (secureboot_result.is_secureboot == false) {
+        if (secureboot_result.error != CmdlineParseError::Success) {
+            Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", install with non-sec container path:" << ota_paths::SW_PACKAGE_PATH;
+        } else {
+            Log_Debug(m_paraRef.log) << "Secureboot disabled, install with non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        }
+    } else {
+        Log_Debug(m_paraRef.log) << "Secureboot enabled, install with decrypted container path:" << ota_paths::SECURE_DECRYPT_CONTAINER_PATH;
+    }
+    auto msgPtr = (secureboot_result.is_secureboot) ? std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH):
+                                           std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     seqidToSrcReqMap[id] = SrcReqType::RID_DD03;
     safeMapEmplace(id, std::move(p));
@@ -1065,26 +1076,26 @@ Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySigna
 {
     RID_DD02_SecuritySignatureVerifyStart ridDd02SecuritySignatureVerifyStart{};
     std::ignore = ridDd02SecuritySignatureVerifyStart.deserialzeMsg(payload);
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
+    // PRQA S 2442    ++ // Auto-added QAC suppression
+    // PRQA S 5003    ++ // Auto-added QAC suppression
     Log_Debug(m_paraRef.log) << "diagSecuritySignatureVerify";
 
     Promise<RID_DD02_SecuritySignatureVerifyStartAck> p;
     Future<RID_DD02_SecuritySignatureVerifyStartAck> f = p.get_future();
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
+    // PRQA S 2442    ++ // Auto-added QAC suppression
+    // PRQA S 5003    ++ // Auto-added QAC suppression
 
     Vector<UInt8> securitySignatureValue{ridDd02SecuritySignatureVerifyStart.securitySignatureValue.begin(), ridDd02SecuritySignatureVerifyStart.securitySignatureValue.end()};
     auto msgPtr = std::make_unique<DiagVerifyReq>(securitySignatureValue);
 
     const SeqId id = m_event.setMsgId(*msgPtr.get());
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
+    // PRQA S 2442    ++ // Auto-added QAC suppression
+    // PRQA S 5003    ++ // Auto-added QAC suppression
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
     f.wait();
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
+    // PRQA S 2442    ++ // Auto-added QAC suppression
+    // PRQA S 5003    ++ // Auto-added QAC suppression
 
     return f;
 }
@@ -1092,26 +1103,26 @@ Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySigna
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
 {
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
+    // PRQA S 2442    ++ // Auto-added QAC suppression
+    // PRQA S 5003    ++ // Auto-added QAC suppression
     Log_Debug(m_paraRef.log) << "diagSecurityVerify";
 
     Promise<SecurityVerifyStartAck> p;
     Future<SecurityVerifyStartAck> f = p.get_future();
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
+    // PRQA S 2442    ++ // Auto-added QAC suppression
+    // PRQA S 5003    ++ // Auto-added QAC suppression
 
     auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
 
     const SeqId id = m_event.setMsgId(*msgPtr.get());
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
+    // PRQA S 2442    ++ // Auto-added QAC suppression
+    // PRQA S 5003    ++ // Auto-added QAC suppression
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
     f.wait();
 
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
+    // PRQA S 2442    ++ // Auto-added QAC suppression
+    // PRQA S 5003    ++ // Auto-added QAC suppression
     return f;
 }
 
@@ -1463,7 +1474,10 @@ Future<RID_C001_StartAck> DiagProvider::diag_RID_C001_Start(const Vector<UInt8>&
     Promise<RID_C001_StartAck> p;
     Future<RID_C001_StartAck> f = p.get_future();
 
-    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+    auto secureboot_result_c001 = ota_is_secureboot();
+    auto msgPtr = (secureboot_result_c001.is_secureboot) ?
+        std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH) :
+        std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     seqidToSrcReqMap[id] = SrcReqType::RID_C001;
     safeMapEmplace(id, std::move(p));
@@ -1633,7 +1647,10 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
             // Step 2: NSM approved -> start FM
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
-            auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+            auto secureboot_02a0_01 = ota_is_secureboot();
+            auto msgPtr = (secureboot_02a0_01.is_secureboot) ?
+                std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH) :
+                std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
             const SeqId id = m_event.setMsgId(*msgPtr.get());
             seqidToSrcReqMap[id] = SrcReqType::RID_02A0_02;
             safeMapEmplace(id, std::move(p));
@@ -1671,7 +1688,10 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
             // Step 2: NSM approved -> start FM
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
-            auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+            auto secureboot_02a0_02 = ota_is_secureboot();
+            auto msgPtr = (secureboot_02a0_02.is_secureboot) ?
+                std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH) :
+                std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
             const SeqId id = m_event.setMsgId(*msgPtr.get());
             seqidToSrcReqMap[id] = SrcReqType::RID_02A0_02;
             safeMapEmplace(id, std::move(p));

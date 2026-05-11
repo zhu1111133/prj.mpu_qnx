@@ -53,6 +53,13 @@ The following chapter describes all requirements for `OTA dia routine control se
 
    The SW shall send a positive response for the subfunction 01 (StartRoutine) when a valid routine identifier is provided and the routine is successfully stopped.
 
+   Implementation note (secureboot):
+
+   .. code-block:: text
+
+      secureboot disabled  ->  signature verify step is skipped; positive response is returned directly.
+      secureboot enabled   ->  signature data (384 bytes RSA3K) is verified against the downloaded package.
+
    .. code-block:: text
 
       Send: 31 01 DD 02 XX XX XX ... (384 byte of RSA3K data)
@@ -75,6 +82,13 @@ The following chapter describes all requirements for `OTA dia routine control se
    :da_cfr_index: Low
 
    The SW shall send a positive response for the subfunction 01 (StartRoutine) when a valid routine identifier is provided and the routine is successfully stopped.
+
+   Implementation note (secureboot path selection):
+
+   .. code-block:: text
+
+      secureboot disabled  ->  install triggered with /ota/bsw/update.zip     (SW_PACKAGE_PATH)
+      secureboot enabled   ->  install triggered with /ota/bsw/update_dec.zip  (SECURE_DECRYPT_CONTAINER_PATH)
 
    .. code-block:: text
 
@@ -246,6 +260,11 @@ The following chapter describes all requirements for `OTA dia routine control se
            DiagProvider::m_rid_02A0_LastIndicates and DiagProvider::m_rid_02A0_LastStatus.
          - 31 03 02 A0 (RequestResults) replays these two cached bytes without re-executing
            the FOTA status change logic.
+         - ChangeRequest 0x02 (ChangeToCopyingInProgress from InstallationInProgress) and
+           ChangeRequest 0x04 (ChangeToCopyingInProgress from Idle) trigger a software install.
+           When secureboot is enabled (hobotboot.secureboot=1), the install uses
+           SECURE_DECRYPT_CONTAINER_PATH (/ota/bsw/update_dec.zip); otherwise
+           SW_PACKAGE_PATH (/ota/bsw/update.zip) is used.
 
 
 .. req-sw:: RoutineControl service for FOTA system reset (RID 02A4)
@@ -862,3 +881,6 @@ The following chapter describes all requirements for `OTA dia routine control se
            set_value() call, after the FunctionManager ack is received).
          - 31 03 C0 01 (RequestResults) replays the cached RI byte and appends the current
            install progress byte without re-triggering the install.
+         - When secureboot is enabled (hobotboot.secureboot=1), diag_RID_C001_Start() sends
+           DiagUpgradeStartReq with SECURE_DECRYPT_CONTAINER_PATH (/ota/bsw/update_dec.zip);
+           otherwise SW_PACKAGE_PATH (/ota/bsw/update.zip) is used.

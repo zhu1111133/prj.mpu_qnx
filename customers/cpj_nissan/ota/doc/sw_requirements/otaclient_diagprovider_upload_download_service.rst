@@ -21,6 +21,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
 
    The software shall support the $34 service to handle the request download service.
+
+   When secureboot is detected (``hobotboot.secureboot=1`` in system cmdline), the SW shall
+   save the incoming package to ``/ota/bsw/update_enc_signed.zip`` instead of the default
+   ``/ota/bsw/update.zip``.
+
    The response message format is as below:
    
    .. code-block:: text
@@ -30,6 +35,13 @@ The following chapter describes all requirements for `OTA dia upload download se
          01 - Response SID (74)
          02 - Data formate id (40)      
          03 - maxNumberOfBlockLength = [data#1 ... data#4] = 0x00-0xFF ... 0x00-0xFF
+
+   Implementation note (file path selection by secureboot):
+
+   .. code-block:: text
+
+      secureboot disabled  ->  save to /ota/bsw/update.zip
+      secureboot enabled   ->  save to /ota/bsw/update_enc_signed.zip
 
 .. req-sw:: Functionality of diagprovider - diagnostic service - $36
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_02
@@ -124,7 +136,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    
    .. code-block:: text
       
-      e.g: 
+      e.g. (plain package – secureboot disabled):
       file path: /ota/bsw/update.zip
       compressed, no encryption
       compressed file size: 310099033 bytes, 0x127BBC59
@@ -155,7 +167,31 @@ The following chapter describes all requirements for `OTA dia upload download se
             MNROB - maxNumberOfBlockLength
             DFI   - dataFormatIdentifier
 
-            
+   .. code-block:: text
+
+      e.g. (encrypted package – secureboot enabled):
+      file path: /ota/bsw/update_enc_signed.zip
+      compressed, encrypted + signed
+      compressed file size: 310099033 bytes, 0x127BBC59
+      uncompressed file size: 310013432 bytes, 0x127A6DF8
+
+      Note: DFI = 0x11 indicates compressed + encrypted content.
+      The path /ota/bsw/update_enc_signed.zip is selected automatically
+      by the ECU when secureboot is enabled (hobotboot.secureboot=1).
+
+      Request code: 
+         | RFT | MOOP |  FPL  |                                              FP                                                        | DFI | FSL |    FSUC     |     FSC     |
+         | 38  |  01  | 00 1C | 2f 6f 74 61 2f 62 73 77 2f 75 70 64 61 74 65 5f 65 6e 63 5f 73 69 67 6e 65 64 2e 7a 69 70 | 11  | 04  | 12 7A 6D F8 | 12 7B BC 59 |
+
+         Byte Description (differences from plain case):
+            FPL  - 0x001C = 28 bytes (length of "/ota/bsw/update_enc_signed.zip")
+            FP   - /ota/bsw/update_enc_signed.zip
+            DFI  - 0x11   (compressed + encrypted, vs 0x10 for plain compressed)
+
+      Response code : 
+         | RRFT | MOOP | LFID |    MNROB     |  DFI  |
+         |  78  |  01  |  04  |  00 01 00 02 |  11   |
+
 .. req-sw:: Functionality of diagprovider - diagnostic service - $38 - Mode 0x03
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_06
    :da_safety_integrity: QM
@@ -177,7 +213,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    
    .. code-block:: text
       
-      e.g: 
+      e.g. (plain package – secureboot disabled):
       file path: /ota/bsw/update.zip
       compressed, no encryption
       compressed file size: 310099033 bytes, 0x127BBC59
@@ -208,6 +244,31 @@ The following chapter describes all requirements for `OTA dia upload download se
             MNROB - maxNumberOfBlockLength
             DFI   - dataFormatIdentifier
 
+   .. code-block:: text
+
+      e.g. (encrypted package – secureboot enabled):
+      file path: /ota/bsw/update_enc_signed.zip
+      compressed, encrypted + signed
+      compressed file size: 310099033 bytes, 0x127BBC59
+      uncompressed file size: 310013432 bytes, 0x127A6DF8
+
+      Note: DFI = 0x11 indicates compressed + encrypted content.
+      The path /ota/bsw/update_enc_signed.zip is selected automatically
+      by the ECU when secureboot is enabled (hobotboot.secureboot=1).
+
+      Request code: 
+         | RFT | MOOP |  FPL  |                                              FP                                           | DFI | FSL |    FSUC     |     FSC     |
+         | 38  |  03  | 00 1C | 2f 6f 74 61 2f 62 73 77 2f 75 70 64 61 74 65 5f 65 6e 63 5f 73 69 67 6e 65 64 2e 7a 69 70 | 11  | 04  | 12 7A 6D F8 | 12 7B BC 59 |
+
+         Byte Description (differences from plain case):
+            FPL  - 0x001C = 28 bytes (length of "/ota/bsw/update_enc_signed.zip")
+            FP   - /ota/bsw/update_enc_signed.zip
+            DFI  - 0x11   (compressed + encrypted, vs 0x10 for plain compressed)
+
+      Response code : 
+         | RRFT | MOOP | LFID |    MNROB     |  DFI  |
+         |  78  |  03  |  04  |  00 01 00 02 |  11   |
+
 
 .. req-sw:: Functionality of diagprovider - diagnostic service - $38 - Mode 0x06
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_07
@@ -230,7 +291,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    
    .. code-block:: text
       
-      e.g: 
+      e.g. (plain package – secureboot disabled):
       file path: /ota/bsw/update.zip
       compressed, no encryption
       compressed file size: 310099033 bytes, 0x127BBC59
@@ -261,3 +322,29 @@ The following chapter describes all requirements for `OTA dia upload download se
             LFID  - lengthFormatIdentifier
             MNROB - maxNumberOfBlockLength
             FPOS  - filePosition
+
+   .. code-block:: text
+
+      e.g. (encrypted package – secureboot enabled):
+      file path: /ota/bsw/update_enc_signed.zip
+      compressed, encrypted + signed
+      compressed file size: 310099033 bytes, 0x127BBC59
+      uncompressed file size: 310013432 bytes, 0x127A6DF8
+      filePosition: 24162305
+
+      Note: DFI = 0x11 indicates compressed + encrypted content.
+      The path /ota/bsw/update_enc_signed.zip is selected automatically
+      by the ECU when secureboot is enabled (hobotboot.secureboot=1).
+
+      Request code: 
+         | RFT | MOOP |  FPL  |                                              FP                                           | DFI | FSL |    FSUC     |     FSC     |
+         | 38  |  06  | 00 1C | 2f 6f 74 61 2f 62 73 77 2f 75 70 64 61 74 65 5f 65 6e 63 5f 73 69 67 6e 65 64 2e 7a 69 70 | 11  | 04  | 12 7A 6D F8 | 12 7B BC 59 |
+
+         Byte Description (differences from plain case):
+            FPL  - 0x001C = 28 bytes (length of "/ota/bsw/update_enc_signed.zip")
+            FP   - /ota/bsw/update_enc_signed.zip
+            DFI  - 0x11   (compressed + encrypted, vs 0x10 for plain compressed)
+
+      Response code : 
+         | RRFT | MOOP | LFID |    MNROB     |              FPOS             |
+         | 78   |  06  |  04  |  00 01 00 02 |  00 00 00 00 00 01 70 B0 01   |

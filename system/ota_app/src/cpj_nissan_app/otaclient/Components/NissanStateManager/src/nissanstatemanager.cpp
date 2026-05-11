@@ -2,6 +2,7 @@
 // #include "message_Nissan.hpp"
 #include <memory>
 #include "otaclientpath.hpp"
+#include "otaclient_cmdline.hpp"
 
 namespace bosch
 {
@@ -669,7 +670,10 @@ bool NissanStateMachine::UpgradeStart()
     Promise<InstallStartOutput> p;
     Future<InstallStartOutput> f = p.get_future();
 
-    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, false, true, true, ota_paths::SW_PACKAGE_PATH);
+    auto secureboot_result = ota_is_secureboot();
+    auto msgPtr = (secureboot_result.is_secureboot) ?
+        std::make_unique<DiagUpgradeStartReq>(true, true, false, true, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH) :
+        std::make_unique<DiagUpgradeStartReq>(true, true, false, true, true, ota_paths::SW_PACKAGE_PATH);
     const SeqId id = m_event.setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
