@@ -29,6 +29,8 @@
 #include "componentParameterRef.hpp"
 #include "pkgmgr.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -83,6 +85,7 @@ private:
     FuncId diagRequestDownload(const Message& msg) const;
     FuncId clearDtcRes(const Message& msg) const;
     FuncId daNotifyResult(Message& msg) const;
+    FuncId diagVehicleStatusCheck(Message& msg) const;
 
     void resetResource() const;
     void updateFinish() const;
@@ -106,6 +109,7 @@ private:
         {MsgId::kDiagRequestFileResume, std::bind(&FuncIdle::diagRequestFileResume, this, std::placeholders::_1)},
         {MsgId::kDiagRequestDownload, std::bind(&FuncIdle::diagRequestDownload, this, std::placeholders::_1)},
         {MsgId::kDaNotifyResult, std::bind(&FuncIdle::daNotifyResult, this, std::placeholders::_1)},
+        {MsgId::kDiagVehicleStatusCheck, std::bind(&FuncIdle::diagVehicleStatusCheck, this, std::placeholders::_1)},
     };
 
     PkgMgr::Ptr m_pkgMgr;  /// package manager object

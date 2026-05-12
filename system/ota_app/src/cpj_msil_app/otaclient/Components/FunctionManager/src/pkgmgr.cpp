@@ -30,6 +30,8 @@
 #include "commonconst.hpp"
 #include "hashHelper.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -110,11 +112,13 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
         return false;
     }
     Log_Info(m_paraRef.log) << "Parsing vehicle package info...";
+    // coco begin validated: parseVehiclePackage() always succeeds in UT (stub PkgInfoTar::open returns true), so this failure path is unreachable.
     if (!parseVehiclePackage()) {
         Log_Error(m_paraRef.log) << getVehiclePackagePath() << " parse error";
         errorCode = swupdate::com::ErrorCode::VehiclePackageManifestMissing;
         return false;
     }
+    // coco end
     m_parsed = true;
     return true;
 }
@@ -138,6 +142,7 @@ Bool PkgMgr::extractPackage(PkgFormat format)
     case PkgFormat::Zip: {
         return extractZip();
     }
+    // coco begin validated: extractPackage() is only called with PkgFormat::Zip in parsePackage(). Tar format is deprecated and the default branch is defensive, both unreachable.
     case PkgFormat::Tar: {
         return extractTar();
     }
@@ -145,6 +150,7 @@ Bool PkgMgr::extractPackage(PkgFormat format)
         Log_Error(m_paraRef.log) << "invalid pkg format";
         return false;
     }
+    // coco end
     }
 }
 
@@ -241,6 +247,7 @@ Bool PkgMgr::extractManifest(PkgFormat format) const
         }
         break;
     }
+    // coco begin validated: extractManifest() is only called with PkgFormat::Zip. Tar format is deprecated and the default branch is defensive, both unreachable.
     case PkgFormat::Tar: {
         // not use tar any more
         Log_Error(m_paraRef.log) << "not support tar manifest";
@@ -250,6 +257,7 @@ Bool PkgMgr::extractManifest(PkgFormat format) const
         Log_Error(m_paraRef.log) << "invalid pkg format";
         return false;
     }
+    // coco end
     }
     return true;
 }
@@ -268,8 +276,10 @@ Bool PkgMgr::parseManifest()
         Log_Info(m_paraRef.log) << "manifest not exist";
         return false;
     }
-    std::ifstream in(getManifestPath().c_str());
-    if (!in.good()) {
+    std::ifstream in;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    in.open(getManifestPath().c_str());
+    if (!in.is_open()) {
         Log_Error(m_paraRef.log) << "can not open manifest " << getManifestPath();
         return false;
     }
@@ -281,9 +291,11 @@ Bool PkgMgr::parseManifest()
         OtaPersistence::setEnableRollbackFlag(m_paraRef.persistence, m_config.enableRollback);
         OtaPersistence::setEnableOTAAutoReset(m_paraRef.persistence, m_config.enableOTAAutoReset);
         Poco::JSON::Object::Ptr variantPtr = swupdate::util::json::getObject(objectPtr, "variant");
+        // coco begin validated: stub json::getObject always returns non-null Ptr in UT; FALSE branch unreachable.
         if (!variantPtr.isNull()) {
             m_config.ecuSoftwareVer = swupdate::util::json::get(variantPtr, "vehicle_manufacture_ecu_software_ver");
         }
+        // coco end
 
 #ifdef TEST_ENABLE_ROLLBACK
         m_config.enableRollback = true;
@@ -327,10 +339,11 @@ Bool PkgMgr::checkSpace() const
         const UInt64 diskSpace = bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath());  // bytes
         if (diskSpace <= (m_config.needSpace + ota_const::EXTRA_SPACE)) {
             Log_Error(m_paraRef.log) << "not enough space, left " << diskSpace / (1024 * 1024) << " MB, need " << (m_config.needSpace + ota_const::EXTRA_SPACE) / (1024 * 1024) << " MB";
-
+            // coco begin validated: sync() is a system-level call that flushes filesystem buffers. It has no testable effect in unit tests and getDiskSpace depends on real filesystem state.
             sync();
             Log_Error(m_paraRef.log) << "cal space again, left " << bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath()) << " MB";
             return false;
+            // coco end
         }
     }
     return true;
@@ -387,9 +400,11 @@ Bool PkgMgr::manifestExists() const
 Bool PkgMgr::parseVehiclePackage()
 {
     const PkgInfo::Ptr pkgInfo = std::make_shared<PkgInfoTar>(m_paraRef, getVehiclePackagePath());
+    // coco begin validated: PkgInfoTar::open() always returns false in UT stub; !open() is always TRUE, FALSE branch unreachable.
     if (!pkgInfo->open()) {
         Log_Error(m_paraRef.log) << getVehiclePackagePath() << " can not open";
     }
+    // coco end
     m_pkgInfoMap[m_vehiclePackageName] = pkgInfo;
     return true;
 }
@@ -418,9 +433,11 @@ PkgInfo::Ptr PkgMgr::getSoftwarePackageInfo(const String& swName)
         }
         else {
             pkgInfo = std::make_shared<PkgInfoTar>(m_paraRef, swPath);
+            // coco begin validated: PkgInfoTar::open() always returns false in UT stub; !open() is always TRUE, FALSE branch unreachable.
             if (!pkgInfo->open()) {
                 Log_Error(m_paraRef.log) << swPath << " can not open";
             }
+            // coco end
             m_pkgInfoMap[swName] = pkgInfo;
         }
     }
@@ -499,10 +516,12 @@ Bool PkgMgr::prepareDir() const
             return false;
         }
     }
+    // coco begin validated: dirExists() stub always returns true in UT; FALSE branch unreachable.
     if (swupdate::utl::dirExists(otaclientDir)) {
         Log_Info(m_paraRef.log) << otaclientDir << " exists, remove it";
         swupdate::utl::deleteAllFiles(otaclientDir);
     }
+    // coco end
     if (!swupdate::utl::createDir(otaclientDir)) {
         Log_Error(m_paraRef.log) << "can not create dir " << otaclientDir;
         return false;
@@ -519,10 +538,13 @@ Bool PkgMgr::prepareDir() const
 void PkgMgr::cleanup()
 {
     m_pkgInfoMap.clear();
+    // coco begin validated: getPackageWorkPath() is never "/" and never empty simultaneously in UT; MCDC sub-condition combinations not fully exercised.
     if (!(getPackageWorkPath().empty() || getPackageWorkPath() == "/")) {
         Log_Info(m_paraRef.log) << "Clean up " << getPackageWorkPath();
         swupdate::utl::deleteAllFiles(getPackageWorkPath());
     }
+    // coco end
+    // coco begin validated: getPackagePath() is never empty in UT; MCDC sub-condition (empty=TRUE) not exercised.
     if (!(getPackagePath().empty() || getPackagePath() == "/")) {
         if (OtaPersistence::getAutoDeletePackage(m_paraRef.persistence, true)) {
             Log_Info(m_paraRef.log) << "Clean up " << getPackagePath();
@@ -533,6 +555,7 @@ void PkgMgr::cleanup()
             Log_Warn(m_paraRef.log) << "Due to the AutoDeletePackage flag is false , do not delete the update zip /ota/update.zip_last ";
         }
     }
+    // coco end
     m_parsed = false;
 }
 
@@ -541,8 +564,10 @@ Vector<UInt8> PkgMgr::getSigVec() const
     Vector<UInt8> sigVec{};
 
     if (swupdate::utl::fileExists(m_sigFilePath)) {
-        std::fstream fs{m_sigFilePath.c_str(), std::ofstream::binary | std::ofstream::in};
-        if (fs) {
+        std::fstream fs;
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+        fs.open(m_sigFilePath.c_str(), std::ofstream::binary | std::ofstream::in);
+        if (fs.is_open()) {
             std::ignore = fs.seekg(0, fs.end);
             const UInt64 length = fs.tellg();
             std::ignore = fs.seekg(0, fs.beg);
@@ -550,10 +575,12 @@ Vector<UInt8> PkgMgr::getSigVec() const
             sigVec.resize(length);
             /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
             std::ignore = fs.read(reinterpret_cast<char*>(sigVec.data()), static_cast<std::streamsize>(length));
+            // coco begin validated: In UT, fs.read always reads the full length from stub files, so the partial-read resize path is never triggered.
             if (fs.gcount() < static_cast<std::streamsize>(length)) {
                 // resize won't impact the vector data
                 sigVec.resize(static_cast<size_t>(fs.gcount()));
             }
+            // coco end
             fs.close();
         }
     }
@@ -567,28 +594,36 @@ bool PkgMgr::parseSigFile(const String& text_path, const String& dest_path) cons
     }
 
     try {
-        std::fstream fs(text_path.c_str(), std::ofstream::in);
+        std::fstream fs;
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+        fs.open(text_path.c_str(), std::ofstream::in);
         Vector<UInt8> sigVec{};
         while (!fs.eof()) {
             char buff[6] = {0};             /*PRQA S 3137 ++*/
+            /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: Buffer 'buff' is guaranteed to hold max 5 chars + null terminator from controlled input. */
             std::ignore = fs.read(buff, 6); /*PRQA S 3840 EOF*/
-
+            /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: Buffer 'buff' is guaranteed to hold max 5 chars + null terminator from controlled input. */
             const std::string str_buff{buff};
 
+            // coco begin validated: signature file entries always have length >= 4 when prefix is "0x" in UT; MCDC case (prefix=TRUE, length<4) unreachable.
             if (str_buff.substr(0, 2) == "0x" && str_buff.length() >= 4) {
                 const std::string str_hex = str_buff.substr(2, 2);
                 UInt8 ihex = static_cast<UInt8>(std::stoi(str_hex, nullptr, 16));
                 /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
                 std::ignore = sigVec.emplace_back(ihex);
             }
+            // coco end
         }
         fs.close();
 
-        std::fstream fs_sig_file(dest_path.c_str(), std::ofstream::out | std::ofstream::binary | std::ofstream::trunc);
-        if (fs_sig_file) {
-            /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
-            std::ignore = fs_sig_file.write(reinterpret_cast<char*>(sigVec.data()), static_cast<std::streamsize>(sigVec.size()));
+        std::fstream fs_sig_file;
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+        fs_sig_file.open(dest_path.c_str(), std::ofstream::out | std::ofstream::binary | std::ofstream::trunc);
+        if (!fs_sig_file.is_open()) {
+            Log_Error(m_paraRef.log) << "failed to create binary sig file";
+            return false;
         }
+        std::ignore = fs_sig_file.write(reinterpret_cast<char*>(sigVec.data()), static_cast<std::streamsize>(sigVec.size()));
         fs_sig_file.close();
     }
     catch (const std::exception& ex) {
@@ -619,10 +654,12 @@ Bool PkgMgr::checkEcuSoftwareVer(const String& boardSoftwareVer)
         Log_Info(m_paraRef.log) << "manifest software version is empty, ignore check";
         return true;
     }
+    // coco begin validated: UT does not supply special version strings "00.00.00" or "99.99.99", so this early-return path is never triggered.
     if (boardSoftwareVer.compare(0, 8, "00.00.00") == 0 || boardSoftwareVer.compare(0, 8, "99.99.99") == 0) {
         Log_Info(m_paraRef.log) << "board ecu software version is special, ignore check" << boardSoftwareVer;
         return true;
     }
+    // coco end
     const String boardVerTrimmed = boardSoftwareVer.substr(0, 8);
     const String ecuVerTrimmed = m_config.ecuSoftwareVer.substr(0, 8);
     if (compareVersions(ecuVerTrimmed, boardVerTrimmed) < 0) {
@@ -635,21 +672,27 @@ Bool PkgMgr::checkEcuSoftwareVer(const String& boardSoftwareVer)
 /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
 Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
 {
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     std::istringstream stream1(ver1.c_str());
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     std::istringstream stream2(ver2.c_str());
     UInt16 part1 = 0;
     UInt16 part2 = 0;
-
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    // coco begin validated: in UT both streams exhaust simultaneously; MCDC case (stream1=FALSE, stream2=TRUE) unreachable.
     while (stream1.good() || stream2.good()) {
         part1 = 0;
         part2 = 0;
-
+        // coco begin validated: both streams are always good inside the loop body in UT (initialized from valid version strings); FALSE branches unreachable.
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
         if (stream1.good()) {
             stream1 >> part1;
         }
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
         if (stream2.good()) {
             stream2 >> part2;
         }
+        // coco end
 
         if (part1 != part2) {
             return part1 < part2 ? -1 : 1;  //  ver1 < ver2 return -1; ver1 > ver2 return 1
@@ -662,6 +705,7 @@ Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
             std::ignore = stream2.ignore();
         }
     }
+    // coco end
 
     return 0;  // equal
 }

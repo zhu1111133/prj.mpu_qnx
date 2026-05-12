@@ -4,7 +4,7 @@
 
 This is the documentation for the prj.mpu_qnx project. It contains the following:
 
-CPJ_MSIL project documentation!
+PPJ_PVG4 project documentation!
 ----------------------------------
 
 .. toctree::
@@ -12,8 +12,9 @@ CPJ_MSIL project documentation!
    :maxdepth: 2
    :caption: Components list
 
-   diag/doc/index
    ota/doc/index
+   diag/doc/index
+   aracom_gw/doc/index
 
 Platform project documentation!
 ----------------------------------
@@ -24,7 +25,7 @@ Platform project documentation!
    :caption: Platform
 
    doc_symlink/system/ota_app/doc/platform/index
-
+   
 
 SW_Arch
 --------

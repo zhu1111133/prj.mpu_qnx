@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="2971fa56-d427-4ca6-bdeb-23004d28d64b">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+              <SHORT-NAME>PlatformModuleEthernetEndpointConfiguration</SHORT-NAME>
+              <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/DiagTestEthernetCommunicationConnector</COMMUNICATION-CONNECTOR-REF>
+            </PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+          </ELEMENTS>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Machines</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE>
+                  <SHORT-NAME>FlexibleSafety</SHORT-NAME>
+                  <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/RB/VRTE/MachineDesign/FlexibleSafety_MD</MACHINE-DESIGN-REF>
+                  <MODULE-INSTANTIATIONS>                    
+                    <OS-MODULE-INSTANTIATION>
+                      <SHORT-NAME>OsModuleInstantiation_0</SHORT-NAME>
+                      <RESOURCE-GROUPS>
+                        <RESOURCE-GROUP>
+                          <SHORT-NAME>ResourceGroup_0</SHORT-NAME>
+                          <CPU-USAGE>100</CPU-USAGE>
+                          <MEM-USAGE>1000</MEM-USAGE>
+                        </RESOURCE-GROUP>
+                      </RESOURCE-GROUPS>
+                    </OS-MODULE-INSTANTIATION>
+                    <GENERIC-MODULE-INSTANTIATION>
+                      <SHORT-NAME>StmModuleInstantiation_PrpClass1</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="xAAP">
+                            <SDG-CAPTION>
+                              <SHORT-NAME>xAAP</SHORT-NAME>
+                            </SDG-CAPTION>
+                            <SDG GID="STM">
+                              <SDG-CAPTION>
+                                <SHORT-NAME>STM</SHORT-NAME>
+                              </SDG-CAPTION>
+                              <SDG GID="General">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>General_0</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="shutdownPreventionTimeout">21600</SD>
+                                <SD GID="afterRunTimer">600</SD>
+                                <SD GID="fgmResponseTimeoutDuration">60</SD>
+                                <SD GID="cmResponseTimeoutDuration">130</SD>
+                                <SD GID="ecuresetResponseTimeoutDuration">10</SD>
+                                <SD GID="prepareshutdownToShutdownTimeoutDuration">60</SD>
+                                <SD GID="eventLoopTimeout">10</SD>
+                                <SD GID="rejectUpdateFGList">MachineFG;PlatformFG;UpdateFG</SD>
+                                <SD GID="startupTimeout">30</SD>
+                                <SD GID="actionListTimeout">30</SD>
+                                <SD GID="safeMemoryInMB">5</SD>
+                                <SD GID="loadDiagMonitorIf">false</SD>
+                                <SD GID="loadEcuResetIf">false</SD>
+                                <SD GID="loadUpdateAllowedIfAndUpdateRequestIf">false</SD>
+                                <SD GID="loadNetworkStateIf">false</SD>
+                                <SD GID="loadPhmRecoveryIf">true</SD>
+                              </SDG>
+                              <SDG GID="StateMachineDefinitions">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>StateMachineDefinitions</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SDG GID="StateMachineDefinition">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>SM_CORE</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="Functionality_Type">Controller</SD>
+                                  <SD GID="InitialMode">S_Startup</SD>
+                                  <SD GID="FinalMode">S_Shutdown</SD>
+                                  <SD GID="PrepareUpdate">S_Off</SD>
+                                  <SD GID="PrepareRollback">S_Off</SD>
+                                  <SD GID="VerifyUpdate">S_Verify</SD>
+                                  <SD GID="AfterUpdate">S_Startup</SD>
+                                  <SD GID="ContinueUpdate">S_Startup</SD>
+                                  <SD GID="RestartState">S_Restart</SD>
+                                  <SDG GID="ServiceInstanceToPortPrototypeMappingRef">
+                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/Controller_Skel_PP_Controller</SDX-REF>
+                                  </SDG>
+                                  <SDG GID="LookupTable">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>LookupTable</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">1000</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Startup</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_Shutdown</SD>
+                                    </SDG>
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_1</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">1001</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Startup</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_Restart</SD>
+                                    </SDG>
+                                    <SDG GID="errorHandler">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>errorHandler0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">ANY</SD>
+                                      <SD GID="StateManagementRequestError_nextState">S_RecoveryMode</SD>
+                                    </SDG>
+                                  </SDG>
+                                  <SDG GID="States">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>States</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Startup</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Shutdown</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Restart</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_RecoveryMode</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Off</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Verify</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="StateMachineDefinition">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Agent1</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="Functionality_Type">Agent</SD>
+                                  <SD GID="InitialMode">S_On</SD>
+                                  <SD GID="FinalMode">S_Off</SD>
+                                  <SD GID="PrepareUpdate">S_Off</SD>
+                                  <SD GID="PrepareRollback">S_Off</SD>
+                                  <SD GID="VerifyUpdate">S_Verify</SD>
+                                  <SD GID="AfterUpdate">None</SD>
+                                  <SD GID="ContinueUpdate">None</SD>
+                                  <SD GID="RestartState">None</SD>
+                                  <SDG GID="ServiceInstanceToPortPrototypeMappingRef">
+                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/Agent_01_Skel_PP_Agent_01</SDX-REF>
+                                  </SDG>
+                                  <SDG GID="LookupTable">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>LookupTable</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">2000</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_On</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_Off</SD>
+                                    </SDG>
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_1</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">2000</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Off</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_On</SD>
+                                    </SDG>
+                                    <SDG GID="errorHandler">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>errorHandler0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">ANY</SD>
+                                      <SD GID="StateManagementRequestError_nextState">S_Off</SD>
+                                    </SDG>
+                                  </SDG>
+                                  <SDG GID="States">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>States</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Off</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_On</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Verify</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="StateMachineDefinition">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Agent2</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="Functionality_Type">Agent</SD>
+                                  <SD GID="InitialMode">S_On</SD>
+                                  <SD GID="FinalMode">S_Off</SD>
+                                  <SD GID="PrepareUpdate">S_Off</SD>
+                                  <SD GID="PrepareRollback">S_Off</SD>
+                                  <SD GID="VerifyUpdate">S_Verify</SD>
+                                  <SD GID="AfterUpdate">None</SD>
+                                  <SD GID="ContinueUpdate">None</SD>
+                                  <SD GID="RestartState">None</SD>
+                                  <SDG GID="ServiceInstanceToPortPrototypeMappingRef">
+                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/Agent_02_Skel_PP_SMS_Agent_02</SDX-REF>
+                                  </SDG>
+                                  <SDG GID="LookupTable">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>LookupTable</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">3000</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_On</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_Off</SD>
+                                    </SDG>                                    
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_1</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">3001</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_On</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_Ota</SD>
+                                    </SDG>                                    
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_2</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">3002</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Ota</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_Off</SD>
+                                    </SDG>
+                                    <SDG GID="transition">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>transition_3</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">3003</SD>
+                                      <SD GID="StateManagementTriggerCompareRule_assumedCurrentState">S_Off</SD>
+                                      <SD GID="StateManagementRequestRule_nextState">S_On</SD>
+                                    </SDG>
+                                    <SDG GID="errorHandler">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>errorHandler0</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                      <SD GID="trigger">ANY</SD>
+                                      <SD GID="StateManagementRequestError_nextState">S_Off</SD>
+                                    </SDG>
+                                  </SDG>
+                                  <SDG GID="States">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>States</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Off</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_On</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Ota</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                    <SDG GID="state">
+                                      <SDG-CAPTION>
+                                        <SHORT-NAME>S_Verify</SHORT-NAME>
+                                      </SDG-CAPTION>
+                                    </SDG>
+                                  </SDG>
+                                </SDG>
+                              </SDG>
+                              <SDG GID="ActionItemLists">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>ActionItemLists</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_0</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_Startup</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Startup</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/start</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_3</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent2/start</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_1</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_Shutdown</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/stop</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Shutdown</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_3</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_4</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SLEEP/5</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_5</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/ShutdownOS</SD>
+                                  </SDG>                                  
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_6</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent2/stop</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_2</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_Restart</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/stop</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Restart</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_3</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_4</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SLEEP/5</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_5</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/RestartOS</SD>
+                                  </SDG>                                  
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_6</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent2/stop</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_3</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_RecoveryMode</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/stop</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Startup</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent2/stop</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_4</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_Off</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Off</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/stop</SD>
+                                  </SDG>                                  
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent2/stop</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_5</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">SM_CORE/S_Verify</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_0</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">MachineFG/Verify</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent1/start/S_Verify</SD>
+                                  </SDG>                                  
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_3</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent2/start/S_Verify</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_6</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">Agent1/S_Off</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">PlatformFG/Off</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_7</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">Agent1/S_On</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">PlatformFG/On</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_8</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">Agent1/S_Verify</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">PlatformFG/Verify</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_9</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">Agent2/S_Off</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">UpdateFG/Off</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_10</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">Agent2/S_On</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">UpdateFG/On</SD>
+                                  </SDG>
+                                </SDG>                                
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_11</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">Agent2/S_Ota</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">UpdateFG/Ota</SD>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="ActionItemList">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ActionItemList_12</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SD GID="affectedState">Agent2/S_Verify</SD>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">UpdateFG/Verify</SD>
+                                  </SDG>
+                                </SDG>
+                              </SDG>
+                              <SDG GID="StateManagementStateNotifications">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>StateManagementStateNotifications_0</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SDG GID="StateManagementStateNotification">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>ControllerNotification</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SDG GID="StateMachineReference">
+                                    <SDX-REF DEST="SDG-CAPTION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1/SM_CORE</SDX-REF>
+                                  </SDG>
+                                  <SDG GID="NotificationServiceReference">
+                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/TriggerOutController_Skel_PP_TriggerOut_Controller_StateMachine</SDX-REF>
+                                  </SDG>
+                                </SDG>
+                                <SDG GID="StateManagementStateNotification">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Agent1Notification</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SDG GID="StateMachineReference">
+                                    <SDX-REF DEST="SDG-CAPTION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1/Agent1</SDX-REF>
+                                  </SDG>
+                                  <SDG GID="NotificationServiceReference">
+                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/TriggerOutAgent_01_Skel_PP_TriggerOut_Agent_01_StateMachine</SDX-REF>
+                                  </SDG>
+                                </SDG>                                
+                                <SDG GID="StateManagementStateNotification">
+                                  <SDG-CAPTION>
+                                    <SHORT-NAME>Agent2Notification</SHORT-NAME>
+                                  </SDG-CAPTION>
+                                  <SDG GID="StateMachineReference">
+                                    <SDX-REF DEST="SDG-CAPTION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1/Agent2</SDX-REF>
+                                  </SDG>
+                                  <SDG GID="NotificationServiceReference">
+                                    <SDX-REF DEST="SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING">/RB/VRTE/ServiceInstanceToPortPrototypeMappings/TriggerOutAgent_02_Skel_PP_TriggerOut_Agent_02_StateMachine</SDX-REF>
+                                  </SDG>
+                                </SDG>
+                              </SDG>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                    </GENERIC-MODULE-INSTANTIATION>
+                    <GENERIC-MODULE-INSTANTIATION>
+                      <SHORT-NAME>PhmModuleInstantiation</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="xAAP">
+                            <SDG-CAPTION>
+                              <SHORT-NAME>xAAP_0</SHORT-NAME>
+                            </SDG-CAPTION>
+                            <SDG GID="PhmConfig">
+                              <SDG-CAPTION>
+                                <SHORT-NAME>PhmConfig</SHORT-NAME>
+                              </SDG-CAPTION>
+                              <SD GID="enableTerminationRequest">true</SD>
+                              <SD GID="periodicity">100</SD>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                    </GENERIC-MODULE-INSTANTIATION>
+                    <IAM-MODULE-INSTANTIATION>
+                      <SHORT-NAME>IAMModuleInstantiation</SHORT-NAME>
+                      <GRANT-REFS>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/Controller_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/RequestState_Controller_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/Agent_01_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/RequestState_Agent_01_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutController_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutAgent_01_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutController_Skel_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutAgent_01_Skel_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_UpdateAllowed_field_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateRequest_Skel_offer_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_ResetMachine_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_StopUpdateSession_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_RequestUpdateSession_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareUpdate_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_VerifyUpdate_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareRollback_Skel_method_grant</GRANT-REF>
+                      </GRANT-REFS>
+                      <REMOTE-ACCESS-CONTROL-ENABLED>false</REMOTE-ACCESS-CONTROL-ENABLED>
+                    </IAM-MODULE-INSTANTIATION>
+                    <DO-IP-INSTANTIATION>
+                      <SHORT-NAME>DoIpInstantiation</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="RB:VRTE">
+                            <SDG-CAPTION>
+                              <SHORT-NAME>RB_VRTE_0</SHORT-NAME>
+                            </SDG-CAPTION>
+                            <SDG GID="DIA">
+                              <SDG-CAPTION>
+                                <SHORT-NAME>DIA_0</SHORT-NAME>
+                              </SDG-CAPTION>
+                              <SD GID="doIpProtocolVersion">3</SD>
+                              <SD GID="ethernetName">dwceqos0</SD>
+                              <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
+                              <SD GID="vin">0</SD>
+                              <SD GID="tcpBufferSize">32768</SD>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="sourceAddress">3712</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">0</SD>
+                                <SD GID="sourceAddress">3840</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">1</SD>
+                                <SD GID="sourceAddress">3713</SD>
+                              </SDG>
+                              <SDG GID="DoIpServerThread">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>DoIpServerThread_3</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="priority">27</SD>
+                                <SD GID="scheduler">2</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_3</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">2</SD>
+                                <SD GID="sourceAddress">3585</SD>
+                              </SDG>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EID>2548291338251</EID>
+                      <GID>0</GID>
+                      <LOGICAL-ADDRESS>1024</LOGICAL-ADDRESS>
+                      <MAX-REQUEST-BYTES>4195304</MAX-REQUEST-BYTES>
+                      <NETWORK-INTERFACES>
+                        <DO-IP-NETWORK-CONFIGURATION>
+                          <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
+                          <NETWORK-CONFIGURATION-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/RB/VRTE/PlatformModuleEthernetEndpointConfiguration</NETWORK-CONFIGURATION-REF>
+                          <TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>0.5</TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>
+                          <TCP-GENERAL-INACTIVITY-TIME>300.0</TCP-GENERAL-INACTIVITY-TIME>
+                          <TCP-INITIAL-INACTIVITY-TIME>2.0</TCP-INITIAL-INACTIVITY-TIME>
+                          <VEHICLE-ANNOUNCEMENT-COUNT>3</VEHICLE-ANNOUNCEMENT-COUNT>
+                          <VEHICLE-ANNOUNCEMENT-INTERVAL>0.5</VEHICLE-ANNOUNCEMENT-INTERVAL>
+                          <VEHICLE-IDENTIFICATION-SYNC-STATUS>false</VEHICLE-IDENTIFICATION-SYNC-STATUS>
+                        </DO-IP-NETWORK-CONFIGURATION>
+                      </NETWORK-INTERFACES>
+                      <REQUEST-CONFIGURATIONS>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>57344</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>57344</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>1024</END-ADDRESS>
+                          <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
+                          <START-ADDRESS>1024</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>58368</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>58368</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>61197</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>61197</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                      </REQUEST-CONFIGURATIONS>
+                    </DO-IP-INSTANTIATION>
+                  </MODULE-INSTANTIATIONS>
+                </MACHINE>
+                <FUNCTION-GROUP-SET>
+                  <SHORT-NAME>FlexibleSafetyFunctionGroupSet</SHORT-NAME>
+                  <FUNCTION-GROUPS>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE>
+                      <SHORT-NAME>MachineFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/MachineFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+                      <SHORT-NAME>PlatformFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/PlatformFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE>
+                      <SHORT-NAME>UpdateFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/UpdateFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
+                  </FUNCTION-GROUPS>
+                </FUNCTION-GROUP-SET>                
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>MachineDesign</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE-DESIGN>
+                  <SHORT-NAME>FlexibleSafety_MD</SHORT-NAME>
+                  <COMMUNICATION-CONNECTORS>
+                    <ETHERNET-COMMUNICATION-CONNECTOR>
+                      <SHORT-NAME>FlexibleSafety_ECC</SHORT-NAME>
+                      <AP-APPLICATION-ENDPOINTS>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>IdsrApplicationEndpoint</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <TCP-TP>
+                              <TCP-TP-PORT>
+                                <PORT-NUMBER>32323</PORT-NUMBER>
+                              </TCP-TP-PORT>
+                            </TCP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_udpPort_20000</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>20000</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_1_udpPort_3000</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>3000</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_TG_Controller_udpPort_3001</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>3001</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_TG_Agent1_udpPort_3002</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>3002</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_udpPort_30501</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>30501</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_udpPort_30500</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>30500</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_tcpPort_30501</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <TCP-TP>
+                              <TCP-TP-PORT>
+                                <PORT-NUMBER>30501</PORT-NUMBER>
+                              </TCP-TP-PORT>
+                            </TCP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_tcpPort_30500</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <TCP-TP>
+                              <TCP-TP-PORT>
+                                <PORT-NUMBER>30500</PORT-NUMBER>
+                              </TCP-TP-PORT>
+                            </TCP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                      </AP-APPLICATION-ENDPOINTS>
+                      <NETWORK-ENDPOINT-REFS>
+                        <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_SD_NetworkEndpoint</NETWORK-ENDPOINT-REF>
+                      </NETWORK-ENDPOINT-REFS>
+                      <UNICAST-NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_MD_NetworkEndpoint</UNICAST-NETWORK-ENDPOINT-REF>
+                    </ETHERNET-COMMUNICATION-CONNECTOR>
+                    <USER-DEFINED-COMMUNICATION-CONNECTOR>
+                      <SHORT-NAME>FlexibleSafety_MD_communicaiton_connector</SHORT-NAME>
+                    </USER-DEFINED-COMMUNICATION-CONNECTOR>
+                    <ETHERNET-COMMUNICATION-CONNECTOR>
+                      <SHORT-NAME>DiagTestEthernetCommunicationConnector</SHORT-NAME>
+                      <AP-APPLICATION-ENDPOINTS>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>doip_tcpPort</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <TCP-TP>
+                              <TCP-TP-PORT>
+                                <PORT-NUMBER>13400</PORT-NUMBER>
+                              </TCP-TP-PORT>
+                            </TCP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                      </AP-APPLICATION-ENDPOINTS>
+                    </ETHERNET-COMMUNICATION-CONNECTOR>
+                  </COMMUNICATION-CONNECTORS>
+                  <PN-RESET-TIMER>3.0</PN-RESET-TIMER>
+                  <PNC-PREPARE-SLEEP-TIMER>3.0</PNC-PREPARE-SLEEP-TIMER>
+                  <SERVICE-DISCOVERY-CONFIGS>
+                    <SOMEIP-SERVICE-DISCOVERY>
+                      <MULTICAST-SD-IP-ADDRESS-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_SD_NetworkEndpoint</MULTICAST-SD-IP-ADDRESS-REF>
+                      <SOMEIP-SERVICE-DISCOVERY-PORT>30490</SOMEIP-SERVICE-DISCOVERY-PORT>
+                    </SOMEIP-SERVICE-DISCOVERY>
+                  </SERVICE-DISCOVERY-CONFIGS>
+                </MACHINE-DESIGN>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CommuncationClusters</SHORT-NAME>
+              <ELEMENTS>
+                <ETHERNET-CLUSTER>
+                  <SHORT-NAME>FlexibleSafety_MD_EthernetCluster</SHORT-NAME>
+                  <ETHERNET-CLUSTER-VARIANTS>
+                    <ETHERNET-CLUSTER-CONDITIONAL>
+                      <PHYSICAL-CHANNELS>
+                        <ETHERNET-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>FlexibleSafety_MD_PhysicalChannel</SHORT-NAME>
+                          <NETWORK-ENDPOINTS>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>FlexibleSafety_MD_NetworkEndpoint</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>10.44.0.28</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                  <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                              <PRIORITY>1</PRIORITY>
+                            </NETWORK-ENDPOINT>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>FlexibleSafety_SD_NetworkEndpoint</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>239.0.0.255</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                  <NETWORK-MASK>255.255.0.0</NETWORK-MASK>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                              <PRIORITY>1</PRIORITY>
+                            </NETWORK-ENDPOINT>
+                          </NETWORK-ENDPOINTS>
+                        </ETHERNET-PHYSICAL-CHANNEL>
+                      </PHYSICAL-CHANNELS>
+                    </ETHERNET-CLUSTER-CONDITIONAL>
+                  </ETHERNET-CLUSTER-VARIANTS>
+                </ETHERNET-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
