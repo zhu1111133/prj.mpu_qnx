@@ -97,13 +97,19 @@ namespace Executable
     {
     public:
         explicit App(const ara::core::StringView &root_ctx) : 
-            mDid2700{root_ctx}, 
-            mDidF011{root_ctx}, 
-            mDidF012{root_ctx}, 
-            mDidF062{root_ctx}, 
-            mDidF18C{root_ctx}, 
-            mDidF194{root_ctx}, 
-            mDidF195{root_ctx}, 
+            mDid2700{root_ctx},
+            mDidF011{root_ctx},
+            mDidF012{root_ctx},
+            mDidF062{root_ctx},
+            mDidF188{root_ctx},
+            mDidF18C{root_ctx},
+            mDidF190{root_ctx},
+            mDidF191{root_ctx},
+            mDidF194{root_ctx},
+            mDidF195{root_ctx},
+            mDidF1A1{root_ctx},
+            mDidF1A2{root_ctx},
+            mDidFD45{root_ctx},
             mEcuResetHandlerHard{root_ctx}, 
             mEcuResetHandlerKeyOffOn{root_ctx}, 
             mSecurityAccessAppl{ara::core::String{root_ctx}},
@@ -120,9 +126,15 @@ namespace Executable
             static_cast<void>(mDidF011.Offer());
             static_cast<void>(mDidF012.Offer());
             static_cast<void>(mDidF062.Offer());
+            static_cast<void>(mDidF188.Offer());
             static_cast<void>(mDidF18C.Offer());
+            static_cast<void>(mDidF190.Offer());
+            static_cast<void>(mDidF191.Offer());
             static_cast<void>(mDidF194.Offer());
             static_cast<void>(mDidF195.Offer());
+            static_cast<void>(mDidF1A1.Offer());
+            static_cast<void>(mDidF1A2.Offer());
+            static_cast<void>(mDidFD45.Offer());
             static_cast<void>(mEcuResetHandlerHard.Offer());
             static_cast<void>(mEcuResetHandlerKeyOffOn.Offer());
             static_cast<void>(mSecurityAccessAppl.Offer());
@@ -140,9 +152,15 @@ namespace Executable
         diagapp::DID_F011 mDidF011;
         diagapp::DID_F012 mDidF012;
         diagapp::DID_F062 mDidF062;
+        diagapp::DID_F188 mDidF188;
         diagapp::DID_F18C mDidF18C;
+        diagapp::DID_F190 mDidF190;
+        diagapp::DID_F191 mDidF191;
         diagapp::DID_F194 mDidF194;
         diagapp::DID_F195 mDidF195;
+        diagapp::DID_F1A1 mDidF1A1;
+        diagapp::DID_F1A2 mDidF1A2;
+        diagapp::DID_FD45 mDidFD45;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetKeyOffOnResetHandler mEcuResetHandlerKeyOffOn;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;

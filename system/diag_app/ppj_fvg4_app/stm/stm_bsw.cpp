@@ -28,12 +28,12 @@ constexpr std::uint32_t kRetrySleepMs{1000U};
 constexpr std::int32_t kHrPollTimeoutMs{200};
 constexpr const char* kSmpCfgFile{"/opt/app/diag_app/etc/EvM_ipcfhal_config.json"};
 
-constexpr std::uint8_t kStmSleepShutdownRequestByte{
-    static_cast<std::uint8_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0ShutdownOngoing_e)};
-constexpr std::uint8_t kStmRunningNotificationByte{
-    static_cast<std::uint8_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0OnRunning_e)};
-constexpr std::uint8_t kStmShutdownOngoingByte{
-    static_cast<std::uint8_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0ShutdownOngoing_e)};
+constexpr std::uint32_t kStmSleepShutdownRequestWord{
+    static_cast<std::uint32_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0ShutdownOngoing_e)};
+constexpr std::uint32_t kStmRunningNotificationWord{
+    static_cast<std::uint32_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0OnRunning_e)};
+constexpr std::uint32_t kStmShutdownOngoingWord{
+    static_cast<std::uint32_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0ShutdownOngoing_e)};
 
 constexpr const char* kIpcStmRxCfgName{"cpu2mcu_ins4ch6"};
 constexpr const char* kIpcStmTxCfgName{"cpu2mcu_ins4ch7"};
@@ -80,20 +80,35 @@ std::int32_t ipcfhal_send(ipcfhal_chan_t* channel, const std::uint8_t* data, std
 /**
  * @brief Checks whether a received IPC message is a sleep/shutdown request.
  *
- * A valid sleep request is a single-byte message whose value equals
- * @ref kStmSleepShutdownRequestByte (stm_apuSoc0ShutdownOngoing_e = 7).
+ * A valid sleep request is a 4-byte little-endian payload whose uint32 enum
+ * value equals @ref kStmSleepShutdownRequestWord.
  *
  * @param[in] msg  Message buffer received from MCU over ch6.
  * @return true if @p msg carries a sleep/shutdown request, false otherwise.
  */
 bool IsSleepRequestMessage(const std::vector<std::uint8_t>& msg)
 {
-    if (msg.empty())
+    if (msg.size() != sizeof(std::uint32_t))
     {
         return false;
     }
 
-    return (msg.size() == 1U) && (msg[0] == kStmSleepShutdownRequestByte);
+    const std::uint32_t value_le =
+        static_cast<std::uint32_t>(msg[0]) |
+        (static_cast<std::uint32_t>(msg[1]) << 8U) |
+        (static_cast<std::uint32_t>(msg[2]) << 16U) |
+        (static_cast<std::uint32_t>(msg[3]) << 24U);
+
+    return value_le == kStmSleepShutdownRequestWord;
+}
+
+std::vector<std::uint8_t> BuildLe32Payload(std::uint32_t value)
+{
+    return std::vector<std::uint8_t>{
+        static_cast<std::uint8_t>(value & 0xFFU),
+        static_cast<std::uint8_t>((value >> 8U) & 0xFFU),
+        static_cast<std::uint8_t>((value >> 16U) & 0xFFU),
+        static_cast<std::uint8_t>((value >> 24U) & 0xFFU)};
 }
 } // namespace
 
@@ -375,7 +390,8 @@ IpcResult stm_ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_le
 /**
  * @brief Sends the running notification byte to the MCU over ch7.
  *
- * Transmits a single-byte message containing @ref kStmRunningNotificationByte
+ * Transmits a 4-byte little-endian payload containing
+ * @ref kStmRunningNotificationWord
  * (stm_apuSoc0OnRunning_e = 2) to inform the MCU that the MPU application
  * has reached the S_Startup state and is operational.
  *
@@ -383,7 +399,7 @@ IpcResult stm_ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_le
  */
 IpcResult NotifyControllerRunningToMcu()
 {
-    const std::vector<std::uint8_t> running_msg{kStmRunningNotificationByte};
+    const std::vector<std::uint8_t> running_msg = BuildLe32Payload(kStmRunningNotificationWord);
     return stm_ipc_send_msg(running_msg);
 }
 
@@ -416,13 +432,15 @@ void ProcessControllerSleepRequest()
     {
         std::cerr << "[STM-IPC] Unknown message from MCU (expected sleep request 0x"
                   << std::hex
-                  << static_cast<std::uint32_t>(kStmSleepShutdownRequestByte)
+                  << kStmSleepShutdownRequestWord
                   << std::dec
-                  << "). Ignoring." << std::endl;
+                  << " as 4-byte enum). Received message size: "
+                  << recv_buf.size() << " bytes" << std::endl;
+        std::cerr << "[STM-IPC-DEBUG] Ignoring." << std::endl;
         return;
     }
 
-    const std::vector<std::uint8_t> ack_msg{kStmShutdownOngoingByte};
+    const std::vector<std::uint8_t> ack_msg = BuildLe32Payload(kStmShutdownOngoingWord);
     const IpcResult ack_ret = stm_ipc_send_msg(ack_msg);
     if (ack_ret == IpcResult::Ok)
     {

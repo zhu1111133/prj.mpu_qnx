@@ -71,10 +71,12 @@ private:
     void daGetActiveBootChain(Message& msg) const;
     void diagGetActiveBootChain(Message& msg) const;
     void changeBootChain(Message& msg) const;
+    void restoreBootChain(Message& msg) const;
 
     String getActiveBootChain() const;
     Bool tryGetActiveBootChain(UInt8& bootChain) const;
     Bool trySetBootChain(UInt8 bootChain) const;
+    Bool toggleBootChain(UInt8& targetBootChain) const;
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "BootChainProvider"; }
