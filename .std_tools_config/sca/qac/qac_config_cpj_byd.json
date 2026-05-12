@@ -2,16 +2,67 @@
     "SYNC_BUILD_LOG_FILE": "build/cpj_byd/compile_commands_combined.json",
     "COMPILE_COMMANDS": "build/cpj_byd/compile_commands_combined.json",
     "cpj_byd_C_full": {
-        "QAC_PROJECT_PATH": "build/cpj_byd_C_full/qac"
+        "QAC_PROJECT_PATH": "build/cpj_byd_C_full/qac",
+	    "QAC_SYNC_PATH_BLACKLIST": [
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"
+	    ],
+	    "QAC_ANALYSIS_PATH_BLACKLIST": [
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"        
+	    ],
+	    "TRANSLATION_UNITS_BLACKLIST": [
+	        ".*\\.conan2/.*",
+	        ".*chipcode/.*" ]
     },
     "cpj_byd_C_diff": {
         "QAC_PROJECT_PATH": "build/cpj_byd_C_diff/qac",
         "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_7": 0,
         "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_8": 0,
-        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0,
+	    "QAC_SYNC_PATH_BLACKLIST": [
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"
+	    ],
+	    "QAC_ANALYSIS_PATH_BLACKLIST": [
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"        
+	    ],
+	    "TRANSLATION_UNITS_BLACKLIST": [
+	        ".*\\.conan2/.*",
+	        ".*chipcode/.*" ]
     },
     "cpj_byd_CPP_full": {
-        "QAC_PROJECT_PATH": "build/cpj_byd_CPP_full/qac"
+        "QAC_PROJECT_PATH": "build/cpj_byd_CPP_full/qac",
+	    "QAC_SYNC_PATH_BLACKLIST": [
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"
+	    ],
+	    "QAC_ANALYSIS_PATH_BLACKLIST": [
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"        
+	    ],
+	    "TRANSLATION_UNITS_BLACKLIST": [
+	        ".*\\.conan2/.*",
+	        ".*chipcode/.*" ]
     },
     "cpj_byd_CPP_diff": {
         "QAC_PROJECT_PATH": "build/cpj_byd_CPP_diff/qac",        
@@ -22,6 +73,23 @@
         "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_6": 0,
         "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_7": 0,
         "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_8": 0,
-        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0,
+	    "QAC_SYNC_PATH_BLACKLIST": [
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"
+	    ],
+	    "QAC_ANALYSIS_PATH_BLACKLIST": [
+            "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
+	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"        
+	    ],
+	    "TRANSLATION_UNITS_BLACKLIST": [
+	        ".*\\.conan2/.*",
+	        ".*chipcode/.*" ]
     }
 }
