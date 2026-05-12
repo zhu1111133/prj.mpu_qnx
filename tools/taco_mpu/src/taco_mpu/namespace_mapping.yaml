@@ -7,3 +7,6 @@
 mpc4-mpu-qnx:
   namespace: "mpc4-mpu-qnx"
   needs_path: ".build/needs.json"
+ppj_fvg4:
+  namespace: "mpc4-mpu-qnx"
+  needs_path: ".build/needs.json"
