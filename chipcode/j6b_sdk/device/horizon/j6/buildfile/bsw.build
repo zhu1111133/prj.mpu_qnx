@@ -301,10 +301,13 @@
 #[uid=2505 gid=2505 type=dir dperms=0500] /app/persistency_manager/etc/ecu-cfg  
 #[uid=2505 gid=2505 perms=0400] /app/persistency_manager/etc/ecu-cfg/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin=${DEPLOY_BSW_DIR}/app/persistency_manager/etc/ecu-cfg/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
 
-[uid=0 gid=0 type=dir dperms=0755] /app/secmanager 
+[uid=0 gid=0 type=dir dperms=0755] /app/secmanager
 [uid=0 gid=0 type=dir dperms=0755] /app/secmanager/bin 
-[uid=0 gid=0 type=dir dperms=0755] /app/secmanager/bin/keyinject_app=${DEPLOY_BSW_DIR}/app/secmanager/bin/keyinject_app
+[uid=0 gid=0 type=dir perms=0755] /app/secmanager/bin/keyinject_app=${DEPLOY_BSW_DIR}/app/secmanager/bin/keyinject_app
 [uid=0 gid=0 type=dir dperms=0755] /app/secmanager/etc
-[uid=0 gid=0 type=dir dperms=0755] /app/secmanager/etc/Sec_ipcfhal_config.json=${DEPLOY_BSW_DIR}/app/secmanager/bin/Sec_ipcfhal_config.json 
+[uid=0 gid=0 type=dir perms=0755] /app/secmanager/etc/Sec_ipcfhal_config.json=${DEPLOY_BSW_DIR}/app/secmanager/bin/Sec_ipcfhal_config.json 
+[uid=0 gid=0 type=dir dperms=0755] /app/emmcdvtestapp
+[uid=0 gid=0 type=dir dperms=0755] /app/emmcdvtestapp/bin
+[uid=0 gid=0 type=dir perms=0755] /app/emmcdvtestapp/bin/emmcdvtestapp=${DEPLOY_BSW_DIR}/app/emmcdvtestapp/bin/emmcdvtestapp 
 
 
