@@ -102,7 +102,7 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team
-   :da_test_platform: BSW_HoL
+   :da_test_platform: BSW_SoL
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -120,7 +120,7 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team
-   :da_test_platform: BSW_HoL
+   :da_test_platform: BSW_SoL
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -138,7 +138,7 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team
-   :da_test_platform: BSW_HoL
+   :da_test_platform: BSW_SoL
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
