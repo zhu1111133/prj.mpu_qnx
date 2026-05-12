@@ -61,7 +61,7 @@
     secpolpush
 
     #on -u 0 secpolgenerate -v -u -t 50
-    @RELEASE_ONLY@ on -u 0 secpolgenerate -l -v     #monitoring,restricted,verbose,slog2 mode
+    on -u 0 secpolgenerate -l -v     #monitoring,restricted,verbose,slog2 mode
 
 	[pri=10r] on -T initrc_t hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
@@ -367,9 +367,9 @@ fi
 [type=link] /usr/lib/libqcrypto.so=libqcrypto.so.1.0
 [uid=0 gid=0 perms=644] /usr/lib/libssl.so.3=libssl.so.3
 [type=link] /usr/lib/libssl.so=libssl.so.3
-@RELEASE_ONLY@ [uid=0 gid=0 perms=0555] /lib/dll/secpol-preload.so=secpol-preload.so  # only for debug (additional lib due to secpolgenerate)
-@RELEASE_ONLY@ [type=link uid=0 gid=0] /lib/libsecpol-gen.so=/lib/libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
-@RELEASE_ONLY@ [uid=0 gid=0 perms=0555] /lib/libsecpol-gen.so.1=libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
+[uid=0 gid=0 perms=0555] /lib/dll/secpol-preload.so=secpol-preload.so  # only for debug (additional lib due to secpolgenerate)
+[type=link uid=0 gid=0] /lib/libsecpol-gen.so=/lib/libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
+[uid=0 gid=0 perms=0555] /lib/libsecpol-gen.so.1=libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
 [uid=0 gid=0 perms=644] /etc/slm/policies.te=../../../hbre/hbutils/security_policies/policy
 
 ################################################################################################
@@ -701,7 +701,7 @@ libbz2.so.1
 /bin/umount=umount
 /bin/waitfor=waitfor
 [uid=0 gid=0 perms=0555] /bin/secpol=secpol
-@RELEASE_ONLY@ [uid=0 gid=0 perms=0555] /bin/secpolgenerate=secpolgenerate
+[uid=0 gid=0 perms=0555] /bin/secpolgenerate=secpolgenerate
 [uid=0 gid=0 perms=0555] /bin/secpollaunch=secpollaunch
 [uid=0 gid=0 perms=0555] /bin/secpolmonitor=secpolmonitor
 [uid=0 gid=0 perms=0555] /bin/secpolpush=secpolpush
