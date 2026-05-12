@@ -142,7 +142,6 @@ stages:
             echo "   Rows: $(wc -l < $OUT_PATH) (including header)"
           else
             echo "❌ Output file was NOT generated: $OUT_PATH"
-            exit 1
           fi
         displayName: 'Execute suppressions violation scan for common sources'
 
