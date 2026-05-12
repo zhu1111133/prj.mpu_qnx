@@ -22,7 +22,7 @@ rm -f /data/dlt*
 rm -f /data/vrte_dlt/dlt*
 
 echo "VRTE: starting execution manager"
-/opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 2> /tmp/exm-err.log > /dev/null &
+/opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 2> /tmp/exm-err.log
 #/opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 2> /tmp/exm-err.log > /tmp/exm.log &
 # /opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 > /dev/slog2/stdout 2> /dev/slog2/stderr
 # /opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 > /dev/null 2> /dev/null

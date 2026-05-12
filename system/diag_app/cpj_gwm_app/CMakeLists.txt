@@ -48,6 +48,8 @@ include(vrteb_fs_cli)
 set(ARXML_FILES
     # Component Specific
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp.arxml
+    # ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces-deployment.arxml
+    # ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb-dm_dcm.arxml
 	#${RB_CFG_PATH}/j6e_single_machine/executable/DiagApp/Components/DEXT_DiagnosticDescription.arxml
     # someip interfaces
     #${ROOT_PROJECT_PATH}/com/vrte/interfaces/DiagApp_interface.arxml
@@ -67,6 +69,26 @@ add_custom_target(generate_sources ALL
     COMMENT "Generating source files from ARXML"
 )
 
+# --- DIAG Proxy Generation ---
+message("${Green}-- DIAG IPC Proxy Generation -- ")
+set(DIAG_ARXML_FILES
+    # TCP Disconnect Specific
+    ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces-deployment.arxml
+    ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb-dm_dcm.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/DEXT/dia-diagnostic-manager-rb_diag-interfaces.arxml
+)
+
+file(COPY ${DIAG_ARXML_FILES} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
+ 
+file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/gen_diag_ipc)
+execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" comapi -ftl ${VRTE_SDK_ROOT}/templates/com-aap-generator-templates -o ${CMAKE_BINARY_DIR}/gen_diag_ipc)
+
+add_custom_target(generate_sources ALL
+	COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" comapi -ftl ${VRTE_SDK_ROOT}/templates/com-aap-generator-templates -o ${CMAKE_BINARY_DIR}/gen_diag_ipc
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Generating diag source files from ARXML"
+    VERBATIM
+)
 # Main application
 add_executable(${PROJECT_NAME}
     ${EXE_APP_NAME}.cpp

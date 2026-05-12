@@ -3,14 +3,22 @@
 #include <ara/core/error_code.h>
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 #include <ara/diag/generic_data_identifier.h>   /*PRQA S 1012 ++*/
+// #include <ara/com/instance_identifier.h>
+// NOTE: The DiagnosticConversation proxy is generated/delivered together with the
+// updated arxml from the diag stack delivery. Adjust the include path to match
+// the path produced by the codegen step (typically under
+// dia-diagnostic-manager's public headers or the build's gen/ directory).
+// #include <ara/diag/conversation.h>
 #include <iostream>
 #include <cstdint>
 #include <fstream>
 #include <string>
 #include <ctime>
 #include <cstdlib>
+#include <memory>
 #include <thread>
 #include <chrono>
+#include <exception>
 
 // using diagapp::SID_READ_DID;
 // using diagapp::POS_RESP_READ_DID;
@@ -276,6 +284,53 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
                 std::cout << "ipc_request_response:" << result << std::endl;
                 std::cout << "MCU response data_identifier " << data_identifier << " NRC " << response_msg[ARRAY_INDEX_0]<< std::endl;
             }
+
+            // After the response promise is set, schedule a TCP disconnection
+            // (4-way handshake initiated by the application) followed by a system
+            // reboot. The whole sequence runs in a detached thread so this Read()
+            // returns immediately and the diagnostic stack has the chance to
+            // transmit the positive/negative response before the socket is torn down.
+            std::thread([](){
+                // Allow the diagnostic stack to actually send the response over TCP
+                // before initiating the FIN handshake.
+                std::this_thread::sleep_for(std::chrono::milliseconds(200));
+
+                // Step 1: trigger TCP disconnect via the DiagnosticConversation proxy.
+                // try {
+                    // auto findResult = ara::diag::internal::proxy::DiagnosticConversationProxy::FindService(
+                    //     ara::com::InstanceIdentifier("1")); // No additional port configuration
+                    // if (!findResult.empty()) {
+                    //     auto handle = findResult.begin();
+                    //     auto conversationProxy =
+                    //         std::make_unique<ara::diag::internal::proxy::DiagnosticConversationProxy>(*handle);
+                    //     // TODO: replace with the tester physical address used by your project.
+                    //     // 0x0E80 is the UDS/DoIP default tester logical address; confirm with vehicle config.
+                    //     constexpr std::uint16_t kClientAddress = 0x0E80U;
+                    //     conversationProxy->TcpDisconnect(kClientAddress);
+                    //     std::cout << "[INFO] TCP disconnect triggered (clientAddress=0x"
+                    //               << std::hex << kClientAddress << std::dec << ")" << std::endl;
+                    // } else {
+                    //     std::cout << "[WARN] DiagnosticConversation service not found, "
+                    //               << "TcpDisconnect skipped" << std::endl;
+                    // }
+                // } catch (const std::exception& e) {
+                //     std::cout << "[ERROR] TcpDisconnect failed: " << e.what() << std::endl;
+                // }
+                
+                // auto handle = std::make_unique<ara::diag::internal::proxy::DiagnosticConversationProxy::Handle>();
+
+                // 模拟客户端地址
+                uint16_t clientAddr = 0x0E80U;
+
+                // 创建应用并调用 Disconnect
+                MyDiagnosticApp_TCP app(std::move(handle), clientAddr);
+                app.Disconnect();
+
+                // Step 2: wait 3 seconds, then issue the system reboot.
+                std::this_thread::sleep_for(std::chrono::seconds(3));
+                std::cout << "[INFO] Executing system reboot now" << std::endl;
+                static_cast<void>(std::system("reboot")); // PRQA S 5031, 5368 # Intentional system reboot
+            }).detach();
             break;
         }
         case DID_INSTALLATION_PROGRESS_F1BA:
