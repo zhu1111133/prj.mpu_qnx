@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>StateManagement</SHORT-NAME>
+              <ELEMENTS>
+                <SERVICE-INTERFACE>
+                  <SHORT-NAME>StateMachineService</SHORT-NAME>
+                  <NAMESPACES>
+                    <SYMBOL-PROPS>
+                      <SHORT-NAME>ara_1</SHORT-NAME>
+                      <SYMBOL>ara</SYMBOL>
+                    </SYMBOL-PROPS>
+                    <SYMBOL-PROPS>
+                      <SHORT-NAME>sm_2</SHORT-NAME>
+                      <SYMBOL>sm</SYMBOL>
+                    </SYMBOL-PROPS>
+                  </NAMESPACES>
+                  <METHODS>
+                    <CLIENT-SERVER-OPERATION>
+                      <SHORT-NAME>RequestState</SHORT-NAME>
+                      <DESC>
+                        <L-2 L="FOR-ALL">Has to be called by a SMControlApplication to request a change in the referenced StateMachine</L-2>
+                        <L-2 L="FOR-ALL">Represents the requested state in the StateMachine.</L-2>
+                      </DESC>
+                      <ARGUMENTS>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>TransitionRequest</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/StateManagerTypes/TransitionRequestType</TYPE-TREF>
+                          <DIRECTION>IN</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>stmerror</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/StateManagerTypes/stmStateManagementErrorType</TYPE-TREF>
+                          <DIRECTION>OUT</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                      </ARGUMENTS>
+                      <POSSIBLE-AP-ERROR-REFS>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagerTypes/kInvalidValue</POSSIBLE-AP-ERROR-REF>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagerTypes/kTransitionNotAllowed</POSSIBLE-AP-ERROR-REF>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagerTypes/kRecoveryTransitionOngoing</POSSIBLE-AP-ERROR-REF>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagerTypes/kTransitionFailed</POSSIBLE-AP-ERROR-REF>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagerTypes/kCanceled</POSSIBLE-AP-ERROR-REF>
+                        <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/RB/VRTE/StateManagerTypes/kUpdateInProgress</POSSIBLE-AP-ERROR-REF>
+                      </POSSIBLE-AP-ERROR-REFS>
+                    </CLIENT-SERVER-OPERATION>
+                  </METHODS>
+                </SERVICE-INTERFACE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -45,7 +45,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         # "${VRTE_SDK_ROOT}/share/arxml_integration/sec-aap-crypto/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/ServiceInstanceManifest/*.arxml"
         # "${VRTE_SDK_ROOT}/share/arxml_integration/someip/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/*.arxml"        
+        # "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/*.arxml"        
         )
 
     # com-communication-manager
@@ -109,7 +109,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # Not included from VRTE delivery
 
     # stm-app-state-manager
-    # Fully included
+    # Fully excluded from VRTE SDK and override by project specific stm arxmls below.
 
     # ---------------------------------------------------------------------------------------
     # Project override arxmls from standard VRTE delivery
@@ -151,6 +151,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ServiceInstanceManifest
 
     # stm-app-state-manager
+    file(GLOB_RECURSE STM_BASE "${EXECUTION_TARGET_PREFIX}/stm-app-state-manager/*.arxml")
 
 
     # ---------------------------------------------------------------------------------------
@@ -168,7 +169,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # Final ARXML set
     # ---------------------------------------------------------------------------------------
     set (APPS_ARXML 
-        ${DIAG_BASE} ${M_BASE} ${PHM_BASE} ${EXM_BASE}
+        ${DIAG_BASE} ${M_BASE} ${PHM_BASE} ${EXM_BASE} ${STM_BASE}
         # ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${PERSISTENCY_MANAGER} ${STM_APP}
         ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${STM_APP}
         )

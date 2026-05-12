@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+    <AR-PACKAGES>
+        <AR-PACKAGE>
+            <SHORT-NAME>RB</SHORT-NAME>
+            <AR-PACKAGES>
+                <AR-PACKAGE>
+                    <SHORT-NAME>VRTE</SHORT-NAME>
+                    <AR-PACKAGES>
+                        <AR-PACKAGE>
+                            <SHORT-NAME>ProvidedUserDefinedServiceInstances</SHORT-NAME>
+                            <ELEMENTS>
+                                <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                                    <SHORT-NAME>TriggerOutAgent_01_Skel</SHORT-NAME>
+                                    <ADMIN-DATA>
+                                        <SDGS>
+                                            <SDG GID="VRTE">
+                                                <SD GID="Service-Instance-Id">64557</SD>
+                                            </SDG>
+                                        </SDGS>
+                                    </ADMIN-DATA>
+                                    <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/UserDefinedServiceInterfaceDeployments/Agent_01_TriggerOut_deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                                </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                            </ELEMENTS>
+                        </AR-PACKAGE>
+                        <AR-PACKAGE>
+                            <SHORT-NAME>ServiceInstanceToPortPrototypeMappings</SHORT-NAME>
+                            <ELEMENTS>
+                                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                                    <SHORT-NAME>TriggerOutAgent_01_Skel_PP_TriggerOut_Agent_01_StateMachine</SHORT-NAME>
+                                    <PORT-PROTOTYPE-IREF>
+                                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/rb_stm/RootSwComponentPrototype_stm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/RB/VRTE/StateManagement/STM_Composition_Sw_Component/SwComponentPrototype_TOSM</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                                        <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/VRTE/StateManagementProvidedPorts/STM_TriggerOut_StateMachine/PP_TriggerOut_Agent_01_StateMachine</TARGET-PORT-PROTOTYPE-REF>
+                                    </PORT-PROTOTYPE-IREF>
+                                    <PROCESS-DESIGN-REF DEST="PROCESS-DESIGN">/ProcessDesigns/rb_stm_PD</PROCESS-DESIGN-REF>
+                                    <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/TriggerOutAgent_01_Skel</SERVICE-INSTANCE-REF>
+                                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                            </ELEMENTS>
+                        </AR-PACKAGE>
+                    </AR-PACKAGES>
+                </AR-PACKAGE>
+            </AR-PACKAGES>
+        </AR-PACKAGE>
+    </AR-PACKAGES>
+</AUTOSAR>

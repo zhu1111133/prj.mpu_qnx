@@ -720,7 +720,7 @@
                         <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/TriggerOutAgent_01_Skel_offer_grant</GRANT-REF>
                         <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutController_Skel_field_grant</GRANT-REF>
                         <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/Notifier_TriggerOutAgent_01_Skel_field_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_offer_grant</GRANT-REF>
+                        <!-- <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_offer_grant</GRANT-REF>
                         <GRANT-REF DEST="COM-FIELD-GRANT">/RB/VRTE/ComGrants/UpdateAllowed_UpdateAllowed_field_grant</GRANT-REF>
                         <GRANT-REF DEST="COM-OFFER-SERVICE-GRANT">/RB/VRTE/ComGrants/UpdateRequest_Skel_offer_grant</GRANT-REF>
                         <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_ResetMachine_Skel_method_grant</GRANT-REF>
@@ -728,7 +728,7 @@
                         <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_RequestUpdateSession_Skel_method_grant</GRANT-REF>
                         <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareUpdate_Skel_method_grant</GRANT-REF>
                         <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_VerifyUpdate_Skel_method_grant</GRANT-REF>
-                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareRollback_Skel_method_grant</GRANT-REF>
+                        <GRANT-REF DEST="COM-METHOD-GRANT">/RB/VRTE/ComGrants/UpdateRequest_PrepareRollback_Skel_method_grant</GRANT-REF> -->
                       </GRANT-REFS>
                       <REMOTE-ACCESS-CONTROL-ENABLED>false</REMOTE-ACCESS-CONTROL-ENABLED>
                     </IAM-MODULE-INSTANTIATION>
