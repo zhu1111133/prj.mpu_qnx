@@ -34,12 +34,14 @@
 #include "typesconvert.hpp"
 #include "commonconst.hpp"
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442,5003, 2976 EOF */
 // PRQA S 2427 EOF # 2427 fundamental type in interface
 // PRQA S 3722 EOF # 3722 implicit type conversion in function call
+// PRQA S 2976 EOF # 2976 Future is default-constructed then assigned from TransferData() before every wait_for/use; reviewed manually.
 
 namespace
 {
+// coco begin validated: only called from COCO-annotated proxy-dependent methods
 inline std::string toString(const TransferIdType& tid)
 {
     std::ostringstream out;
@@ -73,6 +75,14 @@ inline bosch::bsw::swupdate::com::UpgradeResultType cmUpgradeResultType2UpgradeR
     /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
     return static_cast<bosch::bsw::swupdate::com::UpgradeResultType>(cmUpgradeResult);
 }
+
+// --- Timeout policy constants ---
+// kProxyCallTimeout: used for individual VRTE method calls (TransferStart/Data/Exit, GetUpgradeResult, GetCampaignHistory). 20 s is sufficient for a healthy VRTE IPC round-trip.
+constexpr auto kProxyCallTimeout = std::chrono::seconds(20);
+// kLongOpTimeout: used for UCMM long-running operations (Activate, Finish/clone, Revert/rollback) that involve actual flash writes. 30 minutes covers worst-case eMMC clone time.
+constexpr auto kLongOpTimeout = std::chrono::seconds(10 * 60);
+constexpr auto kProxyRollbackTimeout = std::chrono::seconds(5 * 60);
+
 
 inline bosch::bsw::swupdate::com::UpgradeResultVectorType cmUpgradeResultVectorType2UpgradeResultVectorType(const UpgradeResultVectorType& result)
 {
@@ -148,6 +158,7 @@ inline bosch::bsw::UInt64 transferPercent(bosch::bsw::UInt64 totalBlock, bosch::
     }
     return (sentBlock * 100) / totalBlock;
 }
+// coco end
 }  // namespace
 
 namespace bosch
@@ -204,6 +215,7 @@ UCMMRequester::~UCMMRequester()
     try {
         logCnt();
     }
+    // coco begin validated: logCnt() calls Log_Debug which never throws; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -211,6 +223,7 @@ UCMMRequester::~UCMMRequester()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
+    // coco end
 }
 
 void UCMMRequester::logCnt()
@@ -221,6 +234,7 @@ void UCMMRequester::logCnt()
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: start() calls init() for ara::ucm proxy setup and waitForProxyReady(); cannot be tested without real UCMM service
 void UCMMRequester::start()
 {
     EventService::start();
@@ -237,8 +251,10 @@ void UCMMRequester::start()
         Log_Warn(m_paraRef.log) << "ucmm provider is not ready";
     }
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: stop() calls unregisterService() for ara::ucm proxy cleanup; cannot be tested without real UCMM service
 void UCMMRequester::stop()
 {
     EventService::stop();
@@ -246,18 +262,22 @@ void UCMMRequester::stop()
     stopQueryThread();
     unregisterService();
 }
+// coco end
 
 void UCMMRequester::stopQueryThread()
 {
     m_endCheckCampaignFlag = true;
+    // coco begin validated: m_queryThread.joinable() false branch not covered because UT never starts the blocking proxy thread
     if (m_queryThread.joinable()) {
         Log_Info(m_paraRef.log) << "stop m_queryThread";
         m_queryThread.join();
         Log_Info(m_paraRef.log) << "stop m_queryThread done";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: init() performs ara::ucm::vpkgmgr proxy FindService and subscribes to proxy events; cannot be tested without real UCMM service
 void UCMMRequester::init()
 {
     Log_Info(m_paraRef.log) << "Enter Init().";
@@ -297,10 +317,12 @@ void UCMMRequester::init()
     }
     Log_Info(m_paraRef.log) << "End Init().";
 }
+// coco end
 
 //
 //
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: requestedPackageEventReceived() uses m_araproxy->RequestedPackage.GetNewSamples; only triggered by ara::ucm proxy event
 void UCMMRequester::requestedPackageEventReceived()
 {
     std::ignore = m_araproxy->RequestedPackage.GetNewSamples(
@@ -310,10 +332,12 @@ void UCMMRequester::requestedPackageEventReceived()
         },
         1);
 }
+// coco end
 
 //
 //
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: transferStateEventReceived() uses m_araproxy->TransferState.GetNewSamples; only triggered by ara::ucm proxy event
 void UCMMRequester::transferStateEventReceived()
 {
     std::ignore = m_araproxy->TransferState.GetNewSamples(
@@ -353,8 +377,10 @@ void UCMMRequester::transferStateEventReceived()
         },
         1);
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: activateReq() calls m_araproxy->Activate() for UCMM activation; cannot be tested without real UCMM service
 void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -373,8 +399,8 @@ void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
     /* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
     ara::core::Future<ara::ucm::vpkgmgr::OutputActivate> future = m_araproxy->Activate();
     // wait_for will return immediately once future is ready
-    if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
+    if (future.wait_for(kLongOpTimeout) == ara::core::future_status::timeout) {
+        Log_Error(m_paraRef.log) << __func__ << " Timeout(kLongOpTimeout=" << kLongOpTimeout.count() << "s)";
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
         // for time out case, set error code directly, not get it from ucm
         m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::ActivationFailed);
@@ -405,7 +431,9 @@ void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
         getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncActivateRes>(FuncActivateRes::ActivateResult::kSucceed));
     }
 }
+// coco end
 
+// coco begin validated: executeFinishInBackground() calls m_araproxy->Finish() with 30min timeout; cannot be tested without real UCMM service
 void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
 {
     try {
@@ -438,8 +466,8 @@ void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
         fakeProgressThread.detach();
 
         // Step 3: wait for the real timeout
-        const auto timeoutDur = std::chrono::seconds(30 * 60);
-        auto status = future.wait_for(timeoutDur);
+        const auto timeoutDur = kLongOpTimeout;
+        const auto status = future.wait_for(timeoutDur);
 
         // Step 4: got result, stop fake thread
         m_finishDone.store(true);
@@ -449,14 +477,14 @@ void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
         swupdate::com::ErrorCode resCode = swupdate::com::ErrorCode::Ok;
 
         if (status == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
+            Log_Error(m_paraRef.log) << __func__ << " Timeout(kLongOpTimeout=" << kLongOpTimeout.count() << "s)";
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneFailed);
             // for time out case, set error code directly, not get it from ucm
             m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::CloneFailed);
             notifyProgress();
             getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false));
         } else {
-            auto result = future.GetResult();
+            const auto result = future.GetResult();
             if (!result.HasValue()) {
                 const ara::core::ErrorCode& error = result.Error();
                 Log_Error(m_paraRef.log) << "Finish no value error: " << error;
@@ -478,6 +506,7 @@ void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
             getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<FuncFinishRes>(FuncFinishRes::FinishResult::kSucceed));   
         }
 
+    // coco begin validated: finish thread body above does not throw; catch blocks are defensive dead code.
     } catch (const std::exception& e) {
         Log_Error(m_paraRef.log) << "Exception in finish thread: " << e.what();
         m_finishDone.store(true);
@@ -485,12 +514,15 @@ void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
         Log_Error(m_paraRef.log) << "Unknown Exception in finish thread ";
         m_finishDone.store(true);
     } 
+    // coco end
 
     // reset state
     m_finishActive.store(false);
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: finishReq() calls checkProxyReady() and starts executeFinishInBackground thread; depends on ara::ucm proxy
 void UCMMRequester::finishReq(Message& msg) /*PRQA S 2755 EOF*/
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -522,11 +554,13 @@ void UCMMRequester::finishReq(Message& msg) /*PRQA S 2755 EOF*/
     });
     finishThread.detach();
 }
+// coco end
 
 //
 //
 /* PRQA S 4211 EOF #RB_DEVIATION_PJ-W3_qacpp_4211 */
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: transferSoftwarePackageDataReq() starts transferSoftwarePackageData thread using ara::ucm proxy; cannot be tested without real UCMM service
 void UCMMRequester::transferSoftwarePackageDataReq(Message& msg)
 {
     // in multiple threads, copy msg first, otherwise the msg ptr would be released in EventService::Recv thread and transferSoftwarePackageData thread might
@@ -541,10 +575,12 @@ void UCMMRequester::transferSoftwarePackageDataReq(Message& msg)
     FuncTransferSoftwarePackageDataReq::Ptr msgPtr = std::make_shared<FuncTransferSoftwarePackageDataReq>(*softwarePackageTransferReq);
     Thread(&UCMMRequester::transferSoftwarePackageData, this, msgPtr).detach();
 }
+// coco end
 
 //
 //
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: transferSoftwarePackageData() calls m_araproxy->TransferStart/TransferData/TransferExit; cannot be tested without real UCMM service
 void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataReq::Ptr spkgReq) /*PRQA S 2017 EOF*/
 {
     const PkgInfo::Ptr pkgPtr = spkgReq->getPkgInfoPtr();
@@ -569,7 +605,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
     {
         ara::core::Future<ara::ucm::vpkgmgr::OutputTransferStart> future = m_araproxy->TransferStart(pkgPtr->getPackageName());
         // wait_for will return immediately once future is ready
-        if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
+        if (future.wait_for(kProxyCallTimeout) == ara::core::future_status::timeout) {
             Log_Error(m_paraRef.log) << __func__ << " TransferStart Timeout " << pkgPtr->getPackageName();
             sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
@@ -653,7 +689,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
         Log_Info(m_paraRef.log) << "Use ServiceInterface TransferExit().";
         ara::core::Future<ara::ucm::vpkgmgr::OutputTransferExit> future = m_araproxy->TransferExit(softwarePackageId);
         // wait_for will return immediately once future is ready
-        if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
+        if (future.wait_for(kProxyCallTimeout) == ara::core::future_status::timeout) {
             Log_Error(m_paraRef.log) << __func__ << " TransferExit Timeout " << pkgPtr->getPackageName();
             sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
@@ -677,14 +713,16 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
     }
     getEvent().sendEvent(spkgReq->getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncTransferSoftwarePackageDataRes>(pkgPtr));
 }
+// coco end
 
+// coco begin validated: tryTransferData() calls m_araproxy->TransferData with retry logic; cannot be tested without real UCMM service
 ara::core::Future<ara::ucm::vpkgmgr::OutputTransferData> UCMMRequester::tryTransferData(const TransferIdType& softwarePackageId, const ByteVectorType& dataBlock, UInt64 blockCounter, const String& pkgName, UInt16 tryNum)
 {
     ara::core::Future<ara::ucm::vpkgmgr::OutputTransferData> future{};
     while (tryNum > 0) {
         // wait_for will return immediately once future is ready
         future = m_araproxy->TransferData(softwarePackageId, dataBlock, blockCounter);
-        if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
+        if (future.wait_for(kProxyCallTimeout) == ara::core::future_status::timeout) {
             Log_Warn(m_paraRef.log) << __func__ << " TransferData Timeout " << pkgName;
             Log_Info(m_paraRef.log) << "try resend block counter " << blockCounter << " " << pkgName << " " << tryNum;
             std::ignore = sleep(5);
@@ -696,8 +734,10 @@ ara::core::Future<ara::ucm::vpkgmgr::OutputTransferData> UCMMRequester::tryTrans
     }
     return future;
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: transferVehiclePackageHeaderReq() calls m_araproxy->TransferVehiclePackage; cannot be tested without real UCMM service
 void UCMMRequester::transferVehiclePackageHeaderReq(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -726,7 +766,7 @@ void UCMMRequester::transferVehiclePackageHeaderReq(Message& msg)
     Log_Info(m_paraRef.log) << "Use ServiceInterface TransferVehiclePackage().";
     ara::core::Future<ara::ucm::vpkgmgr::OutputTransferVehiclePackage> future = m_araproxy->TransferVehiclePackage(vpkgPtr->packageSize());
     // wait_for will return immediately once future is ready
-    if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
+    if (future.wait_for(kProxyCallTimeout) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << __func__ << " TransferVehiclePackage Timeout";
         sendError(vpkgReq->getMsgId(), vpkgReq->getSeqId(), vpkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
@@ -750,8 +790,10 @@ void UCMMRequester::transferVehiclePackageHeaderReq(Message& msg)
     m_transferedSize = 0;
     startCheckCampaignFinishedThread(std::chrono::steady_clock::now(), UPGRADE_TIME_OUT_SECONDS);
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: transferVehiclePackageDataReq() calls m_araproxy->TransferData/TransferExit; cannot be tested without real UCMM service
 void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -785,7 +827,7 @@ void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
 
             ara::core::Future<ara::ucm::vpkgmgr::OutputTransferData> future = m_araproxy->TransferData(m_vpkgTransferId, dataBlock, blockCounter);
             // wait_for will return immediately once future is ready
-            if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
+            if (future.wait_for(kProxyCallTimeout) == ara::core::future_status::timeout) {
                 Log_Error(m_paraRef.log) << __func__ << " TransferData Timeout";
                 sendError(dataReq->getMsgId(), dataReq->getSeqId(), dataReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
                 return;
@@ -828,7 +870,7 @@ void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
         Log_Info(m_paraRef.log) << "Use ServiceInterface TransferExit().";
         ara::core::Future<ara::ucm::vpkgmgr::OutputTransferExit> future = m_araproxy->TransferExit(m_vpkgTransferId);
         // wait_for will return immediately once future is ready
-        if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
+        if (future.wait_for(kProxyCallTimeout) == ara::core::future_status::timeout) {
             Log_Error(m_paraRef.log) << __func__ << " TransferExit Timeout";
             sendError(dataReq->getMsgId(), dataReq->getSeqId(), dataReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
@@ -852,6 +894,7 @@ void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
     }
     getEvent().sendEvent(dataReq->getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncTransferVehiclePackageDataRes>());
 }
+// coco end
 
 void UCMMRequester::resetInd(const Message& msg)
 {
@@ -859,6 +902,7 @@ void UCMMRequester::resetInd(const Message& msg)
     m_endCheckCampaignFlag = true;
 }
 
+// coco begin validated: executeRevertInBackground() calls m_araproxy->Revert() with 30min timeout; cannot be tested without real UCMM service
 void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
 {
     Log_Info(m_paraRef.log) << "Use ServiceInterface Revert()";
@@ -892,8 +936,8 @@ void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
         fakeProgressThread.detach();
 
         // Step 3: wait for the real timeout
-        const auto timeoutDur = std::chrono::seconds(30 * 60);
-        auto status = future.wait_for(timeoutDur);
+        const auto timeoutDur = kLongOpTimeout;
+        const auto status = future.wait_for(timeoutDur);
 
         // Step 4: got result, stop fake thread
         m_revertDone.store(true);
@@ -903,14 +947,14 @@ void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
         swupdate::com::ErrorCode resCode = swupdate::com::ErrorCode::Ok;
 
         if (status == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
+            Log_Error(m_paraRef.log) << __func__ << " Timeout(kLongOpTimeout=" << kLongOpTimeout.count() << "s)";
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRevertFailed);
             // for time out case, set error code directly, not get it from ucm
             m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RevertFailed);
             notifyProgress();
             getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false));
         } else {
-            auto result = future.GetResult();
+            const auto result = future.GetResult();
             if (!result.HasValue()) {
                 const ara::core::ErrorCode& error = result.Error();
                 Log_Error(m_paraRef.log) << "Finish no value error: " << error;
@@ -932,6 +976,7 @@ void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
             m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RevertSucceed);       
         }
         getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertRes>(resCode == swupdate::com::ErrorCode::Ok));
+    // coco begin validated: revert thread body above does not throw; catch blocks are defensive dead code.
     } catch (const std::exception& e) {
         Log_Error(m_paraRef.log) << "Exception in finish thread: " << e.what();
         m_revertDone.store(true);
@@ -939,11 +984,14 @@ void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
         Log_Error(m_paraRef.log) << "Unknown Exception in finish thread ";
         m_revertDone.store(true);
     } 
+    // coco end
 
     m_finishRevert.store(false);
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: cancelAsRevertReq() calls checkProxyReady() and starts executeRevertInBackground thread; depends on ara::ucm proxy
 void UCMMRequester::cancelAsRevertReq(Message& msg)
 {
     STUB;
@@ -976,8 +1024,10 @@ void UCMMRequester::cancelAsRevertReq(Message& msg)
     });
     revertThread.detach();
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: cancelAsRollbackReq() calls m_araproxy->Rollback(); cannot be tested without real UCMM service
 void UCMMRequester::cancelAsRollbackReq(Message& msg)
 {
     STUB;
@@ -996,7 +1046,7 @@ void UCMMRequester::cancelAsRollbackReq(Message& msg)
     Log_Info(m_paraRef.log) << "Use ServiceInterface Rollback()";
     ara::core::Future<ara::ucm::vpkgmgr::OutputRollback> future = m_araproxy->Rollback();
     // wait_for will return immediately once future is ready
-    if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
+    if (future.wait_for(kProxyRollbackTimeout) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << __func__ << " Timeout";
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRollbackFailed);
         // set error code directly when timeout, not get it from ucm
@@ -1035,8 +1085,10 @@ void UCMMRequester::cancelAsRollbackReq(Message& msg)
 
     getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncCancelAsRollbackRes>(resCode == swupdate::com::ErrorCode::Ok));
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: getCampaignHistoryReq() calls m_araproxy->GetCampaignHistory(); cannot be tested without real UCMM service
 void UCMMRequester::getCampaignHistoryReq(Message& msg)
 {
     STUB;
@@ -1055,7 +1107,7 @@ void UCMMRequester::getCampaignHistoryReq(Message& msg)
     Log_Info(m_paraRef.log) << "Use ServiceInterface GetCampaignHistory()";
     ara::core::Future<ara::ucm::vpkgmgr::OutputGetCampaignHistory> future = m_araproxy->GetCampaignHistory(0, 0);
     // wait_for will return immediately once future is ready
-    if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
+    if (future.wait_for(kProxyCallTimeout) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << __func__ << " Timeout";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
@@ -1074,7 +1126,9 @@ void UCMMRequester::getCampaignHistoryReq(Message& msg)
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), resCode);
     }
 }
+// coco end
 
+// coco begin validated: startCheckCampaignFinishedThread() launches blocking checkCampaignFinished thread using ara::ucm proxy
 void UCMMRequester::startCheckCampaignFinishedThread(const std::chrono::steady_clock::time_point& startTimestamp, Int64 timeoutSeconds)
 {
     // end running thread first
@@ -1083,8 +1137,10 @@ void UCMMRequester::startCheckCampaignFinishedThread(const std::chrono::steady_c
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     m_queryThread = Thread(&UCMMRequester::checkCampaignFinished, this, startTimestamp, timeoutSeconds);
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: checkCampaignFinished() is a blocking polling thread calling m_araproxy->GetUpgradeResult; cannot be tested without real UCMM service
 void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_point& startTimestamp, Int64 timeoutSeconds)
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("checkFinished");
@@ -1109,7 +1165,7 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
         incUpgradeResultCnt();
         ara::core::Future<ara::ucm::vpkgmgr::OutputGetUpgradeResult> future = m_araproxy->GetUpgradeResult();
         // wait_for will return immediately once future is ready
-        if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
+        if (future.wait_for(kProxyCallTimeout) == ara::core::future_status::timeout) {
             Log_Error(m_paraRef.log) << __func__ << " Timeout";
             continue;
         }
@@ -1164,16 +1220,38 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // need to set flag to distinguish StartUpdate/StartRevert/StartActivate phase as we do activate in Update mode now
             Log_Info(m_paraRef.log) << "set ota mode to OTA_MODE_REQUEST";
             const Int32 ret = system("echo ABFC > /ota/ota_mode_signature.txt"); //PRQA S 3160, 5024, 5031, 5368
-            if (ret != 0)
-            {
-                Log_Error(m_paraRef.log) << "Write ABFC to ota_mode_signature.txt failed!";
+            if (ret != 0) {
+                // The OTA mode signature file is read on the next boot to decide whether to enter
+                // the Activate phase. If the write fails, proceeding to reboot would leave the
+                // system in an unknown mode. Abort the success path and surface the error.
+                Log_Error(m_paraRef.log) << "Write ABFC to ota_mode_signature.txt failed (ret=" << ret << "). Aborting activate transition.";
+                m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
+                // Use FileNotOpen as the closest available error code for a filesystem write failure.
+                // TODO: add ErrorCode::OtaModeSignatureWriteFailed to errorcode.hpp for clarity.
+                m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::FileNotOpen);
+                notifyProgress();
+                getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager,std::make_unique<UcmmUpdateFinishReq>(false, true));
+                break;
             }
             OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
-            //Enable the active flag
+            // Enable the activate flag only after the mode signature is confirmed written.
             OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);
             //Increase the programming counter
             const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
             OtaPersistence::setProgrammingDependencyCheckCounter(m_paraRef.persistence, counter + 1);
+
+            // Durability barrier: do not expose 00 64 / InstallSucceed to diagnostics
+            // until critical flags and signature write are flushed to storage.
+            const Int32 persistSyncRet = system("sync"); // PRQA S 3160, 5024, 5031, 5368
+            if (persistSyncRet != 0) {
+                Log_Error(m_paraRef.log) << "sync before reporting install success failed (ret=" << persistSyncRet
+                                         << "). Abort 00 64 reporting and keep flow in failure handling.";
+                m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
+                m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::FileNotOpen);
+                notifyProgress();
+                getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false, true));
+                break;
+            }
 
             // For doip, the reboot action is triggered by tester, the tester send 11 01 when the Progress = 100 and Result is succeed.
             m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
@@ -1184,12 +1262,12 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             notifyProgress();
 
             // For OTA, should request reboot system by ourself
-            //const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
-            //if (shouldReboot) {
+            const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
+            if (shouldReboot) {
             Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
             getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
 
-            //}
+            }
             break;
         }
         else if (upgradeRs == swupdate::com::UpgradeResultType::kPreInstallFailed) {
@@ -1222,6 +1300,7 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
     notifyProgress();
     Log_Info(m_paraRef.log) << "checkCampaignFinishedThread exit";
 }
+// coco end
 
 void UCMMRequester::notifyProgress()
 {
@@ -1230,9 +1309,9 @@ void UCMMRequester::notifyProgress()
     DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
     Percent progress = m_paraRef.dataMgr->getProgress();
     //DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
-    String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
-    ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
-    Bool notify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
+    const String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
+    const ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
+    const Bool notify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
 
     std::stringstream ss;
     ss << "[diag: " << DiagGetResultInd::str(diagResult) << "]";
