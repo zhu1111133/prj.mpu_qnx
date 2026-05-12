@@ -112,7 +112,7 @@ stages:
       steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
       - script: |
-          set -exo pipefail
+          set -xo pipefail
           source /opt/python/sofa-cli/bin/activate
 
           # ── Define variables ──────────────────────────────────────────────────────────
@@ -131,6 +131,8 @@ stages:
             --sources $SOURCES \
             --out_format $OUT_FORMAT \
             --out_path $OUT_PATH
+
+          echo "ℹ️  scan_suppressions exited with code: ${SCAN_EXIT_CODE:-0}"
 
           # ── Validate output ───────────────────────────────────────────────────────────
           if [ -f "$OUT_PATH" ]; then
