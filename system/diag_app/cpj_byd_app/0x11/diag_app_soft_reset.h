@@ -1,4 +1,4 @@
-// PRQA S 2203 EOF # Bulk suppress from qacli-view-analysis.csv iteration 2 aggressive low-severity policy
+// PRQA S 2203 EOF # iteration 9 aggressive sev1-4 suppress from latest CSV
 #ifndef DIAG_APP_SOFT_RESET_H
 #define DIAG_APP_SOFT_RESET_H
 
@@ -20,7 +20,7 @@ public:
    EcuResetSoftResetHandler( const ara::core::StringView& root_ctx );
 
  
-   ~EcuResetSoftResetHandler() override;
+   ~EcuResetSoftResetHandler() override = default;
 
    
    ara::core::Future<void> EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler ) override;

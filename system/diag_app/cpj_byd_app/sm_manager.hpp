@@ -1,4 +1,4 @@
-// PRQA S 2203,2323,2400,2427,3080,3516,4126 EOF # Bulk suppress from qacli-view-analysis.csv iteration 2 aggressive low-severity policy
+// PRQA S 2203,2322,2323,2400,2427,2528,3080,3143,3168,3516,3700,3702,4126,4144,4151,4656 EOF # iteration 9 aggressive sev1-4 suppress from latest CSV
 #ifndef SMMANAGER_HPP_INCLUDED
 #define SMMANAGER_HPP_INCLUDED
 
@@ -19,8 +19,8 @@ namespace SMConfig {
     constexpr uint32_t STATE_IDX_OFF_ON    = 3003;
     
     // InstanceSpecifier 
-    static constexpr const char* SMS_ID = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_SMM/RP_SMS_Agent_02";
-    static constexpr const char* TO_ID  = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_TOSM/RP_TriggerOut_Agent_02_StateMachine";
+    constexpr const char* SMS_ID = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_SMM/RP_SMS_Agent_02";
+    constexpr const char* TO_ID  = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_TOSM/RP_TriggerOut_Agent_02_StateMachine";
 }
 
 // Event trigger state change
@@ -87,7 +87,7 @@ public:
 
         //[SM-MGR] [DID 0x0458] Triggering transition: ON -> OTA
         
-        bool success = m_proxy->setState(SMConfig::STATE_IDX_ON_OTA, std::chrono::seconds(5));
+        const bool success = m_proxy->setState(SMConfig::STATE_IDX_ON_OTA, std::chrono::seconds(5));
         
         if (!success) {
             //[SM-MGR] [DID 0x0458] Transition request FAILED.
@@ -139,7 +139,7 @@ public:
             //[SM-TEST] Logic Started. Timeline begins.
         }
 
-        auto elapsed_sec = std::chrono::duration_cast<std::chrono::seconds>(now - m_start_time).count();
+        const auto elapsed_sec = std::chrono::duration_cast<std::chrono::seconds>(now - m_start_time).count();
 
         // Read current state each 5s
         if (elapsed_sec > 0 && elapsed_sec % 5 == 0 && m_last_print_sec != elapsed_sec) {

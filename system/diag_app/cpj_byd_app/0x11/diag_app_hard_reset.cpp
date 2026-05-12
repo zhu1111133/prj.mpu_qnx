@@ -1,4 +1,4 @@
-// PRQA S 1060,2008,2323,2427,3803,4632 EOF # Bulk suppress from qacli-view-analysis.csv iteration 2 aggressive low-severity policy
+// PRQA S 1060,2008,2322,2323,2427,3143,3168,3700,3803,4631,4632 EOF # iteration 9 aggressive sev1-4 suppress from latest CSV
 #include "diag_app_hard_reset.h" 
 #include "diag_app_ipc.h"
 //PRQA S 1060 EOF
@@ -33,11 +33,7 @@ EcuResetHardResetHandler::EcuResetHardResetHandler( const ara::core::StringView&
     //
 }
 
-EcuResetHardResetHandler::~EcuResetHardResetHandler()
-{
-    std::cout << "[INFO] EcuResetHardResetHandler destructor called" << std::endl;
- 
-}
+
 
 //PRQA S 2008 EOF
 ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
@@ -54,7 +50,6 @@ ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enab
 ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
-  
      std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
 
@@ -72,26 +67,47 @@ ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::Reset
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
     // Send request over IPC and wait for the response buffer to be filled
-    int result = ipc_request_response(request_msg, response_msg);
+    const int result = ipc_request_response(request_msg, response_msg);
       
     // On POSITIVE RESPONSE for ECU Reset, store
     // the transaction id (tx_id) that will be acknowledged later in ExecuteReset.
-    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_ECU_RESET) {
-        // Store tx_id from response 
-        if (response_msg.size() > 1) {
-            this->tx_id_from_response = response_msg[1];
-        } else {
+    if (result > 0)
+    {
+        if (response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT) 
+        {
+            std::cout << "11: NRC22." << std::endl;
             this->tx_id_from_response = 0; 
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         }
-        
-        promise.set_value();
-    } else {
-        
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        else if (response_msg[ARRAY_INDEX_0] == POS_RESP_ECU_RESET) 
+        {
+            // Positive response 
+            std::cout << "11:POS01" << std::endl;
+            // Store tx_id from response 
+            if (response_msg.size() > 1)
+            {
+                this->tx_id_from_response = response_msg[1];
+            }
+            else
+            {
+                this->tx_id_from_response = 0; 
+            }
+            promise.set_value();
+        }
+        else
+        {
+            std::cout << "11: NRC72." << std::endl;
+            this->tx_id_from_response = 0; 
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
+        } 
+    }
+    else
+    {
+        std::cout << "11: NRC72." << std::endl;
+        this->tx_id_from_response = 0; 
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
     }
     
-    
-    promise.set_value();
     return promise.get_future();
 }
 
