@@ -1,0 +1,60 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "i2c-j6",
+    srcs = ["//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c", "//chipcode/j6b_sdk/hardware/osal:common/src/osal_common_fifo.c", "//chipcode/j6b_sdk/hardware/osal:linux_compat/clk.c", "//chipcode/j6b_sdk/hardware/osal:linux_compat/compat_string.c", "//chipcode/j6b_sdk/hardware/osal:linux_compat/rbtree.c", "//chipcode/j6b_sdk/hardware/osal:linux_compat/reset.c", "//chipcode/j6b_sdk/hardware/osal:linux_compat/runtime.c"] + glob(["*.c", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "aarch64/le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "CONFIG_I2C_BUSLOCK",
+        "CONFIG_I2C_DEBUG",
+        "CONFIG_I2C_STL",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/i2c/j6/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/i2c/j6",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/i2c/j6/aarch64",
+        "-idirafter",
+        "chipcode/j6b_sdk/hardware/osal/linux_compat",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/gpio/gpio_client:gpio_client_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+        "//chipcode/j6b_sdk/install:fusa-driver",
+        "//chipcode/j6b_sdk/install:pinctrl_client",
+        "//chipcode/j6b_sdk/install:gpio_client",
+        "//chipcode/j6b_sdk/hbre/power-ctl:hb_powman",
+    ],
+    linkopts = [
+        "-li2c-master",
+        "-ldrvr",
+        "-lsecpol",
+        "-lsocket",
+        "-lepoll",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "i2c-j6_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)

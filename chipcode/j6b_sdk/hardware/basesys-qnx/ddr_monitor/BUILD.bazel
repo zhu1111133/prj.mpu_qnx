@@ -1,0 +1,56 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "ddr_monitor",
+    srcs = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c",
+        "ddr_perf_monitor.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "aarch64/le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "ENABLE_OSAL_PR_SLOG2",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/ddr_monitor/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/ddr_monitor",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/ddr_monitor/aarch64",
+        "-idirafter",
+        "chipcode/j6b_sdk/hardware/osal/linux_compat",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"ddr_monitor\\"',
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:libof_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libinterrupt:interrupt",
+    ],
+    linkopts = [
+        "-ldrvr",
+        "-lqh",
+        "-lslog2",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "ddr_monitor_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)

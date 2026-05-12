@@ -1,0 +1,77 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "optee",
+    srcs = ["//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c"] + glob(["*.S", "*.c", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "aarch64/le",
+        ".",
+        "aarch64",
+        "include",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/tee/optee_service/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/tee/optee_service",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/tee/optee_service/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/tee/optee_service/include",
+        "-Wa,--defsym,BUILDENV_qss=1",
+        "-Wa,--defsym,VARIANT_le=1",
+        "-Wa,-I.",
+        "-Wa,-Ichipcode/j6b_sdk/external/optee_client/tee-supplicant/src",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/libof/include",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/tee/optee_service",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/tee/optee_service/aarch64",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/tee/optee_service/aarch64/le",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/tee/optee_service/include",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/osal/qnx",
+        "-Wa,-Ichipcode/j6b_sdk/install/usr/include",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"optee_service\\"',
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:tee-supplicant_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:libof_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+    ],
+    linkopts = [
+        "-lqh",
+        "-lslog2",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "optee_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+        "include",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "optee_service_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+        "include",
+    ],
+    visibility = ["//visibility:public"],
+)

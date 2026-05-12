@@ -6,6 +6,15 @@ cc_library(
     includes = [
         "include",
         ".",
+        "hwspinlock/os/qnx",
+        "hwspinlock/common",
+        "rpmsg",
     ],
     visibility = ["//visibility:public"],
 )
+
+exports_files(["hwspinlock/common/hb_hwspinlock.c"])
+
+exports_files(["rpmsg/hobot_rpmsg_char.c"])
+
+exports_files(["hwspinlock/common/hwspinlock_qnx.c"])

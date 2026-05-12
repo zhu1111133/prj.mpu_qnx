@@ -4,22 +4,22 @@ cc_library(
     name = "of",
     srcs = ["//chipcode/j6b_sdk/hardware/osal:qnx/osal_io.c"] + glob(["libfdt/*.c", "src/*.c", "libfdt/**/*.h", "src/**/*.h"], allow_empty = True),
     hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
-    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
     includes = [
+        "aarch64/so.le",
         ".",
         "aarch64",
-        "aarch64/so.le",
         "include",
         "libfdt",
         "src",
     ],
     copts = [
         "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libof/aarch64/so.le",
+        "-iquote",
         "chipcode/j6b_sdk/hardware/basesys-qnx/libof",
         "-iquote",
         "chipcode/j6b_sdk/hardware/basesys-qnx/libof/aarch64",
-        "-iquote",
-        "chipcode/j6b_sdk/hardware/basesys-qnx/libof/aarch64/so.le",
         "-iquote",
         "chipcode/j6b_sdk/hardware/basesys-qnx/libof/include",
         "-iquote",
@@ -37,15 +37,35 @@ cc_library(
 )
 
 cc_library(
-    name = "libof_headers",
+    name = "of_headers",
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/so.le",
+        "aarch64",
         "include",
         "libfdt",
         "src",
     ],
     visibility = ["//visibility:public"],
 )
+
+cc_library(
+    name = "libof_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+        "libfdt",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["src/of_fdt.c"])
+
+exports_files(["src/platform.c"])
+
+exports_files(["src/unflatten_fdt.c"])

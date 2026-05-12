@@ -1,0 +1,76 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+load("@qnx_sdp//:defs.bzl", "QNX_SDP")
+cc_binary(
+    name = "reset",
+    srcs = glob(["*.c", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+        "include",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/reset",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/reset/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/reset/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/reset/include",
+        "-Ichipcode/j6b_sdk/hardware/osal/linux_compat",
+        "-Wa,--defsym,BUILDENV_qss=1",
+        "-Wa,--defsym,VARIANT_le=1",
+        "-Wa,-I.",
+        "-Wa,-I" + QNX_SDP + "/target/qnx/usr/include",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/../../../hbbin/qnxdts/include/",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/../../../install/usr/include",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/../../osal/linux_compat/",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/../../osal/qnx",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/../helper",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/../libfdt/include",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/../libhwctrl/include",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/../libregmap/include",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/../pwr_mgmt/",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/aarch64",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/aarch64/le",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/reset/include",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"reset\\"',
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/install:miscfs",
+        "//chipcode/j6b_sdk/install:of",
+        "//chipcode/j6b_sdk/install:pwr_mgmt",
+        "//chipcode/j6b_sdk/install:regmap",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libregmap:libregmap_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/pwr_mgmt:pwr_mgmt_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/hbbin/qnxdts:qnxdts_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lslog2",
+        "-lqh",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "reset_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+        "include",
+    ],
+    visibility = ["//visibility:public"],
+)

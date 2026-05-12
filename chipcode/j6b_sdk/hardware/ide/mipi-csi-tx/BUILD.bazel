@@ -1,0 +1,12 @@
+exports_files(["hb_mipi_csi_device_debug.c"])
+
+exports_files(["hb_mipi_csi_device_ops.c"])
+
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "mipi-csi-tx_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)

@@ -6,11 +6,11 @@ cc_library(
         "src/fusa_lib_driver.c",
     ],
     hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
-    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
     includes = [
+        "aarch64/so.le",
         ".",
         "aarch64",
-        "aarch64/so.le",
         "include",
         "src",
     ],
@@ -20,11 +20,11 @@ cc_library(
     ],
     copts = [
         "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver/aarch64/so.le",
+        "-iquote",
         "chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver",
         "-iquote",
         "chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver/aarch64",
-        "-iquote",
-        "chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver/aarch64/so.le",
         "-iquote",
         "chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver/include",
         "-iquote",
@@ -46,12 +46,25 @@ cc_library(
 )
 
 cc_library(
+    name = "fusa-driver_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
     name = "libfusa-driver_headers",
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/so.le",
+        "aarch64",
         "include",
         "src",
     ],

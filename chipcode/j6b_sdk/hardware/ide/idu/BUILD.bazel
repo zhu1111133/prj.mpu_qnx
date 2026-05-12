@@ -1,0 +1,17 @@
+exports_files(["hb_idu_debug.c"])
+
+exports_files(["hardware/hb_idu_hardware.c"])
+
+exports_files(["hb_idu_hw.c"])
+
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "idu_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+        "hardware",
+    ],
+    visibility = ["//visibility:public"],
+)

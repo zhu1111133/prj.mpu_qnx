@@ -61,6 +61,7 @@ def _impl(ctx):
                 flag_groups = [
                     flag_group(flags = [
                         "-L" + QNX_SDP + "/target/qnx/aarch64le/lib",
+                        "-L" + QNX_SDP + "/target/qnx/aarch64le/usr/lib",
                         "-L" + QNX_SDP + "/target/qnx/usr/lib",
                     ]),
                 ],
@@ -68,11 +69,16 @@ def _impl(ctx):
         ],
     )
 
+    _DYNAMIC_LINK_ACTIONS = [
+        ACTION_NAMES.cpp_link_dynamic_library,
+        ACTION_NAMES.cpp_link_nodeps_dynamic_library,
+    ]
+
     shared_flag = feature(
         name = "shared_flag",
         flag_sets = [
             flag_set(
-                actions = _ALL_LINK_ACTIONS,
+                actions = _DYNAMIC_LINK_ACTIONS,
                 flag_groups = [flag_group(flags = ["-shared"])],
             ),
         ],
@@ -104,6 +110,12 @@ def _impl(ctx):
         tool_paths = tool_paths,
         cxx_builtin_include_directories = [
             QNX_SDP + "/target/qnx/usr/include",
+            QNX_SDP + "/target/qnx/usr/include/devs",
+            QNX_SDP + "/target/qnx/usr/include/devs/include_aarch64",
+            QNX_SDP + "/target/qnx/usr/include/devs/qnx",
+            QNX_SDP + "/target/qnx/usr/include/devs/sys-nto",
+            QNX_SDP + "/target/qnx/usr/include/devs/qnx-gen",
+            QNX_SDP + "/target/qnx/usr/include/devs/contrib/ck/include",
             QNX_SDP + "/host/linux/x86_64/usr/lib/gcc/aarch64-unknown-nto-qnx8.0.0/12.2.0/include",
             WORKSPACE_ROOT,
         ],

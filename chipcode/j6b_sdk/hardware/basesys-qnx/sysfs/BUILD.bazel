@@ -1,10 +1,66 @@
 load("@rules_cc//cc:defs.bzl", "cc_library")
 
 cc_library(
+    name = "miscfs",
+    srcs = glob(["*.c"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/so.le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/sysfs/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/sysfs",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/sysfs/aarch64",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "miscfs_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
     name = "sysfs_headers",
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
+        "aarch64/so.le",
+        "aarch64",
     ],
     visibility = ["//visibility:public"],
 )
+
+exports_files(["debugfs.c"], visibility = ["//visibility:public"])
+
+exports_files(["moduleparam.c"], visibility = ["//visibility:public"])
+
+exports_files(["procfs.c"], visibility = ["//visibility:public"])
+
+exports_files(["seq_file.c"], visibility = ["//visibility:public"])
+
+exports_files(["sysfs.c"], visibility = ["//visibility:public"])
+
+exports_files(["sysfs_api.c"], visibility = ["//visibility:public"])
+
+exports_files(["compat_string.c"], visibility = ["//visibility:public"])

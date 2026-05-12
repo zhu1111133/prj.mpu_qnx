@@ -6,6 +6,7 @@ cc_library(
     includes = [
         "qnx",
         ".",
+        "common/inc",
     ],
     deps = [
         "//chipcode/j6b_sdk/hardware/basesys-qnx/dynamic_debug:dynamic_debug_headers",
@@ -17,3 +18,15 @@ cc_library(
 )
 
 exports_files(["qnx/osal_io.c"])
+
+exports_files(["linux_compat/clk.c"])
+
+exports_files(["linux_compat/compat_string.c"])
+
+exports_files(["common/src/osal_common_fifo.c"])
+
+exports_files(["linux_compat/rbtree.c"])
+
+exports_files(["linux_compat/reset.c"])
+
+exports_files(["linux_compat/runtime.c"])
