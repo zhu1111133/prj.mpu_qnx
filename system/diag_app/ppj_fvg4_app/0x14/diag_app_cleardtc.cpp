@@ -48,21 +48,21 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
    std::ignore = meta_info;
    std::ignore = cancellation_handler;
 
-    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
-    if (request_data.size() != kClearDtcRequestLength)
-    {
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat));
-        return promise.get_future();
-    }
+   ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
+   if (request_data.size() != kClearDtcRequestLength)
+   {
+       promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat));
+       return promise.get_future();
+   }
 
-    std::vector<std::uint8_t> request_msg;
-    uint8_t txid = 0;
+   std::vector<std::uint8_t> request_msg;
+   uint8_t txid = 0;
 
-    request_msg.push_back(SID_CLEAR_DTC); // SID for ClearDTC
-    for (const auto& byte : request_data)
-    {
-        request_msg.push_back(byte);
-    }
+   request_msg.push_back(SID_CLEAR_DTC); // SID for ClearDTC
+   for (const auto& byte : request_data)
+   {
+       request_msg.push_back(byte);
+   }
 
     std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
     const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);

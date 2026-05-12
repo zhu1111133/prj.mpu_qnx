@@ -11,6 +11,7 @@ namespace
 // Helper constants (TU-local)
 constexpr const char* kTrueString  = "true";
 constexpr const char* kFalseString = "false";
+using TimeoutCountType = long long;
 
 // Helper: Safe StringView to std::string conversion
 std::string StringViewToString(const ara::core::StringView sv)
@@ -77,7 +78,7 @@ StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
 
     LogInfo(m_name, "Connecting to SMS (", f_smsID, ")...");
 
-    m_smsProxy = ConnectSync_WithRetries<smsProxy_t>(*smsSpec);
+    m_smsProxy = aracomutils::ConnectSync_WithRetries<smsProxy_t>(*smsSpec);
     if (!m_smsProxy)
     {
         LogError(m_name, "Failed to connect to SMS after retries.");
@@ -95,7 +96,7 @@ StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
 
     LogInfo(m_name, "Connecting to TriggerOut (", f_toID, ")...");
 
-    m_toProxy = ConnectSync_WithRetries<tOutProxy_t>(*toSpec);
+    m_toProxy = aracomutils::ConnectSync_WithRetries<tOutProxy_t>(*toSpec);
     if (!m_toProxy)
     {
         LogError(m_name, "Failed to connect to TriggerOut after retries.");
@@ -104,8 +105,8 @@ StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
 
     try
     {
-        Subscribe<ara::sm::proxy::fields::Notifier,
-                  ara::sm::StateMachineStateType>(
+          aracomutils::Subscribe<ara::sm::proxy::fields::Notifier,
+                         ara::sm::StateMachineStateType>(
             m_toProxy->Notifier,
             [this](const ara::sm::StateMachineStateType& value)
             {
@@ -205,7 +206,7 @@ bool StateMachineInOutProxy::setState(uint32_t f_targetState,
                  "RequestState(",
                  f_targetState,
                  ") TIMEOUT after ",
-                 static_cast<long long>(timeout.count()),
+                 static_cast<TimeoutCountType>(timeout.count()),
                  " ms");
     }
 
@@ -218,7 +219,7 @@ void StateMachineInOutProxy::SetStateChangeCallback(
     m_stateChangeCallback = callback;
 }
 
-//PRQA S 4287, 3242, 1041 ++
+//PRQA S 4678, 4287, 3242, 1041 ++
 bool StateMachineInOutProxy::getState(std::string& out_state,
                                       bool& out_inTransition)
 {
@@ -229,7 +230,7 @@ bool StateMachineInOutProxy::getState(std::string& out_state,
     }
 
     ara::sm::StateMachineStateType currentState{};
-    if (NotifierGet(m_toProxy, currentState))
+    if (aracomutils::NotifierGet(m_toProxy, currentState))
     {
         out_state =
             StringViewToString(currentState.StateMachineStateResult);

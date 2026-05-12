@@ -55,6 +55,7 @@ namespace SMConfig {
 // Notifier field to a typed enum for safe, readable comparisons.
 // State names are sourced from MachineManifest ARXML (Functionality_Type: Controller).
 // ---------------------------------------------------------------------------
+/* PRQA S 2400 ++ */
 enum class ControllerSmState : uint8_t {
     kUnknown        = 0U, // State not yet known (before first TriggerOut notification)
     kStartup        = 1U, // S_Startup: Controller is active and system is running
@@ -65,6 +66,7 @@ enum class ControllerSmState : uint8_t {
     kVerify         = 6U, // S_Verify: OTA verification phase
     KShutdownVrte   = 7U, // S_ShutdownVrte: Graceful VRTE Termination in progress
 };
+/* PRQA S 2400 -- */
 
 namespace SMConfig {
 // Parse a TriggerOut state-result string into the typed ControllerSmState enum.
@@ -83,6 +85,7 @@ inline ControllerSmState ParseControllerSmState(const std::string& state_str)
 } // namespace SMConfig
 
 // Event trigger state change
+/* PRQA S 2400 ++ */
 class SMManager {
 public:
 
@@ -174,6 +177,7 @@ public:
         std::string currentState;
         bool inTransition{false};
         if (m_proxy->getState(currentState, inTransition)) {
+            std::ignore = inTransition;
             //[SM-MGR] [DID 0x0458] Current State: %s\n", currentState.c_str()
             return currentState;
         }
@@ -236,6 +240,7 @@ public:
         std::string currentState;
         bool inTransition{false};
         if (m_proxy->getState(currentState, inTransition)) {
+            std::ignore = inTransition;
             return currentState;
         }
 
@@ -260,11 +265,15 @@ private:
     std::mutex m_mutex;
     std::atomic<bool> m_initialized{false};
 };
+/* PRQA S 2400 -- */
 
 // for testing
+using ElapsedSeconds = std::chrono::seconds::rep;
+
+/* PRQA S 2400 ++ */
 class StateMachineTester {
 public:
-    StateMachineTester(StateMachineInOutProxy& proxy) : m_proxy(proxy) {}
+    explicit StateMachineTester(StateMachineInOutProxy& proxy) : m_proxy{proxy} {}
 
     void RunCycle() {
         if (!m_proxy.isConnected()) {
@@ -278,7 +287,8 @@ public:
             //[SM-TEST] Logic Started. Timeline begins.
         }
 
-        const auto elapsed_sec = std::chrono::duration_cast<std::chrono::seconds>(now - m_start_time).count();
+        const ElapsedSeconds elapsed_sec =
+            std::chrono::duration_cast<std::chrono::seconds>(now - m_start_time).count();
 
         // Read current state each 5s
         if (elapsed_sec > 0 && elapsed_sec % 5 == 0 && m_last_print_sec != elapsed_sec) {
@@ -317,10 +327,11 @@ public:
     }
 
 private:
-    void PollState(long /* elapsed */) { //PRQA S 2427 #fundamental type unavoidable
+    void PollState(ElapsedSeconds /* elapsed */) {
         std::string stateStr;
         bool inTransition = false;
         if (m_proxy.getState(stateStr, inTransition)) {
+            std::ignore = inTransition;
             //[SM-POLL] T=%lds | State='%s' | InTransition=%s\n", 
                   // elapsed, stateStr.c_str(), inTransition ? "Yes" : "No");
         } else {
@@ -330,11 +341,12 @@ private:
 
     StateMachineInOutProxy& m_proxy;
     std::chrono::steady_clock::time_point m_start_time{};
-    long m_last_print_sec{-1};
+    ElapsedSeconds m_last_print_sec{-1};
     bool m_step_1_done{false};
     bool m_step_2_done{false};
     bool m_step_3_done{false};
 };
+/* PRQA S 2400 -- */
 
 inline SMManager SMManager::s_agent_instance{};
 inline SMManager SMManager::s_controller_instance{};

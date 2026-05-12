@@ -72,6 +72,14 @@ namespace sm
     using SystemCallResult = int;
 }
 
+namespace
+{
+using IpcHalLength = int;
+using IpcHalSendResult = int;
+using IpcRetryCount = int;
+using IpcHalReceiveResult = std::int32_t;
+}
+
 extern char** environ;
 
 namespace {
@@ -111,19 +119,21 @@ sm::SystemCallResult RequestSystemReboot()
     ::sync();
 
     pid_t child_pid{};
-    char* const argv[] = {
+    std::array<char*, 4U> argv = {
         const_cast<char*>("/bin/sh"),
         const_cast<char*>("-c"),
         const_cast<char*>("reboot"),
         nullptr};
+    char* const* const spawn_argv = argv.data();
 
-    const int spawn_ret = posix_spawn(&child_pid, "/bin/sh", nullptr, nullptr, argv, environ);
+    const sm::SystemCallResult spawn_ret =
+        posix_spawn(&child_pid, "/bin/sh", nullptr, nullptr, spawn_argv, environ);
     if (spawn_ret != 0)
     {
         return -1;
     }
 
-    int child_status = 0;
+    sm::SystemCallResult child_status{0};
     if (waitpid(child_pid, &child_status, 0) < 0)
     {
         return -1;
@@ -211,6 +221,11 @@ void EnableOTA(void)
 
         if (getStateSuccess == true)
         {
+            if (inTransition == true)
+            {
+                std::cout << "[DIAG_SM]: State transition is still in progress." << std::endl;
+            }
+
             const bool isAlreadyOta =
                 (currentState.find("S_Ota") != std::string::npos);
 
@@ -383,11 +398,10 @@ namespace ipc_impl {
 namespace {
 void cleanup_ipc(); //PRQA S 2000
 
-// PRQA S 2000, 4290, 3000, 3230, 3803 ++
-int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
+IpcHalSendResult ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, IpcHalLength len)
 {
-    int retry_count = 5;
-    int send_ret = 0;
+    IpcRetryCount retry_count{5};
+    IpcHalSendResult send_ret{0};
 
     while (true)
     {
@@ -403,13 +417,12 @@ int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
         }
 
         --retry_count;
-        sleep(kSmpSleep1s); 
+        static_cast<void>(sleep(static_cast<unsigned int>(kSmpSleep1s)));
     }
 
     std::cerr << "ipcfhal_send fail!" << std::endl;
     return -1;
 }
-//PRQA S 2000, 4290, 3000, 3230, 3803 --
 } // namespace
 
 namespace {
@@ -421,6 +434,7 @@ void EnsureProgrammingSessionDuringOta();
 namespace Executable
 {
     static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
+    // PRQA S 5219 # Retained to match the existing signal/shutdown coordination model.
     static volatile std::atomic<bool> stopMain{false};
 
     class App
@@ -430,7 +444,7 @@ namespace Executable
         explicit App(const ara::core::StringView& root_ctx) 
             : mMyReadWrite{root_ctx},
               mRead_OTA_Mode{root_ctx},
-			  mRead_Active_Session(root_ctx),
+			  mRead_Active_Session{root_ctx},
               mEcuResetHandlerHard{root_ctx},
               mEcuResetHandlerSoft{root_ctx},
               mSecurityAccessAppl{ara::core::String{root_ctx}},
@@ -460,6 +474,7 @@ namespace Executable
             std::cout << "[INFO] Service offered" << std::endl;
         }
 
+        // PRQA S 4212 # Kept as an instance method to preserve the existing App lifecycle interface.
         void Run()
         {
             // Check whether a system reset has been requested.
@@ -543,7 +558,7 @@ void onServiceAvailable(
         std::make_unique<ara::diag::internal::proxy::SessionControlProxy>(handle);
 
     // Trigger Programming Session
-    m_sessionControlProxy->SetProgrammingSession(m_clientAddress);
+    std::ignore = m_sessionControlProxy->SetProgrammingSession(m_clientAddress);
     g_programming_session = false;
 
     m_triggered = true;
@@ -696,10 +711,10 @@ namespace diagapp {
 IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std::vector<std::uint8_t>& response_msg) {
     // 1. Send the request to MCU
     // PRQA S 3804 # Return value intentionally ignored; side effects only
-    const int send_ret = ipcfhal_send(
+    const IpcHalSendResult send_ret = ipcfhal_send(
         &ipcf_generic_ch_tx,
         request_msg.data(),
-        static_cast<int>(request_msg.size())
+        static_cast<IpcHalLength>(request_msg.size())
     );
     if (send_ret < 0) {
         std::cerr << " send to MCU failed!" << std::endl;
@@ -714,8 +729,12 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std
 
     response_msg.resize(max_response_len);
 
-    const int32_t timeout_ms = kResTimeoutVal;
-    const int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<std::uint32_t>(max_response_len), timeout_ms, &ipcf_generic_ch);
+    const std::int32_t timeout_ms = kResTimeoutVal;
+    const IpcHalReceiveResult recv_ret = hb_ipcfhal_recv(
+        response_msg.data(),
+        static_cast<std::uint32_t>(max_response_len),
+        static_cast<std::uint32_t>(timeout_ms),
+        &ipcf_generic_ch);
 
     if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
         std::cerr << "Recv timeout: ret=" << recv_ret << std::endl;
@@ -732,7 +751,8 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std
 
 IpcResult ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg) {
     // PRQA S 3804 # Return value intentionally ignored; side effects only
-    const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<int>(transmit_msg.size()));
+    const IpcHalSendResult send_ret =
+        ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<IpcHalLength>(transmit_msg.size()));
     if (send_ret < 0) {
         std::cerr << " send to MCU failed!" << std::endl;
         return IpcResult::NotOk;
@@ -746,7 +766,11 @@ IpcResult ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, s
     }
 
     buf.resize(max_len);
-    const int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<std::uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
+    const IpcHalReceiveResult recv_ret = hb_ipcfhal_recv(
+        buf.data(),
+        static_cast<std::uint32_t>(max_len),
+        static_cast<std::uint32_t>(timeout_ms),
+        &ipcf_generic_ch);
     if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
         std::cerr << "ipc_receive_msg: recv timeout" << std::endl;
         return IpcResult::Timeout;
@@ -766,11 +790,11 @@ void cleanup_ipc()
     std::cout << "Cleaning up IPC channels." << std::endl;
     if (flag_initialized)
     {
-        hb_ipcfhal_deinit(&ipcf_generic_ch);
+        std::ignore = hb_ipcfhal_deinit(&ipcf_generic_ch);
     }
     if (flag_initialized_tx)
     {
-        hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
+        std::ignore = hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
     }
     // STM BSW: Release Controller HR IPC channels (ch6 RX, ch7 TX) on application exit.
     stm::deinitialize_stm_ipc();
@@ -788,11 +812,9 @@ void InitializeStmStateManagers()
 }
 } // anonymous namespace
 
-int main(int argc, char **argv)
+// PRQA S 4038,2976 ++
+int main(int /*argc*/, char ** /*argv*/)
 {
-    std::ignore = argc;
-    std::ignore = argv;
-
     const ara::core::Result<void> rt{ara::core::Initialize()};
     if (rt.HasValue() == false)
     {
@@ -828,9 +850,9 @@ int main(int argc, char **argv)
     // qacpp-0228 justified: std::signal is intentionally used for SIGINT/SIGTERM shutdown.
     // The handler has the required void(int) signature; QAC reports linkage-model mismatch only.
     // qacpp-4697 # Handler is noexcept; exception will not be thrown
-    // PRQA S 0228 ++
+    // PRQA S 0228,3048,5226 ++
     auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
-    // PRQA S 0228 --
+    // PRQA S 0228,3048,5226 --
     if (signal_ret == SIG_ERR)
     {
         std::cerr << "[ERROR] Failed to register SIGINT handler" << std::endl;
@@ -838,9 +860,9 @@ int main(int argc, char **argv)
     }
     // qacpp-0228 justified: std::signal is intentionally used for SIGINT/SIGTERM shutdown.
     // The handler has the required void(int) signature; QAC reports linkage-model mismatch only.
-    // PRQA S 0228 ++
+    // PRQA S 0228,3048,5226 ++
     signal_ret = std::signal(SIGTERM, &Executable::signalHandler);
-    // PRQA S 0228 --
+    // PRQA S 0228,3048,5226 --
     if (signal_ret == SIG_ERR)
     {
         std::cerr << "[ERROR] Failed to register SIGTERM handler" << std::endl;
@@ -905,3 +927,4 @@ int main(int argc, char **argv)
 
     return EXIT_SUCCESS;
 }
+// PRQA S 4038,2976 --

@@ -62,10 +62,11 @@ std::int32_t ipcfhal_send(ipcfhal_chan_t* channel, const std::uint8_t* data, std
 {
     std::int32_t retry_count = 5;
     std::int32_t send_ret = 0;
+    const auto send_len = static_cast<std::uint32_t>(len);
 
     do
     {
-        send_ret = hb_ipcfhal_send(data, len, channel);
+        send_ret = hb_ipcfhal_send(data, send_len, channel);
         if (send_ret == len)
         {
             return 0;
@@ -315,12 +316,12 @@ void deinitialize_stm_ipc()
 {
     if (flag_stm_initialized)
     {
-        hb_ipcfhal_deinit(&ipcf_stm_ch);
+        std::ignore = hb_ipcfhal_deinit(&ipcf_stm_ch);
         flag_stm_initialized = false;
     }
     if (flag_stm_initialized_tx)
     {
-        hb_ipcfhal_deinit(&ipcf_stm_ch_tx);
+        std::ignore = hb_ipcfhal_deinit(&ipcf_stm_ch_tx);
         flag_stm_initialized_tx = false;
     }
 }
@@ -466,7 +467,7 @@ void ProcessControllerSleepRequest()
     std::this_thread::sleep_for(std::chrono::milliseconds(50));
 
     std::cout << "[STM-IPC] Requesting SM_CORE -> S_ShutdownVrte." << std::endl;
-    SMManager::ControllerInstance().TriggerToOff();
+    std::ignore = SMManager::ControllerInstance().TriggerToOff();
 
     std::cout << "[STM-IPC] Shutdown triggered. Waiting for STM/EM managed shutdown sequence."
               << std::endl;
