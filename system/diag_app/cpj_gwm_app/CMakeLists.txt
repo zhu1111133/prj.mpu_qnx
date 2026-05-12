@@ -48,47 +48,105 @@ include(vrteb_fs_cli)
 set(ARXML_FILES
     # Component Specific
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp.arxml
-    # ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces-deployment.arxml
-    # ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb-dm_dcm.arxml
+    ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces-deployment.arxml
+    ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb-dm_dcm.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/DEXT/dia-diagnostic-manager-rb_diag-interfaces.arxml
 	#${RB_CFG_PATH}/j6e_single_machine/executable/DiagApp/Components/DEXT_DiagnosticDescription.arxml
     # someip interfaces
     #${ROOT_PROJECT_PATH}/com/vrte/interfaces/DiagApp_interface.arxml
 )
 
-file(COPY ${ARXML_FILES} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
+file(COPY ${ARXML_FILES} DESTINATION ${CMAKE_BINARY_DIR}/arxml)
 
-### generate C++ src files from ARXML files
-message("${Green}-- pMyPort ReadDataByIdentifier  Generation -- ")
-message("Command: ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen  -o ${CMAKE_BINARY_DIR}/gen ${ColourReset}")
-
-execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen)
+execute_process(COMMAND 
+    ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_BINARY_DIR}/arxml -fp "**.arxml" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    RESULT_VARIABLE _diag_gen_result
+)
+if(NOT _diag_gen_result EQUAL 0)
+    message(WARNING "Diagnostic code generation failed during configure time!")
+endif()
 
 add_custom_target(generate_sources ALL
-	COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
+    COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_BINARY_DIR}/arxml -fp "**.arxml" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Generating source files from ARXML"
+    COMMENT "Generating source files from ARXML (Diagnostic)"
+    VERBATIM
 )
+
+### generate C++ src files from ARXML files
+# message("${Green}-- pMyPort ReadDataByIdentifier  Generation -- ")
+# message("Command: ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen  -o ${CMAKE_BINARY_DIR}/gen ${ColourReset}")
+
+# execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen)
+
+# add_custom_target(generate_sources ALL
+# 	COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
+#     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+#     COMMENT "Generating source files from ARXML"
+# )
 
 # --- DIAG Proxy Generation ---
 message("${Green}-- DIAG IPC Proxy Generation -- ")
+# file(GLOB_RECURSE DIAG_ARXML_FILES
+#     # TCP Disconnect Specific
+#     ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces-deployment.arxml
+#     ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb-dm_dcm.arxml
+#     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/DEXT/dia-diagnostic-manager-rb_diag-interfaces.arxml
+#     # "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/*.arxml"
+# )
+
 set(DIAG_ARXML_FILES
     # TCP Disconnect Specific
     ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces-deployment.arxml
     ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb-dm_dcm.arxml
+    ${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag.arxml
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/DEXT/dia-diagnostic-manager-rb_diag-interfaces.arxml
+    # "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/*.arxml"
 )
 
-file(COPY ${DIAG_ARXML_FILES} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
- 
-file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/gen_diag_ipc)
-execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" comapi -ftl ${VRTE_SDK_ROOT}/templates/com-aap-generator-templates -o ${CMAKE_BINARY_DIR}/gen_diag_ipc)
+message("The total arxml:::: ${DIAG_ARXML_FILES}")
 
-add_custom_target(generate_sources ALL
-	COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" comapi -ftl ${VRTE_SDK_ROOT}/templates/com-aap-generator-templates -o ${CMAKE_BINARY_DIR}/gen_diag_ipc
+file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/gen_diag)
+set(DIAG_COMMON_CMD 
+    ${VRTE_FS_PROCESSOR_CLI_EXE} 
+    -b ${VRTE_SDK_ROOT} 
+    -v
+)
+
+foreach(f ${DIAG_ARXML_FILES})
+    list(APPEND DIAG_COMMON_CMD "-i${f}")
+endforeach()
+
+list(APPEND DIAG_COMMON_CMD 
+    comapi 
+    -ftl ${VRTE_SDK_ROOT}/templates/com-aap-generator-templates 
+    -o ${CMAKE_BINARY_DIR}/gen_diag
+)
+
+execute_process(
+    COMMAND ${DIAG_COMMON_CMD}
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Generating diag source files from ARXML"
+    RESULT_VARIABLE _diag_exec_result
+    OUTPUT_VARIABLE _diag_exec_output
+    ERROR_VARIABLE _diag_exec_error
+)
+
+if(NOT _diag_exec_result EQUAL 0)
+    message(WARNING 
+        "DIAG code generation failed during configure time!\n"
+        "Error: ${_diag_exec_error}"
+    )
+endif()
+
+add_custom_target(generate_diag_sources ALL
+    COMMAND ${DIAG_COMMON_CMD}
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Generating SOME/IP STM Proxy/Stub files"
     VERBATIM
 )
+
+
 # Main application
 add_executable(${PROJECT_NAME}
     ${EXE_APP_NAME}.cpp
@@ -132,6 +190,7 @@ target_include_directories(${PROJECT_NAME}
 	${CMAKE_CURRENT_SOURCE_DIR}/0x28
 	${CMAKE_CURRENT_SOURCE_DIR}/0x85
         ${CMAKE_BINARY_DIR}/gen
+        ${CMAKE_BINARY_DIR}/gen_diag
         ${dia_diagnostic_manager_INCLUDE_DIRS}
 )
 
