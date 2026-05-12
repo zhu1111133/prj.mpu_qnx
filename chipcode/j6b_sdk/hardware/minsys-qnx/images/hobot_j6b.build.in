@@ -60,11 +60,8 @@
 
     secpolpush
 
-    #enable secpolgenerate
-    #etc/init.d/enable_secpolgen.sh
-
     #on -u 0 secpolgenerate -v -u -t 50
-    on -u 0 secpolgenerate -l -v     #monitoring,restricted,verbose,slog2 mode
+    @RELEASE_ONLY@ on -u 0 secpolgenerate -l -v     #monitoring,restricted,verbose,slog2 mode
 
 	[pri=10r] on -T initrc_t hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
@@ -81,7 +78,7 @@
     reopen /dev/ser1
 
 	waitfor /dev/pf
-	#enable firewal
+	#enable firewall
 	etc/init.d/firewall.sh &
 
 	[+session] ksh &
@@ -316,7 +313,7 @@ fi
 [uid=0 gid=0 perms=644] /etc/pf.os=../../../install/etc/pf.os
 [uid=0 gid=0 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
 [uid=0 gid=0 perms=644] /etc/pf_bosch.conf=../../../install/etc/pf_bosch.conf
-[uid=0 gid=0 perms=644] /etc/pf_plant.conf=../../../install/etc/pf_plant.conf
+@RELEASE_ONLY@ [uid=0 gid=0 perms=644] /etc/pf_plant.conf=../../../install/etc/pf_plant.conf
 [uid=0 gid=0 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
 [uid=0 gid=0 perms=755] /usr/bin/safety_check.sh=../../../install/aarch64le/bin/safety_check.sh
 ################################################################################################
@@ -370,9 +367,9 @@ fi
 [type=link] /usr/lib/libqcrypto.so=libqcrypto.so.1.0
 [uid=0 gid=0 perms=644] /usr/lib/libssl.so.3=libssl.so.3
 [type=link] /usr/lib/libssl.so=libssl.so.3
-[uid=0 gid=0 perms=0555] /lib/dll/secpol-preload.so=secpol-preload.so  # only for debug (additional lib due to secpolgenerate)
-[type=link uid=0 gid=0] /lib/libsecpol-gen.so=/lib/libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
-[uid=0 gid=0 perms=0555] /lib/libsecpol-gen.so.1=libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
+@RELEASE_ONLY@ [uid=0 gid=0 perms=0555] /lib/dll/secpol-preload.so=secpol-preload.so  # only for debug (additional lib due to secpolgenerate)
+@RELEASE_ONLY@ [type=link uid=0 gid=0] /lib/libsecpol-gen.so=/lib/libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
+@RELEASE_ONLY@ [uid=0 gid=0 perms=0555] /lib/libsecpol-gen.so.1=libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
 [uid=0 gid=0 perms=644] /etc/slm/policies.te=../../../hbre/hbutils/security_policies/policy
 
 ################################################################################################
@@ -457,7 +454,7 @@ qnxdriver:x:1001
 [uid=0 gid=0 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall.sh
-[uid=0 gid=0 perms=0744] /etc/init.d/firewallplant.sh = ../../../install/etc/init.d/firewallplant.sh
+@RELEASE_ONLY@ [uid=0 gid=0 perms=0744] /etc/init.d/firewallplant.sh = ../../../install/etc/init.d/firewallplant.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/enable_secpolgen.sh = ../../../install/etc/init.d/enable_secpolgen.sh
 [uid=0 gid=0 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap
 
@@ -704,7 +701,7 @@ libbz2.so.1
 /bin/umount=umount
 /bin/waitfor=waitfor
 [uid=0 gid=0 perms=0555] /bin/secpol=secpol
-[uid=0 gid=0 perms=0555] /bin/secpolgenerate=secpolgenerate
+@RELEASE_ONLY@ [uid=0 gid=0 perms=0555] /bin/secpolgenerate=secpolgenerate
 [uid=0 gid=0 perms=0555] /bin/secpollaunch=secpollaunch
 [uid=0 gid=0 perms=0555] /bin/secpolmonitor=secpolmonitor
 [uid=0 gid=0 perms=0555] /bin/secpolpush=secpolpush
