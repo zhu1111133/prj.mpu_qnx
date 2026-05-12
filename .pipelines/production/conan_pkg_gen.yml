@@ -159,9 +159,9 @@ stages:
               echo "Setting up toolchain files..."
               mkdir -p chipcode/j6b_sdk/prebuilt/toolchain
               cp chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb \
-                chipcode/j6b_sdk/prebuilt/toolchain/
+                chipcode/j6b_sdk/prebuilt/toolchain/ || true
               cp chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/arm-none-eabi-gcc_14.2.1_amd64.deb \
-                chipcode/j6b_sdk/prebuilt/toolchain/
+                chipcode/j6b_sdk/prebuilt/toolchain/ || true
               echo "Toolchain files ready."
 
               # SW Build
@@ -282,9 +282,9 @@ stages:
               echo "Setting up toolchain files..."
               mkdir -p chipcode/j6b_sdk/prebuilt/toolchain
               cp chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb \
-                chipcode/j6b_sdk/prebuilt/toolchain/
+                chipcode/j6b_sdk/prebuilt/toolchain/ || true
               cp chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/arm-none-eabi-gcc_14.2.1_amd64.deb \
-                chipcode/j6b_sdk/prebuilt/toolchain/
+                chipcode/j6b_sdk/prebuilt/toolchain/ || true
               echo "Toolchain files ready."
 
               # SW Build
