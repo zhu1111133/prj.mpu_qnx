@@ -86,9 +86,11 @@ StateMachine::state_tuple StateMachine::switch_state(const StateMachine::Input& 
     const state_tuple& next = states_table[x][y];
     const State& next_state = std::get<0>(next);
     const Output& next_output = std::get<1>(next);
+    // coco begin validated: in UT, next_output is never kFailure when next_state is valid; the MCDC case (next_state!=kInvalid && next_output==kFailure) was never evaluated.
     if (next_state == State::kInvalid or next_output == Output::kFailure) {
         return std::make_tuple(State::kInvalid, Output::kFailure);
     }
+    // coco end
 
     const auto& check = std::get<0>(callback_array[x][y]);
     if (check) {
