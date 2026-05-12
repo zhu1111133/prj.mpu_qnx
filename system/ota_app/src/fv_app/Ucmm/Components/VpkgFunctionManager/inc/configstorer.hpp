@@ -180,9 +180,8 @@ public:
     {
         /* RULECHECKER_comment(1,1, check_static_object_dynamic_initialization, "initialization time is well defined", true_no_defect); */
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-        /* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
         /* PRQA S 3516 EOF */
-        static std::shared_ptr<ConfigStorer> the_config_storer = std::make_shared<ConfigStorer>(); // PRQA S 2336 # Enum-to-string lookup table, static for performance.
+        static const std::shared_ptr<ConfigStorer> the_config_storer = std::make_shared<ConfigStorer>(); // PRQA S 2336 # Enum-to-string lookup table, static for performance.
         return the_config_storer;
     }
 

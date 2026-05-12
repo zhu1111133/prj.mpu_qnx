@@ -190,7 +190,6 @@ public:
     /// Parameterized constructor.
     explicit VdaGetCampaignHistoryRes(ARATypes::CampaignHistoryType&& history)
         : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetCampaignHistory)}
-        /* PRQA S 2966 EOF #RB_DEVIATION_PJ-W3_dataflow_2966 */
         , m_history{std::move(history)}
     {
     }
@@ -204,7 +203,7 @@ public:
     }
 
 private:
-    ARATypes::CampaignHistoryType m_history;  /// variable for history of all actions that have been performed by UCM Master
+    ARATypes::CampaignHistoryType m_history{};  /// variable for history of all actions that have been performed by UCM Master
 };
 
 ///  Vda VdaGetSwClusterDescriptionReq req MessageVda

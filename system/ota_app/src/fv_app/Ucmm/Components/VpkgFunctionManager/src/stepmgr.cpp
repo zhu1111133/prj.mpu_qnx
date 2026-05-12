@@ -71,7 +71,8 @@ Vector<SoftwarePackageName> StepMgr::getProcList()
     STUB;
     Vector<SoftwarePackageName> list{};
     if (m_vehicleRolloutSteps.size() > 0U) {
-        for (auto& sub : m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
+        auto& ucm_processing_proc = m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing();
+        for (auto& sub : ucm_processing_proc) {
             for (auto& step : sub.get_software_package_step()) {
                 list.push_back(step.get_process());
             }
@@ -87,7 +88,8 @@ Vector<SoftwarePackageName> StepMgr::getXferList()
     STUB;
     Vector<SoftwarePackageName> list{};
     if (m_vehicleRolloutSteps.size() > 0U) {
-        for (auto& sub : m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
+        auto& ucm_processing_xfer = m_vehicleRolloutSteps[static_cast<std::uint64_t>(m_rolloutStepCount)].get_ucm_processing();
+        for (auto& sub : ucm_processing_xfer) {
             for (auto& step : sub.get_software_package_step()) {
                 for (auto& transfer : step.get_transfer()) {
                     for (auto& i : transfer.get_software_package()) {

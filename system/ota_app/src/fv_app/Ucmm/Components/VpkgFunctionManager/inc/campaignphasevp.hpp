@@ -139,18 +139,18 @@ private:
     String m_vpkgFilePath;
 };
 
+static const Map<CampaignPhaseVp::StsId, String> vpStsMapStr =
+    {
+        {CampaignPhaseVp::StsId::kIdle, "kIdle"},
+        {CampaignPhaseVp::StsId::kChecking, "kChecking"},
+        {CampaignPhaseVp::StsId::kWorking, "kWorking"},
+        {CampaignPhaseVp::StsId::kActivating, "kActivating"},
+        {CampaignPhaseVp::StsId::kDone, "kDone"},
+    };
+
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseVp::StsId& stsId)
 {
-    /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseVp::StsId, String> stsMapStr = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
-        {
-            {CampaignPhaseVp::StsId::kIdle, "kIdle"},
-            {CampaignPhaseVp::StsId::kChecking, "kChecking"},
-            {CampaignPhaseVp::StsId::kWorking, "kWorking"},
-            {CampaignPhaseVp::StsId::kActivating, "kActivating"},
-            {CampaignPhaseVp::StsId::kDone, "kDone"},
-        };
-    out << "StsId::" << stsMapStr[stsId];
+    out << "StsId::" << vpStsMapStr.at(stsId);
     return out;
 }
 

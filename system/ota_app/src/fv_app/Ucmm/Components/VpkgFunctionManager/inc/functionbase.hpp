@@ -44,19 +44,19 @@ enum class FuncId : UInt16
     kError = 6U,     /// Error
 };
 
+static const Map<FuncId, String> funmap =
+    {
+        {FuncId::kinit, "kinit"},
+        {FuncId::kIdle, "kIdle"},
+        {FuncId::kSync, "kSync"},
+        {FuncId::kCampaign, "kCampaign"},
+        {FuncId::kDelPkg, "kDelPkg"},
+        {FuncId::kHistory, "kHistory"},
+        {FuncId::kError, "kError"}};
+
 inline std::ostringstream& operator<<(std::ostringstream& out, const FuncId& funcId)
 {
-    /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<FuncId, String> funmap = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
-        {
-            {FuncId::kinit, "kinit"},
-            {FuncId::kIdle, "kIdle"},
-            {FuncId::kSync, "kSync"},
-            {FuncId::kCampaign, "kCampaign"},
-            {FuncId::kDelPkg, "kDelPkg"},
-            {FuncId::kHistory, "kHistory"},
-            {FuncId::kError, "kError"}};
-    out << "FuncId::" << funmap[funcId];
+    out << "FuncId::" << funmap.at(funcId);
 
     return out;
 }

@@ -31,7 +31,14 @@
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
-using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
+using bosch::bsw::ucmm::ARATypes::CampaignStateType;
+using bosch::bsw::ucmm::ARATypes::PackageManagerStatusType;
+using bosch::bsw::ucmm::ARATypes::SafetyConditions;
+using bosch::bsw::ucmm::ARATypes::SafetyStatesType;
+using bosch::bsw::ucmm::ARATypes::SafetyStatesVectorType;
+using bosch::bsw::ucmm::ARATypes::SwNameVersionType;
+using bosch::bsw::ucmm::ARATypes::TransferIdType;
+using bosch::bsw::ucmm::ARATypes::TransferStateType;
 
 namespace
 {
@@ -313,7 +320,8 @@ void CampaignPhaseSwp::resumeStepProc()
     Log_Debug(m_paraRef.log) << oss.str();
 
     Int32 count = 1;
-    for (auto& tid : m_transferMgr->getRsvProcList()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
+    const auto rsvProcList = m_transferMgr->getRsvProcList();
+    for (auto& tid : rsvProcList) {
         Log_Debug(m_paraRef.log) << "Processing package {" << count << "/" << size << "}";
         count = count + 1;
         processSwPackageReq(tid);
@@ -695,7 +703,8 @@ PhaseId CampaignPhaseSwp::vdaGetSwProcessProgress(Message& msg)
     }
 
     const swupdate::com::SeqId seqid = rmsg->getSeqId();
-    for (auto& tid : m_transferMgr->getProcessingList()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
+    auto processingList = m_transferMgr->getProcessingList();
+    for (auto& tid : processingList) {
         const TransferIdType tid_temp = tid;
         UcmId ucmid = m_pkgMgr->getUcmId(tid);
 
@@ -789,7 +798,8 @@ PhaseId CampaignPhaseSwp::pmCurrentStatus(Message& msg)
     return changeSts(m_stsId);
 }
 
-static String ToString(SafetyStatesVectorType const& states) // PRQA S 2314 # Static function for internal use only.
+namespace {
+String ToString(SafetyStatesVectorType const& states)
 {
     Map<SafetyStatesType, String> SafetyStateStrMap = {
         {SafetyStatesType::Safe, "Safe"},
@@ -807,6 +817,7 @@ static String ToString(SafetyStatesVectorType const& states) // PRQA S 2314 # St
     }
     return ret + "}";
 }
+} // namespace
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vdaDriverApproval(Message& msg)

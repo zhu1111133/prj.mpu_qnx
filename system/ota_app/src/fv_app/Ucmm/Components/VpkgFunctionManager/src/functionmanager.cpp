@@ -41,7 +41,8 @@ namespace ucmm
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::kNewSeqId;
 using bosch::bsw::swupdate::com::SeqId;
-using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
+using ARATypes::CampaignStateType;
+using ARATypes::TransferStateType;
 
 CampaignStateType FunctionManager::m_curState{CampaignStateType::kIdle};
 TransferStateType FunctionManager::m_cur_transfer_state{TransferStateType::kIdle};

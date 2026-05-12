@@ -715,16 +715,16 @@ void VdaProvider::setSafetyStates(const SafetyStatesVectorType& state)
     std::ignore = SafetyState.Update(state);
 }
 
-void VdaProvider::setSafetyConditionsInner(const SafetyConditionsVectorType& safety_conditions) /*PRQA S 2017 EOF*/
+void VdaProvider::setSafetyConditionsInner(const SafetyConditionsVectorType& safetyConditions)
 {
-    m_currSftyConds = safety_conditions;
+    m_currSftyConds = safetyConditions;
 
     std::ostringstream oss;
     oss << "vdarequester <- vdaprovider: SafetyConditions = " << toString(m_currSftyConds);
     Log_Debug(m_paraRef.log) << oss.str();
 
     // SafetyConditions should not be persisted as it always comes from the vehicle package
-    std::ignore = SafetyConditions.Update(safety_conditions);
+    std::ignore = SafetyConditions.Update(safetyConditions);
 }
 
 void VdaProvider::safeMapEmplace(SeqId seqId, DoPromiseTypeVda&& pr)

@@ -165,7 +165,7 @@ Percent TransferMgr::getSwTransferProgress() const
 {
     /* RULECHECKER_comment(1,1, check_cvalue_float_int_cast, "there is no other way to get the proportion", true_no_defect); */
     /* PRQA S 3016 EOF #RB_DEVIATION_PJ-W3_qacpp_3016 */
-    return static_cast<Percent>((m_percent * (m_xferrdBytes / m_totalBytes))); /*PRQA S 3132 ++*/
+    return static_cast<Percent>((m_percent * (m_xferrdBytes / m_totalBytes)));
 }
 Percent TransferMgr::getSwProcessProgress()
 {

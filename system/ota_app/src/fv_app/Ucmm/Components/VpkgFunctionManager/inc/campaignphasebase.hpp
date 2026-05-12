@@ -50,19 +50,19 @@ enum class PhaseId : std::uint16_t
     kError = 6U
 };
 
+static const Map<PhaseId, String> phaseMapStr =
+    {
+        {PhaseId::kIdle, "kIdle"},
+        {PhaseId::kVp, "kVp"},
+        {PhaseId::kSwp, "kSwp"},
+        {PhaseId::kActivating, "kActivating"},
+        {PhaseId::kFinishing, "kFinishing"},
+        {PhaseId::kCancelling, "kCancelling"},
+        {PhaseId::kError, "kError"}};
+
 inline std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId)
 {
-    /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<PhaseId, String> phaseMapStr = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
-        {
-            {PhaseId::kIdle, "kIdle"},
-            {PhaseId::kVp, "kVp"},
-            {PhaseId::kSwp, "kSwp"},
-            {PhaseId::kActivating, "kActivating"},
-            {PhaseId::kFinishing, "kFinishing"},
-            {PhaseId::kCancelling, "kCancelling"},
-            {PhaseId::kError, "kError"}};
-    out << "PhaseId::" << phaseMapStr[phaseId];
+    out << "PhaseId::" << phaseMapStr.at(phaseId);
 
     return out;
 }

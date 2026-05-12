@@ -36,12 +36,12 @@ namespace bsw
 {
 namespace ucmm
 {
-using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
+using ARATypes::CampaignStateType;
+using ARATypes::PackageManagerStatusType;
 
-/*PRQA S 2017 EOF*/
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
-CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, StepMgr& stepMgr, SubMgr& subMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kCancelling, event, stepMgr, subMgr}
+CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, StepMgr& steMgr, SubMgr& subMgr)
+    : CampaignPhaseBase{paraRef, PhaseId::kCancelling, event, steMgr, subMgr}
     , m_stsId{StsId::kIdle}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCancel";
