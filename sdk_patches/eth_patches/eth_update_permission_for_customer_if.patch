@@ -1,0 +1,12 @@
+diff --git a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
+index a102e89d26..f1c1ebe48b 100755
+--- a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
++++ b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
+@@ -8,6 +8,7 @@ echo "Detected board_id = $board_id"
+ 
+ ## Add customer interface
+ if [ -f /opt/eth/defaultip.sh ]; then
++	chmod -R 550 /opt/eth
+ 	/opt/eth/defaultip.sh
+ else
+ 

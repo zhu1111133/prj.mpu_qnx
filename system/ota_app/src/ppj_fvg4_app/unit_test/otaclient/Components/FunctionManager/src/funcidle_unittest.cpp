@@ -160,6 +160,8 @@ TEST_F(FuncIdleTest, StmEnterUpdateMode_ActivatingNotCampaign_ReturnsIdle) {
     Message& msg = req;
     FuncId result = idle->stmEnterUpdateMode(msg);
     EXPECT_EQ(result, FuncId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kOtherFailures);
+    EXPECT_EQ(dataMgr->getUpgradeErrorCode(), ErrorCode::ActivationFailed);
 }
 
 TEST_F(FuncIdleTest, StmEnterUpdateMode_UpdateFlag_KUpdate_ReturnsCampaign) {
@@ -180,6 +182,51 @@ TEST_F(FuncIdleTest, StmEnterUpdateMode_ActivateFlag_KUpdate_ReturnsCampaign) {
     EXPECT_EQ(result, FuncId::kCampaign);
 }
 
+TEST_F(FuncIdleTest, StmEnterUpdateMode_StmLegalActivateContinuation_ReturnsCampaign) {
+    g_ota_bool_overrides()["startActivate"] = true;
+    StmEnterUpdateModeReq req(StmSystemMode::kUpdate);
+    Message& msg = req;
+    msg.setSrcId(EventId::EventStmRequester);
+    FuncId result = idle->stmEnterUpdateMode(msg);
+    EXPECT_EQ(result, FuncId::kCampaign);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kActivating);
+}
+
+TEST_F(FuncIdleTest, StmEnterUpdateMode_StmUnexpectedUpdateResume_ReturnsIdle) {
+    g_ota_bool_overrides()["startUpdate"] = true;
+    g_ota_bool_overrides()["doingCampaign"] = true;
+    StmEnterUpdateModeReq req(StmSystemMode::kUpdate);
+    Message& msg = req;
+    msg.setSrcId(EventId::EventStmRequester);
+    FuncId result = idle->stmEnterUpdateMode(msg);
+    EXPECT_EQ(result, FuncId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kOtherFailures);
+    EXPECT_EQ(dataMgr->getUpgradeErrorCode(), ErrorCode::DeployFailed);
+}
+
+TEST_F(FuncIdleTest, StmEnterUpdateMode_StmStaleRelaunchWithoutPersistedState_ReturnsIdle) {
+    StmEnterUpdateModeReq req(StmSystemMode::kUpdate);
+    Message& msg = req;
+    msg.setSrcId(EventId::EventStmRequester);
+    FuncId result = idle->stmEnterUpdateMode(msg);
+    EXPECT_EQ(result, FuncId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kOtherFailures);
+    EXPECT_EQ(dataMgr->getUpgradeErrorCode(), ErrorCode::DeployFailed);
+    EXPECT_EQ(dataMgr->getUpgradeDetailInfo(), "stale ota relaunch signature detected without valid activate state");
+}
+
+TEST_F(FuncIdleTest, StmEnterUpdateMode_StmInvalidActivateResume_ReturnsIdle) {
+    g_ota_bool_overrides()["startActivate"] = true;
+    g_ota_bool_overrides()["startUpdate"] = true;
+    StmEnterUpdateModeReq req(StmSystemMode::kUpdate);
+    Message& msg = req;
+    msg.setSrcId(EventId::EventStmRequester);
+    FuncId result = idle->stmEnterUpdateMode(msg);
+    EXPECT_EQ(result, FuncId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kOtherFailures);
+    EXPECT_EQ(dataMgr->getUpgradeErrorCode(), ErrorCode::DeployFailed);
+}
+
 TEST_F(FuncIdleTest, StmEnterUpdateMode_RevertFlag_KUpdate_ReturnsCampaign) {
     g_ota_bool_overrides()["startRevert"] = true;
     g_ota_bool_overrides()["doingCampaign"] = true;
@@ -196,6 +243,9 @@ TEST_F(FuncIdleTest, StmEnterUpdateMode_KNormal_SkipCheckFalse_ReturnsIdle) {
     Message& msg = req;
     FuncId result = idle->stmEnterUpdateMode(msg);
     EXPECT_EQ(result, FuncId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kOtherFailures);
+    EXPECT_EQ(dataMgr->getUpgradeErrorCode(), ErrorCode::RequestToStmEnterFailed);
+    EXPECT_EQ(dataMgr->getUpgradeDetailInfo(), "Enter Update Mode Failed");
 }
 
 TEST_F(FuncIdleTest, StmEnterUpdateMode_KNormal_SkipCheckTrue_ReturnsCampaign) {

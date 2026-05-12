@@ -1,6 +1,7 @@
 #include "gtest/gtest.h"
 #include "diag_app_read.h"
 #include "diag_app_ipc.h"   // ensures our stub matches the real signature
+#include <ara/diag/conversation.h>
 
 #include <atomic>
 #include <cstdint>
@@ -83,6 +84,7 @@ protected:
         g_fake_system_ret = 0;
 
         g_last_request.clear();
+        ara::diag::test::ResetConversationState();
     }
 };
 
@@ -100,6 +102,12 @@ TEST_F(DiagAppReadTest, ReadOtaMode_Constructor_NoThrow)
 {
     ara::core::StringView root_ctx("/test/context");
     EXPECT_NO_THROW({ Read_OTA_Mode ota(root_ctx); });
+}
+
+TEST_F(DiagAppReadTest, ReadActiveSession_Constructor_NoThrow)
+{
+    ara::core::StringView root_ctx("/test/context");
+    EXPECT_NO_THROW({ Read_Active_Session activeSession(root_ctx); });
 }
 
 // ------------------------------------------------------------
@@ -208,6 +216,45 @@ TEST_F(DiagAppReadTest, ReadOtaMode_WhenSystemSucceeds_SetsResetFlag_GoesToSucce
 
     // Success path sets g_reset_flag = true and output.value = 0x00.
     EXPECT_TRUE(g_reset_flag);
+
+    SUCCEED();
+}
+
+// ------------------------------------------------------------
+// Read_Active_Session::Read() coverage
+// ------------------------------------------------------------
+
+TEST_F(DiagAppReadTest, ReadActiveSession_WhenNoConversations_DoesNotVisitAnySession)
+{
+    ara::core::StringView root_ctx("/test/context");
+    Read_Active_Session activeSession(root_ctx);
+
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancellationHandler;
+
+    auto future = activeSession.Read(metaInfo, cancellationHandler);
+
+    EXPECT_TRUE(ara::diag::test::VisitedSessions().empty());
+
+    SUCCEED();
+}
+
+TEST_F(DiagAppReadTest, ReadActiveSession_WhenConversationsExist_VisitsEachConfiguredSession)
+{
+    ara::core::StringView root_ctx("/test/context");
+    Read_Active_Session activeSession(root_ctx);
+
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancellationHandler;
+
+    ara::diag::test::ConfiguredSessions() = {0x11U, 0x22U, 0x33U};
+
+    auto future = activeSession.Read(metaInfo, cancellationHandler);
+
+    ASSERT_EQ(ara::diag::test::VisitedSessions().size(), 3U);
+    EXPECT_EQ(ara::diag::test::VisitedSessions()[0], 0x11U);
+    EXPECT_EQ(ara::diag::test::VisitedSessions()[1], 0x22U);
+    EXPECT_EQ(ara::diag::test::VisitedSessions()[2], 0x33U);
 
     SUCCEED();
 }

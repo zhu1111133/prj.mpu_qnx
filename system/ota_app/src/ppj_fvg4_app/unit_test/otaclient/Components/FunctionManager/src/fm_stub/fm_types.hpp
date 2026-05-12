@@ -128,6 +128,7 @@ enum class MsgId : UInt16 {
     kFuncGetCampaignState,
     kFuncGetMCUInfo,
     kFuncChangeBootChain,
+    kFuncRestoreBootChain,
     kDiagGetResultInd,
     kDiagSlaveFileTransferUpload,
     kDiagSlaveFileTransferDelete,
@@ -1369,6 +1370,20 @@ public:
 class FuncChangeBootChainReq : public MessageFunc {
 public:
     FuncChangeBootChainReq() : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncChangeBootChain)} {}
+};
+
+class FuncRestoreBootChainReq : public MessageFunc {
+public:
+    FuncRestoreBootChainReq() : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncRestoreBootChain)} {}
+};
+
+class FuncRestoreBootChainRes : public MessageFunc {
+public:
+    explicit FuncRestoreBootChainRes(Bool result = false)
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncRestoreBootChain)}, m_result(result) {}
+    Bool getResult() const { return m_result; }
+private:
+    Bool m_result;
 };
 
 // ============== UCMM Messages ==============
