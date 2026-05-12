@@ -54,15 +54,69 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
               << " handler called. CP=0x"
               << static_cast<unsigned int>(controlParameter) << std::dec
               << ", CSI length=" << controlStateInfo.size() << std::endl;
+    
     // Place holder for response byte
     std::uint8_t l_responseByte_SSH = 0x00U;
     std::uint8_t l_responseByte_UART = 0x00U;
-    
+
+    // if(controlStateInfo[0] == 0x00U)
+    // {
+    //     std::cout << "[IOCBI] SSH disable request" << std::endl;
+    //     const int ret = system("sh /etc/init.d/firewall.sh");
+    //     if (ret != 0) {
+    //         std::cerr << "[ERROR] Failed to disable SSH: " << ret << std::endl;
+    //         l_responseByte_SSH = 0x00U;
+    //     }
+    //     else {
+    //         std::cout << "[INFO] firewallplant.sh executed successfully to disable SSH" << std::endl;
+    //         l_responseByte_SSH = 0x01U;
+    //     }
+    // }
+    // if(controlStateInfo[0] == 0x01U)
+    // {
+    //     std::cout << "[IOCBI] SSH enable request" << std::endl;
+    //     const int ret = system("sh /etc/init.d/firewallplant.sh");
+    //     if (ret != 0) {
+    //         std::cerr << "[ERROR] Failed to enable SSH: " << ret << std::endl;
+    //         l_responseByte_SSH = 0x00U;
+    //     }
+    //     else {
+    //         std::cout << "[INFO] firewallplant.sh executed successfully to enable SSH" << std::endl;
+    //         l_responseByte_SSH = 0x01U;
+    //     }
+    // }
+    if(controlStateInfo[1] == 0x00U)
+    {
+        std::cout << "[IOCBI] UART disable request" << std::endl;
+        const int ret = system("sh /system/bin/enable_uart.sh default");
+        if (ret != 0) {
+            std::cerr << "[ERROR] Failed to disable UART: " << ret << std::endl;
+            l_responseByte_UART = 0x00U;
+        }
+        else {
+            std::cout << "[INFO] enable_uart.sh executed successfully to disable UART" << std::endl;
+            l_responseByte_UART = 0x01U;
+        }
+    }
+    if(controlStateInfo[1] == 0x01U)
+    {
+        std::cout << "[IOCBI] UART enable request" << std::endl;
+        const int ret = system("sh /system/bin/enable_uart.sh rx_enabled");
+        if (ret != 0) {
+            std::cerr << "[ERROR] Failed to enable UART: " << ret << std::endl;
+            l_responseByte_UART = 0x00U;
+        }
+        else {
+            std::cout << "[INFO] enable_uart.sh executed successfully to enable UART" << std::endl;
+            l_responseByte_UART = 0x01U;
+        }
+    }    
+
     std::vector<std::uint8_t> response_msg;
     // Prepare response message to be sent to MCU.       
-    if(((l_responseByte_SSH == CONST_VALUE_ZERO) || (l_responseByte_SSH == CONST_VALUE_ONE)) && 
-       ((l_responseByte_UART == CONST_VALUE_ZERO) || (l_responseByte_UART == CONST_VALUE_ONE)))
-    {
+    // if(((l_responseByte_SSH == CONST_VALUE_ZERO) || (l_responseByte_SSH == CONST_VALUE_ONE)) && 
+    //    ((l_responseByte_UART == CONST_VALUE_ZERO) || (l_responseByte_UART == CONST_VALUE_ONE)))
+    // {
         // Positive response message
         const std::uint16_t responseMsg_did = did;
         response_msg.push_back(SID_0x2F_POS_RES); // 0x6F
@@ -71,14 +125,14 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
         response_msg.push_back(controlParameter); // Control Parameter
         response_msg.push_back(l_responseByte_SSH);
         response_msg.push_back(l_responseByte_UART);
-    }
-    else 
-    {
-        // Negative response message
-        response_msg.push_back(NEG_RESP_BYTE); // 0x7F
-        response_msg.push_back(SID_0x2F); // 0x2F
-        response_msg.push_back(0x31U); // replace with proper NRC       
-    }
+    // }
+    // else 
+    // {
+    //     // Negative response message
+    //     response_msg.push_back(NEG_RESP_BYTE); // 0x7F
+    //     response_msg.push_back(SID_0x2F); // 0x2F
+    //     response_msg.push_back(0x31U); // replace with proper NRC       
+    // }
     // Send response message to MCU via IPC
     std::cout << "[IPC MCU RX] Diag App IOCBIHandler_f1ee RB1" << std::hex << std::uppercase << static_cast<unsigned int>(response_msg[0]) << std::endl;
     std::cout << "[IPC MCU RX] Diag App IOCBIHandler_f1ee RB2" << std::hex << std::uppercase << static_cast<unsigned int>(response_msg[1]) << std::endl;
