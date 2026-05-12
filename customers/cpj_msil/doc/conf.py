@@ -34,7 +34,7 @@ from das_metamodel import DAS
 # NOT intended to be overwritten, but extendable.
 
 # -- Project information -----------------------------------------------------
-project = "prj-mpu-qnx-ppj-fvg4"
+project = "prj-mpu-qnx-msil"
 
 # path config
 mpu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
@@ -127,7 +127,7 @@ myst_heading_anchors = 4
 needs_build_json = True
 master_doc = "index"
 needs_id_regex = "^[A-Za-z0-9_]{5,}"  # Allow variants to be lowercase
-# Include the ppj_fvg4-specific docs and symlinked trees Sphinx should see
+# Include the cpj-msil specific docs and symlinked trees Sphinx should see
 include_patterns = [
     "index.rst",
     "doc/**",
