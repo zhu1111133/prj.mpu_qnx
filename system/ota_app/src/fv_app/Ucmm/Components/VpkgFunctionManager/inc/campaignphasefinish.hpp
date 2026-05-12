@@ -227,20 +227,6 @@ private:
     };
 };
 
-static const Map<CampaignPhaseFinish::StsId, String> finishStsMapStr =
-    {
-        {CampaignPhaseFinish::StsId::kIdle, "kIdle"},
-        {CampaignPhaseFinish::StsId::kVehicleChecking, "kVehicleChecking"},
-        {CampaignPhaseFinish::StsId::kFinishing, "kFinishing"},
-        {CampaignPhaseFinish::StsId::kDone, "kDone"},
-    };
-
-inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseFinish::StsId& stsId)
-{
-    out << "StsId::" << finishStsMapStr.at(stsId);
-    return out;
-}
-
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

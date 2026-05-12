@@ -131,20 +131,6 @@ private:
     };
 };
 
-static const Map<CampaignPhaseCancel::StsId, String> cancelStsMapStr =
-    {
-        {CampaignPhaseCancel::StsId::kIdle, "kIdle"},
-        {CampaignPhaseCancel::StsId::kRevert, "kRevert"},
-        {CampaignPhaseCancel::StsId::kRollback, "kRollback"},
-        {CampaignPhaseCancel::StsId::kDone, "kDone"},
-    };
-
-inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseCancel::StsId& stsId)
-{
-    out << "StsId::" << cancelStsMapStr.at(stsId);
-    return out;
-}
-
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

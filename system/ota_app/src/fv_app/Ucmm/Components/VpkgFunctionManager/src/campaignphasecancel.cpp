@@ -39,6 +39,22 @@ namespace ucmm
 using ARATypes::CampaignStateType;
 using ARATypes::PackageManagerStatusType;
 
+namespace {
+const Map<CampaignPhaseCancel::StsId, String> cancelStsMapStr =
+    {
+        {CampaignPhaseCancel::StsId::kIdle, "kIdle"},
+        {CampaignPhaseCancel::StsId::kRevert, "kRevert"},
+        {CampaignPhaseCancel::StsId::kRollback, "kRollback"},
+        {CampaignPhaseCancel::StsId::kDone, "kDone"},
+    };
+
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseCancel::StsId& stsId)
+{
+    out << "StsId::" << cancelStsMapStr.at(stsId);
+    return out;
+}
+} // namespace
+
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, StepMgr& steMgr, SubMgr& subMgr)
     : CampaignPhaseBase{paraRef, PhaseId::kCancelling, event, steMgr, subMgr}
@@ -173,8 +189,11 @@ PhaseId CampaignPhaseCancel::cancelAsRevert(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::cancelAsRollback(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const CancelAsRollbackInd* const rmsg = dynamic_cast<CancelAsRollbackInd*>(&msg);
+    if ((msg.getMsgId() != MsgId::kCancelAsRollback) || (msg.getMsgType() != MsgType::kEvtInd)) {
+        Log_Warn(m_paraRef.log) << "not CancelAsRollbackInd msg";
+        return changeSts(StsId::kRollback);
+    }
+    const CancelAsRollbackInd* const rmsg = static_cast<CancelAsRollbackInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not CancelAsRollbackInd msg";
         return changeSts(StsId::kRollback);
@@ -213,8 +232,11 @@ PhaseId CampaignPhaseCancel::cancelAsRollback(Message& msg)
 PhaseId CampaignPhaseCancel::pmRevertRes(Message& msg)
 {
     StsId stsId{m_stsId};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRevertProcessedSwPackagesRes* const rmsg = dynamic_cast<UcmRevertProcessedSwPackagesRes*>(&msg);
+    if ((msg.getMsgId() != MsgId::kPmRevertProcessedSwPackages) || (msg.getMsgType() != MsgType::kPrcRes)) {
+        Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesRes msg";
+        return changeSts(stsId);
+    }
+    const UcmRevertProcessedSwPackagesRes* const rmsg = static_cast<UcmRevertProcessedSwPackagesRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesRes msg";
         return changeSts(stsId);
@@ -238,8 +260,11 @@ PhaseId CampaignPhaseCancel::pmRevertRes(Message& msg)
 PhaseId CampaignPhaseCancel::pmRollbackRes(Message& msg)
 {
     StsId stsId{m_stsId};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRollbackRes* const rmsg = dynamic_cast<UcmRollbackRes*>(&msg);
+    if ((msg.getMsgId() != MsgId::kPmRollback) || (msg.getMsgType() != MsgType::kPrcRes)) {
+        Log_Error(m_paraRef.log) << "not UcmRollbackRes msg";
+        return changeSts(stsId);
+    }
+    const UcmRollbackRes* const rmsg = static_cast<UcmRollbackRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not UcmRollbackRes msg";
         return changeSts(stsId);
@@ -268,8 +293,11 @@ PhaseId CampaignPhaseCancel::pmFinishRes(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::pmCurrentStatusIdle(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    if ((msg.getMsgId() != MsgId::kPmCurrentStatus) || (msg.getMsgType() != MsgType::kEvtInd)) {
+        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
+        return changeSts(m_stsId);
+    }
+    const UcmCurrentStatusInd* const rmsg = static_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(m_stsId);

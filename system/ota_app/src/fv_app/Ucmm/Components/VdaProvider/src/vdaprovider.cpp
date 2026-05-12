@@ -408,8 +408,11 @@ void VdaProvider::resDriverApproval(const Message& msg)
 void VdaProvider::resGetCampaignHistory(Message& msg)
 {
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const VdaGetCampaignHistoryRes* const vdaRes = dynamic_cast<VdaGetCampaignHistoryRes*>(&msg);
+        if ((msg.getMsgId() != MsgId::kVdaGetCampaignHistory) || (msg.getMsgType() != MsgType::kPrcRes)) {
+            Log_Warn(m_paraRef.log) << "not VdaGetCampaignHistoryRes msg";
+            return;
+        }
+        const VdaGetCampaignHistoryRes* const vdaRes = static_cast<VdaGetCampaignHistoryRes*>(&msg);
         GetCampaignHistoryOutput out{};
         if (vdaRes != nullptr) {
             out.history = campaignHistoryTypeConvert2Aracom(vdaRes->getHistory());
@@ -449,8 +452,11 @@ void VdaProvider::resGetCampaignHistory(Message& msg)
 void VdaProvider::resGetSwClusterDescription(Message& msg)
 {
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const VdaGetSwClusterDescriptionRes* const vdaRes = dynamic_cast<VdaGetSwClusterDescriptionRes*>(&msg);
+        if ((msg.getMsgId() != MsgId::kVdaGetSwClusterDescription) || (msg.getMsgType() != MsgType::kPrcRes)) {
+            Log_Warn(m_paraRef.log) << "not VdaGetSwClusterDescriptionRes msg";
+            return;
+        }
+        const VdaGetSwClusterDescriptionRes* const vdaRes = static_cast<VdaGetSwClusterDescriptionRes*>(&msg);
         GetSwClusterDescriptionOutput out{};
         if (vdaRes != nullptr) {
             out.SoftwareClusterDescriptions = swupdate::utl::vectorTypeConvert<ARATypes::SwDescVectorType, SwDescVectorType>(vdaRes->getSwInfo(), &swDescTypeConvert2AraCom);
@@ -489,8 +495,11 @@ void VdaProvider::resGetSwClusterDescription(Message& msg)
 void VdaProvider::resGetSwPackageDescription(Message& msg)
 {
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const VdaGetSwPackageDescriptionRes* const vdaRes = dynamic_cast<VdaGetSwPackageDescriptionRes*>(&msg);
+        if ((msg.getMsgId() != MsgId::kVdaGetSwPackageDescription) || (msg.getMsgType() != MsgType::kPrcRes)) {
+            Log_Warn(m_paraRef.log) << "not VdaGetSwPackageDescriptionRes msg";
+            return;
+        }
+        const VdaGetSwPackageDescriptionRes* const vdaRes = static_cast<VdaGetSwPackageDescriptionRes*>(&msg);
         GetSwPackageDescriptionOutput out{};
         if (vdaRes != nullptr) {
             out.Packages = swupdate::utl::vectorTypeConvert<ARATypes::SwDescVectorType, SwDescVectorType>(vdaRes->getSwInfo(), &swDescTypeConvert2AraCom);
@@ -529,8 +538,11 @@ void VdaProvider::resGetSwPackageDescription(Message& msg)
 void VdaProvider::resGetSwTransferProgress(Message& msg)
 {
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const VdaGetSwTransferProgressRes* const vdaRes = dynamic_cast<VdaGetSwTransferProgressRes*>(&msg);
+        if ((msg.getMsgId() != MsgId::kVdaGetSwTransferProgress) || (msg.getMsgType() != MsgType::kPrcRes)) {
+            Log_Warn(m_paraRef.log) << "not VdaGetSwTransferProgressRes msg";
+            return;
+        }
+        const VdaGetSwTransferProgressRes* const vdaRes = static_cast<VdaGetSwTransferProgressRes*>(&msg);
         GetSwTransferProgressOutputVda out{0};
         if (vdaRes != nullptr) {
             out.progress = vdaRes->getProgress();
@@ -572,8 +584,11 @@ void VdaProvider::resGetSwTransferProgress(Message& msg)
 void VdaProvider::resGetSwProcessProgress(Message& msg)
 {
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const VdaGetSwProcessProgressRes* const vdaRes = dynamic_cast<VdaGetSwProcessProgressRes*>(&msg);
+        if ((msg.getMsgId() != MsgId::kVdaGetSwProcessProgress) || (msg.getMsgType() != MsgType::kPrcRes)) {
+            Log_Warn(m_paraRef.log) << "not VdaGetSwProcessProgressRes msg";
+            return;
+        }
+        const VdaGetSwProcessProgressRes* const vdaRes = static_cast<VdaGetSwProcessProgressRes*>(&msg);
         GetSwProcessProgressOutputVda out{0};
         if (vdaRes != nullptr) {
             out.progress = vdaRes->getProgress();
@@ -658,8 +673,11 @@ void VdaProvider::setCampaignStateInner(CampaignStateType state)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::setApprovalRequired(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VdaApprovalRequiredReq* const vdaReq = dynamic_cast<VdaApprovalRequiredReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVdaApprovalRequired) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Warn(m_paraRef.log) << "not VdaApprovalRequiredReq msg";
+        return;
+    }
+    const VdaApprovalRequiredReq* const vdaReq = static_cast<VdaApprovalRequiredReq*>(&msg);
     if (vdaReq != nullptr) {
         setApprovalState(vdaReq->GetApprovalRequiredFlag());
     }
@@ -671,8 +689,11 @@ void VdaProvider::setApprovalRequired(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::setCampaignState(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VdaCampaignStateReq* const vdaReq = dynamic_cast<VdaCampaignStateReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVdaCampaignState) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Warn(m_paraRef.log) << "not VdaCampaignStateReq msg";
+        return;
+    }
+    const VdaCampaignStateReq* const vdaReq = static_cast<VdaCampaignStateReq*>(&msg);
     if (vdaReq != nullptr) {
         setCampaignStateInner(swupdate::utl::enumTypeConvert<ARATypes::CampaignStateType, CampaignStateType>(vdaReq->GetCampaignState()));
     }
@@ -684,8 +705,11 @@ void VdaProvider::setCampaignState(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::setSafetyConditions(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VdaSafetyConditionsReq* const vdaReq = dynamic_cast<VdaSafetyConditionsReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVdaSafetyConditions) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Warn(m_paraRef.log) << "not VdaSafetyConditionsReq msg";
+        return;
+    }
+    const VdaSafetyConditionsReq* const vdaReq = static_cast<VdaSafetyConditionsReq*>(&msg);
     if (vdaReq != nullptr) {
         setSafetyConditionsInner(swupdate::utl::vectorTypeConvert<ARATypes::SafetyConditionsVectorType, SafetyConditionsVectorType>(vdaReq->getSafetyConditions()));
     }
@@ -697,8 +721,11 @@ void VdaProvider::setSafetyConditions(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaProvider::setSafety(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VsmSafetyStateReq* const vdaReq = dynamic_cast<VsmSafetyStateReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVsmSafetyState) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
+        return;
+    }
+    const VsmSafetyStateReq* const vdaReq = static_cast<VsmSafetyStateReq*>(&msg);
     if (vdaReq != nullptr) {
         setSafetyStates(swupdate::utl::vectorTypeConvert<ARATypes::SafetyStatesVectorType, SafetyStatesVectorType>(vdaReq->getSafetyStates()));
     }

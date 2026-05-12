@@ -51,6 +51,7 @@
 /* PRQA S 1509 EOF # Independent process in multi-process architecture design */
 namespace Executable
 {
+extern "C" void signalHandler(std::int32_t signal) noexcept;
 extern "C" {
 /* PRQA S 3854 EOF #RB_DEVIATION_PJ-W3_qacpp_3854 */
 /* PRQA S 3855 EOF #RB_DEVIATION_PJ-W3_qacpp_3855 */

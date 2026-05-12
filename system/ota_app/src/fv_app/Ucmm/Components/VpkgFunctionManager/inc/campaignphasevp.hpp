@@ -139,21 +139,6 @@ private:
     String m_vpkgFilePath;
 };
 
-static const Map<CampaignPhaseVp::StsId, String> vpStsMapStr =
-    {
-        {CampaignPhaseVp::StsId::kIdle, "kIdle"},
-        {CampaignPhaseVp::StsId::kChecking, "kChecking"},
-        {CampaignPhaseVp::StsId::kWorking, "kWorking"},
-        {CampaignPhaseVp::StsId::kActivating, "kActivating"},
-        {CampaignPhaseVp::StsId::kDone, "kDone"},
-    };
-
-inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseVp::StsId& stsId)
-{
-    out << "StsId::" << vpStsMapStr.at(stsId);
-    return out;
-}
-
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

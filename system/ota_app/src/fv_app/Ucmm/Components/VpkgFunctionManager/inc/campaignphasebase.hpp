@@ -50,23 +50,6 @@ enum class PhaseId : std::uint16_t
     kError = 6U
 };
 
-static const Map<PhaseId, String> phaseMapStr =
-    {
-        {PhaseId::kIdle, "kIdle"},
-        {PhaseId::kVp, "kVp"},
-        {PhaseId::kSwp, "kSwp"},
-        {PhaseId::kActivating, "kActivating"},
-        {PhaseId::kFinishing, "kFinishing"},
-        {PhaseId::kCancelling, "kCancelling"},
-        {PhaseId::kError, "kError"}};
-
-inline std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId)
-{
-    out << "PhaseId::" << phaseMapStr.at(phaseId);
-
-    return out;
-}
-
 using swupdate::com::Event;
 using swupdate::com::Message;
 using swupdate::com::MsgId;

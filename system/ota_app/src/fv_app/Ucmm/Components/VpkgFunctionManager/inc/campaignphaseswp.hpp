@@ -214,21 +214,6 @@ private:
     bool m_parallel{true};
 };
 
-static const Map<CampaignPhaseSwp::StsId, String> swpStsMapStr =
-    {
-        {CampaignPhaseSwp::StsId::kIdle, "kIdle"},
-        {CampaignPhaseSwp::StsId::kApproving, "kApproving"},
-        {CampaignPhaseSwp::StsId::kWorking, "kWorking"},
-        {CampaignPhaseSwp::StsId::kWaitReady, "kWaitReady"},
-        {CampaignPhaseSwp::StsId::kDone, "kDone"},
-    };
-
-inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseSwp::StsId& stsId)
-{
-    out << "StsId::" << swpStsMapStr.at(stsId);
-    return out;
-}
-
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

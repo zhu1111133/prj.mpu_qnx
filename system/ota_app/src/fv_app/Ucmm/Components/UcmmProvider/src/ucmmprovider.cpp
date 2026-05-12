@@ -578,8 +578,11 @@ void UCMMProvider::resTransferStart(Message& msg)
 {
     STUB;
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const VpmTransferStartRes* const vpmres = dynamic_cast<VpmTransferStartRes*>(&msg);
+        if ((msg.getMsgId() != MsgId::kVpmTransferStart) || (msg.getMsgType() != MsgType::kPrcRes)) {
+            Log_Warn(m_paraRef.log) << "not VpmTransferStartRes msg";
+            return;
+        }
+        auto* const vpmres = static_cast<VpmTransferStartRes*>(&msg);
         if (vpmres != nullptr) {
             TransferStartOutput out{};
             out.transfer_id = vpmres->getTransferId();
@@ -595,9 +598,6 @@ void UCMMProvider::resTransferStart(Message& msg)
             else {
                 Log_Error(m_paraRef.log) << "[ UCMM ] resTransferStart : nullptr value";
             }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not VpmTransferStartRes msg";
         }
     }
     else {
@@ -619,8 +619,11 @@ void UCMMProvider::resTransferVehiclePackage(Message& msg)
 {
     STUB;
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const VpmTransferVehiclePackageRes* const vpmres = dynamic_cast<VpmTransferVehiclePackageRes*>(&msg);
+        if ((msg.getMsgId() != MsgId::kVpmTransferVehiclePackage) || (msg.getMsgType() != MsgType::kPrcRes)) {
+            Log_Warn(m_paraRef.log) << "not VpmTransferVehiclePackageRes msg";
+            return;
+        }
+        auto* const vpmres = static_cast<VpmTransferVehiclePackageRes*>(&msg);
         if (vpmres != nullptr) {
             TransferVehiclePackageOutput out{};
             out.transfer_id = vpmres->getTransferId();
@@ -635,9 +638,6 @@ void UCMMProvider::resTransferVehiclePackage(Message& msg)
             else {
                 Log_Error(m_paraRef.log) << "[ UCMM ] resTransferVehiclePackage : nullptr value";
             }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not VpmTransferVehiclePackageRes msg";
         }
     }
     else {
@@ -772,7 +772,15 @@ void UCMMProvider::resGetCampaignHistory(Message& msg)
 {
     Log_Info(m_paraRef.log) << "calling resGetCampaignHistory";
     if (!msg.isError()) {
-        const VpmGetCampaignHistoryRes* const vpmres = dynamic_cast<VpmGetCampaignHistoryRes*>(&msg);
+        if ((msg.getMsgId() != MsgId::kVpmGetCampaignHistory) || (msg.getMsgType() != MsgType::kPrcRes)) {
+            Log_Warn(m_paraRef.log) << "not VpmGetCampaignHistoryRes msg";
+            return;
+        }
+        auto* const vpmres = static_cast<VpmGetCampaignHistoryRes*>(&msg);
+        if (vpmres == nullptr) {
+            Log_Warn(m_paraRef.log) << "[ UCMM ] resGetCampaignHistory : nullptr after static_cast";
+            return;
+        }
         VpmGetCampaignHistoryOutput out{};
         for (const auto& it : vpmres->GetCampaignHistory().HistoryVector.HistoryVector) {
             Log_Info(m_paraRef.log) << "history error code: " << static_cast<swupdate::com::ErrorCode>(it.FailureError);
@@ -808,13 +816,13 @@ void UCMMProvider::resGetCampaignHistory(Message& msg)
 void UCMMProvider::resSetTransferState(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferStateReq* const vpmreq = dynamic_cast<VpmTransferStateReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVpmTransferState) || (msg.getMsgType() != MsgType::kEvtReq)) {
+        Log_Warn(m_paraRef.log) << "not VpmTransferStateReq msg";
+        return;
+    }
+    auto* const vpmreq = static_cast<VpmTransferStateReq*>(&msg);
     if (vpmreq != nullptr) {
         setTransferState(swupdate::utl::enumTypeConvert<ARATypes::TransferStateType, TransferStateType>(vpmreq->GetTransferState()));
-    }
-    else {
-        Log_Warn(m_paraRef.log) << "not VpmTransferStateReq msg";
     }
 }
 
@@ -822,13 +830,13 @@ void UCMMProvider::resSetTransferState(Message& msg)
 void UCMMProvider::resSetRequestedPackage(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmRequestedPackageReq* const vpmreq = dynamic_cast<VpmRequestedPackageReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVpmRequestedPackage) || (msg.getMsgType() != MsgType::kEvtReq)) {
+        Log_Warn(m_paraRef.log) << "not VpmRequestedPackageReq msg";
+        return;
+    }
+    auto* const vpmreq = static_cast<VpmRequestedPackageReq*>(&msg);
     if (vpmreq != nullptr) {
         setRequestedPackage(swNameVersionTypeConvert2AraCom(vpmreq->GetRequestedPackage()));
-    }
-    else {
-        Log_Warn(m_paraRef.log) << "not VpmRequestedPackageReq msg";
     }
 }
 
@@ -836,13 +844,13 @@ void UCMMProvider::resSetRequestedPackage(Message& msg)
 void UCMMProvider::reqSetSafetyState(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VsmSafetyStateReq* const vpmreq = dynamic_cast<VsmSafetyStateReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVsmSafetyState) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
+        return;
+    }
+    auto* const vpmreq = static_cast<VsmSafetyStateReq*>(&msg);
     if (vpmreq != nullptr) {
         setSafetyStatesVector(swupdate::utl::vectorTypeConvert<ARATypes::SafetyStatesVectorType, SafetyStatesVectorType>(vpmreq->getSafetyStates()));
-    }
-    else {
-        Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
     }
 }
 
@@ -850,13 +858,13 @@ void UCMMProvider::reqSetSafetyState(Message& msg)
 void UCMMProvider::reqSetSafetyConditions(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmSafetyConditionsReq* const vpmreq = dynamic_cast<VpmSafetyConditionsReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVpmSafetyConditions) || (msg.getMsgType() != MsgType::kEvtReq)) {
+        Log_Warn(m_paraRef.log) << "not VpmSafetyConditionsReq msg";
+        return;
+    }
+    auto* const vpmreq = static_cast<VpmSafetyConditionsReq*>(&msg);
     if (vpmreq != nullptr) {
         setSafetyConditions(swupdate::utl::vectorTypeConvert<ARATypes::SafetyConditionsVectorType, SafetyConditionsVectorType>(vpmreq->getSafetyConditions()));
-    }
-    else {
-        Log_Warn(m_paraRef.log) << "not VpmSafetyConditionsReq msg";
     }
 }
 
@@ -865,8 +873,11 @@ void UCMMProvider::resGetUpgradeResult(Message& msg)
 {
     STUB;
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const VpmGetUpgradeResultRes* const vpmres = dynamic_cast<VpmGetUpgradeResultRes*>(&msg);
+        if ((msg.getMsgId() != MsgId::kVpmGetUpgradeResult) || (msg.getMsgType() != MsgType::kPrcRes)) {
+            Log_Error(m_paraRef.log) << "not VpmGetUpgradeResultRes msg";
+            return;
+        }
+        auto* const vpmres = static_cast<VpmGetUpgradeResultRes*>(&msg);
         if (vpmres != nullptr) {
             VpmGetUpgradeResultOutput out{};
             out.result = swupdate::utl::vectorTypeConvert<ARATypes::UpgradeResultVectorType, UpgradeResultVectorType>(vpmres->getResults());
@@ -881,9 +892,6 @@ void UCMMProvider::resGetUpgradeResult(Message& msg)
             else {
                 Log_Error(m_paraRef.log) << "[ UCMM ] resGetUpgradeResult : nullptr value";
             }
-        }
-        else {
-            Log_Error(m_paraRef.log) << "not VpmGetUpgradeResultRes msg";
         }
     }
     else {

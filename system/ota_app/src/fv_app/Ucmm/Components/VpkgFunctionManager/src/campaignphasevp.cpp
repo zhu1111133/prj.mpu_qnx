@@ -47,6 +47,23 @@ namespace ucmm
 {
 using bosch::bsw::swupdate::com::EventId;
 
+namespace {
+const Map<CampaignPhaseVp::StsId, String> vpStsMapStr =
+    {
+        {CampaignPhaseVp::StsId::kIdle, "kIdle"},
+        {CampaignPhaseVp::StsId::kChecking, "kChecking"},
+        {CampaignPhaseVp::StsId::kWorking, "kWorking"},
+        {CampaignPhaseVp::StsId::kActivating, "kActivating"},
+        {CampaignPhaseVp::StsId::kDone, "kDone"},
+    };
+
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseVp::StsId& stsId)
+{
+    out << "StsId::" << vpStsMapStr.at(stsId);
+    return out;
+}
+} // namespace
+
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseVp::CampaignPhaseVp(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr, StepMgr& stepMgr, SubMgr& subMgr)
@@ -105,8 +122,14 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
 {
     STUB;
     constexpr StsId stsId{StsId::kWorking};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferVehiclePackageReq* const rmsg = dynamic_cast<VpmTransferVehiclePackageReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVpmTransferVehiclePackage) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Warn(m_paraRef.log) << "not VpmTransferVehiclePackageReq msg";
+        m_event.sendEvent(msg.getSeqId(),
+                          EventId::EventUcmmProvider,
+                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferVehiclePackage), swupdate::com::ErrorCode::WrongMessageType));
+        return changeSts(StsId::kIdle);
+    }
+    const VpmTransferVehiclePackageReq* const rmsg = static_cast<VpmTransferVehiclePackageReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferVehiclePackageReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -134,7 +157,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
         /* PRQA S 3224 EOF #RB_DEVIATION_PJ-W3_qacpp_3224 */
         errno = 0;
         /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
-        const auto open_flags = static_cast<int>(static_cast<unsigned int>(O_RDWR) | static_cast<unsigned int>(O_CREAT));
+        const auto open_flags = static_cast<unsigned int>(O_RDWR) | static_cast<unsigned int>(O_CREAT);
         const auto open_mode = static_cast<unsigned int>(S_IRUSR) | static_cast<unsigned int>(S_IWUSR) | static_cast<unsigned int>(S_IRGRP) | static_cast<unsigned int>(S_IROTH);
         m_fd = open(m_vpkgFilePath.c_str(), open_flags, open_mode);
         // coco begin validated: POSIX open() failure depends on real filesystem state (ENOSPC/ENOENT); UT stubs filesystem utilities but cannot control raw POSIX open() errno.
@@ -184,8 +207,14 @@ PhaseId CampaignPhaseVp::transferData(Message& msg)
     STUB;
     constexpr StsId stsId{StsId::kWorking};
 
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    VpmTransferDataReq* const rmsg = dynamic_cast<VpmTransferDataReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVpmTransferData) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Warn(m_paraRef.log) << "not VpmTransferDataReq msg";
+        m_event.sendEvent(msg.getSeqId(),
+                          EventId::EventUcmmProvider,
+                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferData), swupdate::com::ErrorCode::WrongMessageType));
+        return changeSts(StsId::kIdle);
+    }
+    VpmTransferDataReq* const rmsg = static_cast<VpmTransferDataReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferDataReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -244,8 +273,14 @@ PhaseId CampaignPhaseVp::transferExit(Message& msg)
     STUB;
     constexpr StsId stsId{StsId::kChecking};
 
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferExitReq* const rmsg = dynamic_cast<VpmTransferExitReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVpmTransferExit) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Warn(m_paraRef.log) << "not VpmTransferExitReq msg";
+        m_event.sendEvent(msg.getSeqId(),
+                          EventId::EventUcmmProvider,
+                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::WrongMessageType));
+        return changeSts(StsId::kIdle);
+    }
+    const VpmTransferExitReq* const rmsg = static_cast<VpmTransferExitReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferExitReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -292,8 +327,14 @@ PhaseId CampaignPhaseVp::deleteTransfer(const Message& msg)
 PhaseId CampaignPhaseVp::vpmActivate(Message& msg)
 {
     constexpr StsId stsId{StsId::kActivating};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmActivateReq* const req = dynamic_cast<VpmActivateReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVpmActivate) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Error(m_paraRef.log) << "not VpmActivateReq message";
+        m_event.sendEvent(msg.getSeqId(),
+                          EventId::EventUcmmProvider,
+                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmActivate), swupdate::com::ErrorCode::WrongMessageType));
+        return changeSts(StsId::kIdle);
+    }
+    const VpmActivateReq* const req = static_cast<VpmActivateReq*>(&msg);
     if (nullptr == req) {
         Log_Error(m_paraRef.log) << "not VpmActivateReq message";
         m_event.sendEvent(msg.getSeqId(),
@@ -314,8 +355,14 @@ PhaseId CampaignPhaseVp::vpmActivate(Message& msg)
 PhaseId CampaignPhaseVp::vpmCancel(Message& msg)
 {
     constexpr StsId stsId{StsId::kActivating};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmCancelReq* const req = dynamic_cast<VpmCancelReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVpmCancel) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Error(m_paraRef.log) << "not VpmCancelReq message";
+        m_event.sendEvent(msg.getSeqId(),
+                          EventId::EventUcmmProvider,
+                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmCancel), swupdate::com::ErrorCode::WrongMessageType));
+        return changeSts(StsId::kIdle);
+    }
+    const VpmCancelReq* const req = static_cast<VpmCancelReq*>(&msg);
     if (nullptr == req) {
         Log_Error(m_paraRef.log) << "not VpmCancelReq message";
         m_event.sendEvent(msg.getSeqId(),
@@ -334,8 +381,14 @@ PhaseId CampaignPhaseVp::vpmCancel(Message& msg)
 PhaseId CampaignPhaseVp::vpmRevert(Message& msg)
 {
     constexpr StsId stsId{StsId::kActivating};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmRevertReq* const req = dynamic_cast<VpmRevertReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVpmRevert) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Error(m_paraRef.log) << "not VpmRevertReq message";
+        m_event.sendEvent(msg.getSeqId(),
+                          EventId::EventUcmmProvider,
+                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmRevert), swupdate::com::ErrorCode::WrongMessageType));
+        return changeSts(StsId::kIdle);
+    }
+    const VpmRevertReq* const req = static_cast<VpmRevertReq*>(&msg);
     if (req == nullptr) {
         Log_Error(m_paraRef.log) << "not VpmRevertReq message";
         m_event.sendEvent(msg.getSeqId(),
@@ -353,8 +406,14 @@ PhaseId CampaignPhaseVp::vpmRevert(Message& msg)
 PhaseId CampaignPhaseVp::checkVPackage(Message& msg)
 {
     constexpr StsId stsId{StsId::kDone};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const CheckVPackageInd* const rmsg = dynamic_cast<CheckVPackageInd*>(&msg);
+    if ((msg.getMsgId() != MsgId::kCheckVPackage) || (msg.getMsgType() != MsgType::kEvtInd)) {
+        Log_Warn(m_paraRef.log) << "not CheckVPackageInd msg";
+        m_event.sendEvent(msg.getSeqId(),
+                          EventId::EventUcmmProvider,
+                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::WrongMessageType));
+        return changeSts(StsId::kIdle);
+    }
+    const CheckVPackageInd* const rmsg = static_cast<CheckVPackageInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not CheckVPackageInd msg";
         m_event.sendEvent(msg.getSeqId(),

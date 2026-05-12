@@ -120,18 +120,6 @@ private:
     };
 };
 
-static const Map<FuncHistory::StsId, String> funcHistoryStsMapStr =
-    {
-        {FuncHistory::StsId::kIdle, "kIdle"},
-        {FuncHistory::StsId::kGetHistory, "kGetHistory"},
-    };
-
-inline std::ostringstream& operator<<(std::ostringstream& out, const FuncHistory::StsId& stsId)
-{
-    out << "StsId::" << funcHistoryStsMapStr.at(stsId);
-    return out;
-}
-
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

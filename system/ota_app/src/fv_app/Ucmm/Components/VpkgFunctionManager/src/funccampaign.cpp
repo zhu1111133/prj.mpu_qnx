@@ -39,6 +39,25 @@ namespace ucmm
 {
 using bosch::bsw::swupdate::com::EventId;
 
+namespace {
+const Map<PhaseId, String> phaseMapStr =
+    {
+        {PhaseId::kIdle, "kIdle"},
+        {PhaseId::kVp, "kVp"},
+        {PhaseId::kSwp, "kSwp"},
+        {PhaseId::kActivating, "kActivating"},
+        {PhaseId::kFinishing, "kFinishing"},
+        {PhaseId::kCancelling, "kCancelling"},
+        {PhaseId::kError, "kError"}};
+
+std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId)
+{
+    out << "PhaseId::" << phaseMapStr.at(phaseId);
+
+    return out;
+}
+} // namespace
+
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncCampaign::proc(Message& msg)
 {

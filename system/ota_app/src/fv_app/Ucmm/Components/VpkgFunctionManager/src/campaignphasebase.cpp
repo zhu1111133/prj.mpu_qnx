@@ -100,8 +100,11 @@ PhaseId CampaignPhaseBase::vpmGetUpgradeResult(Message& msg)
 PhaseId CampaignPhaseBase::pmGetUpgradeResult(Message& msg)
 {
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmGetUpgradeResultRes* const rmsg = dynamic_cast<UcmGetUpgradeResultRes*>(&msg);
+        if ((msg.getMsgId() != MsgId::kPmGetUpgradeResult) || (msg.getMsgType() != MsgType::kPrcRes)) {
+            Log_Warn(m_paraRef.log) << "not UcmGetUpgradeResultRes msg";
+            return m_phaseId;
+        }
+        const UcmGetUpgradeResultRes* const rmsg = static_cast<UcmGetUpgradeResultRes*>(&msg);
         if (rmsg == nullptr) {
             Log_Warn(m_paraRef.log) << "not UcmGetUpgradeResultRes msg";
             return m_phaseId;
@@ -125,7 +128,11 @@ PhaseId CampaignPhaseBase::vdaGetSwProcessProgress(Message& msg)
 PhaseId CampaignPhaseBase::vpmGetCampaignHistory(Message& msg)
 {
     STUB;
-    const VpmGetCampaignHistoryReq* const msgReq = dynamic_cast<VpmGetCampaignHistoryReq*>(&msg);
+    if ((msg.getMsgId() != MsgId::kVpmGetCampaignHistory) || (msg.getMsgType() != MsgType::kPrcReq)) {
+        Log_Warn(m_paraRef.log) << "not VpmGetCampaignHistoryReq msg";
+        return m_phaseId;
+    }
+    const VpmGetCampaignHistoryReq* const msgReq = static_cast<VpmGetCampaignHistoryReq*>(&msg);
     if (msgReq != nullptr) {
         m_event.sendEvent(msg.getSeqId(),
                           EventId::EventUcmRequesterMgr,
@@ -139,8 +146,11 @@ PhaseId CampaignPhaseBase::pmGetCampaignHistory(Message& msg)
 {
     STUB;
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmGetHistoryRes* const rmsg = dynamic_cast<UcmGetHistoryRes*>(&msg);
+        if ((msg.getMsgId() != MsgId::kPmGetHistory) || (msg.getMsgType() != MsgType::kPrcRes)) {
+            Log_Warn(m_paraRef.log) << "not UcmGetHistoryRes msg";
+            return m_phaseId;
+        }
+        const UcmGetHistoryRes* const rmsg = static_cast<UcmGetHistoryRes*>(&msg);
         if (rmsg == nullptr) {
             Log_Warn(m_paraRef.log) << "not UcmGetHistoryRes msg";
             return m_phaseId;

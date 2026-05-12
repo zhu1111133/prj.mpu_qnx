@@ -269,21 +269,6 @@ private:
     };
 };
 
-static const Map<CampaignPhaseActivate::StsId, String> activateStsMapStr =
-    {
-        {CampaignPhaseActivate::StsId::kIdle, "kIdle"},
-        {CampaignPhaseActivate::StsId::kApproving, "kApproving"},
-        {CampaignPhaseActivate::StsId::kWorking, "kWorking"},
-        {CampaignPhaseActivate::StsId::kCancelling, "kCancelling"},
-        {CampaignPhaseActivate::StsId::kDone, "kDone"},
-    };
-
-inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseActivate::StsId& stsId)
-{
-    out << "StsId::" << activateStsMapStr.at(stsId);
-    return out;
-}
-
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

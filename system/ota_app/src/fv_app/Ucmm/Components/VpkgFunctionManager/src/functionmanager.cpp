@@ -44,6 +44,25 @@ using bosch::bsw::swupdate::com::SeqId;
 using ARATypes::CampaignStateType;
 using ARATypes::TransferStateType;
 
+namespace {
+const Map<FuncId, String> funmap =
+    {
+        {FuncId::kinit, "kinit"},
+        {FuncId::kIdle, "kIdle"},
+        {FuncId::kSync, "kSync"},
+        {FuncId::kCampaign, "kCampaign"},
+        {FuncId::kDelPkg, "kDelPkg"},
+        {FuncId::kHistory, "kHistory"},
+        {FuncId::kError, "kError"}};
+
+std::ostringstream& operator<<(std::ostringstream& out, const FuncId& funcId)
+{
+    out << "FuncId::" << funmap.at(funcId);
+
+    return out;
+}
+} // namespace
+
 CampaignStateType FunctionManager::m_curState{CampaignStateType::kIdle};
 TransferStateType FunctionManager::m_cur_transfer_state{TransferStateType::kIdle};
 
