@@ -85,6 +85,16 @@ TEST_F(ExeOTAClientTest, MainReturnsSuccessWithPayloadArg)
     EXPECT_EQ(ret, 0);
 }
 
+TEST_F(ExeOTAClientTest, MainReturnsSuccessWhenPayloadArgIsNull)
+{
+    Executable::stopMain.store(true);
+    char* argv[] = {const_cast<char*>("otaclient"), nullptr};
+
+    const int ret = Exe_OTAClient_main(2, argv);
+
+    EXPECT_EQ(ret, 0);
+}
+
 TEST_F(ExeOTAClientTest, MainExitsLoopAfterSignalFromAnotherThread)
 {
     std::thread stopper([] {
