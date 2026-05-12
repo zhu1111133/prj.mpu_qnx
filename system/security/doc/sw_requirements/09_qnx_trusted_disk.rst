@@ -152,8 +152,8 @@ QTD Partitions Mounting
    :id: REQ_SW_SYSTEM_SECURITY_QTD_09
    :da_safety_integrity: ASIL B 
    :derives: CB_276419, CB_276375
-   :da_general_comment: Reviewed by NJN6KOR, VMT2KOR, UGA5KOR
-   :da_safety_relevance: Yes
+   :da_general_comment: Reviewed by NJN6KOR, VMT2KOR, UGA5KOR.
+   :da_safety_relevance: FUSA
    :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Agreed
