@@ -1,5 +1,5 @@
-#ifndef DIAG_APP_SOFT_RESET_H
-#define DIAG_APP_SOFT_RESET_H
+#ifndef DIAG_APP_PPJ_FVG4_SOFT_RESET_H_
+#define DIAG_APP_PPJ_FVG4_SOFT_RESET_H_
 
 
 #include <ara/diag/ecu_reset_request.h>
@@ -16,7 +16,7 @@ class EcuResetSoftResetHandler
 {
 public:
    
-   explicit EcuResetSoftResetHandler( const ara::core::StringView& root_ctx );
+   EcuResetSoftResetHandler( const ara::core::StringView& root_ctx );
 
  
    ~EcuResetSoftResetHandler() override;
@@ -36,4 +36,4 @@ private:
 
 } // namespace diagapp
 
-#endif // DIAG_APP_RESET_H
+#endif // DIAG_APP_PPJ_FVG4_SOFT_RESET_H_
