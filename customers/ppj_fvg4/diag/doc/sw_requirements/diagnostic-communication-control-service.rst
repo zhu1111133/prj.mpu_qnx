@@ -141,3 +141,23 @@ DIAGNOSTICS COMMUNICATION CONTROL SERVICE Software Requirements
      When any of the above preconditions is not met.
     Request code : 28 00 F1 (Make sure invalid precondition is set and send any valid request message)
     Response code : 7F 28 22
+
+
+   .. req-sw:: CommunicationControl service from extended to default
+   :id: REQ_SW_DIAG_COMMUNICATIONCONTROL_06
+   :da_safety_integrity: QM
+   :derives: 
+   :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Communication control
+   :da_safety_relevance: NO
+   :da_security_relevance: Yes
+   :da_status: Submitted
+   :da_req_category: REQ
+   :da_verification_criteria: a) SW is flashed and running
+                              b) Send valid request in extended session : 28 01 F3(valid is extended)
+                              c) postive response 68 01  is expected.
+   :da_cfr_index: Low
+
+   The Diag_App shall send a positive response for CommunicationControl request with Communication Type 0xF3 with relevant messages disabled in can trace.
+   If extended session is switched to default ,then disabled messages will be enabled due to this session change
