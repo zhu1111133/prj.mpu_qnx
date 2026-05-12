@@ -90,6 +90,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: true
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -190,6 +191,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -277,6 +279,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -344,7 +347,6 @@ parameters:
         enabled: false
         artifactory_upload: false
 
-
     - name: cpj_nissan_pk2c
       build:
         enabled: true
@@ -365,6 +367,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -452,6 +455,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -539,6 +543,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -628,6 +633,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -717,6 +723,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -806,6 +813,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -894,6 +902,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -974,6 +983,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -1059,6 +1069,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -1139,6 +1150,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
