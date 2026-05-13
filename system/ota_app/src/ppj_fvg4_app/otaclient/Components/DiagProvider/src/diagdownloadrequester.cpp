@@ -63,11 +63,11 @@ inline const bosch::bsw::otaclient::checker::ServiceCheckStrategy* FindStrategy(
 {
     const auto& strategies = bosch::bsw::otaclient::checker::g_serviceStrategies;
     const auto it = std::find_if(
-        strategies.begin(),
-        strategies.end(),
-        [sid](const bosch::bsw::otaclient::checker::ServiceCheckStrategy& strategy) { return strategy.serviceId == sid; });
+        strategies.cbegin(),
+        strategies.cend(),
+        [sid](const bosch::bsw::otaclient::checker::ServiceCheckStrategy& strategy) -> bool { return strategy.serviceId == sid; });
 
-    return (it != strategies.end()) ? &(*it) : nullptr;
+    return (it != strategies.cend()) ? &(*it) : nullptr;
 }
 }  // namespace
 
@@ -127,7 +127,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
     ctx.transferDirection = m_transferDirection;
     ctx.identifiedSubId = 0u;    // set subid to 0
 
-    const checker::ServiceCheckStrategy* strategyPtr = FindStrategy(static_cast<uint16_t>(sid));
+    const checker::ServiceCheckStrategy* const strategyPtr = FindStrategy(static_cast<uint16_t>(sid));
     // coco begin validated: stub g_serviceStrategies contains all tested SIDs; nullptr unreachable in UT.
     if (strategyPtr == nullptr) {
         Log_Error(m_paraRef.log) << "Config Error: No strategy found for SID 0x" << std::hex << static_cast<int>(sid);

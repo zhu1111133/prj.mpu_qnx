@@ -32,7 +32,6 @@
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1050, 2009, 2322, 2328, 2336, 2442, 2528, 2976, 2981, 3143, 3168, 3400, 3700, 3702, 3722, 3726, 3803, 4117, 4126, 4140, 4151, 4208, 4400, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */
-/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
 
@@ -471,9 +470,9 @@ void VdaRequester::notifyProgress()
 
     DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
 /* PRQA S 3803 ++ */
-    Percent progress = m_paraRef.dataMgr->getProgress();
-    String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
-    ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
+    const Percent progress = m_paraRef.dataMgr->getProgress();
+    const String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
+    const ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
 
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     auto msgPtr = std::make_unique<DiagGetResultInd>(diagResult, progress);
