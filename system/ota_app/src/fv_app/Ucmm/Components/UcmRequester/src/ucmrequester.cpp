@@ -122,7 +122,7 @@ void UCMRequester::reqTransferStart(Message& msg)
         return;
     }
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
-    const ara::core::Future<ara::ucm::pkgmgr::OutputTransferStart> future = m_araproxy->TransferStart(ucmreq->getSize());
+    ara::core::Future<ara::ucm::pkgmgr::OutputTransferStart> future = m_araproxy->TransferStart(ucmreq->getSize());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqTransferStart";
@@ -171,7 +171,7 @@ void UCMRequester::reqTransferData(Message& msg)
     }
     //Log_Trace(m_paraRef.log) << "TransferData " << ucmreq->getSeqId();
     incTransferDataCnt();
-    const ara::core::Future<ara::ucm::pkgmgr::OutputTransferData> future = m_araproxy->TransferData(ucmreq->getId(), ucmreq->getData(), ucmreq->getBlockCounter());
+    ara::core::Future<ara::ucm::pkgmgr::OutputTransferData> future = m_araproxy->TransferData(ucmreq->getId(), ucmreq->getData(), ucmreq->getBlockCounter());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqTransferData";
@@ -221,7 +221,7 @@ void UCMRequester::reqTransferExit(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    const ara::core::Future<ara::ucm::pkgmgr::OutputTransferExit> future = m_araproxy->TransferExit(ucmreq->getId());
+    ara::core::Future<ara::ucm::pkgmgr::OutputTransferExit> future = m_araproxy->TransferExit(ucmreq->getId());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqTransferExit";
@@ -278,7 +278,7 @@ void UCMRequester::reqProcessSwPackage(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    const ara::core::Future<ara::ucm::pkgmgr::OutputProcessSwPackage> future = m_araproxy->ProcessSwPackage(ucmreq->getId());
+    ara::core::Future<ara::ucm::pkgmgr::OutputProcessSwPackage> future = m_araproxy->ProcessSwPackage(ucmreq->getId());
     // wait_for will return immediately once future is ready
     // Workaround: There is bug in ara::com communication between master and slave: if the method call needs more than 10 minutes, requester
     // never receives the response from provider. We wait less time than otaclient(30 minutes) here, then we won't block revert reqRevertProcessedSwPackages()
@@ -332,7 +332,7 @@ void UCMRequester::reqRevertProcessedSwPackages(Message& msg)
         return;
     }
     Log_Info(m_paraRef.log) << m_ucmId << " reverting";
-    const ara::core::Future<ara::ucm::pkgmgr::OutputRevertProcessedSwPackages> future = m_araproxy->RevertProcessedSwPackages();
+    ara::core::Future<ara::ucm::pkgmgr::OutputRevertProcessedSwPackages> future = m_araproxy->RevertProcessedSwPackages();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at(30 minutes) UCMRequester::reqRevertProcessedSwPackages";
@@ -385,7 +385,7 @@ void UCMRequester::reqRollback(Message& msg)
         return;
     }
     Log_Info(m_paraRef.log) << m_ucmId << " rollbacking";
-    const ara::core::Future<ara::ucm::pkgmgr::OutputRollback> future = m_araproxy->Rollback();
+    ara::core::Future<ara::ucm::pkgmgr::OutputRollback> future = m_araproxy->Rollback();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqRollback";
@@ -436,7 +436,7 @@ void UCMRequester::reqActivate(Message& msg)
         return;
     }
     Log_Info(m_paraRef.log) << m_ucmId << " activating";
-    const ara::core::Future<ara::ucm::pkgmgr::OutputActivate> future = m_araproxy->Activate();
+    ara::core::Future<ara::ucm::pkgmgr::OutputActivate> future = m_araproxy->Activate();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqActivate";
@@ -488,7 +488,7 @@ void UCMRequester::reqFinish(Message& msg)
 
     Log_Info(m_paraRef.log) << m_ucmId << " finishing";
 
-    const ara::core::Future<ara::ucm::pkgmgr::OutputFinish> future = m_araproxy->Finish();
+    ara::core::Future<ara::ucm::pkgmgr::OutputFinish> future = m_araproxy->Finish();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at(30 minutes) UCMRequester::reqFinish";
