@@ -197,7 +197,7 @@ steps:
 - bash: |
     set -exo pipefail
     # Search and replace in all compile_commands.json files in the chipcode directory
-    find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
+    find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/release-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
       echo "Processing: $file"
       sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
       sed -i "s|${CONAN_HOME}|AGENT_CONAN_HOME|g" "$file"
@@ -208,7 +208,7 @@ steps:
 - bash: |
     set -exo pipefail
     # Combine all compile_commands.json files into one using the script
-    $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json'
+    $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/release-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json'
   displayName: Combine all compile_commands.json files inside boschadpter into one for archiving
   continueOnError: true
 
@@ -218,7 +218,7 @@ steps:
 
     # Find the oldest datetime folder in log directory, in a build it usually have 2 logs folder, the build log and packing image log.
     # The build log has older timestamp than the packing image log folder, that why we find the oldest one.
-    LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/log"
+    LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/release-qnx-64/log"
     BUILD_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | head -1)
 
     if [ -n "$BUILD_LOG_DIR" ]; then
@@ -251,7 +251,7 @@ steps:
 - task: ArchiveFiles@2
   displayName: Archive img_packages
   inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages'
+    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/release-qnx-64/target/product/img_packages'
     archiveType: 'tar'
     tarCompression: 'gz'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/img_packages.tar.gz'
@@ -261,7 +261,7 @@ steps:
 - task: ArchiveFiles@2
   displayName: Archive xmodem_tools
   inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/xmodem_tools'
+    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/release-qnx-64/target/product/xmodem_tools'
     archiveType: 'tar'
     tarCompression: 'gz'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/xmodem_tools.tar.gz'
@@ -341,7 +341,7 @@ steps:
 - task: CopyFiles@2
   displayName: Copy build artifacts
   inputs:
-    SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64
+    SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/release-qnx-64
     Contents: |
       log/**/*
       build/boschadpter/packages/**/*.json
