@@ -366,6 +366,13 @@ TEST(CampaignPhaseCancelTest, PmFinishResInRollbackStateStaysInCurrentState)
     EXPECT_EQ(phaseId, PhaseId::kCancelling);
 }
 
+TEST(CampaignPhaseCancelTest, CancelStsIdStreamOperator)
+{
+    std::ostringstream oss;
+    bosch::bsw::ucmm::operator<<(oss, CampaignPhaseCancel::StsId::kIdle);
+    EXPECT_FALSE(oss.str().empty());
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

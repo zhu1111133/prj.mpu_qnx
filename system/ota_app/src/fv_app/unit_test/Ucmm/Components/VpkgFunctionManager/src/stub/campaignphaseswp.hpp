@@ -177,6 +177,8 @@ private:
     bool m_parallel{true};
 };
 
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseSwp::StsId& stsId);
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

@@ -292,6 +292,13 @@ TEST_F(CampaignPhaseVpTest, PrepareWorkDirCreateBaseDirFails)
     swupdate::utl::g_createPathResult = true;
 }
 
+TEST_F(CampaignPhaseVpTest, VpStsIdStreamOperator)
+{
+    std::ostringstream oss;
+    bosch::bsw::ucmm::operator<<(oss, CampaignPhaseVp::StsId::kIdle);
+    EXPECT_FALSE(oss.str().empty());
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

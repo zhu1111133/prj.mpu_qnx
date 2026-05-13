@@ -568,6 +568,13 @@ TEST_F(CampaignPhaseActivateTest, VpmRollbackWithExistingVpkgSkipsCreation)
     EXPECT_TRUE(p == PhaseId::kCancelling || p == PhaseId::kActivating);
 }
 
+TEST_F(CampaignPhaseActivateTest, ActivateStsIdStreamOperator)
+{
+    std::ostringstream oss;
+    bosch::bsw::ucmm::operator<<(oss, CampaignPhaseActivate::StsId::kIdle);
+    EXPECT_FALSE(oss.str().empty());
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

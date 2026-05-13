@@ -1461,6 +1461,13 @@ TEST_F(CampaignPhaseSwpTest, PmCurrentStatusInWaitReadyState)
     EXPECT_EQ(p, PhaseId::kSwp);
 }
 
+TEST_F(CampaignPhaseSwpTest, SwpStsIdStreamOperator)
+{
+    std::ostringstream oss;
+    bosch::bsw::ucmm::operator<<(oss, CampaignPhaseSwp::StsId::kIdle);
+    EXPECT_FALSE(oss.str().empty());
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch
