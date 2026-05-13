@@ -19,6 +19,7 @@ using swupdate::com::Event;
 using swupdate::com::EventId;
 using swupdate::com::Message;
 using swupdate::com::MsgId;
+using swupdate::com::MsgType;
 using swupdate::com::SeqId;
 using swupdate::log::Logger;
 using swupdate::per::Persistence;

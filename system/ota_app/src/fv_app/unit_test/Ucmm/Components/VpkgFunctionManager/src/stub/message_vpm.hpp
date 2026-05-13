@@ -29,7 +29,7 @@ class VpmTransferVehiclePackageRes : public swupdate::com::Message
 {
 public:
     explicit VpmTransferVehiclePackageRes(ARATypes::TransferIdType id = {})
-        : Message(swupdate::com::MsgId::kVpmTransferVehiclePackage)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferVehiclePackage)
         , m_id(std::move(id))
     {
     }
@@ -59,7 +59,7 @@ class VpmTransferStartRes : public swupdate::com::Message
 {
 public:
     explicit VpmTransferStartRes(ARATypes::TransferIdType id = {})
-        : Message(swupdate::com::MsgId::kVpmTransferStart)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferStart)
         , m_id(std::move(id))
     {
     }
@@ -93,7 +93,7 @@ class VpmTransferDataRes : public swupdate::com::Message
 {
 public:
     VpmTransferDataRes()
-        : Message(swupdate::com::MsgId::kVpmTransferData)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferData)
     {
     }
 };
@@ -117,7 +117,7 @@ class VpmTransferExitRes : public swupdate::com::Message
 {
 public:
     VpmTransferExitRes()
-        : Message(swupdate::com::MsgId::kVpmTransferExit)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferExit)
     {
     }
 };
@@ -141,7 +141,7 @@ class VpmDeleteTransferRes : public swupdate::com::Message
 {
 public:
     VpmDeleteTransferRes()
-        : Message(swupdate::com::MsgId::kVpmDeleteTransfer)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmDeleteTransfer)
     {
     }
 };
@@ -150,7 +150,7 @@ class VpmRequestedPackageReq : public swupdate::com::Message
 {
 public:
     explicit VpmRequestedPackageReq(ARATypes::SwNameVersionType sw)
-        : Message(swupdate::com::MsgId::kVpmRequestedPackage)
+        : Message(swupdate::com::MsgType::kEvtReq, swupdate::com::MsgId::kVpmRequestedPackage)
         , m_sw(std::move(sw))
     {
     }
@@ -196,7 +196,7 @@ class VpmActivateRes : public swupdate::com::Message
 {
 public:
     VpmActivateRes()
-        : Message(swupdate::com::MsgId::kVpmActivate)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmActivate)
     {
     }
 };
@@ -205,7 +205,7 @@ class VpmRevertRes : public swupdate::com::Message
 {
 public:
     VpmRevertRes()
-        : Message(swupdate::com::MsgId::kVpmRevert)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmRevert)
     {
     }
 };
@@ -214,7 +214,7 @@ class VpmRollbackRes : public swupdate::com::Message
 {
 public:
     VpmRollbackRes()
-        : Message(swupdate::com::MsgId::kVpmRollback)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmRollback)
     {
     }
 };
@@ -223,7 +223,7 @@ class VpmFinishRes : public swupdate::com::Message
 {
 public:
     VpmFinishRes()
-        : Message(swupdate::com::MsgId::kVpmFinish)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmFinish)
     {
     }
 };
@@ -232,7 +232,7 @@ class VpmTransferStateReq : public swupdate::com::Message
 {
 public:
     explicit VpmTransferStateReq(ARATypes::TransferStateType state)
-        : Message(swupdate::com::MsgId::kVpmTransferState)
+        : Message(swupdate::com::MsgType::kEvtReq, swupdate::com::MsgId::kVpmTransferState)
         , m_state(state)
     {
     }
@@ -245,7 +245,7 @@ class VpmSafetyConditionsReq : public swupdate::com::Message
 {
 public:
     explicit VpmSafetyConditionsReq(ARATypes::SafetyConditionsVectorType conditions)
-        : Message(swupdate::com::MsgId::kVpmSafetyConditions)
+        : Message(swupdate::com::MsgType::kEvtReq, swupdate::com::MsgId::kVpmSafetyConditions)
         , m_conditions(std::move(conditions))
     {
     }
@@ -258,7 +258,7 @@ class VpmGetUpgradeResultRes : public swupdate::com::Message
 {
 public:
     explicit VpmGetUpgradeResultRes(ARATypes::UpgradeResultsType results)
-        : Message(swupdate::com::MsgId::kVpmGetUpgradeResult)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmGetUpgradeResult)
         , m_results(std::move(results))
     {
     }
@@ -289,7 +289,7 @@ class VpmGetCampaignHistoryRes : public swupdate::com::Message
 {
 public:
     explicit VpmGetCampaignHistoryRes(ARATypes::CampaignHistoryType history)
-        : Message(swupdate::com::MsgId::kVpmGetCampaignHistory)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmGetCampaignHistory)
         , m_history(std::move(history))
     {
     }

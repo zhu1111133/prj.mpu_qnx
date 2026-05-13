@@ -32,7 +32,7 @@ class VdaDriverApprovalRes : public swupdate::com::Message
 {
 public:
     VdaDriverApprovalRes()
-        : Message(swupdate::com::MsgId::kVdaDriverApproval)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVdaDriverApproval)
     {
     }
 };
@@ -50,7 +50,7 @@ class VdaGetSwProcessProgressRes : public swupdate::com::Message
 {
 public:
     explicit VdaGetSwProcessProgressRes(UInt8)
-        : Message(swupdate::com::MsgId::kVdaGetSwProcessProgress)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVdaGetSwProcessProgress)
     {
     }
 };

@@ -146,7 +146,7 @@ class VdaGetCampaignHistoryRes : public swupdate::com::Message
 {
 public:
     explicit VdaGetCampaignHistoryRes(CampaignHistoryType history = {})
-        : Message(swupdate::com::MsgId::kVdaGetCampaignHistory)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kVdaGetCampaignHistory)
         , m_history(std::move(history))
     {
     }
@@ -161,7 +161,7 @@ class VdaGetSwClusterDescriptionRes : public swupdate::com::Message
 {
 public:
     explicit VdaGetSwClusterDescriptionRes(ARATypes::SwDescVectorType sw = {})
-        : Message(swupdate::com::MsgId::kVdaGetSwClusterDescription)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kVdaGetSwClusterDescription)
         , m_sw(std::move(sw))
     {
     }
@@ -176,7 +176,7 @@ class VdaGetSwPackageDescriptionRes : public swupdate::com::Message
 {
 public:
     explicit VdaGetSwPackageDescriptionRes(ARATypes::SwDescVectorType sw = {})
-        : Message(swupdate::com::MsgId::kVdaGetSwPackageDescription)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kVdaGetSwPackageDescription)
         , m_sw(std::move(sw))
     {
     }
@@ -191,7 +191,7 @@ class VdaGetSwTransferProgressRes : public swupdate::com::Message
 {
 public:
     explicit VdaGetSwTransferProgressRes(std::uint8_t p = 0U)
-        : Message(swupdate::com::MsgId::kVdaGetSwTransferProgress)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kVdaGetSwTransferProgress)
         , m_progress(p)
     {
     }
@@ -206,7 +206,7 @@ class VdaGetSwProcessProgressRes : public swupdate::com::Message
 {
 public:
     explicit VdaGetSwProcessProgressRes(std::uint8_t p = 0U)
-        : Message(swupdate::com::MsgId::kVdaGetSwProcessProgress)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kVdaGetSwProcessProgress)
         , m_progress(p)
     {
     }

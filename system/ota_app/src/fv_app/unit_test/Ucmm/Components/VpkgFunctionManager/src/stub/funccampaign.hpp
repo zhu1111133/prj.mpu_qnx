@@ -17,6 +17,7 @@ namespace bsw
 namespace ucmm
 {
 using bosch::bsw::swupdate::com::MsgId;
+using bosch::bsw::swupdate::com::MsgType;
 
 class FuncCampaign : public FunctionBase
 {

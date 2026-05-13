@@ -18,6 +18,7 @@ using swupdate::app::EventService;
 using swupdate::com::Event;
 using swupdate::com::Message;
 using swupdate::com::MsgId;
+using swupdate::com::MsgType;
 using swupdate::log::Logger;
 using swupdate::per::Persistence;
 

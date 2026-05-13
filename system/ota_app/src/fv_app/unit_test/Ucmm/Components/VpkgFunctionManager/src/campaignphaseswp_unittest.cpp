@@ -256,7 +256,7 @@ TEST_F(CampaignPhaseSwpTest, PmCurrentStatusUpdatesSubMgr)
 TEST_F(CampaignPhaseSwpTest, VpmTransferStartNullCastSendsError)
 {
     enterWorkingState();
-    swupdate::com::Message msg(swupdate::com::MsgId::kVpmTransferStart, 20U);
+    swupdate::com::Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVpmTransferStart, 20U);
     const auto p = phase->proc(msg);
     EXPECT_EQ(p, PhaseId::kSwp);
     ASSERT_FALSE(event->sentEvents.empty());
@@ -462,7 +462,7 @@ TEST_F(CampaignPhaseSwpTest, PmGetSwProcessProgressNullCastStaysInState)
 TEST_F(CampaignPhaseSwpTest, VdaDriverApprovalNullCastStaysInState)
 {
     enterApprovingState();
-    swupdate::com::Message msg(swupdate::com::MsgId::kVdaDriverApproval, 130U);
+    swupdate::com::Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVdaDriverApproval, 130U);
     const auto p = phase->proc(msg);
     EXPECT_EQ(p, PhaseId::kSwp);
 }
@@ -480,7 +480,7 @@ TEST_F(CampaignPhaseSwpTest, VdaDriverApprovalWithError)
 TEST_F(CampaignPhaseSwpTest, VsmSafetyStateNullCastStaysInState)
 {
     enterWorkingState();
-    swupdate::com::Message msg(swupdate::com::MsgId::kVsmSafetyState, 140U);
+    swupdate::com::Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVsmSafetyState, 140U);
     const auto p = phase->proc(msg);
     EXPECT_EQ(p, PhaseId::kSwp);
 }

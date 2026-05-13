@@ -170,7 +170,7 @@ class VpmTransferStartRes : public swupdate::com::Message
 {
 public:
     explicit VpmTransferStartRes(const ara::ucm::vpkgmgr::TransferIdType& tid = {})
-        : Message(swupdate::com::MsgId::kVpmTransferStart)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferStart)
         , m_tid(tid)
     {
     }
@@ -185,7 +185,7 @@ class VpmTransferVehiclePackageRes : public swupdate::com::Message
 {
 public:
     explicit VpmTransferVehiclePackageRes(const ara::ucm::vpkgmgr::TransferIdType& tid = {})
-        : Message(swupdate::com::MsgId::kVpmTransferVehiclePackage)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferVehiclePackage)
         , m_tid(tid)
     {
     }
@@ -200,7 +200,7 @@ class VpmGetCampaignHistoryRes : public swupdate::com::Message
 {
 public:
     explicit VpmGetCampaignHistoryRes(const ara::ucm::vpkgmgr::CampaignHistoryType& h = {})
-        : Message(swupdate::com::MsgId::kVpmGetCampaignHistory)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmGetCampaignHistory)
         , m_history(h)
     {
     }
@@ -215,7 +215,7 @@ class VpmTransferStateReq : public swupdate::com::Message
 {
 public:
     explicit VpmTransferStateReq(ara::ucm::vpkgmgr::TransferStateType s = ara::ucm::vpkgmgr::TransferStateType::kIdle)
-        : Message(swupdate::com::MsgId::kVpmTransferState)
+        : Message(swupdate::com::MsgType::kEvtReq, swupdate::com::MsgId::kVpmTransferState)
         , m_state(s)
     {
     }
@@ -230,7 +230,7 @@ class VpmRequestedPackageReq : public swupdate::com::Message
 {
 public:
     explicit VpmRequestedPackageReq(const ara::ucm::vpkgmgr::SwNameVersionType& pkg = {})
-        : Message(swupdate::com::MsgId::kVpmRequestedPackage)
+        : Message(swupdate::com::MsgType::kEvtReq, swupdate::com::MsgId::kVpmRequestedPackage)
         , m_pkg(pkg)
     {
     }
@@ -245,7 +245,7 @@ class VpmSafetyConditionsReq : public swupdate::com::Message
 {
 public:
     explicit VpmSafetyConditionsReq(const ara::ucm::vpkgmgr::SafetyConditionsVectorType& c = {})
-        : Message(swupdate::com::MsgId::kVpmSafetyConditions)
+        : Message(swupdate::com::MsgType::kEvtReq, swupdate::com::MsgId::kVpmSafetyConditions)
         , m_conds(c)
     {
     }
@@ -260,7 +260,7 @@ class VpmGetUpgradeResultRes : public swupdate::com::Message
 {
 public:
     explicit VpmGetUpgradeResultRes(const ara::ucm::vpkgmgr::UpgradeResultVectorType& r = {})
-        : Message(swupdate::com::MsgId::kVpmGetUpgradeResult)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmGetUpgradeResult)
         , m_results(r)
     {
     }

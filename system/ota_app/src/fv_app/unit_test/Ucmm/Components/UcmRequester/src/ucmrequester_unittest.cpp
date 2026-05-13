@@ -78,7 +78,7 @@ TEST_F(UCMRequesterTest, TransferStart_CastFail)
 {
     auto req = makeRequester();
     req->start();
-    swupdate::com::Message wrongMsg(swupdate::com::MsgId::kPmTransferStart, 1U);
+    swupdate::com::Message wrongMsg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kPmTransferStart, 1U);
     req->dispatch(swupdate::com::MsgId::kPmTransferStart, wrongMsg);
     SUCCEED();
 }
@@ -127,7 +127,7 @@ TEST_F(UCMRequesterTest, TransferData_CastFail)
 {
     auto req = makeRequester();
     req->start();
-    swupdate::com::Message wrongMsg(swupdate::com::MsgId::kPmTransferData, 1U);
+    swupdate::com::Message wrongMsg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kPmTransferData, 1U);
     req->dispatch(swupdate::com::MsgId::kPmTransferData, wrongMsg);
     SUCCEED();
 }
@@ -186,7 +186,7 @@ TEST_F(UCMRequesterTest, TransferExit_CastFail)
 {
     auto req = makeRequester();
     req->start();
-    swupdate::com::Message wrongMsg(swupdate::com::MsgId::kPmTransferExit, 1U);
+    swupdate::com::Message wrongMsg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kPmTransferExit, 1U);
     req->dispatch(swupdate::com::MsgId::kPmTransferExit, wrongMsg);
     SUCCEED();
 }
@@ -245,7 +245,7 @@ TEST_F(UCMRequesterTest, ProcessSwPackage_CastFail)
 {
     auto req = makeRequester();
     req->start();
-    swupdate::com::Message wrongMsg(swupdate::com::MsgId::kPmProcessSwPackage, 1U);
+    swupdate::com::Message wrongMsg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kPmProcessSwPackage, 1U);
     req->dispatch(swupdate::com::MsgId::kPmProcessSwPackage, wrongMsg);
     SUCCEED();
 }
@@ -304,7 +304,7 @@ TEST_F(UCMRequesterTest, Revert_CastFail)
 {
     auto req = makeRequester();
     req->start();
-    swupdate::com::Message wrongMsg(swupdate::com::MsgId::kPmRevertProcessedSwPackages, 1U);
+    swupdate::com::Message wrongMsg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kPmRevertProcessedSwPackages, 1U);
     req->dispatch(swupdate::com::MsgId::kPmRevertProcessedSwPackages, wrongMsg);
     SUCCEED();
 }
@@ -363,7 +363,7 @@ TEST_F(UCMRequesterTest, Rollback_CastFail)
 {
     auto req = makeRequester();
     req->start();
-    swupdate::com::Message wrongMsg(swupdate::com::MsgId::kPmRollback, 1U);
+    swupdate::com::Message wrongMsg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kPmRollback, 1U);
     req->dispatch(swupdate::com::MsgId::kPmRollback, wrongMsg);
     SUCCEED();
 }
@@ -422,7 +422,7 @@ TEST_F(UCMRequesterTest, Activate_CastFail)
 {
     auto req = makeRequester();
     req->start();
-    swupdate::com::Message wrongMsg(swupdate::com::MsgId::kPmActivate, 1U);
+    swupdate::com::Message wrongMsg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kPmActivate, 1U);
     req->dispatch(swupdate::com::MsgId::kPmActivate, wrongMsg);
     SUCCEED();
 }
@@ -481,7 +481,7 @@ TEST_F(UCMRequesterTest, Finish_CastFail)
 {
     auto req = makeRequester();
     req->start();
-    swupdate::com::Message wrongMsg(swupdate::com::MsgId::kPmFinish, 1U);
+    swupdate::com::Message wrongMsg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kPmFinish, 1U);
     req->dispatch(swupdate::com::MsgId::kPmFinish, wrongMsg);
     SUCCEED();
 }

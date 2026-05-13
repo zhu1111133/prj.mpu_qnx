@@ -251,7 +251,7 @@ TEST(CampaignPhaseBaseTest, VpmGetCampaignHistoryNullCastStaysInPhase)
     SubMgr subMgr(paraRef);
 
     TestCampaignPhaseBase base(paraRef, event, stepMgr, subMgr);
-    Message msg(swupdate::com::MsgId::kVpmGetCampaignHistory, 91U);
+    Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVpmGetCampaignHistory, 91U);
 
     const auto phaseId = base.vpmGetCampaignHistory(msg);
 

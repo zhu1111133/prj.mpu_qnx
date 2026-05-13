@@ -52,9 +52,11 @@ constexpr SeqId kNewSeqId = 0U;
 
 enum class MsgType : UInt8
 {
-    kPrcReq = 0U,
-    kPrcRes,
-    kEvtInd,
+    kError = 0U,
+    kPrcReq = 1U,
+    kPrcRes = 2U,
+    kEvtReq = 3U,
+    kEvtInd = 4U,
 };
 
 enum class MsgId : UInt32
@@ -239,6 +241,14 @@ class Message
 public:
     explicit Message(MsgId msgId = MsgId::kError, SeqId seqId = 0U)
         : m_msgType(MsgType::kPrcReq)
+        , m_msgId(msgId)
+        , m_seqId(seqId)
+        , m_srcId(EventId::EventFunctionManager)
+    {
+    }
+
+    Message(MsgType msgType, MsgId msgId, SeqId seqId = 0U)
+        : m_msgType(msgType)
         , m_msgId(msgId)
         , m_seqId(seqId)
         , m_srcId(EventId::EventFunctionManager)

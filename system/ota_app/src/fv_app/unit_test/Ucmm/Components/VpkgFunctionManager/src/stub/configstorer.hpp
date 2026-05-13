@@ -43,11 +43,7 @@ public:
     void PrintVehicleRolloutStep() {}
     void PrintDriverNotification() {}
 
-    static std::shared_ptr<ConfigStorer> get_instance()
-    {
-        static std::shared_ptr<ConfigStorer> inst = std::make_shared<ConfigStorer>();
-        return inst;
-    }
+    static std::shared_ptr<ConfigStorer> get_instance();
 
     const Vector<VehicleDriverNotification>& get_driver_notification() const& { return m_driver_notification; }
     const Vector<VehicleRolloutStep>& get_vehicle_rollout_step() const& { return m_vehicle_rollout_step; }

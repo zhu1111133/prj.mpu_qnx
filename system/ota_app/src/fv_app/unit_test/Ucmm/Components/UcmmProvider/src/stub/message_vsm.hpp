@@ -15,7 +15,7 @@ class VsmSafetyStateReq : public swupdate::com::Message
 {
 public:
     explicit VsmSafetyStateReq(const ara::ucm::vpkgmgr::SafetyStatesVectorType& s = {})
-        : Message(swupdate::com::MsgId::kVsmSafetyState)
+        : Message(swupdate::com::MsgType::kPrcReq, swupdate::com::MsgId::kVsmSafetyState)
         , m_states(s)
     {
     }

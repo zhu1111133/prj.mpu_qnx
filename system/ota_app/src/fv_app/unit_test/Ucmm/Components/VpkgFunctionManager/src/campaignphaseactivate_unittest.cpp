@@ -156,7 +156,7 @@ TEST_F(CampaignPhaseActivateTest, VpmCancelApInApprovingState)
 TEST_F(CampaignPhaseActivateTest, VdaDriverApprovalNullCast)
 {
     goToApproving();
-    swupdate::com::Message msg(swupdate::com::MsgId::kVdaDriverApproval, 30U);
+    swupdate::com::Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVdaDriverApproval, 30U);
     const auto p = phase->proc(msg);
     EXPECT_EQ(p, PhaseId::kActivating);
 }
@@ -202,7 +202,7 @@ TEST_F(CampaignPhaseActivateTest, VdaDriverApprovalNotApproved)
 TEST_F(CampaignPhaseActivateTest, VsmSafetyStateNullCast)
 {
     goToApproving();
-    swupdate::com::Message msg(swupdate::com::MsgId::kVsmSafetyState, 40U);
+    swupdate::com::Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVsmSafetyState, 40U);
     const auto p = phase->proc(msg);
     EXPECT_EQ(p, PhaseId::kActivating);
 }

@@ -32,7 +32,7 @@ class UcmTransferStartRes : public swupdate::com::Message
 {
 public:
     explicit UcmTransferStartRes(Bool result)
-        : Message(swupdate::com::MsgId::kPmTransferStart)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmTransferStart)
         , m_result(result)
     {
     }
@@ -70,7 +70,7 @@ class UcmTransferDataRes : public swupdate::com::Message
 {
 public:
     explicit UcmTransferDataRes(Bool result)
-        : Message(swupdate::com::MsgId::kPmTransferData)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmTransferData)
         , m_result(result)
     {
     }
@@ -100,7 +100,7 @@ class UcmTransferExitRes : public swupdate::com::Message
 {
 public:
     UcmTransferExitRes()
-        : Message(swupdate::com::MsgId::kPmTransferExit)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmTransferExit)
     {
     }
 };
@@ -118,7 +118,7 @@ class UcmProcessSwPackageRes : public swupdate::com::Message
 {
 public:
     explicit UcmProcessSwPackageRes(Bool result)
-        : Message(swupdate::com::MsgId::kPmProcessSwPackage)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmProcessSwPackage)
         , m_result(result)
     {
     }
@@ -139,7 +139,7 @@ class UcmGetUpgradeResultRes : public swupdate::com::Message
 {
 public:
     explicit UcmGetUpgradeResultRes(swupdate::com::UpgradeResultType)
-        : Message(swupdate::com::MsgId::kPmGetUpgradeResult)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmGetUpgradeResult)
     {
     }
 };
@@ -157,7 +157,7 @@ class UcmActivateRes : public swupdate::com::Message
 {
 public:
     explicit UcmActivateRes(Bool result)
-        : Message(swupdate::com::MsgId::kPmActivate)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmActivate)
         , m_result(result)
     {
     }
@@ -181,7 +181,7 @@ class UcmFinishRes : public swupdate::com::Message
 {
 public:
     explicit UcmFinishRes(Bool result)
-        : Message(swupdate::com::MsgId::kPmFinish)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmFinish)
         , m_result(result)
     {
     }
@@ -214,7 +214,7 @@ class UcmRevertProcessedSwPackagesRes : public swupdate::com::Message
 {
 public:
     explicit UcmRevertProcessedSwPackagesRes(Bool result)
-        : Message(swupdate::com::MsgId::kPmRevertProcessedSwPackages)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmRevertProcessedSwPackages)
         , m_result(result)
     {
     }
@@ -229,7 +229,7 @@ class UcmRollbackRes : public swupdate::com::Message
 {
 public:
     explicit UcmRollbackRes(Bool result)
-        : Message(swupdate::com::MsgId::kPmRollback)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmRollback)
         , m_result(result)
     {
     }

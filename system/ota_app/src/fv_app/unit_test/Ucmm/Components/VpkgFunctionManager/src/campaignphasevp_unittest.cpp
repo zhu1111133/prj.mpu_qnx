@@ -177,9 +177,10 @@ TEST_F(CampaignPhaseVpTest, DeleteTransferGoesIdle)
 TEST_F(CampaignPhaseVpTest, VpmActivateNullCastSendsError)
 {
     createPhase();
-    swupdate::com::Message msg(swupdate::com::MsgId::kVpmActivate, 50U);
+    swupdate::com::Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVpmActivate, 50U);
     const auto p = phase->proc(msg);
     EXPECT_EQ(p, PhaseId::kIdle);
+    ASSERT_FALSE(event->sentEvents.empty());
 }
 
 TEST_F(CampaignPhaseVpTest, VpmActivateForwardsToFunctionManager)
@@ -196,9 +197,10 @@ TEST_F(CampaignPhaseVpTest, VpmActivateForwardsToFunctionManager)
 TEST_F(CampaignPhaseVpTest, VpmCancelNullCastSendsError)
 {
     createPhase();
-    swupdate::com::Message msg(swupdate::com::MsgId::kVpmCancel, 60U);
+    swupdate::com::Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVpmCancel, 60U);
     const auto p = phase->proc(msg);
     EXPECT_EQ(p, PhaseId::kIdle);
+    ASSERT_FALSE(event->sentEvents.empty());
 }
 
 TEST_F(CampaignPhaseVpTest, VpmCancelForwardsToFunctionManager)
@@ -217,9 +219,10 @@ TEST_F(CampaignPhaseVpTest, VpmCancelForwardsToFunctionManager)
 TEST_F(CampaignPhaseVpTest, VpmRevertNullCastSendsError)
 {
     createPhase();
-    swupdate::com::Message msg(swupdate::com::MsgId::kVpmRevert, 70U);
+    swupdate::com::Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVpmRevert, 70U);
     const auto p = phase->proc(msg);
     EXPECT_EQ(p, PhaseId::kIdle);
+    ASSERT_FALSE(event->sentEvents.empty());
 }
 
 TEST_F(CampaignPhaseVpTest, VpmRevertForwardsToFunctionManager)

@@ -29,7 +29,7 @@ class VsmSafetyStateRes : public swupdate::com::Message
 {
 public:
     VsmSafetyStateRes()
-        : Message(swupdate::com::MsgId::kVsmSafetyState)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVsmSafetyState)
     {
     }
 };
@@ -54,7 +54,7 @@ class VsmVehicleCheckRes : public swupdate::com::Message
 {
 public:
     VsmVehicleCheckRes()
-        : Message(swupdate::com::MsgId::kVsmVehicleCheck)
+        : Message(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVsmVehicleCheck)
     {
     }
 };

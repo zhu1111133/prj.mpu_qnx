@@ -19,6 +19,7 @@ using swupdate::com::kNewSeqId;
 using swupdate::com::Message;
 using swupdate::com::SeqId;
 using swupdate::com::MsgId;
+using swupdate::com::MsgType;
 
 using ::ara::ucm::pkgmgr::vdi::OutputAllowCampaign;
 using ::ara::ucm::pkgmgr::vdi::OutputCancelCampaign;
