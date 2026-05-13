@@ -68,6 +68,8 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
     const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
     if (result == diagapp::IpcResult::Ok && response_msg[0] == NRC_78)
     {
+        std::cout << "[0x14] response_msg[0]: "
+                  << static_cast<unsigned int>(response_msg[0]) << std::endl;
         txid = response_msg[1];
         std::vector<std::uint8_t> poll_response(MAX_RESP_BUFFER_SIZE);
 
@@ -80,15 +82,21 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
             std::ignore = poll_result;
             if (poll_result == diagapp::IpcResult::Ok && poll_response[0] == NRC_78)
             {
+                std::cout << "if [0x14] poll_response[0]: "
+                          << static_cast<unsigned int>(poll_response[0]) << std::endl;
                 // Still pending
                 std::this_thread::sleep_for(std::chrono::milliseconds(10));
             }
             else if (poll_response[0] == POS_RESP_CLEAR_DTC)
             {
+                std::cout << "else if [0x14] poll_response[0]: "
+                          << static_cast<unsigned int>(poll_response[0]) << std::endl;
                 break;
             }
             else
             {
+                std::cout << " last else [0x14] poll_response[0]: "
+                          << static_cast<unsigned int>(poll_response[0]) << std::endl;
                 // Unexpected response
                 break;
             }
@@ -101,6 +109,8 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
     }
     else
     {
+        std::cout << "[0x14] response_msg[0]: "
+                  << static_cast<unsigned int>(response_msg[0]) << std::endl;
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
     }

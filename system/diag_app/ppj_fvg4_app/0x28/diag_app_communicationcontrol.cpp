@@ -63,6 +63,8 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     {
         if(response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT) 
         {
+            std::cout << "if [0x28] response_msg[0]: "
+                      << static_cast<unsigned int>(response_msg[ARRAY_INDEX_0]) << std::endl;
          
             promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
             return promise.get_future();
@@ -70,6 +72,8 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
         }  
         else if(response_msg[ARRAY_INDEX_0] == NRC_REQUEST_OUT_OF_RANGE) 
         {
+            std::cout << "else if [0x28] response_msg[0]: "
+                      << static_cast<unsigned int>(response_msg[ARRAY_INDEX_0]) << std::endl;
             
             promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
             return promise.get_future();
@@ -77,6 +81,8 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
         }
         else
         {
+            std::cout << "else [0x28] response_msg[0]: "
+                      << static_cast<unsigned int>(response_msg[ARRAY_INDEX_0]) << std::endl;
             // Positive response 
             ara::diag::GenericUDSService::OperationOutput output{};
             output.responseData = {response_msg[0]};
@@ -86,6 +92,8 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     }
     else
     {
+        std::cout << "last else [0x28] response_msg[0]: "
+                  << static_cast<unsigned int>(response_msg[ARRAY_INDEX_0]) << std::endl;
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
         return promise.get_future();
     }

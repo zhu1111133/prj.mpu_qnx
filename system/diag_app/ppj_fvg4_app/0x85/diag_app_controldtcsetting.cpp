@@ -60,12 +60,16 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
            const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
            if (result == diagapp::IpcResult::Ok && response_msg[0] == POS_RESP_CONTROL_DTC)
            {
+                std::cout << "if [0x85] response_msg[0]: "
+                          << static_cast<unsigned int>(response_msg[0]) << std::endl;
                 ara::diag::GenericUDSService::OperationOutput output{};
                 output.responseData = { subFunction };
                 promise.set_value(output);
            }
            else
            {
+               std::cout << "else [0x85] response_msg[0]: "
+                         << static_cast<unsigned int>(response_msg[0]) << std::endl;
                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
            }
         }

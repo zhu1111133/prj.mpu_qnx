@@ -50,16 +50,20 @@ namespace
 bool g_programming_session{false};
 constexpr std::uint8_t kProgrammingSession{0x02U};
 constexpr std::uint8_t kControlDtcSettingOn{0x01U};
+constexpr std::uint8_t kPositiveResponseCommControl{0x68U};
+constexpr std::uint8_t kPositiveResponseControlDtc{0xC5U};
 constexpr std::uint8_t kDefaultSession{0x01U};
 constexpr std::uint8_t kCommControlEnableRxAndTx{0x00U};
 constexpr std::uint8_t kCommControlNormalAndNetwork{0xF3U};
 std::atomic_bool g_enteredProgrammingSession{false};
 std::atomic_uint8_t g_lastSession{0U};
 std::atomic_bool g_returnedToDefaultSession{false};
+std::atomic_bool g_defaultSessionRestoreSent{false};
 std::atomic_uint8_t g_defaultTransitionPrevSession{0U};
 std::atomic_uint8_t g_prevNotifierSession{0U};
 std::atomic<bool> checkEnabled{false};
 std::atomic<bool> g_stopMainWorker{false};
+std::mutex g_diagIpcMutex{};
 constexpr const char* kOtaModeSignatureFile{"/ota/ota_mode_signature.txt"};
 constexpr std::string_view kOtaUpdateRequestedSignature{"FDE8"};
 constexpr std::string_view kOtaProcessRunningSignature{"5C91"};
@@ -194,7 +198,16 @@ void RegisterSessionChangeNotifiers()
                         g_defaultTransitionPrevSession.exchange(curr, std::memory_order_acq_rel);
                     if ((curr == kDefaultSession) && (oldDefaultSession != kDefaultSession))
                     {
-                        g_returnedToDefaultSession.store(true, std::memory_order_release);
+                        const bool alreadySent =
+                            g_defaultSessionRestoreSent.exchange(true, std::memory_order_acq_rel);
+                        if (alreadySent == false)
+                        {
+                            g_returnedToDefaultSession.store(true, std::memory_order_release);
+                        }
+                    }
+                    else if (curr != kDefaultSession)
+                    {
+                        g_defaultSessionRestoreSent.store(false, std::memory_order_release);
                     }
                 });
         }
@@ -295,11 +308,20 @@ bool EnableCommunicationControl(void)
         diagapp::SID_Comm_CControl,
         kCommControlEnableRxAndTx,
         kCommControlNormalAndNetwork};
-    const diagapp::IpcResult result = diagapp::ipc_send_msg(request_msg);
+    std::vector<std::uint8_t> response_msg(diagapp::MAX_RESP_BUFFER_SIZE, 0U);
+    const diagapp::IpcResult result = diagapp::ipc_request_response(request_msg, response_msg);
 
     if (result != diagapp::IpcResult::Ok)
     {
         std::cout << "[DIAG_IPC]: 0x28 enable request failed." << std::endl;
+        return false;
+    }
+
+    if ((response_msg.size() < 2U) ||
+        (response_msg[0] != kPositiveResponseCommControl) ||
+        (response_msg[1] != kCommControlEnableRxAndTx))
+    {
+        std::cout << "[DIAG_IPC]: 0x28 enable request returned unexpected response." << std::endl;
         return false;
     }
 
@@ -318,11 +340,20 @@ bool EnableControlDtcSetting(void)
     const std::vector<std::uint8_t> request_msg{
         diagapp::SID_CONTROL_DTC,
         kControlDtcSettingOn};
-    const diagapp::IpcResult result = diagapp::ipc_send_msg(request_msg);
+    std::vector<std::uint8_t> response_msg(diagapp::MAX_RESP_BUFFER_SIZE, 0U);
+    const diagapp::IpcResult result = diagapp::ipc_request_response(request_msg, response_msg);
 
     if (result != diagapp::IpcResult::Ok)
     {
         std::cout << "[DIAG_IPC]: 0x85 enable request failed." << std::endl;
+        return false;
+    }
+
+    if ((response_msg.size() < 2U) ||
+        (response_msg[0] != kPositiveResponseControlDtc) ||
+        (response_msg[1] != kControlDtcSettingOn))
+    {
+        std::cout << "[DIAG_IPC]: 0x85 enable request returned unexpected response." << std::endl;
         return false;
     }
 
@@ -398,30 +429,23 @@ namespace ipc_impl {
 namespace {
 void cleanup_ipc(); //PRQA S 2000
 
-IpcHalSendResult ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, IpcHalLength len)
+// PRQA S 2000, 4290, 3000, 3230, 4074, 3363, 3803 ++
+static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 {
-    IpcRetryCount retry_count{5};
-    IpcHalSendResult send_ret{0};
+    int retry_count = 5;
 
-    while (true)
+    while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
     {
-        send_ret = hb_ipcfhal_send(data, len, channel);
-        if (send_ret == len)
-        {
-            return 0;
-        }
-
-        if (retry_count == 0)
-        {
-            break;
-        }
-
-        --retry_count;
-        static_cast<void>(sleep(static_cast<unsigned int>(kSmpSleep1s)));
+        sleep(kSmpSleep1s); 
     }
 
-    std::cerr << "ipcfhal_send fail!" << std::endl;
-    return -1;
+    if (retry_count == 0)
+    {
+        printf("ipcfhal_send fail!\n");
+        return -1;
+    }
+
+    return 0;
 }
 } // namespace
 
@@ -709,15 +733,16 @@ namespace diagapp {
 
 // Implementation of the general request/response function
 IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std::vector<std::uint8_t>& response_msg) {
+    const std::lock_guard<std::mutex> lock(g_diagIpcMutex);
     // 1. Send the request to MCU
     // PRQA S 3804 # Return value intentionally ignored; side effects only
-    const IpcHalSendResult send_ret = ipcfhal_send(
+    int send_ret = ipcfhal_send(
         &ipcf_generic_ch_tx,
         request_msg.data(),
-        static_cast<IpcHalLength>(request_msg.size())
+        static_cast<int>(request_msg.size())
     );
     if (send_ret < 0) {
-        std::cerr << " send to MCU failed!" << std::endl;
+        printf(" send to MCU failed!\n");
         return IpcResult::NotOk;
     }
 
@@ -729,12 +754,8 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std
 
     response_msg.resize(max_response_len);
 
-    const std::int32_t timeout_ms = kResTimeoutVal;
-    const IpcHalReceiveResult recv_ret = hb_ipcfhal_recv(
-        response_msg.data(),
-        static_cast<std::uint32_t>(max_response_len),
-        static_cast<std::uint32_t>(timeout_ms),
-        &ipcf_generic_ch);
+    int32_t timeout_ms = kResTimeoutVal;
+    int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<std::uint32_t>(max_response_len), timeout_ms, &ipcf_generic_ch);
 
     if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
         std::cerr << "Recv timeout: ret=" << recv_ret << std::endl;
@@ -748,11 +769,16 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std
         return IpcResult::Ok;
     }
 }
-
 IpcResult ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg) {
+    std::cout << "[DIAG_IPC] Send-only data: ";
+    for (const std::uint8_t byte : transmit_msg)
+    {
+        std::cout << "0x" << std::hex << static_cast<unsigned int>(byte) << ' ';
+    }
+    std::cout << std::dec << std::endl;
+
     // PRQA S 3804 # Return value intentionally ignored; side effects only
-    const IpcHalSendResult send_ret =
-        ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<IpcHalLength>(transmit_msg.size()));
+    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<int>(transmit_msg.size()));
     if (send_ret < 0) {
         std::cerr << " send to MCU failed!" << std::endl;
         return IpcResult::NotOk;
@@ -779,6 +805,12 @@ IpcResult ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, s
         return IpcResult::NotOk;
     } else {
         buf.resize(static_cast<std::size_t>(recv_ret));
+        std::cout << "[DIAG_IPC] Receive-only data: ";
+        for (const std::uint8_t byte : buf)
+        {
+            std::cout << "0x" << std::hex << static_cast<unsigned int>(byte) << ' ';
+        }
+        std::cout << std::dec << std::endl;
         return IpcResult::Ok;
     }
 }
