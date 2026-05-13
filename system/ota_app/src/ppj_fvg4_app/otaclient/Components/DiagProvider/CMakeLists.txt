@@ -28,6 +28,7 @@ target_sources(${SOFTWARE_COMPONENT_NAME}
 link_and_include_autosar(${SOFTWARE_COMPONENT_NAME})
 link_and_include_poco(${SOFTWARE_COMPONENT_NAME})
 link_and_include_utility(${SOFTWARE_COMPONENT_NAME})
+link_and_include_horizon(${SOFTWARE_COMPONENT_NAME})
 
 ########   generate C++ src files from ARXML files  ########
 

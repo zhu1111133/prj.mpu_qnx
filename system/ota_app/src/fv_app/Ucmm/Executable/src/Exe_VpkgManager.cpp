@@ -54,6 +54,7 @@ namespace Executable
 extern "C" {
 /* PRQA S 3854 EOF #RB_DEVIATION_PJ-W3_qacpp_3854 */
 /* PRQA S 3855 EOF #RB_DEVIATION_PJ-W3_qacpp_3855 */
+// PRQA S 1509 EOF # RB_DEVIATION_PJ-W3_qacpp_1509
 static void signalHandler(std::int32_t signal) // PRQA S 2314 # Static required for C-linkage internal function
 {
     std::ignore = signal;

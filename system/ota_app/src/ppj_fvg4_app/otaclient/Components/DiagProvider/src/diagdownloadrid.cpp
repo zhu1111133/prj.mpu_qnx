@@ -29,6 +29,7 @@
 #include "serviceconditiontypes.hpp"
 #include <algorithm> // for find_if
 #include "otaclient_cmdline.hpp"
+#include "otaclient_clearslot.hpp"
 
 // PRQA S 2442, 5003, 4117, 2427, 4018 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
@@ -194,6 +195,24 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
+        auto cur_slot = ota_get_cur_slot();
+        Log_Info(m_paraRef.log) << "Current slot: " << static_cast<Int32>(cur_slot.slot);
+        //auto result = freeInactivePartition(cur_slot.slot);
+        //if (result.success) {
+        //    Log_Info(m_paraRef.log) << "Success Cleared " << result.freedDevices.size() << " partition(s)";
+        //    for (const auto& dev : result.freedDevices) {
+        //        Log_Info(m_paraRef.log) << "   - " << dev.full_path;
+        //    }
+        //} else {
+        //    Log_Error(m_paraRef.log) << "Failed: " << result.errorMsg;
+        //}
+
+        auto result = invalidateInactivePartition(cur_slot.slot);
+        if (result.success) {
+            Log_Info(m_paraRef.log) << "Success invalidated the opposite slot of " << static_cast<Int32>(cur_slot.slot);
+        } else {
+            Log_Error(m_paraRef.log) << "Failed: " << result.errorMsg;
+        }
 
         auto secureboot_result = ota_is_secureboot();
         if (secureboot_result.is_secureboot == false) {

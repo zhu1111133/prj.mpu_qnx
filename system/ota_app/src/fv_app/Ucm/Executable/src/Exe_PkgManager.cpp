@@ -102,7 +102,7 @@ inline const Char* logComponentName() { return "Exe_PkgManager"; }
 // PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
 // PRQA S 2427 EOF # RB_DEVIATION_PJ-W3_qacpp_2427
 // PRQA S 1509 EOF # Separate executable target; multiple 'main' definitions are in independent binaries, not linked together
-// PRQA S 1723 EOF # 1723 reused symbols across independent executables
+// PRQA S 1509 EOF # RB_DEVIATION_PJ-W3_qacpp_1509
 int main(int argc, char* argv[])
 {
     try {
