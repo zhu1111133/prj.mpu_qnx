@@ -661,7 +661,7 @@ void UCMMProvider::resTransferData(const Message& msg)
     TransferDataOutput out{ApplicationErrorType::Ok};
     if (!msg.isError()) {
         //VpmTransferDataRes& vpmres = static_cast<VpmTransferDataRes&>(msg);
-        //Log_Debug(m_paraRef.log) << __func__ << " transfer data ok";
+        //Log_Debug(m_paraRef.log) << "resTransferData transfer data ok";
     }
     else {
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
@@ -690,7 +690,7 @@ void UCMMProvider::resTransferExit(const Message& msg)
     TransferExitOutput out{ApplicationErrorType::Ok};
     if (!msg.isError()) {
         //VpmTransferExitRes& vpmres = static_cast<VpmTransferExitRes&>(msg);
-        Log_Debug(m_paraRef.log) << __func__ << " transfer exit ok";
+        Log_Debug(m_paraRef.log) << "resTransferExit transfer exit ok";
     }
     else {
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
@@ -719,7 +719,7 @@ void UCMMProvider::resTransferExit(const Message& msg)
 //    DeleteTransferOutput out{ApplicationErrorType::Ok};
 //    if (!msg.isError()) {
 //        //VpmDeleteTransferRes& vpmres = static_cast<VpmDeleteTransferRes&>(msg);
-//        Log_Debug(m_paraRef.log) << __func__ << " delete transfer ok";
+//        Log_Debug(m_paraRef.log) << "resDeleteTransfer delete transfer ok";
 //    }
 //    else {
 //        //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
@@ -745,7 +745,7 @@ void UCMMProvider::resTransferExit(const Message& msg)
 //    CancelOutput out{ApplicationErrorType::Ok};
 //    if (!msg.isError()) {
 //        //VpmCancelRes& vpmres = static_cast<VpmCancelRes&>(msg);
-//        Log_Debug(m_paraRef.log) << __func__ << " cancel ok";
+//        Log_Debug(m_paraRef.log) << "resCancel cancel ok";
 //    }
 //    else {
 //        //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
@@ -908,7 +908,7 @@ void UCMMProvider::resActivate(const Message& msg)
     VpmActivateOutput out{ApplicationErrorType::Ok};
     if (!msg.isError()) {
         //VpmActivateRes& vpmres = static_cast<VpmActivateRes&>(msg);
-        Log_Debug(m_paraRef.log) << __func__ << " activate ok";
+        Log_Debug(m_paraRef.log) << "resActivate activate ok";
     }
     else {
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
@@ -937,7 +937,7 @@ void UCMMProvider::resFinish(const Message& msg)
     VpmFinishOutput out{ApplicationErrorType::Ok};
     if (!msg.isError()) {
         //VpmFinishRes& vpmres = static_cast<VpmFinishRes&>(msg);
-        Log_Debug(m_paraRef.log) << __func__ << " finish ok";
+        Log_Debug(m_paraRef.log) << "resFinish finish ok";
     }
     else {
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
@@ -965,10 +965,10 @@ void UCMMProvider::resRevert(const Message& msg)
     VpmRevertOutput out{ApplicationErrorType::Ok};
     if (!msg.isError()) {
         //VpmRevertRes& vpmres = static_cast<VpmRevertRes&>(msg);
-        Log_Debug(m_paraRef.log) << __func__ << " revert ok";
+        Log_Debug(m_paraRef.log) << "resRevert revert ok";
     }
     else {
-        Log_Error(m_paraRef.log) << __func__ << " msg error: " << msg.getErrCode();
+        Log_Error(m_paraRef.log) << "resRevert msg error: " << msg.getErrCode();
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
         // workaround: set error code to the VpmRevertOutput, otaclient checks the Value is ApplicationErrorType::Ok or not
         //p->SetError(msg.getErrCode());
@@ -993,10 +993,10 @@ void UCMMProvider::resRollback(const Message& msg)
     STUB;
     VpmRollbackOutput out{ApplicationErrorType::Ok};
     if (!msg.isError()) {
-        Log_Debug(m_paraRef.log) << __func__ << " revert ok";
+        Log_Debug(m_paraRef.log) << "resRollback revert ok";
     }
     else {
-        Log_Error(m_paraRef.log) << __func__ << " msg error";
+        Log_Error(m_paraRef.log) << "resRollback msg error";
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
         // workaround: set error code to the VpmRollbackOutput, otaclient checks the Value is ApplicationErrorType::Ok or not
         //p->SetError(msg.getErrCode());

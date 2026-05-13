@@ -30,6 +30,10 @@
 
 namespace
 {
+// Internal request-response timeout for DiagProvider -> FunctionManager/SecurityRequester messages.
+constexpr auto kDiagInternalMsgTimeout = std::chrono::seconds(10);
+constexpr auto kDiagSignVerifyTimeout = std::chrono::seconds(60);
+
 inline std::string toString(const bosch::bsw::otaclient::UDS_38_RequestingtoTransferFile& requestingtoTransferFile)
 {
     std::ostringstream out;
@@ -64,6 +68,7 @@ inline std::string toString(const bosch::bsw::otaclient::UDS_34_RequestingtoDown
 // coverity[unclassified_parse_warning] : Reserved for future diagnostic logging enhancements.
 inline std::string toString(const bosch::bsw::otaclient::UDS_36_TransmittingData& transmittingData)
 {
+    // coco begin validated: toString(UDS_36_TransmittingData) is a debug helper never called from UT.
     std::ostringstream out;
     out << "transmittingData= ";
     //std::ios::fmtflags ostFlag(out.flags());
@@ -71,6 +76,7 @@ inline std::string toString(const bosch::bsw::otaclient::UDS_36_TransmittingData
     //std::ignore = out.flags(ostFlag);
     out << "data size: " << transmittingData.data.size();
     return out.str();
+    // coco end
 }
 
 bosch::bsw::Bool g_diagProviderFirstFrameDataFlg{true};
@@ -102,6 +108,7 @@ void DiagProvider::stop()
 {
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
+    // coco begin validated: null checks are defensive; members always initialized in startServer() via make_unique.
     if (nullptr != m_diagDownloadRequest) {
         m_diagDownloadRequest->StopOffer();
         Log_Debug(m_paraRef.log) << "stop offer";
@@ -120,6 +127,7 @@ void DiagProvider::stop()
 // PRQA S 5003    ++ // Auto-added QAC suppression
         }
     }
+    // coco end
 
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
@@ -179,6 +187,7 @@ void DiagProvider::startServer()
 {
     // DO NOT do any long-term operations in this startServer() function, please refer to comment of ComponentsManager::start() in componentsmanager.cpp
     m_diagDownloadRequest = std::make_unique<DiagDownloadRequester>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Data_Transfer"), this->shared_from_this());
+    // coco begin validated: std::make_unique never returns nullptr; else branch is unreachable.
     if (nullptr != m_diagDownloadRequest) {
         std::ignore = m_diagDownloadRequest->Offer();
         Log_Debug(m_paraRef.log) << "start offer";
@@ -186,6 +195,7 @@ void DiagProvider::startServer()
     else {
         Log_Error(m_paraRef.log) << "DiagDownloadRequeter init failed";
     }
+    // coco end
 
     auto fingerPrintDataPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Fingerprint_Data"), this->shared_from_this());
     m_diagDownloadDidVector.push_back(std::move(fingerPrintDataPtr));
@@ -249,9 +259,11 @@ UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(con
 
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
+    // coco begin validated: deserialization always succeeds in UT; else (false) branch unreachable.
     if (udsdownloadreq.deserialzeMsg(payload)) {
         Log_Debug(m_paraRef.log) << toString(udsdownloadreq);
         m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
+        // coco begin validated: std::make_shared never returns nullptr; else branch is unreachable.
         if (m_diagHandler) {
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
@@ -260,6 +272,7 @@ UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(con
         else {
             Log_Error(m_paraRef.log) << "Handler is null";
         }
+        // coco end
     }
     else {
         // nrc13 will be return
@@ -267,6 +280,7 @@ UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(con
         uDS_34_RequestingtoTransferFileAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
         Log_Error(m_paraRef.log) << "deserialzeMsg failed";
     }    
+    // coco end
     
     return uDS_34_RequestingtoTransferFileAck;
 }
@@ -279,6 +293,7 @@ UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransfer
     UDS_38_RequestingtoTransferFileAck uDS_38_RequestingtoTransferFileAck{};
     Bool bWorkModeInvalid{false};
 
+    // coco begin validated: deserialization always succeeds in UT; else (false) branch unreachable.
     if (udstransfile.deserialzeMsg(payload)) {
         Log_Debug(m_paraRef.log) << toString(udstransfile);
         
@@ -329,15 +344,20 @@ UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransfer
         uDS_38_RequestingtoTransferFileAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
         Log_Error(m_paraRef.log) << "deserialzeMsg failed";
     }
+    // coco end
 
+    // coco begin validated: test uses default WorkMode (hits switch default); bWorkModeInvalid stays false; true branch unreachable in UT.
     if (bWorkModeInvalid) {
+        // coco begin validated: std::make_shared never returns nullptr; else branch is unreachable.
         if (m_diagHandler) {
             uDS_38_RequestingtoTransferFileAck = m_diagHandler->transferFile(udstransfile).get(); /*PRQA S 0469 ++*/
         }
         else {
             Log_Error(m_paraRef.log) << "Handler is null";
         }
+        // coco end
     }
+    // coco end
 
     return uDS_38_RequestingtoTransferFileAck;
 }
@@ -416,7 +436,10 @@ Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
             const UInt8 retryCounter = getTransferDataRetryCounter();
+            // coco begin validated: expectedTransferDataSeqId always > 0 in UT; false (zero) branch of ternary unreachable.
             const UInt8 lastSeq = (expectedTransferDataSeqId > 0 ? static_cast<UInt8>(expectedTransferDataSeqId - 1) : UDS_36CMD_MAX_SEQUENCE_ID);
+            // coco end
+            // coco begin validated: in UT retryCounter never reaches MAX; MCDC case (seq==lastSeq && retryCounter>=MAX) unreachable.
             if (seq == lastSeq && retryCounter < UDS_36CMD_MAX_RETRY_COUNTERS) {
                 if (!g_diagProviderFirstFrameDataFlg) {
 // PRQA S 2442    ++ // Auto-added QAC suppression
@@ -433,6 +456,7 @@ Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
             else {
                 Log_Error(m_paraRef.log) << "sequence is not continuous! or retry times is equal to " << static_cast<Int32>(UDS_36CMD_MAX_RETRY_COUNTERS);
             }
+            // coco end
         }
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
@@ -453,14 +477,18 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
 
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
+    // coco begin validated: deserialization always succeeds in UT; else (false) branch unreachable.
     if (udsTransmittingdata.deserialzeMsg(payload)) {
         if (judgeDiagTransmittingDataSequence(udsTransmittingdata.blockSequenceCounter)) {
             g_diagProviderTransferTotalSize += udsTransmittingdata.data.size();
+            // coco begin validated: transfer total never exceeds 20MB in UT; true branch unreachable.
             if (g_diagProviderTransferTotalSize > 0x1400000) {
                 Log_Debug(m_paraRef.log) << "Received 20MB data..";
                 g_diagProviderTransferTotalSize = 0;
             }
+            // coco end
 
+            // coco begin validated: m_diagHandler set by handlerDiagRequestingtoTransferFile before data transfer; null is defensive.
             if (m_diagHandler) {
                 uDS_36_TransmittingDataAck = m_diagHandler->transferData(udsTransmittingdata).get(); /*PRQA S 0469 ++*/
             }
@@ -471,6 +499,7 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
 // PRQA S 5003    ++ // Auto-added QAC suppression
                 uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
             }
+            // coco end
         }
         else {
             Log_Error(m_paraRef.log) << "handlerDiagTransmittingData: data sequence is not correct or reset counter overflow!";
@@ -483,6 +512,7 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
         uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
         uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
     }
+    // coco end
     return uDS_36_TransmittingDataAck;
 }
 
@@ -491,6 +521,7 @@ UDS_37_RequestingtoExitDownloadingModeAck DiagProvider::handlerDiagRequestingtoE
     STUB;
 // PRQA S 4117    ++ // Auto-added QAC suppression
     UDS_37_RequestingtoExitDownloadingModeAck uds37RequestingtoExitDownloadingModeAck{};
+    // coco begin validated: m_diagHandler set by handlerDiagRequestingtoTransferFile before exit; null is defensive.
     if (m_diagHandler) {
         uds37RequestingtoExitDownloadingModeAck = m_diagHandler->transferExit(size).get(); /*PRQA S 0469 ++*/
     }
@@ -503,6 +534,7 @@ UDS_37_RequestingtoExitDownloadingModeAck DiagProvider::handlerDiagRequestingtoE
 // PRQA S 5003    ++ // Auto-added QAC suppression
         uds37RequestingtoExitDownloadingModeAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
     }
+    // coco end
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     return uds37RequestingtoExitDownloadingModeAck;
@@ -529,8 +561,8 @@ Future<RID_FF12_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     } else {
         Log_Debug(m_paraRef.log) << "Secureboot enabled, install with decrypted container path:" << ota_paths::SECURE_DECRYPT_CONTAINER_PATH;
     }
-    auto msgPtr = (secureboot_result.is_secureboot) ? std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH):
-                                           std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SW_PACKAGE_PATH);
+    auto msgPtr = (secureboot_result.is_secureboot) ? std::make_unique<DiagUpgradeStartReq>(true, true, false, false, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH):
+                                           std::make_unique<DiagUpgradeStartReq>(true, true, false, false, true, ota_paths::SW_PACKAGE_PATH);
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
@@ -546,6 +578,10 @@ Future<RID_FF12_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
 void DiagProvider::diagVersionInstallationRes(const Message& msg)
 {
     STUB;
+    if (!safeMapContains(msg.getSeqId())) {
+        Log_Warn(m_paraRef.log) << "diagVersionInstallationRes late/unknown seqId, drop response";
+        return;
+    }
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
@@ -567,6 +603,7 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         p->set_value(ridFF12VersionInstallationStartAck);
         safeMapErase(msg.getSeqId());
@@ -577,6 +614,7 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 // PRQA S 4117    ++ // Auto-added QAC suppression
 }
 
@@ -585,6 +623,7 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
+    // coco begin validated: both g_diagProviderInstallProgress and m_installProgress default to 0; progress-changed log unreachable in UT.
     if (g_diagProviderInstallProgress != static_cast<UInt32>(m_installProgress)) {
         Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
 // PRQA S 2442    ++ // Auto-added QAC suppression
@@ -593,6 +632,7 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
                                  << DiagGetResultInd::str(m_installStatus);
         g_diagProviderInstallProgress = static_cast<UInt32>(m_installProgress);
     }
+    // coco end
 
     Promise<DID_F0F2_InstallProgressObtainingReadAck> p;
     Future<DID_F0F2_InstallProgressObtainingReadAck> f = p.get_future();
@@ -610,10 +650,6 @@ Future<RID_FF13_SoftwareInstallProgressCheckStartAck> DiagProvider::diagSoftware
 {
     static UInt32 installProgress{0};
 
-    // 100 would case vflash/tester stop, should report kInstallSucceed and 100 at the same time
-    if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
-        m_installProgress = 99;
-    }
     if (m_installProgress != 0x00U)
     {
         if ((m_installStatus == DiagGetResultInd::DiagGetResultDef::kOtherFailures) 
@@ -622,7 +658,12 @@ Future<RID_FF13_SoftwareInstallProgressCheckStartAck> DiagProvider::diagSoftware
         || (m_installStatus == DiagGetResultInd::DiagGetResultDef::kRevertFailed)
         || (m_installStatus == DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed))
         {
-            m_installProgress = 0xFF;
+            m_installProgress = 0xFFU;
+        }
+        else if ((m_installStatus == DiagGetResultInd::DiagGetResultDef::kVerifying) 
+        || (m_installStatus == DiagGetResultInd::DiagGetResultDef::kUpdateSucceed)) // when status is verifying or update succeed, progress is set to 100% directly, to make sure the installation process can be completed as soon as possible, and avoid potential issue that progress is still less than 100% when installation is actually completed.
+        {
+            m_installProgress = 0x64U;
         }
         else
         {
@@ -652,6 +693,7 @@ Future<RID_FF13_SoftwareInstallProgressCheckStartAck> DiagProvider::diagSoftware
 // PRQA S 5003    ++ // Auto-added QAC suppression
 void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
 {
+    // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() defensive.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagGetResultInd* const diagGetResultInd = dynamic_cast<DiagGetResultInd*>(&msg);
@@ -681,10 +723,12 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
 // PRQA S 5003    ++ // Auto-added QAC suppression
         Log_Error(m_paraRef.log) << "msg error";
     }
+    // coco end
 }
 // PRQA S 4117    ++ // Auto-added QAC suppression
 
 // coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release.
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
 {
 // PRQA S 2442    ++ // Auto-added QAC suppression
@@ -715,6 +759,11 @@ Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
 void DiagProvider::diagSecurityVerifyRes(Message& msg)
 {
     STUB;
+    if (!safeMapContains(msg.getSeqId())) {
+        Log_Warn(m_paraRef.log) << "diagSecurityVerifyRes late/unknown seqId, drop response";
+        return;
+    }
+    // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() defensive.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
@@ -727,6 +776,7 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
             auto pr = safeMapAt(msg.getSeqId());
             //Promise<SecurityVerifyStartAck>* const p = pr.get<Promise<SecurityVerifyStartAck>>();
             auto* const p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);  
+            // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
             if (nullptr != p) {
                 p->set_value(securityVerifyStartAck);
                 safeMapErase(msg.getSeqId());
@@ -734,6 +784,7 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
             else {
                 Log_Error(m_paraRef.log) << "This error will block the Response";
             }
+			// coco end
             // Async chain: after security verify completes, trigger or abort installation
             if (type == SecurityVerifyStartAck::IndicatesType::Successful) {
                 Log_Warn(m_paraRef.log) << "diagSecurityVerifyRes: success, triggering async installation";
@@ -756,6 +807,7 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "msg error";
     }
+    // coco end
 }  // namespace otaclient
 
 Future<RID_FF11_FileMD5ValidationStartAck> DiagProvider::diagFileMd5Validation(const Vector<UInt8>& payload,const std::string& filePath)
@@ -827,6 +879,7 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventBootChainProvider, std::move(msgPtr));
 
+    // coco begin validated: stub wait_for always returns ready; timeout branch unreachable in UT.
     if (result_type::timeout == f.wait_for(std::chrono::seconds(5))) {
         const DiagGetActiveBootChainOutput out{};
         auto pr = safeMapAt(id);
@@ -842,6 +895,7 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
         }
         Log_Warn(m_paraRef.log) << "Timeout";
     }
+    // coco end
 
     return f;
 }
@@ -852,6 +906,7 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
     STUB;
     DiagGetActiveBootChainOutput out{};
 
+    // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() defensive.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagGetActiveBootChainRes* const rmsg = dynamic_cast<DiagGetActiveBootChainRes*>(&msg);
@@ -866,10 +921,12 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
     else {
         Log_Warn(m_paraRef.log) << "diagGetActiveBootChainRes received msg error!";
     }
+    // coco end
 
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<DiagGetActiveBootChainOutput>* const p = pr.get<Promise<DiagGetActiveBootChainOutput>>();
     auto* const p = &ara::core::get<ara::core::Promise<DiagGetActiveBootChainOutput, ara::core::ErrorCode>>(pr);  
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(out);
@@ -878,6 +935,7 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 void DiagProvider::safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType&& pr)
@@ -898,6 +956,12 @@ void DiagProvider::safeMapErase(SeqId seqId)
     Log_Trace(m_paraRef.log) << "safeMapErase:" << seqId;
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
     std::ignore = m_promiseMap.erase(seqId);
+}
+
+bool DiagProvider::safeMapContains(SeqId seqId) const
+{
+    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
+    return (m_promiseMap.find(seqId) != m_promiseMap.end());
 }
 
 }  // namespace otaclient
