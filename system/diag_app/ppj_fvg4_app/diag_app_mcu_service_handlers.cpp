@@ -38,7 +38,7 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
     // based on controlstateInfo call SSH and UART APIs and process further    
     std::uint8_t l_responseByte_SSH = 0x00U;
     std::uint8_t l_responseByte_UART = 0x00U;
-
+    
     if(controlStateInfo[0] == 0x00U)
     {
         std::cout << "[IOCBI] SSH disable request" << std::endl;
@@ -68,7 +68,7 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
     if(controlStateInfo[1] == 0x00U)
     {
         std::cout << "[IOCBI] UART disable request" << std::endl;
-        const int ret = system("sh /system/bin/enable_uart.sh default"); // PRQA S 2427, 5024, 5031, 5368 # Intentional system() call to fixed internal scripts with constant arguments; no user input.
+        const int ret = system("sh /bin/enable_uart.sh default"); // PRQA S 2427, 5024, 5031, 5368 # Intentional system() call to fixed internal scripts with constant arguments; no user input.
         if (ret != 0) {
             std::cerr << "[ERROR] Failed to disable UART: " << ret << std::endl;
             l_responseByte_UART = 0x00U;
@@ -81,7 +81,7 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
     if(controlStateInfo[1] == 0x01U)
     {
         std::cout << "[IOCBI] UART enable request" << std::endl;
-        const int ret = system("sh /system/bin/enable_uart.sh rx_enabled"); // PRQA S 2427, 5024, 5031, 5368 # Intentional system() call to fixed internal scripts with constant arguments; no user input.
+        const int ret = system("sh /bin/enable_uart.sh rx_enabled"); // PRQA S 2427, 5024, 5031, 5368 # Intentional system() call to fixed internal scripts with constant arguments; no user input.
         if (ret != 0) {
             std::cerr << "[ERROR] Failed to enable UART: " << ret << std::endl;
             l_responseByte_UART = 0x00U;
