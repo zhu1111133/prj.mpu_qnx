@@ -283,10 +283,10 @@ void UCMRequesterMgr::reqGetSwClusterInfo(Message& msg)
     SwClusterInfoVectorType swcinfo;
     const std::unique_ptr<UcmIdList> ucm_list = getUcmIdList();
     for (const auto& id : *ucm_list) {
-        std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
+        const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
         if (proxy != nullptr) {
             STUB;
-            ara::core::Future<ara::ucm::pkgmgr::OutputGetSwClusterInfo> future = proxy->GetSwClusterInfo();
+            const ara::core::Future<ara::ucm::pkgmgr::OutputGetSwClusterInfo> future = proxy->GetSwClusterInfo();
             // wait_for will return immediately once future is ready
             if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
                 Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqGetSwClusterInfo";
@@ -296,7 +296,7 @@ void UCMRequesterMgr::reqGetSwClusterInfo(Message& msg)
 
             const ara::core::Result<ara::ucm::pkgmgr::OutputGetSwClusterInfo, ara::core::ErrorCode> result = future.GetResult();
             if (result.HasValue()) {
-                SwClusterInfoVectorType ucmswinfo = result.Value().swcluster_info;
+                const SwClusterInfoVectorType ucmswinfo = result.Value().swcluster_info;
                 std::ignore = swcinfo.insert(swcinfo.cend(), ucmswinfo.cbegin(), ucmswinfo.cend());
             }
         }
@@ -322,7 +322,7 @@ void UCMRequesterMgr::reqGetSwClusterChangeInfo(Message& msg)
         return;
     }
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
-    ara::core::Future<ara::ucm::pkgmgr::OutputGetSwClusterChangeInfo> future = proxy->GetSwClusterChangeInfo();
+    const ara::core::Future<ara::ucm::pkgmgr::OutputGetSwClusterChangeInfo> future = proxy->GetSwClusterChangeInfo();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqGetSwClusterChangeInfo";
@@ -422,7 +422,7 @@ void UCMRequesterMgr::reqGetSwPackages(Message& msg)
         return;
     }
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
-    ara::core::Future<ara::ucm::pkgmgr::OutputGetSwPackages> future = proxy->GetSwPackages();
+    const ara::core::Future<ara::ucm::pkgmgr::OutputGetSwPackages> future = proxy->GetSwPackages();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqTransferStart";
@@ -477,7 +477,7 @@ void UCMRequesterMgr::reqTransferStartSerial(Message& msg)
         return;
     }
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
-    ara::core::Future<ara::ucm::pkgmgr::OutputTransferStart> future = proxy->TransferStart(ucmreq->getSize());
+    const ara::core::Future<ara::ucm::pkgmgr::OutputTransferStart> future = proxy->TransferStart(ucmreq->getSize());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqTransferData";
@@ -553,7 +553,7 @@ void UCMRequesterMgr::reqTransferDataSerial(Message& msg)
         return;
     }
     incTransferDataCnt();
-    ara::core::Future<ara::ucm::pkgmgr::OutputTransferData> future = proxy->TransferData(ucmreq->getId(), ucmreq->getData(), ucmreq->getBlockCounter());
+    const ara::core::Future<ara::ucm::pkgmgr::OutputTransferData> future = proxy->TransferData(ucmreq->getId(), ucmreq->getData(), ucmreq->getBlockCounter());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqTransferExit";
@@ -630,7 +630,7 @@ void UCMRequesterMgr::reqTransferExitSerial(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    ara::core::Future<ara::ucm::pkgmgr::OutputTransferExit> future = proxy->TransferExit(ucmreq->getId());
+    const ara::core::Future<ara::ucm::pkgmgr::OutputTransferExit> future = proxy->TransferExit(ucmreq->getId());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqTransferExit";
@@ -704,7 +704,7 @@ void UCMRequesterMgr::reqDeleteTransfer(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    ara::core::Future<ara::ucm::pkgmgr::OutputDeleteTransfer> future = proxy->DeleteTransfer(ucmreq->getId());
+    const ara::core::Future<ara::ucm::pkgmgr::OutputDeleteTransfer> future = proxy->DeleteTransfer(ucmreq->getId());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqDeleteTransfer";
@@ -771,7 +771,7 @@ void UCMRequesterMgr::reqProcessSwPackageSerial(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    ara::core::Future<ara::ucm::pkgmgr::OutputProcessSwPackage> future = proxy->ProcessSwPackage(ucmreq->getId());
+    const ara::core::Future<ara::ucm::pkgmgr::OutputProcessSwPackage> future = proxy->ProcessSwPackage(ucmreq->getId());
     // wait_for will return immediately once future is ready
     // Workaround: There is bug in ara::com communication between master and slave: if the method call needs more than 10 minutes, requester
     // never receives the response from provider. We wait less time than otaclient(30 minutes) here, then we won't block revert reqRevertProcessedSwPackages()
@@ -852,7 +852,7 @@ void UCMRequesterMgr::reqRevertProcessedSwPackagesSerial(Message& msg)
         return;
     }
     Log_Info(m_paraRef.log) << ucmreq->getUcmId() << " reverting";
-    ara::core::Future<ara::ucm::pkgmgr::OutputRevertProcessedSwPackages> future = proxy->RevertProcessedSwPackages();
+    const ara::core::Future<ara::ucm::pkgmgr::OutputRevertProcessedSwPackages> future = proxy->RevertProcessedSwPackages();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at(30 minutes) UCMRequesterMgr::reqRevertProcessedSwPackages";
@@ -919,7 +919,7 @@ void UCMRequesterMgr::reqGetSwProcessProgress(Message& msg)
     }
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     incSwProcessProgressCnt();
-    ara::core::Future<ara::ucm::pkgmgr::OutputGetSwProcessProgress> future = proxy->GetSwProcessProgress(ucmreq->getId());
+    const ara::core::Future<ara::ucm::pkgmgr::OutputGetSwProcessProgress> future = proxy->GetSwProcessProgress(ucmreq->getId());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqCancel";
@@ -965,7 +965,7 @@ void UCMRequesterMgr::reqCancel(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    ara::core::Future<ara::ucm::pkgmgr::OutputCancel> future = proxy->Cancel(ucmreq->getId());
+    const ara::core::Future<ara::ucm::pkgmgr::OutputCancel> future = proxy->Cancel(ucmreq->getId());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqRollback";
@@ -1031,7 +1031,7 @@ void UCMRequesterMgr::reqRollbackSerial(Message& msg)
         return;
     }
     Log_Info(m_paraRef.log) << ucmreq->getUcmId() << " rollbacking";
-    ara::core::Future<ara::ucm::pkgmgr::OutputRollback> future = proxy->Rollback();
+    const ara::core::Future<ara::ucm::pkgmgr::OutputRollback> future = proxy->Rollback();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqRollback";
@@ -1111,7 +1111,7 @@ void UCMRequesterMgr::reqActivateSerial(Message& msg)
         return;
     }
     Log_Info(m_paraRef.log) << ucmreq->getUcmId() << " activating";
-    ara::core::Future<ara::ucm::pkgmgr::OutputActivate> future = proxy->Activate();
+    const ara::core::Future<ara::ucm::pkgmgr::OutputActivate> future = proxy->Activate();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqActivate";
@@ -1192,7 +1192,7 @@ void UCMRequesterMgr::reqFinishSerial(Message& msg)
 
     Log_Info(m_paraRef.log) << ucmreq->getUcmId() << " finishing";
 
-    ara::core::Future<ara::ucm::pkgmgr::OutputFinish> future = proxy->Finish();
+    const ara::core::Future<ara::ucm::pkgmgr::OutputFinish> future = proxy->Finish();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at(30 minutes) UCMRequesterMgr::reqFinish";
@@ -1261,9 +1261,9 @@ void UCMRequesterMgr::reqGetHistory(Message& msg)
     }
     for (const auto& id : ucmList) {
         Log_Info(m_paraRef.log) << "get history for " << id;
-        std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
+        const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
         if (proxy != nullptr) {
-            ara::core::Future<ara::ucm::pkgmgr::OutputGetHistory> future = proxy->GetHistory(ucmreq->getTimestampGE(), ucmreq->getTimestampLT());
+            const ara::core::Future<ara::ucm::pkgmgr::OutputGetHistory> future = proxy->GetHistory(ucmreq->getTimestampGE(), ucmreq->getTimestampLT());
             if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
                 Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqGetHistory";
                 sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
@@ -1271,7 +1271,7 @@ void UCMRequesterMgr::reqGetHistory(Message& msg)
             }
             const ara::core::Result<ara::ucm::pkgmgr::OutputGetHistory, ara::core::ErrorCode> result = future.GetResult();
             if (result.HasValue()) {
-                GetHistoryVectorType ucmHistory = result.Value().history;
+                const GetHistoryVectorType ucmHistory = result.Value().history;
                 std::ignore = campaignHistory.HistoryVector.HistoryVector.insert(campaignHistory.HistoryVector.HistoryVector.cend(), ucmHistory.cbegin(), ucmHistory.cend());
             }
             else {
@@ -1306,10 +1306,10 @@ void UCMRequesterMgr::reqGetUpgradeResult(Message& msg)
         ucmList = *getUcmIdList();
     }
     for (const auto& id : ucmList) {
-        std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
+        const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
         if (proxy != nullptr) {
             incUpgradeResultCnt();
-            ara::core::Future<PackageManagerStatusType> future = proxy->CurrentStatus.Get();
+            const ara::core::Future<PackageManagerStatusType> future = proxy->CurrentStatus.Get();
             // wait_for will return immediately once future is ready
             if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
                 Log_Error(m_paraRef.log) << "Timeout at UCMRequesterMgr::reqGetHistory";

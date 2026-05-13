@@ -35,7 +35,9 @@
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
-using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
+using bosch::bsw::ucmm::ARATypes::CampaignStateType;
+using bosch::bsw::ucmm::ARATypes::TransferIdType;
+using bosch::bsw::ucmm::ARATypes::TransferStateType;
 
 namespace bosch
 {
@@ -148,7 +150,9 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
         /* PRQA S 3224 EOF #RB_DEVIATION_PJ-W3_qacpp_3224 */
         errno = 0;
         /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
-        m_fd = open(m_vpkgFilePath.c_str(), O_RDWR | O_CREAT, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH); // PRQA S 3008 # POSIX open() flags are signed by design
+        const auto open_flags = static_cast<unsigned int>(O_RDWR) | static_cast<unsigned int>(O_CREAT);
+        const auto open_mode = static_cast<unsigned int>(S_IRUSR) | static_cast<unsigned int>(S_IWUSR) | static_cast<unsigned int>(S_IRGRP) | static_cast<unsigned int>(S_IROTH);
+        m_fd = open(m_vpkgFilePath.c_str(), open_flags, open_mode);
         // coco begin validated: POSIX open() failure depends on real filesystem state (ENOSPC/ENOENT); UT stubs filesystem utilities but cannot control raw POSIX open() errno.
         if (0 > m_fd) {
             Log_Error(m_paraRef.log) << "ERROR: Open tmp " << errno;
@@ -168,7 +172,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
         /* PRQA S 3000 EOF #RB_DEVIATION_PJ-W3_qacpp_3000 */
         // coco begin validated: POSIX ftruncate() failure depends on filesystem conditions (ENOSPC/EINVAL); cannot be reliably reproduced in UT environment.
         if (0 != ftruncate(m_fd, m_expectedBytes)) {
-            perror("ftruncate"); // PRQA S 5228 # perror used for simple error reporting in non-critical path
+            Log_Error(m_paraRef.log) << "ftruncate error";
             Log_Error(m_paraRef.log) << "ERROR: ftruncate " << errno;
             errno = 0;
             const Int32 ret = unlink(m_vpkgFilePath.c_str());  // delete file: though ENOSPC is returned, the file with different size will be created                                  // for ut 100% covering

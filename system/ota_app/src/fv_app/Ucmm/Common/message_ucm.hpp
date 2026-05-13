@@ -690,6 +690,13 @@ private:
 class UcmGetHistoryRes : public Message
 {
 public:
+    /// Default constructor.
+    UcmGetHistoryRes()
+        : Message{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetHistory)}
+        , m_history{}
+    {
+    }
+
     /// Parameterized constructor.
     explicit UcmGetHistoryRes(ARATypes::CampaignHistoryType&& history)
         : Message{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetHistory)}

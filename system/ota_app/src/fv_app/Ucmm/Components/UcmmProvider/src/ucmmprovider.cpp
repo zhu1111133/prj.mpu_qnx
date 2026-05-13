@@ -1076,12 +1076,12 @@ void UCMMProvider::setSafetyStatesVector(const SafetyStatesVectorType& states)
     // SafetyState should not be persisted as it always comes from the vehicle package
     std::ignore = SafetyState.Update(states);
 }
-void UCMMProvider::setSafetyConditions(const SafetyConditionsVectorType& safety_conditions) /*PRQA S 2017 EOF*/
+void UCMMProvider::setSafetyConditions(const SafetyConditionsVectorType& safetyConditions) /*PRQA S 2017 EOF*/
 {
     STUB;
-    m_currSftyConds = safety_conditions;
+    m_currSftyConds = safetyConditions;
     // SafetyConditions should not be persisted as it always comes from the vehicle package
-    std::ignore = SafetyConditions.Update(safety_conditions);
+    std::ignore = SafetyConditions.Update(safetyConditions);
 }
 void UCMMProvider::initProvider()
 {

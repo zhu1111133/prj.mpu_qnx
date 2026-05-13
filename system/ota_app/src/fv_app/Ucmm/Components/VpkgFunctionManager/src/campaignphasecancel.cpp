@@ -36,7 +36,8 @@ namespace bsw
 {
 namespace ucmm
 {
-using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
+using bosch::bsw::ucmm::ARATypes::CampaignStateType;
+using bosch::bsw::ucmm::ARATypes::PackageManagerStatusType;
 
 namespace {
 const Map<CampaignPhaseCancel::StsId, String> cancelStsMapStr = {
@@ -55,8 +56,8 @@ std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseCance
 
 /*PRQA S 2017 EOF*/
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
-CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, StepMgr& stepMgr, SubMgr& subMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kCancelling, event, stepMgr, subMgr}
+CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, StepMgr& steMgr, SubMgr& subMgr)
+    : CampaignPhaseBase{paraRef, PhaseId::kCancelling, event, steMgr, subMgr}
     , m_stsId{StsId::kIdle}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCancel";

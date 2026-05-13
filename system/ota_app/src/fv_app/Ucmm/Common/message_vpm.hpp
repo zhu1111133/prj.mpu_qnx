@@ -529,6 +529,13 @@ private:
 class VpmGetCampaignHistoryRes : public MessageVpm
 {
 public:
+    /// Default constructor.
+    VpmGetCampaignHistoryRes()
+        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetCampaignHistory)}
+        , m_history{}
+    {
+    }
+
     /// Parameterized constructor.
     explicit VpmGetCampaignHistoryRes(ARATypes::CampaignHistoryType&& history)
         : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetCampaignHistory)}

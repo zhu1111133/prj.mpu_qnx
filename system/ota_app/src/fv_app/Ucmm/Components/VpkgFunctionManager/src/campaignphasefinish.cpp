@@ -34,7 +34,7 @@ namespace bsw
 {
 namespace ucmm
 {
-using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
+using bosch::bsw::ucmm::ARATypes::CampaignStateType;
 
 namespace {
 const Map<CampaignPhaseFinish::StsId, String> finishStsMapStr = {

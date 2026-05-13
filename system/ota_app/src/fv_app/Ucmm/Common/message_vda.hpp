@@ -187,6 +187,13 @@ private:
 class VdaGetCampaignHistoryRes : public MessageVda
 {
 public:
+    /// Default constructor.
+    VdaGetCampaignHistoryRes()
+        : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetCampaignHistory)}
+        , m_history{}
+    {
+    }
+
     /// Parameterized constructor.
     explicit VdaGetCampaignHistoryRes(ARATypes::CampaignHistoryType&& history)
         : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetCampaignHistory)}

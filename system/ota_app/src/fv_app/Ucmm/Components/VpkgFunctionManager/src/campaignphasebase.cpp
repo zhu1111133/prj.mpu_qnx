@@ -42,7 +42,7 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::kNewSeqId;
 using bosch::bsw::swupdate::com::MessageInfo;
 using bosch::bsw::swupdate::com::MsgType;
-using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
+using bosch::bsw::ucmm::ARATypes::SafetyConditionsVectorType;
 
 CampaignPhaseBase::CampaignPhaseBase(ComponentParameterRef& paraRef, PhaseId phaseId, Event& event, StepMgr& stepMgr, SubMgr& subMgr)
     : m_paraRef{paraRef}
