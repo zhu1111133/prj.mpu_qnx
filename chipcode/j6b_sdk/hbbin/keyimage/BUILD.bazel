@@ -1,0 +1,33 @@
+"""
+chipcode/j6b_sdk/hbbin/keyimage — Pre-built key images (fips / oscca variants).
+
+Mirrors native: mk_keyimage() copies keyimage/${PART_MISC_ENC_MODE}/* → TARGET_DEPLOY_DIR/keyimage/
+PART_MISC_ENC_MODE="fips" is set in .config.
+
+Build:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/keyimage:keyimage_fips
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/keyimage:keyimage_oscca
+
+The default alias resolves to fips, matching PART_MISC_ENC_MODE=fips in .config.
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "keyimage_fips",
+    srcs = glob(["fips/**"]),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "keyimage_oscca",
+    srcs = glob(["oscca/**"]),
+    visibility = ["//visibility:public"],
+)
+
+# Default: fips mode (PART_MISC_ENC_MODE="fips" in out/.config)
+alias(
+    name = "keyimage",
+    actual = ":keyimage_fips",
+    visibility = ["//visibility:public"],
+)

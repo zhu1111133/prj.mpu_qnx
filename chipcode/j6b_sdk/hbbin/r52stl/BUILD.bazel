@@ -1,0 +1,16 @@
+"""
+chipcode/j6b_sdk/hbbin/r52stl — Pre-built R52 STL binary.
+
+Mirrors native: mk_r52stl() copies r52stl/ → TARGET_DEPLOY_DIR/r52stl/
+
+Build:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/r52stl:r52stl
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "r52stl",
+    srcs = glob(["*.bin"]),
+    visibility = ["//visibility:public"],
+)

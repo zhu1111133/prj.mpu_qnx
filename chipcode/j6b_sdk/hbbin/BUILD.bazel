@@ -14,18 +14,56 @@ Build all migrated hbbin components:
 package(default_visibility = ["//visibility:public"])
 
 # Each entry corresponds to a native build/hbbin deliverable.
-# add new entries here as each component's BUILD.bazel is created.
 filegroup(
     name = "hbbin_module",
     srcs = [
-        # QNX device-tree blobs (debug mode, 11 DTBs)
-        # native: out/debug-qnx-64/build/hbbin/qnxdts/*.dtb
+        # --- boot ---
+        # bl31.bin (pre-built) + hobot-j6b-bl31.dtb (cpp→dtc→bl31_config_parse)
+        # native: mk_bl31() + mk_acore_cfg()
+        "//chipcode/j6b_sdk/hbbin/boot:boot_libs",
+
+        # --- QNX DTS → 11 DTBs ---
+        # native: mk_qnxdtb()
         "//chipcode/j6b_sdk/hbbin/qnxdts:qnxdts_dtbs",
-        # BL31 device-tree blob (cpp → dtc → bl31_config_parse post-processing)
-        # native: out/debug-qnx-64/build/hbbin/boot/j6b/bl31-dts/hobot-j6b-bl31.dtb
-        "//chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts:bl31_dtb",
-        # Pre-built benchmark binaries packed into a 7z archive
-        # native: out/debug-qnx-64/build/hbbin/static_indicator_benchmark/static_indicator_benchmark_tool.7z
+
+        # --- DDR firmware binary (build.py → sigi_build.sh → make → ddrc_init_r52.bin) ---
+        # native: mk_ddr()
+        "//chipcode/j6b_sdk/hbbin/ddr:ddr_bin",
+
+        # --- MCU binaries (pre-built SBL + MCU firmware) ---
+        # native: mk_mcubin()
+        "//chipcode/j6b_sdk/hbbin/mcubin",
+
+        # --- FPT packages (gen_fpt.py + hb_pack.py MAC) ---
+        # native: mk_fpt()
+        "//chipcode/j6b_sdk/hbbin/fpt:fpt_packages",
+
+        # --- HSM firmware packages (hb_pack.py) ---
+        # native: mk_hsm()
+        "//chipcode/j6b_sdk/hbbin/hsm:hsm_packages",
+
+        # --- Key images (fips / oscca, pre-built) ---
+        # native: mk_keyimage()
+        "//chipcode/j6b_sdk/hbbin/keyimage",
+
+        # --- Static config binaries (pre-built) ---
+        # native: mk_static_bin()
+        "//chipcode/j6b_sdk/hbbin/static_config",
+
+        # --- Misc recovery images (pre-built) ---
+        # native: mk_misc()
+        "//chipcode/j6b_sdk/hbbin/misc",
+
+        # --- SCP binary (pre-built) ---
+        # native: mk_scp()
+        "//chipcode/j6b_sdk/hbbin/scp",
+
+        # --- R52 STL binary (pre-built) ---
+        # native: mk_r52stl()
+        "//chipcode/j6b_sdk/hbbin/r52stl",
+
+        # --- Static indicator benchmark (7z archive) ---
+        # native: mk_static_indicator_benchmark()
         "//chipcode/j6b_sdk/hbbin/static_indicator_benchmark:static_indicator_benchmark_tool",
     ],
 )

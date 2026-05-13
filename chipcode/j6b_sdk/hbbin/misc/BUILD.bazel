@@ -1,0 +1,19 @@
+"""
+chipcode/j6b_sdk/hbbin/misc — Pre-built misc recovery images.
+
+Mirrors native: mk_misc() copies misc/ → TARGET_DEPLOY_DIR/misc/
+
+Build:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/misc:misc
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "misc",
+    srcs = glob([
+        "*.bin",
+        "*.img",
+    ]),
+    visibility = ["//visibility:public"],
+)

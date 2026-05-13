@@ -1,0 +1,96 @@
+"""
+chipcode/j6b_sdk/hbbin/hsm — HSM firmware package generation.
+
+Mirrors native: mk_hsm() in hbbin/build.sh which:
+  cd ${SRC_HBBIN_DIR}/hsm/ && ./mk_pkg.sh
+
+mk_pkg.sh calls:
+  python3 scripts/hb_pack.py pkgs all configs/${PLATFORM}/hsm.json testkey
+  python3 scripts/hb_pack.py pkgs all configs/${PLATFORM}/hsm.json
+
+Reads these env vars:
+  PART_BUILD_WITH_KMS_KEYS  — "y" to use KMS-derived HCK key
+  KMS_HPACK_KEY_PATH        — KMS key path (only when KMS ON)
+  PART_CRYPT_KEY_PATH       — path to hpack/ key directory
+  HR_TARGET_MODE            — "debug" or "release"
+  TARGET_DEPLOY_DIR         — output deploy directory
+
+These must be passed via --action_env in .bazelrc or set in the environment.
+
+Build:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/hsm:hsm_packages
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+# ---------------------------------------------------------------------------
+# hsm_packages — calls mk_pkg.sh to produce HSM firmware packages.
+#
+# Outputs:
+#   cmd_load_hsmfw    — HSM load command binary
+#   cmd_exit_hsmfw    — HSM exit command binary
+#   hsmfw_se.pkg      — HSM secure-element firmware package
+#
+# Requires these --action_env values (set via .bazelrc or environment):
+#   PART_CRYPT_KEY_PATH, PART_BUILD_WITH_KMS_KEYS, TARGET_DEPLOY_DIR,
+#   HR_TARGET_MODE
+# ---------------------------------------------------------------------------
+genrule(
+    name = "hsm_packages",
+    srcs = glob([
+        "configs/**",
+        "images/**",
+        "scripts/**",
+        "mk_pkg.sh",
+    ]),
+    outs = [
+        "cmd_load_hsmfw",
+        "cmd_exit_hsmfw",
+        "hsmfw_se.pkg",
+    ],
+    cmd = """
+        set -e
+        WSROOT=$$PWD
+        HSM=$$WSROOT/chipcode/j6b_sdk/hbbin/hsm
+        # Use absolute OUTDIR — $(@D) is relative to execroot, so it breaks after any cd.
+        OUTDIR=$$WSROOT/$(@D)
+
+        # Activate the SDK Python venv so that hb_pack.py dependencies
+        # (bitstruct, fastecdsa, cryptography) are importable.
+        # envsetup.sh creates this venv at ~/.local/build-python3-env.
+        VENV="$${HOME}/.local/build-python3-env"
+        if [ -f "$$VENV/bin/activate" ]; then
+            source "$$VENV/bin/activate"
+        else
+            echo "ERROR: Python venv not found at $$VENV — run '. envsetup.sh full' first" >&2
+            exit 1
+        fi
+
+        # Apply fallback defaults for vars that envsetup.sh normally exports.
+        # These are used by mk_pkg.sh → hb_pack.py.
+        export HR_TARGET_MODE=$${HR_TARGET_MODE:-debug}
+        export PLATFORM=$${PLATFORM:-}
+        export PART_BUILD_WITH_KMS_KEYS=$${PART_BUILD_WITH_KMS_KEYS:-n}
+
+        if [ -z "$${TARGET_DEPLOY_DIR}" ]; then
+            echo "ERROR: TARGET_DEPLOY_DIR is unset. Source envsetup.sh before running bazel." >&2
+            exit 1
+        fi
+        if [ -z "$${PART_CRYPT_KEY_PATH}" ]; then
+            echo "ERROR: PART_CRYPT_KEY_PATH is unset. Source envsetup.sh before running bazel." >&2
+            exit 1
+        fi
+
+        mkdir -p $${TARGET_DEPLOY_DIR}/hsm $${TARGET_DEPLOY_DIR}/hsm_testkey $${TARGET_DEPLOY_DIR}/hsm_ohp
+
+        cd $$HSM
+        bash mk_pkg.sh
+
+        # Collect outputs from TARGET_DEPLOY_DIR/hsm/
+        cp $${TARGET_DEPLOY_DIR}/hsm/cmd_load_hsmfw $$OUTDIR/cmd_load_hsmfw
+        cp $${TARGET_DEPLOY_DIR}/hsm/cmd_exit_hsmfw $$OUTDIR/cmd_exit_hsmfw
+        cp $${TARGET_DEPLOY_DIR}/hsm/hsmfw_se.pkg   $$OUTDIR/hsmfw_se.pkg
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)

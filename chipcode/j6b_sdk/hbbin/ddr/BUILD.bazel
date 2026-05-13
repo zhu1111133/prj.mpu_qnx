@@ -1,12 +1,84 @@
 """
-chipcode/j6b_sdk/hbbin/ddr — DDR components.
+chipcode/j6b_sdk/hbbin/ddr — DDR controller init firmware + C library tree.
 
-Build all DDR components:
+Two distinct deliverables:
+
+1. ddr_bin  — ddrc_init_r52.bin firmware image (genrule).
+   Mirrors native mk_ddr() in hbbin/build.sh:
+     cd ddr && ./build.py board_j6b_r52 --re_build -o=<OUTDIR>
+   Toolchain: arm-none-eabi- (CONFIG_R52_TOOLCHAIN in board_j6b_r52_defconfig)
+
+2. ddr_libs — cc_library tree (drivers, libs, scripts).
+   Used as a dependency by other Bazel C targets that link against DDR code.
+   Does NOT produce the firmware binary.
+
+Build:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/ddr:ddr_bin
   bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/ddr:ddr_libs
 """
 
 package(default_visibility = ["//visibility:public"])
 
+# ---------------------------------------------------------------------------
+# ddr_bin — DDR controller firmware image.
+#
+# Mirrors native mk_ddr():
+#   TARGET  = board_j6b_r52
+#   OUT_BIN = ddrc_init_r52.bin
+#   cd ddr && ./build.py board_j6b_r52 --re_build -o=${TARGET_DEPLOY_DIR}/ddr/
+#   cp ${OUT_DIR}/board_j6b_r52/ddrc_init_r52.bin ${OUT_DIR}/ddrc_init_r52.bin
+#
+# Toolchain: arm-none-eabi- from CROSS_32_COMPILE (set by envsetup.sh).
+# Requires --action_env=CROSS_32_COMPILE in .bazelrc (already present via
+# the envsetup.sh-sourced shell when bazel is invoked).
+# ---------------------------------------------------------------------------
+genrule(
+    name = "ddr_bin",
+    srcs = glob(
+        ["**"],
+        exclude = [
+            "**/*.pyc",
+            "**/__pycache__/**",
+            "BUILD.bazel",
+            "ddr_cc_rules.bzl",
+        ],
+    ),
+    outs = ["ddrc_init_r52.bin"],
+    cmd = """
+        set -e
+        WSROOT=$$PWD
+        DDR=$$WSROOT/chipcode/j6b_sdk/hbbin/ddr
+        # Use absolute OUTDIR — $(@D) is relative to execroot and breaks after cd.
+        OUTDIR=$$WSROOT/$(@D)
+
+        # arm-none-eabi- toolchain path comes from CROSS_32_COMPILE set by envsetup.sh.
+        # Fall back to the path written by build_preaction() in bazel_build.sh.
+        if [ -n "$${CROSS_32_COMPILE}" ]; then
+            TC_PREFIX="$${CROSS_32_COMPILE}"
+        else
+            TC_ROOT=$$(grep 'AARCH64_LINUX_TC_ROOT' $$WSROOT/tools/bazel/constants_data.bzl \
+                       | sed 's/.*= *"//;s/".*//' \
+                       | sed 's|arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu|arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi|')
+            TC_PREFIX=$$TC_ROOT/bin/arm-none-eabi-
+        fi
+        export PATH=$$(dirname $$TC_PREFIX):$$PATH
+
+        BUILD_OUT=$$(mktemp -d)
+        trap "rm -rf $$BUILD_OUT" EXIT
+
+        cd $$DDR
+        python3 build.py board_j6b_r52 --re_build -o=$$BUILD_OUT
+
+        cp $$BUILD_OUT/board_j6b_r52/ddrc_init_r52.bin $$OUTDIR/ddrc_init_r52.bin
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)
+
+# ---------------------------------------------------------------------------
+# ddr_libs — C source library tree (cc_library, used as a build dependency).
+# Does NOT produce the firmware binary — see ddr_bin above.
+# ---------------------------------------------------------------------------
 filegroup(
     name = "ddr_libs",
     srcs = [

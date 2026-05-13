@@ -236,6 +236,9 @@ infer_module_type() {
         //chipcode/j6b_sdk/hbbin*)
             echo "hbbin"
             ;;
+        //chipcode/j6b_sdk/uboot*)
+            echo "uboot"
+            ;;
         *)
             echo "all"
             ;;
@@ -247,13 +250,16 @@ get_default_bazel_target() {
 
     case "${module_type}" in
         all)
-            echo "//chipcode/j6b_sdk/..."
+            echo "//chipcode/j6b_sdk:all_modules"
             ;;
         external)
             echo "//chipcode/j6b_sdk/external:external_module"
             ;;
         hbbin)
             echo "//chipcode/j6b_sdk/hbbin:hbbin_module"
+            ;;
+        uboot)
+            echo "//chipcode/j6b_sdk/uboot:uboot_module"
             ;;
         *)
             return 1
@@ -269,7 +275,7 @@ fi
 # Only set the default target when -T was not explicitly provided.
 if [ -z "${BAZEL_TARGET}" ]; then
     if ! BAZEL_TARGET="$(get_default_bazel_target "${MODULE_TYPE}")"; then
-        echo "ERROR: Unknown module '${MODULE_TYPE}'. Supported: all | external | hbbin"
+        echo "ERROR: Unknown module '${MODULE_TYPE}'. Supported: all | external | hbbin | uboot"
         exit 1
     fi
 fi

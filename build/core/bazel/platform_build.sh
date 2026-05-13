@@ -81,10 +81,11 @@ platform_build()
             copy_rpu_bin 
             if [ "${BUILD_MODULES_ONLY}" = 'true' ]; then
                 echo "Compile all modules only!"
-                $HR_TOP_DIR/bazel_build.sh allmodules
+                $HR_TOP_DIR/bazel_build.sh allmodules $platform $bazel_target
                 ret=$?
             else
-                $HR_TOP_DIR/bazel_build.sh allwithvrte
+                # TO BE CHECK LATER 
+                $HR_TOP_DIR/bazel_build.sh allwithvrte $platform $bazel_target
                 ret=$?
 
                 echo "Build recovery image"

@@ -21,6 +21,23 @@ build:qnx_aarch64 --action_env=QNX_BASE
 build:qnx_aarch64 --action_env=MKFILES_ROOT
 # Used by bl31_config_parse to embed the chip name in the BL31 DTB version string.
 build:qnx_aarch64 --action_env=HR_TARGET_PROJECT
+build:qnx_aarch64 --action_env=HOME
+# Build mode and key/deploy paths — set by envsetup.sh, needed by fpt/hsm genrules.
+build:qnx_aarch64 --action_env=HR_TARGET_MODE
+build:qnx_aarch64 --action_env=TARGET_DEPLOY_DIR
+build:qnx_aarch64 --action_env=PART_CRYPT_KEY_PATH
+build:qnx_aarch64 --action_env=PART_BUILD_WITH_KMS_KEYS
+build:qnx_aarch64 --action_env=FLASH_MODEL
+build:qnx_aarch64 --action_env=GPT_CONFIG
+build:qnx_aarch64 --action_env=GPT_RECOVERY_CONFIG
+build:qnx_aarch64 --action_env=PRODUCT_IMAGE_DIR
+build:qnx_aarch64 --action_env=OUTPUT_LOG_DIR
+build:qnx_aarch64 --action_env=CROSS_32_COMPILE
+# uboot: toolchain, KMS key selection, customer name
+build:qnx_aarch64 --action_env=CROSS_COMPILE
+build:qnx_aarch64 --action_env=KCFLAGS
+build:qnx_aarch64 --action_env=RB_CUSTOMER_NAME
+build:qnx_aarch64 --action_env=HR_BASE_BOARD_TYPE
 
 # Debug: verbose subcommands + sandbox inspection
 common:debug --output_filter=ALL
