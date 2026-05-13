@@ -84,26 +84,26 @@ public:
     /// \param[in] name : name of the array
     /// \return false -> some error occurred while storing
     ///
-    bool CreateAndEnterSubnodeArrayToObject(const char* name) noexcept override final; /*PRQA S 2654 EOF*/
+    bool CreateAndEnterSubnodeArrayToObject(const char* name) noexcept final;
 
     ///
     /// \brief create and enter a subnode of type "object" to current object.
     /// \param[in] name : name of the object
     /// \return false -> some error occurred while storing
     ///
-    bool CreateAndEnterSubnodeObjectToObject(const char* name) noexcept override final;
+    bool CreateAndEnterSubnodeObjectToObject(const char* name) noexcept final;
 
     ///
     /// \brief create and enter a subnode of type "object" to current array.
     /// \return false -> some error occurred while storing
     ///
-    bool CreateAndEnterSubnodeObjectToArray() noexcept override final;
+    bool CreateAndEnterSubnodeObjectToArray() noexcept final;
 
     ///
     /// \brief add string item to current array
     /// \return false -> some error occurred while storing
     ///
-    bool AddStringToArray(const char* value) noexcept override final;
+    bool AddStringToArray(const char* value) noexcept final;
 
     ///
     /// \brief add string item to current object with the given name
@@ -111,7 +111,7 @@ public:
     /// \param[in] value : value to store
     /// \return false -> some error occurred while storing
     ///
-    bool AddStringToObject(const char* name, const char* value) noexcept override final;
+    bool AddStringToObject(const char* name, const char* value) noexcept final;
 
     ///
     /// \brief add bool item to current object with the given name
@@ -119,7 +119,7 @@ public:
     /// \param[in] value : value to store
     /// \return false -> some error occurred while storing
     ///
-    bool AddBoolToObject(const char* name, const bool value) noexcept override final;
+    bool AddBoolToObject(const char* name, const bool value) noexcept final;
 
     ///
     /// \brief add double item to current object with the given name
@@ -127,7 +127,7 @@ public:
     /// \param[in] value : value to store
     /// \return false -> some error occurred while storing
     ///
-    bool AddDoubleToObject(const char* name, const Double value) noexcept override final;
+    bool AddDoubleToObject(const char* name, const Double value) noexcept final;
 
     ///
     /// \brief add "int32_t" item to current object with the given name
@@ -135,25 +135,25 @@ public:
     /// \param[in] value : value to store
     /// \return false -> some error occurred while storing
     ///
-    bool AddInt32ToObject(const char* name, const int32_t value) noexcept override final;
+    bool AddInt32ToObject(const char* name, const int32_t value) noexcept final;
 
     ///
     /// \brief close and leave the current subnode of type "array".
     /// \return false -> some error occurred while calling
     ///
-    bool CloseArrayAndLeaveSubnode() noexcept override final;
+    bool CloseArrayAndLeaveSubnode() noexcept final;
 
     ///
     /// \brief close and leave the current subnode of type "object".
     /// \return false -> some error occurred while calling
     ///
-    bool CloseObjectAndLeaveSubnode() noexcept override final;
+    bool CloseObjectAndLeaveSubnode() noexcept final;
 
     ///
     /// \brief create and enter a subnode of type "array" to current array.
     /// \return true
     ///
-    bool CreateAndEnterSubnodeArrayToArray() noexcept override final
+    bool CreateAndEnterSubnodeArrayToArray() noexcept final
     {
         //Log_Debug(m_paraRef.log) << "create and enter array added to array";
         return true;
@@ -164,7 +164,7 @@ public:
     /// \param[in] value : value to store
     /// \return true
     ///
-    bool AddBoolToArray(const bool value) noexcept override final
+    bool AddBoolToArray(const bool value) noexcept final
     {
         try {
             Log_Debug(m_paraRef.log) << "add array bool item: " << value;
@@ -179,7 +179,7 @@ public:
     /// \param[in] value : value to store
     /// \return true
     ///
-    bool AddDoubleToArray(const Double value) noexcept override final
+    bool AddDoubleToArray(const Double value) noexcept final
     {
         try {
             Log_Debug(m_paraRef.log) << "add array double item: " << value;
@@ -194,7 +194,7 @@ public:
     /// \param[in] value : value to store
     /// \return true
     ///
-    bool AddInt32ToArray(const int32_t value) noexcept override final
+    bool AddInt32ToArray(const int32_t value) noexcept final
     {
         try {
             Log_Debug(m_paraRef.log) << "add array int item: " << value;
@@ -209,7 +209,7 @@ public:
     /// \param[in] value : value to store
     /// \return true
     ///
-    bool AddNullToArray() noexcept override final
+    bool AddNullToArray() noexcept final
     {
         try {
             Log_Debug(m_paraRef.log) << "add array null item";
@@ -225,7 +225,7 @@ public:
     /// \param[in] value : value to store
     /// \return true
     ///
-    bool AddNullToObject(const char* name) noexcept override final
+    bool AddNullToObject(const char* name) noexcept final
     {
         try {
             Log_Debug(m_paraRef.log) << "add object null item: " << name;

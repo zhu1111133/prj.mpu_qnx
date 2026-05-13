@@ -123,7 +123,7 @@ bool JsonStorer::CreateAndEnterSubnodeArrayToObject(const char* name) noexcept
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
-            Log_Error(m_paraRef.log) << __FUNCTION__ << "(): wrong ParserState: " << toString(m_parser_state);
+            Log_Error(m_paraRef.log) << "JsonStorer: wrong ParserState: " << toString(m_parser_state);
             return false;
         }
         else {
@@ -151,7 +151,7 @@ bool JsonStorer::CreateAndEnterSubnodeObjectToObject(const char* name) noexcept
         };
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
-            Log_Error(m_paraRef.log) << __FUNCTION__ << "(): wrong ParserState: " << toString(m_parser_state);
+            Log_Error(m_paraRef.log) << "JsonStorer: wrong ParserState: " << toString(m_parser_state);
             return false;
         }
         else {
@@ -187,7 +187,7 @@ bool JsonStorer::CreateAndEnterSubnodeObjectToArray() noexcept
              [this]() -> void { std::ignore = push_state(ParserState::STATE_SOFTWARE_PACKAGE_OBJECT); }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
-            Log_Error(m_paraRef.log) << __FUNCTION__ << "(): wrong ParserState: " << toString(m_parser_state);
+            Log_Error(m_paraRef.log) << "JsonStorer: wrong ParserState: " << toString(m_parser_state);
             return false;
         }
         else {
@@ -215,7 +215,7 @@ bool JsonStorer::AddStringToArray(const char* value) noexcept
             {ParserState::STATE_UCMM_FALLBACK_ARRAY, [this]() -> void {}}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
-            Log_Error(m_paraRef.log) << __FUNCTION__ << "(): wrong ParserState: " << toString(m_parser_state);
+            Log_Error(m_paraRef.log) << "JsonStorer: wrong ParserState: " << toString(m_parser_state);
             return false;
         }
         else {
@@ -286,7 +286,7 @@ bool JsonStorer::AddStringToObject(const char* name, const char* value) noexcept
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
-            Log_Error(m_paraRef.log) << __FUNCTION__ << "(): wrong ParserState: " << toString(m_parser_state);
+            Log_Error(m_paraRef.log) << "JsonStorer: wrong ParserState: " << toString(m_parser_state);
             return false;
         }
         else {
@@ -325,7 +325,7 @@ bool JsonStorer::AddBoolToObject(const char* name, const bool value) noexcept
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
-            Log_Error(m_paraRef.log) << __FUNCTION__ << "(): wrong ParserState: " << toString(m_parser_state);
+            Log_Error(m_paraRef.log) << "JsonStorer: wrong ParserState: " << toString(m_parser_state);
             return false;
         }
         else {
@@ -363,7 +363,7 @@ bool JsonStorer::AddDoubleToObject(const char* name, const Double value) noexcep
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
-            Log_Error(m_paraRef.log) << __FUNCTION__ << "(): wrong ParserState: " << toString(m_parser_state);
+            Log_Error(m_paraRef.log) << "JsonStorer: wrong ParserState: " << toString(m_parser_state);
             return false;
         }
         else {
@@ -395,7 +395,7 @@ bool JsonStorer::AddInt32ToObject(const char* name, const int32_t value) noexcep
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
-            Log_Error(m_paraRef.log) << __FUNCTION__ << "(): wrong ParserState: " << toString(m_parser_state);
+            Log_Error(m_paraRef.log) << "JsonStorer: wrong ParserState: " << toString(m_parser_state);
             return false;
         }
         else {
@@ -433,7 +433,7 @@ bool JsonStorer::CloseArrayAndLeaveSubnode() noexcept
             {ParserState::STATE_PREFIX, [this]() -> void {}}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
-            Log_Error(m_paraRef.log) << __FUNCTION__ << "(): wrong ParserState: " << toString(m_parser_state);
+            Log_Error(m_paraRef.log) << "JsonStorer: wrong ParserState: " << toString(m_parser_state);
             return false;
         }
         else {
@@ -456,7 +456,7 @@ bool JsonStorer::CloseObjectAndLeaveSubnode() noexcept
     try {
 #endif
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
-            {ParserState::STATE_PREFIX, [this]() -> void { Log_Debug(m_paraRef.log) << __FUNCTION__ << "():  PARSING FINISHED"; }}, // PRQA S 3722 # Lambda in map initialization, not nested
+            {ParserState::STATE_PREFIX, [this]() -> void { Log_Debug(m_paraRef.log) << "JsonStorer: PARSING FINISHED"; }}, // PRQA S 3722 # Lambda in map initialization, not nested
             // coco begin validated: Lambda body is never executed because UT manifest parsing does not enter this parser state.
             {ParserState::STATE_DRIVER_NOTIFICATION_ARRAY, [this]() -> void { std::ignore = pop_state(); }},
             // coco end
@@ -497,7 +497,7 @@ bool JsonStorer::CloseObjectAndLeaveSubnode() noexcept
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
-            Log_Error(m_paraRef.log) << __FUNCTION__ << "(): wrong ParserState: " << toString(m_parser_state);
+            Log_Error(m_paraRef.log) << "JsonStorer: wrong ParserState: " << toString(m_parser_state);
             return false;
         }
         else {
