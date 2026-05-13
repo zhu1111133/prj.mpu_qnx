@@ -192,6 +192,7 @@ target_include_directories(${PROJECT_NAME}
         ${CMAKE_BINARY_DIR}/gen
         ${CMAKE_BINARY_DIR}/gen_diag
         ${dia_diagnostic_manager_INCLUDE_DIRS}
+        ${com-communication-manager_INCLUDE_DIRS}
 )
 
 # Conditional QNX specific include paths
@@ -237,6 +238,7 @@ target_link_libraries(${PROJECT_NAME}
         dia-diagnostic-manager::rb-diag
         ${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}
         ${SOCKET_LIB}
+        ${com-communication-manager_LIBRARIES}
 )
 
 # Conditional QNX specific direct library links
