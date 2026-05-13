@@ -148,7 +148,7 @@ stages:
       - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
         parameters:
           artifact_name: qac_suppressions_violation_${{ parameters.VARIANT.name }}
-          path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+          path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/suppression-violations
           publish_on_fail: true
 
     - job: qac_diff_check_and_jira_automation_${{ qac_variant }}
