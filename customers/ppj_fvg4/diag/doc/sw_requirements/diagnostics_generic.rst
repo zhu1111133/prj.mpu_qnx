@@ -83,8 +83,8 @@ The following chapter describes all requirements for `system diag_app`.
        - Service Id: 0x2F
        - DID: 0xF1 0xEE
        - Response Data: 2 bytes
-          where byte 1 - state of SSH (0 - enable/disable is okay, 1 - enable/disable is not okay)
-                byte 2 - state of UART (0 - enable/disable is okay, 1 - enable/disable is not okay) 
+          where byte 1 - state of SSH (0 - enable/disable is not okay, 1 - enable/disable is okay)
+                byte 2 - state of UART (0 - enable/disable is not okay, 1 - enable/disable is okay) 
 
 .. req-sw:: Supports FOTA diagnostic session for software update.
    :id: REQ_SW_DIAG_FOTA_SESSION_1
