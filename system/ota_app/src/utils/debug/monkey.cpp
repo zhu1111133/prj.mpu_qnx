@@ -22,6 +22,7 @@
 #include "monkey.hpp"
 #include "logcontextcapturer.hpp"
 #include "logger.hpp"
+#include "sourcelocation.hpp"
 #include <iostream>
 
 /* PRQA S 2442,5003 EOF */
@@ -41,6 +42,12 @@ Monkey::Monkey(const char* fileName, const char* functionName, Int32 line, const
 {
     Log_Trace(Logger::get()) << "Enter; " << format();
 }
+
+Monkey::Monkey(const utl::SourceLocation& location, const char* module)
+    : Monkey{location.getFilename(), location.getFunction(), static_cast<Int32>(location.getLine()), module}
+{
+}
+
 Monkey::~Monkey()
 {
     try {

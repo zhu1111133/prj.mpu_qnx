@@ -150,7 +150,7 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
     while(!m_endflag){
 
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
-        auto return_value = ipc_request_response(McuUDSpayload); 
+        auto return_value = ipc_request_response(&(McuUDSpayload[0]));
         if(return_value >0){
             Log_Debug(m_paraRef.log) << "IPC data Received";
             Log_Debug(m_paraRef.log) << "Length of IPC data"<<return_value;
@@ -223,24 +223,30 @@ void McuCanFlash::McuDecodeUDSMsg(){
     };
 
     switch (McuUDSpayload[0]) {
-     case 0x34 :
-         processService34();
-         break;
-     case 0x36 :
-         processService36();
-         break;
-     case 0x37 :
-         processService37();
-         break;
-     case 0x31 :
-         McuProcessRID();
-         break;
-     case 0x22 :
-         McuProcessDID();
-         break;
-     default :
-         sendDefaultResponseLambda(McuUDSpayload[0]);
-         break;
+    case 0x34: {
+        processService34();
+        break;
+    }
+    case 0x36: {
+        processService36();
+        break;
+    }
+    case 0x37: {
+        processService37();
+        break;
+    }
+    case 0x31: {
+        McuProcessRID();
+        break;
+    }
+    case 0x22: {
+        McuProcessDID();
+        break;
+    }
+    default: {
+        sendDefaultResponseLambda(McuUDSpayload[0]);
+        break;
+    }
     }
     Log_Warn(m_paraRef.log) << "exit test_diag ";
 }
@@ -297,12 +303,13 @@ void McuCanFlash::processService34(void){
 void McuCanFlash::processService36(void){  
         
     m_Service36_res.nrc =0;       
-    const Service36_req* Service36_req_data = reinterpret_cast<const Service36_req*>(McuUDSpayload); 
-	Log_Debug(m_paraRef.log) << "Enter Service 36";   
+    const Service36_req* const Service36_req_data = reinterpret_cast<const Service36_req*>(McuUDSpayload);
+    Log_Debug(m_paraRef.log) << "Enter Service 36";
     const auto sendTransferDataEvent = [this](const Service36_req* req_data, uint16_t ipc_len) {
         auto msgPtr = std::make_unique<DiagTransferDataReq>();
         msgPtr->setBlockCounter(req_data->blockSize);        
-        data.assign(req_data->data, req_data->data + (ipc_len - 2)); /* PRQA S 3705 # Pointer arithmetic required for buffer slicing */
+        const uint8_t* const payloadBegin = &(req_data->data[0]);
+        data.assign(payloadBegin, payloadBegin + (ipc_len - 2)); /* PRQA S 3705 # Pointer arithmetic required for buffer slicing */
         msgPtr->setData(data);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
         m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
@@ -446,7 +453,7 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
                 auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
                 m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
                 std::unique_lock<std::mutex> lock(secRequesterMutex);
-                secRequesterConditionVariable.wait(lock, [this]{ return secRequesterResponseReceived; });
+                secRequesterConditionVariable.wait(lock, [this]() -> bool { return secRequesterResponseReceived; });
                 if(secResult == 0) {
                     secureContainerLambda(ota_paths::SECURE_DECRYPT_CONTAINER_PATH);
                     m_errorIntsallation = ErrorCode::Ok;
@@ -587,10 +594,10 @@ Bool McuCanFlash::initialize_ipc()
 
         if (is_ok) 
         {
-             ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
+            ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
             if (ret < 0) { 
-            Log_Debug(m_paraRef.log) << " Channel[] failed with hb_ipcfhal_init!"; 
-             is_ok = false;
+                Log_Debug(m_paraRef.log) << " Channel[] failed with hb_ipcfhal_init!";
+                is_ok = false;
             }
         }
 
@@ -600,7 +607,7 @@ Bool McuCanFlash::initialize_ipc()
           if (ret < 0)
           {
             Log_Debug(m_paraRef.log) << "Channel failed with hb_ipcfhal_config!";
-             is_ok = false;
+            is_ok = false;
            
            }  
         }
@@ -641,12 +648,6 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
     {
         Log_Debug(m_paraRef.log) << "Recv failed: ret =" << recv_ret;
     } 
-    else if (recv_ret == -IPCF_HAL_E_TIMEOUT)
-    {
-      //  Log_Debug(m_paraRef.log) << "Recv timeout: ret= " << recv_ret;
-
-    }
-
     return recv_ret; // Return the result 
 }
 
@@ -672,7 +673,6 @@ Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, Int3
 
     while (hb_ipcfhal_send(data, len, channel) != len) { /* PRQA S 3000, 4741 # Signed/unsigned comparison with external API return type; IPC structs have C-compatible plain-data layout by design, reinterpret_cast to uint8_t* is the established pattern for IPC byte-level transfer */
         if (retry_count <= 0) {
-            static_cast<void>(printf("ipcfhal_send fail!\n"));
             Log_Debug(m_paraRef.log) << "ipcfhal_send fail!";
             return -1;
         }
