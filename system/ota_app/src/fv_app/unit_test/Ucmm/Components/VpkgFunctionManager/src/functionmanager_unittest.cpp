@@ -126,4 +126,11 @@ TEST(FunctionManagerTest, StartStopMultipleTimes)
     mgr.stop();
 }
 
+TEST(FunctionManagerTest, FuncIdStreamOperator)
+{
+    std::ostringstream oss;
+    bosch::bsw::ucmm::operator<<(oss, bosch::bsw::ucmm::FuncId::kIdle);
+    EXPECT_FALSE(oss.str().empty());
+}
+
 }  // namespace

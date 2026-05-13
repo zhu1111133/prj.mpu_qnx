@@ -99,4 +99,11 @@ TEST_F(FuncCampaignTest, MultipleMessagesSequentially)
     EXPECT_TRUE(result == FuncId::kCampaign || result == FuncId::kIdle);
 }
 
+TEST_F(FuncCampaignTest, PhaseIdStreamOperator)
+{
+    std::ostringstream oss;
+    bosch::bsw::ucmm::operator<<(oss, bosch::bsw::ucmm::PhaseId::kIdle);
+    EXPECT_FALSE(oss.str().empty());
+}
+
 }  // namespace
