@@ -98,59 +98,6 @@ stages:
           ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.qac.artifactory_upload }}
           RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
 
-    - job: qac_suppressions_violation_scan
-      displayName: Helix QAC suppressions violation scan
-      timeoutInMinutes: 120
-      pool:
-        name: $(default_pool)
-      workspace:
-        clean: all
-      container: default_image
-      dependsOn: qac_full_${{ qac_variant }}
-      condition: eq(${{ parameters.VARIANT.qac.suppressions_violation_scan }}, true)
-
-      steps:
-      - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-      - script: |
-          set -xo pipefail
-          source /opt/python/sofa-cli/bin/activate
-
-          # ── Define variables ──────────────────────────────────────────────────────────
-          RULESET="2.8.0"
-          BASE_PATH="$(Build.Repository.LocalPath)"
-          ARTIFACT_DIR="$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}"
-          SOURCES="$BASE_PATH/boschadpter $BASE_PATH/system"
-          OUT_FORMAT="csv"
-          OUT_PATH="$ARTIFACT_DIR/suppression-violations/suppression-violations.csv"
-
-          # ── Command ───────────────────────────────────────────────────────────────────
-          mkdir -p "$ARTIFACT_DIR/suppression-violations"
-
-          scan_suppressions full \
-            --ruleset $RULESET \
-            --sources $SOURCES \
-            --out_format $OUT_FORMAT \
-            --out_path $OUT_PATH
-
-          echo "ℹ️  scan_suppressions exited with code: ${SCAN_EXIT_CODE:-0}"
-
-          # ── Validate output ───────────────────────────────────────────────────────────
-          if [ -f "$OUT_PATH" ]; then
-            echo "✅ Output generated successfully: $OUT_PATH"
-            ls -lh "$OUT_PATH"
-            echo "   Size: $(du -h $OUT_PATH | cut -f1)"
-            echo "   Rows: $(wc -l < $OUT_PATH) (including header)"
-          else
-            echo "❌ Output file was NOT generated: $OUT_PATH"
-          fi
-        displayName: 'Execute suppressions violation scan for common sources'
-
-      - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
-        parameters:
-          artifact_name: qac_suppressions_violation_${{ parameters.VARIANT.name }}
-          path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/suppression-violations
-          publish_on_fail: true
-
     - job: qac_diff_check_and_jira_automation_${{ qac_variant }}
       displayName: QAC quality diff check and JIRA ticket automation for ${{ qac_variant }}
       timeoutInMinutes: 120
@@ -187,6 +134,58 @@ stages:
           quality_report_name: qacli-view-analysis.csv
           qac_min_severity: ${{ parameters.VARIANT.qac.qac_min_severity }}
           quality_diff_check_dry_run: ${{ parameters.VARIANT.qac.quality_diff_check_dry_run }}
+
+  - job: qac_suppressions_violation_scan
+    displayName: Helix QAC suppressions violation scan
+    timeoutInMinutes: 120
+    pool:
+      name: $(default_pool)
+    workspace:
+      clean: all
+    container: default_image
+    condition: eq(${{ parameters.VARIANT.qac.suppressions_violation_scan }}, true)
+
+    steps:
+    - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+    - script: |
+        set -xo pipefail
+        source /opt/python/sofa-cli/bin/activate
+
+        # ── Define variables ──────────────────────────────────────────────────────────
+        RULESET="2.8.0"
+        BASE_PATH="$(Build.Repository.LocalPath)"
+        ARTIFACT_DIR="$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}"
+        SOURCES="$BASE_PATH/boschadpter $BASE_PATH/system"
+        OUT_FORMAT="csv"
+        OUT_PATH="$ARTIFACT_DIR/suppression-violations/suppression-violations.csv"
+
+        # ── Command ───────────────────────────────────────────────────────────────────
+        mkdir -p "$ARTIFACT_DIR/suppression-violations"
+
+        scan_suppressions full \
+          --ruleset $RULESET \
+          --sources $SOURCES \
+          --out_format $OUT_FORMAT \
+          --out_path $OUT_PATH
+
+        echo "ℹ️  scan_suppressions exited with code: ${SCAN_EXIT_CODE:-0}"
+
+        # ── Validate output ───────────────────────────────────────────────────────────
+        if [ -f "$OUT_PATH" ]; then
+          echo "✅ Output generated successfully: $OUT_PATH"
+          ls -lh "$OUT_PATH"
+          echo "   Size: $(du -h $OUT_PATH | cut -f1)"
+          echo "   Rows: $(wc -l < $OUT_PATH) (including header)"
+        else
+          echo "❌ Output file was NOT generated: $OUT_PATH"
+        fi
+      displayName: 'Execute suppressions violation scan for common sources'
+
+    - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
+      parameters:
+        artifact_name: qac_suppressions_violation_scan
+        path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/suppression-violations
+        publish_on_fail: true
 
   - job: compiler_warnings_diff_check_and_jira_automation_${{ parameters.VARIANT.name }}
     displayName: Compiler warnings quality diff check and JIRA ticket automation for ${{ parameters.VARIANT.name }}
