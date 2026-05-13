@@ -295,7 +295,7 @@ PhaseId CampaignPhaseCancel::pmCurrentStatusIdle(Message& msg)
 //
 //    m_subMgr.setState(rmsg->getUcmId(), rmsg->getCurrentStatus());
 //    /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-//    Log_Info(m_paraRef.log) << __func__ << "() " << rmsg->getUcmId() << " " << static_cast<swupdate::com::UpgradeResultType>(rmsg->getCurrentStatus());
+//    Log_Info(m_paraRef.log) << "updateUcmResult() " << rmsg->getUcmId() << " " << static_cast<swupdate::com::UpgradeResultType>(rmsg->getCurrentStatus());
 //    // auto status = rmsg.getCurrentStatus();
 //    // auto& ucmid = rmsg.getUcmId();
 //    // auto change = (m_subMgr.getState(ucmid) != status);
@@ -327,7 +327,7 @@ PhaseId CampaignPhaseCancel::pmCurrentStatusIdle(Message& msg)
 //        return changeSts(stsId);
 //    }
 //    m_subMgr.setState(rmsg->getUcmId(), rmsg->getCurrentStatus());
-//    Log_Info(m_paraRef.log) << __func__ << "() " << rmsg->getUcmId() << " " << static_cast<swupdate::com::UpgradeResultType>(rmsg->getCurrentStatus());
+//    Log_Info(m_paraRef.log) << "updateRollbackResult() " << rmsg->getUcmId() << " " << static_cast<swupdate::com::UpgradeResultType>(rmsg->getCurrentStatus());
 //    // auto status = rmsg.getCurrentStatus();
 //    // auto& ucmid = rmsg.getUcmId();
 //    // m_subMgr.setState(ucmid, status);
