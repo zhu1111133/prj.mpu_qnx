@@ -54,7 +54,7 @@ namespace Executable
 extern "C" {
 /* PRQA S 3854 EOF #RB_DEVIATION_PJ-W3_qacpp_3854 */
 /* PRQA S 3855 EOF #RB_DEVIATION_PJ-W3_qacpp_3855 */
-void signalHandler(std::int32_t signal) noexcept
+static void signalHandler(std::int32_t signal) noexcept
 {
     std::ignore = signal;
     Executable::stopMain.store(true);

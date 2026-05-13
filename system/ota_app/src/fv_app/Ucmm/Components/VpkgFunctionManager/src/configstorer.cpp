@@ -27,10 +27,14 @@ namespace ucmm
 {
 namespace mnf_parser
 {
+namespace
+{
+std::shared_ptr<ConfigStorer> the_config_storer_instance{std::make_shared<ConfigStorer>()};
+}  // namespace
+
 std::shared_ptr<ConfigStorer> ConfigStorer::get_instance()
 {
-    static const std::shared_ptr<ConfigStorer> the_config_storer = std::make_shared<ConfigStorer>(); /*PRQA S 2328, 2336 # Singleton pattern requires static local */
-    return the_config_storer;
+    return the_config_storer_instance;
 }
 
 bool ConfigStorer::AddApprovalRequiredValue(bool value)

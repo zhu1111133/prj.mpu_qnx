@@ -2,6 +2,7 @@
 
 #include "campaignphasevp.hpp"
 #include "message_fun.hpp"
+#include "message_vda.hpp"
 #include "message_vpm.hpp"
 #include "fileUtility.hpp"
 #include "ucmmpath.hpp"
@@ -297,6 +298,112 @@ TEST_F(CampaignPhaseVpTest, VpStsIdStreamOperator)
     std::ostringstream oss;
     bosch::bsw::ucmm::operator<<(oss, CampaignPhaseVp::StsId::kIdle);
     EXPECT_FALSE(oss.str().empty());
+}
+
+TEST_F(CampaignPhaseVpTest, ProcCommonMapBranchFromIdleState)
+{
+    createPhase();
+    VdaGetSwProcessProgressReq req;
+    req.setSeqId(100U);
+    const auto p = phase->proc(req);
+    EXPECT_EQ(p, PhaseId::kVp);
+    ASSERT_FALSE(event->sentEvents.empty());
+    EXPECT_EQ(event->sentEvents.back().eventId, swupdate::com::EventId::EventVdaProvider);
+}
+
+TEST_F(CampaignPhaseVpTest, PrepareWorkDirBaseDirNotExistsCreatesIt)
+{
+    swupdate::utl::g_dirExistsResult = false;
+    swupdate::utl::g_createPathResult = true;
+
+    createPhase();
+
+    VpmTransferVehiclePackageReq req(100U);
+    req.setSeqId(101U);
+    const auto p = phase->proc(req);
+    EXPECT_EQ(p, PhaseId::kVp);
+    ASSERT_FALSE(event->sentEvents.empty());
+
+    swupdate::utl::g_dirExistsResult = true;
+}
+
+TEST_F(CampaignPhaseVpTest, TransferDataValidTransferIdHappyPath)
+{
+    createPhase();
+    VpmTransferVehiclePackageReq tvpReq(100U);
+    tvpReq.setSeqId(110U);
+    phase->proc(tvpReq);
+
+    ARATypes::TransferIdType tid{};
+    tid[0] = 'V';
+    tid[1] = 'P';
+
+    event->sentEvents.clear();
+
+    VpmTransferDataReq dataReq(tid, {0x10, 0x20, 0x30}, 1U);
+    dataReq.setSeqId(111U);
+    const auto p = phase->proc(dataReq);
+    EXPECT_EQ(p, PhaseId::kVp);
+    ASSERT_FALSE(event->sentEvents.empty());
+    EXPECT_EQ(event->sentEvents.back().message->getMsgId(), swupdate::com::MsgId::kVpmTransferData);
+}
+
+TEST_F(CampaignPhaseVpTest, TransferDataBlockAlreadyReceived)
+{
+    createPhase();
+    VpmTransferVehiclePackageReq tvpReq(100U);
+    tvpReq.setSeqId(120U);
+    phase->proc(tvpReq);
+
+    ARATypes::TransferIdType tid{};
+    tid[0] = 'V';
+    tid[1] = 'P';
+
+    VpmTransferDataReq firstBlock(tid, {0xAA}, 1U);
+    firstBlock.setSeqId(121U);
+    phase->proc(firstBlock);
+    event->sentEvents.clear();
+
+    VpmTransferDataReq dupBlock(tid, {0xBB}, 1U);
+    dupBlock.setSeqId(122U);
+    const auto p = phase->proc(dupBlock);
+    EXPECT_EQ(p, PhaseId::kIdle);
+}
+
+TEST_F(CampaignPhaseVpTest, TransferDataBlockAheadOfExpected)
+{
+    createPhase();
+    VpmTransferVehiclePackageReq tvpReq(100U);
+    tvpReq.setSeqId(130U);
+    phase->proc(tvpReq);
+
+    ARATypes::TransferIdType tid{};
+    tid[0] = 'V';
+    tid[1] = 'P';
+    event->sentEvents.clear();
+
+    VpmTransferDataReq aheadBlock(tid, {0xCC}, 5U);
+    aheadBlock.setSeqId(131U);
+    const auto p = phase->proc(aheadBlock);
+    EXPECT_EQ(p, PhaseId::kIdle);
+}
+
+TEST_F(CampaignPhaseVpTest, TransferDataExceedsExpectedSize)
+{
+    createPhase();
+    VpmTransferVehiclePackageReq tvpReq(3U);
+    tvpReq.setSeqId(140U);
+    phase->proc(tvpReq);
+
+    ARATypes::TransferIdType tid{};
+    tid[0] = 'V';
+    tid[1] = 'P';
+    event->sentEvents.clear();
+
+    VpmTransferDataReq oversized(tid, {0x01, 0x02, 0x03, 0x04}, 1U);
+    oversized.setSeqId(141U);
+    const auto p = phase->proc(oversized);
+    EXPECT_EQ(p, PhaseId::kIdle);
 }
 
 }  // namespace ucmm

@@ -700,8 +700,9 @@ public:
     /// Parameterized constructor.
     explicit UcmGetHistoryRes(ARATypes::CampaignHistoryType&& history)
         : Message{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetHistory)}
-        , m_history{std::move(history)}
+        , m_history{}
     {
+        m_history = std::move(history);
     }
 
     /// \brief Getter for the history of the software package

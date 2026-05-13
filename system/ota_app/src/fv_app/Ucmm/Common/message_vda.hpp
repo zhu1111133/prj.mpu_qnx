@@ -197,8 +197,9 @@ public:
     /// Parameterized constructor.
     explicit VdaGetCampaignHistoryRes(ARATypes::CampaignHistoryType&& history)
         : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetCampaignHistory)}
-        , m_history{std::move(history)}
+        , m_history{}
     {
+        m_history = std::move(history);
     }
 
     /// \brief Getter method to retrieve all actions that have been performed by UCM Master

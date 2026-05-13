@@ -539,8 +539,9 @@ public:
     /// Parameterized constructor.
     explicit VpmGetCampaignHistoryRes(ARATypes::CampaignHistoryType&& history)
         : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetCampaignHistory)}
-        , m_history{std::move(history)}
+        , m_history{}
     {
+        m_history = std::move(history);
     }
 
     /// \brief Getter for the history of the package

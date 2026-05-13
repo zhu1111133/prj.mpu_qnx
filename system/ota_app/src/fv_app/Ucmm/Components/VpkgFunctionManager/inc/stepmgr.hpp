@@ -141,6 +141,20 @@ private:
     /// \return true if the ucm step is completed, false if not
     static bool isUcmStepCompleted(const mnf_parser::UcmStep& step);
 
+    /// \brief Handle transfer-done step check for a single software package step
+    ///
+    /// \param[in,out] swp_step software package step to process
+    /// \param[in] name name of the software package to remove
+    /// \return true if all transfers in this step are completed
+    bool handleXferDoneCheck(mnf_parser::SoftwarePackageStep& swp_step, const SoftwarePackageName& name);
+
+    /// \brief Handle process-done step check for a single software package step
+    ///
+    /// \param[in,out] swp_step software package step to process
+    /// \param[in] name name of the software package
+    /// \return true if the matching process was found and cleared
+    static bool handleProcDoneCheck(mnf_parser::SoftwarePackageStep& swp_step, const SoftwarePackageName& name);
+
 //#if 0
 //    /// \brief Judge whether the vehicle rollout step is done or not
 //    ///
