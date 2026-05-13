@@ -74,11 +74,10 @@ PhaseId CampaignPhaseCancel::changeSts(const CampaignPhaseCancel::StsId stsId)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
-    if (rmsg == nullptr) {
+    if (msg.getMsgId() != MsgId::kUcmmUpdateFinish) {
         return failAndIdle("CampaignPhaseCancel::updateFinish");
     }
+    const UcmmUpdateFinishReq* const rmsg = static_cast<const UcmmUpdateFinishReq*>(&msg);
 
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
     notifyProgress();
@@ -92,11 +91,10 @@ PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::updateResult(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncUpdateResultInd* const rmsg = dynamic_cast<FuncUpdateResultInd*>(&msg);
-    if (rmsg == nullptr) {
+    if (msg.getMsgId() != MsgId::kFuncUpdateResult) {
         return failAndIdle("CampaignPhaseCancel::updateResult");
     }
+    const FuncUpdateResultInd* const rmsg = static_cast<const FuncUpdateResultInd*>(&msg);
 
     m_paraRef.dataMgr->setUpgradeResult(rmsg->getResult());
     m_paraRef.dataMgr->setUpgradeErrorCode(rmsg->getCode());
@@ -112,7 +110,8 @@ PhaseId CampaignPhaseCancel::updateResult(Message& msg)
 void CampaignPhaseCancel::cleanup() const
 {
     cleanCampaignFlags();
-    m_pkgMgr->cleanup();
+    // Next normal installation will clean proactively.
+    // m_pkgMgr->cleanup();
 }
 
 }  // namespace otaclient

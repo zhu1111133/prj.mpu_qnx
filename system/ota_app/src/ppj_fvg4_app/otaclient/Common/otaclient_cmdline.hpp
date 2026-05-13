@@ -22,6 +22,7 @@
 
 #include "typesdefine.hpp"
 #include <array>
+#include <charconv>
 #include <fcntl.h>
 #include <string.h> // PRQA S 1014 # strlen/strcmp from <cstring> used directly in this file; explicit include required for portability
 #include <unistd.h>
@@ -41,9 +42,9 @@ namespace bsw
 namespace otaclient
 {
 // cmdline paths
-constexpr Char CMDLINE_PATH[] = "/sys/class/boardinfo/cmdline";
-constexpr Char SECUREBOOT_OPTION[] = "hobotboot.secureboot";
-constexpr Char SLOT_SUFFIX_OPTION[] = "hobotboot.slot_suffix";
+constexpr const Char* CMDLINE_PATH = "/sys/class/boardinfo/cmdline";
+constexpr const Char* SECUREBOOT_OPTION = "hobotboot.secureboot";
+constexpr const Char* SLOT_SUFFIX_OPTION = "hobotboot.slot_suffix";
 
 //Parse error code enumeration
 enum class CmdlineParseError : int32_t {
@@ -184,21 +185,49 @@ inline ParseIntResult ota_parse_cmdline_int(const char* option_name, int32_t def
         p++;
     }
     
-    // Parse number
-    char* endptr = nullptr;
-    const int64_t temp = strtol(p, &endptr, 0);
-    if (temp > INT32_MAX || temp < INT32_MIN) {
+    // Parse number with base autodetection (compatible with strtol(..., base=0))
+    const char* parse_begin = p;
+    bool is_negative = false;
+    if ((*parse_begin == '+') || (*parse_begin == '-')) {
+        is_negative = (*parse_begin == '-');
+        parse_begin++;
+    }
+
+    const char* digits_begin = parse_begin;
+    int base = 10;
+    if ((parse_begin[0] == '0') && ((parse_begin[1] == 'x') || (parse_begin[1] == 'X'))) {
+        base = 16;
+        digits_begin = parse_begin + 2;
+    }
+    else if ((parse_begin[0] == '0') && (parse_begin[1] >= '0') && (parse_begin[1] <= '9')) {
+        base = 8;
+        digits_begin = parse_begin;
+    }
+
+    int64_t parsed_value = 0;
+    const auto parse_result = std::from_chars(digits_begin, cmdline_result.cmdline + cmdline_result.len, parsed_value, base);
+    if (parse_result.ec == std::errc::result_out_of_range) {
         return {false, default_val, CmdlineParseError::InvalidValue};
     }
-    const int32_t value = static_cast<int32_t>(temp);
-    
-    // Check parse success
-    if (endptr == p) {
+    if (parse_result.ec != std::errc{}) {
         return {false, default_val, CmdlineParseError::InvalidValue};
     }
+
+    // Check parse success (no digit consumed)
+    if (parse_result.ptr == digits_begin) {
+        return {false, default_val, CmdlineParseError::InvalidValue};
+    }
+
+    if (is_negative) {
+        parsed_value = -parsed_value;
+    }
+    if ((parsed_value > static_cast<int64_t>(INT32_MAX)) || (parsed_value < static_cast<int64_t>(INT32_MIN))) {
+        return {false, default_val, CmdlineParseError::InvalidValue};
+    }
+    const int32_t value = static_cast<int32_t>(parsed_value);
     
     // Parse successful
-    return {true, static_cast<int32_t>(value), CmdlineParseError::Success};
+    return {true, value, CmdlineParseError::Success};
 }
 
 

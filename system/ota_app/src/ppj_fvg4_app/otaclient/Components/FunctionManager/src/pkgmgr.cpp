@@ -19,7 +19,6 @@
 /// @version
 /// @remarks
 
-#include <array>
 #include <unistd.h>
 
 #include "pkgmgr.hpp"
@@ -538,9 +537,14 @@ Bool PkgMgr::prepareDir() const
     return true;
 }
 
-//
-//
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design */
 void PkgMgr::cleanup()
+{
+    cleanupTemp();
+    cleanupOriginalPackage();
+}
+
+void PkgMgr::cleanupTemp()
 {
     m_pkgInfoMap.clear();
     // coco begin validated: getPackageWorkPath() is never "/" and never empty simultaneously in UT; MCDC sub-condition combinations not fully exercised.
@@ -549,19 +553,44 @@ void PkgMgr::cleanup()
         swupdate::utl::deleteAllFiles(getPackageWorkPath());
     }
     // coco end
-    // coco begin validated: getPackagePath() is never empty in UT; MCDC sub-condition (empty=TRUE) not exercised.
-    if (!(getPackagePath().empty() || getPackagePath() == "/")) {
-        if (OtaPersistence::getAutoDeletePackage(m_paraRef.persistence, true)) {
-            Log_Info(m_paraRef.log) << "Clean up " << getPackagePath();
-            swupdate::utl::deleteFile(getPackagePath());
-        }
-        else {
-            swupdate::utl::renameFile(getPackagePath(), "/ota/update.zip_last");
-            Log_Warn(m_paraRef.log) << "Due to the AutoDeletePackage flag is false , do not delete the update zip /ota/update.zip_last ";
-        }
+
+    // In secure flow, decrypted package is a temporary artifact and should be removed together with other temporary files before Updating.
+    if (getPackagePath() == ota_paths::SECURE_DECRYPT_CONTAINER_PATH) {
+        Log_Info(m_paraRef.log) << "Clean up temp decrypted package " << getPackagePath();
+        swupdate::utl::deleteFile(getPackagePath());
     }
-    // coco end
+
     m_parsed = false;
+}
+
+void PkgMgr::cleanupOriginalPackage()
+{
+    String originalPackagePath{};
+    const Bool securePackageExists = swupdate::utl::fileExists(ota_paths::SECURE_CONTAINER_PATH);
+    const Bool nonSecurePackageExists = swupdate::utl::fileExists(ota_paths::SW_PACKAGE_PATH);
+
+    if (securePackageExists && nonSecurePackageExists) {
+        Log_Warn(m_paraRef.log) << "Both secure and non-secure original packages exist, prefer secure package cleanup";
+    }
+
+    if (securePackageExists) {
+        originalPackagePath = ota_paths::SECURE_CONTAINER_PATH;
+    }
+    else if (nonSecurePackageExists) {
+        originalPackagePath = ota_paths::SW_PACKAGE_PATH;
+    }
+    else {
+        Log_Info(m_paraRef.log) << "No original package found to clean up";
+        return;
+    }
+
+    if (OtaPersistence::getAutoDeletePackage(m_paraRef.persistence, true)) {
+        Log_Info(m_paraRef.log) << "Clean up " << originalPackagePath;
+        swupdate::utl::deleteFile(originalPackagePath);
+    }
+    else {
+        Log_Info(m_paraRef.log) << "Due to the AutoDeletePackage flag is false , do not delete package";
+    }
 }
 
 Vector<UInt8> PkgMgr::getSigVec() const

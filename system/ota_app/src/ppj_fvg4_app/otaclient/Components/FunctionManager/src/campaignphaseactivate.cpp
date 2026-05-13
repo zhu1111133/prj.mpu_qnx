@@ -22,7 +22,17 @@
 #include "campaignphaseactivate.hpp"
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
-#include <cstdlib>
+#include <fcntl.h>
+#include <unistd.h>
+
+namespace
+{
+inline int syncRootFilesystem()
+{
+    ::sync();
+    return 0;
+}
+}
 
 /* PRQA S 2442,5003 EOF */
 // PRQA S 3600 EOF # 3600 operator precedence is correct as intended
@@ -81,12 +91,11 @@ PhaseId CampaignPhaseActivate::changeSts(const CampaignPhaseActivate::StsId stsI
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::updateFinish(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kUcmmUpdateFinish) {
         Log_Error(m_paraRef.log) << "not UcmmUpdateFinishReq message";
         return getPhaseId();
     }
+    const UcmmUpdateFinishReq* const rmsg = static_cast<const UcmmUpdateFinishReq*>(&msg);
     const StsId stsId = finishResult(rmsg->getResult(), rmsg->needGetErrorCode(), msg.getSeqId());
     return changeSts(stsId);
 }
@@ -123,11 +132,10 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
 {
     STUB;
     StsId stsId{StsId::kDone};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncActivateRes* const rmsg = dynamic_cast<FuncActivateRes*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncActivate) {
         return failAndIdle("CampaignPhaseActivate::activateRes");
     }
+    const FuncActivateRes* const rmsg = static_cast<const FuncActivateRes*>(&msg);
     if (rmsg->getActivateResult() == FuncActivateRes::ActivateResult::kSucceed) {
         // update hash value
         const String tempHash = OtaPersistence::getPackageHashTemp(m_paraRef.persistence, "");
@@ -141,7 +149,7 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
         // Durability barrier: ensure activate-related persistent data is flushed
         // before reporting activate success to diagnostics/state mapping.
         // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the system call, which is difficult to mock in the current unit test environment.
-        const Int32 persistSyncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
+        const Int32 persistSyncRet = syncRootFilesystem();
         if (persistSyncRet != 0) {
             Log_Error(m_paraRef.log) << "sync before reporting activate success failed (ret=" << persistSyncRet
                                      << "), degrade to activate failed handling.";
@@ -168,22 +176,22 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::getActiveBootChainRes(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncGetActiveBootChainRes* const rmsg = dynamic_cast<FuncGetActiveBootChainRes*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncGetActiveBootChain) {
         return failAndIdle("CampaignPhaseActivate::getActiveBootChainRes");
     }
+    const FuncGetActiveBootChainRes* const rmsg = static_cast<const FuncGetActiveBootChainRes*>(&msg);
     m_activeBootChain = rmsg->getActiveBootChain();
     m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncActivateReq>());
     return getPhaseId();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design */
 PhaseId CampaignPhaseActivate::restoreBootChainRes(Message& msg)
 {
-    const FuncRestoreBootChainRes* const rmsg = dynamic_cast<FuncRestoreBootChainRes*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncRestoreBootChain) {
         return failAndIdle("CampaignPhaseActivate::restoreBootChainRes");
     }
+    const FuncRestoreBootChainRes* const rmsg = static_cast<const FuncRestoreBootChainRes*>(&msg);
 
     if (!rmsg->getResult()) {
         Log_Error(m_paraRef.log) << "restore boot chain failed after activation failure";

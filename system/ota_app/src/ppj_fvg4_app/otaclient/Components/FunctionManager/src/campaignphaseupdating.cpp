@@ -96,11 +96,10 @@ PhaseId CampaignPhaseUpdating::updateFailed(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseUpdating::updateFinish(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kUcmmUpdateFinish) {
         return failAndIdle("CampaignPhaseUpdating::updateFinish");
     }
+    const UcmmUpdateFinishReq* const rmsg = static_cast<const UcmmUpdateFinishReq*>(&msg);
     Bool result = rmsg->getResult();
     Log_Info(m_paraRef.log) << "update finish, result: " << std::boolalpha << result;
     const StsId stsId = tryRequestHistory(result, rmsg->needGetErrorCode(), msg.getSeqId()) ? StsId::kUpdating : StsId::kDone;

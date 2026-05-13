@@ -22,7 +22,17 @@
 #include "campaignphaserevert.hpp"
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
-#include <cstdlib>
+#include <fcntl.h>
+#include <unistd.h>
+
+namespace
+{
+inline int syncRootFilesystem()
+{
+    ::sync();
+    return 0;
+}
+}
 
 /* PRQA S 2442,5003 EOF */
 
@@ -79,12 +89,11 @@ PhaseId CampaignPhaseRevert::changeSts(const CampaignPhaseRevert::StsId stsId)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseRevert::updateFinish(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kUcmmUpdateFinish) {
         Log_Error(m_paraRef.log) << "not UcmmUpdateFinishReq message";
         return getPhaseId();
     }
+    const UcmmUpdateFinishReq* const rmsg = static_cast<const UcmmUpdateFinishReq*>(&msg);
     const StsId stsId = finishResult(rmsg->getResult(), rmsg->needGetErrorCode(), msg.getSeqId());
     return changeSts(stsId);
 }
@@ -126,11 +135,10 @@ PhaseId CampaignPhaseRevert::startReverting(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseRevert::cancelAsRollbackRes(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncCancelAsRollbackRes* const rmsg = dynamic_cast<FuncCancelAsRollbackRes*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncCancelAsRollback) {
         return failAndIdle("CampaignPhaseRevert::cancelAsRollbackRes");
     }
+    const FuncCancelAsRollbackRes* const rmsg = static_cast<const FuncCancelAsRollbackRes*>(&msg);
     StsId stsId{StsId::kDone};
     Bool result = rmsg->getRollbackResult();
     Log_Info(m_paraRef.log) << "rollback result: " << result;
@@ -156,11 +164,10 @@ PhaseId CampaignPhaseRevert::cancelAsRollbackRes(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncCancelAsRevertRes* const rmsg = dynamic_cast<FuncCancelAsRevertRes*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncCancelAsRevert) {
         return failAndIdle("CampaignPhaseRevert::cancelAsRevertRes");
     }
+    const FuncCancelAsRevertRes* const rmsg = static_cast<const FuncCancelAsRevertRes*>(&msg);
     // coverity[unused_value] : Intentional re-initialization pattern.
     StsId stsId{StsId::kDone};
     Bool result = rmsg->getRevertResult();
@@ -186,7 +193,7 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
         // Durability barrier: ensure revert-success related flags/hashes are flushed
         // before changing mode/rebooting and before reporting final progress.
         // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the system call, which is difficult to mock in the current unit test environment.
-        const Int32 persistSyncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
+        const Int32 persistSyncRet = syncRootFilesystem();
         if (persistSyncRet != 0) {
             Log_Error(m_paraRef.log) << "sync before revert success completion failed (ret=" << persistSyncRet
                                      << "), degrade to revert failed handling.";
@@ -219,11 +226,10 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseRevert::getActiveBootChainRes(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncGetActiveBootChainRes* const rmsg = dynamic_cast<FuncGetActiveBootChainRes*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncGetActiveBootChain) {
         return failAndIdle("CampaignPhaseRevert::getActiveBootChainRes");
     }
+    const FuncGetActiveBootChainRes* const rmsg = static_cast<const FuncGetActiveBootChainRes*>(&msg);
     m_activeBootChain = rmsg->getActiveBootChain();
     m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncCancelAsRevertReq>());
     return getPhaseId();

@@ -578,9 +578,8 @@ void DiagProvider::diagGetVehicleStatusRes(Message& msg)
     }
     // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() defensive.
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = dynamic_cast<DiagGetVehicleStatusRes*>(&msg);
-        if (diagGetVehicleStatusRes != nullptr) {
+        if (msg.getMsgId() == MsgId::kDiagVehicleStatusCheck) {
+            const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = static_cast<const DiagGetVehicleStatusRes*>(&msg);
             RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType type{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
 
             if (false == diagGetVehicleStatusRes->getVehicleStatus()) 
@@ -749,9 +748,8 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
 {
     // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() defensive.
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagGetResultInd* const diagGetResultInd = dynamic_cast<DiagGetResultInd*>(&msg);
-        if (diagGetResultInd != nullptr) {
+        if (msg.getMsgId() == MsgId::kDiagGetResultInd) {
+            const DiagGetResultInd* const diagGetResultInd = static_cast<const DiagGetResultInd*>(&msg);
             m_installProgress = diagGetResultInd->installProgress();
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
@@ -972,9 +970,8 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
     }
     // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() defensive.
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
-        if (diagSecurityVerifyRes != nullptr) {
+        if (msg.getMsgId() == MsgId::kDiagSecurityVerify) {
+            const DiagSecurityVerifyRes* const diagSecurityVerifyRes = static_cast<const DiagSecurityVerifyRes*>(&msg);
             SecurityVerifyStartAck::IndicatesType type{SecurityVerifyStartAck::IndicatesType::Successful};
             const DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
             type = static_cast<SecurityVerifyStartAck::IndicatesType>(result);
@@ -1013,9 +1010,8 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
     }
     // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() defensive.
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagVerifyRes* const diagVerifyRes = dynamic_cast<DiagVerifyRes*>(&msg);
-        if (diagVerifyRes != nullptr) {
+        if (msg.getMsgId() == MsgId::kDiagVerifyCheck) {
+            const DiagVerifyRes* const diagVerifyRes = static_cast<const DiagVerifyRes*>(&msg);
             RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType type{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
             if (!diagVerifyRes->getVerifyResult()) {
                 type = RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails;
@@ -1052,8 +1048,8 @@ void DiagProvider::diagChangeBootChainRes(Message& msg)
     RID_DD04_PartitionSwitchStartAck::IndicatesType indicates{RID_DD04_PartitionSwitchStartAck::IndicatesType::Failure};
 
     if (!msg.isError()) {
-        const DiagChangeBootChainRes* const diagChangeBootChainRes = dynamic_cast<DiagChangeBootChainRes*>(&msg);
-        if (diagChangeBootChainRes != nullptr) {
+        if (msg.getMsgId() == MsgId::kDiagChangeBootChain) {
+            const DiagChangeBootChainRes* const diagChangeBootChainRes = static_cast<const DiagChangeBootChainRes*>(&msg);
             const bool switchResult = diagChangeBootChainRes->getSwitchResult();
             indicates = switchResult ? RID_DD04_PartitionSwitchStartAck::IndicatesType::Success
                                      : RID_DD04_PartitionSwitchStartAck::IndicatesType::Failure;
@@ -1129,9 +1125,8 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
 
     // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() defensive.
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagGetActiveBootChainRes* const rmsg = dynamic_cast<DiagGetActiveBootChainRes*>(&msg);
-        if (rmsg != nullptr) {
+        if (msg.getMsgId() == MsgId::kDiagGetActiveBootChain) {
+            const DiagGetActiveBootChainRes* const rmsg = static_cast<const DiagGetActiveBootChainRes*>(&msg);
             out.bootchain = rmsg->getActiveBootChain();
             Log_Info(m_paraRef.log) << "get active bootchain: " << out.bootchain;
         }

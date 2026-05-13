@@ -81,13 +81,12 @@ FuncId FuncDownload::diagCreateFile(Message& msg)
 {
     STUB;
     Bool bError{false};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagRequestFileReq* const diagRequestFileReq = dynamic_cast<DiagRequestFileReq*>(&msg);
-    if (diagRequestFileReq == nullptr) {
+    if (msg.getMsgId() != MsgId::kDiagRequestFile) {
         Log_Error(m_paraRef.log) << "not DiagRequestFileReq message";
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::WrongMessageType));
         return changeSts(StsId::kIdle);
     }
+    const DiagRequestFileReq* const diagRequestFileReq = static_cast<const DiagRequestFileReq*>(&msg);
 
     String filePath{diagRequestFileReq->filepath()};
     String destDir{fileGetDir(filePath)};
@@ -192,13 +191,12 @@ FuncId FuncDownload::diagFileResume(Message& msg)
     Bool bError{false};
 
     UInt64 resumePosition = 0;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagRequestFileResumeReq* const diagRequestFileResumeReq = dynamic_cast<DiagRequestFileResumeReq*>(&msg);
-    if (diagRequestFileResumeReq == nullptr) {
+    if (msg.getMsgId() != MsgId::kDiagRequestFileResume) {
         Log_Error(m_paraRef.log) << "not DiagRequestFileResumeReq message";
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFileResume), ErrorCode::WrongMessageType));
         return changeSts(StsId::kIdle);
     }
+    const DiagRequestFileResumeReq* const diagRequestFileResumeReq = static_cast<const DiagRequestFileResumeReq*>(&msg);
 
     String filePath{diagRequestFileResumeReq->filepath()};
     String destDir{fileGetDir(filePath)};
@@ -432,15 +430,14 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     STUB;
     Bool bError{false};
     	 
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagRequestDownloadReq* const diagRequestDownloadReq = dynamic_cast<DiagRequestDownloadReq*>(&msg);
-    if (diagRequestDownloadReq == nullptr) {
+    if (msg.getMsgId() != MsgId::kDiagRequestDownload) {
         Log_Error(m_paraRef.log) << "not DiagRequestDownloadReq message";
         auto msgPtr = std::make_unique<DiagRequestDownloadRes>();
         msgPtr->setErrCode(ErrorCode::WrongMessageType);
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
         return changeSts(StsId::kIdle);
     }
+    const DiagRequestDownloadReq* const diagRequestDownloadReq = static_cast<const DiagRequestDownloadReq*>(&msg);
 
     String filePath{diagRequestDownloadReq->filepath()};
     String destDir{fileGetDir(filePath)};
@@ -541,9 +538,7 @@ FuncId FuncDownload::diagTransferData(Message& msg)
         OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
     };
 
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagTransferDataReq* const diagTransferDataReq = dynamic_cast<DiagTransferDataReq*>(&msg);
-    if (diagTransferDataReq == nullptr) {
+    if (msg.getMsgId() != MsgId::kDiagTransferData) {
         Log_Error(m_paraRef.log) << "not DiagTransferDataReq message";
         auto msgPtr = std::make_unique<DiagTransferDataRes>(0);
         msgPtr->setErrCode(ErrorCode::WrongMessageType);
@@ -551,6 +546,7 @@ FuncId FuncDownload::diagTransferData(Message& msg)
         abortTransfer();
         return changeSts(StsId::kIdle);
     }
+    const DiagTransferDataReq* const diagTransferDataReq = static_cast<const DiagTransferDataReq*>(&msg);
     // check the block counter
     const BlockSeqCheckedResult seqResult = judgeDiagTransmittingDataSequence(diagTransferDataReq->blockCounter());
     if (seqResult == BlockSeqCheckedResult::kExpected) {
@@ -605,9 +601,7 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
     STUB;
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagTransferExitReq* const diagTransferExitReq = dynamic_cast<DiagTransferExitReq*>(&msg);
-    if (diagTransferExitReq == nullptr) {
+    if (msg.getMsgId() != MsgId::kDiagTransferExit) {
         Log_Error(m_paraRef.log) << "not DiagTransferExitReq message";        
         auto msgPtr = std::make_unique<DiagTransferExitRes>();
         msgPtr->setErrCode(ErrorCode::WrongMessageType);
@@ -615,6 +609,7 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
         OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
         return changeSts(StsId::kIdle);
     }
+    const DiagTransferExitReq* const diagTransferExitReq = static_cast<const DiagTransferExitReq*>(&msg);
 
     // coco begin validated: make_unique never returns nullptr; /tmp file creation succeeds in UT.
     if (m_fs != nullptr && m_fs->is_open()) {

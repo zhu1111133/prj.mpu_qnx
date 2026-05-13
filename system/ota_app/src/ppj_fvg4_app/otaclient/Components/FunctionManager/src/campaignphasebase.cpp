@@ -102,11 +102,10 @@ void CampaignPhaseBase::notifyProgress() const
 PhaseId CampaignPhaseBase::getCampaignHistoryRes(Message& msg) const
 {
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const FuncGetCampaignHistoryRes* const resMsg = dynamic_cast<FuncGetCampaignHistoryRes*>(&msg);
-        if (nullptr == resMsg) {
+        if (msg.getMsgId() != MsgId::kFuncGetCampaignHistory) {
             return failAndIdle("CampaignPhaseBase::getCampaignHistoryRes");
         }
+        const FuncGetCampaignHistoryRes* const resMsg = static_cast<const FuncGetCampaignHistoryRes*>(&msg);
         ErrorCode errorCode = resMsg->calculateFailureError();
         Log_Info(m_paraRef.log) << "getCampaignHistoryRes: " << errorCode;
         if (errorCode != ErrorCode::Ok) {

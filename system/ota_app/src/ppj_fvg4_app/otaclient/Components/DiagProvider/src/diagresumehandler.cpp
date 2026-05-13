@@ -286,17 +286,19 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagResumeHandler::transferExi
 void DiagResumeHandler::diagRequestingtoDownloadRes(const Message& msg)
 {
     STUB;
-    UDS_34_RequestingtoDownloadAck udsRequestingtoDownloadAck{};
-
     if (!safeMapContains(msg.getSeqId())) {
         Log_Warn(m_paraRef.log) << "diagRequestingtoDownloadRes(resume): unknown/late seqId " << msg.getSeqId();
         return;
     }
 
-    if (msg.isError()) {
-        udsRequestingtoDownloadAck.setError(UDSMessage::UDSErrorDef::UDSNG);
-        udsRequestingtoDownloadAck.setUdsNrcError(convertErrorCodeToNrc(msg.getErrCode()));
-    }
+    const UDS_34_RequestingtoDownloadAck udsRequestingtoDownloadAck = [&msg, this]() -> UDS_34_RequestingtoDownloadAck {
+        UDS_34_RequestingtoDownloadAck ack{};
+        if (msg.isError()) {
+            ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+            ack.setUdsNrcError(convertErrorCodeToNrc(msg.getErrCode()));
+        }
+        return ack;
+    }();
 
     auto pr = safeMapAt(msg.getSeqId());
 
@@ -318,30 +320,33 @@ void DiagResumeHandler::diagRequestingtoDownloadRes(const Message& msg)
 void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
 {
     STUB;
-    UDS_38_RequestingtoTransferFileAck udsRequestingtoTransferFileAck{};
-
     if (!safeMapContains(msg.getSeqId())) {
         Log_Warn(m_paraRef.log) << "diagRequestingtoFileResumeRes: unknown/late seqId " << msg.getSeqId();
         return;
     }
 
-    // coco begin validated: MsgId guaranteed by registerEventCallback; msg.isError() handler placeholder.
-    if (!msg.isError()) {
-        if (msg.getMsgId() == MsgId::kDiagRequestFileResume) {
-            const auto* const diagRequestFileResumeRes = static_cast<const DiagRequestFileResumeRes*>(&msg); // PRQA S 3076 # Downcast is safe: guarded by getMsgId() check above
-            udsRequestingtoTransferFileAck.workmode = WorkMode::ResumeFile;
-            std::ignore = swupdate::utl::Serialzers::setValue2Vec(udsRequestingtoTransferFileAck.FilePosition, diagRequestFileResumeRes->fileposition());
-            udsRequestingtoTransferFileAck.dataFormat = diagRequestFileResumeRes->dataformat();
+    const UDS_38_RequestingtoTransferFileAck udsRequestingtoTransferFileAck = [&msg, this]() -> UDS_38_RequestingtoTransferFileAck {
+        UDS_38_RequestingtoTransferFileAck ack{};
+
+        // coco begin validated: MsgId guaranteed by registerEventCallback; msg.isError() handler placeholder.
+        if (!msg.isError()) {
+            if (msg.getMsgId() == MsgId::kDiagRequestFileResume) {
+                const auto* const diagRequestFileResumeRes = static_cast<const DiagRequestFileResumeRes*>(&msg); // PRQA S 3076 # Downcast is safe: guarded by getMsgId() check above
+                ack.workmode = WorkMode::ResumeFile;
+                std::ignore = swupdate::utl::Serialzers::setValue2Vec(ack.FilePosition, diagRequestFileResumeRes->fileposition());
+                ack.dataFormat = diagRequestFileResumeRes->dataformat();
+            }
+            else {
+                Log_Warn(m_paraRef.log) << "not diagRequestingtoFileResumeRes msg";
+            }
         }
         else {
-            Log_Warn(m_paraRef.log) << "not diagRequestingtoFileResumeRes msg";
+            // ToDo Error handler
+            ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+            ack.setUdsNrcError(convertErrorCodeToNrc(msg.getErrCode()));
         }
-    }
-    else {
-        // ToDo Error handler
-        udsRequestingtoTransferFileAck.setError(UDSMessage::UDSErrorDef::UDSNG);
-        udsRequestingtoTransferFileAck.setUdsNrcError(convertErrorCodeToNrc(msg.getErrCode()));
-    }
+        return ack;
+    }();
     // coco end
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
@@ -364,30 +369,32 @@ void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
 void DiagResumeHandler::diagTransmittingDataRes(Message& msg)
 {
     STUB;
-    UDS_36_TransmittingDataAck udsTransmittingDataAck{};
-
     if (!safeMapContains(msg.getSeqId())) {
         Log_Warn(m_paraRef.log) << "diagTransmittingDataRes(resume): unknown/late seqId " << msg.getSeqId();
         return;
     }
 
-    // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() handler placeholder.
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg);
-        if (diagTransferDataRes != nullptr) {
-            udsTransmittingDataAck.blockSequenceCounter = diagTransferDataRes->blockCounter();
+    const UDS_36_TransmittingDataAck udsTransmittingDataAck = [&msg, this]() -> UDS_36_TransmittingDataAck {
+        UDS_36_TransmittingDataAck ack{};
+
+        // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() handler placeholder.
+        if (!msg.isError()) {
+            if (msg.getMsgId() == MsgId::kDiagTransferData) {
+                const DiagTransferDataRes* const diagTransferDataRes = static_cast<const DiagTransferDataRes*>(&msg);
+                ack.blockSequenceCounter = diagTransferDataRes->blockCounter();
+            }
+            else {
+                Log_Warn(m_paraRef.log) << "not DiagTransferDataRes msg";
+                ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+                ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure);
+            }
         }
         else {
-            Log_Warn(m_paraRef.log) << "not DiagTransferDataRes msg";
-            udsTransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
-            udsTransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure);
+            ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+            ack.setUdsNrcError(convertErrorCodeToNrc(msg.getErrCode()));
         }
-    }
-    else {
-        udsTransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
-        udsTransmittingDataAck.setUdsNrcError(convertErrorCodeToNrc(msg.getErrCode()));
-    }
+        return ack;
+    }();
     // coco end
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
@@ -410,17 +417,19 @@ void DiagResumeHandler::diagTransmittingDataRes(Message& msg)
 void DiagResumeHandler::diagRequestingtoExitDownloadingModeRes(const Message& msg)
 {
     STUB;
-    UDS_37_RequestingtoExitDownloadingModeAck udsRequestingtoExitDownloadingModeAck{};
-
     if (!safeMapContains(msg.getSeqId())) {
         Log_Warn(m_paraRef.log) << "diagRequestingtoExitDownloadingModeRes(resume): unknown/late seqId " << msg.getSeqId();
         return;
     }
 
-    if (msg.isError()) {
-        udsRequestingtoExitDownloadingModeAck.setError(UDSMessage::UDSErrorDef::UDSNG);
-        udsRequestingtoExitDownloadingModeAck.setUdsNrcError(convertErrorCodeToNrc(msg.getErrCode()));
-    }
+    const UDS_37_RequestingtoExitDownloadingModeAck udsRequestingtoExitDownloadingModeAck = [&msg, this]() -> UDS_37_RequestingtoExitDownloadingModeAck {
+        UDS_37_RequestingtoExitDownloadingModeAck ack{};
+        if (msg.isError()) {
+            ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+            ack.setUdsNrcError(convertErrorCodeToNrc(msg.getErrCode()));
+        }
+        return ack;
+    }();
     // if (!msg.isError()) {
     //     DiagTransferExitRes& diagTransferExitRes = static_cast<DiagTransferExitRes&>(msg);
     //     std::ignore = diagTransferExitRes;

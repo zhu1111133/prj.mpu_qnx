@@ -206,11 +206,10 @@ PhaseId CampaignPhaseVp::transferVehiclePackageDataRes(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::updateFinish(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kUcmmUpdateFinish) {
         return failAndIdle("CampaignPhaseVp::updateFinish");
     }
+    const UcmmUpdateFinishReq* const rmsg = static_cast<const UcmmUpdateFinishReq*>(&msg);
 
     // UcmmUpdateFinish is not expected in VP under nominal ordering. If it arrives here,
     // force a deterministic cancel path so the state machine never waits indefinitely.

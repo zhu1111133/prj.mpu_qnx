@@ -125,14 +125,13 @@ PhaseId CampaignPhaseCheck::getVariantInfoRes(Message& msg)
     // coverity[unused_value] : Intentional re-initialization pattern.
     StsId stsId{StsId::kChecking};
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const FuncGetVariantInfoRes* const rmsg = dynamic_cast<FuncGetVariantInfoRes*>(&msg);
-        if (rmsg == nullptr) {
+        if (msg.getMsgId() != MsgId::kFuncGetVariantInfo) {
             Log_Warn(m_paraRef.log) << "not FuncGetVariantInfoRes msg";
             stsId = StsId::kCancelling;
             m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, "Version Check error", ErrorCode::VersionCheckFailed));
         }
         else {
+            const FuncGetVariantInfoRes* const rmsg = static_cast<const FuncGetVariantInfoRes*>(&msg);
             const String boardSoftwareVersion = rmsg->getSoftwareVersionNumber();
             if (m_pkgMgr->checkEcuSoftwareVer(boardSoftwareVersion)) {
                 Log_Info(m_paraRef.log) << "version check passed";
@@ -160,13 +159,12 @@ PhaseId CampaignPhaseCheck::securityLifeCycleRes(Message& msg)
     STUB;
     StsId stsId{StsId::kChecking};
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const SecurityLifeCycleRes* const rmsg = dynamic_cast<SecurityLifeCycleRes*>(&msg);
-        if (rmsg == nullptr) {
+        if (msg.getMsgId() != MsgId::kSecurityLifeCycle) {
             Log_Warn(m_paraRef.log) << "not SecurityLifeCycleRes msg";
             m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, "not SecurityLifeCycleRes msg", ErrorCode::WrongMessageType));
             return changeSts(StsId::kCancelling);
         }
+        const SecurityLifeCycleRes* const rmsg = static_cast<const SecurityLifeCycleRes*>(&msg);
 
         if (rmsg->isSeriesLifeCycle()) {
             if (!m_paraRef.dataMgr->checkVehicleConditions()) {
@@ -209,13 +207,12 @@ PhaseId CampaignPhaseCheck::vehicleStatusCheckRes(Message& msg)
 {
     StsId stsId{StsId::kChecking};
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const FuncGetVehicleStatusRes* const funcGetVehicleStatusRes = dynamic_cast<FuncGetVehicleStatusRes*>(&msg);
-        if (funcGetVehicleStatusRes == nullptr) {
+        if (msg.getMsgId() != MsgId::kFuncGetVehicleStatus) {
             Log_Warn(m_paraRef.log) << "not FuncGetVehicleStatusRes msg";
             m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, "not FuncGetVehicleStatusRes msg", ErrorCode::WrongMessageType));
             return changeSts(StsId::kCancelling);
         }
+        const FuncGetVehicleStatusRes* const funcGetVehicleStatusRes = static_cast<const FuncGetVehicleStatusRes*>(&msg);
 
         for (auto& item : funcGetVehicleStatusRes->getVehicleDatas()) {
             m_paraRef.dataMgr->updateVehicleStatus(item.key, item.value);
@@ -369,9 +366,8 @@ PhaseId CampaignPhaseCheck::verifyCheckReq(Message& msg)
 {
     STUB;
     constexpr StsId stsId{StsId::kChecking};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    DiagVerifyReq* const diagVerifyReq = dynamic_cast<DiagVerifyReq*>(&msg);
-    if (nullptr != diagVerifyReq) {
+    if (msg.getMsgId() == MsgId::kDiagVerifyCheck) {
+        DiagVerifyReq* const diagVerifyReq = static_cast<DiagVerifyReq*>(&msg);
         // ToDo use the securityRequester to verify the signature vaule
         const String sigPath = ota_paths::SIGNATURE_PATH;
 
@@ -412,9 +408,8 @@ PhaseId CampaignPhaseCheck::verifyCheckRes(Message& msg)
     StsId stsId{StsId::kIdle};
 
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const SecurityCheckRes* const rmsg = dynamic_cast<SecurityCheckRes*>(&msg);
-        if (nullptr != rmsg) {
+        if (msg.getMsgId() == MsgId::kSecurityCheck) {
+            const SecurityCheckRes* const rmsg = static_cast<const SecurityCheckRes*>(&msg);
             OtaPersistence::setPackageHashTemp(m_paraRef.persistence, rmsg->getHash());
             if (rmsg->getType() == SecurityUpdateType::kDOIP) {
                 m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagVerifyRes>(rmsg->result()));

@@ -123,12 +123,11 @@ FuncId FuncCampaign::ucmmReset(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncCampaign::daNotifyResult(Message& msg) const
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DaNotifyResultReq* const rmsg = dynamic_cast<DaNotifyResultReq*>(&msg);
-    if (rmsg == nullptr) {
+    if (msg.getMsgId() != MsgId::kDaNotifyResult) {
         Log_Error(m_paraRef.log) << "not DaNotifyResultReq message";
     }
     else {
+        const DaNotifyResultReq* const rmsg = static_cast<const DaNotifyResultReq*>(&msg);
         /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
         const UInt16 otaState = OtaPersistence::getOTAState(m_paraRef.persistence, 0);
         const UInt16 otaErrorCode = OtaPersistence::getOTAErrorCode(m_paraRef.persistence, 0);

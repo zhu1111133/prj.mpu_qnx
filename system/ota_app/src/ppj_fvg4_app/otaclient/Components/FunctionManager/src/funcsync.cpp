@@ -62,9 +62,8 @@ void FuncSync::getVariantInfo(swupdate::com::SeqId seqId, UInt16 didKey) const
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncSync::daGetInfo(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DaGetInfoReq* const rmsg = dynamic_cast<DaGetInfoReq*>(&msg);
-    if (rmsg != nullptr) {
+    if (msg.getMsgId() == MsgId::kDaGetInfo) {
+        const DaGetInfoReq* const rmsg = static_cast<const DaGetInfoReq*>(&msg);
         setSeqIdDidKey(msg.getSeqId(), rmsg->getDidKey());
         getActiveBootChain(msg.getSeqId());
         return getFuncId();
@@ -78,13 +77,11 @@ FuncId FuncSync::daGetInfo(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncSync::getActiveBootChainRes(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncGetActiveBootChainRes* const rmsg = dynamic_cast<FuncGetActiveBootChainRes*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncGetActiveBootChain) {
         Log_Error(m_paraRef.log) << "not FuncGetActiveBootChainRes message";
     }
     else {
+        const FuncGetActiveBootChainRes* const rmsg = static_cast<const FuncGetActiveBootChainRes*>(&msg);
         if (rmsg->getActiveBootChain() == "A") {
             m_hash = OtaPersistence::getPackageHashA(m_paraRef.persistence, "");
         }
@@ -112,9 +109,8 @@ FuncId FuncSync::getActiveBootChainRes(Message& msg)
 FuncId FuncSync::getVariantInfoRes(Message& msg)
 {
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const FuncGetVariantInfoRes* const rmsg = dynamic_cast<FuncGetVariantInfoRes*>(&msg);
-        if (rmsg != nullptr) {
+        if (msg.getMsgId() == MsgId::kFuncGetVariantInfo) {
+            const FuncGetVariantInfoRes* const rmsg = static_cast<const FuncGetVariantInfoRes*>(&msg);
             m_softwareVersionNumber = rmsg->getSoftwareVersionNumber();
             m_hardwareNumber = rmsg->getHardwareNumber();
             m_bootSoftwareIdentification = rmsg->getBootSoftwareIdentification();

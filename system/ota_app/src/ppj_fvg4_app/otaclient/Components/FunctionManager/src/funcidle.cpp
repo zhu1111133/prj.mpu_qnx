@@ -70,9 +70,8 @@ FuncId FuncIdle::proc(Message& msg)
 FuncId FuncIdle::daUpgradeStart(Message& msg) const
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DaUpgradeStartReq* const reqMsg = dynamic_cast<DaUpgradeStartReq*>(&msg);
-    if (nullptr != reqMsg) {
+    if (msg.getMsgId() == MsgId::kDaUpgradeStart) {
+        const DaUpgradeStartReq* const reqMsg = static_cast<const DaUpgradeStartReq*>(&msg);
         // response da provider first, do not block http request
         m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDaProvider*/, std::make_unique<DaUpgradeStartRes>());
 
@@ -141,9 +140,8 @@ FuncId FuncIdle::daUpgradeStart(Message& msg) const
 FuncId FuncIdle::diagUpgradeStart(Message& msg) const
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagUpgradeStartReq* const reqMsg = dynamic_cast<DiagUpgradeStartReq*>(&msg);
-    if (nullptr != reqMsg) {
+    if (msg.getMsgId() == MsgId::kDiagUpgradeStart) {
+        const DiagUpgradeStartReq* const reqMsg = static_cast<const DiagUpgradeStartReq*>(&msg);
         m_paraRef.dataMgr->reset();
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstalling);
         notifyProgress();
@@ -186,9 +184,8 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
     STUB;
     m_paraRef.dataMgr->setReady(true);
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const StmEnterUpdateModeReq* const rmsg = dynamic_cast<StmEnterUpdateModeReq*>(&msg);
-        if (rmsg != nullptr) {
+        if (msg.getMsgId() == MsgId::kStmEnterUpdateMode) {
+            const StmEnterUpdateModeReq* const rmsg = static_cast<const StmEnterUpdateModeReq*>(&msg);
             Bool campaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
             Bool updateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
             Bool revertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);
@@ -270,9 +267,8 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::stmExitUpdateMode(Message& msg) const
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const StmExitUpdateModeReq* const rmsg = dynamic_cast<StmExitUpdateModeReq*>(&msg);
-    if (rmsg != nullptr) {
+    if (msg.getMsgId() == MsgId::kStmExitUpdateMode) {
+        const StmExitUpdateModeReq* const rmsg = static_cast<const StmExitUpdateModeReq*>(&msg);
         m_paraRef.dataMgr->setReady(true);
         Bool campaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
         Log_Info(m_paraRef.log) << "doing campaign: " << campaign;
@@ -312,9 +308,8 @@ FuncId FuncIdle::stmExitUpdateMode(Message& msg) const
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::daNotifyFinish(Message& msg) const
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DaNotifyFinishReq* const daNotifyFinishReq = dynamic_cast<DaNotifyFinishReq*>(&msg);
-    if (daNotifyFinishReq != nullptr) {
+    if (msg.getMsgId() == MsgId::kDaNotifyFininsh) {
+        const DaNotifyFinishReq* const daNotifyFinishReq = static_cast<const DaNotifyFinishReq*>(&msg);
         for (auto const& action : daNotifyFinishReq->getActionList()) {
             // coco begin validated: test always uses kCleanDTC action; FALSE branch (action != kCleanDTC) unreachable in UT.
             if (action == FinishAction::kCleanDTC) {
@@ -346,7 +341,8 @@ FuncId FuncIdle::ucmmReset(const Message& msg) const
 {
     std::ignore = msg;
     resetResource();
-    m_pkgMgr->cleanup();
+    // Next normal installation will clean proactively.
+    // m_pkgMgr->cleanup();
     return FuncId::kIdle;
 }
 
@@ -380,7 +376,8 @@ FuncId FuncIdle::abortUnexpectedRelaunch(const char* detail, swupdate::com::Erro
     notifyProgress();
     updateFinish();
     resetResource();
-    m_pkgMgr->cleanup();
+    // Next normal installation will clean proactively.
+    // m_pkgMgr->cleanup();
     return FuncId::kIdle;
 }
 
@@ -406,12 +403,11 @@ FuncId FuncIdle::diagRequestDownload(const Message& msg) const
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::daNotifyResult(Message& msg) const
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DaNotifyResultReq* const rmsg = dynamic_cast<DaNotifyResultReq*>(&msg);
-    if (rmsg == nullptr) {
+    if (msg.getMsgId() != MsgId::kDaNotifyResult) {
         Log_Error(m_paraRef.log) << "not DaNotifyResultReq message";
     }
     else {
+        const DaNotifyResultReq* const rmsg = static_cast<const DaNotifyResultReq*>(&msg);
         /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
         const UInt16 otaState = OtaPersistence::getOTAState(m_paraRef.persistence, 0);
         const UInt16 otaErrorCode = OtaPersistence::getOTAErrorCode(m_paraRef.persistence, 0);

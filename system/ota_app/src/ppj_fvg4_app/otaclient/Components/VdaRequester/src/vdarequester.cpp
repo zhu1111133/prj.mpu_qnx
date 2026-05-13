@@ -395,9 +395,7 @@ void VdaRequester::funcGetCampaignStateReq(const Message& msg)
 void VdaRequester::swProcessProgressInd(Message& msg)
 {
     Log_Info(m_paraRef.log) << "calling swProcessProgressInd";
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncSwProcessProgressInd* const msgreq = dynamic_cast<FuncSwProcessProgressInd*>(&msg);
-    if (nullptr == msgreq) {
+    if (msg.getMsgId() != MsgId::kFuncSwProcessProgressInd) {
         Log_Error(m_paraRef.log) << "not UcmmSwProcessProgressReq message";
         return;
     }
@@ -427,8 +425,8 @@ void VdaRequester::getSwProcessProgress()
     UInt16 lastPercent = 0;
     while (!m_endflag && !m_endSwProgressFlag.load()) {
         incSwProcessProgressCnt();
-        /* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
-        ara::core::Future<ara::ucm::pkgmgr::vdi::OutputGetSwProcessProgress> future = m_araproxy->GetSwProcessProgress();
+        ara::core::Future<ara::ucm::pkgmgr::vdi::OutputGetSwProcessProgress> future;
+        future = m_araproxy->GetSwProcessProgress();
         //if (future.wait_for(std::chrono::seconds(5)) == ara::core::future_status::kTimeout) {
         if (future.wait_for(std::chrono::seconds(5)) == ara::core::future_status::timeout) {
             Log_Info(m_paraRef.log) << "GetSwProcessProgress timeout";

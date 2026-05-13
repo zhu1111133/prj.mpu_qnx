@@ -94,6 +94,8 @@ public:
 
     Bool prepareDir() const;
     void cleanup();
+    void cleanupTemp();
+    void cleanupOriginalPackage();
     Bool getEnableOTAAutoReset() const;
 
     Bool checkEcuSoftwareVer(const String& boardSoftwareVer);

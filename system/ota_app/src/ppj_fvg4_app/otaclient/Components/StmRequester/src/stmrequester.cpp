@@ -20,17 +20,43 @@
 /// @remarks
 
 #include <fstream>
+#include <array>
+#include <spawn.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 #include "stmrequester.hpp"
 #include "messageid.hpp"
 #include "message_fun.hpp"
 #include "typesdefine.hpp"
 
+extern char** environ;
+
 /* PRQA S 2442,5003 EOF */
 // PRQA S 4211 EOF # 4211 inline function definition in header included here
 
 namespace
 {
+inline int runCommand(const char* cmd)
+{
+    pid_t pid = 0;
+    std::array<char*, 2> argv{{const_cast<char*>(cmd), nullptr}};
+    char* const* const argvPtr = argv.data();
+    const int spawnRet = ::posix_spawnp(&pid, cmd, nullptr, nullptr, argvPtr, environ);
+    if (spawnRet != 0) {
+        return -1;
+    }
+
+    siginfo_t info{};
+    if (::waitid(P_PID, static_cast<id_t>(pid), &info, WEXITED) != 0) {
+        return -1;
+    }
+
+    if (info.si_code == CLD_EXITED) {
+        return info.si_status;
+    }
+    return -1;
+}
 // inline std::string toString(const ara::sm::SysModeType& sysModeType)
 // {
 //     std::ostringstream out{};
@@ -216,9 +242,7 @@ void StmRequester::init()
 // coco begin validated: funcSystemModeChangeReq depends on ara::sm proxy SysModeRequest; cannot be tested without real STM service
 void StmRequester::funcSystemModeChangeReq(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncSystemModeChangeReq* const reqmsg = dynamic_cast<FuncSystemModeChangeReq*>(&msg);
-    if (nullptr == reqmsg) {
+    if (msg.getMsgId() != MsgId::kFuncChangeSystemMode) {
         Log_Error(m_paraRef.log) << "not FuncSystemModeChangeReq message";
         getEvent().sendEvent(msg.getSeqId(),
                              msg.getSrcId(),
@@ -226,6 +250,7 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
                                                        ErrorCode::RequestToStmEnterFailed));
         return;
     }
+    const FuncSystemModeChangeReq* const reqmsg = static_cast<const FuncSystemModeChangeReq*>(&msg);
 
     // if (nullptr == m_sysModeRequestProxy) {
     //     init();
@@ -472,13 +497,10 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     
     // Persisted flags are written via filesystem I/O; force a sync before reboot to reduce loss risk.
     Log_Info(m_paraRef.log) << "Flush filesystem caches and request reset.";
-    const Int32 syncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
-    if (syncRet != 0) {
-        Log_Warn(m_paraRef.log) << "sync command failed, continue reboot anyway";
-    }
+    ::sync();
     std::this_thread::sleep_for(std::chrono::seconds(3));
 
-    const Int32 ret = system("reboot"); // PRQA S 5031, 5368, 5024 EOF
+    const Int32 ret = runCommand("reboot");
     if (ret != 0) {
         Log_Error(m_paraRef.log) << "request reboot failed";
     }

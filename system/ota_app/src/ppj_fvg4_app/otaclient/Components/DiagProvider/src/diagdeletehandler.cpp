@@ -24,8 +24,7 @@
 #include "diagprovider.hpp"
 #include <filesystem>
 
-/* PRQA S 2442,5003, 3242 EOF */
-// 3242 # Reserved for future event callback registration.
+/* PRQA S 2442,5003 EOF */
 
 namespace bosch
 {
@@ -38,8 +37,6 @@ DiagDeleteHandler::DiagDeleteHandler(ComponentParameterRef& paraRef, std::shared
     : DiagHandlerBase{paraRef}
     , m_providerPtr{providerPtr}
 {
-    // Reserved for future event callback registration.
-    static_cast<void>(m_providerPtr);
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */

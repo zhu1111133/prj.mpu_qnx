@@ -51,7 +51,7 @@ CampaignPhaseSwp::~CampaignPhaseSwp() noexcept
     try {
 #endif
         Log_Trace(m_paraRef.log) << "cleaning up upgrading files ...";
-        m_pkgMgr->cleanup();
+        m_pkgMgr->cleanupTemp();
 #ifndef UNIT_TEST
     }
     catch (...) {
@@ -94,14 +94,13 @@ PhaseId CampaignPhaseSwp::transferSoftwarePackageDataReq(Message& msg)
 {
     Log_Trace(m_paraRef.log) << "transferSoftwarePackageDataReq";
     StsId stsId{StsId::kWorking};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmSoftwarePackageTransferReq* const ucmmSoftwarePackageTransferReq = dynamic_cast<UcmmSoftwarePackageTransferReq*>(&msg);
-    if (nullptr == ucmmSoftwarePackageTransferReq) {
+    if (msg.getMsgId() != MsgId::kUcmmSoftwarePackageTransfer) {
         Log_Error(m_paraRef.log) << "not UcmmSoftwarePackageTransferReq message";
         stsId = StsId::kCancelling;
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed, "Transfer Software Package data error", ErrorCode::WrongMessageType));
         return changeSts(stsId);
     }
+    const UcmmSoftwarePackageTransferReq* const ucmmSoftwarePackageTransferReq = static_cast<const UcmmSoftwarePackageTransferReq*>(&msg);
 
     String swName = ucmmSoftwarePackageTransferReq->getSoftwarePackageName();
     PkgInfo::Ptr pkgPtr = m_pkgMgr->getSoftwarePackageInfo(swName);
@@ -123,14 +122,13 @@ PhaseId CampaignPhaseSwp::transferSoftwarePackageDataRes(Message& msg)
 {
     Log_Trace(m_paraRef.log) << "transferSoftwarePackageDataRes";
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const FuncTransferSoftwarePackageDataRes* const softwarePackageTransferRes = dynamic_cast<FuncTransferSoftwarePackageDataRes*>(&msg);
-        if (nullptr == softwarePackageTransferRes) {
+        if (msg.getMsgId() != MsgId::kFuncTransferSoftwarePackageData) {
             Log_Error(m_paraRef.log) << "not FuncTransferSoftwarePackageDataRes message";
             constexpr StsId stsId = StsId::kCancelling;
             m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed, "Transfer Software Package data error", ErrorCode::WrongMessageType));
             return changeSts(stsId);
         }
+        const FuncTransferSoftwarePackageDataRes* const softwarePackageTransferRes = static_cast<const FuncTransferSoftwarePackageDataRes*>(&msg);
         const PkgInfo::Ptr pkgPtr = softwarePackageTransferRes->getPkgInfoPtr();
         if (nullptr == pkgPtr) {
             Log_Error(m_paraRef.log) << "software pkg info ptr is empty";
@@ -166,11 +164,10 @@ PhaseId CampaignPhaseSwp::startUpdating(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::updateFinish(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kUcmmUpdateFinish) {
         return failAndIdle("CampaignPhaseSwp::updateFinish");
     }
+    const UcmmUpdateFinishReq* const rmsg = static_cast<const UcmmUpdateFinishReq*>(&msg);
 
     // UcmmUpdateFinish is not expected in SWP under nominal ordering. If it arrives here,
     // force a deterministic cancel path so the state machine never waits indefinitely.

@@ -68,6 +68,16 @@ public:
     RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override;
 
 private:
+    using StartPromise = ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode>;
+
+    bool runStartPolicyChecks(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, StartPromise& promise);
+    void fulfillStartOutput(const Vector<UInt8>& data, StartPromise& promise);
+    void handleProgramDependencyCheckStart(const Vector<UInt8>& reqData, StartPromise& promise);
+    void handleSecuritySignatureVerifyStart(StartPromise& promise);
+    void handleVersionInstallationStart(const Vector<UInt8>& reqData, StartPromise& promise);
+    void handlePartitionSwitchStart(const Vector<UInt8>& reqData, StartPromise& promise);
+    void handleBlockPartitionSwitchStart(const Vector<UInt8>& reqData, StartPromise& promise);
+
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagRid"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 

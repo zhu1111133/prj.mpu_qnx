@@ -72,9 +72,7 @@ void BootChainProvider::stop()
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void BootChainProvider::funcGetActiveBootChain(Message& msg) const
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncGetActiveBootChainReq* const msgReq = dynamic_cast<FuncGetActiveBootChainReq*>(&msg);
-    if (nullptr == msgReq) {
+    if (msg.getMsgId() != MsgId::kFuncGetActiveBootChain) {
         Log_Error(m_paraRef.log) << "not FuncGetActiveBootChainReq message";
         //sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
@@ -87,9 +85,7 @@ void BootChainProvider::funcGetActiveBootChain(Message& msg) const
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void BootChainProvider::daGetActiveBootChain(Message& msg) const
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DaGetActiveBootChainReq* const msgReq = dynamic_cast<DaGetActiveBootChainReq*>(&msg);
-    if (nullptr == msgReq) {
+    if (msg.getMsgId() != MsgId::kDaGetActiveBootChain) {
         Log_Error(m_paraRef.log) << "not DaGetActiveBootChainReq message";
         //sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
@@ -102,9 +98,7 @@ void BootChainProvider::daGetActiveBootChain(Message& msg) const
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void BootChainProvider::diagGetActiveBootChain(Message& msg) const
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagGetActiveBootChainReq* const msgReq = dynamic_cast<DiagGetActiveBootChainReq*>(&msg);
-    if (nullptr == msgReq) {
+    if (msg.getMsgId() != MsgId::kDiagGetActiveBootChain) {
         Log_Error(m_paraRef.log) << "not DiagGetActiveBootChainReq message";
         //sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
@@ -116,9 +110,7 @@ void BootChainProvider::diagGetActiveBootChain(Message& msg) const
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void BootChainProvider::changeBootChain(Message& msg) const
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncChangeBootChainReq* const msgReq = dynamic_cast<FuncChangeBootChainReq*>(&msg);
-    if (nullptr == msgReq) {
+    if (msg.getMsgId() != MsgId::kFuncChangeBootChain) {
         Log_Error(m_paraRef.log) << "not FuncChangeBootChainReq message";
         //sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
@@ -136,10 +128,8 @@ void BootChainProvider::changeBootChain(Message& msg) const
 // coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release.
 void BootChainProvider::diagChangeBootChain(Message& msg) const
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagChangeBootChainReq* const msgReq = dynamic_cast<DiagChangeBootChainReq*>(&msg);
-    // coco begin validated: Defensive programming. Hard to trigger dynamic_cast failure in unit tests without complex mocking.
-    if (nullptr == msgReq) {
+    // coco begin validated: Defensive programming.
+    if (msg.getMsgId() != MsgId::kDiagChangeBootChain) {
         Log_Error(m_paraRef.log) << "not DiagChangeBootChainReq message";
         return;
     }
@@ -153,11 +143,10 @@ void BootChainProvider::diagChangeBootChain(Message& msg) const
     m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagChangeBootChainRes>(ret));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design */
 void BootChainProvider::restoreBootChain(Message& msg) const
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncRestoreBootChainReq* const msgReq = dynamic_cast<FuncRestoreBootChainReq*>(&msg);
-    if (nullptr == msgReq) {
+    if (msg.getMsgId() != MsgId::kFuncRestoreBootChain) {
         Log_Error(m_paraRef.log) << "not FuncRestoreBootChainReq message";
         return;
     }

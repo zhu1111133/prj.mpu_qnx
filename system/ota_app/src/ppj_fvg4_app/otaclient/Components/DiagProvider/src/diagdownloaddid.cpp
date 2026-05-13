@@ -216,7 +216,9 @@ void DiagDownloadDid::handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8
 void DiagDownloadDid::handleSwVersionRead(String& data)
 {
     constexpr UInt8 SW_VERSION_DID_SIZE = 15;  // Must match ARXML DID-SIZE
-    const String swVersionFilePath{SW_VERSION_FILE_PATH};
+    static constexpr std::string_view kSwVersionKey{"SW_Version:"};
+    const std::string_view swVersionFilePathView{SW_VERSION_FILE_PATH};
+    const String swVersionFilePath{swVersionFilePathView.begin(), swVersionFilePathView.end()};
     
     // coco begin validated: data always empty from caller; non-empty (false) branch unreachable in UT.
     if (data.empty()) {
@@ -229,13 +231,13 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
             
             // Search for line containing "SW_Version:"
             while (std::getline(file, line)) {
-                const size_t swVersionPos = line.find("SW_Version:");
+                const size_t swVersionPos = line.find(kSwVersionKey);
                 if (swVersionPos != std::string::npos) {
                     foundVersion = true;
                     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Found SW_Version: " << line;
                     
                     // Extract value after "SW_Version:"
-                    const size_t valueStartPos = swVersionPos + 11;  // Length of "SW_Version:"
+                    const size_t valueStartPos = swVersionPos + kSwVersionKey.size();
                     if (valueStartPos < line.length()) {
                         std::string versionValue = line.substr(valueStartPos);
                         
@@ -354,6 +356,8 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             Log_Error(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint failed: invalid persisted data format, size " << strData.size();
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
             break;
+        }
+        else {
         }
 
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();

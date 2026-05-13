@@ -24,7 +24,17 @@
 #include "message_ucmm.hpp"
 #include "message_da.hpp"
 #include "message_diag.hpp"
-#include <cstdlib>
+#include <fcntl.h>
+#include <unistd.h>
+
+namespace
+{
+inline int syncRootFilesystem()
+{
+    ::sync();
+    return 0;
+}
+}
 
 /* PRQA S 2442,5003 EOF */
 
@@ -82,11 +92,10 @@ PhaseId CampaignPhaseFinish::changeSts(const CampaignPhaseFinish::StsId stsId)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::updateFinish(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kUcmmUpdateFinish) {
         return failAndIdle("CampaignPhaseFinish::updateFinish");
     }
+    const UcmmUpdateFinishReq* const rmsg = static_cast<const UcmmUpdateFinishReq*>(&msg);
     const StsId stsId = finishResult(rmsg->getResult(), rmsg->needGetErrorCode(), msg.getSeqId());
     return changeSts(stsId);
 }
@@ -135,15 +144,14 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
 {
     STUB;
     constexpr StsId stsId{StsId::kDone};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncFinishRes* const rmsg = dynamic_cast<FuncFinishRes*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncFinish) {
         return failAndIdle("CampaignPhaseFinish::finishRes");
     }
+    const FuncFinishRes* const rmsg = static_cast<const FuncFinishRes*>(&msg);
     if (rmsg->getFinishResult() == FuncFinishRes::FinishResult::kSucceed) {
         // Durability barrier: ensure finish/clone related filesystem changes are flushed
         // before reporting clone success and before potential mode switch/reboot.
-        const Int32 persistSyncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
+        const Int32 persistSyncRet = syncRootFilesystem();
         if (persistSyncRet != 0) {
             Log_Error(m_paraRef.log) << "sync before reporting clone success failed (ret=" << persistSyncRet
                                      << "), degrade to clone failed handling.";
@@ -157,6 +165,9 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
         m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
         notifyProgress();
         std::ignore = finishResult(true, false, rmsg->getSeqId());
+
+        // Keep original package until finishing is confirmed successful, then clean it.
+        m_pkgMgr->cleanupOriginalPackage();
 
         const Bool blockPartitionSwitch = OtaPersistence::getBlockPartitionSwitchFlag(m_paraRef.persistence, false);
         // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment.

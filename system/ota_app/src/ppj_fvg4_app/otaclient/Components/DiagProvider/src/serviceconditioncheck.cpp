@@ -85,7 +85,7 @@ CheckFunction MakeProgStateCheck(uint32_t allowedMask) {
     };
 }
 
-uint16_t ParseSubId(uint16_t sid, const CheckContext& ctx) {
+static uint16_t ParseSubId(uint16_t sid, const CheckContext& ctx) {
     // Suppress unused variable warning if sid is truly not used in this simplified logic
     std::ignore = sid; 
     
@@ -139,7 +139,7 @@ UdsNrc ExecuteChecks(const ServiceCheckStrategy& strategy, CheckContext& ctx) {
     return kNoError;
 }
 
-ServiceCheckStrategy CreateStrategy(uint16_t id, const std::string& name) {
+static ServiceCheckStrategy CreateStrategy(uint16_t id, const std::string& name) {
     ServiceCheckStrategy s{}; 
     s.serviceId = id;
     s.serviceName = name;
