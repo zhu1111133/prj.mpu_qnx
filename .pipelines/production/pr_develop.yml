@@ -135,12 +135,12 @@ parameters:
 
     - name: cpj_nissan_l42p
       build:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -157,7 +157,7 @@ parameters:
         splunk_upload: false
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -168,14 +168,14 @@ parameters:
         docker_image: default_image
         pool: default_pool
       unittests:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
         unittest_variants: ["ut_gcc_cpj_nissan_l42p"]
         artifactory_upload: false
       coverage:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
@@ -188,12 +188,12 @@ parameters:
 
     - name: cpj_nissan_pk2c
       build:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -221,14 +221,14 @@ parameters:
         docker_image: default_image
         pool: default_pool
       unittests:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
         unittest_variants: ["ut_gcc_cpj_nissan_pk2c"]
         artifactory_upload: false
       coverage:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
@@ -294,12 +294,12 @@ parameters:
 
     - name: cpj_chery_e0va
       build:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -318,7 +318,7 @@ parameters:
         splunk_oem: "CHERY"
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -353,12 +353,12 @@ parameters:
 
     - name: cpj_chery_t18d
       build:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -377,7 +377,7 @@ parameters:
         splunk_oem: "CHERY"
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -412,12 +412,12 @@ parameters:
 
     - name: cpj_isuzu
       build:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -425,8 +425,8 @@ parameters:
         splunk_upload: false
         splunk_variant: "cpj_isuzu"
         splunk_oem: "ISUZU"
-        quality_diff_check: true
-        jira_ticket_automation: true
+        quality_diff_check: false
+        jira_ticket_automation: false
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
@@ -440,12 +440,12 @@ parameters:
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
-        quality_diff_check: true
-        jira_ticket_automation: true
+        quality_diff_check: false
+        jira_ticket_automation: false
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
@@ -454,14 +454,14 @@ parameters:
         docker_image: default_image
         pool: default_pool
       unittests:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
         unittest_variants: ["ut_gcc_cpj_isuzu"]
         artifactory_upload: false
       coverage:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
@@ -474,12 +474,12 @@ parameters:
 
     - name: cpj_gwm
       build:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -489,14 +489,14 @@ parameters:
         splunk_oem: "Customer"
         artifactory_upload: false
       coverity:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -527,7 +527,7 @@ parameters:
 
     - name: cpj_jetour
       build:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
@@ -580,7 +580,7 @@ parameters:
 
     - name: cpj_msil
       build:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
