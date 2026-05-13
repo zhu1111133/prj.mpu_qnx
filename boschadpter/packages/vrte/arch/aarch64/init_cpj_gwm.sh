@@ -16,23 +16,7 @@ ifconfig vlan2 vlan 2 vlandev dwceqos0
 ifconfig vlan2 vlanpcp 5
 ifconfig vlan2 172.16.2.60 netmask 255.255.255.0 up
 
-# Enable PF with the minimal DoIP-broadcast redirect ruleset.
-# This rewrites UDP dst=255.255.255.255:13400 (and 172.16.2.255:13400)
-# to 172.16.2.60:13400 so the DoIP server (bound on vlan2) can answer
-# Vehicle Identification Requests, replying with src=172.16.2.60.
-DOIP_BCAST_CONF="/etc/pf_doip_bcast.conf"
-if [ -f "$DOIP_BCAST_CONF" ]; then
-	if /system/sbin/pfctl -f "$DOIP_BCAST_CONF" >/dev/null 2>&1; then
-		/system/sbin/pfctl -e >/dev/null 2>&1
-		echo "PF: loaded $DOIP_BCAST_CONF and enabled pfctl"
-	else
-		echo "PF: failed to load $DOIP_BCAST_CONF, disabling pfctl"
-		/system/sbin/pfctl -d
-	fi
-else
-	echo "PF: $DOIP_BCAST_CONF not found, disabling pfctl"
-	/system/sbin/pfctl -d
-fi
+pfctl -d
 
 #echo "BSW: App initialization"
 
