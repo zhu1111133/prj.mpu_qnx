@@ -58,7 +58,8 @@ public:
     virtual void setExpectedBlock(std::uint64_t expectedBlock) { m_expectedBlock = expectedBlock; }
     virtual void setFileDescriptor(Int32 fileDescriptor) { m_fileDescriptor = fileDescriptor; }
 
-private:
+    /* UT-only: production private methods exposed as public in this stub header
+       to allow direct testing of extract(Tar/default) and checkAuthentication paths. */
     virtual Bool extract(VPkgFormat format);
     Bool extractTar() const;
     Bool extractZip() const;

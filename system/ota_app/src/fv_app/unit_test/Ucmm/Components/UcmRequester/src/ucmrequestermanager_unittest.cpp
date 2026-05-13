@@ -59,6 +59,24 @@ TEST_F(UCMRequesterMgrTest, StartStop)
     SUCCEED();
 }
 
+TEST_F(UCMRequesterMgrTest, DestructorHandlesStdException)
+{
+    auto mgr = makeMgr();
+    swupdate::log::g_logThrowMode() = 1;
+    mgr.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
+TEST_F(UCMRequesterMgrTest, DestructorHandlesUnknownException)
+{
+    auto mgr = makeMgr();
+    swupdate::log::g_logThrowMode() = 2;
+    mgr.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
 TEST_F(UCMRequesterMgrTest, StartWithRegisteredUcm)
 {
     auto mgr = makeMgr();
@@ -830,6 +848,12 @@ TEST_F(UCMRequesterMgrTest, GetUcmIdList_WithUcm)
     registerUcm(*mgr);
     auto list = mgr->getUcmIdList();
     EXPECT_EQ(1U, list->size());
+}
+
+TEST_F(UCMRequesterMgrTest, DeleteUcmUnknownReturnsFalse)
+{
+    auto mgr = makeMgr();
+    EXPECT_FALSE(mgr->deleteUcm("unknown_ucm_id"));
 }
 
 }  // namespace ucmm

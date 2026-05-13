@@ -82,7 +82,6 @@ UCMRequester::~UCMRequester()
     try {
         logCnt();
     }
-    // coco begin validated: logCnt() calls Log_Debug which never throws; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -90,7 +89,6 @@ UCMRequester::~UCMRequester()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
-    // coco end
 }
 
 void UCMRequester::logCnt()

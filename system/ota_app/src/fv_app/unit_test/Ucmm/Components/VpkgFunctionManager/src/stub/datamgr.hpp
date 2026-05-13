@@ -55,14 +55,14 @@ public:
     Bool getReady() const;
     void reset();
 
-private:
+    /* UT-only: private members exposed as public in this stub header
+       to allow direct injection of test data (e.g. null check functions). */
     UInt8 getStepWeight(Step id);
     Bool eq(const String& target, const String& con) const;
     Bool lt(const String& target, const String& con) const;
     Bool leq(const String& target, const String& con) const;
     Bool gt(const String& target, const String& con) const;
 
-private:
     Mutex m_gate{};
     Logger::Ptr m_logger;
     std::atomic<Bool> m_isReady{false};

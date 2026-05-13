@@ -13,6 +13,8 @@ namespace ucmm
 namespace mnf_parser
 {
 
+inline bool& g_configStorerThrowInTry() { static bool v = false; return v; }
+
 class ConfigStorer
 {
 public:
@@ -47,6 +49,8 @@ public:
 
     const Vector<VehicleDriverNotification>& get_driver_notification() const& { return m_driver_notification; }
     const Vector<VehicleRolloutStep>& get_vehicle_rollout_step() const& { return m_vehicle_rollout_step; }
+    Vector<VehicleDriverNotification>& get_driver_notification() & { return m_driver_notification; }
+    Vector<VehicleRolloutStep>& get_vehicle_rollout_step() & { return m_vehicle_rollout_step; }
 
 private:
     Vector<VehicleDriverNotification> m_driver_notification{};

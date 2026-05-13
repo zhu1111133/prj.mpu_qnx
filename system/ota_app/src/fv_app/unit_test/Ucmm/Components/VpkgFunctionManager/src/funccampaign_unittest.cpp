@@ -106,4 +106,82 @@ TEST_F(FuncCampaignTest, PhaseIdStreamOperator)
     EXPECT_FALSE(oss.str().empty());
 }
 
+TEST_F(FuncCampaignTest, ChangePhaseReturnsIdleOnIdlePhase)
+{
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kVpmTransferVehiclePackage, 20U);
+    const auto result = func->proc(req);
+    EXPECT_EQ(result, FuncId::kIdle);
+}
+
+TEST_F(FuncCampaignTest, SamePhaseDoesNotRebuild)
+{
+    VpmActivateReq req1;
+    req1.setSeqId(21U);
+    func->proc(req1);
+
+    bosch::bsw::swupdate::com::Message req2(bosch::bsw::swupdate::com::MsgId::kPmActivate, 22U);
+    const auto result = func->proc(req2);
+    EXPECT_EQ(result, FuncId::kCampaign);
+}
+
+TEST_F(FuncCampaignTest, PhaseIdStreamOperatorAllValues)
+{
+    const bosch::bsw::ucmm::PhaseId ids[] = {
+        bosch::bsw::ucmm::PhaseId::kIdle,
+        bosch::bsw::ucmm::PhaseId::kVp,
+        bosch::bsw::ucmm::PhaseId::kSwp,
+        bosch::bsw::ucmm::PhaseId::kActivating,
+        bosch::bsw::ucmm::PhaseId::kFinishing,
+        bosch::bsw::ucmm::PhaseId::kCancelling,
+        bosch::bsw::ucmm::PhaseId::kError,
+    };
+    for (const auto& id : ids) {
+        std::ostringstream oss;
+        bosch::bsw::ucmm::operator<<(oss, id);
+        EXPECT_FALSE(oss.str().empty());
+    }
+}
+
+TEST_F(FuncCampaignTest, FuncMapDispatchPath)
+{
+    auto handler = [](bosch::bsw::swupdate::com::Message&) -> FuncId { return FuncId::kIdle; };
+    func->m_funcMap[bosch::bsw::swupdate::com::MsgId::kPmActivate] = handler;
+
+    bosch::bsw::swupdate::com::Message msg(bosch::bsw::swupdate::com::MsgId::kPmActivate, 30U);
+    const auto result = func->proc(msg);
+    EXPECT_EQ(result, FuncId::kIdle);
+
+    func->m_funcMap.clear();
+}
+
+TEST_F(FuncCampaignTest, BuildPhaseSwp)
+{
+    const auto result = func->changePhase(bosch::bsw::ucmm::PhaseId::kSwp);
+    EXPECT_EQ(result, FuncId::kCampaign);
+}
+
+TEST_F(FuncCampaignTest, BuildPhaseFinishing)
+{
+    const auto result = func->changePhase(bosch::bsw::ucmm::PhaseId::kFinishing);
+    EXPECT_EQ(result, FuncId::kCampaign);
+}
+
+TEST_F(FuncCampaignTest, BuildPhaseCancelling)
+{
+    const auto result = func->changePhase(bosch::bsw::ucmm::PhaseId::kCancelling);
+    EXPECT_EQ(result, FuncId::kCampaign);
+}
+
+TEST_F(FuncCampaignTest, BuildPhaseActivating)
+{
+    const auto result = func->changePhase(bosch::bsw::ucmm::PhaseId::kActivating);
+    EXPECT_EQ(result, FuncId::kCampaign);
+}
+
+TEST_F(FuncCampaignTest, BuildPhaseError)
+{
+    func->changePhase(bosch::bsw::ucmm::PhaseId::kError);
+    SUCCEED();
+}
+
 }  // namespace

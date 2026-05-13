@@ -51,15 +51,15 @@
 /* PRQA S 1509 EOF # Independent process in multi-process architecture design */
 namespace Executable
 {
-extern "C" {
 /* PRQA S 3854 EOF #RB_DEVIATION_PJ-W3_qacpp_3854 */
 /* PRQA S 3855 EOF #RB_DEVIATION_PJ-W3_qacpp_3855 */
-static void signalHandler(std::int32_t signal) noexcept
+namespace {
+void signalHandler(std::int32_t signal) noexcept
 {
     std::ignore = signal;
     Executable::stopMain.store(true);
 }
-}
+}  // namespace
 }  // namespace Executable
 
 namespace bosch

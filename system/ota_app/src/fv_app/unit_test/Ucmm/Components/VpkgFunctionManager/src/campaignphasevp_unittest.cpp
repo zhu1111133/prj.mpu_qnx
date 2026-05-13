@@ -1,5 +1,6 @@
 #include "gtest/gtest.h"
 
+#include "posix_stubs.hpp"
 #include "campaignphasevp.hpp"
 #include "message_fun.hpp"
 #include "message_vda.hpp"
@@ -404,6 +405,176 @@ TEST_F(CampaignPhaseVpTest, TransferDataExceedsExpectedSize)
     oversized.setSeqId(141U);
     const auto p = phase->proc(oversized);
     EXPECT_EQ(p, PhaseId::kIdle);
+}
+
+TEST_F(CampaignPhaseVpTest, TransferVehiclePackageOpenFails)
+{
+    createPhase();
+    g_stubOpenResult() = -1;
+    g_stubUnlinkResult() = -1;
+    VpmTransferVehiclePackageReq req(1024U);
+    req.setSeqId(100U);
+    phase->proc(req);
+    g_stubOpenResult() = 3;
+    g_stubUnlinkResult() = 0;
+    SUCCEED();
+}
+
+TEST_F(CampaignPhaseVpTest, TransferVehiclePackageFtruncateFails)
+{
+    createPhase();
+    g_stubFtruncateResult() = -1;
+    g_stubUnlinkResult() = -1;
+    VpmTransferVehiclePackageReq req(1024U);
+    req.setSeqId(101U);
+    phase->proc(req);
+    g_stubFtruncateResult() = 0;
+    g_stubUnlinkResult() = 0;
+    SUCCEED();
+}
+
+TEST_F(CampaignPhaseVpTest, TransferExitCloseFails)
+{
+    createPhase();
+    g_stubCloseResult() = -1;
+    ARATypes::TransferIdType emptyTid{};
+    VpmTransferExitReq exitReq(emptyTid);
+    exitReq.setSeqId(102U);
+    phase->proc(exitReq);
+    g_stubCloseResult() = 0;
+    SUCCEED();
+}
+
+TEST_F(CampaignPhaseVpTest, TransferExitMatchingIdCloseFails)
+{
+    createPhase();
+    VpmTransferVehiclePackageReq tvpReq(100U);
+    tvpReq.setSeqId(103U);
+    phase->proc(tvpReq);
+
+    g_stubCloseResult() = -1;
+    ARATypes::TransferIdType emptyTid2{};
+    VpmTransferExitReq exitReq(emptyTid2);
+    exitReq.setSeqId(104U);
+    phase->proc(exitReq);
+    g_stubCloseResult() = 0;
+    SUCCEED();
+}
+
+TEST_F(CampaignPhaseVpTest, PrepareWorkDirCreateUcmmDirFails)
+{
+    createPhase();
+    bosch::bsw::swupdate::utl::g_dirExistsResult = true;
+    bosch::bsw::swupdate::utl::g_createPathResult = false;
+
+    VpmTransferVehiclePackageReq req(1024U);
+    req.setSeqId(200U);
+    phase->proc(req);
+
+    bosch::bsw::swupdate::utl::g_createPathResult = true;
+    bosch::bsw::swupdate::utl::g_dirExistsResult = false;
+    SUCCEED();
+}
+
+TEST_F(CampaignPhaseVpTest, TransferExitMatchingIdCloseFailsNormalPath)
+{
+    createPhase();
+    VpmTransferVehiclePackageReq tvpReq(100U);
+    tvpReq.setSeqId(210U);
+    phase->proc(tvpReq);
+
+    g_stubCloseResult() = -1;
+    ARATypes::TransferIdType tid{};
+    tid[0] = 'V';
+    tid[1] = 'P';
+    VpmTransferExitReq exitReq(tid);
+    exitReq.setSeqId(211U);
+    phase->proc(exitReq);
+    g_stubCloseResult() = 0;
+    SUCCEED();
+}
+
+TEST_F(CampaignPhaseVpTest, PrepareWorkDirCreateWorkDirFails)
+{
+    createPhase();
+    bosch::bsw::swupdate::utl::g_dirExistsResult = true;
+    bosch::bsw::swupdate::utl::g_createPathResult = true;
+    bosch::bsw::swupdate::utl::g_createPathCallCount() = 0;
+    bosch::bsw::swupdate::utl::g_createPathFailOnCall() = 2;
+
+    VpmTransferVehiclePackageReq req(1024U);
+    req.setSeqId(220U);
+    phase->proc(req);
+
+    bosch::bsw::swupdate::utl::g_createPathCallCount() = 0;
+    bosch::bsw::swupdate::utl::g_createPathFailOnCall() = 0;
+    SUCCEED();
+}
+
+// ---------------------------------------------------------------------------
+// Coverage gap line 167: open fails AND unlink succeeds (returns 0)
+// ---------------------------------------------------------------------------
+
+TEST_F(CampaignPhaseVpTest, TransferVehiclePackageOpenFailsUnlinkSucceeds)
+{
+    createPhase();
+    g_stubOpenResult() = -1;
+    g_stubUnlinkResult() = 0;
+    VpmTransferVehiclePackageReq req(1024U);
+    req.setSeqId(230U);
+    phase->proc(req);
+    g_stubOpenResult() = 3;
+    SUCCEED();
+}
+
+// ---------------------------------------------------------------------------
+// Coverage gap line 183: ftruncate fails AND unlink succeeds (returns 0)
+// ---------------------------------------------------------------------------
+
+TEST_F(CampaignPhaseVpTest, TransferVehiclePackageFtruncateFailsUnlinkSucceeds)
+{
+    createPhase();
+    g_stubFtruncateResult() = -1;
+    g_stubUnlinkResult() = 0;
+    VpmTransferVehiclePackageReq req(1024U);
+    req.setSeqId(240U);
+    phase->proc(req);
+    g_stubFtruncateResult() = 0;
+    SUCCEED();
+}
+
+// ---------------------------------------------------------------------------
+// Coverage gap line 381: m_vpkg != nullptr (second checkVPackage call)
+// First call creates m_vpkg; second call finds it already set.
+// ---------------------------------------------------------------------------
+
+TEST_F(CampaignPhaseVpTest, CheckVPackageMVpkgAlreadySet)
+{
+    enterCheckingState();
+
+    swupdate::zip::g_decompressResult = false;
+    CheckVPackageInd checkInd1(10U, 10U, 1U);
+    checkInd1.setSeqId(300U);
+    const auto p1 = phase->proc(checkInd1);
+    EXPECT_EQ(p1, PhaseId::kIdle);
+    swupdate::zip::g_decompressResult = true;
+
+    VpmTransferVehiclePackageReq xferReq2(100U);
+    xferReq2.setSeqId(301U);
+    phase->proc(xferReq2);
+
+    ARATypes::TransferIdType tid2{};
+    tid2[0] = 'V';
+    tid2[1] = 'P';
+    VpmTransferExitReq exitReq2(tid2);
+    exitReq2.setSeqId(302U);
+    phase->proc(exitReq2);
+    event->sentEvents.clear();
+
+    CheckVPackageInd checkInd2(10U, 10U, 1U);
+    checkInd2.setSeqId(303U);
+    phase->proc(checkInd2);
+    SUCCEED();
 }
 
 }  // namespace ucmm

@@ -42,7 +42,6 @@ public:
 
     FuncId proc(Message& msg) override;
 
-private:
     void Init();
     FuncId changePhase(PhaseId phaseId);
     CampaignPhaseBase::Ptr buildPhase(PhaseId phaseId);

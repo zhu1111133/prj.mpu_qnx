@@ -58,8 +58,17 @@ public:
     }
 };
 
+inline bool& g_createParserResult()
+{
+    static bool value = true;
+    return value;
+}
+
 inline std::unique_ptr<JsonParserInterface> JsonParserInterface::create_parser(std::size_t, char*, JsonStorerInterface&)
 {
+    if (!g_createParserResult()) {
+        return nullptr;
+    }
     return std::make_unique<StubJsonParser>();
 }
 

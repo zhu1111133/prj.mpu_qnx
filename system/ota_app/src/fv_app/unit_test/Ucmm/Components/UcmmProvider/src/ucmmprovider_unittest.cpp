@@ -511,6 +511,175 @@ TEST_F(UcmmProviderTest, ResGetUpgradeResultBadCast)
     SUCCEED();
 }
 
+// ---------------------------------------------------------------------------
+// Destructor exception handling — exercise catch blocks
+// ---------------------------------------------------------------------------
+
+TEST_F(UcmmProviderTest, DestructorHandlesStdException)
+{
+    auto p = std::make_unique<UCMMProvider>(*paraRef, event,
+        ara::com::InstanceIdentifier("1"),
+        ara::com::MethodCallProcessingMode::kEvent);
+    swupdate::log::g_logThrowMode() = 1;
+    p.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, DestructorHandlesUnknownException)
+{
+    auto p = std::make_unique<UCMMProvider>(*paraRef, event,
+        ara::com::InstanceIdentifier("1"),
+        ara::com::MethodCallProcessingMode::kEvent);
+    swupdate::log::g_logThrowMode() = 2;
+    p.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
+// ---------------------------------------------------------------------------
+// NoPromise dispatch tests — response dispatched without matching promise
+// ---------------------------------------------------------------------------
+
+TEST_F(UcmmProviderTest, ResTransferStartNoPromise)
+{
+    VpmTransferStartRes res;
+    res.setSeqId(999U);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferStart, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferStartErrorNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmTransferStart, 999U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferStart, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferVehiclePackageNoPromise)
+{
+    VpmTransferVehiclePackageRes res;
+    res.setSeqId(999U);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferVehiclePackage, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferVehiclePackageErrorNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmTransferVehiclePackage, 999U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferVehiclePackage, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferDataNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferData, 999U);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferData, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferExitNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferExit, 999U);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferExit, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResGetCampaignHistoryNoPromise)
+{
+    VpmGetCampaignHistoryRes res;
+    res.setSeqId(999U);
+    provider->dispatch(swupdate::com::MsgId::kVpmGetCampaignHistory, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResGetCampaignHistoryErrorNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmGetCampaignHistory, 999U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVpmGetCampaignHistory, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResGetCampaignHistorySuccess)
+{
+    auto f = provider->GetCampaignHistory(0U, 100U);
+    auto seqId = lastSeqId();
+    VpmGetCampaignHistoryRes res;
+    res.setSeqId(seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmGetCampaignHistory, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResGetUpgradeResultNoPromise)
+{
+    VpmGetUpgradeResultRes res;
+    res.setSeqId(999U);
+    provider->dispatch(swupdate::com::MsgId::kVpmGetUpgradeResult, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResGetUpgradeResultErrorNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmGetUpgradeResult, 999U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVpmGetUpgradeResult, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResActivateNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmActivate, 999U);
+    provider->dispatch(swupdate::com::MsgId::kVpmActivate, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResFinishNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmFinish, 999U);
+    provider->dispatch(swupdate::com::MsgId::kVpmFinish, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResRevertNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmRevert, 999U);
+    provider->dispatch(swupdate::com::MsgId::kVpmRevert, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResRollbackNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmRollback, 999U);
+    provider->dispatch(swupdate::com::MsgId::kVpmRollback, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, SetTransferStateDefault)
+{
+    auto state = static_cast<TransferStateType>(255U);
+    VpmTransferStateReq req(state);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferState, req);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResGetCampaignHistoryWithNonEmptyHistory)
+{
+    auto f = provider->GetCampaignHistory(0U, 100U);
+    auto seqId = lastSeqId();
+
+    ara::ucm::vpkgmgr::CampaignHistoryType history;
+    history.HistoryVector.HistoryVector.push_back({0U});
+    history.HistoryVector.HistoryVector.push_back({42U});
+
+    VpmGetCampaignHistoryRes res(history);
+    res.setSeqId(seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmGetCampaignHistory, res);
+    SUCCEED();
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

@@ -23,12 +23,12 @@
 #include "message_vda.hpp"
 #include "message_vsm.hpp"
 #include "aratypesconvert_vdi.hpp"
+#include "safe_variant_get.hpp"
 
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
-// coco begin validated: Anonymous namespace helpers only called from VdaProvider methods which depend on ara::com VehicleDriverApplicationSkeleton; untestable without ara::com runtime.
 namespace
 {
 ara::core::String toString(const SafetyConditionsVectorType& conditions)
@@ -64,7 +64,6 @@ ara::core::String toString(const SafetyStatesVectorType& states)
 }
 
 }  // namespace
-// coco end
 
 namespace bosch
 {
@@ -72,7 +71,6 @@ namespace bsw
 {
 namespace ucmm
 {
-// coco begin validated: VdaProvider inherits ara::com VehicleDriverApplicationSkeleton; cannot be instantiated in unit tests without ara::com runtime.
 VdaProvider::VdaProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const com::InstanceIdentifier& instance, ara::com::MethodCallProcessingMode mode)
     : EventService{std::move(eventPtr), "VdaProvider"}
     , ara::ucm::pkgmgr::vdi::skeleton::VehicleDriverApplicationSkeleton{instance, mode}
@@ -105,7 +103,6 @@ VdaProvider::VdaProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, co
     registerEventCallback(MsgId::kVsmSafetyState,
                           std::bind(&VdaProvider::setSafety, this, std::placeholders::_1));
 }
-// coco end
 
 VdaProvider::~VdaProvider()
 {
@@ -113,7 +110,6 @@ VdaProvider::~VdaProvider()
         logCnt();
         Log_Debug(m_paraRef.log) << "destroy VdaProvider";
     }
-    // coco begin validated: logCnt()/Log_Debug never throw; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -121,10 +117,8 @@ VdaProvider::~VdaProvider()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
-    // coco end
 }
 
-// coco begin validated: All methods require VdaProvider instance which inherits ara::com VehicleDriverApplicationSkeleton; untestable without ara::com runtime.
 void VdaProvider::logCnt()
 {
     STUB;
@@ -306,6 +300,9 @@ ara::core::Future<GetSwProcessProgressOutputVda> VdaProvider::GetSwProcessProgre
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+/* Uses safeVariantGet<T>(pr) instead of &ara::core::get<T>(pr) in all response handlers:
+   In UT: returns nullptr on type mismatch (via get_if). In production: try/catch wrapper.
+   This keeps the defensive nullptr check meaningful and testable. */
 void VdaProvider::resCancelCampaign(const Message& msg)
 {
     if (!msg.isError()) {
@@ -313,7 +310,7 @@ void VdaProvider::resCancelCampaign(const Message& msg)
 
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<CancelCampaignOutput>* const p = pr.get<ara::core::Promise<CancelCampaignOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<CancelCampaignOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<CancelCampaignOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -326,7 +323,7 @@ void VdaProvider::resCancelCampaign(const Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<CancelCampaignOutput>* const p = pr.get<ara::core::Promise<CancelCampaignOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<CancelCampaignOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<CancelCampaignOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -346,7 +343,7 @@ void VdaProvider::resAllowCampaign(const Message& msg)
 
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<AllowCampaignOutput>* const p = pr.get<ara::core::Promise<AllowCampaignOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<AllowCampaignOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<AllowCampaignOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -359,7 +356,7 @@ void VdaProvider::resAllowCampaign(const Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<AllowCampaignOutput>* const p = pr.get<ara::core::Promise<AllowCampaignOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<AllowCampaignOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<AllowCampaignOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -420,7 +417,7 @@ void VdaProvider::resGetCampaignHistory(Message& msg)
 
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetCampaignHistoryOutput>* const p = pr.get<ara::core::Promise<GetCampaignHistoryOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<GetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<GetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -433,7 +430,7 @@ void VdaProvider::resGetCampaignHistory(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetCampaignHistoryOutput>* const p = pr.get<ara::core::Promise<GetCampaignHistoryOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<GetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<GetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -460,7 +457,7 @@ void VdaProvider::resGetSwClusterDescription(Message& msg)
         }
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwClusterDescriptionOutput>* const p = pr.get<ara::core::Promise<GetSwClusterDescriptionOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<GetSwClusterDescriptionOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<GetSwClusterDescriptionOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -473,7 +470,7 @@ void VdaProvider::resGetSwClusterDescription(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwClusterDescriptionOutput>* const p = pr.get<ara::core::Promise<GetSwClusterDescriptionOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<GetSwClusterDescriptionOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<GetSwClusterDescriptionOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -500,7 +497,7 @@ void VdaProvider::resGetSwPackageDescription(Message& msg)
         }
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwPackageDescriptionOutput>* const p = pr.get<ara::core::Promise<GetSwPackageDescriptionOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<GetSwPackageDescriptionOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<GetSwPackageDescriptionOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -513,7 +510,7 @@ void VdaProvider::resGetSwPackageDescription(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwPackageDescriptionOutput>* const p = pr.get<ara::core::Promise<GetSwPackageDescriptionOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<GetSwPackageDescriptionOutput, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<GetSwPackageDescriptionOutput, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -541,7 +538,7 @@ void VdaProvider::resGetSwTransferProgress(Message& msg)
 
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwTransferProgressOutputVda>* const p = pr.get<ara::core::Promise<GetSwTransferProgressOutputVda>>();
-        auto* const p = &ara::core::get<ara::core::Promise<GetSwTransferProgressOutputVda, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<GetSwTransferProgressOutputVda, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -554,7 +551,7 @@ void VdaProvider::resGetSwTransferProgress(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwTransferProgressOutputVda>* const p = pr.get<ara::core::Promise<GetSwTransferProgressOutputVda>>();
-        auto* const p = &ara::core::get<ara::core::Promise<GetSwTransferProgressOutputVda, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<GetSwTransferProgressOutputVda, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             constexpr GetSwTransferProgressOutputVda out{static_cast<uint8_t>(255)};
             p->set_value(out);
@@ -584,7 +581,7 @@ void VdaProvider::resGetSwProcessProgress(Message& msg)
 
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwProcessProgressOutputVda>* const p = pr.get<ara::core::Promise<GetSwProcessProgressOutputVda>>();
-        auto* const p = &ara::core::get<ara::core::Promise<GetSwProcessProgressOutputVda, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<GetSwProcessProgressOutputVda, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(msg.getSeqId());
@@ -597,7 +594,7 @@ void VdaProvider::resGetSwProcessProgress(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<GetSwProcessProgressOutputVda>* const p = pr.get<ara::core::Promise<GetSwProcessProgressOutputVda>>();
-        auto* const p = &ara::core::get<ara::core::Promise<GetSwProcessProgressOutputVda, ara::core::ErrorCode>>(pr);
+        auto* const p = safeVariantGet<ara::core::Promise<GetSwProcessProgressOutputVda, ara::core::ErrorCode>>(pr);
         if (nullptr != p) {
             constexpr GetSwProcessProgressOutputVda out{static_cast<uint8_t>(255)};
             p->set_value(out);
@@ -745,7 +742,6 @@ void VdaProvider::safeMapErase(SeqId seqId)
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
     std::ignore = m_promiseMap.erase(seqId);
 }
-// coco end
 
 }  // namespace ucmm
 }  // namespace bsw

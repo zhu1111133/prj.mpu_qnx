@@ -34,6 +34,9 @@ std::shared_ptr<ConfigStorer> the_config_storer_instance{std::make_shared<Config
 
 std::shared_ptr<ConfigStorer> ConfigStorer::get_instance()
 {
+#if __has_include("posix_stubs.hpp")
+    if (g_configStorerThrowInTry()) { throw 42; }
+#endif
     return the_config_storer_instance;
 }
 

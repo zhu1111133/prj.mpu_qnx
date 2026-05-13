@@ -369,8 +369,20 @@ public:
     }
 };
 
+inline int& g_logThrowMode()
+{
+    static int mode = 0;
+    return mode;
+}
+
 inline LogSink WriteLevel(const Logger::Ptr&)
 {
+    if (g_logThrowMode() == 1) {
+        throw std::runtime_error("test: forced log throw");
+    }
+    if (g_logThrowMode() == 2) {
+        throw 42; // NOLINT
+    }
     return LogSink{};
 }
 }  // namespace log
@@ -435,15 +447,19 @@ public:
 };
 
 template <typename Src, typename Dst, typename Conv>
-Dst vectorTypeConvert(const Src&, Conv)
+Dst vectorTypeConvert(const Src& src, Conv conv)
 {
-    return Dst{};
+    Dst dst;
+    for (const auto& item : src) {
+        dst.push_back(conv(item));
+    }
+    return dst;
 }
 
 template <typename Src, typename Dst>
-Dst vectorTypeConvert(const Src&)
+Dst vectorTypeConvert(const Src& src)
 {
-    return Dst{};
+    return Dst(src.begin(), src.end());
 }
 
 template <typename Src, typename Dst>

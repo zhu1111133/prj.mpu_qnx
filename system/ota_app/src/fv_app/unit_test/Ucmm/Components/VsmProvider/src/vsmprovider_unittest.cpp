@@ -322,6 +322,32 @@ TEST_F(VsmProviderTest, FullLifecycle)
     SUCCEED();
 }
 
+// ---------------------------------------------------------------------------
+// Destructor exception handling — exercise catch blocks
+// ---------------------------------------------------------------------------
+
+TEST_F(VsmProviderTest, DestructorHandlesStdException)
+{
+    auto p = std::make_unique<VsmProvider>(*paraRef, event,
+        ara::com::InstanceIdentifier("1"),
+        ara::com::MethodCallProcessingMode::kEvent);
+    swupdate::log::g_logThrowMode() = 1;
+    p.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
+TEST_F(VsmProviderTest, DestructorHandlesUnknownException)
+{
+    auto p = std::make_unique<VsmProvider>(*paraRef, event,
+        ara::com::InstanceIdentifier("1"),
+        ara::com::MethodCallProcessingMode::kEvent);
+    swupdate::log::g_logThrowMode() = 2;
+    p.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

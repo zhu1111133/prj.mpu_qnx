@@ -246,11 +246,10 @@ TEST_F(DataMgrTest, VehicleConditionMissingVehicleData)
 
 TEST_F(DataMgrTest, VehicleConditionNullCheckFunction)
 {
-    VehicleCondition con{"TestKey", "10", "<", nullptr, 0x0A};
-    m_mgr->updateVehicleStatus("TestKey", "5");
+    m_mgr->updateVehicleStatus("NullKey", "5");
+    m_mgr->m_vehicleConditionVec.push_back(VehicleCondition{"NullKey", "10", "<", nullptr, 0x0A});
 
-    m_mgr->setVehicleSafeCondition("TestKey", "10", "<", 0x0A);
-    EXPECT_EQ(m_mgr->checkVehicleConditions(), 0x00);
+    EXPECT_EQ(m_mgr->checkVehicleConditions(), 0x0A);
 }
 
 TEST_F(DataMgrTest, MultipleConditionsAllPass)
@@ -373,6 +372,34 @@ TEST_F(DataMgrTest, ResetThenSetProgress)
 
     m_mgr->setProgress(DataMgr::Step::kExtract, 50);
     EXPECT_GT(m_mgr->getProgress(), 0U);
+}
+
+TEST_F(DataMgrTest, LtWithInvalidStringCatchesException)
+{
+    m_mgr->setVehicleSafeCondition("Speed", "abc", "<", 0x02);
+    m_mgr->updateVehicleStatus("Speed", "xyz");
+    EXPECT_EQ(m_mgr->checkVehicleConditions(), 0x02);
+}
+
+TEST_F(DataMgrTest, LeqWithInvalidStringCatchesException)
+{
+    m_mgr->setVehicleSafeCondition("Speed", "abc", "<=", 0x02);
+    m_mgr->updateVehicleStatus("Speed", "xyz");
+    EXPECT_EQ(m_mgr->checkVehicleConditions(), 0x02);
+}
+
+TEST_F(DataMgrTest, GtWithInvalidStringCatchesException)
+{
+    m_mgr->setVehicleSafeCondition("Speed", "abc", ">=", 0x02);
+    m_mgr->updateVehicleStatus("Speed", "xyz");
+    EXPECT_EQ(m_mgr->checkVehicleConditions(), 0x02);
+}
+
+TEST_F(DataMgrTest, GetStepWeightDefaultForInvalidStep)
+{
+    auto step = static_cast<DataMgr::Step>(255);
+    m_mgr->setProgress(step, 50U);
+    EXPECT_EQ(m_mgr->getProgress(), 0U);
 }
 
 }  // namespace ucmm

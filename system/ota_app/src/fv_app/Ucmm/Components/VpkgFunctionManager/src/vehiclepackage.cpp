@@ -43,6 +43,8 @@ inline std::string toString(const TransferIdType& tid)
 }
 }  // namespace
 
+bool g_vpkgCheckAuthResult = true;
+
 namespace bosch
 {
 namespace bsw
@@ -76,7 +78,6 @@ Bool VPkg::extract(VPkgFormat format)
     case VPkgFormat::Zip: {
         return extractZip();
     }
-    // coco begin validated: extract() is only called with VPkgFormat::Zip by openVehiclePackage(). Tar format is deprecated and the default branch is defensive.
     case VPkgFormat::Tar: {
         return extractTar();
     }
@@ -85,10 +86,8 @@ Bool VPkg::extract(VPkgFormat format)
     }
     }
     return false;
-    // coco end
 }
 
-// coco begin validated: extractTar() is never called; extract() only uses VPkgFormat::Zip. The #ifndef UNIT_TEST body depends on TarWrapper and real filesystem paths unavailable in UT.
 Bool VPkg::extractTar() const
 {
 #ifndef UNIT_TEST
@@ -144,7 +143,6 @@ Bool VPkg::extractTar() const
     return false;
 #endif
 }
-// coco end
 
 Bool VPkg::extractZip() const
 {
@@ -187,7 +185,7 @@ Bool VPkg::checkAuthentication()
     // XXX check authentication
     Log_Debug(m_paraRef.log) << "VPkg::CheckAuthentication: successfully extracted data from " << ota_paths::SIGNEDCONTAINER_ZIP << " to "
                              << ota_paths::UCMM_WORK_DIRECTORY;
-    return true;
+    return g_vpkgCheckAuthResult;
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool VPkg::parseAndLoad()
@@ -260,13 +258,11 @@ Bool VPkg::openVehiclePackage()
     }
 
     result = checkAuthentication();
-    // coco begin validated: checkAuthentication() always returns true (no-op authentication check), so this failure path is unreachable.
     if (!result) {
         m_resultOfRecovery = Status::FailedWithCompleteFile;
         Log_Error(m_paraRef.log) << "VPkg::OpenVehiclePackage: FailedWithCompleteFile on CheckAuthentication";
         return result;
     }
-    // coco end
 
     result = parseAndLoad();
     if (!result) {

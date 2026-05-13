@@ -98,18 +98,14 @@ Bool DataMgr::lt(const String& target, const String& con) const
 {
     Double targetF = 0;
     Double conF = 0;
-#ifndef UNIT_TEST
     try {
-#endif
         targetF = std::stof(std::string(target.c_str()));
         conF = std::stof(std::string(con.c_str()));
-#ifndef UNIT_TEST
     }
     catch (const std::exception& ex) {
         Log_Warn(m_logger) << "lt exception: " << ex.what();
         return false;
     }
-#endif
     return targetF < conF;
 }
 
@@ -152,7 +148,7 @@ Percent DataMgr::getProgress()
         if (it.second < 100) {
             alldone = false;
         }
-        progress += static_cast<Double>(it.second) * static_cast<Double>(getStepWeight(it.first)) / 100;
+        progress += static_cast<Double>(it.second) * static_cast<Double>(getStepWeight(it.first)) / 100.0;
     }
     return static_cast<Percent>(alldone ? 100 : static_cast<Percent>(floor(progress)));
 }

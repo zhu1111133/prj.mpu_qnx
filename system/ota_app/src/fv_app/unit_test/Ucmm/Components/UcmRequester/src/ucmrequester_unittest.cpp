@@ -72,6 +72,24 @@ TEST_F(UCMRequesterTest, NullProxyConstructAndDestroy)
     SUCCEED();
 }
 
+TEST_F(UCMRequesterTest, DestructorHandlesStdException)
+{
+    auto req = makeRequester();
+    swupdate::log::g_logThrowMode() = 1;
+    req.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
+TEST_F(UCMRequesterTest, DestructorHandlesUnknownException)
+{
+    auto req = makeRequester();
+    swupdate::log::g_logThrowMode() = 2;
+    req.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
 // ==================== reqTransferStart ====================
 
 TEST_F(UCMRequesterTest, TransferStart_CastFail)

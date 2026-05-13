@@ -533,6 +533,160 @@ TEST_F(VdaProviderTest, SetSafetyThenGetDescriptions)
     SUCCEED();
 }
 
+// ---------------------------------------------------------------------------
+// Destructor exception handling — exercise catch blocks
+// ---------------------------------------------------------------------------
+
+TEST_F(VdaProviderTest, DestructorHandlesStdException)
+{
+    auto p = std::make_unique<VdaProvider>(*paraRef, event,
+        ara::com::InstanceIdentifier("1"),
+        ara::com::MethodCallProcessingMode::kEvent);
+    swupdate::log::g_logThrowMode() = 1;
+    p.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, DestructorHandlesUnknownException)
+{
+    auto p = std::make_unique<VdaProvider>(*paraRef, event,
+        ara::com::InstanceIdentifier("1"),
+        ara::com::MethodCallProcessingMode::kEvent);
+    swupdate::log::g_logThrowMode() = 2;
+    p.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
+// ---------------------------------------------------------------------------
+// NoPromise dispatch tests — response dispatched without matching promise
+// ---------------------------------------------------------------------------
+
+TEST_F(VdaProviderTest, ResCancelCampaignNoPromise)
+{
+    swupdate::com::Message res(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVdaCancelCampaign, 999U);
+    provider->dispatch(swupdate::com::MsgId::kVdaCancelCampaign, res);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResCancelCampaignErrorNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVdaCancelCampaign, 999U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVdaCancelCampaign, msg);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResAllowCampaignNoPromise)
+{
+    swupdate::com::Message res(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVdaAllowCampaign, 999U);
+    provider->dispatch(swupdate::com::MsgId::kVdaAllowCampaign, res);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResAllowCampaignErrorNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVdaAllowCampaign, 999U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVdaAllowCampaign, msg);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResGetCampaignHistoryNoPromise)
+{
+    VdaGetCampaignHistoryRes res;
+    res.setSeqId(999U);
+    provider->dispatch(swupdate::com::MsgId::kVdaGetCampaignHistory, res);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResGetCampaignHistoryErrorNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVdaGetCampaignHistory, 999U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVdaGetCampaignHistory, msg);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResGetSwClusterDescriptionNoPromise)
+{
+    VdaGetSwClusterDescriptionRes res;
+    res.setSeqId(999U);
+    provider->dispatch(swupdate::com::MsgId::kVdaGetSwClusterDescription, res);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResGetSwClusterDescriptionErrorNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVdaGetSwClusterDescription, 999U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVdaGetSwClusterDescription, msg);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResGetSwPackageDescriptionNoPromise)
+{
+    VdaGetSwPackageDescriptionRes res;
+    res.setSeqId(999U);
+    provider->dispatch(swupdate::com::MsgId::kVdaGetSwPackageDescription, res);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResGetSwPackageDescriptionErrorNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVdaGetSwPackageDescription, 999U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVdaGetSwPackageDescription, msg);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResGetSwTransferProgressNoPromise)
+{
+    VdaGetSwTransferProgressRes res(0U);
+    res.setSeqId(999U);
+    provider->dispatch(swupdate::com::MsgId::kVdaGetSwTransferProgress, res);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResGetSwTransferProgressErrorNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVdaGetSwTransferProgress, 999U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVdaGetSwTransferProgress, msg);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResGetSwProcessProgressNoPromise)
+{
+    VdaGetSwProcessProgressRes res(0U);
+    res.setSeqId(999U);
+    provider->dispatch(swupdate::com::MsgId::kVdaGetSwProcessProgress, res);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, ResGetSwProcessProgressErrorNoPromise)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVdaGetSwProcessProgress, 999U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVdaGetSwProcessProgress, msg);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, DriverApprovalMultipleStates)
+{
+    SafetyStatesVectorType states{SafetyStatesType::Safe, SafetyStatesType::NotSafe, SafetyStatesType::NotSupported};
+    auto f = provider->DriverApproval(true, states);
+    SUCCEED();
+}
+
+TEST_F(VdaProviderTest, DriverApprovalEmptyStates)
+{
+    SafetyStatesVectorType emptyStates{};
+    auto f = provider->DriverApproval(false, emptyStates);
+    SUCCEED();
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

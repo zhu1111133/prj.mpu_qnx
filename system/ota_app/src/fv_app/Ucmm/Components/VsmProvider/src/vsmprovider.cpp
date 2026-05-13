@@ -32,7 +32,6 @@ namespace bsw
 {
 namespace ucmm
 {
-// coco begin validated: VsmProvider inherits ara::com VehicleStateManagerSkeleton; cannot be instantiated in unit tests without ara::com runtime.
 VsmProvider::VsmProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const com::InstanceIdentifier& instance, ara::com::MethodCallProcessingMode mode)
     : EventService{std::move(eventPtr), "VsmProvider"}
     , ara::ucm::pkgmgr::skeleton::VehicleStateManagerSkeleton{instance, mode}
@@ -46,14 +45,12 @@ VsmProvider::VsmProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, co
     registerEventCallback(MsgId::kVsmSafetyConditions,
                           std::bind(&VsmProvider::setSafetyConditions, this, std::placeholders::_1));
 }
-// coco end
 
 VsmProvider::~VsmProvider()
 {
     try {
         Log_Debug(m_paraRef.log) << "destroy VsmProvider";
     }
-    // coco begin validated: Log_Debug never throws; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -61,10 +58,8 @@ VsmProvider::~VsmProvider()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
-    // coco end
 }
 
-// coco begin validated: All methods require VsmProvider instance which inherits ara::com VehicleStateManagerSkeleton; untestable without ara::com runtime.
 namespace {
 ara::core::String safetyStatesToString(SafetyStatesVectorType const& states)
 {
@@ -275,7 +270,6 @@ void VsmProvider::safeMapEmplace(SeqId seqId, DoPromiseTypeVsm&& pr)
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     std::ignore = m_promiseMap.emplace(seqId, std::move(pr));
 }
-// coco end
 
 //#if 0
 //DoPromiseTypeVsm&& VsmProvider::safeMapAt(SeqId seqId)
