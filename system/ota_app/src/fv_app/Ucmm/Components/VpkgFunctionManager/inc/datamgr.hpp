@@ -23,6 +23,7 @@
 
 #include "typesdefine.hpp"
 #include "logcontextcapturer.hpp"
+#include "upgradehistory.hpp"
 
 namespace bosch
 {
