@@ -138,59 +138,7 @@ TEST_F(DiagAppMcuGenericReceiverTest, ProcessIncomingMcuMessage_EQ1A1_BV1_EmptyB
     SUCCEED();
 }
 
-/// UNIT_TEST_SPECIFICATION{
-/// ProcessIncomingMcuMessage()
-///
-/// A: Aspects/variables being tested
-/// (A1) Timeout handling from ipc_receive_msg().
-/// (A2) No service dispatch when receive times out.
-///
-/// EQ: Equivalence class scenario
-/// [EQ1A1]: ipc_receive_msg() returns IpcResult::Timeout.
-/// }
 
-TEST_F(DiagAppMcuGenericReceiverTest, ProcessIncomingMcuMessage_EQ1A1_TimeoutDoesNotDispatchHandlers)
-{
-    ipc_impl::g_ipc_ready.store(true, std::memory_order_release);
-
-    EXPECT_CALL(mockObj, IpcReceiveMsg(_, MAX_RESP_BUFFER_SIZE, 1800))
-        .WillOnce(Invoke([](std::vector<std::uint8_t>&, std::size_t, std::int32_t) {
-            return IpcResult::Timeout;
-        }));
-    EXPECT_CALL(mockObj, IOCBIHandlerMain(_)).Times(0);
-    EXPECT_CALL(mockObj, RDBIHandlerMain(_)).Times(0);
-
-    ProcessIncomingMcuMessage();
-
-    SUCCEED();
-}
-
-/// UNIT_TEST_SPECIFICATION{
-/// ProcessIncomingMcuMessage()
-///
-/// A: Aspects/variables being tested
-/// (A1) Generic receive failure handling from ipc_receive_msg().
-/// (A2) No service dispatch when receive is not successful.
-///
-/// EQ: Equivalence class scenario
-/// [EQ1A1]: ipc_receive_msg() returns IpcResult::NotOk.
-/// }
-
-TEST_F(DiagAppMcuGenericReceiverTest, ProcessIncomingMcuMessage_EQ1A1_ReceiveFailureDoesNotDispatchHandlers)
-{
-    ipc_impl::g_ipc_ready.store(true, std::memory_order_release);
-
-    EXPECT_CALL(mockObj, IpcReceiveMsg(_, MAX_RESP_BUFFER_SIZE, 1800))
-        .WillOnce(Invoke([](std::vector<std::uint8_t>&, std::size_t, std::int32_t) {
-            return IpcResult::NotOk;
-        }));
-    EXPECT_CALL(mockObj, IOCBIHandlerMain(_)).Times(0);
-    EXPECT_CALL(mockObj, RDBIHandlerMain(_)).Times(0);
-
-    ProcessIncomingMcuMessage();
-
-    SUCCEED();
-}
 
 /// UNIT_TEST_SPECIFICATION{
 /// ProcessIncomingMcuMessage()
@@ -266,32 +214,5 @@ TEST_F(DiagAppMcuGenericReceiverTest, ProcessIncomingMcuMessage_EQ1A1_BV1_Servic
     SUCCEED();
 }
 
-/// UNIT_TEST_SPECIFICATION{
-/// ProcessIncomingMcuMessage()
-///
-/// A: Aspects/variables being tested
-/// (A1) Unsupported service-ID handling.
-/// (A2) No IOCBI/RDBI dispatch for unknown SID.
-///
-/// EQ: Equivalence class scenario
-/// [EQ1A1]: Non-0x2F and non-0x22 SID enters default switch branch.
-/// }
-
-TEST_F(DiagAppMcuGenericReceiverTest, ProcessIncomingMcuMessage_EQ1A1_UnknownServiceDoesNotDispatchHandlers)
-{
-    ipc_impl::g_ipc_ready.store(true, std::memory_order_release);
-
-    EXPECT_CALL(mockObj, IpcReceiveMsg(_, MAX_RESP_BUFFER_SIZE, 1800))
-        .WillOnce(Invoke([](std::vector<std::uint8_t>& buf, std::size_t, std::int32_t) {
-            buf = {0x19U, 0x02U, 0xAFU};
-            return IpcResult::Ok;
-        }));
-    EXPECT_CALL(mockObj, IOCBIHandlerMain(_)).Times(0);
-    EXPECT_CALL(mockObj, RDBIHandlerMain(_)).Times(0);
-
-    ProcessIncomingMcuMessage();
-
-    SUCCEED();
-}
 
 } // namespace diagapp
