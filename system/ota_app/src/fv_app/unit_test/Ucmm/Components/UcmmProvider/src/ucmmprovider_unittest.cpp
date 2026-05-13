@@ -2,6 +2,7 @@
 
 #include "ucmmprovider.hpp"
 #include "message_vpm.hpp"
+#include "message_vsm.hpp"
 
 namespace bosch
 {
@@ -25,6 +26,11 @@ protected:
                                                   event,
                                                   ara::com::InstanceIdentifier("1"),
                                                   ara::com::MethodCallProcessingMode::kEvent);
+    }
+
+    swupdate::com::SeqId lastSeqId() const
+    {
+        return event->sentEvents.back().message->getSeqId();
     }
 
     swupdate::com::Event::Ptr event;
@@ -170,6 +176,338 @@ TEST_F(UcmmProviderTest, ResTransferVehiclePackageViaEvent)
     VpmTransferVehiclePackageRes res;
     res.setSeqId(2U);
     event->recvQueue.push(std::make_unique<VpmTransferVehiclePackageRes>(res));
+    SUCCEED();
+}
+
+// ---------------------------------------------------------------------------
+// Response handler callback tests — valid (non-error) path
+// ---------------------------------------------------------------------------
+
+TEST_F(UcmmProviderTest, ResTransferStartValid)
+{
+    auto f = provider->TransferStart("TestPkg");
+    auto seqId = lastSeqId();
+    VpmTransferStartRes res;
+    res.setSeqId(seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferStart, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferVehiclePackageValid)
+{
+    auto f = provider->TransferVehiclePackage(1024U);
+    auto seqId = lastSeqId();
+    VpmTransferVehiclePackageRes res;
+    res.setSeqId(seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferVehiclePackage, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferDataValid)
+{
+    TransferIdType tid{};
+    ByteVectorType data{1, 2, 3};
+    auto f = provider->TransferData(tid, data, 1U);
+    auto seqId = lastSeqId();
+    swupdate::com::Message res(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferData, seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferData, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferExitValid)
+{
+    TransferIdType tid{};
+    auto f = provider->TransferExit(tid);
+    auto seqId = lastSeqId();
+    swupdate::com::Message res(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferExit, seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferExit, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResGetCampaignHistoryValid)
+{
+    auto f = provider->GetCampaignHistory(0U, 100U);
+    auto seqId = lastSeqId();
+    VpmGetCampaignHistoryRes res;
+    res.setSeqId(seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmGetCampaignHistory, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResGetUpgradeResultValid)
+{
+    auto f = provider->GetUpgradeResult();
+    auto seqId = lastSeqId();
+    VpmGetUpgradeResultRes res;
+    res.setSeqId(seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmGetUpgradeResult, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResActivateValid)
+{
+    auto f = provider->Activate();
+    auto seqId = lastSeqId();
+    swupdate::com::Message res(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmActivate, seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmActivate, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResFinishValid)
+{
+    auto f = provider->Finish();
+    auto seqId = lastSeqId();
+    swupdate::com::Message res(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmFinish, seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmFinish, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResRevertValid)
+{
+    auto f = provider->Revert();
+    auto seqId = lastSeqId();
+    swupdate::com::Message res(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmRevert, seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmRevert, res);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResRollbackValid)
+{
+    auto f = provider->Rollback();
+    auto seqId = lastSeqId();
+    swupdate::com::Message res(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmRollback, seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmRollback, res);
+    SUCCEED();
+}
+
+// ---------------------------------------------------------------------------
+// Response handler callback tests — error path
+// ---------------------------------------------------------------------------
+
+TEST_F(UcmmProviderTest, ResTransferStartError)
+{
+    auto f = provider->TransferStart("TestPkg");
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmTransferStart, seqId);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferStart, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferVehiclePackageError)
+{
+    auto f = provider->TransferVehiclePackage(1024U);
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmTransferVehiclePackage, seqId);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferVehiclePackage, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferDataError)
+{
+    TransferIdType tid{};
+    ByteVectorType data{1, 2, 3};
+    auto f = provider->TransferData(tid, data, 1U);
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmTransferData, seqId);
+    msg.setErrCode(swupdate::com::ErrorCode::TransferFailed);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferData, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferExitError)
+{
+    TransferIdType tid{};
+    auto f = provider->TransferExit(tid);
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmTransferExit, seqId);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferExit, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResGetCampaignHistoryError)
+{
+    auto f = provider->GetCampaignHistory(0U, 100U);
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmGetCampaignHistory, seqId);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVpmGetCampaignHistory, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResGetUpgradeResultError)
+{
+    auto f = provider->GetUpgradeResult();
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmGetUpgradeResult, seqId);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVpmGetUpgradeResult, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResActivateError)
+{
+    auto f = provider->Activate();
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmActivate, seqId);
+    msg.setErrCode(swupdate::com::ErrorCode::ActivationFailed);
+    provider->dispatch(swupdate::com::MsgId::kVpmActivate, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResFinishError)
+{
+    auto f = provider->Finish();
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmFinish, seqId);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    provider->dispatch(swupdate::com::MsgId::kVpmFinish, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResRevertError)
+{
+    auto f = provider->Revert();
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmRevert, seqId);
+    msg.setErrCode(swupdate::com::ErrorCode::RevertFailed);
+    provider->dispatch(swupdate::com::MsgId::kVpmRevert, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResRollbackError)
+{
+    auto f = provider->Rollback();
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmRollback, seqId);
+    msg.setErrCode(swupdate::com::ErrorCode::RollbackFailed);
+    provider->dispatch(swupdate::com::MsgId::kVpmRollback, msg);
+    SUCCEED();
+}
+
+// ---------------------------------------------------------------------------
+// Field handler callback tests (dispatch-based, no promise)
+// ---------------------------------------------------------------------------
+
+TEST_F(UcmmProviderTest, ResSetTransferStateValid)
+{
+    VpmTransferStateReq req(TransferStateType::kTransferring);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferState, req);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResSetTransferStateIdle)
+{
+    VpmTransferStateReq req(TransferStateType::kIdle);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferState, req);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResSetTransferStateSyncing)
+{
+    VpmTransferStateReq req(TransferStateType::kSyncing);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferState, req);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResSetTransferStateUpdating)
+{
+    VpmTransferStateReq req(TransferStateType::kUpdating);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferState, req);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResSetTransferStateCancelling)
+{
+    VpmTransferStateReq req(TransferStateType::kCancelling);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferState, req);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResSetTransferStateBadCast)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmTransferState);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferState, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResSetRequestedPackageValid)
+{
+    SwNameVersionType pkg;
+    pkg.Name = "TestPackage";
+    pkg.Version = "1.0.0";
+    VpmRequestedPackageReq req(pkg);
+    provider->dispatch(swupdate::com::MsgId::kVpmRequestedPackage, req);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResSetRequestedPackageBadCast)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmRequestedPackage);
+    provider->dispatch(swupdate::com::MsgId::kVpmRequestedPackage, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ReqSetSafetyStateValid)
+{
+    SafetyStatesVectorType states{"safe", "ready"};
+    VsmSafetyStateReq req(states);
+    provider->dispatch(swupdate::com::MsgId::kVsmSafetyState, req);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ReqSetSafetyStateBadCast)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVsmSafetyState);
+    provider->dispatch(swupdate::com::MsgId::kVsmSafetyState, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ReqSetSafetyConditionsValid)
+{
+    SafetyConditionsVectorType conds{"cond1", "cond2"};
+    VpmSafetyConditionsReq req(conds);
+    provider->dispatch(swupdate::com::MsgId::kVpmSafetyConditions, req);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ReqSetSafetyConditionsBadCast)
+{
+    swupdate::com::Message msg(swupdate::com::MsgId::kVpmSafetyConditions);
+    provider->dispatch(swupdate::com::MsgId::kVpmSafetyConditions, msg);
+    SUCCEED();
+}
+
+// ---------------------------------------------------------------------------
+// Dynamic cast failure paths for response handlers with typed Res messages
+// ---------------------------------------------------------------------------
+
+TEST_F(UcmmProviderTest, ResTransferStartBadCast)
+{
+    auto f = provider->TransferStart("TestPkg");
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferStart, seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferStart, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResTransferVehiclePackageBadCast)
+{
+    auto f = provider->TransferVehiclePackage(1024U);
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmTransferVehiclePackage, seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmTransferVehiclePackage, msg);
+    SUCCEED();
+}
+
+TEST_F(UcmmProviderTest, ResGetUpgradeResultBadCast)
+{
+    auto f = provider->GetUpgradeResult();
+    auto seqId = lastSeqId();
+    swupdate::com::Message msg(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kVpmGetUpgradeResult, seqId);
+    provider->dispatch(swupdate::com::MsgId::kVpmGetUpgradeResult, msg);
     SUCCEED();
 }
 
