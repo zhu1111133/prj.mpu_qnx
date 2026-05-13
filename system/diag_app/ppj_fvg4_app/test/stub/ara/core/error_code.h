@@ -10,10 +10,22 @@ namespace core {
 // Define the class FIRST
 class ErrorCode {
 public:
+    ErrorCode() noexcept : mValue(0) {}
+
     template <typename EnumT>
     constexpr ErrorCode(EnumT e) noexcept
         : mValue(static_cast<ErrorDomain::CodeType>(e))
     {}
+
+    constexpr ErrorDomain::CodeType SupportData() const noexcept
+    {
+        return mValue;
+    }
+
+    const char* Message() const noexcept
+    {
+        return "stub";
+    }
 
 private:
     ErrorDomain::CodeType mValue;

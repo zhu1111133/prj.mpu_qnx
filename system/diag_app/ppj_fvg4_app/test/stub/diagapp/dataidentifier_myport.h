@@ -20,6 +20,12 @@ public:
     DataIdentifier_MyPort(ara::core::InstanceSpecifier instance, std::initializer_list<ara::diag::ReentrancyType> reentrancy) {}
 
     virtual ~DataIdentifier_MyPort() = default;
+
+    bool Offer() const
+    {
+        return true;
+    }
+
     virtual ara::core::Future<DataIdentifier_MyPort::Output> Read(
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) = 0;
