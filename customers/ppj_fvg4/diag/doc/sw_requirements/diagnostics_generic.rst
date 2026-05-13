@@ -75,13 +75,15 @@ The following chapter describes all requirements for `system diag_app`.
      - Received request message format from MCU fv_dia over hr_ipc:
        - Service Id: 0x2F
        - DID: 0xF1 0xEE
+       - Control Parameter: 0x03
        - Control State Info: 2 bytes
           where byte 1 - state of SSH (0 - disable, 1 - enable)
                 byte 2 - state of UART (0 - disable, 1 - enable)
    Diag App shall send the positive response with 2 bytes of response data back to MCU fv_dia over hr_ipc after processing the incoming message request.
      - Response message format that is sent back to MCU fv_dia over hr_ipc:
-       - Service Id: 0x2F
+       - Service Id: 0x6F // positive response
        - DID: 0xF1 0xEE
+       - Control Parameter: 0x03
        - Response Data: 2 bytes
           where byte 1 - state of SSH (0 - enable/disable is not okay, 1 - enable/disable is okay)
                 byte 2 - state of UART (0 - enable/disable is not okay, 1 - enable/disable is okay) 
