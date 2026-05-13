@@ -74,7 +74,7 @@ public:
 class MyDiagnosticApp_TCP
 {
 public:
-    explicit MyDiagnosticApp_TCP(std::unique_ptr<ara::diag::internal::proxy::DiagnosticConversationProxy::Handle> handle,
+    explicit MyDiagnosticApp_TCP(std::unique_ptr<ara::diag::internal::proxy::DiagnosticConversationProxy> handle,
                              uint16_t clientAddress)
         : m_clientAddress(clientAddress)
     {

@@ -317,7 +317,7 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
                 //     std::cout << "[ERROR] TcpDisconnect failed: " << e.what() << std::endl;
                 // }
                 
-                // auto handle = std::make_unique<ara::diag::internal::proxy::DiagnosticConversationProxy::Handle>();
+                 auto handle = std::make_unique<ara::diag::internal::proxy::DiagnosticConversationProxy>();
 
                 // 模拟客户端地址
                 uint16_t clientAddr = 0x0E80U;
