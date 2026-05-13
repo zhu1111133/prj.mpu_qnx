@@ -78,4 +78,30 @@ target_link_libraries(${SOFTWARE_COMPONENT_NAME} PUBLIC
      )
 
 
+# Install OEM public key for chery customer signature verification.
+# The destination path matches RSA_PUBKEY_FILE_PATH in src/SecRequester.cpp.
+# Runtime integrity is guaranteed by the bsw partition's qtd mount on release builds
+# (see chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh::mount_all).
+#
+# Source key selection by build type:
+#   Release -> rsa_pubkey_prod.pem  (production key, must be provided before release build)
+#   Debug   -> rsa_pubkey_test.pem  (development/test key, currently in repo)
+# The destination filename is always rsa_pubkey.pem so SecRequester.cpp does not change.
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
+    set(OEM_PUB_KEY_FILE "${CMAKE_CURRENT_SOURCE_DIR}/key/rsa_pubkey_prod.pem")
+else()
+    set(OEM_PUB_KEY_FILE "${CMAKE_CURRENT_SOURCE_DIR}/key/rsa_pubkey_test.pem")
+endif()
+
+if(EXISTS "${OEM_PUB_KEY_FILE}")
+    install(FILES ${OEM_PUB_KEY_FILE}
+            DESTINATION /${INSTALL_PATH}/opt/app/ota_app/ota_client/bin/
+            RENAME rsa_pubkey.pem
+            PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ)
+    message(STATUS "OEM pubkey [${CMAKE_BUILD_TYPE}] will be installed from ${OEM_PUB_KEY_FILE} as /opt/app/ota_app/ota_client/bin/rsa_pubkey.pem")
+else()
+    message(WARNING "OEM pubkey not found at ${OEM_PUB_KEY_FILE} (build type: ${CMAKE_BUILD_TYPE}), chery OEM signature verification will fail at runtime")
+endif()
+
+
 message(STATUS ">>>>>>>>>>>>>>>>>>>>>>> Component End ${SOFTWARE_COMPONENT_NAME} <<<<<<<<<<<<<<<<<<<<<<<<<<")

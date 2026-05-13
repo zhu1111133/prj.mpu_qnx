@@ -78,18 +78,18 @@ steps:
       conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.COVERAGE_VARIANT }} --build=missing
       cmake --preset ${{parameters.COVERAGE_VARIANT}}
       cmake --build --preset ${{parameters.COVERAGE_VARIANT}} --target mpc4_mcu_app_all_unit_tests
-      cmake --build --preset ${{parameters.COVERAGE_VARIANT}} --target test | tee $(Build.Repository.LocalPath)/_build/${{parameters.COVERAGE_VARIANT}}/code_coverage.log
+      cmake --build --preset ${{parameters.COVERAGE_VARIANT}} --target test | tee $(Build.Repository.LocalPath)/build/${{parameters.COVERAGE_VARIANT}}/code_coverage.log
 
       # Find and copy coverage *.csmes instrumentation files
-      find $(Build.Repository.LocalPath)/_build/${{parameters.COVERAGE_VARIANT}} -type f -name "*.csmes" \
-          -exec cp -vfn -t $(Build.Repository.LocalPath)/_build/${{parameters.COVERAGE_VARIANT}}/test_output {} +
+      find $(Build.Repository.LocalPath)/build/${{parameters.COVERAGE_VARIANT}} -type f -name "*.csmes" \
+          -exec cp -vfn -t $(Build.Repository.LocalPath)/build/${{parameters.COVERAGE_VARIANT}}/test_output {} +
     displayName: Build and run coverage for ${{ parameters.COVERAGE_VARIANT }}
     target: ${{ parameters.VARIANT.coverity.docker_image }}
 
   - task: CopyFiles@2
     displayName: Copy coverage artifacts for ${{ parameters.COVERAGE_VARIANT }}
     inputs:
-      SourceFolder: $(Build.Repository.LocalPath)/_build/${{ parameters.COVERAGE_VARIANT }}
+      SourceFolder: $(Build.Repository.LocalPath)/build/${{ parameters.COVERAGE_VARIANT }}
       Contents: |
         test_output/**
         code_coverage.log

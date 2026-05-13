@@ -322,7 +322,7 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
 
     // Phase 2: Import the AES key into HSM and get key ID
     int64_t key_id = -1;
-    char key_path[] = "/storage/secure/RB_SEC_STORAGE_1";
+    const char key_path[] = "/storage/secure/RB_SEC_STORAGE_1";
 
     result = initAndImportKey(m_paraRef, &key_path[0], key_id);
     if (result != AesDecryptResult::E_SUCCESS) {
@@ -333,7 +333,7 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
     struct hb_crypto_st context{};
     hb_skcipher_config cipher_config{};
 
-    result = initCipher(m_paraRef, aes_iv, ivlen, key_id, context, cipher_config);
+    result = initCipher(m_paraRef, aes_iv, ivlen, key_id, context, cipher_config);// PRQA S 4126 # key_id error will cause result error
     if (result != AesDecryptResult::E_SUCCESS) {
         return result;
     }

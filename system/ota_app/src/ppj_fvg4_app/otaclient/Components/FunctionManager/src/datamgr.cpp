@@ -232,12 +232,13 @@ Percent DataMgr::getProgress()
     const Lock lock(m_gate);
     Double progress = 0;
     Bool alldone = true;
+    constexpr Double kPercentScale{100.0};
     for (auto& it : m_progressMap) {
         if (it.second < 100) {
             alldone = false;
         }
         /*PRQA S 3015 ++*/
-        progress += static_cast<Double>(it.second) * static_cast<Double>(getStepWeight(it.first)) / 100; /* PRQA S 3016 EOF #RB_DEVIATION_PJ-W3_qacpp_3016 */
+        progress += static_cast<Double>(it.second) * static_cast<Double>(getStepWeight(it.first)) / kPercentScale; /* PRQA S 3016 EOF #RB_DEVIATION_PJ-W3_qacpp_3016 */
     }
     // not use round() in case we return 100 but actually we don't finish upgrading
     return static_cast<Percent>(alldone ? 100 : static_cast<Percent>(floor(progress))); /* PRQA S 3010 EOF #RB_DEVIATION_PJ-W3_qacpp_3010 */

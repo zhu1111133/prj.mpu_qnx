@@ -38,6 +38,7 @@ namespace otaclient {
 namespace checker {
 
 CheckFunction MakeSessionCheck(const std::vector<uint8_t>& allowedSessions) {
+    /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     return [allowedSessions](const CheckContext& ctx) -> UdsNrc {
         if (allowedSessions.empty()) {
             return kNoError;
@@ -148,6 +149,7 @@ ServiceCheckStrategy CreateStrategy(uint16_t id, const std::string& name) {
 const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     
     // RoutineControl (SID 0x31)
+    /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x31u, "RoutineControl_Service");
         
@@ -173,9 +175,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         strategy.subFunctionRules[0xFF13u] = {
         };
 
-        strategy.subFunctionRules[0xFF14u] = {
-        };
-
         strategy.subFunctionRules[0xFF11u] = {
         };
 
@@ -191,6 +190,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     }(),
 
     // ReadDataByIdentifier (SID 0x22)
+    /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x22u, "ReadDataByIdentifier_Service");
         
@@ -210,6 +210,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     }(),
 
     // WriteDataByIdentifier (SID 0x2E)
+    /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x2Eu, "WriteDataByIdentifier_Service");
         
@@ -219,7 +220,8 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         };
 
         strategy.globalChecks = {
-            MakeDataLengthCheck(3u, 255u) 
+            // Length check not needed, will be handled by VRTE
+
         };
 
         strategy.defaultSubFunctionRule = { unknownDidCheck };
@@ -227,6 +229,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     }(),
 
     // RequestDownload (SID 0x34)
+    /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x34u, "RequestDownload_Service");
 
@@ -295,6 +298,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     }(),
 
     // TransferData (SID 0x36)
+    /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x36u, "TransferData_Service");
 
@@ -325,6 +329,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     }(),
 
     // ExitDownload (SID 0x37)
+    /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x37u, "ExitDownload_Service");
 
@@ -341,6 +346,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     }(),
 
     // RequestTransferFile (SID 0x38)
+    /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x38u, "RequestTransferFile_Service");
 

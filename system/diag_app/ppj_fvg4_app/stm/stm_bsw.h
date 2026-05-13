@@ -33,9 +33,10 @@ enum class IpcResult : std::uint8_t
 /**
  * @brief MPU SOC0 Controller state enumeration as defined by the MCU STM interface.
  *
- * Values are exchanged as a single byte over HR IPC between the MCU and the MPU.
+ * Values are exchanged over HR IPC between the MCU and the MPU.
+ * The sleep-request receiver expects a 4-byte enum payload from MCU.
  */
-enum class stm_apuSoc0States_ten : std::uint8_t
+enum class stm_apuSoc0States_ten : std::uint32_t
 {
     stm_apuSoc0NoStm_e           = 0U, ///< No STM present / not yet established.
     stm_apuSoc0Init_e            = 1U, ///< STM initializing.
@@ -44,7 +45,7 @@ enum class stm_apuSoc0States_ten : std::uint8_t
     stm_apuSoc0OnLowPowerMode_e  = 4U, ///< MPU is in low-power mode.
     stm_apuSoc0OnProgramming_e   = 5U, ///< MPU is in programming/flashing mode.
     stm_apuSoc0OnRbEol_e         = 6U, ///< MPU is in end-of-line test mode.
-    stm_apuSoc0ShutdownOngoing_e = 7U, ///< Shutdown is in progress (sleep request / ACK byte).
+    stm_apuSoc0ShutdownOngoing_e = 7U, ///< Shutdown is in progress (sleep request / ACK payload).
     stm_apuSoc0NumOfStates_e     = 8U, ///< Sentinel: total number of valid states.
     stm_apuSoc0InvalidState_e    = 9U, ///< Sentinel: invalid / unrecognised state.
 };
@@ -117,7 +118,7 @@ IpcResult stm_ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg);
 IpcResult stm_ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, std::int32_t timeout_ms);
 
 /**
- * @brief Sends the running notification byte to the MCU over ch7.
+ * @brief Sends the running notification payload to the MCU over ch7.
  *
  * Transmits stm_apuSoc0OnRunning_e (value 2) to inform the MCU that the
  * MPU has entered S_Startup and is operational.

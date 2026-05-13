@@ -19,6 +19,7 @@ using namespace bosch::bsw::otaclient;
 class DiagDownloadDidTest : public ::testing::Test {
 protected:
     void SetUp() override {
+        OtaPersistence::resetOverrides();
         m_log = std::make_shared<swupdate::log::Logger>();
         m_per = std::make_shared<swupdate::per::Persistence>();
         m_per2 = std::make_shared<swupdate::per::Persistence>();
@@ -50,6 +51,59 @@ TEST_F(DiagDownloadDidTest, Read_SoftwareFingerprint_ReturnsValidFuture) {
     ara::diag::CancellationHandler cancel;
     auto f = m_did->Read(DID_SOFTWARE_FINGERPRINT, meta, cancel);
     EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagDownloadDidTest, Read_SoftwareFingerprint_DecodesEncodedFingerprintPayload) {
+    const String encodedFingerprint{"0Aa1Bb2Cc3Dd4Ee5Ff09"};
+    const std::vector<uint8_t> expectedPayload{0x0A, 0xA1, 0xBB, 0x2C, 0xC3, 0xDD, 0x4E, 0xE5, 0xFF, 0x09};
+    OtaPersistence::setFingerprintData(m_paraRef->persistence, encodedFingerprint);
+
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_SOFTWARE_FINGERPRINT, meta, cancel);
+
+    auto result = f.GetResult();
+    ASSERT_TRUE(result.HasValue());
+
+    auto output = result.Value();
+    EXPECT_EQ(output.responseData.size(), expectedPayload.size());
+    EXPECT_EQ(std::vector<uint8_t>(output.responseData.begin(), output.responseData.end()), expectedPayload);
+}
+
+TEST_F(DiagDownloadDidTest, Read_SoftwareFingerprint_InvalidEncodedFingerprintPayloadReturnsError) {
+    const String invalidEncodedFingerprint{"001122334455667788G0"};
+    OtaPersistence::setFingerprintData(m_paraRef->persistence, invalidEncodedFingerprint);
+
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_SOFTWARE_FINGERPRINT, meta, cancel);
+
+    auto result = f.GetResult();
+    EXPECT_FALSE(result.HasValue());
+}
+
+TEST_F(DiagDownloadDidTest, Read_SoftwareFingerprint_InvalidLowNibbleEncodedFingerprintReturnsError) {
+    const String invalidLowNibbleFingerprint{"0011223344556677880G"};
+    OtaPersistence::setFingerprintData(m_paraRef->persistence, invalidLowNibbleFingerprint);
+
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_SOFTWARE_FINGERPRINT, meta, cancel);
+
+    auto result = f.GetResult();
+    EXPECT_FALSE(result.HasValue());
+}
+
+TEST_F(DiagDownloadDidTest, Read_SoftwareFingerprint_EvenButWrongLengthEncodedFingerprintReturnsError) {
+    const String wrongLengthEncodedFingerprint{"001122334455667788"};
+    OtaPersistence::setFingerprintData(m_paraRef->persistence, wrongLengthEncodedFingerprint);
+
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_SOFTWARE_FINGERPRINT, meta, cancel);
+
+    auto result = f.GetResult();
+    EXPECT_FALSE(result.HasValue());
 }
 
 // ── Read: DID_SW_VERSION (0x198D) ──
@@ -262,6 +316,13 @@ TEST_F(DiagDownloadDidTest, JudgeFingerPrint_SpacesAccepted) {
 
 TEST_F(DiagDownloadDidTest, JudgeFingerPrint_TabAccepted) {
     EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB\tCD"));
+}
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_OtherWhitespaceAccepted) {
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB\nCD"));
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB\vCD"));
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB\fCD"));
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB\rCD"));
 }
 
 TEST_F(DiagDownloadDidTest, JudgeFingerPrint_AllPrintableAscii) {

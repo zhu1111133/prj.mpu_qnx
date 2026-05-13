@@ -218,7 +218,12 @@ public:
     Thread(const Thread&) = delete;
     Thread& operator=(const Thread&) = delete;
 
-    void detach() { stored().push_back(std::move(m_thread)); }
+    void detach()
+    {
+        if (m_thread.joinable()) {
+            m_thread.join();
+        }
+    }
     void join()   { m_thread.join(); }
     bool joinable() const { return m_thread.joinable(); }
 

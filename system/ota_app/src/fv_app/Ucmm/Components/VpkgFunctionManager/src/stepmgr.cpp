@@ -132,7 +132,7 @@ Vector<SoftwarePackageName> StepMgr::getUcmStepTransferList(const String& ucm_id
         }
     }
     // FixMe: Enable this only on verbose logs
-    Log_Debug(m_paraRef.log) << __FUNCTION__ << "() transfer list = ";
+    Log_Debug(m_paraRef.log) << "StepMgr::getUcmStepTransferList() transfer list = ";
     for (auto& itr : list) {
         Log_Debug(m_paraRef.log) << itr << " ";
     }
@@ -153,8 +153,8 @@ Vector<SoftwarePackageName> StepMgr::getUcmStepProcessList(const String& ucm_id)
     // iterate through the vector of UcmStep
     // (ucm_processing member of VehicleRolloutStep struct)
     for (auto& ucm_step : ucm_steps) {
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << "() ucm_step.ucm = " << ucm_step.get_ucm();
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << "() ucm_id = " << ucm_id;
+        Log_Debug(m_paraRef.log) << "StepMgr::getUcmStepTransferList() ucm_step.ucm = " << ucm_step.get_ucm();
+        Log_Debug(m_paraRef.log) << "StepMgr::getUcmStepTransferList() ucm_id = " << ucm_id;
         // find requested ucm id
         if (ucm_step.get_ucm() == ucm_id) {
             // iterate through the vector of SoftwarePackageStep
@@ -165,7 +165,7 @@ Vector<SoftwarePackageName> StepMgr::getUcmStepProcessList(const String& ucm_id)
         }
     }
     // FixMe: Enable this only on verbose logs
-    Log_Debug(m_paraRef.log) << __FUNCTION__ << "() process list:";
+    Log_Debug(m_paraRef.log) << "StepMgr::getUcmStepProcessList() process list:";
     for (auto& itr : list) {
         Log_Debug(m_paraRef.log) << itr << " ";
     }
@@ -179,14 +179,14 @@ Vector<SoftwarePackageName> StepMgr::getUcmStepProcessList(const String& ucm_id)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 bool StepMgr::isUcmStepCompletedForStepCheck(StepCheck type, const String& ucm_id, const SoftwarePackageName& name) /*PRQA S 2755 EOF*/
 {
-    Log_Debug(m_paraRef.log) << __FUNCTION__ << "() type = " << static_cast<std::uint32_t>(type) << ", ucm_id = " << ucm_id << ", swp name = " << name;
+    Log_Debug(m_paraRef.log) << "StepMgr::isUcmStepCompletedForStepCheck() type = " << static_cast<std::uint32_t>(type) << ", ucm_id = " << ucm_id << ", swp name = " << name;
     bool is_completed{false};
 
     // iterate through the vector of UcmStep
     // (ucm_processing member of VehicleRolloutStep class)
     /* PRQA S 4297 EOF #RB_DEVIATION_PJ-W3_qacpp_4297 */
     for (auto ucm_step_itr = m_vehicleRolloutSteps[static_cast<UInt64>(m_rolloutStepCount)].get_ucm_processing().begin(); ucm_step_itr != m_vehicleRolloutSteps[static_cast<UInt64>(m_rolloutStepCount)].get_ucm_processing().end();) {
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << "() ucm = " << ucm_step_itr->get_ucm();
+        Log_Debug(m_paraRef.log) << "StepMgr::isUcmStepCompletedForStepCheck() ucm = " << ucm_step_itr->get_ucm();
         // find requested ucm id
         if (ucm_step_itr->get_ucm() == ucm_id) {
             // iterate through the vector of SoftwarePackageStep
@@ -199,13 +199,13 @@ bool StepMgr::isUcmStepCompletedForStepCheck(StepCheck type, const String& ucm_i
                     // iterate through the vector of SoftwarePackageStoring to be transferred
                     // (transfer member of SoftwarePackageStep class)
                     for (auto transfer_itr = swp_step_itr->get_transfer().begin(); transfer_itr != swp_step_itr->get_transfer().end();) {
-                        Log_Debug(m_paraRef.log) << __FUNCTION__ << "() storing = " << static_cast<std::uint32_t>(transfer_itr->get_storing());
+                        Log_Debug(m_paraRef.log) << "StepMgr::isUcmStepCompletedForStepCheck() storing = " << static_cast<std::uint32_t>(transfer_itr->get_storing());
                         // iterate through the vector of SoftwarePackage
                         for (auto swp_itr = transfer_itr->get_software_package().begin(); swp_itr != transfer_itr->get_software_package().end();) {
-                            Log_Debug(m_paraRef.log) << __FUNCTION__ << "() swp name = " << swp_itr->get_name();
+                            Log_Debug(m_paraRef.log) << "StepMgr::isUcmStepCompletedForStepCheck() swp name = " << swp_itr->get_name();
                             // if SoftwarePackage name mathces
                             if (swp_itr->get_name() == name) {
-                                Log_Debug(m_paraRef.log) << __FUNCTION__ << "() delete software package";
+                                Log_Debug(m_paraRef.log) << "StepMgr::isUcmStepCompletedForStepCheck() delete software package";
                                 // delete SoftwarePackage element from Vector<SoftwarePackage>
                                 std::ignore = transfer_itr->get_software_package().erase(static_cast<Vector<mnf_parser::SoftwarePackage>::const_iterator>(swp_itr));
                             }
@@ -215,7 +215,7 @@ bool StepMgr::isUcmStepCompletedForStepCheck(StepCheck type, const String& ucm_i
                         }
                         // if Vector<SoftwarePackage> is empty
                         if (transfer_itr->get_software_package().empty()) {
-                            Log_Debug(m_paraRef.log) << __FUNCTION__ << "() delete software package storing";
+                            Log_Debug(m_paraRef.log) << "StepMgr::isUcmStepCompletedForStepCheck() delete software package storing";
                             // delete SoftwarePackageStoring element from Vector<SoftwarePackageStoring>
                             std::ignore = swp_step_itr->get_transfer().erase(static_cast<Vector<mnf_parser::SoftwarePackageStoring>::const_iterator>(transfer_itr));
                         }
@@ -255,12 +255,12 @@ bool StepMgr::isUcmStepCompletedForStepCheck(StepCheck type, const String& ucm_i
             }
             if (isUcmStepCompleted(*ucm_step_itr)) {
                 m_running--;
-                Log_Debug(m_paraRef.log) << __FUNCTION__ << "() m_running = " << m_running;
+                Log_Debug(m_paraRef.log) << "StepMgr::isUcmStepCompletedForStepCheck() m_running = " << m_running;
             }
         }
         ++ucm_step_itr;
     }
-    Log_Debug(m_paraRef.log) << __FUNCTION__ << "() is_completed = " << is_completed;
+    Log_Debug(m_paraRef.log) << "StepMgr::isUcmStepCompletedForStepCheck() is_completed = " << is_completed;
     return is_completed;
 }
 

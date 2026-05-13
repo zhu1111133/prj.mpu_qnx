@@ -22,6 +22,7 @@
 #include "campaignphaserevert.hpp"
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
+#include <cstdlib>
 
 /* PRQA S 2442,5003 EOF */
 
@@ -90,16 +91,8 @@ PhaseId CampaignPhaseRevert::updateFinish(Message& msg)
 
 CampaignPhaseRevert::StsId CampaignPhaseRevert::finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const
 {
-    StsId stsId{StsId::kDone};
     Log_Info(m_paraRef.log) << "update finish, result: " << result;
-    if (!result && needGetErrorCode) {
-        // get error code
-        m_event.sendEvent(seqId, EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
-        // so we can receive the error code
-        stsId = StsId::kWorking;
-    }
-    cleanCampaignFlags();
-    return stsId;
+    return tryRequestHistory(result, needGetErrorCode, seqId) ? StsId::kWorking : StsId::kDone;
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -136,8 +129,7 @@ PhaseId CampaignPhaseRevert::cancelAsRollbackRes(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncCancelAsRollbackRes* const rmsg = dynamic_cast<FuncCancelAsRollbackRes*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncCancelAsRollbackRes message";
-        return getPhaseId();
+        return failAndIdle("CampaignPhaseRevert::cancelAsRollbackRes");
     }
     StsId stsId{StsId::kDone};
     Bool result = rmsg->getRollbackResult();
@@ -167,8 +159,7 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncCancelAsRevertRes* const rmsg = dynamic_cast<FuncCancelAsRevertRes*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncCancelAsRevertRes message";
-        return getPhaseId();
+        return failAndIdle("CampaignPhaseRevert::cancelAsRevertRes");
     }
     // coverity[unused_value] : Intentional re-initialization pattern.
     StsId stsId{StsId::kDone};
@@ -190,18 +181,33 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
             OtaPersistence::setPackageHashA(m_paraRef.persistence, tempHash);
         }
 
-        // request enter normal mode
-        Log_Info(m_paraRef.log) << "UCMMRequester request system mode change --> normal";
-        m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));
         OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, true);
-        Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode.";        
 
-        // For OTA, should request reboot system by ourself
-        const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
-        if (shouldReboot) {
-            Log_Info(m_paraRef.log) << "reboot system for OTA";
-            m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+        // Durability barrier: ensure revert-success related flags/hashes are flushed
+        // before changing mode/rebooting and before reporting final progress.
+        // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the system call, which is difficult to mock in the current unit test environment.
+        const Int32 persistSyncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
+        if (persistSyncRet != 0) {
+            Log_Error(m_paraRef.log) << "sync before revert success completion failed (ret=" << persistSyncRet
+                                     << "), degrade to revert failed handling.";
+            m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRevertFailed);
+            result = false;
         }
+
+        if (result) {
+            // request enter normal mode
+            Log_Info(m_paraRef.log) << "UCMMRequester request system mode change --> normal";
+            m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));
+            Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode.";
+
+            // For OTA, should request reboot system by ourself
+            const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
+            if (shouldReboot) {
+                Log_Info(m_paraRef.log) << "reboot system for OTA";
+                m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+            }
+        }
+        // coco end
     }
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
     notifyProgress();
@@ -216,12 +222,10 @@ PhaseId CampaignPhaseRevert::getActiveBootChainRes(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncGetActiveBootChainRes* const rmsg = dynamic_cast<FuncGetActiveBootChainRes*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncGetActiveBootChainRes message";
+        return failAndIdle("CampaignPhaseRevert::getActiveBootChainRes");
     }
-    else {
-        m_activeBootChain = rmsg->getActiveBootChain();
-        m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncCancelAsRevertReq>());
-    }
+    m_activeBootChain = rmsg->getActiveBootChain();
+    m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncCancelAsRevertReq>());
     return getPhaseId();
 }
 

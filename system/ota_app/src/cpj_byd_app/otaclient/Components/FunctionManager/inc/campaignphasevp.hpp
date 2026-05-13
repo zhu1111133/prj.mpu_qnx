@@ -67,6 +67,7 @@ private:
     PhaseId transferVehiclePackageRes(const Message& msg);
     PhaseId transferVehiclePackageDataReq(const Message& msg);
     PhaseId transferVehiclePackageDataRes(const Message& msg);
+    PhaseId updateFinish(Message& msg);
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
@@ -92,6 +93,7 @@ private:
         {MsgId::kFuncTransferVehiclePackage, std::bind(&CampaignPhaseVp::transferVehiclePackageRes, this, std::placeholders::_1)},
         {MsgId::kUcmmVehiclePackageTransfer, std::bind(&CampaignPhaseVp::transferVehiclePackageDataReq, this, std::placeholders::_1)},
         {MsgId::kFuncTransferVehiclePackageData, std::bind(&CampaignPhaseVp::transferVehiclePackageDataRes, this, std::placeholders::_1)},
+        {MsgId::kUcmmUpdateFinish, std::bind(&CampaignPhaseVp::updateFinish, this, std::placeholders::_1)},
     };
 
     Map<StsId, PhaseMap> m_stsMap{
