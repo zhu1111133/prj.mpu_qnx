@@ -19,11 +19,14 @@ The following chapter describes all requirements for `persistency_manager`.
 .. req-sw:: Functionality of persistency_manager - Persistency reading and writing Key Value or File Storage.
    :id: REQ_SW_FV_IF_PDM_GENERIC_01
    :da_safety_integrity: ASIL B
-   :derives: CB_722047, CB_722048, CB_722052
-   :da_general_comment: No
+   :derives: CB_722047, CB_722048
+   :da_feature_name: 
+   :da_general_comment: Reviewed with LKH6KOR.
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_test_platform: Review
+   :da_req_category: REQ
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
 
@@ -33,10 +36,13 @@ The following chapter describes all requirements for `persistency_manager`.
    :id: REQ_SW_FV_IF_PDM_GENERIC_02
    :da_safety_integrity: ASIL B
    :derives: CB_722046
-   :da_general_comment: 
+   :da_feature_name:
+   :da_general_comment: Reviewed with LKH6KOR.
    :da_safety_relevance: FUSA
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_test_platform: Review
+   :da_req_category: REQ
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
 
@@ -45,11 +51,14 @@ The following chapter describes all requirements for `persistency_manager`.
 .. req-sw:: The Persistency data shall be retained during power cycles
    :id: REQ_SW_FV_IF_PDM_GENERIC_03
    :da_safety_integrity: ASIL B
-   :derives: CB_722046
-   :da_general_comment: 
+   :derives: CB_722047, CB_722048
+   :da_feature_name:
+   :da_general_comment: Reviewed with LKH6KOR.
    :da_safety_relevance: FUSA
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_test_platform: Review
+   :da_req_category: REQ
+   :da_status: Agreed
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
 
