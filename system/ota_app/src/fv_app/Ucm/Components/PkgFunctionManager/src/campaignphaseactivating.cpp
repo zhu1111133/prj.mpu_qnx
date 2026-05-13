@@ -199,16 +199,16 @@ PhaseId CampaignPhaseActivating::ucmFinish(const Message& msg)
 PhaseId CampaignPhaseActivating::rollback(Message& msg)
 {
     STUB;
+    if (msg.getMsgId() != MsgId::kPmRollback) {
+        Log_Error(m_paraRef.log) << "not UcmRollbackReq message";
+        return getPhaseId();
+    }
+
     StsId stsId{StsId::kCancelling};
     if (m_pkgMgr->getEnableRollback()) {
         stsId = StsId::kReverting;
         // make a copy and forward the message to reverting phase
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmRollbackReq* const rmsg = dynamic_cast<UcmRollbackReq*>(&msg);
-        if (nullptr == rmsg) {
-            Log_Error(m_paraRef.log) << "not UcmRollbackReq message";
-            return getPhaseId();
-        }
+        const UcmRollbackReq* const rmsg = static_cast<UcmRollbackReq*>(&msg);
         Log_Info(m_paraRef.log) << "forward rollback msg to CampaignPhaseReverting";
         std::unique_ptr<UcmRollbackReq> msgPtr = std::make_unique<UcmRollbackReq>(*rmsg);
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(msgPtr));
@@ -220,14 +220,13 @@ PhaseId CampaignPhaseActivating::rollback(Message& msg)
 PhaseId CampaignPhaseActivating::fmStartActivatingRes(Message& msg)
 {
     STUB;
-    StsId stsId{StsId::kFinishing};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncStartActivatingRes* const rmsg = dynamic_cast<FuncStartActivatingRes*>(&msg);
-    // if happen, ignore and stay in current phase
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncStartActivating) {
         Log_Error(m_paraRef.log) << "not FuncStartActivatingRes message";
         return getPhaseId();
     }
+
+    StsId stsId{StsId::kFinishing};
+    const FuncStartActivatingRes* const rmsg = static_cast<FuncStartActivatingRes*>(&msg);
 
     m_processEcus[rmsg->getArtifactType()].processResult = (rmsg->getResult() ? ProcessResult::kSucceed : ProcessResult::kFailed);
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
@@ -263,14 +262,13 @@ PhaseId CampaignPhaseActivating::fmStartActivatingRes(Message& msg)
 PhaseId CampaignPhaseActivating::fmStartFinishingRes(Message& msg)
 {
     STUB;
-    StsId stsId{StsId::kDone};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncStartFinishingRes* const rmsg = dynamic_cast<FuncStartFinishingRes*>(&msg);
-    // if happen, ignore and stay in current phase
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncStartFinishing) {
         Log_Error(m_paraRef.log) << "not FuncStartFinishingRes message";
         return getPhaseId();
     }
+
+    StsId stsId{StsId::kDone};
+    const FuncStartFinishingRes* const rmsg = static_cast<FuncStartFinishingRes*>(&msg);
 
     // tell lcm kStmStopUpdateSession
     m_event.sendEvent(EventId::EventStmRequester, std::make_unique<StmStopUpdateSessionReq>());

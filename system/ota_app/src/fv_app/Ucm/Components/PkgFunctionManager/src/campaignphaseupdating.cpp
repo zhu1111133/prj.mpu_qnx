@@ -117,13 +117,12 @@ PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsI
 PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
 {
     Log_Debug(m_paraRef.log) << "ucmProcessSwPackage";
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmProcessSwPackageReq* const ucmProcessSwPackageReq = dynamic_cast<UcmProcessSwPackageReq*>(&msg);
-    // if happen, ignore and stay in current phase
-    if (nullptr == ucmProcessSwPackageReq) {
+    if (msg.getMsgId() != MsgId::kPmProcessSwPackage) {
         Log_Error(m_paraRef.log) << "ucmProcessSwPackageReq is null";
         return getPhaseId();
     }
+
+    const UcmProcessSwPackageReq* const ucmProcessSwPackageReq = static_cast<UcmProcessSwPackageReq*>(&msg);
 
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
 
@@ -249,15 +248,13 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
 PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
 {
     STUB;
-    StsId stsId{StsId::kUpdating};
-
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncStartUpdatingRes* const rmsg = dynamic_cast<FuncStartUpdatingRes*>(&msg);
-    // if happen, ignore and stay in current phase
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncStartUpdating) {
         Log_Error(m_paraRef.log) << "FuncStartUpdatingRes is null";
         return getPhaseId();
     }
+
+    StsId stsId{StsId::kUpdating};
+    const FuncStartUpdatingRes* const rmsg = static_cast<FuncStartUpdatingRes*>(&msg);
 
     m_processEcus[rmsg->getArtifactType()].processResult = (rmsg->getResult() ? ProcessResult::kSucceed : ProcessResult::kFailed);
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();

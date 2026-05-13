@@ -577,27 +577,26 @@ Future<VpmRollbackOutput> UCMMProvider::Rollback()
 void UCMMProvider::resTransferStart(Message& msg)
 {
     STUB;
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const VpmTransferStartRes* const vpmres = dynamic_cast<VpmTransferStartRes*>(&msg);
-        if (vpmres != nullptr) {
-            TransferStartOutput out{};
-            out.transfer_id = vpmres->getTransferId();
-            out.BlockSize = kSwPkgBlockSize;
-            auto pr = safeMapAt(vpmres->getSeqId());
-            //ara::core::Promise<TransferStartOutput>* const p = pr.get<ara::core::Promise<TransferStartOutput>>();
+    if (msg.getMsgId() != MsgId::kVpmTransferStart) {
+        Log_Warn(m_paraRef.log) << "not VpmTransferStartRes message";
+        return;
+    }
 
-            auto* const p = &ara::core::get<ara::core::Promise<TransferStartOutput, ara::core::ErrorCode>>(pr);
-            if (p != nullptr) {
-                p->set_value(out);
-                safeMapErase(vpmres->getSeqId());
-            }
-            else {
-                Log_Error(m_paraRef.log) << "[ UCMM ] resTransferStart : nullptr value";
-            }
+    if (!msg.isError()) {
+        const VpmTransferStartRes* const vpmres = static_cast<VpmTransferStartRes*>(&msg);
+        TransferStartOutput out{};
+        out.transfer_id = vpmres->getTransferId();
+        out.BlockSize = kSwPkgBlockSize;
+        auto pr = safeMapAt(vpmres->getSeqId());
+        //ara::core::Promise<TransferStartOutput>* const p = pr.get<ara::core::Promise<TransferStartOutput>>();
+
+        auto* const p = &ara::core::get<ara::core::Promise<TransferStartOutput, ara::core::ErrorCode>>(pr);
+        if (p != nullptr) {
+            p->set_value(out);
+            safeMapErase(vpmres->getSeqId());
         }
         else {
-            Log_Warn(m_paraRef.log) << "not VpmTransferStartRes msg";
+            Log_Error(m_paraRef.log) << "[ UCMM ] resTransferStart : nullptr value";
         }
     }
     else {
@@ -618,26 +617,25 @@ void UCMMProvider::resTransferStart(Message& msg)
 void UCMMProvider::resTransferVehiclePackage(Message& msg)
 {
     STUB;
+    if (msg.getMsgId() != MsgId::kVpmTransferVehiclePackage) {
+        Log_Warn(m_paraRef.log) << "not VpmTransferVehiclePackageRes message";
+        return;
+    }
+
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const VpmTransferVehiclePackageRes* const vpmres = dynamic_cast<VpmTransferVehiclePackageRes*>(&msg);
-        if (vpmres != nullptr) {
-            TransferVehiclePackageOutput out{};
-            out.transfer_id = vpmres->getTransferId();
-            out.block_size = kVpkgBlockSize;
-            auto pr = safeMapAt(vpmres->getSeqId());
+        const VpmTransferVehiclePackageRes* const vpmres = static_cast<VpmTransferVehiclePackageRes*>(&msg);
+        TransferVehiclePackageOutput out{};
+        out.transfer_id = vpmres->getTransferId();
+        out.block_size = kVpkgBlockSize;
+        auto pr = safeMapAt(vpmres->getSeqId());
 	    //ara::core::Promise<TransferVehiclePackageOutput>* const p = pr.get<ara::core::Promise<TransferVehiclePackageOutput>>();
-            auto* const p = &ara::core::get<ara::core::Promise<TransferVehiclePackageOutput, ara::core::ErrorCode>>(pr);    
-            if (p != nullptr) {
-                p->set_value(out);
-                safeMapErase(vpmres->getSeqId());
-            }
-            else {
-                Log_Error(m_paraRef.log) << "[ UCMM ] resTransferVehiclePackage : nullptr value";
-            }
+        auto* const p = &ara::core::get<ara::core::Promise<TransferVehiclePackageOutput, ara::core::ErrorCode>>(pr);    
+        if (p != nullptr) {
+            p->set_value(out);
+            safeMapErase(vpmres->getSeqId());
         }
         else {
-            Log_Warn(m_paraRef.log) << "not VpmTransferVehiclePackageRes msg";
+            Log_Error(m_paraRef.log) << "[ UCMM ] resTransferVehiclePackage : nullptr value";
         }
     }
     else {
@@ -771,8 +769,13 @@ void UCMMProvider::resTransferExit(const Message& msg)
 void UCMMProvider::resGetCampaignHistory(Message& msg)
 {
     Log_Info(m_paraRef.log) << "calling resGetCampaignHistory";
+    if (msg.getMsgId() != MsgId::kVpmGetCampaignHistory) {
+        Log_Warn(m_paraRef.log) << "not VpmGetCampaignHistoryRes message";
+        return;
+    }
+
     if (!msg.isError()) {
-        const VpmGetCampaignHistoryRes* const vpmres = dynamic_cast<VpmGetCampaignHistoryRes*>(&msg);
+        const VpmGetCampaignHistoryRes* const vpmres = static_cast<VpmGetCampaignHistoryRes*>(&msg);
         VpmGetCampaignHistoryOutput out{};
         for (const auto& it : vpmres->GetCampaignHistory().HistoryVector.HistoryVector) {
             Log_Info(m_paraRef.log) << "history error code: " << static_cast<swupdate::com::ErrorCode>(it.FailureError);
@@ -808,82 +811,77 @@ void UCMMProvider::resGetCampaignHistory(Message& msg)
 void UCMMProvider::resSetTransferState(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferStateReq* const vpmreq = dynamic_cast<VpmTransferStateReq*>(&msg);
-    if (vpmreq != nullptr) {
-        setTransferState(swupdate::utl::enumTypeConvert<ARATypes::TransferStateType, TransferStateType>(vpmreq->GetTransferState()));
+    if (msg.getMsgId() != MsgId::kVpmTransferState) {
+        Log_Warn(m_paraRef.log) << "not VpmTransferStateReq message";
+        return;
     }
-    else {
-        Log_Warn(m_paraRef.log) << "not VpmTransferStateReq msg";
-    }
+
+    const VpmTransferStateReq* const vpmreq = static_cast<VpmTransferStateReq*>(&msg);
+    setTransferState(swupdate::utl::enumTypeConvert<ARATypes::TransferStateType, TransferStateType>(vpmreq->GetTransferState()));
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resSetRequestedPackage(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmRequestedPackageReq* const vpmreq = dynamic_cast<VpmRequestedPackageReq*>(&msg);
-    if (vpmreq != nullptr) {
-        setRequestedPackage(swNameVersionTypeConvert2AraCom(vpmreq->GetRequestedPackage()));
+    if (msg.getMsgId() != MsgId::kVpmRequestedPackage) {
+        Log_Warn(m_paraRef.log) << "not VpmRequestedPackageReq message";
+        return;
     }
-    else {
-        Log_Warn(m_paraRef.log) << "not VpmRequestedPackageReq msg";
-    }
+
+    const VpmRequestedPackageReq* const vpmreq = static_cast<VpmRequestedPackageReq*>(&msg);
+    setRequestedPackage(swNameVersionTypeConvert2AraCom(vpmreq->GetRequestedPackage()));
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::reqSetSafetyState(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VsmSafetyStateReq* const vpmreq = dynamic_cast<VsmSafetyStateReq*>(&msg);
-    if (vpmreq != nullptr) {
-        setSafetyStatesVector(swupdate::utl::vectorTypeConvert<ARATypes::SafetyStatesVectorType, SafetyStatesVectorType>(vpmreq->getSafetyStates()));
+    if (msg.getMsgId() != MsgId::kVsmSafetyState) {
+        Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq message";
+        return;
     }
-    else {
-        Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
-    }
+
+    const VsmSafetyStateReq* const vpmreq = static_cast<VsmSafetyStateReq*>(&msg);
+    setSafetyStatesVector(swupdate::utl::vectorTypeConvert<ARATypes::SafetyStatesVectorType, SafetyStatesVectorType>(vpmreq->getSafetyStates()));
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::reqSetSafetyConditions(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmSafetyConditionsReq* const vpmreq = dynamic_cast<VpmSafetyConditionsReq*>(&msg);
-    if (vpmreq != nullptr) {
-        setSafetyConditions(swupdate::utl::vectorTypeConvert<ARATypes::SafetyConditionsVectorType, SafetyConditionsVectorType>(vpmreq->getSafetyConditions()));
+    if (msg.getMsgId() != MsgId::kVpmSafetyConditions) {
+        Log_Warn(m_paraRef.log) << "not VpmSafetyConditionsReq message";
+        return;
     }
-    else {
-        Log_Warn(m_paraRef.log) << "not VpmSafetyConditionsReq msg";
-    }
+
+    const VpmSafetyConditionsReq* const vpmreq = static_cast<VpmSafetyConditionsReq*>(&msg);
+    setSafetyConditions(swupdate::utl::vectorTypeConvert<ARATypes::SafetyConditionsVectorType, SafetyConditionsVectorType>(vpmreq->getSafetyConditions()));
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resGetUpgradeResult(Message& msg)
 {
     STUB;
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const VpmGetUpgradeResultRes* const vpmres = dynamic_cast<VpmGetUpgradeResultRes*>(&msg);
-        if (vpmres != nullptr) {
-            VpmGetUpgradeResultOutput out{};
-            out.result = swupdate::utl::vectorTypeConvert<ARATypes::UpgradeResultVectorType, UpgradeResultVectorType>(vpmres->getResults());
+    if (msg.getMsgId() != MsgId::kVpmGetUpgradeResult) {
+        Log_Error(m_paraRef.log) << "not VpmGetUpgradeResultRes message";
+        return;
+    }
 
-            auto pr = safeMapAt(vpmres->getSeqId());
-            //ara::core::Promise<VpmGetUpgradeResultOutput>* const p = pr.get<ara::core::Promise<VpmGetUpgradeResultOutput>>();
-            auto* const p = &ara::core::get<ara::core::Promise<VpmGetUpgradeResultOutput, ara::core::ErrorCode>>(pr);            
-            if (nullptr != p) {
-                p->set_value(out);
-                safeMapErase(vpmres->getSeqId());
-            }
-            else {
-                Log_Error(m_paraRef.log) << "[ UCMM ] resGetUpgradeResult : nullptr value";
-            }
+    if (!msg.isError()) {
+        const VpmGetUpgradeResultRes* const vpmres = static_cast<VpmGetUpgradeResultRes*>(&msg);
+        VpmGetUpgradeResultOutput out{};
+        out.result = swupdate::utl::vectorTypeConvert<ARATypes::UpgradeResultVectorType, UpgradeResultVectorType>(vpmres->getResults());
+
+        auto pr = safeMapAt(vpmres->getSeqId());
+        //ara::core::Promise<VpmGetUpgradeResultOutput>* const p = pr.get<ara::core::Promise<VpmGetUpgradeResultOutput>>();
+        auto* const p = &ara::core::get<ara::core::Promise<VpmGetUpgradeResultOutput, ara::core::ErrorCode>>(pr);            
+        if (nullptr != p) {
+            p->set_value(out);
+            safeMapErase(vpmres->getSeqId());
         }
         else {
-            Log_Error(m_paraRef.log) << "not VpmGetUpgradeResultRes msg";
+            Log_Error(m_paraRef.log) << "[ UCMM ] resGetUpgradeResult : nullptr value";
         }
     }
     else {

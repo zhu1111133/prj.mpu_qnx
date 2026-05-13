@@ -108,13 +108,12 @@ void UCMRequester::init() const
 void UCMRequester::reqTransferStart(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferStartReq* const ucmreq = dynamic_cast<UcmTransferStartReq*>(&msg);
-    if (nullptr == ucmreq) {
+    if (msg.getMsgId() != MsgId::kPmTransferStart) {
         Log_Error(m_paraRef.log) << "not UcmTransferStartReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
+    const UcmTransferStartReq* const ucmreq = static_cast<UcmTransferStartReq*>(&msg);
     Log_Debug(m_paraRef.log) << "TransferStart, ucm id: " << m_ucmId << ", size: " << ucmreq->getSize();
     if (nullptr == m_araproxy) {
         Log_Error(m_paraRef.log) << "ucm proxy for " << ucmreq->getUcmId() << " not ready";
@@ -153,13 +152,12 @@ void UCMRequester::reqTransferStart(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqTransferData(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    UcmTransferDataReq* const ucmreq = dynamic_cast<UcmTransferDataReq*>(&msg);
-    if (nullptr == ucmreq) {
+    if (msg.getMsgId() != MsgId::kPmTransferData) {
         Log_Error(m_paraRef.log) << "not UcmTransferDataReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
+    UcmTransferDataReq* const ucmreq = static_cast<UcmTransferDataReq*>(&msg);
     //ApplicationErrorsType retval;
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmTransferDataRes> resMsg = std::make_unique<UcmTransferDataRes>(ucmreq->getUcmId());
@@ -205,13 +203,12 @@ void UCMRequester::reqTransferData(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqTransferExit(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferExitReq* const ucmreq = dynamic_cast<UcmTransferExitReq*>(&msg);
-    if (nullptr == ucmreq) {
+    if (msg.getMsgId() != MsgId::kPmTransferExit) {
         Log_Error(m_paraRef.log) << "not UcmTransferExitReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
+    const UcmTransferExitReq* const ucmreq = static_cast<UcmTransferExitReq*>(&msg);
     //ApplicationErrorsType retval;
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmTransferExitRes> resMsg = std::make_unique<UcmTransferExitRes>(ucmreq->getUcmId());
@@ -262,13 +259,12 @@ void UCMRequester::reqTransferExit(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqProcessSwPackage(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmProcessSwPackageReq* const ucmreq = dynamic_cast<UcmProcessSwPackageReq*>(&msg);
-    if (nullptr == ucmreq) {
+    if (msg.getMsgId() != MsgId::kPmProcessSwPackage) {
         Log_Error(m_paraRef.log) << "not UcmProcessSwPackageReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
+    const UcmProcessSwPackageReq* const ucmreq = static_cast<UcmProcessSwPackageReq*>(&msg);
     Log_Info(m_paraRef.log) << ucmreq->getUcmId() << " processing sw package";
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmProcessSwPackageRes> resMsg = std::make_unique<UcmProcessSwPackageRes>(ucmreq->getUcmId());
@@ -317,13 +313,12 @@ void UCMRequester::reqProcessSwPackage(Message& msg)
 void UCMRequester::reqRevertProcessedSwPackages(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRevertProcessedSwPackagesReq* const ucmreq = dynamic_cast<UcmRevertProcessedSwPackagesReq*>(&msg);
-    if (nullptr == ucmreq) {
+    if (msg.getMsgId() != MsgId::kPmRevertProcessedSwPackages) {
         Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
+    const UcmRevertProcessedSwPackagesReq* const ucmreq = static_cast<UcmRevertProcessedSwPackagesReq*>(&msg);
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmRevertProcessedSwPackagesRes> resMsg = std::make_unique<UcmRevertProcessedSwPackagesRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());
@@ -369,13 +364,12 @@ void UCMRequester::reqRevertProcessedSwPackages(Message& msg)
 void UCMRequester::reqRollback(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRollbackReq* const ucmreq = dynamic_cast<UcmRollbackReq*>(&msg);
-    if (nullptr == ucmreq) {
+    if (msg.getMsgId() != MsgId::kPmRollback) {
         Log_Error(m_paraRef.log) << "not UcmRollbackReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
+    const UcmRollbackReq* const ucmreq = static_cast<UcmRollbackReq*>(&msg);
 
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmRollbackRes> resMsg = std::make_unique<UcmRollbackRes>(ucmreq->getUcmId());
@@ -421,13 +415,12 @@ void UCMRequester::reqRollback(Message& msg)
 void UCMRequester::reqActivate(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmActivateReq* const ucmreq = dynamic_cast<UcmActivateReq*>(&msg);
-    if (nullptr == ucmreq) {
+    if (msg.getMsgId() != MsgId::kPmActivate) {
         Log_Error(m_paraRef.log) << "not UcmActivateReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
+    const UcmActivateReq* const ucmreq = static_cast<UcmActivateReq*>(&msg);
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmActivateRes> resMsg = std::make_unique<UcmActivateRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());
@@ -471,13 +464,12 @@ void UCMRequester::reqActivate(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqFinish(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmFinishReq* const ucmreq = dynamic_cast<UcmFinishReq*>(&msg);
-    if (nullptr == ucmreq) {
+    if (msg.getMsgId() != MsgId::kPmFinish) {
         Log_Error(m_paraRef.log) << "not UcmFinishReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
+    const UcmFinishReq* const ucmreq = static_cast<UcmFinishReq*>(&msg);
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmFinishRes> resMsg = std::make_unique<UcmFinishRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());

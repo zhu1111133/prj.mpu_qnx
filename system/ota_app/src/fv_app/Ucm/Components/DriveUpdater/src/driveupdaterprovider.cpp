@@ -93,9 +93,13 @@ void DriveUpdaterProvider::stopUpgradeThread()
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
 {
-    const FuncStartUpdatingReq* const rmsg = dynamic_cast<FuncStartUpdatingReq*>(&msg);
+    if (msg.getMsgId() != MsgId::kFuncStartUpdating) {
+        Log_Error(m_paraRef.log) << "not FuncStartUpdatingReq message";
+        return;
+    }
 
-    if (rmsg) {
+    const FuncStartUpdatingReq* const rmsg = static_cast<FuncStartUpdatingReq*>(&msg);
+    {
         const ArtifactType artifactType = rmsg->getArtifact().artifactType;
         const String zipPath = rmsg->getParaZipPath();  // use the m_paraZipPath to pass soc zip path
         // loop to notify install progress every 10 seconds
@@ -170,9 +174,6 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
         });
         // coco end
     }
-    else {
-        Log_Error(m_paraRef.log) << "FuncStartUpdatingReq is null";
-    }
 }
 
 bool DriveUpdaterProvider::isCloneRequired() const
@@ -208,11 +209,11 @@ void DriveUpdaterProvider::notifyProgress()
 void DriveUpdaterProvider::fmStartActivating(Message& msg)
 {
     STUB;
-    const FuncStartActivatingReq* const rmsg = dynamic_cast<FuncStartActivatingReq*>(&msg);
-    if (!rmsg) {
-        Log_Error(m_paraRef.log) << "FuncStartActivatingReq is null";
+    if (msg.getMsgId() != MsgId::kFuncStartActivating) {
+        Log_Error(m_paraRef.log) << "not FuncStartActivatingReq message";
         return;
     }
+    const FuncStartActivatingReq* const rmsg = static_cast<FuncStartActivatingReq*>(&msg);
 
     Bool ret = true;
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
@@ -253,11 +254,11 @@ void DriveUpdaterProvider::fmStartActivating(Message& msg)
 void DriveUpdaterProvider::fmStartFinishing(Message& msg)
 {
     STUB;
-    const FuncStartFinishingReq* const rmsg = dynamic_cast<FuncStartFinishingReq*>(&msg);
-    if (!rmsg) {
-        Log_Error(m_paraRef.log) << "FuncStartFinishingReq is null";
+    if (msg.getMsgId() != MsgId::kFuncStartFinishing) {
+        Log_Error(m_paraRef.log) << "not FuncStartFinishingReq message";
         return;
     }
+    const FuncStartFinishingReq* const rmsg = static_cast<FuncStartFinishingReq*>(&msg);
     const ArtifactType artifactType = rmsg->getArtifact().artifactType;
     // for test easily
     if (OtaPersistence::getCloneFailedForTestFlag(m_paraRef.persistence, 0)) {
@@ -307,11 +308,11 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
 void DriveUpdaterProvider::fmRevert(Message& msg)
 {
     STUB;
-    const FuncCancelAsRevertReq* const rmsg = dynamic_cast<FuncCancelAsRevertReq*>(&msg);
-    if (!rmsg) {
-        Log_Error(m_paraRef.log) << "FuncCancelAsRevertReq is null";
+    if (msg.getMsgId() != MsgId::kFuncCancelAsRevert) {
+        Log_Error(m_paraRef.log) << "not FuncCancelAsRevertReq message";
         return;
     }
+    const FuncCancelAsRevertReq* const rmsg = static_cast<FuncCancelAsRevertReq*>(&msg);
 
     Log_Info(m_paraRef.log) << "revert next boot chain to current active bootchain";
     bool ret = m_driveUpdate.setNextBootChain(DriveUpdate::BootChainType::kSetActive);
@@ -363,11 +364,11 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
 void DriveUpdaterProvider::fmRollback(Message& msg)
 {
     STUB;
-    const FuncCancelAsRollbackReq* const rmsg = dynamic_cast<FuncCancelAsRollbackReq*>(&msg);
-    if (!rmsg) {
-        Log_Error(m_paraRef.log) << "FuncCancelAsRollbackReq is null";
+    if (msg.getMsgId() != MsgId::kFuncCancelAsRollback) {
+        Log_Error(m_paraRef.log) << "not FuncCancelAsRollbackReq message";
         return;
     }
+    const FuncCancelAsRollbackReq* const rmsg = static_cast<FuncCancelAsRollbackReq*>(&msg);
     FuncCancelAsRollbackRes::RollbackResultType rollbackRs{FuncCancelAsRollbackRes::RollbackResultType::kSucceed};
     const ArtifactType artifactType = rmsg->getArtifact().artifactType;
     // for test easily

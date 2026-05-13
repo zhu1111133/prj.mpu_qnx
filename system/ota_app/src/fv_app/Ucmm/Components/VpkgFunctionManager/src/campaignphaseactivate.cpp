@@ -179,12 +179,12 @@ PhaseId CampaignPhaseActivate::pmActivateRes(Message& msg)
 {
     STUB;
     StsId stsId{StsId::kWorking};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmActivateRes* const rmsg = dynamic_cast<UcmActivateRes*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not UcmActivateRes msg";
+    if (msg.getMsgId() != MsgId::kPmActivate) {
+        Log_Warn(m_paraRef.log) << "not UcmActivateRes message";
         return changeSts(stsId);
     }
+
+    const UcmActivateRes* const rmsg = static_cast<UcmActivateRes*>(&msg);
 
     if (rmsg->isError()) {
         //m_event.sendEvent(m_activateSeqId, EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRollbackInd>(false)));
@@ -270,12 +270,12 @@ PhaseId CampaignPhaseActivate::vpmCancelWk(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::pmCurrentStatusIdle(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
+    if (msg.getMsgId() != MsgId::kPmCurrentStatus) {
+        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd message";
         return changeSts(m_stsId);
     }
+
+    const UcmCurrentStatusInd* const rmsg = static_cast<UcmCurrentStatusInd*>(&msg);
 
     m_subMgr.setState(rmsg->getUcmId(), rmsg->getCurrentStatus());
     return changeSts(m_stsId);
@@ -336,12 +336,12 @@ static String ToString(SafetyStatesVectorType const& states)// PRQA S 2314 # Sta
 PhaseId CampaignPhaseActivate::vdaDriverApproval(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VdaDriverApprovalReq* const rmsg = dynamic_cast<VdaDriverApprovalReq*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not VdaDriverApprovalReq msg";
+    if (msg.getMsgId() != MsgId::kVdaDriverApproval) {
+        Log_Warn(m_paraRef.log) << "not VdaDriverApprovalReq message";
         return changeSts(m_stsId);
     }
+
+    const VdaDriverApprovalReq* const rmsg = static_cast<VdaDriverApprovalReq*>(&msg);
     const auto seqid = rmsg->getSeqId();
     if (rmsg->isError()) {
         m_event.sendEvent(seqid,
@@ -383,12 +383,12 @@ PhaseId CampaignPhaseActivate::vsmSafetyState(Message& msg)
 {
     STUB;
     StsId stsId{m_stsId};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VsmSafetyStateReq* const rmsg = dynamic_cast<VsmSafetyStateReq*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
+    if (msg.getMsgId() != MsgId::kVsmSafetyState) {
+        Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq message";
         return changeSts(stsId);
     }
+
+    const VsmSafetyStateReq* const rmsg = static_cast<VsmSafetyStateReq*>(&msg);
 
     if (!rmsg->isError()) {
         Log_Debug(m_paraRef.log) << "[VsmProvider] Received SafetyState method with values: " << ToString(rmsg->getSafetyStates());

@@ -380,7 +380,7 @@ PhaseId CampaignPhaseSwp::vpmTransferStart(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferStartReq* const rmsg = dynamic_cast<VpmTransferStartReq*>(&msg);
+    const VpmTransferStartReq* const rmsg = static_cast<VpmTransferStartReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not VpmTransferStartReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -416,7 +416,7 @@ PhaseId CampaignPhaseSwp::pmTransferStart(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferStartRes* const rmsg = dynamic_cast<UcmTransferStartRes*>(&msg);
+    const UcmTransferStartRes* const rmsg = static_cast<UcmTransferStartRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmTransferStartRes msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -453,7 +453,7 @@ PhaseId CampaignPhaseSwp::vpmTransferData(Message& msg)
 {
     //STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    VpmTransferDataReq* const rmsg = dynamic_cast<VpmTransferDataReq*>(&msg);
+    VpmTransferDataReq* const rmsg = static_cast<VpmTransferDataReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferDataReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -491,7 +491,7 @@ PhaseId CampaignPhaseSwp::pmTransferData(Message& msg)
 {
     //STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferDataRes* const rmsg = dynamic_cast<UcmTransferDataRes*>(&msg);
+    const UcmTransferDataRes* const rmsg = static_cast<UcmTransferDataRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmTransferDataRes msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -521,7 +521,7 @@ PhaseId CampaignPhaseSwp::vpmTransferExit(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferExitReq* const rmsg = dynamic_cast<VpmTransferExitReq*>(&msg);
+    const VpmTransferExitReq* const rmsg = static_cast<VpmTransferExitReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferExitReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -559,7 +559,7 @@ PhaseId CampaignPhaseSwp::pmTransferExit(Message& msg)
     STUB;
     StsId stsId{StsId::kWorking};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferExitRes* const rmsg = dynamic_cast<UcmTransferExitRes*>(&msg);
+    const UcmTransferExitRes* const rmsg = static_cast<UcmTransferExitRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmTransferExitRes msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -593,7 +593,7 @@ PhaseId CampaignPhaseSwp::pmProcessSwPackage(Message& msg)
     STUB;
     StsId stsId{StsId::kWorking};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmProcessSwPackageRes* const rmsg = dynamic_cast<UcmProcessSwPackageRes*>(&msg);
+    const UcmProcessSwPackageRes* const rmsg = static_cast<UcmProcessSwPackageRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmProcessSwPackageRes msg";
         return changeSts(stsId);
@@ -634,7 +634,7 @@ PhaseId CampaignPhaseSwp::vpmDeleteTransfer(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmDeleteTransferReq* const rmsg = dynamic_cast<VpmDeleteTransferReq*>(&msg);
+    const VpmDeleteTransferReq* const rmsg = static_cast<VpmDeleteTransferReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmDeleteTransferReq msg";
         return changeSts(m_stsId);
@@ -663,7 +663,7 @@ PhaseId CampaignPhaseSwp::pmDeleteTransfer(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmDeleteTransferRes* const rmsg = dynamic_cast<UcmDeleteTransferRes*>(&msg);
+    const UcmDeleteTransferRes* const rmsg = static_cast<UcmDeleteTransferRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmDeleteTransferRes msg";
         return changeSts(m_stsId);
@@ -688,7 +688,7 @@ PhaseId CampaignPhaseSwp::pmDeleteTransfer(Message& msg)
 PhaseId CampaignPhaseSwp::vdaGetSwProcessProgress(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VdaGetSwProcessProgressReq* const rmsg = dynamic_cast<VdaGetSwProcessProgressReq*>(&msg);
+    const VdaGetSwProcessProgressReq* const rmsg = static_cast<VdaGetSwProcessProgressReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VdaGetSwProcessProgressReq msg";
         return changeSts(m_stsId);
@@ -716,7 +716,7 @@ PhaseId CampaignPhaseSwp::vdaGetSwProcessProgress(Message& msg)
 PhaseId CampaignPhaseSwp::pmGetSwProcessProgress(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmGetSwProcessProgressRes* const rmsg = dynamic_cast<UcmGetSwProcessProgressRes*>(&msg);
+    const UcmGetSwProcessProgressRes* const rmsg = static_cast<UcmGetSwProcessProgressRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmGetSwProcessProgressRes msg";
         return changeSts(m_stsId);
@@ -743,7 +743,7 @@ PhaseId CampaignPhaseSwp::vpmCancel(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmCancelReq* const rmsg = dynamic_cast<VpmCancelReq*>(&msg);
+    const VpmCancelReq* const rmsg = static_cast<VpmCancelReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmCancelReq msg";
         return changeSts(stsId);
@@ -779,7 +779,7 @@ PhaseId CampaignPhaseSwp::pmCurrentStatus(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    const UcmCurrentStatusInd* const rmsg = static_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(m_stsId);
@@ -814,7 +814,7 @@ PhaseId CampaignPhaseSwp::vdaDriverApproval(Message& msg)
     STUB;
     StsId stsId{StsId::kApproving};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VdaDriverApprovalReq* const rmsg = dynamic_cast<VdaDriverApprovalReq*>(&msg);
+    const VdaDriverApprovalReq* const rmsg = static_cast<VdaDriverApprovalReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VdaDriverApprovalReq msg";
         return changeSts(stsId);
@@ -864,7 +864,7 @@ PhaseId CampaignPhaseSwp::vsmSafetyState(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VsmSafetyStateReq* const rmsg = dynamic_cast<VsmSafetyStateReq*>(&msg);
+    const VsmSafetyStateReq* const rmsg = static_cast<VsmSafetyStateReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
         return changeSts(stsId);
@@ -922,7 +922,7 @@ PhaseId CampaignPhaseSwp::pmCurrentStatusWr(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    const UcmCurrentStatusInd* const rmsg = static_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(stsId);

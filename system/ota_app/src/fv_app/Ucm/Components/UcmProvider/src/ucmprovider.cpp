@@ -326,16 +326,15 @@ void UCMProvider::transferStartRes(Message& msg)
 {
     STUB;
 
+    if (msg.getMsgId() != MsgId::kPmTransferStart) {
+        Log_Warn(m_paraRef.log) << "not UcmTransferStartRes message";
+        return;
+    }
+
     bool result = false;
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmTransferStartRes* const ucmTransferStartRes = dynamic_cast<UcmTransferStartRes*>(&msg);
-        if (ucmTransferStartRes != nullptr) {
-            result = ucmTransferStartRes->getResult();
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not UcmTransferStartRes msg";
-        }
+        const UcmTransferStartRes* const ucmTransferStartRes = static_cast<UcmTransferStartRes*>(&msg);
+        result = ucmTransferStartRes->getResult();
     }
     else {
     }
@@ -376,21 +375,20 @@ void UCMProvider::transferStartRes(Message& msg)
 void UCMProvider::transferDataRes(Message& msg)
 {
     // STUB;
+    if (msg.getMsgId() != MsgId::kPmTransferData) {
+        Log_Warn(m_paraRef.log) << "not UcmTransferDataRes message";
+        return;
+    }
+
     bool result = false;
     OutputTransferData out{ApplicationErrorsType::Ok};
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmTransferDataRes* const ucmTransferDataRes = dynamic_cast<UcmTransferDataRes*>(&msg);
-        if (ucmTransferDataRes != nullptr) {
-            result = ucmTransferDataRes->getResult();
-            if (!result) {
-                Log_Error(m_paraRef.log) << "transferDataRes error: " << msg.getErrCode();
-                /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-                out.error_code = static_cast<ApplicationErrorsType>(msg.getErrCode());
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not UcmTransferDataRes msg";
+        const UcmTransferDataRes* const ucmTransferDataRes = static_cast<UcmTransferDataRes*>(&msg);
+        result = ucmTransferDataRes->getResult();
+        if (!result) {
+            Log_Error(m_paraRef.log) << "transferDataRes error: " << msg.getErrCode();
+            /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
+            out.error_code = static_cast<ApplicationErrorsType>(msg.getErrCode());
         }
     }
     else {
@@ -451,21 +449,20 @@ void UCMProvider::processSwPackageRes(Message& msg)
 {
     STUB;
 
+    if (msg.getMsgId() != MsgId::kPmProcessSwPackage) {
+        Log_Warn(m_paraRef.log) << "not UcmProcessSwPackageRes message";
+        return;
+    }
+
     bool result = false;
     OutputProcessSwPackage out{ApplicationErrorsType::Ok};
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmProcessSwPackageRes* const ucmProcessSwPackageRes = dynamic_cast<UcmProcessSwPackageRes*>(&msg);
-        if (ucmProcessSwPackageRes != nullptr) {
-            result = ucmProcessSwPackageRes->getResult();
-            Log_Info(m_paraRef.log) << "process package result: " << std::boolalpha << result;
-            if (!result) {
-                Log_Error(m_paraRef.log) << "processSwPackageRes process package error";
-                out.error_code = static_cast<ApplicationErrorsType>(swupdate::com::ErrorCode::ProcessedSoftwarePackageInconsistent);
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not UcmProcessSwPackageRes msg";
+        const UcmProcessSwPackageRes* const ucmProcessSwPackageRes = static_cast<UcmProcessSwPackageRes*>(&msg);
+        result = ucmProcessSwPackageRes->getResult();
+        Log_Info(m_paraRef.log) << "process package result: " << std::boolalpha << result;
+        if (!result) {
+            Log_Error(m_paraRef.log) << "processSwPackageRes process package error";
+            out.error_code = static_cast<ApplicationErrorsType>(swupdate::com::ErrorCode::ProcessedSoftwarePackageInconsistent);
         }
     }
     else {
@@ -494,22 +491,24 @@ void UCMProvider::processSwPackageRes(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMProvider::notifyUpgradeResult(Message& msg)
 {
+    if (msg.getMsgId() != MsgId::kPmCurrentStatus) {
+        Log_Warn(m_paraRef.log) << "not UcmUpgradeResultNotify message";
+        return;
+    }
+
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmUpgradeResultNotify* const rmsg = dynamic_cast<UcmUpgradeResultNotify*>(&msg);
-        if (nullptr != rmsg) {
-            /**
-             * @brief FIXME
-             * PackageManagerStatusType is AP enum,we reuse the is filed to meet wave3 requirement.
-             * UpgradeResultType this value should same value with the define in the UCM.
-             */
-            // we define swupdate::com::UpgradeResultType the same as ucmm_types.hadl(CM_UpgradeResultType), it is ok to cast it directly
-            // XXX looks like the field event is not stable, ucmm might miss this event especially from slave ucm
-            std::ignore = CurrentStatus.Update(static_cast<PackageManagerStatusType>(static_cast<CM_UpgradeResultType>(rmsg->getResult())));
-            m_progress = rmsg->getProgress();
-            m_errorCode = rmsg->getCode();
-            Log_Trace(m_paraRef.log) << "provider progress:" << static_cast<UInt32>(m_progress) << " result:" << static_cast<UInt32>(rmsg->getResult()) << " code: " << static_cast<UInt32>(m_errorCode);
-        }
+        const UcmUpgradeResultNotify* const rmsg = static_cast<UcmUpgradeResultNotify*>(&msg);
+        /**
+         * @brief FIXME
+         * PackageManagerStatusType is AP enum,we reuse the is filed to meet wave3 requirement.
+         * UpgradeResultType this value should same value with the define in the UCM.
+         */
+        // we define swupdate::com::UpgradeResultType the same as ucmm_types.hadl(CM_UpgradeResultType), it is ok to cast it directly
+        // XXX looks like the field event is not stable, ucmm might miss this event especially from slave ucm
+        std::ignore = CurrentStatus.Update(static_cast<PackageManagerStatusType>(static_cast<CM_UpgradeResultType>(rmsg->getResult())));
+        m_progress = rmsg->getProgress();
+        m_errorCode = rmsg->getCode();
+        Log_Trace(m_paraRef.log) << "provider progress:" << static_cast<UInt32>(m_progress) << " result:" << static_cast<UInt32>(rmsg->getResult()) << " code: " << static_cast<UInt32>(m_errorCode);
     }
     else {
         Log_Error(m_paraRef.log) << "message error";
@@ -520,18 +519,17 @@ void UCMProvider::notifyUpgradeResult(Message& msg)
 void UCMProvider::activateRes(Message& msg)
 {
     STUB;
+    if (msg.getMsgId() != MsgId::kPmActivate) {
+        Log_Warn(m_paraRef.log) << "not UcmActivateRes message";
+        return;
+    }
+
     OutputActivate out{ApplicationErrorsType::Ok};
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmActivateRes* const rmsg = dynamic_cast<UcmActivateRes*>(&msg);
-        if (rmsg != nullptr) {
-            Log_Info(m_paraRef.log) << "activate result: " << std::boolalpha << rmsg->getResult();
-            if (!rmsg->getResult()) {
-                out.error_code = static_cast<ApplicationErrorsType>(swupdate::com::ErrorCode::ActivationFailed);
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not UcmActivateRes msg";
+        const UcmActivateRes* const rmsg = static_cast<UcmActivateRes*>(&msg);
+        Log_Info(m_paraRef.log) << "activate result: " << std::boolalpha << rmsg->getResult();
+        if (!rmsg->getResult()) {
+            out.error_code = static_cast<ApplicationErrorsType>(swupdate::com::ErrorCode::ActivationFailed);
         }
     }
     else {
@@ -559,18 +557,17 @@ void UCMProvider::activateRes(Message& msg)
 void UCMProvider::finishRes(Message& msg)
 {
     STUB;
+    if (msg.getMsgId() != MsgId::kPmFinish) {
+        Log_Warn(m_paraRef.log) << "not UcmFinishRes message";
+        return;
+    }
+
     OutputFinish out{ApplicationErrorsType::Ok};
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmFinishRes* const rmsg = dynamic_cast<UcmFinishRes*>(&msg);
-        if (rmsg != nullptr) {
-            Log_Info(m_paraRef.log) << "finish result: " << std::boolalpha << rmsg->getResult();
-            if (!rmsg->getResult()) {
-                out.error_code = static_cast<ApplicationErrorsType>(swupdate::com::ErrorCode::CloneFailed);
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not UcmFinishRes msg";
+        const UcmFinishRes* const rmsg = static_cast<UcmFinishRes*>(&msg);
+        Log_Info(m_paraRef.log) << "finish result: " << std::boolalpha << rmsg->getResult();
+        if (!rmsg->getResult()) {
+            out.error_code = static_cast<ApplicationErrorsType>(swupdate::com::ErrorCode::CloneFailed);
         }
     }
     else {
@@ -598,18 +595,17 @@ void UCMProvider::finishRes(Message& msg)
 void UCMProvider::revertProcessedSwPackagesRes(Message& msg)
 {
     STUB;
+    if (msg.getMsgId() != MsgId::kPmRevertProcessedSwPackages) {
+        Log_Warn(m_paraRef.log) << "not UcmRevertProcessedSwPackagesRes message";
+        return;
+    }
+
     OutputRevertProcessedSwPackages out{ApplicationErrorsType::Ok};
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmRevertProcessedSwPackagesRes* const rmsg = dynamic_cast<UcmRevertProcessedSwPackagesRes*>(&msg);
-        if (rmsg != nullptr) {
-            Log_Info(m_paraRef.log) << "revert result: " << std::boolalpha << rmsg->getResult();
-            if (!rmsg->getResult()) {
-                out.error_code = ApplicationErrorsType::NotAbleToRevertPackages;
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not UcmRevertProcessedSwPackagesRes msg";
+        const UcmRevertProcessedSwPackagesRes* const rmsg = static_cast<UcmRevertProcessedSwPackagesRes*>(&msg);
+        Log_Info(m_paraRef.log) << "revert result: " << std::boolalpha << rmsg->getResult();
+        if (!rmsg->getResult()) {
+            out.error_code = ApplicationErrorsType::NotAbleToRevertPackages;
         }
     }
     else {
@@ -637,18 +633,17 @@ void UCMProvider::revertProcessedSwPackagesRes(Message& msg)
 void UCMProvider::rollbackRes(Message& msg)
 {
     STUB;
+    if (msg.getMsgId() != MsgId::kPmRollback) {
+        Log_Warn(m_paraRef.log) << "not UcmRollbackRes message";
+        return;
+    }
+
     OutputRollback out{ApplicationErrorsType::Ok};
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmRollbackRes* const rmsg = dynamic_cast<UcmRollbackRes*>(&msg);
-        if (rmsg != nullptr) {
-            Log_Info(m_paraRef.log) << "rollback result: " << std::boolalpha << rmsg->getResult();
-            if (!rmsg->getResult()) {
-                out.error_code = ApplicationErrorsType::NotAbleToRollback;
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not UcmRollbackRes msg";
+        const UcmRollbackRes* const rmsg = static_cast<UcmRollbackRes*>(&msg);
+        Log_Info(m_paraRef.log) << "rollback result: " << std::boolalpha << rmsg->getResult();
+        if (!rmsg->getResult()) {
+            out.error_code = ApplicationErrorsType::NotAbleToRollback;
         }
     }
     else {

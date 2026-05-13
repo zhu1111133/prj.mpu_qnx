@@ -77,14 +77,13 @@ PhaseId CampaignPhaseCancel::changeSts(const CampaignPhaseCancel::StsId stsId)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncUpdateResultInd* const rmsg = dynamic_cast<FuncUpdateResultInd*>(&msg);
-    // if happen, ignore and stay in current phase
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncUpdateResult) {
         Log_Error(m_paraRef.log) << "funcUpdateResultInd is null";
         constexpr StsId stsId{StsId::kDone};
         return changeSts(stsId);
     }
+
+    const FuncUpdateResultInd* const rmsg = static_cast<FuncUpdateResultInd*>(&msg);
 
     Log_Error(m_paraRef.log) << "[Error] Result: " << static_cast<Int32>(rmsg->getResult())
                              << ", Info: " << rmsg->getInfo()

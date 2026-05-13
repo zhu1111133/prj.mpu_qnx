@@ -104,7 +104,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
     STUB;
     constexpr StsId stsId{StsId::kWorking};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferVehiclePackageReq* const rmsg = dynamic_cast<VpmTransferVehiclePackageReq*>(&msg);
+    const VpmTransferVehiclePackageReq* const rmsg = static_cast<VpmTransferVehiclePackageReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferVehiclePackageReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -181,7 +181,7 @@ PhaseId CampaignPhaseVp::transferData(Message& msg)
     constexpr StsId stsId{StsId::kWorking};
 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    VpmTransferDataReq* const rmsg = dynamic_cast<VpmTransferDataReq*>(&msg);
+    VpmTransferDataReq* const rmsg = static_cast<VpmTransferDataReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferDataReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -241,7 +241,7 @@ PhaseId CampaignPhaseVp::transferExit(Message& msg)
     constexpr StsId stsId{StsId::kChecking};
 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferExitReq* const rmsg = dynamic_cast<VpmTransferExitReq*>(&msg);
+    const VpmTransferExitReq* const rmsg = static_cast<VpmTransferExitReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferExitReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -289,7 +289,7 @@ PhaseId CampaignPhaseVp::vpmActivate(Message& msg)
 {
     constexpr StsId stsId{StsId::kActivating};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmActivateReq* const req = dynamic_cast<VpmActivateReq*>(&msg);
+    const VpmActivateReq* const req = static_cast<VpmActivateReq*>(&msg);
     if (nullptr == req) {
         Log_Error(m_paraRef.log) << "not VpmActivateReq message";
         m_event.sendEvent(msg.getSeqId(),
@@ -311,7 +311,7 @@ PhaseId CampaignPhaseVp::vpmCancel(Message& msg)
 {
     constexpr StsId stsId{StsId::kActivating};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmCancelReq* const req = dynamic_cast<VpmCancelReq*>(&msg);
+    const VpmCancelReq* const req = static_cast<VpmCancelReq*>(&msg);
     if (nullptr == req) {
         Log_Error(m_paraRef.log) << "not VpmCancelReq message";
         m_event.sendEvent(msg.getSeqId(),
@@ -331,7 +331,7 @@ PhaseId CampaignPhaseVp::vpmRevert(Message& msg)
 {
     constexpr StsId stsId{StsId::kActivating};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmRevertReq* const req = dynamic_cast<VpmRevertReq*>(&msg);
+    const VpmRevertReq* const req = static_cast<VpmRevertReq*>(&msg);
     if (req == nullptr) {
         Log_Error(m_paraRef.log) << "not VpmRevertReq message";
         m_event.sendEvent(msg.getSeqId(),
@@ -350,7 +350,7 @@ PhaseId CampaignPhaseVp::checkVPackage(Message& msg)
 {
     constexpr StsId stsId{StsId::kDone};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const CheckVPackageInd* const rmsg = dynamic_cast<CheckVPackageInd*>(&msg);
+    const CheckVPackageInd* const rmsg = static_cast<CheckVPackageInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not CheckVPackageInd msg";
         m_event.sendEvent(msg.getSeqId(),

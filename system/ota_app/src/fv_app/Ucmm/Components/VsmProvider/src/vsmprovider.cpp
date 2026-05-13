@@ -211,14 +211,13 @@ void VsmProvider::resVehicleCheck(const Message& msg) const
 void VsmProvider::setSafetyConditions(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VsmSafetyConditionsReq* const vsmReq = dynamic_cast<VsmSafetyConditionsReq*>(&msg);
-    if (vsmReq != nullptr) {
-        setSafetyConditionsInner(vsmReq->getSafetyConditions());
+    if (msg.getMsgId() != MsgId::kVsmSafetyConditions) {
+        Log_Error(m_paraRef.log) << "not VsmSafetyConditionsReq message";
+        return;
     }
-    else {
-        Log_Warn(m_paraRef.log) << "not VsmSafetyConditionsReq msg";
-    }
+
+    const VsmSafetyConditionsReq* const vsmReq = static_cast<VsmSafetyConditionsReq*>(&msg);
+    setSafetyConditionsInner(vsmReq->getSafetyConditions());
 }
 
 void VsmProvider::setSafetyConditionsInner(const SafetyConditionsVectorType& safety_conditions) /*PRQA S 2017 EOF*/

@@ -60,12 +60,11 @@ FuncId FuncHistory::proc(Message& msg)
 FuncId FuncHistory::vpmGetCampaignHistory(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmGetCampaignHistoryReq* const rmsg = dynamic_cast<VpmGetCampaignHistoryReq*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not VpmGetCampaignHistoryReq msg";
+    if (msg.getMsgId() != MsgId::kVpmGetCampaignHistory) {
+        Log_Warn(m_paraRef.log) << "not VpmGetCampaignHistoryReq message";
         return changeSts(StsId::kIdle);
     }
+    const VpmGetCampaignHistoryReq* const rmsg = static_cast<VpmGetCampaignHistoryReq*>(&msg);
     Vector<UcmId> ucmIds{};
     m_event.sendEvent(rmsg->getSeqId(),
                       EventId::EventUcmRequesterMgr,
@@ -76,12 +75,11 @@ FuncId FuncHistory::vpmGetCampaignHistory(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncHistory::pmGetHistory(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmGetHistoryRes* const rmsg = dynamic_cast<UcmGetHistoryRes*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not VpmGetCampaignHistoryReq msg";
+    if (msg.getMsgId() != MsgId::kPmGetHistory) {
+        Log_Warn(m_paraRef.log) << "not UcmGetHistoryRes message";
         return changeSts(StsId::kIdle);
     }
+    const UcmGetHistoryRes* const rmsg = static_cast<UcmGetHistoryRes*>(&msg);
 
     m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VpmGetCampaignHistoryRes>(std::move(rmsg->getHistory()))));
     return changeSts(StsId::kIdle);

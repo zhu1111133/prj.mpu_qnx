@@ -125,7 +125,7 @@ PhaseId CampaignPhaseFinish::vsmVehicleCheck(Message& msg)
     STUB;
     const StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VsmVehicleCheckReq* const rmsg = dynamic_cast<VsmVehicleCheckReq*>(&msg);
+    const VsmVehicleCheckReq* const rmsg = static_cast<VsmVehicleCheckReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VsmVehicleCheckReq msg";
         return changeSts(stsId);
@@ -168,7 +168,7 @@ PhaseId CampaignPhaseFinish::vehicleCheckDone(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VehicleCheckDoneInd* const rmsg = dynamic_cast<VehicleCheckDoneInd*>(&msg);
+    const VehicleCheckDoneInd* const rmsg = static_cast<VehicleCheckDoneInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VehicleCheckDoneInd msg";
         return changeSts(stsId);
@@ -193,7 +193,7 @@ PhaseId CampaignPhaseFinish::rollbackDone(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const RollbackDoneInd* const rmsg = dynamic_cast<RollbackDoneInd*>(&msg);
+    const RollbackDoneInd* const rmsg = static_cast<RollbackDoneInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not RollbackDoneInd msg";
         return changeSts(stsId);
@@ -212,7 +212,7 @@ PhaseId CampaignPhaseFinish::pmFinishRes(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmFinishRes* const rmsg = dynamic_cast<UcmFinishRes*>(&msg);
+    const UcmFinishRes* const rmsg = static_cast<UcmFinishRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmFinishRes msg";
         return changeSts(stsId);
@@ -255,7 +255,7 @@ PhaseId CampaignPhaseFinish::pmCurrentStatusIdle(Message& msg)
     STUB;
 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    const UcmCurrentStatusInd* const rmsg = static_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(m_stsId);
@@ -273,7 +273,7 @@ PhaseId CampaignPhaseFinish::pmCurrentStatusIdle(Message& msg)
 //    // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
 //    StsId stsId{m_stsId};
 //    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-//    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+//    const UcmCurrentStatusInd* const rmsg = static_cast<UcmCurrentStatusInd*>(&msg);
 //    if (rmsg == nullptr) {
 //        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
 //        return changeSts(stsId);

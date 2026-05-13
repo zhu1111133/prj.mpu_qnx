@@ -173,12 +173,12 @@ PhaseId CampaignPhaseCancel::cancelAsRevert(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::cancelAsRollback(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const CancelAsRollbackInd* const rmsg = dynamic_cast<CancelAsRollbackInd*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not CancelAsRollbackInd msg";
+    if (msg.getMsgId() != MsgId::kCancelAsRollback) {
+        Log_Warn(m_paraRef.log) << "not CancelAsRollbackInd message";
         return changeSts(StsId::kRollback);
     }
+
+    const CancelAsRollbackInd* const rmsg = static_cast<CancelAsRollbackInd*>(&msg);
 
     FunctionManager::setCampaignState(CampaignStateType::kRollingBack, m_event);
     m_seqid = (rmsg->GetCancelRequired()) ? msg.getSeqId() : kNewSeqId;
@@ -213,12 +213,12 @@ PhaseId CampaignPhaseCancel::cancelAsRollback(Message& msg)
 PhaseId CampaignPhaseCancel::pmRevertRes(Message& msg)
 {
     StsId stsId{m_stsId};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRevertProcessedSwPackagesRes* const rmsg = dynamic_cast<UcmRevertProcessedSwPackagesRes*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesRes msg";
+    if (msg.getMsgId() != MsgId::kPmRevertProcessedSwPackages) {
+        Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesRes message";
         return changeSts(stsId);
     }
+
+    const UcmRevertProcessedSwPackagesRes* const rmsg = static_cast<UcmRevertProcessedSwPackagesRes*>(&msg);
 
     if (rmsg->isError()) {
         m_errorCode = rmsg->getErrCode();
@@ -238,12 +238,12 @@ PhaseId CampaignPhaseCancel::pmRevertRes(Message& msg)
 PhaseId CampaignPhaseCancel::pmRollbackRes(Message& msg)
 {
     StsId stsId{m_stsId};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRollbackRes* const rmsg = dynamic_cast<UcmRollbackRes*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Error(m_paraRef.log) << "not UcmRollbackRes msg";
+    if (msg.getMsgId() != MsgId::kPmRollback) {
+        Log_Error(m_paraRef.log) << "not UcmRollbackRes message";
         return changeSts(stsId);
     }
+
+    const UcmRollbackRes* const rmsg = static_cast<UcmRollbackRes*>(&msg);
     if (rmsg->isError()) {
         m_errorCode = rmsg->getErrCode();
     }
@@ -268,12 +268,12 @@ PhaseId CampaignPhaseCancel::pmFinishRes(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCancel::pmCurrentStatusIdle(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
-    if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
+    if (msg.getMsgId() != MsgId::kPmCurrentStatus) {
+        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd message";
         return changeSts(m_stsId);
     }
+
+    const UcmCurrentStatusInd* const rmsg = static_cast<UcmCurrentStatusInd*>(&msg);
 
     m_subMgr.setState(rmsg->getUcmId(), rmsg->getCurrentStatus());
     return changeSts(m_stsId);

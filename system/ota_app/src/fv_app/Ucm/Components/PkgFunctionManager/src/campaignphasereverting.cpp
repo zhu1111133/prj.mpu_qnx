@@ -77,9 +77,7 @@ PhaseId CampaignPhaseReverting::changeSts(const CampaignPhaseReverting::StsId st
 PhaseId CampaignPhaseReverting::revert(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRevertProcessedSwPackagesReq* const rmsg = dynamic_cast<UcmRevertProcessedSwPackagesReq*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kPmRevertProcessedSwPackages) {
         Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesReq message";
         return getPhaseId();
     }
@@ -139,9 +137,7 @@ PhaseId CampaignPhaseReverting::revert(Message& msg)
 PhaseId CampaignPhaseReverting::rollback(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRollbackReq* const rmsg = dynamic_cast<UcmRollbackReq*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kPmRollback) {
         Log_Error(m_paraRef.log) << "not UcmRollbackReq message";
         return getPhaseId();
     }
@@ -181,14 +177,13 @@ PhaseId CampaignPhaseReverting::rollback(Message& msg)
 PhaseId CampaignPhaseReverting::updateResult(Message& msg)
 {
     STUB;
-    StsId stsId{StsId::kDone};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncUpdateResultInd* const rmsg = dynamic_cast<FuncUpdateResultInd*>(&msg);
-    // if happen, ignore and stay in current phase
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncUpdateResult) {
         Log_Error(m_paraRef.log) << "not FuncUpdateResultInd message";
-        return changeSts(stsId);
+        return changeSts(StsId::kDone);
     }
+
+    StsId stsId{StsId::kDone};
+    const FuncUpdateResultInd* const rmsg = static_cast<FuncUpdateResultInd*>(&msg);
 
     if (rmsg->getResult() == swupdate::com::UpgradeResultType::kInstallFailed || rmsg->getResult() == swupdate::com::UpgradeResultType::kActivateFailed) {
         stsId = StsId::kWorking;
@@ -208,12 +203,12 @@ PhaseId CampaignPhaseReverting::ucmGetUpgradeResult(const Message& msg) const
 PhaseId CampaignPhaseReverting::revertRes(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncCancelAsRevertRes* const rmsg = dynamic_cast<FuncCancelAsRevertRes*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncCancelAsRevert) {
         Log_Error(m_paraRef.log) << "not FuncCancelAsRevertRes message";
         return getPhaseId();
     }
+
+    const FuncCancelAsRevertRes* const rmsg = static_cast<FuncCancelAsRevertRes*>(&msg);
 
     // tell lcm kStmStopUpdateSession
     m_event.sendEvent(EventId::EventStmRequester, std::make_unique<StmStopUpdateSessionReq>());
@@ -251,12 +246,12 @@ PhaseId CampaignPhaseReverting::revertRes(Message& msg)
 PhaseId CampaignPhaseReverting::rollbackRes(Message& msg)
 {
     STUB;
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncCancelAsRollbackRes* const rmsg = dynamic_cast<FuncCancelAsRollbackRes*>(&msg);
-    if (nullptr == rmsg) {
+    if (msg.getMsgId() != MsgId::kFuncCancelAsRollback) {
         Log_Error(m_paraRef.log) << "not FuncCancelAsRollbackRes message";
         return getPhaseId();
     }
+
+    const FuncCancelAsRollbackRes* const rmsg = static_cast<FuncCancelAsRollbackRes*>(&msg);
 
     // notify ucmm revert result
     m_processEcus[rmsg->getArtifactType()].processResult = (rmsg->getResult() == FuncCancelAsRollbackRes::RollbackResultType::kSucceed ? ProcessResult::kSucceed : ProcessResult::kFailed);

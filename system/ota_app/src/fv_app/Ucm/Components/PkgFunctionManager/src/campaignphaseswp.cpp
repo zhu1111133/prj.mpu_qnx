@@ -94,13 +94,12 @@ PhaseId CampaignPhaseSwp::changeSts(const CampaignPhaseSwp::StsId stsId)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::ucmTransferStart(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferStartReq* const ucmTransferStartReq = dynamic_cast<UcmTransferStartReq*>(&msg);
-    // if happen, ignore and stay in current phase
-    if (nullptr == ucmTransferStartReq) {
+    if (msg.getMsgId() != MsgId::kPmTransferStart) {
         Log_Error(m_paraRef.log) << "ucmTransferStartReq is null";
         return getPhaseId();
     }
+
+    const UcmTransferStartReq* const ucmTransferStartReq = static_cast<UcmTransferStartReq*>(&msg);
 
     StsId stsId{};
 
@@ -146,13 +145,12 @@ PhaseId CampaignPhaseSwp::ucmTransferStart(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::ucmTransferData(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferDataReq* const ucmTransferDataReq = dynamic_cast<UcmTransferDataReq*>(&msg);
-    // if happen, ignore and stay in current phase
-    if (nullptr == ucmTransferDataReq) {
+    if (msg.getMsgId() != MsgId::kPmTransferData) {
         Log_Error(m_paraRef.log) << "ucmTransferDataReq is null";
         return getPhaseId();
     }
+
+    const UcmTransferDataReq* const ucmTransferDataReq = static_cast<UcmTransferDataReq*>(&msg);
 
     StsId stsId{StsId::kWorking};
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
@@ -200,13 +198,12 @@ PhaseId CampaignPhaseSwp::ucmTransferData(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::ucmTransferExit(Message& msg)
 {
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferExitReq* const ucmTransferExitReq = dynamic_cast<UcmTransferExitReq*>(&msg);
-    // if happen, ignore and stay in current phase
-    if (nullptr == ucmTransferExitReq) {
+    if (msg.getMsgId() != MsgId::kPmTransferExit) {
         Log_Error(m_paraRef.log) << "ucmTransferExitReq is null";
         return getPhaseId();
     }
+
+    const UcmTransferExitReq* const ucmTransferExitReq = static_cast<UcmTransferExitReq*>(&msg);
 
     // INFO: always success
     m_stream.close();
