@@ -20,6 +20,8 @@ endif()
 #setting QNX install path for firewall activation file
 set(QNX_INSTALL_PATH "$ENV{HR_TOP_DIR}/install/etc/init.d")
 set(FIREWALL_ACTIVATION_FILE "${CMAKE_CURRENT_SOURCE_DIR}/firewall.sh")
+#setting QNX install path for firewall activation file for plant use case.
+set(FIREWALL_PLANT_ACTIVATION_FILE "${CMAKE_CURRENT_SOURCE_DIR}/firewallplant.sh")
 
 message(STATUS "Security firewall config for QNX - Customer: ${CUSTOMER_VARIANT}")
 
@@ -106,4 +108,6 @@ add_custom_target(
     copy_firewall_activation_shell ALL
     COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_ACTIVATION_FILE} ${QNX_INSTALL_PATH}/firewall.sh
     COMMENT "Copying firewall.sh to ${QNX_INSTALL_PATH}/firewall.sh"
+    COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_PLANT_ACTIVATION_FILE} ${QNX_INSTALL_PATH}/firewallplant.sh
+    COMMENT "Copying firewallplant.sh to ${QNX_INSTALL_PATH}/firewallplant.sh"
 )
