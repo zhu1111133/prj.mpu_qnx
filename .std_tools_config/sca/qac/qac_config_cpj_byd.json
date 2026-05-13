@@ -16,10 +16,7 @@
 	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
 	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
 	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"        
-	    ],
-	    "TRANSLATION_UNITS_BLACKLIST": [
-	        ".*\\.conan2/.*",
-	        ".*chipcode/.*" ]
+	    ]
     },
     "cpj_byd_C_diff": {
         "QAC_PROJECT_PATH": "build/cpj_byd_C_diff/qac",
@@ -39,10 +36,7 @@
 	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
 	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
 	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"        
-	    ],
-	    "TRANSLATION_UNITS_BLACKLIST": [
-	        ".*\\.conan2/.*",
-	        ".*chipcode/.*" ]
+	    ]
     },
     "cpj_byd_CPP_full": {
         "QAC_PROJECT_PATH": "build/cpj_byd_CPP_full/qac",
@@ -59,10 +53,7 @@
 	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
 	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
 	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"        
-	    ],
-	    "TRANSLATION_UNITS_BLACKLIST": [
-	        ".*\\.conan2/.*",
-	        ".*chipcode/.*" ]
+	    ]
     },
     "cpj_byd_CPP_diff": {
         "QAC_PROJECT_PATH": "build/cpj_byd_CPP_diff/qac",        
@@ -87,9 +78,6 @@
 	        "system/ota_app/src/cpj_byd_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp",
 	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/Exe_OTAClient.cpp",
 	        "system/ota_app/src/cpj_byd_app/otaclient/Executable/src/componentsmanager.cpp"        
-	    ],
-	    "TRANSLATION_UNITS_BLACKLIST": [
-	        ".*\\.conan2/.*",
-	        ".*chipcode/.*" ]
+	    ]
     }
 }
