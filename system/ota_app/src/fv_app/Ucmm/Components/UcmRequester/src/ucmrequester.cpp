@@ -108,12 +108,8 @@ void UCMRequester::init() const
 void UCMRequester::reqTransferStart(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kPmTransferStart) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Error(m_paraRef.log) << "not UcmTransferStartReq message";
-        sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
-        return;
-    }
-    const UcmTransferStartReq* const ucmreq = static_cast<UcmTransferStartReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmTransferStartReq* const ucmreq = dynamic_cast<UcmTransferStartReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmTransferStartReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -126,7 +122,8 @@ void UCMRequester::reqTransferStart(Message& msg)
         return;
     }
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
-    auto future = m_araproxy->TransferStart(ucmreq->getSize());
+    /* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
+    ara::core::Future<ara::ucm::pkgmgr::OutputTransferStart> future = m_araproxy->TransferStart(ucmreq->getSize());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqTransferStart";
@@ -156,12 +153,8 @@ void UCMRequester::reqTransferStart(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqTransferData(Message& msg)
 {
-    if ((msg.getMsgId() != MsgId::kPmTransferData) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Error(m_paraRef.log) << "not UcmTransferDataReq message";
-        sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
-        return;
-    }
-    UcmTransferDataReq* const ucmreq = static_cast<UcmTransferDataReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    UcmTransferDataReq* const ucmreq = dynamic_cast<UcmTransferDataReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmTransferDataReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -179,7 +172,7 @@ void UCMRequester::reqTransferData(Message& msg)
     }
     //Log_Trace(m_paraRef.log) << "TransferData " << ucmreq->getSeqId();
     incTransferDataCnt();
-    auto future = m_araproxy->TransferData(ucmreq->getId(), ucmreq->getData(), ucmreq->getBlockCounter());
+    ara::core::Future<ara::ucm::pkgmgr::OutputTransferData> future = m_araproxy->TransferData(ucmreq->getId(), ucmreq->getData(), ucmreq->getBlockCounter());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqTransferData";
@@ -212,12 +205,8 @@ void UCMRequester::reqTransferData(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqTransferExit(Message& msg)
 {
-    if ((msg.getMsgId() != MsgId::kPmTransferExit) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Error(m_paraRef.log) << "not UcmTransferExitReq message";
-        sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
-        return;
-    }
-    const UcmTransferExitReq* const ucmreq = static_cast<UcmTransferExitReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmTransferExitReq* const ucmreq = dynamic_cast<UcmTransferExitReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmTransferExitReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -233,7 +222,7 @@ void UCMRequester::reqTransferExit(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    auto future = m_araproxy->TransferExit(ucmreq->getId());
+    ara::core::Future<ara::ucm::pkgmgr::OutputTransferExit> future = m_araproxy->TransferExit(ucmreq->getId());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqTransferExit";
@@ -273,12 +262,8 @@ void UCMRequester::reqTransferExit(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqProcessSwPackage(Message& msg)
 {
-    if ((msg.getMsgId() != MsgId::kPmProcessSwPackage) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Error(m_paraRef.log) << "not UcmProcessSwPackageReq message";
-        sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
-        return;
-    }
-    const UcmProcessSwPackageReq* const ucmreq = static_cast<UcmProcessSwPackageReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmProcessSwPackageReq* const ucmreq = dynamic_cast<UcmProcessSwPackageReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmProcessSwPackageReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -294,7 +279,7 @@ void UCMRequester::reqProcessSwPackage(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    auto future = m_araproxy->ProcessSwPackage(ucmreq->getId());
+    ara::core::Future<ara::ucm::pkgmgr::OutputProcessSwPackage> future = m_araproxy->ProcessSwPackage(ucmreq->getId());
     // wait_for will return immediately once future is ready
     // Workaround: There is bug in ara::com communication between master and slave: if the method call needs more than 10 minutes, requester
     // never receives the response from provider. We wait less time than otaclient(30 minutes) here, then we won't block revert reqRevertProcessedSwPackages()
@@ -332,12 +317,8 @@ void UCMRequester::reqProcessSwPackage(Message& msg)
 void UCMRequester::reqRevertProcessedSwPackages(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kPmRevertProcessedSwPackages) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesReq message";
-        sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
-        return;
-    }
-    const UcmRevertProcessedSwPackagesReq* const ucmreq = static_cast<UcmRevertProcessedSwPackagesReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmRevertProcessedSwPackagesReq* const ucmreq = dynamic_cast<UcmRevertProcessedSwPackagesReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -352,7 +333,7 @@ void UCMRequester::reqRevertProcessedSwPackages(Message& msg)
         return;
     }
     Log_Info(m_paraRef.log) << m_ucmId << " reverting";
-    auto future = m_araproxy->RevertProcessedSwPackages();
+    ara::core::Future<ara::ucm::pkgmgr::OutputRevertProcessedSwPackages> future = m_araproxy->RevertProcessedSwPackages();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at(30 minutes) UCMRequester::reqRevertProcessedSwPackages";
@@ -388,12 +369,8 @@ void UCMRequester::reqRevertProcessedSwPackages(Message& msg)
 void UCMRequester::reqRollback(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kPmRollback) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Error(m_paraRef.log) << "not UcmRollbackReq message";
-        sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
-        return;
-    }
-    const UcmRollbackReq* const ucmreq = static_cast<UcmRollbackReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmRollbackReq* const ucmreq = dynamic_cast<UcmRollbackReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmRollbackReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -409,7 +386,7 @@ void UCMRequester::reqRollback(Message& msg)
         return;
     }
     Log_Info(m_paraRef.log) << m_ucmId << " rollbacking";
-    auto future = m_araproxy->Rollback();
+    ara::core::Future<ara::ucm::pkgmgr::OutputRollback> future = m_araproxy->Rollback();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqRollback";
@@ -444,12 +421,8 @@ void UCMRequester::reqRollback(Message& msg)
 void UCMRequester::reqActivate(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kPmActivate) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Error(m_paraRef.log) << "not UcmActivateReq message";
-        sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
-        return;
-    }
-    const UcmActivateReq* const ucmreq = static_cast<UcmActivateReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmActivateReq* const ucmreq = dynamic_cast<UcmActivateReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmActivateReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -464,7 +437,7 @@ void UCMRequester::reqActivate(Message& msg)
         return;
     }
     Log_Info(m_paraRef.log) << m_ucmId << " activating";
-    auto future = m_araproxy->Activate();
+    ara::core::Future<ara::ucm::pkgmgr::OutputActivate> future = m_araproxy->Activate();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqActivate";
@@ -498,12 +471,8 @@ void UCMRequester::reqActivate(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMRequester::reqFinish(Message& msg)
 {
-    if ((msg.getMsgId() != MsgId::kPmFinish) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Error(m_paraRef.log) << "not UcmFinishReq message";
-        sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
-        return;
-    }
-    const UcmFinishReq* const ucmreq = static_cast<UcmFinishReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmFinishReq* const ucmreq = dynamic_cast<UcmFinishReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmFinishReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -520,7 +489,7 @@ void UCMRequester::reqFinish(Message& msg)
 
     Log_Info(m_paraRef.log) << m_ucmId << " finishing";
 
-    auto future = m_araproxy->Finish();
+    ara::core::Future<ara::ucm::pkgmgr::OutputFinish> future = m_araproxy->Finish();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << "Timeout at(30 minutes) UCMRequester::reqFinish";

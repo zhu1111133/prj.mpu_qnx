@@ -32,20 +32,6 @@ namespace bsw
 {
 namespace ucmm
 {
-namespace {
-const Map<FuncHistory::StsId, String> funcHistoryStsMapStr =
-    {
-        {FuncHistory::StsId::kIdle, "kIdle"},
-        {FuncHistory::StsId::kGetHistory, "kGetHistory"},
-    };
-} // namespace
-
-std::ostringstream& operator<<(std::ostringstream& out, const FuncHistory::StsId& stsId)
-{
-    out << "StsId::" << funcHistoryStsMapStr.at(stsId);
-    return out;
-}
-
 FuncId FuncHistory::changeSts(const StsId stsId)
 {
     m_stsId = stsId;
@@ -74,11 +60,8 @@ FuncId FuncHistory::proc(Message& msg)
 FuncId FuncHistory::vpmGetCampaignHistory(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kVpmGetCampaignHistory) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VpmGetCampaignHistoryReq msg";
-        return changeSts(StsId::kIdle);
-    }
-    const VpmGetCampaignHistoryReq* const rmsg = static_cast<VpmGetCampaignHistoryReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VpmGetCampaignHistoryReq* const rmsg = dynamic_cast<VpmGetCampaignHistoryReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmGetCampaignHistoryReq msg";
         return changeSts(StsId::kIdle);
@@ -93,13 +76,10 @@ FuncId FuncHistory::vpmGetCampaignHistory(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncHistory::pmGetHistory(Message& msg)
 {
-    if ((msg.getMsgId() != MsgId::kPmGetHistory) || (msg.getMsgType() != MsgType::kPrcRes)) {
-        Log_Warn(m_paraRef.log) << "not UcmGetHistoryRes msg";
-        return changeSts(StsId::kIdle);
-    }
-    const UcmGetHistoryRes* const rmsg = static_cast<UcmGetHistoryRes*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmGetHistoryRes* const rmsg = dynamic_cast<UcmGetHistoryRes*>(&msg);
     if (rmsg == nullptr) {
-        Log_Warn(m_paraRef.log) << "not UcmGetHistoryRes msg";
+        Log_Warn(m_paraRef.log) << "not VpmGetCampaignHistoryReq msg";
         return changeSts(StsId::kIdle);
     }
 

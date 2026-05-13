@@ -65,8 +65,7 @@ VsmProvider::~VsmProvider()
 }
 
 // coco begin validated: All methods require VsmProvider instance which inherits ara::com VehicleStateManagerSkeleton; untestable without ara::com runtime.
-namespace {
-ara::core::String safetyStatesToString(SafetyStatesVectorType const& states)
+static ara::core::String safetyStatesToString(SafetyStatesVectorType const& states) // PRQA S 2314 # Static function for internal use only.
 {
     ara::core::Map<SafetyStatesType, ara::core::String> SafetyStateStrMap = {
         {SafetyStatesType::Safe, "Safe"},
@@ -84,7 +83,6 @@ ara::core::String safetyStatesToString(SafetyStatesVectorType const& states)
     }
     return ret + "}";
 }
-} // namespace
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<OutputSafetyState> VsmProvider::SafetyState(const SafetyStatesVectorType input0) /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
@@ -213,24 +211,24 @@ void VsmProvider::resVehicleCheck(const Message& msg) const
 void VsmProvider::setSafetyConditions(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kVsmSafetyConditions) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VsmSafetyConditionsReq msg";
-        return;
-    }
-    auto* const vsmReq = static_cast<VsmSafetyConditionsReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VsmSafetyConditionsReq* const vsmReq = dynamic_cast<VsmSafetyConditionsReq*>(&msg);
     if (vsmReq != nullptr) {
         setSafetyConditionsInner(vsmReq->getSafetyConditions());
     }
+    else {
+        Log_Warn(m_paraRef.log) << "not VsmSafetyConditionsReq msg";
+    }
 }
 
-void VsmProvider::setSafetyConditionsInner(const SafetyConditionsVectorType& safetyConditions)
+void VsmProvider::setSafetyConditionsInner(const SafetyConditionsVectorType& safety_conditions) /*PRQA S 2017 EOF*/
 {
     STUB;
     std::ostringstream oss;
-    oss << "vsmrequester <- vsmprovider: SafetyConditions = " << toString(safetyConditions);
+    oss << "vsmrequester <- vsmprovider: SafetyConditions = " << toString(safety_conditions);
     Log_Debug(m_paraRef.log) << oss.str();
 
-    m_currSftyConds = safetyConditions;
+    m_currSftyConds = safety_conditions;
     // SafetyConditions should not be persisted as it always comes from the vehicle package
 
     // XXX workaround for missing event between OTAClient <--> UCMM

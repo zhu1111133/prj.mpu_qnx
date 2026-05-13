@@ -31,14 +31,7 @@
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
-using bosch::bsw::ucmm::ARATypes::CampaignStateType;
-using bosch::bsw::ucmm::ARATypes::PackageManagerStatusType;
-using bosch::bsw::ucmm::ARATypes::SafetyConditions;
-using bosch::bsw::ucmm::ARATypes::SafetyStatesType;
-using bosch::bsw::ucmm::ARATypes::SafetyStatesVectorType;
-using bosch::bsw::ucmm::ARATypes::SwNameVersionType;
-using bosch::bsw::ucmm::ARATypes::TransferIdType;
-using bosch::bsw::ucmm::ARATypes::TransferStateType;
+using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
 
 namespace
 {
@@ -61,23 +54,6 @@ namespace ucmm
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::kNewSeqId;
 const String UCM_DELIM = " ";
-
-namespace {
-const Map<CampaignPhaseSwp::StsId, String> swpStsMapStr =
-    {
-        {CampaignPhaseSwp::StsId::kIdle, "kIdle"},
-        {CampaignPhaseSwp::StsId::kApproving, "kApproving"},
-        {CampaignPhaseSwp::StsId::kWorking, "kWorking"},
-        {CampaignPhaseSwp::StsId::kWaitReady, "kWaitReady"},
-        {CampaignPhaseSwp::StsId::kDone, "kDone"},
-    };
-} // namespace
-
-std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseSwp::StsId& stsId)
-{
-    out << "StsId::" << swpStsMapStr.at(stsId);
-    return out;
-}
 
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
@@ -337,8 +313,7 @@ void CampaignPhaseSwp::resumeStepProc()
     Log_Debug(m_paraRef.log) << oss.str();
 
     Int32 count = 1;
-    const auto rsvProcList = m_transferMgr->getRsvProcList();
-    for (auto& tid : rsvProcList) {
+    for (auto& tid : m_transferMgr->getRsvProcList()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
         Log_Debug(m_paraRef.log) << "Processing package {" << count << "/" << size << "}";
         count = count + 1;
         processSwPackageReq(tid);
@@ -404,14 +379,8 @@ PhaseId CampaignPhaseSwp::campaignCmpVp(const Message& msg)
 PhaseId CampaignPhaseSwp::vpmTransferStart(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kVpmTransferStart) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Error(m_paraRef.log) << "not VpmTransferStartReq msg";
-        m_event.sendEvent(msg.getSeqId(),
-                          EventId::EventUcmmProvider,
-                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferStart), swupdate::com::ErrorCode::WrongMessageType));
-        return changeSts(m_stsId);
-    }
-    const VpmTransferStartReq* const rmsg = static_cast<VpmTransferStartReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VpmTransferStartReq* const rmsg = dynamic_cast<VpmTransferStartReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not VpmTransferStartReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -446,14 +415,8 @@ PhaseId CampaignPhaseSwp::vpmTransferStart(Message& msg)
 PhaseId CampaignPhaseSwp::pmTransferStart(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kPmTransferStart) || (msg.getMsgType() != MsgType::kPrcRes)) {
-        Log_Warn(m_paraRef.log) << "not UcmTransferStartRes msg";
-        m_event.sendEvent(msg.getSeqId(),
-                          EventId::EventUcmmProvider,
-                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferStart), swupdate::com::ErrorCode::WrongMessageType));
-        return changeSts(m_stsId);
-    }
-    const UcmTransferStartRes* const rmsg = static_cast<UcmTransferStartRes*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmTransferStartRes* const rmsg = dynamic_cast<UcmTransferStartRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmTransferStartRes msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -489,14 +452,8 @@ PhaseId CampaignPhaseSwp::pmTransferStart(Message& msg)
 PhaseId CampaignPhaseSwp::vpmTransferData(Message& msg)
 {
     //STUB;
-    if ((msg.getMsgId() != MsgId::kVpmTransferData) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VpmTransferDataReq msg";
-        m_event.sendEvent(msg.getSeqId(),
-                          EventId::EventUcmmProvider,
-                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferData), swupdate::com::ErrorCode::WrongMessageType));
-        return changeSts(m_stsId);
-    }
-    VpmTransferDataReq* const rmsg = static_cast<VpmTransferDataReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    VpmTransferDataReq* const rmsg = dynamic_cast<VpmTransferDataReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferDataReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -533,14 +490,8 @@ PhaseId CampaignPhaseSwp::vpmTransferData(Message& msg)
 PhaseId CampaignPhaseSwp::pmTransferData(Message& msg)
 {
     //STUB;
-    if ((msg.getMsgId() != MsgId::kPmTransferData) || (msg.getMsgType() != MsgType::kPrcRes)) {
-        Log_Warn(m_paraRef.log) << "not UcmTransferDataRes msg";
-        m_event.sendEvent(msg.getSeqId(),
-                          EventId::EventUcmmProvider,
-                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferData), swupdate::com::ErrorCode::WrongMessageType));
-        return changeSts(m_stsId);
-    }
-    const UcmTransferDataRes* const rmsg = static_cast<UcmTransferDataRes*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmTransferDataRes* const rmsg = dynamic_cast<UcmTransferDataRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmTransferDataRes msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -569,14 +520,8 @@ PhaseId CampaignPhaseSwp::pmTransferData(Message& msg)
 PhaseId CampaignPhaseSwp::vpmTransferExit(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kVpmTransferExit) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VpmTransferExitReq msg";
-        m_event.sendEvent(msg.getSeqId(),
-                          EventId::EventUcmmProvider,
-                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::WrongMessageType));
-        return changeSts(m_stsId);
-    }
-    const VpmTransferExitReq* const rmsg = static_cast<VpmTransferExitReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VpmTransferExitReq* const rmsg = dynamic_cast<VpmTransferExitReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferExitReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -613,14 +558,8 @@ PhaseId CampaignPhaseSwp::pmTransferExit(Message& msg)
 {
     STUB;
     StsId stsId{StsId::kWorking};
-    if ((msg.getMsgId() != MsgId::kPmTransferExit) || (msg.getMsgType() != MsgType::kPrcRes)) {
-        Log_Warn(m_paraRef.log) << "not UcmTransferExitRes msg";
-        m_event.sendEvent(msg.getSeqId(),
-                          EventId::EventUcmmProvider,
-                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::WrongMessageType));
-        return changeSts(stsId);
-    }
-    const UcmTransferExitRes* const rmsg = static_cast<UcmTransferExitRes*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmTransferExitRes* const rmsg = dynamic_cast<UcmTransferExitRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmTransferExitRes msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -653,11 +592,8 @@ PhaseId CampaignPhaseSwp::pmProcessSwPackage(Message& msg)
 {
     STUB;
     StsId stsId{StsId::kWorking};
-    if ((msg.getMsgId() != MsgId::kPmProcessSwPackage) || (msg.getMsgType() != MsgType::kPrcRes)) {
-        Log_Warn(m_paraRef.log) << "not UcmProcessSwPackageRes msg";
-        return changeSts(stsId);
-    }
-    const UcmProcessSwPackageRes* const rmsg = static_cast<UcmProcessSwPackageRes*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmProcessSwPackageRes* const rmsg = dynamic_cast<UcmProcessSwPackageRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmProcessSwPackageRes msg";
         return changeSts(stsId);
@@ -697,11 +633,8 @@ PhaseId CampaignPhaseSwp::pmProcessSwPackage(Message& msg)
 PhaseId CampaignPhaseSwp::vpmDeleteTransfer(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kVpmDeleteTransfer) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VpmDeleteTransferReq msg";
-        return changeSts(m_stsId);
-    }
-    const VpmDeleteTransferReq* const rmsg = static_cast<VpmDeleteTransferReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VpmDeleteTransferReq* const rmsg = dynamic_cast<VpmDeleteTransferReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmDeleteTransferReq msg";
         return changeSts(m_stsId);
@@ -729,11 +662,8 @@ PhaseId CampaignPhaseSwp::vpmDeleteTransfer(Message& msg)
 PhaseId CampaignPhaseSwp::pmDeleteTransfer(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kPmDeleteTransfer) || (msg.getMsgType() != MsgType::kPrcRes)) {
-        Log_Warn(m_paraRef.log) << "not UcmDeleteTransferRes msg";
-        return changeSts(m_stsId);
-    }
-    const UcmDeleteTransferRes* const rmsg = static_cast<UcmDeleteTransferRes*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmDeleteTransferRes* const rmsg = dynamic_cast<UcmDeleteTransferRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmDeleteTransferRes msg";
         return changeSts(m_stsId);
@@ -757,19 +687,15 @@ PhaseId CampaignPhaseSwp::pmDeleteTransfer(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vdaGetSwProcessProgress(Message& msg)
 {
-    if ((msg.getMsgId() != MsgId::kVdaGetSwProcessProgress) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VdaGetSwProcessProgressReq msg";
-        return changeSts(m_stsId);
-    }
-    const VdaGetSwProcessProgressReq* const rmsg = static_cast<VdaGetSwProcessProgressReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VdaGetSwProcessProgressReq* const rmsg = dynamic_cast<VdaGetSwProcessProgressReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VdaGetSwProcessProgressReq msg";
         return changeSts(m_stsId);
     }
 
     const swupdate::com::SeqId seqid = rmsg->getSeqId();
-    auto processingList = m_transferMgr->getProcessingList();
-    for (auto& tid : processingList) {
+    for (auto& tid : m_transferMgr->getProcessingList()) { //PRQA S 4691 # Range-based for with multiple calls, safe in this context
         const TransferIdType tid_temp = tid;
         UcmId ucmid = m_pkgMgr->getUcmId(tid);
 
@@ -789,11 +715,8 @@ PhaseId CampaignPhaseSwp::vdaGetSwProcessProgress(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::pmGetSwProcessProgress(Message& msg)
 {
-    if ((msg.getMsgId() != MsgId::kPmGetSwProcessProgress) || (msg.getMsgType() != MsgType::kPrcRes)) {
-        Log_Warn(m_paraRef.log) << "not UcmGetSwProcessProgressRes msg";
-        return changeSts(m_stsId);
-    }
-    const UcmGetSwProcessProgressRes* const rmsg = static_cast<UcmGetSwProcessProgressRes*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmGetSwProcessProgressRes* const rmsg = dynamic_cast<UcmGetSwProcessProgressRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmGetSwProcessProgressRes msg";
         return changeSts(m_stsId);
@@ -819,11 +742,8 @@ PhaseId CampaignPhaseSwp::vpmCancel(Message& msg)
 {
     STUB;
     StsId stsId{m_stsId};
-    if ((msg.getMsgId() != MsgId::kVpmCancel) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VpmCancelReq msg";
-        return changeSts(stsId);
-    }
-    const VpmCancelReq* const rmsg = static_cast<VpmCancelReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VpmCancelReq* const rmsg = dynamic_cast<VpmCancelReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmCancelReq msg";
         return changeSts(stsId);
@@ -858,11 +778,8 @@ PhaseId CampaignPhaseSwp::vpmRevert(const Message& msg)
 PhaseId CampaignPhaseSwp::pmCurrentStatus(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kPmCurrentStatus) || (msg.getMsgType() != MsgType::kEvtInd)) {
-        Log_Error(m_paraRef.log) << "not UcmCurrentStatusInd msg";
-        return changeSts(m_stsId);
-    }
-    const UcmCurrentStatusInd* const rmsg = static_cast<UcmCurrentStatusInd*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(m_stsId);
@@ -872,8 +789,7 @@ PhaseId CampaignPhaseSwp::pmCurrentStatus(Message& msg)
     return changeSts(m_stsId);
 }
 
-namespace {
-String ToString(SafetyStatesVectorType const& states)
+static String ToString(SafetyStatesVectorType const& states) // PRQA S 2314 # Static function for internal use only.
 {
     Map<SafetyStatesType, String> SafetyStateStrMap = {
         {SafetyStatesType::Safe, "Safe"},
@@ -891,18 +807,14 @@ String ToString(SafetyStatesVectorType const& states)
     }
     return ret + "}";
 }
-} // namespace
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::vdaDriverApproval(Message& msg)
 {
     STUB;
     StsId stsId{StsId::kApproving};
-    if ((msg.getMsgId() != MsgId::kVdaDriverApproval) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VdaDriverApprovalReq msg";
-        return changeSts(stsId);
-    }
-    const VdaDriverApprovalReq* const rmsg = static_cast<VdaDriverApprovalReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VdaDriverApprovalReq* const rmsg = dynamic_cast<VdaDriverApprovalReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VdaDriverApprovalReq msg";
         return changeSts(stsId);
@@ -951,11 +863,8 @@ PhaseId CampaignPhaseSwp::vsmSafetyState(Message& msg)
 {
     STUB;
     StsId stsId{m_stsId};
-    if ((msg.getMsgId() != MsgId::kVsmSafetyState) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
-        return changeSts(stsId);
-    }
-    const VsmSafetyStateReq* const rmsg = static_cast<VsmSafetyStateReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VsmSafetyStateReq* const rmsg = dynamic_cast<VsmSafetyStateReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
         return changeSts(stsId);
@@ -1012,11 +921,8 @@ PhaseId CampaignPhaseSwp::pmCurrentStatusWr(Message& msg)
 {
     STUB;
     StsId stsId{m_stsId};
-    if ((msg.getMsgId() != MsgId::kPmCurrentStatus) || (msg.getMsgType() != MsgType::kEvtInd)) {
-        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
-        return changeSts(stsId);
-    }
-    const UcmCurrentStatusInd* const rmsg = static_cast<UcmCurrentStatusInd*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(stsId);

@@ -37,28 +37,7 @@ namespace bsw
 {
 namespace ucmm
 {
-using ARATypes::CampaignStateType;
-using ARATypes::SafetyConditions;
-using ARATypes::SafetyStatesType;
-using ARATypes::SafetyStatesVectorType;
-using ARATypes::TransferIdType;
-
-namespace {
-const Map<CampaignPhaseActivate::StsId, String> activateStsMapStr =
-    {
-        {CampaignPhaseActivate::StsId::kIdle, "kIdle"},
-        {CampaignPhaseActivate::StsId::kApproving, "kApproving"},
-        {CampaignPhaseActivate::StsId::kWorking, "kWorking"},
-        {CampaignPhaseActivate::StsId::kCancelling, "kCancelling"},
-        {CampaignPhaseActivate::StsId::kDone, "kDone"},
-    };
-} // namespace
-
-std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseActivate::StsId& stsId)
-{
-    out << "StsId::" << activateStsMapStr.at(stsId);
-    return out;
-}
+using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
 
 PhaseId CampaignPhaseActivate::changeSts(const StsId stsId)
 {
@@ -200,11 +179,8 @@ PhaseId CampaignPhaseActivate::pmActivateRes(Message& msg)
 {
     STUB;
     StsId stsId{StsId::kWorking};
-    if ((msg.getMsgId() != MsgId::kPmActivate) || (msg.getMsgType() != MsgType::kPrcRes)) {
-        Log_Warn(m_paraRef.log) << "not UcmActivateRes msg";
-        return changeSts(stsId);
-    }
-    const UcmActivateRes* const rmsg = static_cast<UcmActivateRes*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmActivateRes* const rmsg = dynamic_cast<UcmActivateRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmActivateRes msg";
         return changeSts(stsId);
@@ -294,11 +270,8 @@ PhaseId CampaignPhaseActivate::vpmCancelWk(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::pmCurrentStatusIdle(Message& msg)
 {
-    if ((msg.getMsgId() != MsgId::kPmCurrentStatus) || (msg.getMsgType() != MsgType::kEvtInd)) {
-        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
-        return changeSts(m_stsId);
-    }
-    const UcmCurrentStatusInd* const rmsg = static_cast<UcmCurrentStatusInd*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(m_stsId);
@@ -340,8 +313,7 @@ PhaseId CampaignPhaseActivate::pmCurrentStatusIdle(Message& msg)
 //}
 //#endif
 
-namespace {
-String ToString(SafetyStatesVectorType const& states)
+static String ToString(SafetyStatesVectorType const& states)// PRQA S 2314 # Static function for internal use only.
 {
     Map<SafetyStatesType, String> SafetyStateStrMap = {
         {SafetyStatesType::Safe, "Safe"},
@@ -359,17 +331,13 @@ String ToString(SafetyStatesVectorType const& states)
     }
     return ret + "}";
 }
-} // namespace
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vdaDriverApproval(Message& msg)
 {
     STUB;
-    if ((msg.getMsgId() != MsgId::kVdaDriverApproval) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VdaDriverApprovalReq msg";
-        return changeSts(m_stsId);
-    }
-    const VdaDriverApprovalReq* const rmsg = static_cast<VdaDriverApprovalReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VdaDriverApprovalReq* const rmsg = dynamic_cast<VdaDriverApprovalReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VdaDriverApprovalReq msg";
         return changeSts(m_stsId);
@@ -415,11 +383,8 @@ PhaseId CampaignPhaseActivate::vsmSafetyState(Message& msg)
 {
     STUB;
     StsId stsId{m_stsId};
-    if ((msg.getMsgId() != MsgId::kVsmSafetyState) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
-        return changeSts(stsId);
-    }
-    const VsmSafetyStateReq* const rmsg = static_cast<VsmSafetyStateReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VsmSafetyStateReq* const rmsg = dynamic_cast<VsmSafetyStateReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
         return changeSts(stsId);

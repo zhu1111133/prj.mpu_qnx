@@ -34,23 +34,7 @@ namespace bsw
 {
 namespace ucmm
 {
-using ARATypes::CampaignStateType;
-
-namespace {
-const Map<CampaignPhaseFinish::StsId, String> finishStsMapStr =
-    {
-        {CampaignPhaseFinish::StsId::kIdle, "kIdle"},
-        {CampaignPhaseFinish::StsId::kVehicleChecking, "kVehicleChecking"},
-        {CampaignPhaseFinish::StsId::kFinishing, "kFinishing"},
-        {CampaignPhaseFinish::StsId::kDone, "kDone"},
-    };
-} // namespace
-
-std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseFinish::StsId& stsId)
-{
-    out << "StsId::" << finishStsMapStr.at(stsId);
-    return out;
-}
+using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
 
 PhaseId CampaignPhaseFinish::changeSts(const StsId stsId)
 {
@@ -140,11 +124,8 @@ PhaseId CampaignPhaseFinish::vsmVehicleCheck(Message& msg)
 {
     STUB;
     const StsId stsId{m_stsId};
-    if ((msg.getMsgId() != MsgId::kVsmVehicleCheck) || (msg.getMsgType() != MsgType::kPrcReq)) {
-        Log_Warn(m_paraRef.log) << "not VsmVehicleCheckReq msg";
-        return changeSts(stsId);
-    }
-    const VsmVehicleCheckReq* const rmsg = static_cast<VsmVehicleCheckReq*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VsmVehicleCheckReq* const rmsg = dynamic_cast<VsmVehicleCheckReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VsmVehicleCheckReq msg";
         return changeSts(stsId);
@@ -186,11 +167,8 @@ PhaseId CampaignPhaseFinish::vehicleCheckDone(Message& msg)
 {
     STUB;
     StsId stsId{m_stsId};
-    if ((msg.getMsgId() != MsgId::kVehicleCheckDone) || (msg.getMsgType() != MsgType::kEvtInd)) {
-        Log_Warn(m_paraRef.log) << "not VehicleCheckDoneInd msg";
-        return changeSts(stsId);
-    }
-    const VehicleCheckDoneInd* const rmsg = static_cast<VehicleCheckDoneInd*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const VehicleCheckDoneInd* const rmsg = dynamic_cast<VehicleCheckDoneInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VehicleCheckDoneInd msg";
         return changeSts(stsId);
@@ -214,11 +192,8 @@ PhaseId CampaignPhaseFinish::rollbackDone(Message& msg)
 {
     STUB;
     StsId stsId{m_stsId};
-    if ((msg.getMsgId() != MsgId::kRollbackDone) || (msg.getMsgType() != MsgType::kEvtInd)) {
-        Log_Warn(m_paraRef.log) << "not RollbackDoneInd msg";
-        return changeSts(stsId);
-    }
-    const RollbackDoneInd* const rmsg = static_cast<RollbackDoneInd*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const RollbackDoneInd* const rmsg = dynamic_cast<RollbackDoneInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not RollbackDoneInd msg";
         return changeSts(stsId);
@@ -236,11 +211,8 @@ PhaseId CampaignPhaseFinish::pmFinishRes(Message& msg)
 {
     STUB;
     StsId stsId{m_stsId};
-    if ((msg.getMsgId() != MsgId::kPmFinish) || (msg.getMsgType() != MsgType::kPrcRes)) {
-        Log_Warn(m_paraRef.log) << "not UcmFinishRes msg";
-        return changeSts(stsId);
-    }
-    const UcmFinishRes* const rmsg = static_cast<UcmFinishRes*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmFinishRes* const rmsg = dynamic_cast<UcmFinishRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmFinishRes msg";
         return changeSts(stsId);
@@ -282,11 +254,8 @@ PhaseId CampaignPhaseFinish::pmCurrentStatusIdle(Message& msg)
 {
     STUB;
 
-    if ((msg.getMsgId() != MsgId::kPmCurrentStatus) || (msg.getMsgType() != MsgType::kEvtInd)) {
-        Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
-        return changeSts(m_stsId);
-    }
-    const UcmCurrentStatusInd* const rmsg = static_cast<UcmCurrentStatusInd*>(&msg);
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(m_stsId);
