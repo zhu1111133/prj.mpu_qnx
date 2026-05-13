@@ -2,29 +2,20 @@
 #define ARA_DIAG_UDS_NRC_ERROR_DOMAIN_H_INCLUDED
 
 #include <cstdint>
-namespace ara {
 
+namespace ara {
 namespace diag {
 
-/**
- * @brief Specifies the types of internal errors that can occur upon calling
- * Offer or ReportMonitorAction.
- *
- * @traceid{SWS_DM_00526}@tracestatus{draft}
- * @uptrace{RS_AP_00119}
- * @uptrace{RS_AP_00125}
- */
 enum class DiagUdsNrcErrc : int32_t
 {
-   kConditionsNotCorrect                                   = 0x22, ///< According to ISO.
+   kIncorrectMessageLengthOrInvalidFormat                 = 0x13,
+   kConditionsNotCorrect                                   = 0x22,
    kRequestSequenceError                                   = 0x24,
-                                       
+   kRequestOutOfRange                                      = 0x31,
+   kGeneralProgrammingFailure                               = 0x72,
 };
 
+} // namespace diag
+} // namespace ara
 
-
-
-} //namespace diag
-
-} //namespace ara
 #endif

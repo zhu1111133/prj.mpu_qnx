@@ -24,7 +24,10 @@ enum class SecurityAccessIpcMode : std::uint8_t
     kGetSeedFailure = 0U,
     kGetSeedSuccess,
     kCompareValid,
-    kCompareInvalid
+    kCompareInvalid,
+    kGetSeedWrongPositiveResponse,
+    kCompareIpcFailWithPositiveResponse,
+    kCompareWrongSidWithValidSubfunc
 };
 
 SecurityAccessIpcMode g_security_access_mode = SecurityAccessIpcMode::kGetSeedFailure;
@@ -44,9 +47,18 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg,
     {
         if (g_security_access_mode == SecurityAccessIpcMode::kGetSeedSuccess ||
             g_security_access_mode == SecurityAccessIpcMode::kCompareValid ||
-            g_security_access_mode == SecurityAccessIpcMode::kCompareInvalid)
+            g_security_access_mode == SecurityAccessIpcMode::kCompareInvalid ||
+            g_security_access_mode == SecurityAccessIpcMode::kCompareIpcFailWithPositiveResponse ||
+            g_security_access_mode == SecurityAccessIpcMode::kCompareWrongSidWithValidSubfunc)
         {
             response_msg[ARRAY_INDEX_0] = POS_RESP_SECURITY_ACCESS;
+            response_msg[2] = 0x12U;
+            response_msg[3] = 0x34U;
+            return IpcResult::Ok;
+        }
+        if (g_security_access_mode == SecurityAccessIpcMode::kGetSeedWrongPositiveResponse)
+        {
+            response_msg[ARRAY_INDEX_0] = 0x00U;
             response_msg[2] = 0x12U;
             response_msg[3] = 0x34U;
             return IpcResult::Ok;
@@ -56,11 +68,25 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg,
         return IpcResult::NotOk;
     }
 
-    if (request_msg.size() >= 4U && request_msg[1] == SEC_LEVEL1_SUBFUN_02)
+        if (request_msg.size() >= 4U && request_msg[1] == SEC_LEVEL1_SUBFUN_02)
     {
         if (g_security_access_mode == SecurityAccessIpcMode::kCompareValid)
         {
             response_msg[ARRAY_INDEX_0] = POS_RESP_SECURITY_ACCESS;
+            response_msg[ARRAY_INDEX_1] = SEC_LEVEL1_SUBFUN_02;
+            return IpcResult::Ok;
+        }
+
+        if (g_security_access_mode == SecurityAccessIpcMode::kCompareIpcFailWithPositiveResponse)
+        {
+            response_msg[ARRAY_INDEX_0] = POS_RESP_SECURITY_ACCESS;
+            response_msg[ARRAY_INDEX_1] = SEC_LEVEL1_SUBFUN_02;
+            return IpcResult::NotOk;
+        }
+
+        if (g_security_access_mode == SecurityAccessIpcMode::kCompareWrongSidWithValidSubfunc)
+        {
+            response_msg[ARRAY_INDEX_0] = 0x00U;
             response_msg[ARRAY_INDEX_1] = SEC_LEVEL1_SUBFUN_02;
             return IpcResult::Ok;
         }
@@ -210,6 +236,76 @@ TEST_F(SecurityAccessApplTest, EQ1A1_CompareKeyReturnsInvalidWhenResponseDoesNot
     EXPECT_EQ(g_security_access_requests[1][1], SEC_LEVEL1_SUBFUN_02);
     EXPECT_EQ(g_security_access_requests[1][2], 0x55U);
     EXPECT_EQ(g_security_access_requests[1][3], 0x66U);
+}
+
+TEST_F(SecurityAccessApplTest, EQ1A1_GetSeedTakesErrorPathWhenIpcIsOkButPositiveSidIsMissing)
+{
+    SecurityAccessAppl handler(rootCtx);
+    g_security_access_mode = SecurityAccessIpcMode::kGetSeedWrongPositiveResponse;
+    const std::vector<std::uint8_t> requestData{};
+
+    auto future = handler.GetSeed(
+        ara::core::Span<const std::uint8_t>(requestData),
+        metaInfo,
+        cancellationHandler);
+    (void)future;
+
+    EXPECT_EQ(g_security_access_requests.size(), 1U);
+    EXPECT_EQ(g_security_access_requests[0].size(), 2U);
+    EXPECT_EQ(g_security_access_requests[0][0], SID_SECURITY_ACCESS);
+    EXPECT_EQ(g_security_access_requests[0][1], SEC_LEVEL1_SUBFUN_01);
+}
+
+TEST_F(SecurityAccessApplTest, EQ1A1_CompareKeyReturnsInvalidWhenIpcFailsEvenWithPositivePayload)
+{
+    SecurityAccessAppl handler(rootCtx);
+    g_security_access_mode = SecurityAccessIpcMode::kCompareIpcFailWithPositiveResponse;
+    const std::vector<std::uint8_t> requestData{};
+    const std::vector<std::uint8_t> key{0x21U, 0x43U};
+
+    auto seedFuture = handler.GetSeed(
+        ara::core::Span<const std::uint8_t>(requestData),
+        metaInfo,
+        cancellationHandler);
+    (void)seedFuture;
+
+    auto compareFuture = handler.CompareKey(
+        ara::core::Span<const std::uint8_t>(key),
+        metaInfo,
+        cancellationHandler);
+
+    EXPECT_EQ(compareFuture.get(), KeyCompareResultType::kKeyInvalid);
+    EXPECT_EQ(g_security_access_requests.size(), 2U);
+    EXPECT_EQ(g_security_access_requests[1][0], SID_SECURITY_ACCESS);
+    EXPECT_EQ(g_security_access_requests[1][1], SEC_LEVEL1_SUBFUN_02);
+    EXPECT_EQ(g_security_access_requests[1][2], 0x21U);
+    EXPECT_EQ(g_security_access_requests[1][3], 0x43U);
+}
+
+TEST_F(SecurityAccessApplTest, EQ1A1_CompareKeyReturnsInvalidWhenSidIsWrongButSubfunctionMatches)
+{
+    SecurityAccessAppl handler(rootCtx);
+    g_security_access_mode = SecurityAccessIpcMode::kCompareWrongSidWithValidSubfunc;
+    const std::vector<std::uint8_t> requestData{};
+    const std::vector<std::uint8_t> key{0x65U, 0x87U};
+
+    auto seedFuture = handler.GetSeed(
+        ara::core::Span<const std::uint8_t>(requestData),
+        metaInfo,
+        cancellationHandler);
+    (void)seedFuture;
+
+    auto compareFuture = handler.CompareKey(
+        ara::core::Span<const std::uint8_t>(key),
+        metaInfo,
+        cancellationHandler);
+
+    EXPECT_EQ(compareFuture.get(), KeyCompareResultType::kKeyInvalid);
+    EXPECT_EQ(g_security_access_requests.size(), 2U);
+    EXPECT_EQ(g_security_access_requests[1][0], SID_SECURITY_ACCESS);
+    EXPECT_EQ(g_security_access_requests[1][1], SEC_LEVEL1_SUBFUN_02);
+    EXPECT_EQ(g_security_access_requests[1][2], 0x65U);
+    EXPECT_EQ(g_security_access_requests[1][3], 0x87U);
 }
 
 }  // namespace diagapp

@@ -29,6 +29,10 @@ public:
 
     const T& operator[](std::size_t index) const { return data_[index]; }
 
+    const T* begin() const { return data_; }
+
+    const T* end() const { return data_ + size_; }
+
 private:
     const T* data_;
     std::size_t size_;
