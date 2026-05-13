@@ -1,6 +1,6 @@
-.. _09_Security_FCH:
+.. _10_Security_FCH:
 
-09. Front Camera Head (FCH) Authentication
+10. Front Camera Head (FCH) Authentication
 ==========================================
 
 Overview
@@ -109,7 +109,8 @@ After successful certificate verification, the host shall securely store securit
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The security manager shall verify the sensor certificate.
+   The Security Manager shall provide an application programming interface (API) that enables
+   the calling software to verify the sensor certificate.
 
 .. req-sw:: Sensor Certificate Verification Failure Handling.
    :id: REQ_SW_SYSTEM_SECURITY_FCH_02
@@ -127,10 +128,15 @@ After successful certificate verification, the host shall securely store securit
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If sensor certificate verification fails (invalid signature, DER parse error, or CA key
-   unavailable), the security manager shall abort the authentication sequence, log the failure
-   with error code ``SA_FCH_ERR_CERT_INVALID`` or ``SA_FCH_ERR_KEYIMAGE_FAILED``. 
-   The camera application shall be notified so that streaming is not started.
+   If sensor certificate verification fails, the security manager shall abort the authentication
+   sequence, log the failure with an error code, and notify the camera application so that
+   streaming is not started.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_CERT_INVALID``: Invalid certificate signature or DER parse error.
+      * ``SA_FCH_ERR_KEYIMAGE_FAILED``: OmniVision CA key unavailable from keyimage.
 
 ECDH Key Pair Generation
 ------------------------
@@ -182,10 +188,15 @@ sensor/host together with its corresponding signature.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If the HSM fails to generate the ECDH key pair (``SA_FCH_ERR_HSM_FAILED``), the security
-   manager shall not proceed to share any public key with the sensor, shall invalidate any
-   partial HSM key handle, and shall report the failure to the camera application. The
+   If the HSM fails to generate the ECDH key pair, the security manager shall not proceed
+   to share any public key with the sensor, shall invalidate any partial HSM key handle,
+   and shall report the failure with an error code to the camera application. The
    authentication sequence shall be aborted.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_HSM_FAILED``: HSM failed to generate the ECDH key pair.
 
 Sensor ECDH Public Key Verification
 ------------------------------------
@@ -248,10 +259,15 @@ from the authenticated certificate to ensure the ECDH public key has not been ta
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If the sensor ECDH public key signature verification fails (``SA_FCH_ERR_ECDH_VERIFY_FAILED``),
-   indicating a possible man-in-the-middle attack or sensor tampering, the security manager
-   shall discard the unverified public key, zero any internal copy, abort the SSK generation
-   sequence, and report the failure to the camera application. Streaming shall not be started.
+   If the sensor ECDH public key signature verification fails, indicating a possible
+   man-in-the-middle attack or sensor tampering, the security manager shall discard the
+   unverified public key, zero any internal copy, abort the SSK generation sequence, and
+   report the failure with an error code to the camera application. Streaming shall not be started.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_ECDH_VERIFY_FAILED``: Sensor ECDH public key signature verification failed.
 
 Random Parameters Generation
 -----------------------------
@@ -308,10 +324,15 @@ Before SSK generation, the host shall generate cryptographic random values using
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If the hardware TRNG fails to generate the NONCE or IV (``SA_FCH_ERR_TRNG_FAILED``), the
-   security manager shall not use any partial or previously generated random value as a
-   substitute, shall zero the output buffers, abort the authentication sequence, and report
-   the failure to the camera application. Streaming shall not be started.
+   If the hardware TRNG fails to generate the NONCE or IV, the security manager shall not
+   use any partial or previously generated random value as a substitute, shall zero the
+   output buffers, abort the authentication sequence, and report the failure with an error
+   code to the camera application. Streaming shall not be started.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_TRNG_FAILED``: Hardware TRNG failed to generate the NONCE or IV.
 
 Shared Secret Computation
 --------------------------
@@ -366,11 +387,16 @@ The SSK is then used to derive authentication keys (AKEY and RSKEY) required for
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If the ECDH shared secret computation or the SHA-256 KDF derivation of AKEY/RSKEY fails
-   (``SA_FCH_ERR_SSK_COMPUTE_FAILED`` or ``SA_FCH_ERR_HSM_FAILED``), the security manager
-   shall zero all intermediate secret material (SSK, KDF input buffer), shall not import any
-   partial key into the HSM, abort the SSK generation sequence, and report the failure to
-   the camera application. Streaming shall not be started.
+   If the ECDH shared secret computation or the SHA-256 KDF derivation of AKEY/RSKEY fails,
+   the security manager shall zero all intermediate secret material (SSK, KDF input buffer),
+   shall not import any partial key into the HSM, abort the SSK generation sequence, and
+   report the failure with an error code to the camera application. Streaming shall not be started.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_SSK_COMPUTE_FAILED``: ECDH shared secret computation or KDF derivation failed.
+      * ``SA_FCH_ERR_HSM_FAILED``: HSM failure during SSK computation.
 
 Frame Authentication with GMAC
 -------------------------------
@@ -459,14 +485,19 @@ The sensor embeds a 128-bit GMAC tag in the column ID row of each frame.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If the GMAC tag of a received video frame does not match the locally computed tag
-   (``SA_FCH_ERR_FRAME_AUTH_FAILED``), the security manager shall discard the
-   unauthenticated frame, log the failure with the current frame number, and notify the
-   camera application. On repeated consecutive failures, the security manager shall trigger
-   SSK rotation or halt streaming as configured by the camera application policy.
-   Additionally, if the frame counter approaches the ``ssk_fc`` limit
-   (``SA_FCH_ERR_SSK_ROTATION_NEEDED``), the security manager shall proactively initiate
-   SSK update before the limit is reached to avoid an SSK expiry condition.
+   If the GMAC tag of a received video frame does not match the locally computed tag, the
+   security manager shall discard the unauthenticated frame, log the failure with an error
+   code and the current frame number, and notify the camera application. On repeated
+   consecutive failures, the security manager shall trigger SSK rotation or halt streaming
+   as configured by the camera application policy. Additionally, if the frame counter
+   approaches the ``ssk_fc`` limit, the security manager shall proactively initiate SSK
+   update before the limit is reached to avoid an SSK expiry condition.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_FRAME_AUTH_FAILED``: GMAC tag of received frame does not match locally computed tag.
+      * ``SA_FCH_ERR_SSK_ROTATION_NEEDED``: Frame counter approaching the ``ssk_fc`` limit; SSK rotation required.
 
 EEPROM Data Verification
 ------------------------
@@ -506,8 +537,9 @@ The verification is performed in two steps:
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   On every power cycle, the security manager shall validate EEPROM data by verifying the ECDSA-256 signature and matching the EEPROM UID 
-   and sensor certificate against RAM-held sensor authentication data before normal operation.
+   On every power cycle, the security manager shall provide an API to validate EEPROM data by
+   verifying the ECDSA-256 signature and matching the EEPROM UID and sensor certificate against
+   RAM-held sensor authentication data.
 
 .. req-sw:: FCH EEPROM–Sensor Mismatch Detection.
    :id: REQ_SW_SYSTEM_SECURITY_FCH_14
@@ -529,8 +561,14 @@ The verification is performed in two steps:
    :da_req_category: REQ
 
    If the UID or sensor certificate (public key / serial number) read from the EEPROM does not
-   match the corresponding values obtained during the sensor authentication step , 
-   the security manager shall detect the inconsistency as an incorrect EEPROM–sensor pairing.
+   match the corresponding values obtained during the sensor authentication step, the security
+   manager shall report the mismatch with an error code.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_EEPROM_MISMATCH``: UID or sensor certificate does not match the
+        RAM-held values from the sensor authentication step.
 
 .. req-sw:: FCH EEPROM Data Verification on Every Power Cycle.
    :id: REQ_SW_SYSTEM_SECURITY_FCH_15
