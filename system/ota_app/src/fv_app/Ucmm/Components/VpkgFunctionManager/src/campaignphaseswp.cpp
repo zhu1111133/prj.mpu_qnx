@@ -55,6 +55,22 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::kNewSeqId;
 const String UCM_DELIM = " ";
 
+namespace {
+const Map<CampaignPhaseSwp::StsId, String> swpStsMapStr = {
+    {CampaignPhaseSwp::StsId::kIdle, "kIdle"},
+    {CampaignPhaseSwp::StsId::kApproving, "kApproving"},
+    {CampaignPhaseSwp::StsId::kWorking, "kWorking"},
+    {CampaignPhaseSwp::StsId::kWaitReady, "kWaitReady"},
+    {CampaignPhaseSwp::StsId::kDone, "kDone"},
+};
+} // namespace
+
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseSwp::StsId& stsId)
+{
+    out << "StsId::" << swpStsMapStr.at(stsId);
+    return out;
+}
+
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseSwp::CampaignPhaseSwp(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr, StepMgr& stepMgr, SubMgr& subMgr)

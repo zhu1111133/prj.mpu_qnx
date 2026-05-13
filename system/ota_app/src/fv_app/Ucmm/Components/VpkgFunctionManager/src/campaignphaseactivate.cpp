@@ -39,6 +39,22 @@ namespace ucmm
 {
 using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
 
+namespace {
+const Map<CampaignPhaseActivate::StsId, String> activateStsMapStr = {
+    {CampaignPhaseActivate::StsId::kIdle, "kIdle"},
+    {CampaignPhaseActivate::StsId::kApproving, "kApproving"},
+    {CampaignPhaseActivate::StsId::kWorking, "kWorking"},
+    {CampaignPhaseActivate::StsId::kCancelling, "kCancelling"},
+    {CampaignPhaseActivate::StsId::kDone, "kDone"},
+};
+} // namespace
+
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseActivate::StsId& stsId)
+{
+    out << "StsId::" << activateStsMapStr.at(stsId);
+    return out;
+}
+
 PhaseId CampaignPhaseActivate::changeSts(const StsId stsId)
 {
     PhaseId phaseid{getPhaseId()};

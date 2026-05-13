@@ -38,6 +38,21 @@ namespace ucmm
 {
 using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
 
+namespace {
+const Map<CampaignPhaseCancel::StsId, String> cancelStsMapStr = {
+    {CampaignPhaseCancel::StsId::kIdle, "kIdle"},
+    {CampaignPhaseCancel::StsId::kRevert, "kRevert"},
+    {CampaignPhaseCancel::StsId::kRollback, "kRollback"},
+    {CampaignPhaseCancel::StsId::kDone, "kDone"},
+};
+} // namespace
+
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseCancel::StsId& stsId)
+{
+    out << "StsId::" << cancelStsMapStr.at(stsId);
+    return out;
+}
+
 /*PRQA S 2017 EOF*/
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, StepMgr& stepMgr, SubMgr& subMgr)
