@@ -32,6 +32,7 @@
 #include "message_vpm.hpp"
 #include "stepmgr.hpp"
 #include "submgr.hpp"
+#include <sstream>
 
 namespace bosch
 {
@@ -106,6 +107,8 @@ protected:
 private:
     const PhaseId m_phaseId;
 };
+
+std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId);
 
 }  // namespace ucmm
 }  // namespace bsw

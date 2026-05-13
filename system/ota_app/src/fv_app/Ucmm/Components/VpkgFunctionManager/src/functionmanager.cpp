@@ -54,6 +54,7 @@ const Map<FuncId, String> funmap =
         {FuncId::kDelPkg, "kDelPkg"},
         {FuncId::kHistory, "kHistory"},
         {FuncId::kError, "kError"}};
+} // namespace
 
 std::ostringstream& operator<<(std::ostringstream& out, const FuncId& funcId)
 {
@@ -61,7 +62,6 @@ std::ostringstream& operator<<(std::ostringstream& out, const FuncId& funcId)
 
     return out;
 }
-} // namespace
 
 CampaignStateType FunctionManager::m_curState{CampaignStateType::kIdle};
 TransferStateType FunctionManager::m_cur_transfer_state{TransferStateType::kIdle};

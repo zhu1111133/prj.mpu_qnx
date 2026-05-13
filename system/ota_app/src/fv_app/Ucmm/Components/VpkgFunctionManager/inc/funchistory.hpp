@@ -120,6 +120,8 @@ private:
     };
 };
 
+std::ostringstream& operator<<(std::ostringstream& out, const FuncHistory::StsId& stsId);
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

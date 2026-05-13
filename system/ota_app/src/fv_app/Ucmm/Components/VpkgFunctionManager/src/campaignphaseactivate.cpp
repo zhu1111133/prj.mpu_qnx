@@ -52,13 +52,13 @@ const Map<CampaignPhaseActivate::StsId, String> activateStsMapStr =
         {CampaignPhaseActivate::StsId::kCancelling, "kCancelling"},
         {CampaignPhaseActivate::StsId::kDone, "kDone"},
     };
+} // namespace
 
 std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseActivate::StsId& stsId)
 {
     out << "StsId::" << activateStsMapStr.at(stsId);
     return out;
 }
-} // namespace
 
 PhaseId CampaignPhaseActivate::changeSts(const StsId stsId)
 {

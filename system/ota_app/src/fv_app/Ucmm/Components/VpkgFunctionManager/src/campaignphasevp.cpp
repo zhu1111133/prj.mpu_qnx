@@ -56,13 +56,13 @@ const Map<CampaignPhaseVp::StsId, String> vpStsMapStr =
         {CampaignPhaseVp::StsId::kActivating, "kActivating"},
         {CampaignPhaseVp::StsId::kDone, "kDone"},
     };
+} // namespace
 
 std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseVp::StsId& stsId)
 {
     out << "StsId::" << vpStsMapStr.at(stsId);
     return out;
 }
-} // namespace
 
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */

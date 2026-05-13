@@ -25,6 +25,7 @@
 #include "message.hpp"
 #include "event.hpp"
 #include "componentParameterRef.hpp"
+#include <sstream>
 
 namespace bosch
 {
@@ -80,6 +81,8 @@ protected:
 private:
     const FuncId m_funcId;
 };
+
+std::ostringstream& operator<<(std::ostringstream& out, const FuncId& funcId);
 
 }  // namespace ucmm
 }  // namespace bsw

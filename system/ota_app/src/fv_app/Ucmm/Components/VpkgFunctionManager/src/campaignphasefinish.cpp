@@ -44,13 +44,13 @@ const Map<CampaignPhaseFinish::StsId, String> finishStsMapStr =
         {CampaignPhaseFinish::StsId::kFinishing, "kFinishing"},
         {CampaignPhaseFinish::StsId::kDone, "kDone"},
     };
+} // namespace
 
 std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseFinish::StsId& stsId)
 {
     out << "StsId::" << finishStsMapStr.at(stsId);
     return out;
 }
-} // namespace
 
 PhaseId CampaignPhaseFinish::changeSts(const StsId stsId)
 {

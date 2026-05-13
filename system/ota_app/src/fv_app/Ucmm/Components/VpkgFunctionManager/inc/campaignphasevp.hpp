@@ -139,6 +139,8 @@ private:
     String m_vpkgFilePath;
 };
 
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseVp::StsId& stsId);
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

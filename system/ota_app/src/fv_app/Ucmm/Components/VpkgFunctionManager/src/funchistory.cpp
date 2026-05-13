@@ -38,13 +38,13 @@ const Map<FuncHistory::StsId, String> funcHistoryStsMapStr =
         {FuncHistory::StsId::kIdle, "kIdle"},
         {FuncHistory::StsId::kGetHistory, "kGetHistory"},
     };
+} // namespace
 
 std::ostringstream& operator<<(std::ostringstream& out, const FuncHistory::StsId& stsId)
 {
     out << "StsId::" << funcHistoryStsMapStr.at(stsId);
     return out;
 }
-} // namespace
 
 FuncId FuncHistory::changeSts(const StsId stsId)
 {

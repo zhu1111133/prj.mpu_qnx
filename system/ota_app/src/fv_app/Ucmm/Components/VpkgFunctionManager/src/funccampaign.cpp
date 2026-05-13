@@ -49,6 +49,7 @@ const Map<PhaseId, String> phaseMapStr =
         {PhaseId::kFinishing, "kFinishing"},
         {PhaseId::kCancelling, "kCancelling"},
         {PhaseId::kError, "kError"}};
+} // namespace
 
 std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId)
 {
@@ -56,7 +57,6 @@ std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId)
 
     return out;
 }
-} // namespace
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncCampaign::proc(Message& msg)

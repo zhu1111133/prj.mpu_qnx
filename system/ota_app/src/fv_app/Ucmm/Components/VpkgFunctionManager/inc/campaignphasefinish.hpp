@@ -227,6 +227,8 @@ private:
     };
 };
 
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseFinish::StsId& stsId);
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

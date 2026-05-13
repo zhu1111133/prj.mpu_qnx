@@ -47,13 +47,13 @@ const Map<CampaignPhaseCancel::StsId, String> cancelStsMapStr =
         {CampaignPhaseCancel::StsId::kRollback, "kRollback"},
         {CampaignPhaseCancel::StsId::kDone, "kDone"},
     };
+} // namespace
 
 std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseCancel::StsId& stsId)
 {
     out << "StsId::" << cancelStsMapStr.at(stsId);
     return out;
 }
-} // namespace
 
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, StepMgr& steMgr, SubMgr& subMgr)
