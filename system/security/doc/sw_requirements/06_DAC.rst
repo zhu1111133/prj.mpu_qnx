@@ -3,31 +3,8 @@
 06. DAC (Discretionary Access Control)
 =======================
 
-The following chapter describes file access control requirements for `system security`.
-
-.. req-sw:: Rootless Application Execution.
-   :id: REQ_SW_SYSTEM_SECURITY_DAC_01
-   :da_safety_integrity: QM
-   :derives: CB_732511, CB_507493, CB_507491, CB_276459
-   :da_general_comment: No
-   :da_safety_relevance: No
-   :da_security_relevance: Yes
-   :da_status: Submitted
-   :da_test_platform: BSW_HoL
-   :da_verification_criteria: Verify that no application process is running with UID 0 (root) by executing "pidin users" 
-                                and confirming no entries show root-owned application processes.
-   :da_cfr_index: Low
-   :da_req_category: REQ
-
-   The ECU shall run all its applications rootless.
-
-   Description:
-   Running applications without root privileges reduces the attack surface and limits the potential
-   damage caused by compromised processes. This ensures that no single application has unrestricted
-   access to system resources, enhancing the overall security posture of the ECU.
-
 .. req-sw:: UID and GID Assignment for Kernel, Drivers and BSP Applications.
-   :id: REQ_SW_SYSTEM_SECURITY_DAC_02
+   :id: REQ_SW_SYSTEM_SECURITY_DAC_01
    :da_safety_integrity: QM
    :derives: CB_732511
    :da_general_comment: No
@@ -49,7 +26,7 @@ The following chapter describes file access control requirements for `system sec
    the principle of least privilege.
 
 .. req-sw:: UID and GID Assignment for VRTE Middleware and Platform Applications.
-   :id: REQ_SW_SYSTEM_SECURITY_DAC_03
+   :id: REQ_SW_SYSTEM_SECURITY_DAC_02
    :da_safety_integrity: QM
    :derives: CB_732511
    :da_general_comment: No
@@ -71,7 +48,7 @@ The following chapter describes file access control requirements for `system sec
    enabling fine-grained access control enforcement.
 
 .. req-sw:: UID and GID Assignment for Platform Applications (Non VRTE).
-   :id: REQ_SW_SYSTEM_SECURITY_DAC_04
+   :id: REQ_SW_SYSTEM_SECURITY_DAC_03
    :da_safety_integrity: QM
    :derives: CB_732511
    :da_general_comment: No
@@ -92,7 +69,7 @@ The following chapter describes file access control requirements for `system sec
    boundary for platform-level software, supporting access control policies and system auditability.
 
 .. req-sw:: UID and GID Assignment for AOS and ASW Applications.
-   :id: REQ_SW_SYSTEM_SECURITY_DAC_05
+   :id: REQ_SW_SYSTEM_SECURITY_DAC_04
    :da_safety_integrity: QM
    :derives: CB_732511
    :da_general_comment: No
@@ -114,7 +91,7 @@ The following chapter describes file access control requirements for `system sec
    software layers, enabling targeted access control and privilege management.
 
 .. req-sw:: UID and GID Assignment for Customer Project Applications.
-   :id: REQ_SW_SYSTEM_SECURITY_DAC_06
+   :id: REQ_SW_SYSTEM_SECURITY_DAC_05
    :da_safety_integrity: QM
    :derives: CB_732511
    :da_general_comment: No

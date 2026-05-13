@@ -9,7 +9,7 @@ The following chapter describes security policies requirements for `system secur
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_01
    :da_safety_integrity: QM
    :derives: CB_276418, CB_507493, CB_507491, CB_276459
-   :da_general_comment: No
+   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -29,7 +29,7 @@ The following chapter describes security policies requirements for `system secur
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_02
    :da_safety_integrity: QM
    :derives: CB_276418
-   :da_general_comment: No
+   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -45,7 +45,7 @@ The following chapter describes security policies requirements for `system secur
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_03
    :da_safety_integrity: QM
    :derives: CB_276418
-   :da_general_comment: No
+   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -65,7 +65,7 @@ The following chapter describes security policies requirements for `system secur
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_04
    :da_safety_integrity: QM
    :derives: CB_276418
-   :da_general_comment: No
+   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -86,7 +86,7 @@ The following chapter describes security policies requirements for `system secur
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_05
    :da_safety_integrity: QM
    :derives: CB_276418
-   :da_general_comment: No
+   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -109,7 +109,7 @@ The following chapter describes security policies requirements for `system secur
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_06
    :da_safety_integrity: QM
    :derives: CB_276418
-   :da_general_comment: No
+   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -132,7 +132,7 @@ The following chapter describes security policies requirements for `system secur
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_07
    :da_safety_integrity: QM
    :derives: CB_276418
-   :da_general_comment: No
+   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
