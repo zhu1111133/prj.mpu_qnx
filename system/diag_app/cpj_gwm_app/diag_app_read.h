@@ -9,6 +9,11 @@
 #include <sys/ioctl.h>
 #include <sys/socket.h>
 #include <net/if.h>
+#include <ara/diag/internal/diagnosticconversation_proxy.h>
+#include <ara/exec/execution_client.h>
+#include <ara/runtime.h>
+#include <memory>
+#include <exception>
 
 // Define ETH Device Master/Slave
 #define DWCEQOS_CMD_TESTMODE1    1000
@@ -124,6 +129,22 @@ public:
         ara::diag::CancellationHandler cancellation_handler) override;
 };
 
+class TcpDisconnectApp
+{
+public:
+   TcpDisconnectApp();
+   ~TcpDisconnectApp();
+   void waitForServiceAndTrigger( uint16_t clientAddress );
+private:
+   void onServiceAvailable(
+      ara::com::ServiceHandleContainer<ara::diag::internal::proxy::DiagnosticConversationProxy::HandleType> handles,
+      ara::com::FindServiceHandle findHandle );
+   std::unique_ptr<ara::diag::internal::proxy::DiagnosticConversationProxy> m_conversationProxy;
+   std::mutex              m_mutex;
+   std::condition_variable m_cv;
+   bool                    m_triggered { false };
+   uint16_t                m_clientAddress { 0x0767 };
+};
 //ETH Device Master/Slave status read
 // bool Read_ETH_Device_Status();
 

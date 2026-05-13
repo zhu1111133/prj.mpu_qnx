@@ -9,8 +9,10 @@
 #include <string>
 #include <ctime>
 #include <cstdlib>
+#include <memory>
 #include <thread>
 #include <chrono>
+#include <exception>
 
 // using diagapp::SID_READ_DID;
 // using diagapp::POS_RESP_READ_DID;
@@ -160,6 +162,73 @@ void writeRebootGapFlag(int val)
 
 } // anonymous namespace
 
+TcpDisconnectApp::TcpDisconnectApp()
+{
+   std::cout << "reported kRunning" << std::endl;
+   ara::exec::ExecutionClient exe_client;
+   auto                       exec_status = exe_client.ReportExecutionState( ara::exec::ExecutionState::kRunning );
+}
+
+TcpDisconnectApp::~TcpDisconnectApp()
+{
+}
+
+void TcpDisconnectApp::onServiceAvailable(
+   ara::com::ServiceHandleContainer<ara::diag::internal::proxy::DiagnosticConversationProxy::HandleType> handles,
+   ara::com::FindServiceHandle findHandle )
+{
+   if( handles.empty() )
+   {
+      std::cout << "DiagnosticConversation service not yet available" << std::endl;
+      return;
+   }
+
+   std::lock_guard<std::mutex> lock( m_mutex );
+   if( m_triggered )
+   {
+      return;  // Already triggered, ignore subsequent notifications
+   }
+
+   auto handle = handles.begin();
+   auto iid    = ( *handle ).GetInstanceId().ToString();
+   auto id     = ara::core::String( iid.data(), iid.size() );
+
+   std::cout << "Service instance found via StartFindService callback:: id is " << id << std::endl;
+   m_conversationProxy = std::make_unique<ara::diag::internal::proxy::DiagnosticConversationProxy>( *handle );
+   m_conversationProxy->TcpDisconnect( m_clientAddress );
+   m_triggered = true;
+   m_cv.notify_one();
+}
+
+void TcpDisconnectApp::waitForServiceAndTrigger( uint16_t clientAddress )
+{
+   m_clientAddress = clientAddress;
+   std::cout << "Registering for DiagnosticConversation service availability with clientAddress=0x"
+             << std::hex << clientAddress << std::dec << std::endl;
+
+   auto startResult = ara::diag::internal::proxy::DiagnosticConversationProxy::StartFindService(
+      [this]( ara::com::ServiceHandleContainer<ara::diag::internal::proxy::DiagnosticConversationProxy::HandleType> handles,
+              ara::com::FindServiceHandle findHandle )
+      {
+         onServiceAvailable( std::move( handles ), findHandle );
+      },
+      ara::com::InstanceIdentifier( "1" ) );
+
+   if( !startResult )
+   {
+      std::cout << "StartFindService failed" << std::endl;
+      return;
+   }
+
+   // Wait until the callback fires and triggers the disconnect.
+   {
+      std::unique_lock<std::mutex> lock( m_mutex );
+      m_cv.wait( lock, [this]{ return m_triggered; } );
+   }
+
+   ara::diag::internal::proxy::DiagnosticConversationProxy::StopFindService( startResult.Value() );
+   std::cout << "TcpDisconnect triggered successfully" << std::endl;
+}
 MyReadWrite::MyReadWrite(const ara::core::StringView& root_ctx) :
     DataIdentifier_MyPort(
         ara::core::InstanceSpecifier(
@@ -383,6 +452,13 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
 
             // Trigger system reboot after returning 98% (same as ota_app: sleep 3s then reboot)
             if (needReboot) {
+                (void) ara::Runtime::GetInstance( "/tcpDisconnectApp" );
+                TcpDisconnectApp obj;
+
+                std::this_thread::sleep_for( std::chrono::seconds( 1 ) );
+
+                obj.waitForServiceAndTrigger( 0x0E80 );
+                std::cout << "TcpDisconnect done" << std::endl;
                 std::thread([](){
                     std::this_thread::sleep_for(std::chrono::seconds(3));
                     std::cout << "[INFO] F1BA: Executing system reboot now" << std::endl;
@@ -476,6 +552,13 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
 
             // Trigger system reboot after returning 98% (same as ota_app: sleep 3s then reboot)
             if (needReboot) {
+				(void) ara::Runtime::GetInstance( "/tcpDisconnectApp" );
+                TcpDisconnectApp obj;
+
+                std::this_thread::sleep_for( std::chrono::seconds( 1 ) );
+
+                obj.waitForServiceAndTrigger( 0x0E80 );
+                std::cout << "TcpDisconnect done" << std::endl;
                 std::thread([](){
                     std::this_thread::sleep_for(std::chrono::seconds(3));
                     std::cout << "[INFO] F1AC: Executing system reboot now" << std::endl;
