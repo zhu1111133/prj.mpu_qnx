@@ -31,7 +31,6 @@
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1040, 1050, 1074, 1091, 1800, 2324, 2427, 2502, 2524, 3143, 4212, 4403 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */
-/* PRQA L:4403 # (optional) re-enable last rule; remove or adjust as needed */
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
 
@@ -226,7 +225,7 @@ private:
     void ReadIPCdataPerEachcycle(void);
     void McuDecodeUDSMsg();
     static constexpr size_t MCU_UDS_PAYLOAD_SIZE = 4096;
-    uint8_t McuUDSpayload[MCU_UDS_PAYLOAD_SIZE];
+    uint8_t McuUDSpayload[MCU_UDS_PAYLOAD_SIZE]{};
     void McuSendUDSMsg(Message& msg);
     Int32 ipc_Mcu_response(UInt8*request_msg , uint8_t size);
     void stopQueryThread();
@@ -243,16 +242,16 @@ private:
     void McuResponseDID(Message& msg);
     uint32_t Ser34_request_size{0U};
     uint32_t Total_Size_recived{0U};
-    Service34_res m_Service34_res;
-    Service36_res m_Service36_res;
-    Service37_res m_Service37_res;
-    Service31_res m_Service31_res;
-    Service22_res m_Service22_res;
+    Service34_res m_Service34_res{};
+    Service36_res m_Service36_res{};
+    Service37_res m_Service37_res{};
+    Service31_res m_Service31_res{};
+    Service22_res m_Service22_res{};
     McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
     McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstalling};
     ErrorCode m_errorIntsallation{ErrorCode::Ok};
     uint8_t m_installProgress{0};
-    Vector<UInt8> data;
+    Vector<UInt8> data{};
     static uint8_t ConvertToCustomerError(ErrorCode errorCode);
     void reset();
 private:
@@ -261,12 +260,12 @@ private:
     bool secRequesterResponseReceived{false};
     uint8_t secResult{0};
     std::thread m_queryThread{};
-    std::mutex secRequesterMutex;
-    std::condition_variable secRequesterConditionVariable;
+    std::mutex secRequesterMutex{};
+    std::condition_variable secRequesterConditionVariable{};
     service_context_t g_ctx {SMP_4KB_LEN, SMP_CFG_FILE};
-    ipcfhal_chan_t ipcf_generic_ch;
+    ipcfhal_chan_t ipcf_generic_ch{};
     bool flag_initialized{false};
-    ipcfhal_chan_t ipcf_generic_ch_tx;
+    ipcfhal_chan_t ipcf_generic_ch_tx{};
     bool flag_initialized_tx{false};
     std::atomic<std::uint8_t> g_reply_received{0};
     static constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;

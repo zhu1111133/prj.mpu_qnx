@@ -28,7 +28,7 @@
 
 // PRQA S 1048 EOF # RB_DEVIATION_PJ-W3_qacpp_1048
 // PRQA S 1214 EOF # 1214 using directive
-#define PrintLog(level, fmt, ...) LogWrapper::printLog(*Logger::get(), level, __builtin_FILE(), __builtin_FUNCTION(), static_cast<bosch::bsw::UInt32>(__builtin_LINE()), "", fmt, ##__VA_ARGS__)
+#define PrintLog(level, fmt, ...) LogWrapper::printLog(*Logger::get(), level, bosch::bsw::swupdate::utl::SourceLocation::current(), "", fmt, ##__VA_ARGS__)
 #define PrintT(fmt, ...) PrintLog(LogLevel::LTrace, fmt, ##__VA_ARGS__)
 #define PrintD(fmt, ...) PrintLog(LogLevel::LDebug, fmt, ##__VA_ARGS__)
 #define PrintI(fmt, ...) PrintLog(LogLevel::LInfo, fmt, ##__VA_ARGS__)
@@ -69,6 +69,13 @@ public:
     static void printLog(Logger& logger, LogLevel level, const Char* file, const Char* function, UInt32 line, const Char* module, const Char* fmt, Args&&... args)
     {
         LogContextCapturer log{logger, level, file, function, line, module};
+        appendLog(log, fmt, args...);
+    }
+
+    template <typename... Args>
+    static void printLog(Logger& logger, LogLevel level, const utl::SourceLocation& location, const Char* module, const Char* fmt, Args&&... args)
+    {
+        LogContextCapturer log{logger, level, location, module};
         appendLog(log, fmt, args...);
     }
 };
