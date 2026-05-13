@@ -90,11 +90,6 @@
 					"key": "hck4",
 					"dir_suffix": "",
 					"img_suffix": "_se.pkg"
-				},
-				"L4": {
-					"key": "hck4_ohp",
-					"dir_suffix": "",
-					"img_suffix": "_se_ohp.pkg"
 				}
 			},
 			"layout": "ivf",
@@ -131,11 +126,6 @@
 					"key": "hck4",
 					"dir_suffix": "",
 					"img_suffix": "_se.pkg"
-				},
-				"L4": {
-					"key": "hck4_ohp",
-					"dir_suffix": "",
-					"img_suffix": "_se_ohp.pkg"
 				}
 			},
 			"layout": "hscp", 
