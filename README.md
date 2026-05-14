@@ -128,6 +128,7 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes_v03.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_secpol_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/flash_patchs/security_fpt_recovery_removal_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/flash_patchs/security_retrycount.patch --whitespace=nowarn
 ```
 ## BSP V2 patches
 Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/819147757/patchV2.zip?version=1&modificationDate=1763454110000&api=v2 <br>
