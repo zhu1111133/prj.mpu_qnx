@@ -254,6 +254,32 @@ needs_global_options = {
     "layout": ("test_case_layout", 'type == "test-case"', "default"),
 }
 
+# Codebeamer configuration
+tracker_yaml_path = f"{mpu_repo}/ppj_fvg4/codebeamer_configs/codebeamer_trackers.yaml"
+config_json_path = Path(f"{mpu_repo}/ppj_fvg4/codebeamer_configs/config.json")
+artifactory_base_url = "https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/codebeamer/prod/ppj_fvg4/"
+artifactory_host = "artifactory-02.boschdevcloud.com"
+
+codebeamer_needs_config = CodebeamerNeedsConfiguration(
+    codebeamer_base_url="https://rb-cb-13-p.dev.bosch.com/",
+    docs_build_root=str(build_path.resolve()),
+    tracker_yaml_path=tracker_yaml_path,
+    config_json_path=config_json_path,
+    artifactory_base_url=artifactory_base_url,
+    artifactory_host=artifactory_host,
+)
+
+with Path(tracker_yaml_path).open(mode="r", encoding="utf-8") as codebeamer_trackers_file:
+    baselined_codebeamer_trackers = yaml.safe_load(codebeamer_trackers_file)
+
+successfully_registered_tracker_data = codebeamer_needs_config.register_codebeamer_baselined_external_needs(
+    baselined_codebeamer_trackers
+)
+
+needs_external_needs_cb = codebeamer_needs_config.get_needs_external_needs_config()
+doors_needs_external_needs = []
+needs_external_needs = [*needs_external_needs_cb, *doors_needs_external_needs]
+
 # elefanto
 rel_template_path = "templates"
 instance_namespace = Namespace(instance_uri)

@@ -33,6 +33,9 @@ from das_metamodel.needs import REQ as requirement
 from das_metamodel import DAS
 # NOT intended to be overwritten, but extendable.
 
+import yaml
+from codey_codebeamer_adapter.importer.codebeamer_configuration import CodebeamerNeedsConfiguration
+
 # path config
 mpu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
 build_path = Path(f"{mpu_repo}/tools/docs/build/")
@@ -50,7 +53,17 @@ add_extensions = []
 add_exclude_patterns = []
 add_extra_tags = []
 add_needs_types = []
-add_needs_extra_options = ["owner","external_tool_test_case_id", "external_tool_test_unit", "testcase_name"]
+add_needs_extra_options = ["owner","external_tool_test_case_id", "external_tool_test_unit", "testcase_name",
+    "cb_baseline_id",
+    "cb_baseline_name",
+    "cb_id",
+    "cb_project_id",
+    "cb_project_name",
+    "cb_status",
+    "cb_tracker_id",
+    "cb_tracker_name",
+    "cb_type",
+]
 add_needs_extra_links = []
 add_needs_warnings = {}
 add_needs_string_links = {}
@@ -111,6 +124,7 @@ extensions = [
     "sphinx_needs_jira_linker",
     "taco.tm_extension",
     "taco.tc_extension",
+    "all_needs_generator",
 ]
 
 # Plantuml
@@ -122,6 +136,7 @@ myst_enable_extensions = ["colon_fence", "attrs_inline"]
 myst_heading_anchors = 4
 # Needs
 needs_build_json = True
+all_needs_generate_backlinks = True
 master_doc = "index"
 needs_id_regex = "^[A-Za-z0-9_]{5,}"  # Allow variants to be lowercase
 include_patterns = [
