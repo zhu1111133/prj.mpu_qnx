@@ -143,7 +143,7 @@ private:
    std::mutex              m_mutex;
    std::condition_variable m_cv;
    bool                    m_triggered { false };
-   uint16_t                m_clientAddress { 0x0767 };
+   uint16_t                m_clientAddress { 0x1001 };
 };
 //ETH Device Master/Slave status read
 // bool Read_ETH_Device_Status();

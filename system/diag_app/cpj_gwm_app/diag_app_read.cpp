@@ -452,13 +452,18 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
 
             // Trigger system reboot after returning 98% (same as ota_app: sleep 3s then reboot)
             if (needReboot) {
+                std::thread([](){
                 (void) ara::Runtime::GetInstance( "/tcpDisconnectApp" );
                 TcpDisconnectApp obj;
 
-                std::this_thread::sleep_for( std::chrono::seconds( 1 ) );
+                std::this_thread::sleep_for( std::chrono::milliseconds( 100 ) );
 
-                obj.waitForServiceAndTrigger( 0x0E80 );
+                obj.waitForServiceAndTrigger( 0x1001 );
+
+                std::this_thread::sleep_for( std::chrono::seconds( 2 ) );
                 std::cout << "TcpDisconnect done" << std::endl;
+                }).detach();
+
                 std::thread([](){
                     std::this_thread::sleep_for(std::chrono::seconds(3));
                     std::cout << "[INFO] F1BA: Executing system reboot now" << std::endl;
@@ -552,13 +557,18 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
 
             // Trigger system reboot after returning 98% (same as ota_app: sleep 3s then reboot)
             if (needReboot) {
-				(void) ara::Runtime::GetInstance( "/tcpDisconnectApp" );
+				std::thread([](){
+                (void) ara::Runtime::GetInstance( "/tcpDisconnectApp" );
                 TcpDisconnectApp obj;
 
-                std::this_thread::sleep_for( std::chrono::seconds( 1 ) );
+                std::this_thread::sleep_for( std::chrono::milliseconds( 100 ) );
 
-                obj.waitForServiceAndTrigger( 0x0E80 );
+                obj.waitForServiceAndTrigger( 0x1001 );
+
+                std::this_thread::sleep_for( std::chrono::seconds( 2 ) );
                 std::cout << "TcpDisconnect done" << std::endl;
+                }).detach();
+
                 std::thread([](){
                     std::this_thread::sleep_for(std::chrono::seconds(3));
                     std::cout << "[INFO] F1AC: Executing system reboot now" << std::endl;
