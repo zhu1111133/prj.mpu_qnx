@@ -615,7 +615,7 @@ class DiagVerifyRes : public MessageDiag
 {
 public:
     explicit DiagVerifyRes(Bool verifyResult)
-        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSecurityVerify)}
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagVerifyCheck)}
         , m_verifyResult{verifyResult}
     {
     }

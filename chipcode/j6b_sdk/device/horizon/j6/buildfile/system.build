@@ -67,7 +67,7 @@
 [type=link] /lib/libhwspinlock_stl.so.1=libhwspinlock_stl.so
 [type=link] /lib/libhbmem.so=libhbmem.so.1
 #[uid=0 gid=0 perms=755] /lib/pci_hw-hobot_J6e-dvb.so=${DEPLOY_ROOTFS_DIR}/lib/pci_hw-hobot_J6e-dvb.so
-[type=link] /lib/libvpf.so=libvpf.so.1
+#[type=link] /lib/libvpf.so=libvpf.so.1
 [uid=0 gid=0 perms=644] /lib/libcamsys_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libcamsys_stl.so.1
 #[uid=0 gid=0 perms=644] /lib/smmu-cfg-j6e.so=${DEPLOY_ROOTFS_DIR}/lib/smmu-cfg-j6e.so
 [uid=0 gid=0 perms=644] /lib/libotfcrc.so.1=${DEPLOY_ROOTFS_DIR}/lib/libotfcrc.so.1
@@ -114,7 +114,7 @@
 [type=link] /lib/librpmsg.so=librpmsg.so.1
 [uid=0 gid=0 perms=644] /lib/libinterrupt.so.1=${DEPLOY_ROOTFS_DIR}/lib/libinterrupt.so.1
 [uid=0 gid=0 perms=644] /lib/libavformat.so.59=${DEPLOY_ROOTFS_DIR}/lib/libavformat.so.59
-[type=link] /lib/libvpfhl.so=libvpfhl.so.1
+#[type=link] /lib/libvpfhl.so=libvpfhl.so.1
 [uid=0 gid=0 perms=644] /lib/libhost-prov.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhost-prov.so.1
 [uid=0 gid=0 perms=644] /lib/libhbplayer.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhbplayer.so.1
 [uid=0 gid=0 perms=644] /lib/libmiscfs.so.1=${DEPLOY_ROOTFS_DIR}/lib/libmiscfs.so.1
@@ -130,7 +130,7 @@
 [type=link] /lib/libbpu_stl.so=libbpu_stl.so.1
 [uid=0 gid=0 perms=644] /lib/libhbtimesynchal.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhbtimesynchal.so.1
 [uid=0 gid=0 perms=644] /lib/libmultimedia.so.1=${DEPLOY_ROOTFS_DIR}/lib/libmultimedia.so.1
-[uid=0 gid=0 perms=644] /lib/libvpfhl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libvpfhl.so.1
+#[uid=0 gid=0 perms=644] /lib/libvpfhl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libvpfhl.so.1
 [type=link] /lib/libgdcbin.so=libgdcbin.so.1
 [type=link] /lib/libavformat.so=libavformat.so.59
 [type=link] /lib/libota_common.so=libota_common.so.1
@@ -152,8 +152,8 @@
 [uid=0 gid=0 perms=644] /lib/libbpu_drv.so.1=${DEPLOY_ROOTFS_DIR}/lib/libbpu_drv.so.1
 [type=link] /lib/libgpio_client.so=libgpio_client.so.1
 [uid=0 gid=0 perms=644] /lib/libmax9295.so.1=${DEPLOY_ROOTFS_DIR}/lib/libmax9295.so.1
-[type=link] /lib/libcamera.so=libcamera.so.1
-[uid=0 gid=0 perms=644] /lib/libvpf.so.1=${DEPLOY_ROOTFS_DIR}/lib/libvpf.so.1
+#[type=link] /lib/libcamera.so=libcamera.so.1
+#[uid=0 gid=0 perms=644] /lib/libvpf.so.1=${DEPLOY_ROOTFS_DIR}/lib/libvpf.so.1
 [type=link] /lib/libautosense.so=libautosense.so.1
 [uid=0 gid=0 perms=644] /lib/libglobaltime.so.1=${DEPLOY_ROOTFS_DIR}/lib/libglobaltime.so.1
 [type=link] /lib/libswscale.so=libswscale.so.6
@@ -189,8 +189,8 @@
 #[uid=0 gid=0 perms=644] /lib/libhiddi.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhiddi.so.1
 #[uid=0 gid=0 perms=644] /lib/libscrmem.so.1=${DEPLOY_ROOTFS_DIR}/lib/libscrmem.so.1
 [uid=0 gid=0 perms=644] /lib/libfusa-driver.so.1=${DEPLOY_ROOTFS_DIR}/lib/libfusa-driver.so.1
-[uid=0 gid=0 perms=644] /lib/libtxser_adapter.so.1=${DEPLOY_ROOTFS_DIR}/lib/libtxser-adapter.so.1
-[uid=0 gid=0 perms=644] /lib/libcamera.so.1=${DEPLOY_ROOTFS_DIR}/lib/libcamera.so.1
+#[uid=0 gid=0 perms=644] /lib/libtxser_adapter.so.1=${DEPLOY_ROOTFS_DIR}/lib/libtxser-adapter.so.1
+#[uid=0 gid=0 perms=644] /lib/libcamera.so.1=${DEPLOY_ROOTFS_DIR}/lib/libcamera.so.1
 [uid=0 gid=0 perms=644] /lib/libdwceqos_pinctrl.so=${DEPLOY_ROOTFS_DIR}/lib/libdwceqos_pinctrl.so
 [uid=0 gid=0 perms=644] /lib/libdwceqos_pinctrl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libdwceqos_pinctrl.so.1
 [uid=0 gid=0 perms=644] /lib/libnetmap.so.1=${QNX_TARGET}/aarch64le/lib/libnetmap.so.1
@@ -207,7 +207,7 @@
 [uid=0 gid=0 perms=644] /lib/libbpu_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libbpu_stl.so.1
 [type=link] /lib/libi2c.so=libi2c.so.0
 [uid=0 gid=0 perms=644] /lib/libswresample.so.4=${DEPLOY_ROOTFS_DIR}/lib/libswresample.so.4
-[type=link] /lib/libvio.so=libvio.so.1
+#[type=link] /lib/libvio.so=libvio.so.1
 [type=link] /lib/libavdevice.so=libavdevice.so.59
 [type=link] /lib/libmmc_stl.so.1=libmmc_stl.so
 #[uid=0 gid=0 perms=644] /lib/hobot-j6e.smmu=${DEPLOY_ROOTFS_DIR}/lib/hobot-j6e.smmu
@@ -219,10 +219,10 @@
 [type=link] /lib/libqveeprom.so=libqveeprom.so.1
 [type=link] /lib/libj6e-pdma.so=libj6e-pdma.so.1
 [uid=0 gid=0 perms=644] /lib/libj6e-pdma.so.1=${DEPLOY_ROOTFS_DIR}/lib/libj6e-pdma.so.1
-[uid=0 gid=0 perms=644] /lib/libvio.so.1=${DEPLOY_ROOTFS_DIR}/lib/libvio.so.1
+#[uid=0 gid=0 perms=644] /lib/libvio.so.1=${DEPLOY_ROOTFS_DIR}/lib/libvio.so.1
 [uid=0 gid=0 perms=644] /lib/libautosense.so.1=${DEPLOY_ROOTFS_DIR}/lib/libautosense.so.1
 [uid=0 gid=0 perms=644] /lib/libupdate.so.1=${DEPLOY_ROOTFS_DIR}/lib/libupdate.so.1
-[type=link] /lib/libtxser_adapter.so=libtxser-adapter.so.1
+#[type=link] /lib/libtxser_adapter.so=libtxser-adapter.so.1
 [uid=0 gid=0 perms=644] /lib/libpowerctl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libpowerctl.so.1
 [uid=0 gid=0 perms=644] /lib/libdiaglib.so.1=${DEPLOY_ROOTFS_DIR}/lib/libdiaglib.so.1
 [uid=0 gid=0 perms=644] /lib/libhbcanhal.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhbcanhal.so.1
@@ -1440,7 +1440,7 @@
 [uid=0 gid=0 perms=755] /usr/lib/python3.11/profile.py=${DEPLOY_ROOTFS_DIR}/usr/lib/python3.11/profile.py
 [uid=0 gid=0 perms=644] /usr/lib/python3.11/fractions.py=${DEPLOY_ROOTFS_DIR}/usr/lib/python3.11/fractions.py
 [uid=0 gid=0 perms=644] /lib/libdevc_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libdevc_stl.so.1
-[uid=0 gid=0 perms=644] /lib/libtxser-adapter.so.1=${DEPLOY_ROOTFS_DIR}/lib/libtxser-adapter.so.1
+#[uid=0 gid=0 perms=644] /lib/libtxser-adapter.so.1=${DEPLOY_ROOTFS_DIR}/lib/libtxser-adapter.so.1
 [uid=0 gid=0 perms=644] /lib/libpwr_mgmt.so.1=${DEPLOY_ROOTFS_DIR}/lib/libpwr_mgmt.so.1
 [type=link] /lib/libpwr_mgmt.so=libpwr_mgmt.so.1
 [uid=0 gid=0 perms=644] /lib/libdynamic_debug.so.1=${DEPLOY_ROOTFS_DIR}/lib/libdynamic_debug.so.1

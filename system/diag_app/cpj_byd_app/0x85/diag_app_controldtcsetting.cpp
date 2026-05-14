@@ -21,10 +21,7 @@ GenericControlDtcSettingUdsServiceAppl::GenericControlDtcSettingUdsServiceAppl(c
     std::cout << "[INFO] Control DTC setting constructor called" << std::endl;
 }
 
-GenericControlDtcSettingUdsServiceAppl::~GenericControlDtcSettingUdsServiceAppl()
-{
-    std::cout << "[INFO] Control DTC setting destructor called" << std::endl;
-}
+
 
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlDtcSettingUdsServiceAppl::HandleMessage(
     std::uint8_t sid,
@@ -42,30 +39,26 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
 
    bool    subfunctionAvailable { false };
    uint8_t subFunction { 0U };
-   std::int32_t result{0};
+      std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
 
-   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-
-   if( !request_data.empty() )
+   if (!request_data.empty())
    {
         subFunction          = request_data[0] & 0x7FU; // mask out SPR bit
-        if((subFunction == 0x01U) || (subFunction == 0x02U))
+        if ((subFunction == 0x01U) || (subFunction == 0x02U))
         {
             subfunctionAvailable = true;
         }
    }
-   if( subfunctionAvailable )
+   if (subfunctionAvailable)
    {
         std::cout << "85: 1." << std::endl;
-        switch( subFunction )
+        switch (subFunction)
         {
             case 0x01:
             {
                 request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
                 request_msg.push_back(0x01); // Keep the SPR bit cleared in the request message
-                int result = ipc_request_response(request_msg, response_msg);
-
-                result = ipc_request_response(request_msg, response_msg);
+                const int result = ipc_request_response(request_msg, response_msg);
                 if (result > 0 && response_msg[0] == POS_RESP_CONTROL_DTC)
                 {
                     std::cout << "85: 2." << std::endl;
@@ -86,9 +79,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
             {
                 request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
                 request_msg.push_back(0x02); // Keep the SPR bit cleared in the request message
-                int result = ipc_request_response(request_msg, response_msg);
-
-                result = ipc_request_response(request_msg, response_msg);
+                const int result = ipc_request_response(request_msg, response_msg);
                 if (result > 0 && response_msg[0] == POS_RESP_CONTROL_DTC)
                 {
                     std::cout << "85: 4." << std::endl;
@@ -109,9 +100,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
                 std::cout << "85: 6." << std::endl;
                 request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
                 request_msg.push_back(0x81); // Keep the SPR bit cleared in the request message
-                int result = ipc_request_response(request_msg, response_msg);
-
-                result = ipc_request_response(request_msg, response_msg);
+                const int result = ipc_request_response(request_msg, response_msg);
                 break;
             }
             break;
@@ -120,9 +109,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
                 std::cout << "85: 7." << std::endl;
                 request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
                 request_msg.push_back(0x82); // Keep the SPR bit cleared in the request message
-                int result = ipc_request_response(request_msg, response_msg);
-
-                result = ipc_request_response(request_msg, response_msg);
+                const int result = ipc_request_response(request_msg, response_msg);
                 break;
             }
             default:

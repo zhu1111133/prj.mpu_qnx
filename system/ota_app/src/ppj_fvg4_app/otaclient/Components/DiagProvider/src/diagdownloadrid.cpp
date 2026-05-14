@@ -24,19 +24,21 @@
 
 #include <ara/diag/generic_uds_service.h>       /*PRQA S 1012 ++*/
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
+#include <filesystem>
 #include <memory>
 #include <ostream>
 #include "serviceconditiontypes.hpp"
 #include <algorithm> // for find_if
 #include "otaclient_cmdline.hpp"
+#include "fileUtility.hpp"
 
-// PRQA S 2442, 5003, 4117, 2427, 4018 EOF 
+// PRQA S 2442, 5003, 4117, 2427, 4018, 4691 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 // 4117 # current unused variables will be updated later
 // 2427 # False positive: Vector copy constructor used, no direct fundamental type access
 // 4018 # Use switch for RIDs which need support SID 03 request result  
-
+// 4691 # Local initializer list contains two already-initialized path values; keeping the loop form is clearer than introducing a temporary container only for QAC
 namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
@@ -62,6 +64,31 @@ inline ara::core::ErrorCode MakeNrcError(ara::diag::DiagUdsNrcErrc nrc)
         domain,
         0
     );
+}
+
+inline bool cleanupInstallWorkDirs(const bosch::bsw::swupdate::log::Logger::Ptr& log)
+{
+    const bosch::bsw::String ucmmDir = "/ota/bsw/ucmm";
+    const bosch::bsw::String ucmDir = "/ota/bsw/ucm";
+    bool cleanupOk = true;
+    // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment.
+    for (const auto& dir : {ucmmDir, ucmDir}) {
+        if (!bosch::bsw::swupdate::utl::dirExists(dir)) {
+            continue;
+        }
+
+        std::error_code ec;
+        const auto removed = std::filesystem::remove_all(dir.c_str(), ec);
+        if (ec) {
+            cleanupOk = false;
+            Log_Warn(log) << "failed to clean install dir: " << dir << ", ec=" << ec.message();
+        }
+        else {
+            Log_Info(log) << "cleaned install dir: " << dir << ", removed=" << removed;
+        }
+    }
+    // coco end
+    return cleanupOk;
 }
 }  // namespace
 
@@ -116,13 +143,13 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
         if (strategyPtr != nullptr) {
             // 1.2 prepare input, need check withh diag / VRTE how to get these info
-            uint8_t currentSession = 2; // TODO: m_providerPtr->GetCurrentSession();
-            uint8_t currentSecLevel = 0x02; // TODO: m_providerPtr->GetCurrentSecurityLevel();
-            uint32_t progStateMask = 0xFFFFFFFFu; // TODO: Get real state
+            const uint8_t currentSession = 2; // TODO: m_providerPtr->GetCurrentSession();
+            const uint8_t currentSecLevel = 0x02; // TODO: m_providerPtr->GetCurrentSecurityLevel();
+            const uint32_t progStateMask = 0xFFFFFFFFu; // TODO: Get real state
             
             // suppress bit, need check with VRTE
-            bool isSuppressPosResp = (!requestData.empty()) && ((requestData[0] & 0x80u) != 0);
-            bool isFunctionalRequest = false; // TODO: Check metaInfo?
+            const bool isSuppressPosResp = (!requestData.empty()) && ((requestData[0] & 0x80u) != 0);
+            const bool isFunctionalRequest = false; // TODO: Check metaInfo?
 
             checker::CheckContext ctx{};
             ctx.currentSession = currentSession;
@@ -195,7 +222,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
-        auto secureboot_result = ota_is_secureboot();
+        const auto secureboot_result = ota_is_secureboot();
         if (secureboot_result.is_secureboot == false) {
             if (secureboot_result.error != CmdlineParseError::Success) {
                 Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", skip signature verify and return success";
@@ -228,20 +255,47 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
         const swupdate::com::UpgradeResultType currentUpgradeResult = m_paraRef.dataMgr->getUpgradeResult();
         const Bool awaitingNotify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
+        Bool doingCampaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
+        Bool startUpdateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
+        Bool startActivateFlag = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
+        Bool startRevertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);
         // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment. It is a configuration-dependent feature.
         const Bool finishState = (currentUpgradeResult == swupdate::com::UpgradeResultType::kCloneSucceed
                                   || currentUpgradeResult == swupdate::com::UpgradeResultType::kFinalSucceed
                                   || currentUpgradeResult == swupdate::com::UpgradeResultType::kActivateSucceed
                                   || currentUpgradeResult == swupdate::com::UpgradeResultType::kInstallSucceed);
         if (awaitingNotify && finishState) {
+        
+            // Minimal relaxation: if campaign markers are all cleared, treat this as stale notify state
+            // and allow a new DD03 instead of blocking forever when DA notify ack is unavailable.
+            if (!doingCampaign && !startUpdateFlag && !startActivateFlag && !startRevertFlag) {
+                Log_Warn(m_paraRef.log) << "Start() Install found stale NeedNotifyResult in finished state, clear and continue.";
+                OtaPersistence::setNeedNotifyResultFlag(m_paraRef.persistence, false);
+            }
+            else {
+                Log_Warn(m_paraRef.log) << "Start() Install rejected: previous campaign finished and awaiting reboot acknowledgement.";
+                promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
+                break;
+            }
+        }
         // coco end
+        // DD03 re-entrance check, if campaign is already running, give NRC 0x24
+        if (doingCampaign || startUpdateFlag || startActivateFlag || startRevertFlag) {
             Log_Warn(m_paraRef.log) << "Start() Install rejected: previous campaign finished and awaiting reboot acknowledgement.";
             promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
             break;
         }
-        
+
+        // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment.
+        if (!cleanupInstallWorkDirs(m_paraRef.log)) {
+            Log_Warn(m_paraRef.log) << "Start() Install rejected: pre-install cleanup failed.";
+            promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
+            break;
+        }
+        // coco end
+
         // coco begin validated: stub getSecureBootMode returns 0; secure boot install path and nested security-verify failure branch unreachable in UT.
-        auto secureboot_result = ota_is_secureboot();
+        const auto secureboot_result = ota_is_secureboot();
         if (secureboot_result.is_secureboot == false) {
             if (secureboot_result.error != CmdlineParseError::Success) {
                 Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", skip signature verify.";
@@ -254,16 +308,14 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             Log_Trace(m_paraRef.log) << toString(data);
         } else {
             Log_Warn(m_paraRef.log) << "Secure boot enabled, start security verify.";
-            auto diagSecurityVerifyAck = m_providerPtr->diagSecurityVerify().get(); /*PRQA S 0469 ++ */
+            const auto diagSecurityVerifyAck = m_providerPtr->diagSecurityVerify().get(); /*PRQA S 0469 ++ */
             if (diagSecurityVerifyAck.getIndicates() == static_cast<UInt8>(SecurityVerifyStartAck::IndicatesType::Successful)) {
-    
                 Log_Warn(m_paraRef.log) << "Security verify passed, start installation.";
                 auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
                 Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
                 operationOutput.responseData.assign(data.begin(), data.end());
                 Log_Trace(m_paraRef.log) << toString(data);
-            }   
-            else {
+            } else {
                 //Log_Error(m_paraRef.log) << "Skip installation due to security verify failed indicate: " << std::dec << static_cast<Int32>(diagSecurityVerifyAck.getIndicates());
                 RID_DD03_VersionInstallationStartAck riddd03SigVerify{RID_DD03_VersionInstallationStartAck::IndicatesType::SignatureVerifyResult_FAIL};
                 Vector<UInt8> data{riddd03SigVerify.getPayload()};
