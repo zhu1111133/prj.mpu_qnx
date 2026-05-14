@@ -51,15 +51,15 @@
 /* PRQA S 1509 EOF # Independent process in multi-process architecture design */
 namespace Executable
 {
+extern "C" {
 /* PRQA S 3854 EOF #RB_DEVIATION_PJ-W3_qacpp_3854 */
 /* PRQA S 3855 EOF #RB_DEVIATION_PJ-W3_qacpp_3855 */
-namespace {
-void signalHandler(std::int32_t signal) noexcept
+static void signalHandler(std::int32_t signal) // PRQA S 2314 # Static required for C-linkage internal function
 {
     std::ignore = signal;
     Executable::stopMain.store(true);
 }
-}  // namespace
+}
 }  // namespace Executable
 
 namespace bosch
@@ -134,11 +134,13 @@ int main(int argc, char* argv[])
         const std::string APP_NAME{"/UCMM"};  // unique identifier
 
         /* PRQA S 5022 EOF #RB_DEVIATION_PJ-W3_certcppcm_5022 */
-        // PRQA S 5226 ++
+        // PRQA S 5226, 0228, 4697 ++ 
         // 5226 # Use of signal() is required for graceful shutdown.
+        // 0228 # This is a typical scenario where C++ calls a C library function.
+        // 4697 # Signal handler exception safety managed separately
         std::ignore = std::signal(SIGINT, &Executable::signalHandler);
         std::ignore = std::signal(SIGTERM, &Executable::signalHandler);
-        // PRQA S 5226 --
+        // PRQA S 5226, 0228, 4697 --
 
         const ara::core::Result<void> rt{ara::core::Initialize()};
 

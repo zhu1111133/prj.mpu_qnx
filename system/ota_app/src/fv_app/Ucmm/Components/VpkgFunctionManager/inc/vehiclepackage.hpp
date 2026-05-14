@@ -153,4 +153,6 @@ private:
 }  // namespace bsw
 }  // namespace bosch
 
+extern bool g_vpkgCheckAuthResult;
+
 #endif

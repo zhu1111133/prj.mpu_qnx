@@ -4,8 +4,13 @@
 /* Helper to get a typed pointer from ara::core::Variant.
    - In UT builds (stub Variant has get_if<T>()): returns nullptr on type mismatch.
    - In production builds (AUTOSAR Variant): uses &get<T>() which throws on mismatch. */
-/* PRQA S 1165 1 # __has_include required to detect UT build environment */
+#ifdef __has_include
 #if __has_include("test_types.hpp")
+#define UCMM_SAFE_VARIANT_GET_UT 1
+#endif
+#endif
+
+#ifdef UCMM_SAFE_VARIANT_GET_UT
 template <typename T, typename V>
 T* safeVariantGet(V& variant)
 {
