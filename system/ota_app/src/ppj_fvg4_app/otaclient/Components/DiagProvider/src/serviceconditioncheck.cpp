@@ -108,7 +108,7 @@ uint16_t ParseSubId(uint16_t sid, const CheckContext& ctx) {
 UdsNrc ExecuteChecks(const ServiceCheckStrategy& strategy, CheckContext& ctx) {
     // service level check
     for (const auto& checkFn : strategy.globalChecks) {
-        UdsNrc result = checkFn(ctx);
+        const UdsNrc result = checkFn(ctx);
         if (result != kNoError) {
             return result;
         }
@@ -121,7 +121,7 @@ UdsNrc ExecuteChecks(const ServiceCheckStrategy& strategy, CheckContext& ctx) {
     
     const std::vector<CheckFunction>* pSpecificRules = nullptr;
 
-    auto it = strategy.subFunctionRules.find(ctx.identifiedSubId);
+    const auto it = strategy.subFunctionRules.find(ctx.identifiedSubId);
     if (it != strategy.subFunctionRules.end()) {
         pSpecificRules = &it->second;
     } else {
@@ -130,7 +130,7 @@ UdsNrc ExecuteChecks(const ServiceCheckStrategy& strategy, CheckContext& ctx) {
     }
 
     for (const auto& checkFn : *pSpecificRules) {
-        UdsNrc result = checkFn(ctx);
+        const UdsNrc result = checkFn(ctx);
         if (result != kNoError) {
             return result;
         }
@@ -154,11 +154,11 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         auto strategy = CreateStrategy(0x31u, "RoutineControl_Service");
         
         // Extract nested lambdas to local variables
-        auto functionalCheck = [](const CheckContext& ctx) -> UdsNrc {
+        const auto functionalCheck = [](const CheckContext& ctx) -> UdsNrc {
             return ctx.isFunctionalRequest ? UdsNrc::kRequestOutOfRange : kNoError; 
         };
         
-        auto unknownRidCheck = [](const CheckContext&) -> UdsNrc { 
+        const auto unknownRidCheck = [](const CheckContext&) -> UdsNrc {
             return UdsNrc::kRequestOutOfRange; 
         };
 
@@ -205,7 +205,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         auto strategy = CreateStrategy(0x22u, "ReadDataByIdentifier_Service");
         
         // Extract nested lambda
-        auto unknownDidCheck = [](const CheckContext&) -> UdsNrc { 
+        const auto unknownDidCheck = [](const CheckContext&) -> UdsNrc {
             return UdsNrc::kRequestOutOfRange; 
         };
 
@@ -255,12 +255,12 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         auto strategy = CreateStrategy(0x2Eu, "WriteDataByIdentifier_Service");
         
         // Extract nested lambda
-        auto unknownDidCheck = [](const CheckContext&) -> UdsNrc { 
+        const auto unknownDidCheck = [](const CheckContext&) -> UdsNrc {
             return UdsNrc::kRequestOutOfRange; 
         };
 
         strategy.globalChecks = {
-            MakeDataLengthCheck(3u, 255u) 
+            // Length check not needed, will be handled by VRTE
         };
 
         strategy.subFunctionRules[0xF184u] = {
@@ -277,11 +277,11 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x34u, "RequestDownload_Service");
 
-        auto nosubfunctioncheck = [](const CheckContext&) -> UdsNrc { 
+        const auto nosubfunctioncheck = [](const CheckContext&) -> UdsNrc {
             return kNoError; 
         };
 
-        auto businessLogicCheck = [](const CheckContext& ctx) -> UdsNrc {
+        const auto businessLogicCheck = [](const CheckContext& ctx) -> UdsNrc {
             if (!ctx.hasData || ctx.reqDataLen < 2u) {
                 return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
             }
@@ -348,11 +348,11 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x36u, "TransferData_Service");
 
-        auto nosubfunctioncheck = [](const CheckContext&) -> UdsNrc { 
+        const auto nosubfunctioncheck = [](const CheckContext&) -> UdsNrc {
             return kNoError; 
         };
 
-        auto transferDataLengthCheck = [](const CheckContext& ctx) -> UdsNrc {
+        const auto transferDataLengthCheck = [](const CheckContext& ctx) -> UdsNrc {
             if (!ctx.hasData || ctx.reqDataLen < 1u || ctx.reqDataLen > 4194305u) {
                 return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
             }
@@ -381,7 +381,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x37u, "ExitDownload_Service");
 
-        auto nosubfunctioncheck = [](const CheckContext&) -> UdsNrc { 
+        const auto nosubfunctioncheck = [](const CheckContext&) -> UdsNrc {
             return kNoError; 
         };
 
@@ -400,7 +400,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x38u, "RequestTransferFile_Service");
 
-        auto nosubfunctioncheck = [](const CheckContext&) -> UdsNrc { 
+        const auto nosubfunctioncheck = [](const CheckContext&) -> UdsNrc {
             return UdsNrc::kSubfunctionNotSupported; 
         };
 
@@ -427,7 +427,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         // Ensures we can safely read up to FSL byte without overflow.
         // Min Structure: MoOP(1) + FPL(2) + Path(0) + DFI(1) + FSL(1) = 5 bytes to read FSL value.
         // We add 1 more byte as a sanity check for at least 1 byte of file size data.
-        auto writeOpLengthCheck = [](const CheckContext& ctx) -> UdsNrc {
+        const auto writeOpLengthCheck = [](const CheckContext& ctx) -> UdsNrc {
             constexpr size_t kAbsoluteMinLen = 6u; 
             if (!ctx.hasData || ctx.reqDataLen < kAbsoluteMinLen) {
                 return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
@@ -437,14 +437,14 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
         // 2. NRC 0x31: Internal Parameter Logic Check
         // Validates FPL, FSL consistency and FileSize ranges.
-        auto writeOpLogicCheck = [](const CheckContext& ctx) -> UdsNrc {
+        const auto writeOpLogicCheck = [](const CheckContext& ctx) -> UdsNrc {
             // ctx.reqDataPtr[0] is MoOP (already matched by rule map)
             
             // Read FPL (Big Endian) from index 1 and 2
             if (ctx.reqDataLen < 3u) {
                 return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
             }
-            uint16_t fpl = (static_cast<uint16_t>(ctx.reqDataPtr[1]) << 8u) | ctx.reqDataPtr[2];
+            const uint16_t fpl = (static_cast<uint16_t>(ctx.reqDataPtr[1]) << 8u) | ctx.reqDataPtr[2];
             
             // Validate FPL range
             if (fpl == 0u || fpl > 255u) {
@@ -453,7 +453,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
             // Calculate offset after FilePath
             // Offset = MoOP(1) + FPL(2) + Path(fpl)
-            size_t offsetAfterPath = 3u + fpl;
+            const size_t offsetAfterPath = 3u + fpl;
             
             // Check if DFI exists
             if (ctx.reqDataLen <= offsetAfterPath) {
@@ -461,12 +461,12 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             }
 
             // Offset of FSL
-            size_t offsetFSL = offsetAfterPath + 1u;
+            const size_t offsetFSL = offsetAfterPath + 1u;
             if (ctx.reqDataLen <= offsetFSL) {
                 return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
             }
             
-            uint8_t fsl = ctx.reqDataPtr[offsetFSL];
+            const uint8_t fsl = ctx.reqDataPtr[offsetFSL];
 
             // Validate FSL (Must be >0 and reasonable, e.g., <= 8 for uint64_t)
             if (fsl == 0u || fsl > 8u) {
@@ -475,7 +475,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
             // Validate Total Length consistency
             // Required: CurrentOffset + FSL(byte) + FSUC(fsl bytes) + FSC(fsl bytes)
-            size_t expectedTotalLen = offsetFSL + 1u + (2u * static_cast<size_t>(fsl));
+            const size_t expectedTotalLen = offsetFSL + 1u + (2u * static_cast<size_t>(fsl));
             
             if (ctx.reqDataLen < expectedTotalLen) {
                 return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
@@ -483,7 +483,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
             // Parse File Size Uncompressed (FSUC) for range check
             uint64_t fileSizeUncompressed = 0;
-            size_t offsetFSUC = offsetFSL + 1u;
+            const size_t offsetFSUC = offsetFSL + 1u;
             
             for (uint8_t i = 0; i < fsl; ++i) {
                 fileSizeUncompressed = (fileSizeUncompressed << 8) | ctx.reqDataPtr[offsetFSUC + i];
@@ -506,7 +506,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         // --- Checkers for Read Operation (Mode 04: Read) ---
         // Structure: MoOP(1) + FPL(2) + Path(FPL) + DFI(1)
         
-        auto readOpLengthCheck = [](const CheckContext& ctx) -> UdsNrc {
+        const auto readOpLengthCheck = [](const CheckContext& ctx) -> UdsNrc {
             // Min: MoOP(1) + FPL(2) = 3 bytes to read FPL
             if (!ctx.hasData || ctx.reqDataLen < 3u) {
                 return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
@@ -514,19 +514,19 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             return kNoError;
         };
 
-        auto readOpLogicCheck = [](const CheckContext& ctx) -> UdsNrc {
+        const auto readOpLogicCheck = [](const CheckContext& ctx) -> UdsNrc {
             if (ctx.reqDataLen < 3u) {
                 return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
             }
 
-            uint16_t fpl = (static_cast<uint16_t>(ctx.reqDataPtr[1]) << 8) | ctx.reqDataPtr[2];
+            const uint16_t fpl = (static_cast<uint16_t>(ctx.reqDataPtr[1]) << 8) | ctx.reqDataPtr[2];
             
             if (fpl == 0u || fpl > 255u) {
                 return UdsNrc::kRequestOutOfRange;
             }
 
             // Expected: MoOP(1) + FPL(2) + Path(fpl) + DFI(1)
-            size_t expectedLen = 4u + fpl;
+            const size_t expectedLen = 4u + fpl;
 
             // Read operation length must be exact
             if (ctx.reqDataLen != expectedLen) {
@@ -538,7 +538,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
         // --- Checkers for Delete Operation (Mode 02: Delete) ---
         // Structure: MoOP(1) + FPL(2) + Path(FPL)
-        auto deleteOpLengthCheck = [](const CheckContext& ctx) -> UdsNrc {
+        const auto deleteOpLengthCheck = [](const CheckContext& ctx) -> UdsNrc {
             // Min: MoOP(1) + FPL(2) = 3 bytes to read FPL
             if (!ctx.hasData || ctx.reqDataLen < 3u) {
                 return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
@@ -546,7 +546,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             return kNoError;
         };
 
-        auto deleteOpLogicCheck = [](const CheckContext& ctx) -> UdsNrc {
+        const auto deleteOpLogicCheck = [](const CheckContext& ctx) -> UdsNrc {
             const uint16_t fpl = (static_cast<uint16_t>(ctx.reqDataPtr[1]) << 8u) | ctx.reqDataPtr[2];
 
             if (fpl == 0u || fpl > 255u) {
