@@ -4,6 +4,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <string_view>
 #include <utility>
 
 namespace
@@ -11,7 +12,32 @@ namespace
 // Helper constants (TU-local)
 constexpr const char* kTrueString  = "true";
 constexpr const char* kFalseString = "false";
+constexpr std::string_view kLogSeparator{"] "};
+constexpr std::string_view kLogValueSeparator{": "};
 using TimeoutCountType = long long;
+
+inline void AppendToStream(std::ostringstream&)
+{
+}
+
+template <std::size_t N>
+void AppendOneToStream(std::ostringstream& stream, const char (&arg)[N])
+{
+    stream.write(arg, static_cast<std::streamsize>(N - 1U));
+}
+
+template <typename Arg>
+void AppendOneToStream(std::ostringstream& stream, Arg&& arg)
+{
+    stream << std::forward<Arg>(arg);
+}
+
+template <typename... Args>
+void AppendToStream(std::ostringstream& stream, Args&&... args)
+{
+    using StreamAppender = int[];
+    static_cast<void>(StreamAppender{0, ((static_cast<void>(AppendOneToStream(stream, std::forward<Args>(args))), 0))...});
+}
 
 // Helper: Safe StringView to std::string conversion
 std::string StringViewToString(const ara::core::StringView sv)
@@ -25,13 +51,18 @@ std::string StringViewToString(const ara::core::StringView sv)
 
 template <typename... Args>
 void LogStream(std::ostream& stream,
-               const char* level,
+               std::string_view level,
                const std::string& name,
                Args&&... args)
 {
     std::ostringstream message;
-    (message << ... << std::forward<Args>(args));
-    stream << '[' << level << "] " << name << ": " << message.str() << '\n';
+    AppendToStream(message, std::forward<Args>(args)...);
+    stream.put('[');
+    stream.write(level.data(), static_cast<std::streamsize>(level.size()));
+    stream.write(kLogSeparator.data(), static_cast<std::streamsize>(kLogSeparator.size()));
+    stream << name;
+    stream.write(kLogValueSeparator.data(), static_cast<std::streamsize>(kLogValueSeparator.size()));
+    stream << message.str() << '\n';
 }
 
 template <typename... Args>
@@ -105,7 +136,7 @@ StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
 
     try
     {
-          aracomutils::Subscribe<ara::sm::proxy::fields::Notifier,
+        aracomutils::Subscribe<ara::sm::proxy::fields::Notifier,
                          ara::sm::StateMachineStateType>(
             m_toProxy->Notifier,
             [this](const ara::sm::StateMachineStateType& value)
@@ -118,10 +149,10 @@ StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
                      ara::sm::StateMachineStateErrorSet::kInTransition);
 
                 LogInfo(m_name,
-                    "<NOTIFIER> State: ",
-                    currentState,
-                    " | InTransition: ",
-                    inTransition ? kTrueString : kFalseString);
+                        "<NOTIFIER> State: ",
+                        currentState,
+                        " | InTransition: ",
+                        inTransition ? kTrueString : kFalseString);
 
                 // Invoke the registered state-change callback (event-driven).
                 // This fires exactly once per state change from the middleware

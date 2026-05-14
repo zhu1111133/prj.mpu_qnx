@@ -16,6 +16,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <string_view>
 #include <utility>
 
 namespace aracomutils
@@ -26,13 +27,41 @@ constexpr std::chrono::milliseconds kAracomPollInterval{100};
 constexpr std::size_t kAracomSubscribeRetries{50};
 constexpr std::chrono::milliseconds kConnectWait{500};
 constexpr std::chrono::milliseconds kNotifierDefaultTimeout{1000};
+constexpr std::string_view kAracomLogPrefix{" AracomUtils: "};
+
+inline void AppendToStream(std::ostringstream&)
+{
+}
+
+template <std::size_t N>
+void AppendOneToStream(std::ostringstream& stream, const char (&arg)[N])
+{
+    stream.write(arg, static_cast<std::streamsize>(N - 1U));
+}
+
+template <typename Arg>
+void AppendOneToStream(std::ostringstream& stream, Arg&& arg)
+{
+    stream << std::forward<Arg>(arg);
+}
 
 template <typename... Args>
-void LogStream(std::ostream& stream, const char* level, Args&&... args)
+void AppendToStream(std::ostringstream& stream, Args&&... args)
+{
+    using StreamAppender = int[];
+    static_cast<void>(StreamAppender{0, ((static_cast<void>(AppendOneToStream(stream, std::forward<Args>(args))), 0))...});
+}
+
+template <typename... Args>
+void LogStream(std::ostream& stream, std::string_view level, Args&&... args)
 {
     std::ostringstream message;
-    (message << ... << std::forward<Args>(args));
-    stream << '[' << level << "] AracomUtils: " << message.str() << std::endl;
+    AppendToStream(message, std::forward<Args>(args)...);
+    stream.put('[');
+    stream.write(level.data(), static_cast<std::streamsize>(level.size()));
+    stream.put(']');
+    stream.write(kAracomLogPrefix.data(), static_cast<std::streamsize>(kAracomLogPrefix.size()));
+    stream << message.str() << std::endl;
 }
 
 template <typename... Args>
@@ -215,7 +244,6 @@ template <class T, typename NotifierT>
 /* PRQA S 4678,4287 ++ */
 bool NotifierGet(const std::unique_ptr<T>& f_proxy, NotifierT& f_value)
 {
-    static_cast<void>(f_value);
     bool ret{false};
     if (!f_proxy)
     {

@@ -73,8 +73,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
     const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
     // On POSITIVE RESPONSE for ECU Reset, store the transaction id (tx_id) that will be acknowledged later in ExecuteReset.
     if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_ECU_RESET) {
-        std::cout << "[0x11 soft] response_msg[0]: "
-                  << static_cast<unsigned int>(response_msg[ARRAY_INDEX_0]) << std::endl;
+        
         // Store tx_id from response 
         if (response_msg.size() > 1) {
             this->tx_id_from_response = response_msg[1];
@@ -83,8 +82,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
         }
         promise.set_value();
     } else {
-        std::cout << "else method1 [0x11 soft] response_msg[0]: "
-                  << static_cast<unsigned int>(response_msg[ARRAY_INDEX_0]) << std::endl;
+        
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
     }
     

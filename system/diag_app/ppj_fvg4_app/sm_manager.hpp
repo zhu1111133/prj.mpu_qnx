@@ -89,13 +89,9 @@ inline ControllerSmState ParseControllerSmState(const std::string& state_str)
 class SMManager {
 public:
 
-    static SMManager& Instance() {
-        return s_agent_instance;
-    }
+    static SMManager& Instance() { return s_agent_instance; }
 
-    static SMManager& ControllerInstance() {
-        return s_controller_instance;
-    }
+    static SMManager& ControllerInstance() { return s_controller_instance; }
 
     void Initialize(const std::string& sms_id = SMConfig::SMS_ID,
                     const std::string& to_id = SMConfig::TO_ID,
@@ -324,6 +320,9 @@ public:
                 //[SM-TEST] FAILED to request OFF
             }
         }
+        else {
+            // No transition requested in this cycle.
+        }
     }
 
 private:
@@ -347,7 +346,4 @@ private:
     bool m_step_3_done{false};
 };
 /* PRQA S 2400 -- */
-
-inline SMManager SMManager::s_agent_instance{};
-inline SMManager SMManager::s_controller_instance{};
 #endif // SMMANAGER_HPP_INCLUDED

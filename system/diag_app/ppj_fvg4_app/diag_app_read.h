@@ -27,7 +27,7 @@ public:
 
 class Read_Active_Session : public DataIdentifier_MyPort {
 public:
-     Read_Active_Session(const ara::core::StringView& root_ctx);
+    Read_Active_Session(const ara::core::StringView& root_ctx);
     
     ara::core::Future<DataIdentifier_MyPort::Output> Read(
         const ara::diag::MetaInfo& meta_info,
