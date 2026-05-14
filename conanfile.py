@@ -175,6 +175,10 @@ class Mpc4MpuConanfile(ConanFile):
 
             if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
                 tc.variables["MPC4_MPU_UNIT_TEST_ENABLED"] = "ON"
+            
+            project_variant = self.conf.get("user.mpc4_mpu:project_variant", "")
+            print(f"project_variant is:  {project_variant}")
+            tc.variables["MPC4_MPU_PROJECT_VARIANT"] = str(project_variant)
 
             tc.generate()
 
