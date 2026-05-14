@@ -278,7 +278,7 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["cpj_byd_ut_gcc"]
+        unittest_variants: ["ut_gcc_cpj_byd"]
         artifactory_upload: false
       coverage:
         enabled: false

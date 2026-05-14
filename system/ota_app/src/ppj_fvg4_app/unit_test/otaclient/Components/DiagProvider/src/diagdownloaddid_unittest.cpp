@@ -318,6 +318,13 @@ TEST_F(DiagDownloadDidTest, JudgeFingerPrint_TabAccepted) {
     EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB\tCD"));
 }
 
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_OtherWhitespaceAccepted) {
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB\nCD"));
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB\vCD"));
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB\fCD"));
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB\rCD"));
+}
+
 TEST_F(DiagDownloadDidTest, JudgeFingerPrint_AllPrintableAscii) {
     std::string printable;
     for (int c = 0x20; c <= 0x7E; ++c) {

@@ -152,6 +152,14 @@ public:
     void kNissanDiagReprogrammingCallback(Message& msg);
 
     UInt8 getInstallProgress() const;
+    // Cached last-Start results (synchronised with RequestResults)
+    RID_C000_StartAck::IndicatesType              getRidC000LastResult()    const { return m_rid_C000_LastResult; }
+    RID_C001_StartAck::IndicatesType              getRidC001LastResult()    const { return m_rid_C001_LastResult; }
+    RID_C002_StartAck::IndicatesType              getRidC002LastResult()    const { return m_rid_C002_LastResult; }
+    RID_02A0_FotaStatus_StartAck::IndicatesType   getRid02A0LastIndicates() const { return m_rid_02A0_LastIndicates; }
+    RID_02A0_FotaStatus_StartAck::FotaStatusType  getRid02A0LastStatus()    const { return m_rid_02A0_LastStatus; }
+    RID_02A2_SwitchAbBank_StartAck::IndicatesType  getRid02A2LastIndicates() const { return m_rid_02A2_LastIndicates; }
+    RID_02A2_SwitchAbBank_StartAck::BankNumberType getRid02A2LastBank()      const { return m_rid_02A2_LastBank; }
 
     void kDiagUpgradeStartCallback(const Message& msg);
     enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02, RID_02A0_CANCEL, RID_02A4};
@@ -193,6 +201,14 @@ private:
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
+    // Cached last-Start results (synchronised with RequestResults)
+    RID_C000_StartAck::IndicatesType              m_rid_C000_LastResult{RID_C000_StartAck::IndicatesType::Failure};
+    RID_C001_StartAck::IndicatesType              m_rid_C001_LastResult{RID_C001_StartAck::IndicatesType::Failure};
+    RID_C002_StartAck::IndicatesType              m_rid_C002_LastResult{RID_C002_StartAck::IndicatesType::Failure};
+    RID_02A0_FotaStatus_StartAck::IndicatesType   m_rid_02A0_LastIndicates{RID_02A0_FotaStatus_StartAck::IndicatesType::Failure};
+    RID_02A0_FotaStatus_StartAck::FotaStatusType  m_rid_02A0_LastStatus{RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle};
+    RID_02A2_SwitchAbBank_StartAck::IndicatesType  m_rid_02A2_LastIndicates{RID_02A2_SwitchAbBank_StartAck::IndicatesType::Failure};
+    RID_02A2_SwitchAbBank_StartAck::BankNumberType m_rid_02A2_LastBank{RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA};
 
     DiagFOTAStatus::DiagFOTAStatusDef m_DiagProviderFOTAStatus{DiagFOTAStatus::DiagFOTAStatusDef::kIdle};
     UInt8 m_DiagSession = 0x01;
@@ -200,7 +216,7 @@ private:
     UInt8 m_pendingSwitchBankValue{0};
     bool m_nsmTransitionApproved{false};
     enum class TransferRequest : UInt8 {kUnknown = 0U, kService34, kService38};
-    TransferRequest m_TransferRequest{TransferRequest::kUnknown};
+    TransferRequest m_TransferRequest{TransferRequest::kService38};
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};

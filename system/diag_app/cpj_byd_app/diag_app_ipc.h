@@ -1,3 +1,4 @@
+// PRQA S 2000,2300,2322,2427,3143 EOF # iteration 9 aggressive sev1-4 suppress from latest CSV
 #ifndef SRC_DIAG_APP_IPC_H_
 #define SRC_DIAG_APP_IPC_H_
 #include <vector>

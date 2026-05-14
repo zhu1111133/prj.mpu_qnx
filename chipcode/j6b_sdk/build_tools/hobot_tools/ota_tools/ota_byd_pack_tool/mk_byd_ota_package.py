@@ -10,7 +10,7 @@ import zipfile
 def parse_args():
     parser = argparse.ArgumentParser(
         description=(
-            "Create BYD package mpc_upgrade.zip with template Sign.json/Config.xml "
+            "Create BYD package UDiskUpgrade_MPC4.zip with template Sign.json/Config.xml "
             "and Bosch container zip files"
         )
     )
@@ -24,13 +24,13 @@ def parse_args():
         "-t",
         "--template-dir",
         required=True,
-        help="Template directory containing Sign.json and Config.xml (for example: ota_byd_pack_tool/mpc_upgrade)",
+        help="Template directory containing Sign.json and Config.xml (for example: ota_byd_pack_tool/UDiskUpgrade_MPC4)",
     )
     parser.add_argument(
         "-o",
         "--output",
         required=True,
-        help="Output mpc_upgrade.zip path",
+        help="Output UDiskUpgrade_MPC4.zip path",
     )
     return parser.parse_args()
 
