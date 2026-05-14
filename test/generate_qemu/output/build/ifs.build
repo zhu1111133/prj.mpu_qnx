@@ -111,7 +111,7 @@ bin/slog2info
 #############################################
 ### Services
 #############################################
-sbin/devb-virtio
+sbin/devb-virtio= ${PWD}/sbin/devb-virtio
 bin/slogger2
 sbin/fsevmgr
 
@@ -150,15 +150,13 @@ sbin/fsevmgr
 ## Exe_rbMT dependency
 ################################################################################################
 lib/libjsoncpp.so.1=libjsoncpp.so.1
-#lib/libhbipcfhal.so.1=libhbipcfhal.so.1
+lib/libhbipcfhal.so.1=libhbipcfhal.so.1
 lib/libalog.so.1=libalog.so.1
 lib/libepoll.so.1=libepoll.so.1
 lib/libeventfd.so.1=libeventfd.so.1
 
-#/lib/libhbipcfhal.so=${PWD}/lib/libvhbipcfhal.so
-#/lib/dev_ptp0 = ${PWD}/lib/dev_ptp0
-/lib/libhbipcfhal.so=generate_qemu/lib/libvhbipcfhal.so
-/lib/dev_ptp0 = generate_qemu/lib/dev_ptp0
+/lib/libhbipcfhal.so=${PWD}/lib/libvhbipcfhal.so
+/lib/dev_ptp0 = ${PWD}/lib/dev_ptp0
 
 
 #############################################

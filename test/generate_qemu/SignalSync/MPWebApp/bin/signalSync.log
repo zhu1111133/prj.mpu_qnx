@@ -1,5 +1,0 @@
-2026-04-17 09:16:29 [INFO] [Config] Loading configuration from: config.ini
-2026-04-17 09:16:29 [INFO] [Config] Configuration applied successfully
-2026-04-17 09:16:29 [INFO] Initializing web app with Excel file: VehicleGenericInterfacesSpecification_MappingTable_v0.2.1.3.xlsx
-2026-04-17 09:16:29 [INFO] Published signals successfully
-2026-04-17 09:16:29 [INFO] Web app initialized and polling thread started.
