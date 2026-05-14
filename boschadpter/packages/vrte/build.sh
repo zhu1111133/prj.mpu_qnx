@@ -77,16 +77,47 @@ function install_package()
 
 function update_software_version()
 {   
-    if [[ "$CONSUME_MCU_BINS_FROM_CONAN" == "False" ]]; then
-        if [ "$DV_TEST" = "y" ]; then
-            HEADER_FILE="../../../mcubin/${RB_CUSTOMER_NAME}_dv/build_version_info.h"
-        elif [ "$SERIES" = "true" ]; then
-            HEADER_FILE="../../../mcubin/${RB_CUSTOMER_NAME}_series/build_version_info.h"
-        else
-            HEADER_FILE="../../../mcubin/${RB_CUSTOMER_NAME}/build_version_info.h"
-        fi
+    HEADER_FILE=""
+
+    if [[ "${DV_VARIANT:-}" == "true" ]]; then
+        for p in \
+            "${DV_APP_1BB_B2_MCU_BIN_PATH:-}" \
+            "${DV_APP_2BB_B2_MCU_BIN_PATH:-}"
+        do
+            if [[ -n "$p" && -f "$p/vInfo.h" ]]; then
+                HEADER_FILE="$p/vInfo.h"
+                break
+            fi
+        done
+
+    elif [[ "${SERIES:-}" == "true" ]]; then
+        for p in \
+            "${SERIES_1BB_B2_MCU_BIN_PATH:-}" \
+            "${SERIES_2BB_B2_MCU_BIN_PATH:-}"
+        do
+            if [[ -n "$p" && -f "$p/vInfo.h" ]]; then
+                HEADER_FILE="$p/vInfo.h"
+                break
+            fi
+        done
+
     else
-        HEADER_FILE="${APP_1B_MCU_BIN_PATH}/vInfo.h"
+        for p in \
+            "${APP_1B_MCU_BIN_PATH:-}" \
+            "${APP_2B_MCU_BIN_PATH:-}" \
+            "${APP_1BB_B2_MCU_BIN_PATH:-}" \
+            "${APP_2BB_B2_MCU_BIN_PATH:-}"
+        do
+            if [[ -n "$p" && -f "$p/vInfo.h" ]]; then
+                HEADER_FILE="$p/vInfo.h"
+                break
+            fi
+        done
+    fi
+
+    if [[ -z "$HEADER_FILE" ]]; then
+        echo "[ERROR] vInfo.h not found in any Conan MCU bin path"
+        exit 1
     fi
     if [ -f "$HEADER_FILE" ]; then
         MCU_commit=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \

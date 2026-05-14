@@ -163,6 +163,8 @@ do
             ;;
     esac
 done
+export PROJECT_VARIANT
+export DV_VARIANT
 # seting parameter VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER
 if [ -z "${VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER}" ]; then
   VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER="00.00.00"
@@ -177,6 +179,27 @@ set_conan_profile() {
     case "$CUSTOMER" in
         "ppj_fvg4")
             CONAN_PROFILE="ppj_fvg4_neutrino_armv8_qcc122_debug"
+            ;;
+        "cpj_nissan")
+            CONAN_PROFILE="cpj_nissan_neutrino_armv8_qcc122_debug"
+            ;;        
+        "cpj_isuzu")
+            CONAN_PROFILE="cpj_isuzu_neutrino_armv8_qcc122_debug"
+            ;;
+        "cpj_msil")
+            CONAN_PROFILE="cpj_msil_neutrino_armv8_qcc122_debug"
+            ;;
+        "cpj_chery")
+            CONAN_PROFILE="cpj_chery_neutrino_armv8_qcc122_debug"
+            ;;
+        "cpj_jetour")
+            CONAN_PROFILE="cpj_jetour_neutrino_armv8_qcc122_debug"
+            ;;
+        "cpj_gwm")
+            CONAN_PROFILE="cpj_gwm_neutrino_armv8_qcc122_debug"
+            ;;
+        "cpj_byd")
+            CONAN_PROFILE="cpj_byd_neutrino_armv8_qcc122_debug"
             ;;
         *)
             CONAN_PROFILE="neutrino_armv8_qcc122_debug"  # default profile
