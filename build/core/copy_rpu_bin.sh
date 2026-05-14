@@ -104,6 +104,7 @@ copy_rpu_bin () {
         copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B2_SVC} ${TARGET_RPU_APP_BIN_2B_B_B2_SVC}
     elif [ "${CUSTOMER}_${project_variant}" = "cpj_nissan_pk2c" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
+        copy_bin ${SOURCE_RPU_APP_BIN_1BC0} ${TARGET_RPU_APP_BIN_1BC0}
     elif [ "${CUSTOMER}_${project_variant}" = "cpj_chery_pf" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2_CHERY}
