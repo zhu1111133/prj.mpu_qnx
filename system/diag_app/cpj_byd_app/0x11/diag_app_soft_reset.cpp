@@ -32,12 +32,6 @@ EcuResetSoftResetHandler::EcuResetSoftResetHandler( const ara::core::StringView&
     std::cout << "[INFO] EcuResetSoftResetHandler constructor called" << std::endl;
 }
 
-EcuResetSoftResetHandler::~EcuResetSoftResetHandler()
-{
-    std::cout << "[INFO] EcuResetSoftResetHandler destructor called" << std::endl;
- 
-}
-
 //PRQA S 2008 EOF
 ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
@@ -71,7 +65,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
     // Send request over IPC and wait for the response buffer to be filled
-    int result = ipc_request_response(request_msg, response_msg);
+    const int result = ipc_request_response(request_msg, response_msg);
       
     // On POSITIVE RESPONSE for ECU Reset, store
     // the transaction id (tx_id) that will be acknowledged later in ExecuteReset.
@@ -85,7 +79,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
         
         promise.set_value();
     } else {
-        
+        this->tx_id_from_response = 0; 
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
     }
     

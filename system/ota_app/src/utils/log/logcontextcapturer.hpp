@@ -36,7 +36,7 @@
 extern const bosch::bsw::Char* logComponentName();
 
 //usage: DebugL << 1 << "+" << 2 << '=' << 3;
-#define WriteL(level) bosch::bsw::swupdate::log::LogContextCapturer(*bosch::bsw::swupdate::log::Logger::get(), level, __builtin_FILE(), __builtin_FUNCTION(), static_cast<bosch::bsw::UInt32>(__builtin_LINE()), logComponentName())
+#define WriteL(level) bosch::bsw::swupdate::log::LogContextCapturer(*bosch::bsw::swupdate::log::Logger::get(), level, bosch::bsw::swupdate::utl::SourceLocation::current(), logComponentName())
 #define TraceL WriteL(bosch::bsw::swupdate::log::LogLevel::LTrace)
 #define DebugL WriteL(bosch::bsw::swupdate::log::LogLevel::LDebug)
 #define InfoL WriteL(bosch::bsw::swupdate::log::LogLevel::LInfo)
@@ -44,7 +44,7 @@ extern const bosch::bsw::Char* logComponentName();
 #define ErrorL WriteL(bosch::bsw::swupdate::log::LogLevel::LError)
 
 /* PRQA S 1030 EOF #RB_DEVIATION_PJ-W3_qacpp_1030 */
-#define WriteLevel(logger, level) (bosch::bsw::swupdate::log::LogContextCapturer(*logger, level, __builtin_FILE(), __builtin_FUNCTION(), static_cast<bosch::bsw::UInt32>(__builtin_LINE()), logComponentName()))
+#define WriteLevel(logger, level) (bosch::bsw::swupdate::log::LogContextCapturer(*logger, level, bosch::bsw::swupdate::utl::SourceLocation::current(), logComponentName()))
 #define Log_Trace(logger) WriteLevel(logger, bosch::bsw::swupdate::log::LogLevel::LTrace)
 #define Log_Debug(logger) WriteLevel(logger, bosch::bsw::swupdate::log::LogLevel::LDebug)
 #define Log_Info(logger) WriteLevel(logger, bosch::bsw::swupdate::log::LogLevel::LInfo)
@@ -68,6 +68,7 @@ public:
     /// Explicit parameterized constructor
     explicit LogContextCapturer() noexcept = default;
     LogContextCapturer(Logger& logger, LogLevel level, const Char* file, const Char* function, UInt32 line, const Char* module);
+    LogContextCapturer(Logger& logger, LogLevel level, const utl::SourceLocation& location, const Char* module);
 
     /// Copy Semantics
     LogContextCapturer(const LogContextCapturer& that) = default;

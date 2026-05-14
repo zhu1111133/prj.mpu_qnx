@@ -149,6 +149,19 @@ private:
 protected:
     PhaseId Error(const Message& msg) const;
     void cleanCampaignFlags() const;
+
+    /// Common helper: if (!result && needHistory) send FuncGetCampaignHistoryReq to UcmmRequester,
+    /// then always call cleanCampaignFlags(). Returns true when waiting for history (kWorking),
+    /// false when done immediately (kDone). Centralises the identical finishResult() pattern
+    /// that previously existed independently in CampaignPhaseActivate/Finish/Revert.
+    bool tryRequestHistory(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const;
+
+    /// Common helper: log a wrong-message-type error, set WrongMessageType error code,
+    /// clean campaign flags and notify progress, then return PhaseId::kIdle.
+    /// Use this in all dynamic_cast-failure branches of response handlers to avoid
+    /// leaving the state machine stuck in the current phase indefinitely.
+    PhaseId failAndIdle(const char* context) const;
+
     ComponentParameterRef& m_paraRef;
     Event& m_event;
 
