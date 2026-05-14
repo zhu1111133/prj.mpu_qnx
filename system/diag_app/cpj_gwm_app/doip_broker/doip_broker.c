@@ -52,14 +52,19 @@
  *
  * Configuration
  *   Reads /opt/app/diag_app/etc/doip_broker.conf if present.
- *   Falls back to compile-time defaults that match the ARXML.
+ *   Falls back to compile-time defaults that match the ARXML
+ *   prp_type1_MachineManifest.arxml SDG GID="DIA" block.
  *   File format (one key=value per line, '#' starts a comment):
  *       reply_src_ip   = 172.16.2.60
- *       logical_addr   = 0x0E80
- *       vin            = GWMTESTVIN1234567
- *       eid            = 00:47:57:FF:FE:01
+ *       eid_interface  = vlan2          # MAC of this iface used as EID
+ *       logical_addr   = 0x113A         # 4410, ECU diag address
+ *       vin            = 00000000000000000
+ *       eid            =                # empty -> derive from eid_interface
  *       gid            = 00:00:00:00:00:00
  *       further_action = 0x00
+ *   The defaults intentionally mirror the values that ARA::DM
+ *   (Exe_Diag_App) would put into its own Vehicle Announcement,
+ *   so a tester cannot distinguish broker / DM responses by content.
  */
 
 #define _XOPEN_SOURCE 600
@@ -67,7 +72,10 @@
 #include <arpa/inet.h>
 #include <ctype.h>
 #include <errno.h>
+#include <net/if.h>
+#include <net/if_dl.h>
 #include <netinet/in.h>
+#include <ifaddrs.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -91,10 +99,12 @@
 #define DOIP_VEH_ANN_TOTAL_LEN     (DOIP_HEADER_LEN + DOIP_VEH_ANN_PAYLOAD_LEN)
 
 #define DEFAULT_REPLY_SRC          "172.16.2.60"
-#define DEFAULT_LOGICAL_ADDR       0x0E80u
-#define DEFAULT_VIN                "GWMTESTVIN1234567"
+#define DEFAULT_EID_IFACE          "vlan2"
+#define DEFAULT_LOGICAL_ADDR       0x113Au   /* 4410, ARXML LOGICAL-ADDRESS */
+#define DEFAULT_VIN                "00000000000000000"
 #define DEFAULT_FURTHER            0x00u
 #define DEFAULT_CONF_PATH          "/opt/app/diag_app/etc/doip_broker.conf"
+#define IFACE_NAME_MAX             32
 
 /* IP_RECVDSTADDR is BSD/QNX specific (option 7). */
 #ifndef IP_RECVDSTADDR
@@ -103,6 +113,8 @@
 
 typedef struct {
     char     reply_src_ip[INET_ADDRSTRLEN];
+    char     eid_interface[IFACE_NAME_MAX];
+    int      eid_explicit;   /* non-zero if conf set "eid=..." explicitly */
     uint16_t logical_addr;
     uint8_t  vin[DOIP_VIN_LEN];
     uint8_t  eid[DOIP_EID_LEN];
@@ -121,12 +133,15 @@ static void on_signal(int sig)
 static void cfg_set_defaults(broker_cfg_t *cfg)
 {
     memset(cfg, 0, sizeof(*cfg));
-    snprintf(cfg->reply_src_ip, sizeof(cfg->reply_src_ip), "%s", DEFAULT_REPLY_SRC);
+    snprintf(cfg->reply_src_ip,  sizeof(cfg->reply_src_ip),  "%s", DEFAULT_REPLY_SRC);
+    snprintf(cfg->eid_interface, sizeof(cfg->eid_interface), "%s", DEFAULT_EID_IFACE);
+    cfg->eid_explicit = 0;
     cfg->logical_addr = DEFAULT_LOGICAL_ADDR;
     memcpy(cfg->vin, DEFAULT_VIN, DOIP_VIN_LEN);
-    /* EID default = 02:47:57:FF:FE:01 (matches dwceqos0 OUI used on the ECU). */
-    cfg->eid[0] = 0x00; cfg->eid[1] = 0x47; cfg->eid[2] = 0x57;
-    cfg->eid[3] = 0xFF; cfg->eid[4] = 0xFE; cfg->eid[5] = 0x01;
+    /* EID will be filled at startup from MAC of cfg->eid_interface. The zero
+     * default here is only used if both interface lookup fails and the
+     * conf file does not provide an explicit eid override. */
+    memset(cfg->eid, 0x00, DOIP_EID_LEN);
     memset(cfg->gid, 0x00, DOIP_GID_LEN);
     cfg->further_action = DEFAULT_FURTHER;
 }
@@ -170,6 +185,8 @@ static void cfg_load_file(broker_cfg_t *cfg, const char *path)
 
         if (strcmp(key, "reply_src_ip") == 0) {
             snprintf(cfg->reply_src_ip, sizeof(cfg->reply_src_ip), "%s", val);
+        } else if (strcmp(key, "eid_interface") == 0) {
+            snprintf(cfg->eid_interface, sizeof(cfg->eid_interface), "%s", val);
         } else if (strcmp(key, "logical_addr") == 0) {
             cfg->logical_addr = (uint16_t)strtoul(val, NULL, 0);
         } else if (strcmp(key, "vin") == 0) {
@@ -178,7 +195,9 @@ static void cfg_load_file(broker_cfg_t *cfg, const char *path)
             memset(cfg->vin, '0', DOIP_VIN_LEN);
             memcpy(cfg->vin, val, n);
         } else if (strcmp(key, "eid") == 0) {
-            (void)parse_hex_bytes(val, cfg->eid, DOIP_EID_LEN);
+            if (parse_hex_bytes(val, cfg->eid, DOIP_EID_LEN) == 0) {
+                cfg->eid_explicit = 1;
+            }
         } else if (strcmp(key, "gid") == 0) {
             (void)parse_hex_bytes(val, cfg->gid, DOIP_GID_LEN);
         } else if (strcmp(key, "further_action") == 0) {
@@ -186,6 +205,33 @@ static void cfg_load_file(broker_cfg_t *cfg, const char *path)
         }
     }
     fclose(fp);
+}
+
+/* Look up the 6-byte MAC of the named interface via getifaddrs(). On
+ * QNX/BSD a link-layer address is exposed as AF_LINK / sockaddr_dl.
+ * Returns 0 on success and writes 6 bytes to mac_out, -1 otherwise. */
+static int read_iface_mac(const char *ifname, uint8_t mac_out[DOIP_EID_LEN])
+{
+    if (!ifname || !*ifname) return -1;
+
+    struct ifaddrs *list = NULL;
+    if (getifaddrs(&list) != 0) return -1;
+
+    int rc = -1;
+    for (struct ifaddrs *ifa = list; ifa != NULL; ifa = ifa->ifa_next) {
+        if (!ifa->ifa_addr || !ifa->ifa_name) continue;
+        if (ifa->ifa_addr->sa_family != AF_LINK) continue;
+        if (strcmp(ifa->ifa_name, ifname) != 0) continue;
+
+        const struct sockaddr_dl *sdl = (const struct sockaddr_dl *)ifa->ifa_addr;
+        if (sdl->sdl_alen < DOIP_EID_LEN) continue;
+
+        memcpy(mac_out, LLADDR((struct sockaddr_dl *)sdl), DOIP_EID_LEN);
+        rc = 0;
+        break;
+    }
+    freeifaddrs(list);
+    return rc;
 }
 
 static size_t build_vehicle_announcement(const broker_cfg_t *cfg, uint8_t *out)
@@ -299,9 +345,27 @@ int main(int argc, char **argv)
     cfg_set_defaults(&cfg);
     cfg_load_file(&cfg, cfg_path);
 
+    /* If the conf did not pin EID explicitly, derive it from the MAC of
+     * the configured interface. This mirrors what ARA::DM does so the
+     * Vehicle Announcement payloads from broker and DM are byte-identical. */
+    if (!cfg.eid_explicit) {
+        if (read_iface_mac(cfg.eid_interface, cfg.eid) == 0) {
+            syslog(LOG_INFO,
+                   "doip_broker: EID derived from %s MAC = "
+                   "%02X:%02X:%02X:%02X:%02X:%02X",
+                   cfg.eid_interface,
+                   cfg.eid[0], cfg.eid[1], cfg.eid[2],
+                   cfg.eid[3], cfg.eid[4], cfg.eid[5]);
+        } else {
+            syslog(LOG_WARNING,
+                   "doip_broker: cannot read MAC of %s, EID stays zero",
+                   cfg.eid_interface);
+        }
+    }
+
     syslog(LOG_INFO,
-           "doip_broker starting: reply_src=%s logical=0x%04X conf=%s",
-           cfg.reply_src_ip, cfg.logical_addr, cfg_path);
+           "doip_broker starting: reply_src=%s eid_iface=%s logical=0x%04X conf=%s",
+           cfg.reply_src_ip, cfg.eid_interface, cfg.logical_addr, cfg_path);
 
     struct sigaction sa;
     memset(&sa, 0, sizeof(sa));

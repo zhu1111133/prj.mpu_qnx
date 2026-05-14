@@ -74,8 +74,15 @@ fi
 # UDP demux would deliver the unicast / subnet-broadcast traffic to
 # the broker's INADDR_ANY socket and DM would see nothing. We wait
 # in a backgrounded subshell so this script does not block.
+#
+# Respawn policy: the broker is the ONLY responder for the limited
+# broadcast 255.255.255.255, so a crash leaves DoIP discovery dead
+# until the next reboot. We therefore wrap the launch in a
+# while-true loop with a small backoff, all inside a backgrounded
+# subshell so init_cpj_gwm.sh stays non-blocking.
 DOIP_BROKER_BIN="/opt/app/diag_app/bin/doip_broker"
 DOIP_BROKER_CFG="/opt/app/diag_app/etc/doip_broker.conf"
+DOIP_BROKER_BACKOFF=2
 if [ -x "$DOIP_BROKER_BIN" ]; then
 	(
 		echo "DOIP_BROKER: waiting for ARA::DM to bind 172.16.2.60:13400"
@@ -90,9 +97,14 @@ if [ -x "$DOIP_BROKER_BIN" ]; then
 		if [ "$i" -ge 120 ]; then
 			echo "DOIP_BROKER: ARA::DM never bound; starting broker anyway"
 		fi
-		echo "DOIP_BROKER: starting $DOIP_BROKER_BIN"
-		nohup "$DOIP_BROKER_BIN" "$DOIP_BROKER_CFG" \
-			> /dev/slog2/stdout 2>&1 &
+		echo "DOIP_BROKER: starting $DOIP_BROKER_BIN with respawn"
+		while true; do
+			"$DOIP_BROKER_BIN" "$DOIP_BROKER_CFG" \
+				> /dev/slog2/stdout 2>&1
+			rc=$?
+			echo "DOIP_BROKER: exited rc=$rc, restarting in ${DOIP_BROKER_BACKOFF}s"
+			sleep "$DOIP_BROKER_BACKOFF"
+		done
 	) &
 else
 	echo "DOIP_BROKER: $DOIP_BROKER_BIN not found, skipping"
