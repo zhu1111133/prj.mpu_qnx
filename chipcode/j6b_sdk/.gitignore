@@ -9,6 +9,7 @@
 *.dnm
 install/
 out/
+hobot_j6b.build
 .config
 .config.old
 build_tools/Compiler/qnx800/target/qnx/aarch64le/bin/ota_process

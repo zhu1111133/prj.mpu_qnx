@@ -195,7 +195,7 @@ bool CampaignPhaseSwp::stepProc(StepMgr::StepCheck type, const TransferIdType& t
 
 bool CampaignPhaseSwp::stepProc(StepMgr::StepCheck type, const UCMIdentifierType& ucmid, const SwNameType& swname)
 {
-    Log_Debug(m_paraRef.log) << __FUNCTION__ << "() type = " << static_cast<std::uint32_t>(type) << ", ucm_id = " << ucmid
+    Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::stepProc() type = " << static_cast<std::uint32_t>(type) << ", ucm_id = " << ucmid
                              << ", swp name = " << swname;
     bool ended{false};
 
@@ -203,12 +203,12 @@ bool CampaignPhaseSwp::stepProc(StepMgr::StepCheck type, const UCMIdentifierType
         Vector<SoftwarePackageName> xferlist;
         Vector<SoftwarePackageName> proclist;
         if (m_subMgr.getSubList().size() <= 1U) {
-            Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+            Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::stepProc single UCM";
             xferlist = m_stepMgr.getUcmStepTransferList(ucmid);
             proclist = m_stepMgr.getUcmStepProcessList(ucmid);
         }
         else {
-            Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+            Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::stepProc multiple UCM";
             xferlist = m_stepMgr.getXferList();
             proclist = m_stepMgr.getProcList();
         }
@@ -217,28 +217,28 @@ bool CampaignPhaseSwp::stepProc(StepMgr::StepCheck type, const UCMIdentifierType
             requestSwPackageList(xferlist);
         }
         else if (!proclist.empty()) {
-            Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+            Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::stepProc process list";
             processSwPackageList(proclist);
         }
         else {
             ended = true;
         }
     }
-    Log_Debug(m_paraRef.log) << __FUNCTION__ << "() ended = " << ended;
+    Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::stepProc() ended = " << ended;
     return ended;
 }
 
 void CampaignPhaseSwp::requestSwPackageList(const Vector<SoftwarePackageName>& xferlist) /*PRQA S 2755 EOF*/
 {
-    Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+    Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::requestSwPackageList";
     if (!m_transferMgr->isStartedTransfer()) {
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+        Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::requestSwPackageList approve";
         // request for transferring sw pkgs. Note that we only need approval for transferring all sw pkgs once.
         //skip the approval check for MPC4
         approveProc(CampaignStateType::kTransferring);
     }
     for (auto& name : xferlist) {
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+        Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::requestSwPackageList item";
         // for parallel scenario, we should check if the software package has been started transferred before registering, otherwise we will request package twice.
         if (checkNeedRsv(name)) {
             Log_Debug(m_paraRef.log) << "register sw " << name;
@@ -250,7 +250,7 @@ void CampaignPhaseSwp::requestSwPackageList(const Vector<SoftwarePackageName>& x
 
     // coco begin validated: m_stsId is unconditionally set to kWorking on the line above, so this condition is always true. The FALSE branch is unreachable.
     if (m_stsId == StsId::kWorking) {
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+        Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::requestSwPackageList requestedPackageReq";
         //requestedPackageReq(m_transferMgr->getNextSwName());
         requestedPackageReq();
     }
@@ -259,15 +259,15 @@ void CampaignPhaseSwp::requestSwPackageList(const Vector<SoftwarePackageName>& x
 
 void CampaignPhaseSwp::processSwPackageList(const Vector<SoftwarePackageName>& proclist)
 {
-    Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+    Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::processSwPackageList";
     const auto tid = m_pkgMgr->getTransferId(proclist.front());
     if (!m_transferMgr->isStartedProcess()) {
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+        Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::processSwPackageList approve";
         // request for transferring sw pkgs. Note that we only need approval for processing all sw pkgs once.
         approveProc(CampaignStateType::kProcessing);
     }
     if (!isSuspended()) {
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+        Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::processSwPackageList not suspended";
         // coco begin validated: m_parallel is initialized to true and has no setter, so the FALSE branch is unreachable.
         if (m_parallel) {
             Int32 count = 1;
@@ -286,7 +286,7 @@ void CampaignPhaseSwp::processSwPackageList(const Vector<SoftwarePackageName>& p
         // coco end
     }
     else {
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+        Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::processSwPackageList requested";
         // coco begin validated: m_parallel is initialized to true and has no setter, so the FALSE branch is unreachable.
         if (m_parallel) {
             // reserve all transfer id for parallel handling
@@ -799,8 +799,9 @@ static String ToString(SafetyStatesVectorType const& states) // PRQA S 2314 # St
     String ret = "{";
     if (!states.empty()) {
         auto it = states.cbegin();
-        ret += SafetyStateStrMap[*it]; /* PRQA S 3360 EOF #RB_DEVIATION_PJ-W3_qacpp_3360 */
-        for (++it; it != states.cend(); ++it) {
+        ret += SafetyStateStrMap[*it];
+        ++it;
+        for (; it != states.cend(); ++it) {
             ret += ", " + SafetyStateStrMap[*it];
         }
     }
@@ -829,7 +830,7 @@ PhaseId CampaignPhaseSwp::vdaDriverApproval(Message& msg)
         m_approved = rmsg->GetApprovalStatus();
         auto states = rmsg->getSafetyStates();
 
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << "() Received DriverApproval method with SafetyState values: " << ToString(states);
+        Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::vdaDriverApproval() Received DriverApproval method with SafetyState values: " << ToString(states);
 
         // coco begin validated: In UT m_safeToUpdate is always false before the loop, so short-circuit evaluation prevents the case (item != SafetyStatesType::Safe) from being independently evaluated.
         // if any state is not Safe, it is unsafe to update
@@ -872,7 +873,7 @@ PhaseId CampaignPhaseSwp::vsmSafetyState(Message& msg)
     if (!rmsg->isError()) {
         auto states = rmsg->getSafetyStates();
 
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << "() Received SafetyState method with values: " << ToString(states);
+        Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::vsmVehicleCheck() Received SafetyState method with values: " << ToString(states);
 
         const auto wasSuspended = isSuspended();
 
@@ -908,7 +909,7 @@ PhaseId CampaignPhaseSwp::vsmSafetyState(Message& msg)
         m_event.sendEvent(msg.getSeqId(), EventId::EventVsmProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VsmSafetyStateRes>()));
     }
     else {
-        Log_Error(m_paraRef.log) << __func__ << " failed to respond";
+        Log_Error(m_paraRef.log) << "CampaignPhaseSwp::vsmVehicleCheck failed to respond";
     }
 
     return changeSts(stsId);
@@ -940,19 +941,19 @@ PhaseId CampaignPhaseSwp::pmCurrentStatusWr(Message& msg)
 
 void CampaignPhaseSwp::processSwPackageReq(const TransferIdType& tid)
 {
-    Log_Debug(m_paraRef.log) << __FUNCTION__ << "() processing package " << m_pkgMgr->getSwName(tid);
+    Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::processSwPackageReq() processing package " << m_pkgMgr->getSwName(tid);
     const auto ucmid = m_pkgMgr->getUcmId(tid);
     processSwPackageReq(ucmid, tid);
 }
 void CampaignPhaseSwp::processSwPackageReq(const UCMIdentifierType& ucmid, const TransferIdType& tid)
 {
     STUB;
-    Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__ << "ucm : " << ucmid << ", " << toString(tid);
+    Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::processSwPackageReq ucm : " << ucmid << ", " << toString(tid);
 
     // coco begin validated: processSwPackageReq is only called after xferCompleted marks tid as transferred (isXferred always true), and processStarted is called only once per tid (!isProcessing always true). Both else branches are defensive and unreachable in normal flow.
     if (m_transferMgr->isXferred(tid)) {
         if (!m_transferMgr->isProcessing(tid)) {
-            Log_Debug(m_paraRef.log) << __FUNCTION__ << " software is tranferred, processing " << m_pkgMgr->getSwName(tid);
+            Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::processSwPackageReq software is tranferred, processing " << m_pkgMgr->getSwName(tid);
             m_transferMgr->processStarted(tid);
             TransferIdType tid_temp = tid;
             UCMIdentifierType ucmid_temp = ucmid;
@@ -964,11 +965,11 @@ void CampaignPhaseSwp::processSwPackageReq(const UCMIdentifierType& ucmid, const
             m_subMgr.setState(ucmid, PackageManagerStatusType::kReady);
         }
         else {
-            Log_Info(m_paraRef.log) << __FUNCTION__ << " software is processing, no need to process again " << m_pkgMgr->getSwName(tid);
+            Log_Info(m_paraRef.log) << "CampaignPhaseSwp::processSwPackageReq software is processing, no need to process again " << m_pkgMgr->getSwName(tid);
         }
     }
     else {
-        Log_Error(m_paraRef.log) << __FUNCTION__ << "ucm: " << ucmid << ", " << toString(tid) << ", is not xferred";
+        Log_Error(m_paraRef.log) << "CampaignPhaseSwp::processSwPackageReq ucm: " << ucmid << ", " << toString(tid) << ", is not xferred";
     }
     // coco end
 }
@@ -989,7 +990,7 @@ void CampaignPhaseSwp::requestedPackageReq()
 }
 void CampaignPhaseSwp::requestedPackageReq(SwNameType const& swname)
 {
-    Log_Debug(m_paraRef.log) << __FUNCTION__ << "() requestedPackageReq = " << swname;
+    Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::requestedPackageReq() requestedPackageReq = " << swname;
     SwNameVersionType swnameversion{};
     // coco begin validated: In UT requestedPackageReq is always called with a non-empty software name from the transfer manager. The FALSE branch is unreachable.
     if (swname != "") {

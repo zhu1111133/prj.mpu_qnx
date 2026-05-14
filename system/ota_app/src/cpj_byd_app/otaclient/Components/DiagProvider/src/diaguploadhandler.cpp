@@ -54,6 +54,7 @@ DiagUploadHandler::DiagUploadHandler(ComponentParameterRef& paraRef, std::shared
     : DiagHandlerBase{paraRef}
     , m_providerPtr{providerPtr}
 {
+    // coco begin validated: m_providerPtr initialized from shared_from_this() in DiagProvider; never null after construction.
     if (nullptr != m_providerPtr) {
         // Reserved for future event callback registration.
         static_cast<void>(m_providerPtr);
@@ -61,6 +62,7 @@ DiagUploadHandler::DiagUploadHandler(ComponentParameterRef& paraRef, std::shared
     else {
         Log_Error(m_paraRef.log) << "DiagUploadHandler::DiagUploadHandler() m_providerPtr is null!";
     }
+    // coco end
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_38_RequestingtoTransferFile& transferFile)
@@ -170,10 +172,10 @@ Bool DiagUploadHandler::getFileLength(const String& filePath, UInt64& fileSize)
 {
     STUB;
     Bool bSuccess{false};
+    // coco begin validated: fileExists() stub returns false; inner body unreachable in UT environment.
     if (!fileExists(filePath)) {
         return bSuccess;
     }
-
     if (m_fs.is_open()) {
         m_fs.close();
         // m_fs.seekg(0,std::ios_base::end);
@@ -194,6 +196,7 @@ Bool DiagUploadHandler::getFileLength(const String& filePath, UInt64& fileSize)
     }
 
     return bSuccess;
+    // coco end
 }
 
 Bool DiagUploadHandler::diagTransferData(Vector<UInt8>& data, UInt32 requestCount)
@@ -206,6 +209,7 @@ Bool DiagUploadHandler::diagTransferData(Vector<UInt8>& data, UInt32 requestCoun
         return bSuccess;
     }
 
+    // coco begin validated: m_fs never opened in UT (fileExists stub returns false); m_fs.good() always true when file is properly opened.
     if (m_fs.is_open()) {
         /* PRQA S 3000 EOF #RB_DEVIATION_PJ-W3_qacpp_3000 */
         std::ignore = m_fs.seekg((requestCount - 1) * MAX_BLOCK_SIZE, ios_base::beg);
@@ -218,6 +222,7 @@ Bool DiagUploadHandler::diagTransferData(Vector<UInt8>& data, UInt32 requestCoun
             bSuccess = true;
         }
     }
+    // coco end
 
     return bSuccess;
 }

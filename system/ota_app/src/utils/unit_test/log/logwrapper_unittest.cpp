@@ -3,6 +3,7 @@
 #include "consolechannel.hpp"
 
 using namespace bosch::bsw::swupdate::log;
+using bosch::bsw::swupdate::utl::SourceLocation;
 
 class LogWrapperTest : public ::testing::Test
 {
@@ -18,6 +19,12 @@ protected:
 TEST_F(LogWrapperTest, PrintLogDoesNotCrash)
 {
     LogWrapper::printLog(*m_logger, LogLevel::LInfo, "test.cpp", "testFn", 1, "TestModule", "simple message");
+}
+
+TEST_F(LogWrapperTest, PrintLogAcceptsSourceLocation)
+{
+    const SourceLocation location{"logwrapper.cpp", "PrintLogAcceptsSourceLocation", 8U};
+    LogWrapper::printLog(*m_logger, LogLevel::LInfo, location, "TestModule", "simple message");
 }
 
 TEST_F(LogWrapperTest, PrintLogWithFormatPlaceholders)
