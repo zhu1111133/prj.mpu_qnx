@@ -1,12 +1,3 @@
-// *************************************************************************
-// *                                                                       *
-// *                      ROBERT BOSCH GMBH                                *
-// *                          STUTTGART                                    *
-// *                                                                       *
-// *          Alle Rechte vorbehalten - All rights reserved                *
-// *                                                                       *
-// *************************************************************************
-
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
