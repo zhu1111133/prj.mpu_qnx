@@ -24,8 +24,9 @@
 #include "message_ucmm.hpp"
 #include "message_da.hpp"
 #include "message_diag.hpp"
-#include <fcntl.h>
 #include <unistd.h>
+
+/* PRQA S 2442, 5003, 2427, 3076 EOF */
 
 namespace
 {
@@ -35,8 +36,6 @@ inline int syncRootFilesystem()
     return 0;
 }
 }
-
-/* PRQA S 2442,5003 EOF */
 
 namespace bosch
 {

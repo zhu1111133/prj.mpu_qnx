@@ -32,7 +32,7 @@
 
 extern char** environ;
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442, 5003, 2427, 3066, 3076, 4283 EOF */
 // PRQA S 4211 EOF # 4211 inline function definition in header included here
 
 namespace

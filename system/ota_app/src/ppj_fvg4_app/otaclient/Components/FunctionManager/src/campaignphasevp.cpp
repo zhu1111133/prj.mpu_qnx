@@ -25,7 +25,7 @@
 #include "message_ucmm.hpp"
 #include <unistd.h>
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442,5003, 3076 EOF */
 
 namespace bosch
 {

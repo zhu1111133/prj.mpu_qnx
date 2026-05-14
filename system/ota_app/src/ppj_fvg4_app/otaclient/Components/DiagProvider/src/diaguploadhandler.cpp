@@ -29,10 +29,9 @@
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
 
-// PRQA S 2442, 5003, 3242, 4899 EOF 
+// PRQA S 2442, 5003, 4899 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
-// 3242 # Reserved for future event callback registration.
 // 4899 # Known safe conversion
 
 namespace bosch
@@ -56,11 +55,7 @@ DiagUploadHandler::DiagUploadHandler(ComponentParameterRef& paraRef, std::shared
     , m_providerPtr{providerPtr}
 {
     // coco begin validated: m_providerPtr initialized from shared_from_this() in DiagProvider; never null after construction.
-    if (nullptr != m_providerPtr) {
-        // Reserved for future event callback registration.
-        static_cast<void>(m_providerPtr);
-    }
-    else {
+    if (nullptr == m_providerPtr) {
         Log_Error(m_paraRef.log) << "DiagUploadHandler::DiagUploadHandler() m_providerPtr is null!";
     }
     // coco end

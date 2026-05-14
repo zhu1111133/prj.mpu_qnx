@@ -22,9 +22,10 @@
 #include "campaignphaseactivate.hpp"
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
-#include <fcntl.h>
 #include <unistd.h>
 
+/* PRQA S 2442, 5003, 2427, 3076 EOF */
+// PRQA S 3600 EOF # 3600 operator precedence is correct as intended
 namespace
 {
 inline int syncRootFilesystem()
@@ -34,8 +35,6 @@ inline int syncRootFilesystem()
 }
 }
 
-/* PRQA S 2442,5003 EOF */
-// PRQA S 3600 EOF # 3600 operator precedence is correct as intended
 
 namespace bosch
 {

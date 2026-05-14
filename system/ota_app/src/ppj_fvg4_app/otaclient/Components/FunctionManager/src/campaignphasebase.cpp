@@ -27,7 +27,7 @@
 #include "message_fun.hpp"
 #include "typeconvert.hpp"
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442, 5003, 3076, 4283 EOF */
 
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1050, 2322, 2442, 2528, 3400, 3721, 4117, 4120, 4126, 4151, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */

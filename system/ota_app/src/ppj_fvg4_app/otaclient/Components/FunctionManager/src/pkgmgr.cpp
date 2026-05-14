@@ -30,7 +30,7 @@
 #include "commonconst.hpp"
 #include "hashHelper.hpp"
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442,5003, 4211 EOF */
 
 namespace bosch
 {

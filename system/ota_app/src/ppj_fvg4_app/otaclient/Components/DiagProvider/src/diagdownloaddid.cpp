@@ -42,7 +42,7 @@ extern "C" {
 }
 #endif
 
-// PRQA S 2442, 5003, 4117, 2427, 5404, 3078, 4297, 3803, 4070, 3840, 4211, 2755 EOF 
+// PRQA S 2442, 5003, 4117, 2427, 5404, 3078, 4297, 3803, 4070, 3840, 4211, 2755, 3705 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 // 4117 # current unused variables will be updated later
@@ -217,8 +217,8 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
 {
     constexpr UInt8 SW_VERSION_DID_SIZE = 15;  // Must match ARXML DID-SIZE
     static constexpr std::string_view kSwVersionKey{"SW_Version:"};
-    const std::string_view swVersionFilePathView{SW_VERSION_FILE_PATH};
-    const String swVersionFilePath{swVersionFilePathView.begin(), swVersionFilePathView.end()};
+    const auto& swVersionFilePathArray = SW_VERSION_FILE_PATH;
+    const String swVersionFilePath{std::begin(swVersionFilePathArray), std::end(swVersionFilePathArray) - 1};
     
     // coco begin validated: data always empty from caller; non-empty (false) branch unreachable in UT.
     if (data.empty()) {

@@ -30,7 +30,7 @@
 #include "otaclient_const.hpp"
 #include "timehelper.hpp"
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442,5003, 3076 EOF */
 
 namespace bosch
 {

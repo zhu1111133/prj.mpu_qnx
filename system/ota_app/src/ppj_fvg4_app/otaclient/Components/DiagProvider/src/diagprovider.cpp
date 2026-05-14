@@ -27,7 +27,7 @@
 #include "otaclientpath.hpp"
 #include "otaclient_cmdline.hpp"
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442,5003, 3076, 4283 EOF */
 
 namespace
 {

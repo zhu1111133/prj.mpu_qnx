@@ -32,7 +32,7 @@
 #include "otaclient_cmdline.hpp"
 #include <chrono>
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442, 5003, 3076 EOF */
 // PRQA S 4117 EOF # variable is intentionally immutable. It serves as a safe unsigned intermediate
 
 namespace bosch

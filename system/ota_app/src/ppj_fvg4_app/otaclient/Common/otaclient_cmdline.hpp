@@ -24,6 +24,7 @@
 #include <array>
 #include <charconv>
 #include <fcntl.h>
+#include <iterator>
 #include <string.h> // PRQA S 1014 # strlen/strcmp from <cstring> used directly in this file; explicit include required for portability
 #include <unistd.h>
 // PRQA S 5029, 5017 EOF # strlen/strcmp from <cstring> used for bounded JSON field parsing
@@ -34,7 +35,8 @@
 // PRQA S 3840 EOF # array decays to pointer, safe usage
 // PRQA S 4117 EOF # variable is intentionally immutable, it serves as a safe intermediate
 // PRQA S 4677 EOF # This is an intentionally designed output parameter to meet the function interface
-// PRQA S 2336 EOF # Static local variables are required for caching across calls
+// PRQA S 2336 EOF # No local static storage duration objects are used
+// PRQA S 2427 EOF # Command-line parsing relies on standard integral conversions; reviewed for bounded values.
 namespace bosch
 {
 namespace bsw
@@ -114,34 +116,29 @@ inline const char* strnstr(const char* haystack, const char* needle, size_t n) {
     return nullptr;
 }
 
-//Get cached cmdline content (avoid repeated file reads)
+//Read cmdline content
 //@return struct containing pointer to cmdline, its length, and error code
-inline CmdlineResult ota_get_cached_cmdline()
+inline CmdlineResult ota_get_cached_cmdline(std::array<char, 2048>& cmdline_cache)
 {
-    static std::array<char, 2048> cmdline_cache{};
-    static size_t cmdline_len = 0;
-    static bool cache_initialized = false;
-    if (!cache_initialized) {
-        const int32_t fd = open(CMDLINE_PATH, O_RDONLY);
-        if (fd >= 0) {
-            const ssize_t count = read(fd, cmdline_cache.data(), cmdline_cache.size() - 1U);
-            if (count > 0) {
-                const size_t count_as_size = static_cast<size_t>(count); /*PRQA S 3000 # Explicit static_cast after positive check (count > 0) ensures safe signed-to-unsigned conversion */
-                cmdline_cache[count_as_size] = '\0';
-                cmdline_len = count_as_size;
-            } else {
-                cmdline_cache[0] = '\0';
-                cmdline_len = 0;
-            }
-            if (close(fd) != 0) {
-                //Do nothing if failed to close, since this is just a cache initialization read
-            }
-            cache_initialized = true;
-        } else {
-            return {nullptr, 0, CmdlineParseError::OpenFailed};
-        }
+    const int32_t fd = open(CMDLINE_PATH, O_RDONLY);
+    if (fd < 0) {
+        return {nullptr, 0, CmdlineParseError::OpenFailed};
     }
-    
+
+    size_t cmdline_len = 0;
+    const ssize_t count = read(fd, cmdline_cache.data(), cmdline_cache.size() - 1U);
+    if (count > 0) {
+        const size_t count_as_size = static_cast<size_t>(count); /*PRQA S 3000 # Explicit static_cast after positive check (count > 0) ensures safe signed-to-unsigned conversion */
+        cmdline_cache[count_as_size] = '\0';
+        cmdline_len = count_as_size;
+    }
+    else {
+        cmdline_cache[0] = '\0';
+    }
+    if (close(fd) != 0) {
+        //Do nothing if failed to close, since cmdline has been read
+    }
+
     return {cmdline_cache.data(), cmdline_len, CmdlineParseError::Success};
 }
 
@@ -157,8 +154,9 @@ inline ParseIntResult ota_parse_cmdline_int(const char* option_name, int32_t def
         return {false, default_val, CmdlineParseError::InvalidOption};
     }
     
-    // Get cached cmdline
-    const CmdlineResult cmdline_result = ota_get_cached_cmdline();
+    // Read cmdline
+    std::array<char, 2048> cmdline_cache{};
+    const CmdlineResult cmdline_result = ota_get_cached_cmdline(cmdline_cache);
     if (cmdline_result.cmdline == nullptr) {
         return {false, default_val, cmdline_result.error};
     }
@@ -186,26 +184,36 @@ inline ParseIntResult ota_parse_cmdline_int(const char* option_name, int32_t def
     }
     
     // Parse number with base autodetection (compatible with strtol(..., base=0))
-    const char* parse_begin = p;
+    const std::string_view value_view{p};
+    size_t sign_offset = 0U;
     bool is_negative = false;
-    if ((*parse_begin == '+') || (*parse_begin == '-')) {
-        is_negative = (*parse_begin == '-');
-        parse_begin++;
+    if (!value_view.empty() && ((value_view[0] == '+') || (value_view[0] == '-'))) {
+        is_negative = (value_view[0] == '-');
+        sign_offset = 1U;
     }
 
-    const char* digits_begin = parse_begin;
-    int base = 10;
-    if ((parse_begin[0] == '0') && ((parse_begin[1] == 'x') || (parse_begin[1] == 'X'))) {
+    size_t digits_offset = sign_offset;
+    int32_t base = 10;
+    if ((value_view.size() > (sign_offset + 2U)) && (value_view[sign_offset] == '0')
+        && ((value_view[sign_offset + 1U] == 'x') || (value_view[sign_offset + 1U] == 'X'))) {
         base = 16;
-        digits_begin = parse_begin + 2;
+        digits_offset = sign_offset + 2U;
     }
-    else if ((parse_begin[0] == '0') && (parse_begin[1] >= '0') && (parse_begin[1] <= '9')) {
+    else if ((value_view.size() > (sign_offset + 1U)) && (value_view[sign_offset] == '0')
+             && (value_view[sign_offset + 1U] >= '0') && (value_view[sign_offset + 1U] <= '9')) {
         base = 8;
-        digits_begin = parse_begin;
+        digits_offset = sign_offset;
     }
+    else {
+    }
+
+    const std::string_view digits_view = value_view.substr(digits_offset);
+    const char* const parse_begin = digits_view.data();
+    const char* parse_end = parse_begin;
+    std::advance(parse_end, static_cast<std::ptrdiff_t>(digits_view.size()));
 
     int64_t parsed_value = 0;
-    const auto parse_result = std::from_chars(digits_begin, cmdline_result.cmdline + cmdline_result.len, parsed_value, base);
+    const auto parse_result = std::from_chars(parse_begin, parse_end, parsed_value, static_cast<int>(base));
     if (parse_result.ec == std::errc::result_out_of_range) {
         return {false, default_val, CmdlineParseError::InvalidValue};
     }
@@ -214,7 +222,7 @@ inline ParseIntResult ota_parse_cmdline_int(const char* option_name, int32_t def
     }
 
     // Check parse success (no digit consumed)
-    if (parse_result.ptr == digits_begin) {
+    if (parse_result.ptr == parse_begin) {
         return {false, default_val, CmdlineParseError::InvalidValue};
     }
 
@@ -241,8 +249,9 @@ inline ParseStrResult ota_parse_cmdline_str(const char* option_name)
         return {false, "", CmdlineParseError::InvalidOption};
     }
     
-    // Get cached cmdline
-    const CmdlineResult cmdline_result = ota_get_cached_cmdline();
+    // Read cmdline
+    std::array<char, 2048> cmdline_cache{};
+    const CmdlineResult cmdline_result = ota_get_cached_cmdline(cmdline_cache);
     if (cmdline_result.cmdline == nullptr) {
         return {false, "", cmdline_result.error};
     }

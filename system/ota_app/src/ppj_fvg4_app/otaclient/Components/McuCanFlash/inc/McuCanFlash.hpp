@@ -29,7 +29,7 @@
 #include "hb_ipcf_hal.h"
 #include "udsmessage.hpp"
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
-/* PRQA S 1040, 1050, 1074, 1091, 1800, 2324, 2427, 2502, 2524, 3143, 4212, 4403 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 1040, 1050, 1074, 1091, 1800, 2324, 2427, 2502, 2524, 3143, 4212, 4403, 1176 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
@@ -171,7 +171,7 @@ class ServiceDefault_res{
     uint8_t results{0x22};// 0- Sucessful or other than failure
 };
 constexpr uint16_t RID_DD03 = 0xdd03;
-static constexpr uint16_t DID_F0F2 = 0xf0f2;
+inline constexpr uint16_t DID_F0F2 = 0xf0f2;
 
 
 

@@ -85,7 +85,9 @@ CheckFunction MakeProgStateCheck(uint32_t allowedMask) {
     };
 }
 
-static uint16_t ParseSubId(uint16_t sid, const CheckContext& ctx) {
+namespace {
+
+uint16_t ParseSubId(uint16_t sid, const CheckContext& ctx) {
     // Suppress unused variable warning if sid is truly not used in this simplified logic
     std::ignore = sid; 
     
@@ -104,6 +106,15 @@ static uint16_t ParseSubId(uint16_t sid, const CheckContext& ctx) {
     // Cast the operand first, then perform bitwise operation with a typed literal.
     return static_cast<uint16_t>(subByte) & 0x007Fu;
 }
+
+ServiceCheckStrategy CreateStrategy(uint16_t id, const std::string& name) {
+    ServiceCheckStrategy s{};
+    s.serviceId = id;
+    s.serviceName = name;
+    return s;
+}
+
+} // namespace
 
 UdsNrc ExecuteChecks(const ServiceCheckStrategy& strategy, CheckContext& ctx) {
     // service level check
@@ -137,13 +148,6 @@ UdsNrc ExecuteChecks(const ServiceCheckStrategy& strategy, CheckContext& ctx) {
     }
 
     return kNoError;
-}
-
-static ServiceCheckStrategy CreateStrategy(uint16_t id, const std::string& name) {
-    ServiceCheckStrategy s{}; 
-    s.serviceId = id;
-    s.serviceName = name;
-    return s;
 }
 
 const std::vector<ServiceCheckStrategy> g_serviceStrategies = {

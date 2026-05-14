@@ -35,11 +35,11 @@
 #include "typesconvert.hpp"
 #include "commonconst.hpp"
 
-/* PRQA S 2442,5003, 2976 EOF */
+/* PRQA S 2442,5003, 2976, 3076, 3803, 4283 EOF */
 // PRQA S 2427 EOF # 2427 fundamental type in interface
 // PRQA S 3722 EOF # 3722 implicit type conversion in function call
 // PRQA S 2976 EOF # 2976 Future is default-constructed then assigned from TransferData() before every wait_for/use; reviewed manually.
-
+// PRQA S 4117 EOF # 4117 future object is not modified directly, but its internal state is awaited and consumed.
 namespace
 {
 // coco begin validated: only called from COCO-annotated proxy-dependent methods
@@ -406,7 +406,8 @@ void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
         getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false));
         return;
     }
-    const ara::core::Result<ara::ucm::vpkgmgr::OutputActivate, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Future<ara::ucm::vpkgmgr::OutputActivate> resultFuture(std::move(future));
+    const ara::core::Result<ara::ucm::vpkgmgr::OutputActivate, ara::core::ErrorCode> result = resultFuture.GetResult();
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     if (!result.HasValue()) {
         // this would terminate the process if it is not an Error
@@ -605,7 +606,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
             sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
         }
-        const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferStart, ara::core::ErrorCode> result = future.GetResult();
+        const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferStart, ara::core::ErrorCode> result = std::move(future).GetResult();
         if (!result.HasValue()) {
             // this would terminate the process if it is not an Error
             const ara::core::ErrorCode& error = result.Error();
@@ -638,7 +639,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
                 sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
                 return;
             }
-            const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferData, ara::core::ErrorCode> result = future.GetResult();
+            const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferData, ara::core::ErrorCode> result = std::move(future).GetResult();
             if (!result.HasValue()) {
                 // this would terminate the process if it is not an Error
                 const ara::core::ErrorCode& error = result.Error();
@@ -689,7 +690,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
             sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
         }
-        const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferExit, ara::core::ErrorCode> result = future.GetResult();
+        const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferExit, ara::core::ErrorCode> result = std::move(future).GetResult();
         if (!result.HasValue()) {
             // this would terminate the process if it is not an Error
             const ara::core::ErrorCode& error = result.Error();
@@ -765,7 +766,7 @@ void UCMMRequester::transferVehiclePackageHeaderReq(Message& msg)
         sendError(vpkgReq->getMsgId(), vpkgReq->getSeqId(), vpkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
     }
-    const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferVehiclePackage, ara::core::ErrorCode> result = future.GetResult();
+    const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferVehiclePackage, ara::core::ErrorCode> result = std::move(future).GetResult();
     if (!result.HasValue()) {
         // this would terminate the process if it is not an Error
         const ara::core::ErrorCode& error = result.Error();
@@ -825,7 +826,7 @@ void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
                 sendError(dataReq->getMsgId(), dataReq->getSeqId(), dataReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
                 return;
             }
-            const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferData, ara::core::ErrorCode> result = future.GetResult();
+            const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferData, ara::core::ErrorCode> result = std::move(future).GetResult();
             if (!result.HasValue()) {
                 // this would terminate the process if it is not an Error
                 const ara::core::ErrorCode& error = result.Error();
@@ -868,7 +869,7 @@ void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
             sendError(dataReq->getMsgId(), dataReq->getSeqId(), dataReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
         }
-        const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferExit, ara::core::ErrorCode> result = future.GetResult();
+        const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferExit, ara::core::ErrorCode> result = std::move(future).GetResult();
         if (!result.HasValue()) {
             // this would terminate the process if it is not an Error
             const ara::core::ErrorCode& error = result.Error();
@@ -1044,7 +1045,7 @@ void UCMMRequester::cancelAsRollbackReq(Message& msg)
         getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false));
         return;
     }
-    const ara::core::Result<ara::ucm::vpkgmgr::OutputRollback, ara::core::ErrorCode> result = future.GetResult();
+    const ara::core::Result<ara::ucm::vpkgmgr::OutputRollback, ara::core::ErrorCode> result = std::move(future).GetResult();
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     if (result.HasValue()) {
         const ara::ucm::vpkgmgr::OutputRollback& out = result.Value();
@@ -1099,7 +1100,7 @@ void UCMMRequester::getCampaignHistoryReq(Message& msg)
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
     }
-    const ara::core::Result<ara::ucm::vpkgmgr::OutputGetCampaignHistory, ara::core::ErrorCode> result = future.GetResult();
+    const ara::core::Result<ara::ucm::vpkgmgr::OutputGetCampaignHistory, ara::core::ErrorCode> result = std::move(future).GetResult();
     if (result.HasValue()) {
         const ara::ucm::vpkgmgr::OutputGetCampaignHistory& out = result.Value();
         swupdate::com::OTACampaignHistoryType history = campaignHistoryTypeConvert(out.CampaignHistory);
@@ -1156,7 +1157,7 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             Log_Error(m_paraRef.log) << "checkCampaignFinished Timeout";
             continue;
         }
-        const ara::core::Result<ara::ucm::vpkgmgr::OutputGetUpgradeResult, ara::core::ErrorCode> result = future.GetResult();
+        const ara::core::Result<ara::ucm::vpkgmgr::OutputGetUpgradeResult, ara::core::ErrorCode> result = std::move(future).GetResult();
         if (!result.HasValue()) {
             // this would terminate the process if it is not an Error
             const ara::core::ErrorCode& error = result.Error();

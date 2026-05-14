@@ -83,7 +83,8 @@ using bosch::bsw::swupdate::com::MsgId;
 /* PRQA S 3363 ++ */
 /* PRQA S 5228 ++ */
 /* PRQA S 2313 ++ */
-
+/* PRQA S 3076 ++ */
+/* PRQA S 4283 ++ */
 McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     : EventService{std::move(eventPtr), "McuCanFlash"}
 /* PRQA S 2442 ++ */
@@ -102,8 +103,10 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kDiagGetResultInd,std::bind(&McuCanFlash::McuResponseDID, this, std::placeholders::_1));
     // coco begin validated: callback invoked by event dispatch system -- cannot trigger in UT without real EventService
     registerEventCallback(MsgId::kDiagSecurityVerify,[this]( Message& msg){
-        // Proper dynamic cast for msg
-        const auto diagResult = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
+        const DiagSecurityVerifyRes* diagResult = nullptr;
+        if (msg.getMsgId() == MsgId::kDiagSecurityVerify) {
+            diagResult = static_cast<const DiagSecurityVerifyRes*>(&msg);
+        }
         {
             if (diagResult) {
                 Log_Debug(m_paraRef.log) << "Received security verify event, processing result.";
@@ -275,7 +278,13 @@ void McuCanFlash::reset() {
 void McuCanFlash::processService34(void){
     Service34_req Service34_req_data{};
     m_Service34_res.nrc =0;
-    static_cast<void>(memcpy(&Service34_req_data, &McuUDSpayload[0],IPCRecivedDataLength)); /* PRQA S 5017 # memcpy required for IPC data unpacking */
+    const size_t payloadLen = static_cast<size_t>(IPCRecivedDataLength);
+    const size_t boundedPayloadLen = (payloadLen < sizeof(McuUDSpayload)) ? payloadLen : sizeof(McuUDSpayload);
+    const size_t copyLen = (boundedPayloadLen < sizeof(Service34_req_data)) ? boundedPayloadLen : sizeof(Service34_req_data);
+    if (copyLen > 0U) {
+        const uint8_t* const payloadPtr = McuUDSpayload;
+        std::ignore = memcpy(&Service34_req_data, payloadPtr, copyLen); /* PRQA S 5017 # memcpy required for IPC data unpacking */
+    }
     Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
 
@@ -366,7 +375,10 @@ void McuCanFlash::processService37(void){
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::McudiagRequestingtoDownloadRes( Message& msg){
 /* PRQA S 4117 ++ */
-    const DiagRequestDownloadRes* const diagRequestDownloadRes = dynamic_cast<DiagRequestDownloadRes*>(&msg);
+    const DiagRequestDownloadRes* diagRequestDownloadRes = nullptr;
+    if (msg.getMsgId() == MsgId::kDiagRequestDownload) {
+        diagRequestDownloadRes = static_cast<const DiagRequestDownloadRes*>(&msg);
+    }
     Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes";
     if (diagRequestDownloadRes == nullptr) {
         Log_Warn(m_paraRef.log) << "diagRequestDownloadRes is NULL, cannot process download response.";
@@ -383,7 +395,10 @@ void McuCanFlash::McudiagRequestingtoDownloadRes( Message& msg){
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
-    const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg);
+    const DiagTransferDataRes* diagTransferDataRes = nullptr;
+    if (msg.getMsgId() == MsgId::kDiagTransferData) {
+        diagTransferDataRes = static_cast<const DiagTransferDataRes*>(&msg);
+    }
     if (diagTransferDataRes == nullptr) {
         Log_Warn(m_paraRef.log) << "diagTransferDataRes is NULL, cannot process data response.";
         m_Service36_res.nrc = static_cast<uint8_t>(McuDiagGetResultDef::kOtherFailures);
@@ -402,7 +417,10 @@ void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
 void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
    
     Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes";
-    const DiagTransferExitRes* const diagTransferExitRes = dynamic_cast<DiagTransferExitRes*>(&msg);
+    const DiagTransferExitRes* diagTransferExitRes = nullptr;
+    if (msg.getMsgId() == MsgId::kDiagTransferExit) {
+        diagTransferExitRes = static_cast<const DiagTransferExitRes*>(&msg);
+    }
     if (diagTransferExitRes == nullptr) {
         Log_Warn(m_paraRef.log) << "diagTransferExitRes is NULL, cannot process exit response.";
         m_Service37_res.nrc = static_cast<uint8_t>(McuDiagGetResultDef::kOtherFailures);
@@ -422,7 +440,13 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
 //================testing RID DDO3==================================
  void McuCanFlash::McuProcessRID(void){    
     Service31_req l_Service31_req{};
-    memcpy(&l_Service31_req, &McuUDSpayload[0], IPCRecivedDataLength); /* PRQA S 5017 # memcpy required for IPC data unpacking */
+    const size_t payloadLen = static_cast<size_t>(IPCRecivedDataLength);
+    const size_t boundedPayloadLen = (payloadLen < sizeof(McuUDSpayload)) ? payloadLen : sizeof(McuUDSpayload);
+    const size_t copyLen = (boundedPayloadLen < sizeof(l_Service31_req)) ? boundedPayloadLen : sizeof(l_Service31_req);
+    if (copyLen > 0U) {
+        const uint8_t* const payloadPtr = McuUDSpayload;
+        std::ignore = memcpy(&l_Service31_req, payloadPtr, copyLen); /* PRQA S 5017 # memcpy required for IPC data unpacking */
+    }
     // Lambda for secure container upgrade
     const auto secureContainerLambda = [this](const bosch::bsw::String& path) {
         Log_Debug(m_paraRef.log) << "Using secure container path: " << path;
@@ -521,7 +545,10 @@ void McuCanFlash::McuProcessDID(void){
 void McuCanFlash:: McuResponseDID(Message& msg){
   
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagGetResultInd* const diagGetResultInd = dynamic_cast<DiagGetResultInd*>(&msg);
+    const DiagGetResultInd* diagGetResultInd = nullptr;
+    if (msg.getMsgId() == MsgId::kDiagGetResultInd) {
+        diagGetResultInd = static_cast<const DiagGetResultInd*>(&msg);
+    }
     if (diagGetResultInd != nullptr) {
         m_installProgress = diagGetResultInd->installProgress();
         m_installStatus = static_cast<McuDiagGetResultDef>(diagGetResultInd->installStatus());

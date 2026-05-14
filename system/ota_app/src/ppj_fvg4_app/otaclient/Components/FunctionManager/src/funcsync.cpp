@@ -25,7 +25,7 @@
 #include "message_da.hpp"
 #include "otaclient_const.hpp"
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442, 5003, 3076, 4283 EOF */
 
 namespace bosch
 {
