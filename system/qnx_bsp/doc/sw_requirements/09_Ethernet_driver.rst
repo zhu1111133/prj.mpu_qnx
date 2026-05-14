@@ -10,10 +10,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The PHY shall be configured as an IEEE 100/1000BASE-T1 Technology, which means 100/1000Mbps throughput @PHY level, and in Full Duplex mode only.
@@ -23,10 +23,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Each PHY of the ECU shall be configurable, in order to act as a Master or as a Slave on the  Ethernet link, independently.
@@ -38,10 +38,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Each PHY of the ECU shall support Activation / Deactivation though higher layer request,  independently, and at any time.
@@ -54,10 +54,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276824, CB_276830, CB_276838    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Each PHY of the ECU shall support software Reset through higher layer request, independently,  and at any time.
@@ -70,10 +70,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276837
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    A Link Up status shall be signalized when the following conditions are reached:
@@ -92,10 +92,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Test modes shall be enabled by setting a 3-bit control register, described as follows:
@@ -123,10 +123,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The Signal Quality Indicator and lowest SQI level of each PHY of the ECU shall be accessible, independently
@@ -140,10 +140,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Each PHY of the ECU shall be capable of detecting the following three channel conditions, 
@@ -164,10 +164,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The Ethernet controller embedded in the ECU shall be compliant with IEEE 802.3 standard
@@ -177,10 +177,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall send / receive Ethernet II frames
@@ -190,10 +190,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    In the case the ECU receives other type of frames than Ethernet II frames, these frames shall be dropped by MAC layer.
@@ -204,10 +204,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall be able to transmit preamble and SFD according to IEEE 802.3 standard
@@ -218,10 +218,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822 
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall be able to transmit/receive frames with the minimum InterPacketGap according to (IEEE 802.3)
@@ -232,10 +232,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822  
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall be able to compute and transmit CRC properly, according to IEEE 802.3 standard
@@ -245,10 +245,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall be able to receive frames with variable preamble sizes, including the case of zero-length preamble
@@ -258,10 +258,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    It shall be possible to configure the MAC Address of the interface as a universally administered address or as a locally administered address
@@ -271,10 +271,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall be able to receive/send VLAN tagged frames, whatever the value of TCI and VLAN identifier fields
@@ -284,10 +284,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
 	The ECU shall drop all Unicast frames whose Destination Address is different from ECU MAC address, at MAC layer
@@ -297,10 +297,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall accept only pre-defined Multicast frames, and drop the others
@@ -310,10 +310,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall accept all Broadcast frames
@@ -323,10 +323,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall be able to establish a DoIP communication over the VLANs
@@ -336,10 +336,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    When the ECU receives a DoIP message with a specific VLAN tag, it shall send the response using the same VLAN tag
@@ -349,10 +349,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall implement an Internet Protocol version IPv4
@@ -362,10 +362,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall implement a User Datagram Protocol (UDP)
@@ -375,10 +375,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall implement a Transmission Control Protocol (TCP)
@@ -388,10 +388,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall not implement DHCP client
@@ -401,10 +401,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    It shall be possible to statically define the “Source HW MAC filtering list"
@@ -414,10 +414,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The “Destination HW MAC filtering list” of the MAC controller shall be filled with the local unicast, multicast and broadcast addresses of the local host.
@@ -427,10 +427,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    When source MAC HW filtering is activated, only received frames with source MAC address included in the “Source HW MAC filtering list” shall be accept
@@ -440,10 +440,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    When destination MAC HW filtering is activated, only received frames with destination MAC address included in the “Destination HW MAC filtering list” shall be accept
@@ -453,10 +453,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    ECU output frames shall be assigned with VLAN-IDs and PCPs per protocol defined in specification requirements document provided separately for each system
@@ -466,10 +466,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    The ECU shall support the configuration of a VLAN Identifier (VLAN-ID) and a Priority Code Point (PCP) for each protocol and/or application type usage
@@ -479,10 +479,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Following communication monitoring mechanisms shall be activated:
@@ -504,10 +504,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Support to activate/deactivate an Ethernet Port
@@ -519,10 +519,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Support to get link down counters
@@ -534,10 +534,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Support to get received packet counters
@@ -549,10 +549,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Support to get dropped packet counters
@@ -565,10 +565,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276822
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Support to read test mode
@@ -580,10 +580,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Support to read slave master mode
@@ -595,10 +595,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Support to read polarity detection status
@@ -611,10 +611,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276830, CB_276838, CB_276843, CB_737640, CB_748736, CB_507509
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Support to monitor core voltage error with 100ms period
@@ -627,10 +627,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276827
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    MDC clock signal frequency is configured between 1-25MHz through DTS
@@ -641,10 +641,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276834
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    RGMII mode is configured through DTS to send and receive data over the PHY
@@ -655,10 +655,10 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276835
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
    
    SMI interface is configured to access the PHY registers when dwceqos initializes
@@ -669,12 +669,12 @@ The following chapter describes all requirements for `ethernet driver`.
    :derives: CB_276828, CB_276832
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins" and "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
    
    The RGMII TX pins driver strength shall be set to value 4: XTALO1_25M, QSPI_SCK, QSPI_CSN, QSPI_SI_IO0, QSPI_SO_IO1, QSPI_WP_IO2, QSPI_HOLD_IO3

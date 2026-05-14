@@ -13,7 +13,7 @@ The following chapter describes all requirements for `camera service`.
    :da_status: Submitted
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    camera deserializer should types:
@@ -30,7 +30,7 @@ The following chapter describes all requirements for `camera service`.
    :da_status: Submitted
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    camera serializer should types:

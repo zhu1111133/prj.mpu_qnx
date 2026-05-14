@@ -10,11 +10,11 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
 	Partition Summary:
@@ -49,11 +49,11 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    veeprom partition:
@@ -75,10 +75,10 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
    :derives: CB_838346
    ubootenv partition:
@@ -100,11 +100,11 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    acore_cfg partition:
@@ -126,11 +126,11 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    bl31 partition:
@@ -152,11 +152,11 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    optee partition:
@@ -178,11 +178,11 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: SubmitAgreedted
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    uboot partition:
@@ -204,11 +204,11 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    vbmeta partition:
@@ -230,11 +230,11 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    boot partition:
@@ -256,13 +256,13 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    system partition:
@@ -284,13 +284,13 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    basesystem partition:
@@ -317,7 +317,7 @@ The following chapter describes all requirements for `partition`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    asw partition:
@@ -344,7 +344,7 @@ The following chapter describes all requirements for `partition`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    bsw partition:
@@ -366,13 +366,13 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    ota partition:
@@ -394,13 +394,13 @@ The following chapter describes all requirements for `partition`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Agreed
+   :da_status: Submitted
    :derives: CB_838346
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    log partition:
@@ -427,7 +427,7 @@ The following chapter describes all requirements for `partition`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    userdata partition:
@@ -454,7 +454,7 @@ The following chapter describes all requirements for `partition`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    calib partition:
@@ -481,7 +481,7 @@ The following chapter describes all requirements for `partition`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    dataset partition:
@@ -508,7 +508,7 @@ The following chapter describes all requirements for `partition`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    userdata_custom partition:

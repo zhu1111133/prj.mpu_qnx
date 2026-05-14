@@ -13,7 +13,7 @@ The following chapter describes all requirements for `IPC`.
    :da_status: Submitted
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Instance 0 shall be configured with IPCF HAL and the parameters as below:
@@ -52,7 +52,7 @@ The following chapter describes all requirements for `IPC`.
    :da_status: Submitted
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: ADAS_HiL
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    Instance 4 shall be configured with IPCF HAL and the parameters as below:
