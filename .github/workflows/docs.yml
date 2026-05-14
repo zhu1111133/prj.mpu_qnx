@@ -26,7 +26,7 @@ on:
       docker_image:
         type: string
         required: false
-        default: "artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-04-22.200403-base"
+        default: "artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-05-13.225355-base"
       ref:
         type: string
         required: false

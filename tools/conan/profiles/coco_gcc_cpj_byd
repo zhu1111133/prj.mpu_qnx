@@ -1,0 +1,5 @@
+include(ut_gcc_cpj_byd)
+
+[conf]
+user.mpc4_mpu:code_coverage_enabled=True
+user.mpc4_mpu:project_variant=cpj_byd
