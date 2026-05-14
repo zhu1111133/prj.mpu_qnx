@@ -6,7 +6,7 @@ show_help() {
 Usage: bash mk_byd_ota_package.sh [OPTIONS]
 
 DESCRIPTION:
-    Generate BYD mpc_upgrade.zip.
+    Generate BYD UDiskUpgrade_MPC4.zip.
     The package includes:
     1) Sign.json from script directory and Config.xml from mcubin/cpj_byd
     2) all zip files under ota_bosch_containers (copied to zip root)
@@ -72,7 +72,7 @@ if [ -z "$PROJECT_ROOT_DIR" ]; then
     exit 1
 fi
 CONFIG_XML_PATH="${PROJECT_ROOT_DIR}/mcubin/cpj_byd/Config.xml"
-OUTPUT_ZIP="${OTA_PACK_OUT_DIR}/ota_byd_package/mpc_upgrade.zip"
+OUTPUT_ZIP="${OTA_PACK_OUT_DIR}/ota_byd_package/UDiskUpgrade_MPC4.zip"
 
 echo "══════════════════════════════════════════════════════════════════"
 echo "                    Generating BYD OTA Package"
