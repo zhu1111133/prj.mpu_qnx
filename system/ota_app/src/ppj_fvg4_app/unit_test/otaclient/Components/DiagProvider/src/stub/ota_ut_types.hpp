@@ -61,13 +61,51 @@ inline void stubResetFutureTimeoutCount()
 template<typename T, typename E = ErrorCode> class Future;
 
 template<typename T, typename E = ErrorCode>
+class Result {
+public:
+    Result() = default;
+    explicit Result(const T& value) : hasValue_(true), value_(value) {}
+    explicit Result(T&& value) : hasValue_(true), value_(std::move(value)) {}
+    explicit Result(const E& error) : hasValue_(false), error_(error) {}
+
+    bool HasValue() const { return hasValue_; }
+    T& Value() { return value_; }
+    const T& Value() const { return value_; }
+    const E& Error() const { return error_; }
+
+private:
+    bool hasValue_{false};
+    T value_{};
+    E error_{};
+};
+
+template<typename E>
+class Result<void, E> {
+public:
+    Result() : hasValue_(true) {}
+    explicit Result(const E& error) : hasValue_(false), error_(error) {}
+
+    bool HasValue() const { return hasValue_; }
+    void Value() const {}
+    const E& Error() const { return error_; }
+
+private:
+    bool hasValue_{false};
+    E error_{};
+};
+
+template<typename T, typename E = ErrorCode>
 class Promise {
 public:
     Future<T, E> get_future();
     void set_value(const T& v) { if (state_) state_->value = v; }
     void set_value(T&& v) { if (state_) state_->value = std::move(v); }
-    template<typename Err> void SetError(Err) {}
-    struct State { T value{}; };
+    template<typename Err> void SetError(Err) { if (state_) state_->hasError = true; }
+    struct State {
+        T value{};
+        bool hasError{false};
+        E error{};
+    };
     std::shared_ptr<State> state_ = std::make_shared<State>();
 };
 
@@ -76,7 +114,9 @@ class Promise<void, E> {
 public:
     Future<void, E> get_future();
     void set_value() {}
-    template<typename Err> void SetError(Err) {}
+    template<typename Err> void SetError(Err) { hasError_ = true; }
+    bool hasError_{false};
+    E error_{};
 };
 
 template<typename T, typename E>
@@ -84,6 +124,15 @@ class Future {
 public:
     Future() = default;
     T get() { return state_ ? state_->value : T{}; }
+    Result<T, E> GetResult() {
+        if (!state_) {
+            return Result<T, E>{E{}};
+        }
+        if (state_->hasError) {
+            return Result<T, E>{state_->error};
+        }
+        return Result<T, E>{state_->value};
+    }
     void wait() {}
     future_status wait_for(std::chrono::seconds)
     {
@@ -102,6 +151,7 @@ class Future<void, E> {
 public:
     Future() = default;
     void get() {}
+    Result<void, E> GetResult() { return hasError_ ? Result<void, E>{error_} : Result<void, E>{}; }
     void wait() {}
     future_status wait_for(std::chrono::seconds)
     {
@@ -112,12 +162,14 @@ public:
         }
         return future_status::ready;
     }
+    bool hasError_{false};
+    E error_{};
 };
 
 template<typename T, typename E>
 Future<T, E> Promise<T, E>::get_future() { Future<T, E> f; f.state_ = state_; return f; }
 template<typename E>
-Future<void, E> Promise<void, E>::get_future() { return Future<void, E>{}; }
+Future<void, E> Promise<void, E>::get_future() { Future<void, E> f; f.hasError_ = hasError_; f.error_ = error_; return f; }
 
 template<typename T, typename V>
 T& get(V& v) { return std::get<T>(v); }
@@ -987,6 +1039,7 @@ struct OtaPersistenceOverrides {
     std::optional<Bool> startRevertFlag;
     std::optional<Bool> doingCampaignFlag;
     std::optional<UInt8> secureBootMode;
+    std::optional<String> fingerprintData;
 };
 
 inline OtaPersistenceOverrides& otaPersistenceOverrides() {
@@ -1030,11 +1083,16 @@ public:
         auto& store = detail::otaPersistenceOverrides();
         return store.doingCampaignFlag.value_or(d);
     }
-    static void setDoingCampaignFlag(swupdate::per::Persistence::Ptr&, Bool value) {
+   static void setDoingCampaignFlag(swupdate::per::Persistence::Ptr&, Bool value) {
         detail::otaPersistenceOverrides().doingCampaignFlag = value;
     }
-    static String getFingerprintData(swupdate::per::Persistence::Ptr&, String d) { return d; }
-    static void setFingerprintData(swupdate::per::Persistence::Ptr&, const String&) {}
+   static String getFingerprintData(swupdate::per::Persistence::Ptr&, String d) {
+        auto& store = detail::otaPersistenceOverrides();
+        return store.fingerprintData.value_or(d);
+    }
+    static void setFingerprintData(swupdate::per::Persistence::Ptr&, const String& value) {
+        detail::otaPersistenceOverrides().fingerprintData = value;
+    }
     static UInt8 getFingerPrintYear(swupdate::per::Persistence::Ptr&, UInt8 d) { return d; }
     static void setFingerPrintYear(swupdate::per::Persistence::Ptr&, UInt8) {}
     static UInt8 getFingerPrintMonth(swupdate::per::Persistence::Ptr&, UInt8 d) { return d; }
