@@ -29,10 +29,7 @@ GenericClearDtcUdsServiceAppl::GenericClearDtcUdsServiceAppl(const ara::core::St
     std::cout << "[INFO] clear dtc constructor called" << std::endl;
 }
 
-GenericClearDtcUdsServiceAppl::~GenericClearDtcUdsServiceAppl()
-{
-    std::cout << "[INFO] clear dtc destructor called" << std::endl;
-}
+
 
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtcUdsServiceAppl::HandleMessage(
     std::uint8_t sid,
@@ -74,7 +71,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
    
 
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-  /* int result = ipc_request_response(request_msg, response_msg);
+  /* const int result = ipc_request_response(request_msg, response_msg);
 
    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_CLEAR_DTC) {
         std::vector<uint8_t> response = {};
@@ -87,7 +84,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
         return promise.get_future();*/
 
     int result = ipc_request_response(request_msg, response_msg);
-      std::vector<uint8_t> response = {};
+   const std::vector<uint8_t> response{};
    if (result > 0 && response_msg[0] == NRC_78)
     {
       txid = response_msg[1]; 
@@ -98,14 +95,15 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
         std::vector<uint8_t> poll_msg;
         poll_msg.push_back(0x14);
         poll_msg.push_back(txid);
-        int poll_result = ipc_request_response(poll_msg, poll_response);
+        const int poll_result = ipc_request_response(poll_msg, poll_response);
         std::ignore = poll_result;
         if (poll_response[0] == NRC_78) {
-            // Still pending
             std::this_thread::sleep_for(std::chrono::milliseconds(10));
         } else if (poll_response[0] == POS_RESP_CLEAR_DTC) {
-            
             break;
+        } else {
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+            return promise.get_future();
         }
       }
        ara::diag::GenericUDSService::OperationOutput output;
