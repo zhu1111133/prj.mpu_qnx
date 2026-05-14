@@ -6,9 +6,9 @@ cc_binary(
         "hrut_ipfull.c",
     ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
     includes = [
+        "aarch64/le",
         ".",
         "aarch64",
-        "aarch64/le",
     ],
     defines = [
         "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
@@ -16,16 +16,17 @@ cc_binary(
     ],
     copts = [
         "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_ipfull/aarch64/le",
+        "-iquote",
         "chipcode/j6b_sdk/hbre/hbutils/hrut_ipfull",
         "-iquote",
         "chipcode/j6b_sdk/hbre/hbutils/hrut_ipfull/aarch64",
-        "-iquote",
-        "chipcode/j6b_sdk/hbre/hbutils/hrut_ipfull/aarch64/le",
         "-Wall",
     ],
     deps = [
         "//chipcode/j6b_sdk/hbre/hbutils/qveeprom:qveeprom_headers",
         "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/hbutils/qveeprom:qveeprom",
     ],
     visibility = ["//visibility:public"],
 )
@@ -35,8 +36,8 @@ cc_library(
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/le",
+        "aarch64",
     ],
     visibility = ["//visibility:public"],
 )

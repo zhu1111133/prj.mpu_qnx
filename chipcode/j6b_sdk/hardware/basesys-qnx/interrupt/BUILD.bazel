@@ -1,0 +1,56 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "interrupt",
+    srcs = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c",
+        "hobot-irq-router.c",
+    ] + glob(["lib/**/*.h", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "aarch64/le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/interrupt/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/interrupt",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/interrupt/aarch64",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"interrupt\\"',
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:libof_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+    ],
+    linkopts = [
+        "-ldrvr",
+        "-lqh",
+        "-lslog2",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "interrupt_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["lib/irq_router.c"])
+
+exports_files(["hobot-irq-router.h"], visibility = ["//visibility:public"])

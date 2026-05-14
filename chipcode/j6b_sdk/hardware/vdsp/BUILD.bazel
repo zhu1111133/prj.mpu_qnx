@@ -1,0 +1,17 @@
+exports_files(["hobot_vdsp_dev.c"])
+
+exports_files(["qnx/hobot_vdsp_qnx.c"])
+
+exports_files(["hobot_vdsp_sys.c"])
+
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "vdsp_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+        "qnx",
+    ],
+    visibility = ["//visibility:public"],
+)

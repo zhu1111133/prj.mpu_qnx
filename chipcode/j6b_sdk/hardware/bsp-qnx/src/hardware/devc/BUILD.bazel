@@ -1,0 +1,128 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+cc_library(
+    name = "devc_stl",
+    srcs = [
+        "stl/src/8250_stl.c",
+    ] + glob(["ser8250/**/*.h", "stl/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "ser8250/aarch64/le.dw",
+        "stl/aarch64/so.le",
+        "stl/aarch64",
+        "stl/include",
+        "stl/src",
+        ".",
+        "ser8250",
+        "stl",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/ser8250/aarch64/le.dw",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/stl/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/stl/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/stl/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/stl/src",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/ser8250",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/stl",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:fusa-driver",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "devc-ser8250-dw",
+    srcs = glob(["ser8250/*.c", "ser8250/aarch64/le.dw/*.c", "ser8250/**/*.h", "stl/**/*.h", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "ser8250/aarch64/le.dw",
+        "ser8250/aarch64",
+        "stl/include",
+        ".",
+        "ser8250",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+        "VARIANT_dw",
+        "VARIANT_ser8250",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/ser8250/aarch64/le.dw",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/ser8250/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/stl/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/ser8250",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/bsp-qnx/prebuilt:prebuilt_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma:j6e-pdma_headers",
+        "//chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma:j6e-pdma",
+        "//chipcode/j6b_sdk/install:fusa-driver",
+        "//chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc:devc_stl",
+        "//chipcode/j6b_sdk/install:pinctrl_client",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+    ],
+    linkopts = [
+        "-lio-char",
+        "-lsmmu",
+        "-ldrvr",
+        "-lsecpol",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "devc_stl_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "ser8250/aarch64/le.dw",
+        "stl/aarch64/so.le",
+        "stl/aarch64",
+        "stl/include",
+        "stl/src",
+        "ser8250",
+        "stl",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "devc_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "ser8250/aarch64/le.dw",
+        "stl/aarch64/so.le",
+        "stl/aarch64",
+        "stl/include",
+        "stl/src",
+        "ser8250",
+        "stl",
+    ],
+    visibility = ["//visibility:public"],
+)

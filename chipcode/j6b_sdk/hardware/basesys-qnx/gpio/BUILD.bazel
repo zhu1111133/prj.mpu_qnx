@@ -1,0 +1,179 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+cc_library(
+    name = "gpio_client",
+    srcs = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/gpio/gpio_client:libgpio.c",
+    ] + glob(["resmgr/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["gpio_client/**"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], exclude = ["gpio_client/**"], allow_empty = True),
+    includes = [
+        "resmgr/public",
+        ".",
+    ],
+    defines = [
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/resmgr/public",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio",
+        "-O2",
+        "-Wall",
+        "-Werror",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"GPIO_CLIENT\\"',
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/gpio/gpio_client:gpio_client_headers",
+    ],
+    linkopts = [
+        "-lqh",
+        "-lslog2",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "gpio",
+    srcs = ["//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c"] + glob(["resmgr/*.c", "resmgr/**/*.h", "**/*.h", "**/*.hpp"], exclude = ["gpio_client/**"], allow_empty = True),
+    includes = [
+        "resmgr/aarch64/le",
+        "resmgr/aarch64",
+        "resmgr/public",
+        ".",
+        "resmgr",
+    ],
+    defines = [
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/resmgr/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/resmgr/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/resmgr/public",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/resmgr",
+        "-O2",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"GPIO\\"',
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat_headers",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:libof_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:sysfs_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:alog",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/install:fusa-driver",
+        "//chipcode/j6b_sdk/install:pinctrl_client",
+        "//chipcode/j6b_sdk/hbre/power-ctl:hb_powman",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/gpio/gpio_client:gpio_client_headers",
+    ],
+    linkopts = [
+        "-lqh",
+        "-lslog2",
+        "-lsocket",
+        "-lepoll",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "gpio_test",
+    srcs = [
+        "test/main.cpp",
+    ] + glob(["resmgr/**/*.h", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "test/aarch64/le",
+        "test/aarch64",
+        ".",
+        "test",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/test/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/test/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/test",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/prebuilt/usr/include:include_headers",
+        "//chipcode/j6b_sdk/install:gtest",
+        "//chipcode/j6b_sdk/install:gpio_client",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/gpio/gpio_client:gpio_client_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "gpio_debug",
+    srcs = [
+        "//chipcode/j6b_sdk/hardware/osal:qnx/osal_io.c",
+        "debug/gpio_list.c",
+        "debug/main.c",
+    ] + glob(["resmgr/**/*.h", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "debug/aarch64/le",
+        "debug/aarch64",
+        ".",
+        "debug",
+        "resmgr",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/debug/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/debug/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/debug",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/gpio/resmgr",
+        "-O2",
+        "-Wall",
+        "-Werror",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:gpio_client",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/gpio/gpio_client:gpio_client_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "gpio_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["gpio_client/**"], allow_empty = True),
+    includes = [
+        ".",
+        "resmgr/public",
+    ],
+    visibility = ["//visibility:public"],
+)

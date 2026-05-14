@@ -1,0 +1,25 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "j6b_sdk_headers",
+    hdrs = glob(
+        [
+            "hardware/**/*.h",
+            "hardware/**/*.hpp",
+            "hardware/**/*.inl",
+            "hbbin/**/*.h",
+            "hbbin/**/*.hpp",
+            "hbbin/**/*.inl",
+            "hbre/**/*.h",
+            "hbre/**/*.hpp",
+            "hbre/**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    includes = [
+        ".",
+        "hardware",
+        "hbbin/qnxdts/include",
+    ],
+    visibility = ["//visibility:public"],
+)

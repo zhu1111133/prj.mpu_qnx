@@ -6,16 +6,21 @@ cc_binary(
         "devmem.c",
     ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
     includes = [
+        "aarch64/le",
         ".",
         "aarch64",
-        "aarch64/le",
     ],
     defines = [
         "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
         "ENABLE_OSAL_PR_SLOG2",
     ],
     copts = [
-        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-iquote",
+        "chipcode/j6b_sdk/external/qnx_tools/devmem/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/external/qnx_tools/devmem",
+        "-iquote",
+        "chipcode/j6b_sdk/external/qnx_tools/devmem/aarch64",
         "-Wall",
         '-DQH_LOG_USER_CONTEXT_NAME=\\"devmem\\"',
     ],
@@ -25,8 +30,13 @@ cc_binary(
     visibility = ["//visibility:public"],
 )
 
-alias(
+cc_library(
     name = "devmem_headers",
-    actual = ":devmem",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
     visibility = ["//visibility:public"],
 )

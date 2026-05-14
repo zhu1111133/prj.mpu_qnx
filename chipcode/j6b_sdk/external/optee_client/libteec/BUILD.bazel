@@ -29,3 +29,7 @@ alias(
     actual = ":teec",
     visibility = ["//visibility:public"],
 )
+
+exports_files(["src/tee_client_api.c"])
+
+exports_files(["src/teec_trace.c"])

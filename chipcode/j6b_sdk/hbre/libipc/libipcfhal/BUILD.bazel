@@ -1,16 +1,16 @@
 load("@rules_cc//cc:defs.bzl", "cc_library")
 
 cc_library(
-    name = "ipcfhal",
+    name = "hbipcfhal",
     srcs = [
         "src/hb_ipcf_hal.cpp",
     ] + glob(["src/**/*.h"], allow_empty = True),
     hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
-    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
     includes = [
+        "aarch64/so.le",
         ".",
         "aarch64",
-        "aarch64/so.le",
         "include",
         "src",
     ],
@@ -23,11 +23,11 @@ cc_library(
     ],
     copts = [
         "-iquote",
+        "chipcode/j6b_sdk/hbre/libipc/libipcfhal/aarch64/so.le",
+        "-iquote",
         "chipcode/j6b_sdk/hbre/libipc/libipcfhal",
         "-iquote",
         "chipcode/j6b_sdk/hbre/libipc/libipcfhal/aarch64",
-        "-iquote",
-        "chipcode/j6b_sdk/hbre/libipc/libipcfhal/aarch64/so.le",
         "-iquote",
         "chipcode/j6b_sdk/hbre/libipc/libipcfhal/include",
         "-iquote",
@@ -38,18 +38,20 @@ cc_library(
     implementation_deps = [
         "//chipcode/j6b_sdk/external/liblog:liblog_headers",
         "//chipcode/j6b_sdk/install:install_headers",
-        "//chipcode/j6b_sdk/prebuilt:prebuilt_headers",
+        "//chipcode/j6b_sdk/prebuilt/usr/include:include_headers",
+        "//chipcode/j6b_sdk/install:jsoncpp",
+        "//chipcode/j6b_sdk/install:alog",
     ],
     visibility = ["//visibility:public"],
 )
 
 cc_library(
-    name = "ipcfhal_headers",
+    name = "hbipcfhal_headers",
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/so.le",
+        "aarch64",
         "include",
         "src",
     ],
@@ -61,8 +63,8 @@ cc_library(
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/so.le",
+        "aarch64",
         "include",
         "src",
     ],

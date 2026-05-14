@@ -6,9 +6,9 @@ cc_binary(
         "hb_st_server.c",
     ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
     includes = [
+        "aarch64/le",
         ".",
         "aarch64",
-        "aarch64/le",
     ],
     defines = [
         "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
@@ -16,11 +16,11 @@ cc_binary(
     ],
     copts = [
         "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/service/aarch64/le",
+        "-iquote",
         "chipcode/j6b_sdk/hbre/secure_storage/src/service",
         "-iquote",
         "chipcode/j6b_sdk/hbre/secure_storage/src/service/aarch64",
-        "-iquote",
-        "chipcode/j6b_sdk/hbre/secure_storage/src/service/aarch64/le",
         "-Wall",
     ],
     deps = [
@@ -28,6 +28,10 @@ cc_binary(
         "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
         "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_headers",
         "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/secure_storage/src/libsecure_storage:secure_storage",
+        "//chipcode/j6b_sdk/hbre/secure_storage/src/libpersistency:persistency",
+        "//chipcode/j6b_sdk/install:teec",
+        "//chipcode/j6b_sdk/install:alog",
     ],
     linkopts = [
         "-lsocket",
@@ -42,8 +46,8 @@ cc_library(
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/le",
+        "aarch64",
     ],
     visibility = ["//visibility:public"],
 )
@@ -53,8 +57,8 @@ cc_library(
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/le",
+        "aarch64",
     ],
     visibility = ["//visibility:public"],
 )

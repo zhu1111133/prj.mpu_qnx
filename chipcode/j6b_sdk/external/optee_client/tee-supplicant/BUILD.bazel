@@ -35,3 +35,21 @@ alias(
     actual = ":tee-supplicant",
     visibility = ["//visibility:public"],
 )
+
+exports_files(["src/handle.c"])
+
+exports_files(["src/hmac_sha2.c"])
+
+exports_files(["src/qnx_ufs/qnx_rpmb_emmc.c"])
+
+exports_files(["src/rpmb.c"])
+
+exports_files(["src/sha2.c"])
+
+exports_files(["src/tee_socket.c"])
+
+exports_files(["src/tee_supp_fs.c"])
+
+exports_files(["src/tee_supplicant.c"])
+
+exports_files(["src/teec_ta_load.c"])

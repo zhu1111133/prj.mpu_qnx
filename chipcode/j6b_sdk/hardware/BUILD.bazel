@@ -1,0 +1,22 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hardware_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["basesys-common/**", "basesys-qnx/**", "bpu/**", "camsys/**", "osal/**", "vdsp/**", "videosys/**"], allow_empty = True),
+    includes = [
+        ".",
+        "ide",
+        "ide/ide",
+        "ide/idu",
+        "ide/mipi-csi-tx",
+        "ide/mipi-dsi",
+        "ide/mipi-tx-dphy",
+        "ide/stl",
+        "ide/ide/hardware",
+        "ide/idu/hardware",
+        "ide/mipi-csi-tx/hardware",
+        "ide/mipi-dsi/hardware",
+        "ide/mipi-tx-dphy/hardware",
+    ],
+    visibility = ["//visibility:public"],
+)

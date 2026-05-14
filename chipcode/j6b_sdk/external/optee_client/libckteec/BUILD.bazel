@@ -31,3 +31,19 @@ alias(
     actual = ":ckteec",
     visibility = ["//visibility:public"],
 )
+
+exports_files(["src/ck_debug.c"])
+
+exports_files(["src/ck_helpers.c"])
+
+exports_files(["src/invoke_ta.c"])
+
+exports_files(["src/pkcs11_api.c"])
+
+exports_files(["src/pkcs11_processing.c"])
+
+exports_files(["src/pkcs11_token.c"])
+
+exports_files(["src/serialize_ck.c"])
+
+exports_files(["src/serializer.c"])

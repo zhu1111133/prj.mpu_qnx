@@ -1,0 +1,43 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "bootloader_log",
+    srcs = [
+        "bootloader_log.c",
+        "bootloader_log_qnx.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "aarch64/le",
+        ".",
+        "aarch64",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/bootloader_log/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/bootloader_log",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/bootloader_log/aarch64",
+        "-Wall",
+        "-Wno-format",
+        "-Wno-unused-const-variable",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "bootloader_log_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)

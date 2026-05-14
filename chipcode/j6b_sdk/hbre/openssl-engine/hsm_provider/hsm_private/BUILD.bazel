@@ -6,11 +6,11 @@ cc_library(
         "openssl_patch.c",
     ],
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
-    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
     includes = [
+        "aarch64/so.le",
         ".",
         "aarch64",
-        "aarch64/so.le",
     ],
     defines = [
         "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
@@ -21,11 +21,11 @@ cc_library(
     ],
     copts = [
         "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/hsm_private/aarch64/so.le",
+        "-iquote",
         "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/hsm_private",
         "-iquote",
         "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/hsm_private/aarch64",
-        "-iquote",
-        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/hsm_private/aarch64/so.le",
         "-Wall",
     ],
     implementation_deps = [
@@ -33,6 +33,7 @@ cc_library(
         "//chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider:hsm_provider_headers",
         "//chipcode/j6b_sdk/hbre/openssl-engine/include:include_headers",
         "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:alog",
     ],
     visibility = ["//visibility:public"],
 )
@@ -42,8 +43,8 @@ cc_library(
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/so.le",
+        "aarch64",
     ],
     visibility = ["//visibility:public"],
 )

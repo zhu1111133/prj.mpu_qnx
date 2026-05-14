@@ -1,0 +1,76 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "sversion",
+    srcs = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c",
+        "hsm_drv.c",
+        "optee_version.c",
+        "smccc-call.S",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "aarch64/le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "ENABLE_OSAL_PR_SLOG2",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/tee/security/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/tee/security",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/tee/security/aarch64",
+        "-Wa,--defsym,BUILDENV_qss=1",
+        "-Wa,--defsym,VARIANT_le=1",
+        "-Wa,-I.",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/libof/include",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/tee/security",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/tee/security/aarch64",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/basesys-qnx/tee/security/aarch64/le",
+        "-Wa,-Ichipcode/j6b_sdk/hardware/osal/qnx",
+        "-Wa,-Ichipcode/j6b_sdk/install/usr/include",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"security\\"',
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:libof_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+    ],
+    linkopts = [
+        "-lqh",
+        "-lslog2",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "sversion_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "security_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)

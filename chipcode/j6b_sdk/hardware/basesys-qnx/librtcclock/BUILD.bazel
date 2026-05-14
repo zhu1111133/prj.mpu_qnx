@@ -1,0 +1,77 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "rtcclock",
+    srcs = [
+        "src/rtc_clock.c",
+    ] + glob(["public/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/so.le",
+        ".",
+        "aarch64",
+        "include",
+        "public",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/librtcclock/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/librtcclock",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/librtcclock/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/librtcclock/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/librtcclock/public",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/librtcclock/src",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"librtcclock\\"',
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/rtc:rtc_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lqh",
+        "-lslog2",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "rtcclock_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+        "public",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "librtcclock_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+        "public",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

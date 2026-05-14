@@ -1,0 +1,8 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "ext_headers",
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp"], allow_empty = True),
+    includes = ["include"],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,68 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "globaltime",
+    srcs = [
+        "src/global_time.c",
+    ] + glob(["public/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/so.le",
+        ".",
+        "aarch64",
+        "include",
+        "public",
+        "src",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libglobaltime/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libglobaltime",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libglobaltime/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libglobaltime/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libglobaltime/public",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libglobaltime/src",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "globaltime_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+        "public",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libglobaltime_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+        "public",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["src/global_time.c"])

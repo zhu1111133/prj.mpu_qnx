@@ -1,0 +1,75 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "ptpclock",
+    srcs = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libglobaltime:src/global_time.c",
+        "src/ptp_clock.c",
+    ] + glob(["public/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/so.le",
+        ".",
+        "aarch64",
+        "public",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libptpclock/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libptpclock",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libptpclock/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libptpclock/public",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libptpclock/src",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"libptpclock\\"',
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libglobaltime:libglobaltime_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/pps:pps_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/ptp:ptp_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lqh",
+        "-lslog2",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "ptpclock_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "public",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libptpclock_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "public",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

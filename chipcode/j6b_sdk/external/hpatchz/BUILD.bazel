@@ -31,3 +31,9 @@ alias(
     actual = ":hpatchz",
     visibility = ["//visibility:public"],
 )
+
+exports_files(["file_for_patch.c"])
+
+exports_files(["builds/android_ndk_jni_mk/hpatch.c"])
+
+exports_files(["libHDiffPatch/HPatch/patch.c"])

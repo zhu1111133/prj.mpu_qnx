@@ -6,11 +6,11 @@ cc_library(
         "veeprom.c",
     ],
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
-    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
     includes = [
+        "aarch64/so.le",
         ".",
         "aarch64",
-        "aarch64/so.le",
     ],
     defines = [
         "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
@@ -18,11 +18,11 @@ cc_library(
     ],
     copts = [
         "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/qveeprom/aarch64/so.le",
+        "-iquote",
         "chipcode/j6b_sdk/hbre/hbutils/qveeprom",
         "-iquote",
         "chipcode/j6b_sdk/hbre/hbutils/qveeprom/aarch64",
-        "-iquote",
-        "chipcode/j6b_sdk/hbre/hbutils/qveeprom/aarch64/so.le",
         "-Wall",
     ],
     implementation_deps = [
@@ -36,8 +36,8 @@ cc_library(
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/so.le",
+        "aarch64",
     ],
     visibility = ["//visibility:public"],
 )

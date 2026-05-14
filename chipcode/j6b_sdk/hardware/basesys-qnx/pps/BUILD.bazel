@@ -1,0 +1,51 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "pps",
+    srcs = ["//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c"] + glob(["*.c", "**/*.h", "**/*.hpp"], exclude = ["hobot-pps-linux.c"], allow_empty = True),
+    includes = [
+        "aarch64/le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/pps/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/pps",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/pps/aarch64",
+        "-Wall",
+        '-DKBUILD_MODNAME=\\"pps\\"',
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"pps\\"',
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:libof_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:sysfs_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+    ],
+    linkopts = [
+        "-ldrvr",
+        "-lqh",
+        "-lslog2",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "pps_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)

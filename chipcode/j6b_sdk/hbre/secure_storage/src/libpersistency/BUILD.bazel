@@ -6,11 +6,11 @@ cc_library(
         "hb_st_persistency.c",
     ],
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
-    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
     includes = [
+        "aarch64/so.le",
         ".",
         "aarch64",
-        "aarch64/so.le",
     ],
     defines = [
         "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
@@ -21,11 +21,11 @@ cc_library(
     ],
     copts = [
         "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/libpersistency/aarch64/so.le",
+        "-iquote",
         "chipcode/j6b_sdk/hbre/secure_storage/src/libpersistency",
         "-iquote",
         "chipcode/j6b_sdk/hbre/secure_storage/src/libpersistency/aarch64",
-        "-iquote",
-        "chipcode/j6b_sdk/hbre/secure_storage/src/libpersistency/aarch64/so.le",
         "-Wall",
     ],
     implementation_deps = [
@@ -33,6 +33,7 @@ cc_library(
         "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
         "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_headers",
         "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:alog",
     ],
     visibility = ["//visibility:public"],
 )
@@ -42,8 +43,8 @@ cc_library(
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/so.le",
+        "aarch64",
     ],
     visibility = ["//visibility:public"],
 )
@@ -53,8 +54,8 @@ cc_library(
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/so.le",
+        "aarch64",
     ],
     visibility = ["//visibility:public"],
 )

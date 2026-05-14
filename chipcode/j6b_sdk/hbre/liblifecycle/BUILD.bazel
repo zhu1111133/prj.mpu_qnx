@@ -6,11 +6,11 @@ cc_library(
         "src/hb_lifecycle.c",
     ] + glob(["src/**/*.h"], allow_empty = True),
     hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
-    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
     includes = [
+        "aarch64/so.le",
         ".",
         "aarch64",
-        "aarch64/so.le",
         "include",
         "src",
     ],
@@ -23,11 +23,11 @@ cc_library(
     ],
     copts = [
         "-iquote",
+        "chipcode/j6b_sdk/hbre/liblifecycle/aarch64/so.le",
+        "-iquote",
         "chipcode/j6b_sdk/hbre/liblifecycle",
         "-iquote",
         "chipcode/j6b_sdk/hbre/liblifecycle/aarch64",
-        "-iquote",
-        "chipcode/j6b_sdk/hbre/liblifecycle/aarch64/so.le",
         "-iquote",
         "chipcode/j6b_sdk/hbre/liblifecycle/include",
         "-iquote",
@@ -37,6 +37,7 @@ cc_library(
     implementation_deps = [
         "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
         "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:teec",
     ],
     visibility = ["//visibility:public"],
 )
@@ -46,8 +47,8 @@ cc_library(
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/so.le",
+        "aarch64",
         "include",
         "src",
     ],
@@ -59,8 +60,8 @@ cc_library(
     hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
     includes = [
         ".",
-        "aarch64",
         "aarch64/so.le",
+        "aarch64",
         "include",
         "src",
     ],
