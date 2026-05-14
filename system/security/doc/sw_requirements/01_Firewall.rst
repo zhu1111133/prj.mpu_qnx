@@ -58,7 +58,7 @@ The following chapter describes packetfilter(firewall) requirements.
    The software shall provide a framework for loading individual firewall configurations for debug and release variant in the QNX file system.
 
    Note: Refer column "Debug only?" for the definition of debug and release ports in following sharepoint link.
-   https://bosch.sharepoint.com/:x:/r/sites/msteams_54deef82/Shared%20Documents/General/10_Technical_Materials/01_Security/Requirements%20-%20Firewall%20Ethernet%20Interface%20and%20Port%20Management%20Table.csv?d=w593683a933d9481684608e8c4e243686&csf=1&web=1&e=5dKJXn
+   https://bosch.sharepoint.com/:x:/r/sites/msteams_54deef82/Shared%20Documents/General/10_Technical_Materials/01_Security/Requirements%20-%20Firewall%20Ethernet%20Interface%20and%20Port%20Management%20Table.xlsx?d=w62055ba44c64425096e9e95c23738f8f&csf=1&web=1&e=eGfauj
 
 
 .. req-sw:: Dedicated firewall configurations plant.

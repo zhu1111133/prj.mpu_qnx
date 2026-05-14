@@ -33,19 +33,23 @@ The following chapter describes security policies requirements for `system secur
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_test_platform: Review
-   :da_verification_criteria: Each security type shall be reviewed for the assigned privileges in the source code.
+   :da_test_platform: BSW_HoL
+   :da_verification_criteria: 1. Verification shall be done by comparing policies from code against on the policies on the target.
+                              2. Execute "secpol -c" command on target which should outputs the list of processes and their privileges. 
+                                 This should be compared with the expected privileges defined in the security policy.
    :da_cfr_index: Low
    :da_req_category: REQ
 
    Each software binary within the operating system shall adhere to the principle of least privileges, 
    ensuring that it operates with the minimum permissions necessary to fulfill its designated functions.
 
-.. req-sw:: Definition and Enforcement of Process Abilities.
+   Note: The policies files are located in the following folder "system/security/security_policy"
+
+.. req-sw:: Not using procmgr_ability function.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_03
    :da_safety_integrity: QM
-   :derives: CB_276418
-   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR.
+   :derives: 
+   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR. Rejected after review with UGA5KOR.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -91,12 +95,13 @@ The following chapter describes security policies requirements for `system secur
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
-   :da_verification_criteria: 1. Execute "pidin | grep secpolgenerate" command to verify if secpolgenerate utility is running on target.
-                              2. Execute "find / \( -path /dev -o -path /proc \) -prune -o -name "libsecpol-gen.so" -print" to find the file available on the target.
+   :da_verification_criteria: 1. Unlock SSH using RBEOL diagnostics service.
+                              2. Execute "pidin | grep secpolgenerate" command to verify if secpolgenerate utility is running on target.
+                              3. Execute "find / \( -path /dev -o -path /proc \) -prune -o -name "libsecpol-gen.so" -print" to find the file available on the target.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The secpolgenerate utility and libsecpol-gen.so library SHALL never be used in a production environment.
+   The secpolgenerate utility and libsecpol-gen.so library shall never be used in a production environment.
 
    Description:
    This implies that only a static policy is used in a production environment. The library libsecpol.so provides
@@ -109,10 +114,10 @@ The following chapter describes security policies requirements for `system secur
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_06
    :da_safety_integrity: QM
    :derives: CB_276418
-   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR.
+   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR. The requirment shall be handled in BSP requirements.
    :da_safety_relevance: No
    :da_security_relevance: Yes
-   :da_status: Submitted
+   :da_status: Obsolete
    :da_test_platform: BSW_HoL
    :da_verification_criteria: Execute "pidin ar | grep procnto" command to verify the procnto is running with -bl option.
    :da_cfr_index: Low

@@ -29,30 +29,8 @@ The following chapter describes Address Space Layout Randomization (ASLR) requir
    Enabling ASLR is a fundamental exploit mitigation technique for hardening the ECU against
    memory-based attacks.
 
-.. req-sw:: Position Independent Executables and Code.
-   :id: REQ_SW_SYSTEM_SECURITY_ASLR_02
-   :da_safety_integrity: QM
-   :derives: CB_595878
-   :da_general_comment: Reviewed with VMT2KOR and KDD6KOR.
-   :da_safety_relevance: No
-   :da_security_relevance: Yes
-   :da_status: Submitted
-   :da_test_platform: Review
-   :da_verification_criteria: Code Review
-   :da_cfr_index: Low
-   :da_req_category: REQ
-
-   The software shall ensure that all executable binaries intended to run on the ECU are built as Position Independent Executables (PIE) and 
-   Position Independent Code (PIC).
-
-   Description:
-   PIE and PIC are prerequisites for ASLR to be fully effective on executable binaries. Without PIE,
-   the main executable is loaded at a fixed address, negating the benefits of ASLR for the binary
-   itself. Building all binaries as PIE/PIC ensures that the full benefit of memory layout
-   randomization is realized across all process components.
-
 .. req-sw:: Randomization of Memory Regions.
-   :id: REQ_SW_SYSTEM_SECURITY_ASLR_03
+   :id: REQ_SW_SYSTEM_SECURITY_ASLR_02
    :da_safety_integrity: QM
    :derives: CB_595878
    :da_general_comment: Reviewed with VMT2KOR and KDD6KOR.

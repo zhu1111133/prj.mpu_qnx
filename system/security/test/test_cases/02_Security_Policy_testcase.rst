@@ -14,7 +14,7 @@ Review
    :da_status: Approved
    :tags: SYSTEM_SECURITY_POLICY
    :verifies: REQ_SW_SYSTEM_SECURITY_POLICY_02
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :da_safety_relevance: No
    :test_level: Software qualification test level
    :test_category: Review
@@ -41,7 +41,7 @@ Review
    :da_status: Approved
    :tags: SYSTEM_SECURITY_POLICY
    :verifies: REQ_SW_SYSTEM_SECURITY_POLICY_03
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :da_safety_relevance: No
    :test_level: Software qualification test level
    :test_category: Review
@@ -69,7 +69,7 @@ Review
    :da_status: Approved
    :tags: SYSTEM_SECURITY_POLICY
    :verifies: REQ_SW_SYSTEM_SECURITY_POLICY_07
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :da_safety_relevance: No
    :test_level: Software qualification test level
    :test_category: Review

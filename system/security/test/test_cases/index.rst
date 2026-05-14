@@ -21,4 +21,5 @@ Testcase details
     08_keyimage_testcase.rst
 
     09_qnx_trusted_disk_testcase.rst
+    10_Security_Compiler_Flags_testcase.rst
     
