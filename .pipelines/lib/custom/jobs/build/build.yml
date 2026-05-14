@@ -80,8 +80,13 @@ steps:
       echo "Removal complete."
 
     elif [ "$SERIES" = "true" ]; then
-      VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | sed 's/_series$//')
-      $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -b true -s $SW_RELEASE_VERSION
+      VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
+      VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
+      if [ -n "${VARIANT_name_suffix}" ] && [ "${VARIANT_name_prefix}" != "ppj_fvg4" ]; then
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -b true -v ${VARIANT_name_suffix} -s $SW_RELEASE_VERSION
+      else
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -b true -s $SW_RELEASE_VERSION
+      fi
 
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
