@@ -211,3 +211,8 @@ add_definitions(-Wno-builtin-macro-redefined)
 redefine_file_macro(${PROJECT_NAME})
 include(GNUInstallDirs)
 install(FILES ${HB_IPCFHAL_JSON_CONFIG} DESTINATION /${INSTALL_PATH}/opt/app/diag_app/etc)
+
+# GWM-only sidecar daemon that handles DoIP UDP discovery packets sent
+# to the limited broadcast 255.255.255.255. See doip_broker/doip_broker.c
+# for full rationale. Built and installed unconditionally for cpj_gwm.
+add_subdirectory(doip_broker)

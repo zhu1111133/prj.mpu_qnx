@@ -16,7 +16,18 @@ ifconfig vlan2 vlan 2 vlandev dwceqos0
 ifconfig vlan2 vlanpcp 5
 ifconfig vlan2 172.16.2.60 netmask 255.255.255.0 up
 
-pfctl -d
+# /etc/init.d/firewall.sh already loaded /etc/pf_bosch.conf and enabled pf
+# at IFS boot, but vlan2 did not exist yet, so the vlan2-bound rules
+# (block in on vlan2 / rdr on vlan2 / pass in on vlan2 ...) might have
+# been parsed against a non-existent interface. Now that vlan2 is up,
+# reload the same ruleset so those rules attach correctly.
+if [ -f /etc/pf_bosch.conf ]; then
+	if /system/sbin/pfctl -f /etc/pf_bosch.conf >/dev/null 2>&1; then
+		echo "PF: reloaded /etc/pf_bosch.conf after vlan2 came up"
+	else
+		echo "PF: reload of /etc/pf_bosch.conf failed (vlan2 rules may not be active)"
+	fi
+fi
 
 #echo "BSW: App initialization"
 
@@ -53,4 +64,36 @@ if [ -f /opt/vrte/etc/startup.sh ]; then
 	/opt/vrte/etc/startup.sh
 else
 	echo "VRTE: startup not found"
+fi
+
+# DoIP broker (GWM-only sidecar)
+# ARA::DM (Exe_Diag_App) is launched asynchronously by the EXM that
+# /opt/vrte/etc/startup.sh kicks off, so DM's specific-bind sockets
+# (172.16.2.60:13400 / 172.16.2.255:13400) appear with some delay.
+# The broker MUST start AFTER those binds exist, otherwise the BSD
+# UDP demux would deliver the unicast / subnet-broadcast traffic to
+# the broker's INADDR_ANY socket and DM would see nothing. We wait
+# in a backgrounded subshell so this script does not block.
+DOIP_BROKER_BIN="/opt/app/diag_app/bin/doip_broker"
+DOIP_BROKER_CFG="/opt/app/diag_app/etc/doip_broker.conf"
+if [ -x "$DOIP_BROKER_BIN" ]; then
+	(
+		echo "DOIP_BROKER: waiting for ARA::DM to bind 172.16.2.60:13400"
+		i=0
+		while [ "$i" -lt 120 ]; do
+			if netstat -an 2>/dev/null | grep -E '^udp4[[:space:]].*172\.16\.2\.60\.13400' >/dev/null; then
+				break
+			fi
+			sleep 0.5
+			i=$((i + 1))
+		done
+		if [ "$i" -ge 120 ]; then
+			echo "DOIP_BROKER: ARA::DM never bound; starting broker anyway"
+		fi
+		echo "DOIP_BROKER: starting $DOIP_BROKER_BIN"
+		nohup "$DOIP_BROKER_BIN" "$DOIP_BROKER_CFG" \
+			> /dev/slog2/stdout 2>&1 &
+	) &
+else
+	echo "DOIP_BROKER: $DOIP_BROKER_BIN not found, skipping"
 fi

@@ -16,7 +16,10 @@ set(FILES_TO_INSTALL
     "${CMAKE_CURRENT_SOURCE_DIR}/pf.conf"
 )
 
-set(DOIP_BCAST_CONF "${CMAKE_CURRENT_SOURCE_DIR}/pf_doip_bcast.conf")
+# pf_doip_bcast.conf has been retired. The DoIP limited-broadcast
+# discovery is now handled by the doip_broker sidecar daemon
+# (system/diag_app/cpj_gwm_app/doip_broker), so no rdr workaround
+# is shipped or installed any longer.
 
 if("$ENV{RB_BUILD_TYPE}" STREQUAL "debug")
     message(INFO " CPJ GWM firewall config for develop version")
@@ -42,9 +45,8 @@ add_custom_target(
     copy_firewall_conf ALL
     COMMAND ${CMAKE_COMMAND} -E copy ${FILES_TO_INSTALL} ${SEC_INSTALL_PATH}/pf.conf
     COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_SOURCE_FILE} ${SEC_INSTALL_PATH}/pf_bosch.conf
-    COMMAND ${CMAKE_COMMAND} -E copy ${DOIP_BCAST_CONF} ${SEC_INSTALL_PATH}/pf_doip_bcast.conf
     COMMAND ${CMAKE_COMMAND} -E copy ${FILES_TO_INSTALL} ${QNX_INSTALL_PATH}/pf.conf
     COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_SOURCE_FILE} ${QNX_INSTALL_PATH}/pf_bosch.conf
-    COMMAND ${CMAKE_COMMAND} -E copy ${DOIP_BCAST_CONF} ${QNX_INSTALL_PATH}/pf_doip_bcast.conf
-    COMMENT "Copying pf.conf, pf_bosch.conf and pf_doip_bcast.conf to ${SEC_INSTALL_PATH} and ${QNX_INSTALL_PATH}"
+    COMMAND ${CMAKE_COMMAND} -E remove -f ${SEC_INSTALL_PATH}/pf_doip_bcast.conf ${QNX_INSTALL_PATH}/pf_doip_bcast.conf
+    COMMENT "Copying pf.conf and pf_bosch.conf to ${SEC_INSTALL_PATH} and ${QNX_INSTALL_PATH}; removing stale pf_doip_bcast.conf"
 )

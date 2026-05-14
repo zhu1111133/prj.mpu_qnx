@@ -1,0 +1,378 @@
+/* *************************************************************************
+ * *                                                                       *
+ * *                      ROBERT BOSCH GMBH                                *
+ * *                          STUTTGART                                    *
+ * *                                                                       *
+ * *          Alle Rechte vorbehalten - All rights reserved                *
+ * *                                                                       *
+ * *************************************************************************/
+
+/*
+ * doip_broker
+ * -----------
+ * GWM-specific sidecar daemon that handles DoIP UDP discovery packets
+ * delivered to the limited broadcast address 255.255.255.255.
+ *
+ * Why this exists
+ *   The Bosch ARA::DM DoIP server (Exe_Diag_App) opens its UDP discovery
+ *   socket bound to a unicast address (172.16.2.60) and a subnet
+ *   broadcast address (172.16.2.255), driven by the ARXML
+ *   ethernetName=vlan2 setting. The kernel UDP demux therefore cannot
+ *   deliver datagrams whose destination address is the limited
+ *   broadcast (255.255.255.255) to the DM socket. Some test benches
+ *   (notably "TC_Test_Tools_DoIP" used by GWM) only ever send Vehicle
+ *   Identification Requests to 255.255.255.255, so without this
+ *   broker the ECU is invisible to those testers.
+ *
+ * What it does
+ *   1. Opens a UDP socket bound to 0.0.0.0:13400 with SO_REUSEADDR
+ *      and SO_BROADCAST. Thanks to BSD strongest-match UDP demux,
+ *      packets whose original destination is 172.16.2.60 or
+ *      172.16.2.255 still go to DM (specific-bind), while packets
+ *      whose destination is 255.255.255.255 are delivered to this
+ *      INADDR_ANY socket (only match).
+ *   2. Uses IP_RECVDSTADDR to read the ORIGINAL destination IP of
+ *      each incoming datagram from the ancillary control message.
+ *   3. If (original_dst == 255.255.255.255) AND (DoIP payload type
+ *      == 0x0001 Vehicle Identification Request), constructs a
+ *      Vehicle Announcement / Vehicle Identification Response
+ *      (payload type 0x0004) and sends it back from a separate
+ *      reply socket bound to 172.16.2.60 so the response source IP
+ *      is locked to the unicast address.
+ *   4. Anything else (subnet broadcast, unicast, unrelated traffic)
+ *      is silently ignored - DM handles it.
+ *
+ * What it deliberately does NOT do
+ *   - It never modifies pf rules. The previous workaround in
+ *     pf_doip_bcast.conf using rdr produced a bidirectional NAT that
+ *     rewrote the response source back to 255.255.255.255, which
+ *     testers reject. This daemon replaces that workaround entirely.
+ *   - It does not handle TCP routing activation (port 13400/TCP).
+ *     DM continues to own that.
+ *
+ * Configuration
+ *   Reads /opt/app/diag_app/etc/doip_broker.conf if present.
+ *   Falls back to compile-time defaults that match the ARXML.
+ *   File format (one key=value per line, '#' starts a comment):
+ *       reply_src_ip   = 172.16.2.60
+ *       logical_addr   = 0x0E80
+ *       vin            = GWMTESTVIN1234567
+ *       eid            = 00:47:57:FF:FE:01
+ *       gid            = 00:00:00:00:00:00
+ *       further_action = 0x00
+ */
+
+#define _XOPEN_SOURCE 600
+
+#include <arpa/inet.h>
+#include <ctype.h>
+#include <errno.h>
+#include <netinet/in.h>
+#include <signal.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <syslog.h>
+#include <unistd.h>
+
+#define DOIP_PORT                  13400
+#define DOIP_PROTO_VER             0x02
+#define DOIP_PROTO_VER_INV         0xFD
+#define DOIP_PT_VEH_ID_REQ         0x0001
+#define DOIP_PT_VEH_ID_RESP        0x0004
+#define DOIP_HEADER_LEN            8u
+#define DOIP_VIN_LEN               17u
+#define DOIP_EID_LEN               6u
+#define DOIP_GID_LEN               6u
+#define DOIP_VEH_ANN_PAYLOAD_LEN   (DOIP_VIN_LEN + 2 + DOIP_EID_LEN + DOIP_GID_LEN + 1)
+#define DOIP_VEH_ANN_TOTAL_LEN     (DOIP_HEADER_LEN + DOIP_VEH_ANN_PAYLOAD_LEN)
+
+#define DEFAULT_REPLY_SRC          "172.16.2.60"
+#define DEFAULT_LOGICAL_ADDR       0x0E80u
+#define DEFAULT_VIN                "GWMTESTVIN1234567"
+#define DEFAULT_FURTHER            0x00u
+#define DEFAULT_CONF_PATH          "/opt/app/diag_app/etc/doip_broker.conf"
+
+/* IP_RECVDSTADDR is BSD/QNX specific (option 7). */
+#ifndef IP_RECVDSTADDR
+#define IP_RECVDSTADDR 7
+#endif
+
+typedef struct {
+    char     reply_src_ip[INET_ADDRSTRLEN];
+    uint16_t logical_addr;
+    uint8_t  vin[DOIP_VIN_LEN];
+    uint8_t  eid[DOIP_EID_LEN];
+    uint8_t  gid[DOIP_GID_LEN];
+    uint8_t  further_action;
+} broker_cfg_t;
+
+static volatile sig_atomic_t g_stop = 0;
+
+static void on_signal(int sig)
+{
+    (void)sig;
+    g_stop = 1;
+}
+
+static void cfg_set_defaults(broker_cfg_t *cfg)
+{
+    memset(cfg, 0, sizeof(*cfg));
+    snprintf(cfg->reply_src_ip, sizeof(cfg->reply_src_ip), "%s", DEFAULT_REPLY_SRC);
+    cfg->logical_addr = DEFAULT_LOGICAL_ADDR;
+    memcpy(cfg->vin, DEFAULT_VIN, DOIP_VIN_LEN);
+    /* EID default = 02:47:57:FF:FE:01 (matches dwceqos0 OUI used on the ECU). */
+    cfg->eid[0] = 0x00; cfg->eid[1] = 0x47; cfg->eid[2] = 0x57;
+    cfg->eid[3] = 0xFF; cfg->eid[4] = 0xFE; cfg->eid[5] = 0x01;
+    memset(cfg->gid, 0x00, DOIP_GID_LEN);
+    cfg->further_action = DEFAULT_FURTHER;
+}
+
+static int parse_hex_bytes(const char *in, uint8_t *out, size_t outlen)
+{
+    size_t got = 0;
+    const char *p = in;
+    while (*p && got < outlen) {
+        while (*p && !isxdigit((unsigned char)*p)) ++p;
+        if (!*p) break;
+        if (!isxdigit((unsigned char)p[0]) || !isxdigit((unsigned char)p[1])) return -1;
+        char buf[3] = { p[0], p[1], 0 };
+        out[got++] = (uint8_t)strtoul(buf, NULL, 16);
+        p += 2;
+    }
+    return (got == outlen) ? 0 : -1;
+}
+
+static void cfg_load_file(broker_cfg_t *cfg, const char *path)
+{
+    FILE *fp = fopen(path, "re");
+    if (!fp) return;
+
+    char line[256];
+    while (fgets(line, sizeof(line), fp)) {
+        char *hash = strchr(line, '#');
+        if (hash) *hash = '\0';
+        char *eq = strchr(line, '=');
+        if (!eq) continue;
+        *eq = '\0';
+        char *key = line;
+        char *val = eq + 1;
+        while (*key && isspace((unsigned char)*key)) ++key;
+        char *kend = key + strlen(key);
+        while (kend > key && isspace((unsigned char)kend[-1])) *--kend = '\0';
+        while (*val && isspace((unsigned char)*val)) ++val;
+        char *vend = val + strlen(val);
+        while (vend > val && isspace((unsigned char)vend[-1])) *--vend = '\0';
+        if (!*key || !*val) continue;
+
+        if (strcmp(key, "reply_src_ip") == 0) {
+            snprintf(cfg->reply_src_ip, sizeof(cfg->reply_src_ip), "%s", val);
+        } else if (strcmp(key, "logical_addr") == 0) {
+            cfg->logical_addr = (uint16_t)strtoul(val, NULL, 0);
+        } else if (strcmp(key, "vin") == 0) {
+            size_t n = strlen(val);
+            if (n > DOIP_VIN_LEN) n = DOIP_VIN_LEN;
+            memset(cfg->vin, '0', DOIP_VIN_LEN);
+            memcpy(cfg->vin, val, n);
+        } else if (strcmp(key, "eid") == 0) {
+            (void)parse_hex_bytes(val, cfg->eid, DOIP_EID_LEN);
+        } else if (strcmp(key, "gid") == 0) {
+            (void)parse_hex_bytes(val, cfg->gid, DOIP_GID_LEN);
+        } else if (strcmp(key, "further_action") == 0) {
+            cfg->further_action = (uint8_t)strtoul(val, NULL, 0);
+        }
+    }
+    fclose(fp);
+}
+
+static size_t build_vehicle_announcement(const broker_cfg_t *cfg, uint8_t *out)
+{
+    out[0] = DOIP_PROTO_VER;
+    out[1] = DOIP_PROTO_VER_INV;
+    out[2] = (uint8_t)((DOIP_PT_VEH_ID_RESP >> 8) & 0xFF);
+    out[3] = (uint8_t)( DOIP_PT_VEH_ID_RESP       & 0xFF);
+    uint32_t plen = DOIP_VEH_ANN_PAYLOAD_LEN;
+    out[4] = (uint8_t)((plen >> 24) & 0xFF);
+    out[5] = (uint8_t)((plen >> 16) & 0xFF);
+    out[6] = (uint8_t)((plen >>  8) & 0xFF);
+    out[7] = (uint8_t)( plen        & 0xFF);
+
+    size_t off = DOIP_HEADER_LEN;
+    memcpy(out + off, cfg->vin, DOIP_VIN_LEN);
+    off += DOIP_VIN_LEN;
+    out[off++] = (uint8_t)((cfg->logical_addr >> 8) & 0xFF);
+    out[off++] = (uint8_t)( cfg->logical_addr       & 0xFF);
+    memcpy(out + off, cfg->eid, DOIP_EID_LEN);
+    off += DOIP_EID_LEN;
+    memcpy(out + off, cfg->gid, DOIP_GID_LEN);
+    off += DOIP_GID_LEN;
+    out[off++] = cfg->further_action;
+    return off;
+}
+
+static int open_rx_socket(void)
+{
+    int fd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (fd < 0) {
+        syslog(LOG_ERR, "doip_broker: rx socket() failed: %s", strerror(errno));
+        return -1;
+    }
+    int on = 1;
+    if (setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &on, sizeof(on)) != 0) {
+        syslog(LOG_ERR, "doip_broker: SO_REUSEADDR failed: %s", strerror(errno));
+        close(fd); return -1;
+    }
+    if (setsockopt(fd, SOL_SOCKET, SO_BROADCAST, &on, sizeof(on)) != 0) {
+        syslog(LOG_ERR, "doip_broker: SO_BROADCAST failed: %s", strerror(errno));
+        close(fd); return -1;
+    }
+    if (setsockopt(fd, IPPROTO_IP, IP_RECVDSTADDR, &on, sizeof(on)) != 0) {
+        /* Fatal: without the original dst we cannot distinguish 255.255.255.255
+         * from the subnet broadcast that DM also receives, and we would risk
+         * double responses. */
+        syslog(LOG_ERR, "doip_broker: IP_RECVDSTADDR not supported: %s",
+               strerror(errno));
+        close(fd); return -1;
+    }
+    struct sockaddr_in addr;
+    memset(&addr, 0, sizeof(addr));
+    addr.sin_family      = AF_INET;
+    addr.sin_addr.s_addr = htonl(INADDR_ANY);
+    addr.sin_port        = htons(DOIP_PORT);
+    if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) != 0) {
+        syslog(LOG_ERR, "doip_broker: bind 0.0.0.0:%d failed: %s",
+               DOIP_PORT, strerror(errno));
+        close(fd); return -1;
+    }
+    return fd;
+}
+
+static int open_tx_socket(const char *src_ip)
+{
+    int fd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (fd < 0) {
+        syslog(LOG_ERR, "doip_broker: tx socket() failed: %s", strerror(errno));
+        return -1;
+    }
+    int on = 1;
+    (void)setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &on, sizeof(on));
+    struct sockaddr_in addr;
+    memset(&addr, 0, sizeof(addr));
+    addr.sin_family = AF_INET;
+    addr.sin_port   = 0;
+    if (inet_pton(AF_INET, src_ip, &addr.sin_addr) != 1) {
+        syslog(LOG_ERR, "doip_broker: bad reply_src_ip '%s'", src_ip);
+        close(fd); return -1;
+    }
+    if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) != 0) {
+        syslog(LOG_ERR, "doip_broker: tx bind %s failed: %s",
+               src_ip, strerror(errno));
+        close(fd); return -1;
+    }
+    return fd;
+}
+
+static int extract_orig_dst(const struct msghdr *msg, struct in_addr *dst)
+{
+    for (struct cmsghdr *cm = CMSG_FIRSTHDR(msg);
+         cm != NULL;
+         cm = CMSG_NXTHDR((struct msghdr *)msg, cm))
+    {
+        if (cm->cmsg_level == IPPROTO_IP && cm->cmsg_type == IP_RECVDSTADDR) {
+            memcpy(dst, CMSG_DATA(cm), sizeof(*dst));
+            return 0;
+        }
+    }
+    return -1;
+}
+
+int main(int argc, char **argv)
+{
+    const char *cfg_path = (argc > 1) ? argv[1] : DEFAULT_CONF_PATH;
+
+    openlog("doip_broker", LOG_PID | LOG_CONS, LOG_DAEMON);
+
+    broker_cfg_t cfg;
+    cfg_set_defaults(&cfg);
+    cfg_load_file(&cfg, cfg_path);
+
+    syslog(LOG_INFO,
+           "doip_broker starting: reply_src=%s logical=0x%04X conf=%s",
+           cfg.reply_src_ip, cfg.logical_addr, cfg_path);
+
+    struct sigaction sa;
+    memset(&sa, 0, sizeof(sa));
+    sa.sa_handler = on_signal;
+    sigaction(SIGTERM, &sa, NULL);
+    sigaction(SIGINT,  &sa, NULL);
+
+    int rx = open_rx_socket();
+    if (rx < 0) { closelog(); return EXIT_FAILURE; }
+    int tx = open_tx_socket(cfg.reply_src_ip);
+    if (tx < 0) { close(rx); closelog(); return EXIT_FAILURE; }
+
+    uint8_t resp[DOIP_VEH_ANN_TOTAL_LEN];
+    size_t  resp_len = build_vehicle_announcement(&cfg, resp);
+
+    syslog(LOG_INFO,
+           "doip_broker ready on 0.0.0.0:%d, response %zu bytes",
+           DOIP_PORT, resp_len);
+
+    while (!g_stop) {
+        uint8_t buf[2048];
+        struct sockaddr_in src;
+        struct iovec  iov = { .iov_base = buf, .iov_len = sizeof(buf) };
+        char          ctlbuf[CMSG_SPACE(sizeof(struct in_addr)) * 4];
+        struct msghdr msg;
+        memset(&msg, 0, sizeof(msg));
+        msg.msg_name       = &src;
+        msg.msg_namelen    = sizeof(src);
+        msg.msg_iov        = &iov;
+        msg.msg_iovlen     = 1;
+        msg.msg_control    = ctlbuf;
+        msg.msg_controllen = sizeof(ctlbuf);
+
+        ssize_t n = recvmsg(rx, &msg, 0);
+        if (n < 0) {
+            if (errno == EINTR) continue;
+            syslog(LOG_ERR, "doip_broker: recvmsg failed: %s", strerror(errno));
+            break;
+        }
+        if (n < (ssize_t)DOIP_HEADER_LEN) continue;
+
+        struct in_addr orig_dst;
+        if (extract_orig_dst(&msg, &orig_dst) != 0) continue;
+
+        /* Only act on the limited broadcast. The subnet broadcast and
+         * unicast cases are still received by this socket only when
+         * DM is absent; when DM is running the kernel delivers them
+         * to DM's specific-bind sockets and we never see them here. */
+        if (orig_dst.s_addr != htonl(INADDR_BROADCAST)) continue;
+
+        if (buf[0] != DOIP_PROTO_VER || buf[1] != DOIP_PROTO_VER_INV) continue;
+        uint16_t pt = (uint16_t)((buf[2] << 8) | buf[3]);
+        if (pt != DOIP_PT_VEH_ID_REQ) continue;
+
+        ssize_t s = sendto(tx, resp, resp_len, 0,
+                           (struct sockaddr *)&src, sizeof(src));
+        if (s < 0) {
+            syslog(LOG_WARNING,
+                   "doip_broker: sendto %s:%u failed: %s",
+                   inet_ntoa(src.sin_addr), ntohs(src.sin_port),
+                   strerror(errno));
+        } else {
+            syslog(LOG_INFO,
+                   "doip_broker: replied %zd B to %s:%u (orig_dst=255.255.255.255)",
+                   s, inet_ntoa(src.sin_addr), ntohs(src.sin_port));
+        }
+    }
+
+    syslog(LOG_INFO, "doip_broker stopping");
+    close(rx);
+    close(tx);
+    closelog();
+    return EXIT_SUCCESS;
+}
