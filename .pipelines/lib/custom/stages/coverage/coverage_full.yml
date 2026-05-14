@@ -41,11 +41,12 @@ parameters:
 stages:
 - stage: coverage_${{ parameters.VARIANT.name }}
   displayName: Coverage for ${{ parameters.VARIANT.name }}
-  # dependsOn:
-  #   - ${{ if eq(parameters.VARIANT.coverage.artifactory_upload, false) }}:
-  #     - build_${{ parameters.VARIANT.name }}
-  #   - unittests_${{ parameters.VARIANT.name }}
-  # condition: succeeded()
+  dependsOn:
+   - pipeline_preparation
+    # - ${{ if eq(parameters.VARIANT.coverage.artifactory_upload, false) }}:
+    #   - build_${{ parameters.VARIANT.name }}
+    # - unittests_${{ parameters.VARIANT.name }}
+  condition: succeeded()
   variables:
     - template: /.pipelines/vars/global_variables.yml
 
@@ -68,90 +69,90 @@ stages:
           ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
           RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
 
-  - job: generate_ut_and_coverage_summary_reports
-    displayName: Generate summary coverage reports
-    dependsOn:
-      - ${{ each coverage_variant in parameters.VARIANT.coverage.coverage_variants }}:
-        - coverage_${{ coverage_variant }}
-    pool:
-      name: $(default_pool)
-    workspace:
-      clean: all
-    container: default_image
-    condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
-    steps:
-    - template: /.pipelines/lib/custom/jobs/coverage/generate_summary_ut_and_coverage.yml
-      parameters:
-        VARIANT: ${{ parameters.VARIANT }}
-        ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
+  # - job: generate_ut_and_coverage_summary_reports
+  #   displayName: Generate summary coverage reports
+  #   dependsOn:
+  #     - ${{ each coverage_variant in parameters.VARIANT.coverage.coverage_variants }}:
+  #       - coverage_${{ coverage_variant }}
+  #   pool:
+  #     name: $(default_pool)
+  #   workspace:
+  #     clean: all
+  #   container: default_image
+  #   condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
+  #   steps:
+  #   - template: /.pipelines/lib/custom/jobs/coverage/generate_summary_ut_and_coverage.yml
+  #     parameters:
+  #       VARIANT: ${{ parameters.VARIANT }}
+  #       ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
 
-  - job: generate_ut_and_coverage_splunk_reports
-    displayName: Generate UT and coverage splunk reports
-    dependsOn:
-      - generate_ut_and_coverage_summary_reports
-    pool:
-      name: $(default_pool)
-    workspace:
-      clean: all
-    container: default_image
-    condition: "and(eq(${{ parameters.VARIANT.coverage.enabled }}, true),
-                or(eq(variables['Build.Reason'], 'Manual'),
-                   eq(variables['Build.Reason'], 'Schedule')))"
-    steps:
-    - template: /.pipelines/lib/custom/jobs/utils/generate_splunk_reports.yml
-      parameters:
-        VARIANT: ${{ parameters.VARIANT }}
-        ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
+  # - job: generate_ut_and_coverage_splunk_reports
+  #   displayName: Generate UT and coverage splunk reports
+  #   dependsOn:
+  #     - generate_ut_and_coverage_summary_reports
+  #   pool:
+  #     name: $(default_pool)
+  #   workspace:
+  #     clean: all
+  #   container: default_image
+  #   condition: "and(eq(${{ parameters.VARIANT.coverage.enabled }}, true),
+  #               or(eq(variables['Build.Reason'], 'Manual'),
+  #                  eq(variables['Build.Reason'], 'Schedule')))"
+  #   steps:
+  #   - template: /.pipelines/lib/custom/jobs/utils/generate_splunk_reports.yml
+  #     parameters:
+  #       VARIANT: ${{ parameters.VARIANT }}
+  #       ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
 
-  - job: upload_ut_and_coverage_reports_to_splunk
-    displayName: Upload UT and coverage reports to splunk
-    dependsOn:
-      - generate_ut_and_coverage_splunk_reports
-    pool:
-      name: $(default_pool)
-    workspace:
-      clean: all
-    container: default_image
-    condition: |
-      and(
-        succeeded('generate_ut_and_coverage_splunk_reports'),
-        eq(${{ parameters.VARIANT.coverage.splunk_upload }}, true),
-        eq(${{ parameters.VARIANT.coverage.artifactory_upload }}, false),
-        eq(variables['Build.SourceBranch'], 'refs/heads/develop'),
-        or(
-          eq(variables['Build.Reason'], 'Manual'),
-          eq(variables['Build.Reason'], 'Schedule')
-        )
-      )
-    steps:
-      - task: DownloadPipelineArtifact@2
-        inputs:
-          source: current
-          artifact: splunk_reports_ut_and_coverage_${{ parameters.VARIANT.name }}
-          path: $(Build.Repository.LocalPath)/build/splunk_reports
-        displayName: Download UT and coverage artifacts
+  # - job: upload_ut_and_coverage_reports_to_splunk
+  #   displayName: Upload UT and coverage reports to splunk
+  #   dependsOn:
+  #     - generate_ut_and_coverage_splunk_reports
+  #   pool:
+  #     name: $(default_pool)
+  #   workspace:
+  #     clean: all
+  #   container: default_image
+  #   condition: |
+  #     and(
+  #       succeeded('generate_ut_and_coverage_splunk_reports'),
+  #       eq(${{ parameters.VARIANT.coverage.splunk_upload }}, true),
+  #       eq(${{ parameters.VARIANT.coverage.artifactory_upload }}, false),
+  #       eq(variables['Build.SourceBranch'], 'refs/heads/develop'),
+  #       or(
+  #         eq(variables['Build.Reason'], 'Manual'),
+  #         eq(variables['Build.Reason'], 'Schedule')
+  #       )
+  #     )
+  #   steps:
+  #     - task: DownloadPipelineArtifact@2
+  #       inputs:
+  #         source: current
+  #         artifact: splunk_reports_ut_and_coverage_${{ parameters.VARIANT.name }}
+  #         path: $(Build.Repository.LocalPath)/build/splunk_reports
+  #       displayName: Download UT and coverage artifacts
 
-      - template: /.pipelines/lib/sofa/jobs/utils/splunk_hec_uploader.yml
-        parameters:
-          USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
-          csv_paths: "$(Build.Repository.LocalPath)/build/splunk_reports/unittest/gtest_splunk.csv"
-          index: "mpc4_hw_bsw"
-          source_type: "gtest"
-          oem: ${{ parameters.VARIANT.coverage.splunk_oem }}
-          variant: ${{ parameters.VARIANT.coverage.splunk_variant }}
-          release: "nightly"
-          custom_fields: >
-            {\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}
+  #     - template: /.pipelines/lib/sofa/jobs/utils/splunk_hec_uploader.yml
+  #       parameters:
+  #         USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+  #         csv_paths: "$(Build.Repository.LocalPath)/build/splunk_reports/unittest/gtest_splunk.csv"
+  #         index: "mpc4_hw_bsw"
+  #         source_type: "gtest"
+  #         oem: ${{ parameters.VARIANT.coverage.splunk_oem }}
+  #         variant: ${{ parameters.VARIANT.coverage.splunk_variant }}
+  #         release: "nightly"
+  #         custom_fields: >
+  #           {\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}
 
-      - template: /.pipelines/lib/sofa/jobs/utils/splunk_hec_uploader.yml
-        parameters:
-          USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
-          csv_paths: "$(Build.Repository.LocalPath)/build/splunk_reports/coverage/c1/coco_c1.csv,$(Build.Repository.LocalPath)/build/splunk_reports/coverage/mcdc/coco_mcdc.csv,$(Build.Repository.LocalPath)/build/splunk_reports/coverage/c0/coco_c0.csv"
-          index: "mpc4_hw_bsw"
-          source_type: "coco"
-          oem: ${{ parameters.VARIANT.coverage.splunk_oem }}
-          variant: ${{ parameters.VARIANT.coverage.splunk_variant }}
-          release: "nightly"
-          custom_fields: >
-            {\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}
+  #     - template: /.pipelines/lib/sofa/jobs/utils/splunk_hec_uploader.yml
+  #       parameters:
+  #         USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+  #         csv_paths: "$(Build.Repository.LocalPath)/build/splunk_reports/coverage/c1/coco_c1.csv,$(Build.Repository.LocalPath)/build/splunk_reports/coverage/mcdc/coco_mcdc.csv,$(Build.Repository.LocalPath)/build/splunk_reports/coverage/c0/coco_c0.csv"
+  #         index: "mpc4_hw_bsw"
+  #         source_type: "coco"
+  #         oem: ${{ parameters.VARIANT.coverage.splunk_oem }}
+  #         variant: ${{ parameters.VARIANT.coverage.splunk_variant }}
+  #         release: "nightly"
+  #         custom_fields: >
+  #           {\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}
 
