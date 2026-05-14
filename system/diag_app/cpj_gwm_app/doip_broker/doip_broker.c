@@ -44,7 +44,18 @@
  *   4. Replies are passed through a continuous-fill token bucket
  *      (RATE_LIMIT_BURST / RATE_LIMIT_REFILL) to bound how much an
  *      attacker on the diag VLAN can amplify by flooding requests.
- *   5. Anything else (subnet broadcast, unicast, unrelated traffic)
+ *   5. The reply (tx) socket is opened lazily and re-opened on
+ *      interface bounces. The main loop polls rx with a
+ *      IFACE_POLL_MS timeout and uses getifaddrs() to detect
+ *      whether reply_src_ip is currently bound to a local IPv4
+ *      interface. When it is not (e.g. init_cpj_gwm.sh GAP_VAL=2
+ *      destroys vlan2 during an OTA window) the tx socket is torn
+ *      down and the broker silently drops incoming requests until
+ *      the address comes back; sendto() failures with EADDRNOTAVAIL
+ *      / ENETUNREACH / ENETDOWN / EHOSTUNREACH also force the same
+ *      tear-down so we recover even if the interface bounces
+ *      between two arrivals.
+ *   6. Anything else (subnet broadcast, unicast, unrelated traffic)
  *      is silently ignored - DM handles it.
  *
  * What it deliberately does NOT do
@@ -81,6 +92,7 @@
 #include <net/if_dl.h>
 #include <netinet/in.h>
 #include <ifaddrs.h>
+#include <poll.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -125,6 +137,16 @@
  * comfortable headroom while bounding worst-case syslog/network load. */
 #define RATE_LIMIT_BURST           10
 #define RATE_LIMIT_REFILL          5
+
+/* Poll interval (ms) for the reply-source-IP presence check. The
+ * broker re-evaluates whether `reply_src_ip` is still bound to a
+ * local interface every IFACE_POLL_MS while idle; if it disappears
+ * (e.g. init_cpj_gwm.sh GAP_VAL=2 destroys vlan2 during an OTA
+ * window) the tx socket is torn down and the broker silently drops
+ * incoming requests until the address comes back. 2 s gives quick
+ * recovery on vlan2 re-creation while keeping getifaddrs() overhead
+ * negligible. */
+#define IFACE_POLL_MS              2000
 
 /* IP_RECVDSTADDR is BSD/QNX specific (option 7). */
 #ifndef IP_RECVDSTADDR
@@ -373,24 +395,64 @@ static int rate_limit_ok(void)
     return 0;
 }
 
-static void send_response(int tx,
-                          const struct sockaddr_in *src,
-                          const uint8_t *resp, size_t resp_len,
-                          uint16_t pt)
+/* Send the Vehicle Announcement.
+ * Returns 0 on success, the errno value on failure so the caller can
+ * distinguish "address gone" (EADDRNOTAVAIL / ENETUNREACH / ENETDOWN)
+ * from generic transient errors and tear the tx socket down accordingly. */
+static int send_response(int tx,
+                         const struct sockaddr_in *src,
+                         const uint8_t *resp, size_t resp_len,
+                         uint16_t pt)
 {
     ssize_t s = sendto(tx, resp, resp_len, 0,
                        (const struct sockaddr *)src, sizeof(*src));
     if (s < 0) {
+        int e = errno;
         syslog(LOG_WARNING,
                "doip_broker: sendto %s:%u failed: %s",
                inet_ntoa(src->sin_addr), ntohs(src->sin_port),
-               strerror(errno));
-    } else {
-        syslog(LOG_INFO,
-               "doip_broker: replied %zd B to %s:%u "
-               "(pt=0x%04X, orig_dst=255.255.255.255)",
-               s, inet_ntoa(src->sin_addr), ntohs(src->sin_port), pt);
+               strerror(e));
+        return e;
     }
+    syslog(LOG_INFO,
+           "doip_broker: replied %zd B to %s:%u "
+           "(pt=0x%04X, orig_dst=255.255.255.255)",
+           s, inet_ntoa(src->sin_addr), ntohs(src->sin_port), pt);
+    return 0;
+}
+
+/* Check whether `ip_str` is currently assigned to any local IPv4
+ * interface. Returns 1 if present, 0 if not, -1 on failure (treat
+ * "failure" as "not present" - the caller will simply skip arming
+ * the tx socket this round and try again next IFACE_POLL_MS). */
+static int reply_src_ip_present(const char *ip_str)
+{
+    struct in_addr want;
+    if (inet_pton(AF_INET, ip_str, &want) != 1) return -1;
+
+    struct ifaddrs *ifap = NULL;
+    if (getifaddrs(&ifap) != 0) return -1;
+
+    int found = 0;
+    for (struct ifaddrs *ia = ifap; ia != NULL; ia = ia->ifa_next) {
+        if (ia->ifa_addr == NULL) continue;
+        if (ia->ifa_addr->sa_family != AF_INET) continue;
+        const struct sockaddr_in *sin =
+            (const struct sockaddr_in *)ia->ifa_addr;
+        if (sin->sin_addr.s_addr == want.s_addr) { found = 1; break; }
+    }
+    freeifaddrs(ifap);
+    return found;
+}
+
+/* Centralises the `errno` -> "address has gone away" decision used
+ * by the main loop to tear down the tx socket. Anything in this set
+ * means another sendto() will keep failing the same way until we
+ * close and re-bind the socket on a re-armed interface. */
+static int tx_addr_gone(int e)
+{
+    return (e == EADDRNOTAVAIL || e == ENETUNREACH ||
+            e == ENETDOWN      || e == EHOSTUNREACH);
 }
 
 /* Decide whether the request is one that we (the broker) should answer.
@@ -476,10 +538,26 @@ int main(int argc, char **argv)
     sigaction(SIGTERM, &sa, NULL);
     sigaction(SIGINT,  &sa, NULL);
 
+    /* Validate the reply source IP at startup so a typo in the conf
+     * fails loud (and lands in init_cpj_gwm.sh's exponential backoff)
+     * rather than silently sitting in the dormant branch forever. */
+    {
+        struct in_addr __probe;
+        if (inet_pton(AF_INET, cfg.reply_src_ip, &__probe) != 1) {
+            syslog(LOG_ERR,
+                   "doip_broker: bad reply_src_ip '%s' in %s, exiting",
+                   cfg.reply_src_ip, cfg_path);
+            closelog();
+            return EXIT_FAILURE;
+        }
+    }
+
     int rx = open_rx_socket();
     if (rx < 0) { closelog(); return EXIT_FAILURE; }
-    int tx = open_tx_socket(cfg.reply_src_ip);
-    if (tx < 0) { close(rx); closelog(); return EXIT_FAILURE; }
+
+    /* tx is opened lazily, and re-opened whenever vlan2 (or whichever
+     * interface owns reply_src_ip) bounces. -1 means dormant. */
+    int tx = -1;
 
     uint8_t resp[DOIP_VEH_ANN_TOTAL_LEN];
     size_t  resp_len = build_vehicle_announcement(&cfg, resp);
@@ -488,7 +566,54 @@ int main(int argc, char **argv)
            "doip_broker ready on 0.0.0.0:%d, response %zu bytes",
            DOIP_PORT, resp_len);
 
+    /* One-shot startup hint if the reply source is not yet present;
+     * subsequent transitions are logged inside the loop on each edge. */
+    if (reply_src_ip_present(cfg.reply_src_ip) != 1) {
+        syslog(LOG_NOTICE,
+               "doip_broker: %s not present at startup, tx dormant "
+               "until interface comes up",
+               cfg.reply_src_ip);
+    }
+
     while (!g_stop) {
+        /* Top-of-loop: re-arm tx if the address has come back. We do
+         * this both for the periodic-idle case (poll timed out) and
+         * for the steady-traffic case (where poll never times out
+         * but the interface might still bounce). getifaddrs() is
+         * cheap enough on QNX that paying it once per loop iteration
+         * - even on every received datagram - is fine. */
+        if (tx < 0 && reply_src_ip_present(cfg.reply_src_ip) == 1) {
+            tx = open_tx_socket(cfg.reply_src_ip);
+            if (tx >= 0) {
+                syslog(LOG_NOTICE,
+                       "doip_broker: tx armed on %s",
+                       cfg.reply_src_ip);
+            }
+        }
+
+        struct pollfd pfd = { .fd = rx, .events = POLLIN, .revents = 0 };
+        int pr = poll(&pfd, 1, IFACE_POLL_MS);
+        if (pr < 0) {
+            if (errno == EINTR) continue;
+            syslog(LOG_ERR, "doip_broker: poll failed: %s",
+                   strerror(errno));
+            break;
+        }
+        if (pr == 0) {
+            /* Idle: re-evaluate whether reply source is still present.
+             * If it has gone away, tear tx down so we are dormant
+             * during the OTA / GAP_VAL=2 window without crash-looping. */
+            if (tx >= 0 && reply_src_ip_present(cfg.reply_src_ip) != 1) {
+                syslog(LOG_NOTICE,
+                       "doip_broker: %s no longer present, tx suspended",
+                       cfg.reply_src_ip);
+                close(tx);
+                tx = -1;
+            }
+            continue;
+        }
+        if (!(pfd.revents & POLLIN)) continue;
+
         uint8_t buf[2048];
         struct sockaddr_in src;
         struct iovec  iov = { .iov_base = buf, .iov_len = sizeof(buf) };
@@ -522,6 +647,10 @@ int main(int argc, char **argv)
         uint16_t pt = (uint16_t)((buf[2] << 8) | buf[3]);
         if (!should_reply(&cfg, buf, (size_t)n, pt)) continue;
 
+        /* tx still dormant (vlan2 down) - silently drop. The tester
+         * will normally retry; by then the interface may be back. */
+        if (tx < 0) continue;
+
         if (!rate_limit_ok()) {
             syslog(LOG_NOTICE,
                    "doip_broker: rate-limited reply to %s:%u (pt=0x%04X)",
@@ -529,12 +658,21 @@ int main(int argc, char **argv)
             continue;
         }
 
-        send_response(tx, &src, resp, resp_len, pt);
+        int sndrc = send_response(tx, &src, resp, resp_len, pt);
+        if (sndrc != 0 && tx_addr_gone(sndrc)) {
+            /* Interface went away mid-flow; tear tx down so the
+             * top-of-loop re-arm logic owns recovery. */
+            syslog(LOG_NOTICE,
+                   "doip_broker: tx torn down (%s), waiting for re-arm",
+                   strerror(sndrc));
+            close(tx);
+            tx = -1;
+        }
     }
 
     syslog(LOG_INFO, "doip_broker stopping");
     close(rx);
-    close(tx);
+    if (tx >= 0) close(tx);
     closelog();
     return EXIT_SUCCESS;
 }
