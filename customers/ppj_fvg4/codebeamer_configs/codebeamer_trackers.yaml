@@ -1,0 +1,41 @@
+# Copyright (C) 2025-2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+MPC4_SysArch_HSI:
+  project_id: 17
+  tracker_id: 363219
+  baseline_name: FVG4_baseline_for_DaC
+
+Trim_to_Exe_SysRS:
+  project_id: 17
+  tracker_id: 1076807
+  baseline_name: FVG4_baseline_for_DaC
+  
+MPC4_WSH:
+  project_id: 17
+  tracker_id: 363094
+  baseline_name: FVG4_baseline_for_DaC
+  
+MPC4_FOTA:
+  project_id: 17
+  tracker_id: 362969
+  baseline_name: FVG4_baseline_for_DaC
+
+FVG4_Security_Concept:
+  project_id: 17
+  tracker_id: 362844
+  baseline_name: FVG4_baseline_for_DaC
+  
+MPC4_HWPlus_TSC:
+  project_id: 17
+  tracker_id: 362719
+  baseline_name: FVG4_baseline_for_DaC
+  
+MPC4_HardwareRelatedSystem:
+  project_id: 17
+  tracker_id: 362594
+  baseline_name: FVG4_baseline_for_DaC

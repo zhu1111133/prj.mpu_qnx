@@ -1,0 +1,12 @@
+{
+    "typeMapping": {
+        "Requirement": "req-sys-l2"
+    },
+    "prefix": "CB_",
+    "schema_version": "1.0",
+    "projects": [
+        17
+    ],
+    "cb_common_fields": {},
+    "cb_custom_fields": {}
+}

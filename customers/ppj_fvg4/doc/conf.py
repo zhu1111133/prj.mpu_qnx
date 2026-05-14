@@ -255,9 +255,9 @@ needs_global_options = {
 }
 
 # Codebeamer configuration
-tracker_yaml_path = f"{mpu_repo}/ppj_fvg4/codebeamer_configs/codebeamer_trackers.yaml"
-config_json_path = Path(f"{mpu_repo}/ppj_fvg4/codebeamer_configs/config.json")
-artifactory_base_url = "https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/codebeamer/prod/ppj_fvg4/"
+tracker_yaml_path = f"{mpu_repo}/customers/ppj_fvg4/codebeamer_configs/codebeamer_trackers.yaml"
+config_json_path = Path(f"{mpu_repo}/customers/ppj_fvg4/codebeamer_configs/config.json")
+artifactory_base_url = "https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/prj.mpu_qnx/docs-as-code/codebeamer/prod/ppj_fvg4/"
 artifactory_host = "artifactory-02.boschdevcloud.com"
 
 codebeamer_needs_config = CodebeamerNeedsConfiguration(
