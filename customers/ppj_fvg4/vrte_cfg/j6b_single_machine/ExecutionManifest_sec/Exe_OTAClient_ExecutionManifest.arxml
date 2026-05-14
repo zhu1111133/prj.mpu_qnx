@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Executables</SHORT-NAME>
+              <ELEMENTS>
+                <EXECUTABLE>
+                  <SHORT-NAME>Exe_OTAClient</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="path">/opt/app/ota_app/ota_client/bin/Exe_OTAClient</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                  <ROOT-SW-COMPONENT-PROTOTYPE>
+                    <SHORT-NAME>Exe_OTAClient_RootSwComponent</SHORT-NAME>
+                    <APPLICATION-TYPE-TREF DEST="COMPOSITION-SW-COMPONENT-TYPE">/SwComponentTypes/Exe_OTAClient_Composition</APPLICATION-TYPE-TREF>
+                  </ROOT-SW-COMPONENT-PROTOTYPE>
+                </EXECUTABLE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ProcessDesigns</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS-DESIGN>
+                  <SHORT-NAME>Proc_Exe_OTAClient_PD</SHORT-NAME>
+                  <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/Exe_OTAClient</EXECUTABLE-REF>
+                </PROCESS-DESIGN>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Processes</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS>
+                  <SHORT-NAME>Proc_Exe_OTAClient</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="uid">2501</SD>
+                        <SD GID="gid">2501</SD>
+                        <SD GID="sgid">500</SD>
+                        <SD GID="sgid">2002</SD>
+                        <SD GID="sgid">2006</SD>
+                        <SD GID="sgid">2004</SD>
+                        <SD GID="securityPolicyDetails">ara_apps_t</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <DESIGN-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</DESIGN-REF>
+                  <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/Exe_OTAClient</EXECUTABLE-REF>
+                  <STATE-DEPENDENT-STARTUP-CONFIGS>
+                    <STATE-DEPENDENT-STARTUP-CONFIG>
+                      <FUNCTION-GROUP-STATE-IREFS>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/UpdateFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/UpdateFG/Ota</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/UpdateFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/UpdateFG/Verify</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
+                      </FUNCTION-GROUP-STATE-IREFS>
+                      <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigs/Proc_Exe_OTAClient_StartupConfig</STARTUP-CONFIG-REF>
+                    </STATE-DEPENDENT-STARTUP-CONFIG>
+                  </STATE-DEPENDENT-STARTUP-CONFIGS>
+                </PROCESS>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>StartupConfigs</SHORT-NAME>
+              <ELEMENTS>
+                <STARTUP-CONFIG>
+                  <SHORT-NAME>Proc_Exe_OTAClient_StartupConfig</SHORT-NAME>
+                  <ENVIRONMENT-VARIABLES>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>PATH</KEY>
+                      <VALUE>/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/system/bin:/system/usr/bin:/opt/bin</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>LD_LIBRARY_PATH</KEY>
+                      <VALUE>/lib:/usr/lib:/opt/vrte/lib</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
+                      <VALUE>/opt/app/ota_app/ota_client/etc/ecu-cfg</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
+                  </ENVIRONMENT-VARIABLES>
+                  <TIMEOUT>
+                    <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
+                    <EXIT-TIMEOUT-VALUE>3.0</EXIT-TIMEOUT-VALUE>
+                  </TIMEOUT>
+                </STARTUP-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ProcessToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS-TO-MACHINE-MAPPING-SET>
+                  <SHORT-NAME>Exe_OTAClient_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+                  <PROCESS-TO-MACHINE-MAPPINGS>
+                    <PROCESS-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>ProcessToMachineMapping</SHORT-NAME>
+                      <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_OTAClient</PROCESS-REF>
+                    </PROCESS-TO-MACHINE-MAPPING>
+                  </PROCESS-TO-MACHINE-MAPPINGS>
+                </PROCESS-TO-MACHINE-MAPPING-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>SwComponentTypes</SHORT-NAME>
+      <ELEMENTS>
+        <COMPOSITION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>Exe_OTAClient_Composition</SHORT-NAME>
+          <COMPONENTS>
+            <SW-COMPONENT-PROTOTYPE>
+              <SHORT-NAME>Diag_SWC</SHORT-NAME>
+              <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/ota_app/Diag_SWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+          </COMPONENTS>
+        </COMPOSITION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
