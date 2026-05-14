@@ -76,8 +76,12 @@ function mk_fpt()
 	cd -
 	cp flash_key.pkg out/fpt
 	./gen_fpt.py -f fips/${fpt_conf}
-	export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
 	cd ${TOP_DIR}/fpt/hpack/
+	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ] && [ -n "${KMS_HPACK_KEY_PATH}" ]; then
+		export HPACK_KEY_PATH="${KMS_HPACK_KEY_PATH}"
+	else
+		export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
+	fi
 	if [[ "$fpt_conf" == *"_nose.json" ]];then
 		echo "nose no need mac"
 	elif [[ "$fpt_conf" == *"_L0.json" ]];then

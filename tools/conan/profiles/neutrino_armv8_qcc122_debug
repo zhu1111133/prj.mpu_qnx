@@ -1,4 +1,4 @@
-include(inc/vrte)
+include(inc/vrte_sec)
 include(neutrino_armv8_qcc122)
 
 [settings]

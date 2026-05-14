@@ -109,7 +109,7 @@
                     </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>LD_LIBRARY_PATH</KEY>
-                      <VALUE>/opt/vrte/lib:/lib:/usr/lib</VALUE>
+                      <VALUE>/proc/boot:/opt/vrte/lib:/lib:/usr/lib</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
