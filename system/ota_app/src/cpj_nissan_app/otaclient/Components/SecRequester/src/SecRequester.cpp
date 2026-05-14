@@ -494,6 +494,7 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
         }
         // coco end
         sendVerifyResult(SecurityVerifyResult::E_SUCCESS);
+        deleteFile(container_file_path);
         deleteFile(encrypted_file_path);
         deleteFile(header_file_path);
         deleteFile(ecdsa_file_path);
@@ -538,7 +539,7 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
     
         sendVerifyResult(SecurityVerifyResult::E_SUCCESS);  
         Log_Debug(m_paraRef.log) << "Notify Security Verify Success to DiagProvider";
-
+        deleteFile(container_file_path);
         deleteFile(encrypted_file_path);
         deleteFile(header_file_path);
         deleteFile(ecdsa_file_path);
