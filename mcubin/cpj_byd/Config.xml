@@ -10,4 +10,6 @@
 	<MD5 FileName="update_enc_signed.zip" Used="true">9363ef03b10b19f5e01171776b56a506</MD5>
 	<Signature Used="true">4302997c510a05a54e4b0158dfa83bfe04b1e0c079c9c1613f10d4029b4720c856d39d071fd97db72bb1affe8474b75d80c79817a3797a59bfb0f74a7860ae1916096b4c750ad01355c5f890d2cad53bd4d1d5658792fecaa61eaeb7f1f6fffb85c3c88d58e49b9f3a89910dfce7d1fe18fd54df0cae41a0dcfe89cf16ebfa48e60a2c75384ed0436b6e4ed5741fc9ec8cb7509966c3ed58bc52e43bfad78fe06312b13cc74c571d90e09c34f1789f3f3e2db267351718c67bb1fcadb48f9f8bb1da67518d842a7ff7e585b39f8b4e939a76984c1a9c2041886aff080007b4630ea44f734e7db44b13bc7f6e21ccf07b59b20b073157f4387b0234c5bc8ea1ea</Signature>
 	<Encryption_factor Used="false"/>
+	<FileSystem Used="true">FS</FileSystem>
+	<EcuName Used="true">MPC4</EcuName>
 </Configure>
