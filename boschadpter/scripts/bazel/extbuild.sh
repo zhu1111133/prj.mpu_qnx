@@ -12,6 +12,13 @@ function build_allmodules
         return
     fi
 
+    gpt_name=`basename $GPT_CONFIG`
+	if [ ! -f "${PRODUCT_IMAGE_DIR}/$gpt_name" ];then
+		build_gpt
+	fi
+
+    build_preaction
+    
     configure_vrte_environment
 
     echo "build_allmodules"
