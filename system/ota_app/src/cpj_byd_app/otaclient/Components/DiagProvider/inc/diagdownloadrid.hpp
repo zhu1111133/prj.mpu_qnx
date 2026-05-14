@@ -21,7 +21,6 @@
 
 #ifndef DIAGDOWNLOADRID_HPP
 #define DIAGDOWNLOADRID_HPP
-
 #include "typesdefine.hpp"
 #include "componentParameterRef.hpp"
 #include "eventservice.hpp"

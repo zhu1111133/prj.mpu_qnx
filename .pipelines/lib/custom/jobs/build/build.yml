@@ -89,7 +89,9 @@ steps:
       echo "Removal complete."
 
     elif [ "$SERIES" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -b true -s $SW_RELEASE_VERSION -t release
+      VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | sed 's/_series$//')
+      $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -b true -s $SW_RELEASE_VERSION
+
 
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
