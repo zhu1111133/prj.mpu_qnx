@@ -19,6 +19,8 @@
 /// @version
 /// @remarks
 
+#include <fstream>
+
 #include "stmrequester.hpp"
 #include "messageid.hpp"
 #include "message_fun.hpp"
@@ -243,9 +245,10 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
     }
     else if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kNormal) {
         Log_Info(m_paraRef.log) << "set ota mode to DEFAULT";
-        const Int32 ret = system("echo 0000 > /ota/ota_mode_signature.txt"); //PRQA S 3160, 5024, 5031, 5368
-        if (ret != 0)
-        {
+        std::ofstream modeSignature{"/ota/ota_mode_signature.txt", std::ios::out | std::ios::trunc};
+        modeSignature << "0000\n";
+        static_cast<void>(modeSignature.flush());
+        if (!modeSignature.good()) {
             Log_Error(m_paraRef.log) << "Write 0000 to ota_mode_signature.txt failed!";
         }
 

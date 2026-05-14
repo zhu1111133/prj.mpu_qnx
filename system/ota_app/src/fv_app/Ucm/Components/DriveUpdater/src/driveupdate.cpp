@@ -192,14 +192,14 @@ Bool DriveUpdate::monitorUpdate() noexcept
                     }
                     if (partNameUpdated) {
                         std::copy_n(part_name.data(), old_part_name.size() - 1U, old_part_name.data());
-                        old_part_name[old_part_name.size() - 1U] = 0;
+                        old_part_name[old_part_name.size() - 1U] = '\0';
                     }
                 }
                 break;
             }
             case UPGRADE_FAILED: {
                 otaGetUpdatingImageName(part_name.data(), static_cast<int32_t>(part_name.size()));
-                part_name[part_name.size() - 1] = 0;
+                part_name[part_name.size() - 1] = '\0';
                 Log_Debug(m_paraRef.log) << "Current state:"
                                          << otaUpdateResult2Str(state) << " image: "
                                          << part_name.data() << " exit";
@@ -312,13 +312,13 @@ Bool DriveUpdate::clone()
         // if there is no clone package, do not clone and return true now
         return true;
     }
-    Bool ret = processUpdate(ota_paths::CLONE_ZIP.c_str());
+    const Bool ret = processUpdate(ota_paths::CLONE_ZIP.c_str());
     return ret;
 }
 
 Bool DriveUpdate::revert()
 {
-    Bool ret = clone();
+    const Bool ret = clone();
     // if (ret) {
     //     ret = updateNorFlashMain();
     // }
@@ -492,7 +492,7 @@ void DriveUpdate::storeDeployChain()
 
 Bool DriveUpdate::checkDeploy()
 {
-    Bool ret = checkDeployImpl();
+    const Bool ret = checkDeployImpl();
     clearFlags();
     return ret;
 }
