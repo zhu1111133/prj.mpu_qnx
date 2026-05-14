@@ -82,28 +82,49 @@ fi
 # subshell so init_cpj_gwm.sh stays non-blocking.
 DOIP_BROKER_BIN="/opt/app/diag_app/bin/doip_broker"
 DOIP_BROKER_CFG="/opt/app/diag_app/etc/doip_broker.conf"
-DOIP_BROKER_BACKOFF=2
+# Respawn pacing.  We start at DOIP_BROKER_BACKOFF_MIN and double on
+# every "fast crash" (broker exits within DOIP_BROKER_HEALTHY_S of
+# starting), capped at DOIP_BROKER_BACKOFF_MAX. Once the broker has
+# stayed up for >= DOIP_BROKER_HEALTHY_S we reset back to MIN. This
+# avoids 0.5 Hz log-spam if the broker is mis-configured, while still
+# recovering quickly from one-off panics.
+DOIP_BROKER_BACKOFF_MIN=2
+DOIP_BROKER_BACKOFF_MAX=30
+DOIP_BROKER_HEALTHY_S=30
+# Bind-wait budget: DM cold-start on this platform measured up to ~70 s
+# in worst-case ARXML signature-check builds. 120 s leaves headroom.
+DOIP_BROKER_DM_WAIT_TICKS=240   # 240 * 0.5 s = 120 s
 if [ -x "$DOIP_BROKER_BIN" ]; then
 	(
 		echo "DOIP_BROKER: waiting for ARA::DM to bind 172.16.2.60:13400"
 		i=0
-		while [ "$i" -lt 120 ]; do
+		while [ "$i" -lt "$DOIP_BROKER_DM_WAIT_TICKS" ]; do
 			if netstat -an 2>/dev/null | grep -E '^udp4[[:space:]].*172\.16\.2\.60\.13400' >/dev/null; then
 				break
 			fi
 			sleep 0.5
 			i=$((i + 1))
 		done
-		if [ "$i" -ge 120 ]; then
-			echo "DOIP_BROKER: ARA::DM never bound; starting broker anyway"
+		if [ "$i" -ge "$DOIP_BROKER_DM_WAIT_TICKS" ]; then
+			echo "DOIP_BROKER: ARA::DM never bound after $((DOIP_BROKER_DM_WAIT_TICKS / 2))s; starting broker anyway"
 		fi
 		echo "DOIP_BROKER: starting $DOIP_BROKER_BIN with respawn"
+		backoff=$DOIP_BROKER_BACKOFF_MIN
 		while true; do
+			t_start=$(date +%s 2>/dev/null || echo 0)
 			"$DOIP_BROKER_BIN" "$DOIP_BROKER_CFG" \
 				> /dev/slog2/stdout 2>&1
 			rc=$?
-			echo "DOIP_BROKER: exited rc=$rc, restarting in ${DOIP_BROKER_BACKOFF}s"
-			sleep "$DOIP_BROKER_BACKOFF"
+			t_end=$(date +%s 2>/dev/null || echo 0)
+			uptime=$((t_end - t_start))
+			if [ "$uptime" -ge "$DOIP_BROKER_HEALTHY_S" ]; then
+				backoff=$DOIP_BROKER_BACKOFF_MIN
+			else
+				backoff=$((backoff * 2))
+				[ "$backoff" -gt "$DOIP_BROKER_BACKOFF_MAX" ] && backoff=$DOIP_BROKER_BACKOFF_MAX
+			fi
+			echo "DOIP_BROKER: exited rc=$rc after ${uptime}s, restarting in ${backoff}s"
+			sleep "$backoff"
 		done
 	) &
 else

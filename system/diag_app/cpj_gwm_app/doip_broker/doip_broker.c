@@ -33,13 +33,18 @@
  *      INADDR_ANY socket (only match).
  *   2. Uses IP_RECVDSTADDR to read the ORIGINAL destination IP of
  *      each incoming datagram from the ancillary control message.
- *   3. If (original_dst == 255.255.255.255) AND (DoIP payload type
- *      == 0x0001 Vehicle Identification Request), constructs a
- *      Vehicle Announcement / Vehicle Identification Response
- *      (payload type 0x0004) and sends it back from a separate
- *      reply socket bound to 172.16.2.60 so the response source IP
- *      is locked to the unicast address.
- *   4. Anything else (subnet broadcast, unicast, unrelated traffic)
+ *   3. If original_dst == 255.255.255.255 AND the DoIP payload type
+ *      is one of the Vehicle Identification Request variants
+ *      (0x0001 plain, 0x0002 with EID, 0x0003 with VIN), the broker
+ *      verifies that the EID/VIN selector (if any) matches its own
+ *      identity, then constructs a Vehicle Announcement / Vehicle
+ *      Identification Response (payload type 0x0004) and sends it
+ *      back from a separate reply socket bound to 172.16.2.60 so
+ *      the response source IP is locked to the unicast address.
+ *   4. Replies are passed through a continuous-fill token bucket
+ *      (RATE_LIMIT_BURST / RATE_LIMIT_REFILL) to bound how much an
+ *      attacker on the diag VLAN can amplify by flooding requests.
+ *   5. Anything else (subnet broadcast, unicast, unrelated traffic)
  *      is silently ignored - DM handles it.
  *
  * What it deliberately does NOT do
@@ -84,13 +89,17 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <syslog.h>
+#include <time.h>
 #include <unistd.h>
 
 #define DOIP_PORT                  13400
 #define DOIP_PROTO_VER             0x02
 #define DOIP_PROTO_VER_INV         0xFD
-#define DOIP_PT_VEH_ID_REQ         0x0001
-#define DOIP_PT_VEH_ID_RESP        0x0004
+/* ISO 13400-2 Vehicle Identification request/response payload types. */
+#define DOIP_PT_VEH_ID_REQ         0x0001  /* plain (no params)         */
+#define DOIP_PT_VEH_ID_REQ_EID     0x0002  /* request with EID (6 B)    */
+#define DOIP_PT_VEH_ID_REQ_VIN     0x0003  /* request with VIN (17 B)   */
+#define DOIP_PT_VEH_ID_RESP        0x0004  /* Vehicle Announcement      */
 #define DOIP_HEADER_LEN            8u
 #define DOIP_VIN_LEN               17u
 #define DOIP_EID_LEN               6u
@@ -105,6 +114,17 @@
 #define DEFAULT_FURTHER            0x00u
 #define DEFAULT_CONF_PATH          "/opt/app/diag_app/etc/doip_broker.conf"
 #define IFACE_NAME_MAX             32
+
+/* Token-bucket rate limit on broker replies. The broker is the only
+ * responder for the limited broadcast path, so an attacker on
+ * 172.16.2.0/24 (or a misconfigured device) flooding 0x0001 requests
+ * could otherwise turn us into an amplifier. We refill at
+ * RATE_LIMIT_REFILL replies per second with a burst depth of
+ * RATE_LIMIT_BURST. Real testers send at most a handful of Vehicle
+ * Identification Requests per session, so these defaults leave
+ * comfortable headroom while bounding worst-case syslog/network load. */
+#define RATE_LIMIT_BURST           10
+#define RATE_LIMIT_REFILL          5
 
 /* IP_RECVDSTADDR is BSD/QNX specific (option 7). */
 #ifndef IP_RECVDSTADDR
@@ -321,6 +341,89 @@ static int open_tx_socket(const char *src_ip)
     return fd;
 }
 
+/* Continuous-fill token bucket: at any moment we hold at most
+ * RATE_LIMIT_BURST tokens, refilled at RATE_LIMIT_REFILL per second.
+ * Returns 1 if a token was consumed (caller may proceed), 0 on starve. */
+static int rate_limit_ok(void)
+{
+    static struct timespec last = {0, 0};
+    static double tokens = (double)RATE_LIMIT_BURST;
+
+    struct timespec now;
+    if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) {
+        /* Clock unavailable - fail open rather than blackholing legit
+         * testers. The bucket simply does not enforce in this case. */
+        return 1;
+    }
+
+    if (last.tv_sec != 0 || last.tv_nsec != 0) {
+        double elapsed = (double)(now.tv_sec  - last.tv_sec)
+                       + (double)(now.tv_nsec - last.tv_nsec) / 1.0e9;
+        tokens += elapsed * (double)RATE_LIMIT_REFILL;
+        if (tokens > (double)RATE_LIMIT_BURST) {
+            tokens = (double)RATE_LIMIT_BURST;
+        }
+    }
+    last = now;
+
+    if (tokens >= 1.0) {
+        tokens -= 1.0;
+        return 1;
+    }
+    return 0;
+}
+
+static void send_response(int tx,
+                          const struct sockaddr_in *src,
+                          const uint8_t *resp, size_t resp_len,
+                          uint16_t pt)
+{
+    ssize_t s = sendto(tx, resp, resp_len, 0,
+                       (const struct sockaddr *)src, sizeof(*src));
+    if (s < 0) {
+        syslog(LOG_WARNING,
+               "doip_broker: sendto %s:%u failed: %s",
+               inet_ntoa(src->sin_addr), ntohs(src->sin_port),
+               strerror(errno));
+    } else {
+        syslog(LOG_INFO,
+               "doip_broker: replied %zd B to %s:%u "
+               "(pt=0x%04X, orig_dst=255.255.255.255)",
+               s, inet_ntoa(src->sin_addr), ntohs(src->sin_port), pt);
+    }
+}
+
+/* Decide whether the request is one that we (the broker) should answer.
+ * Implements the limited-broadcast subset of ISO 13400-2 §7.1.2:
+ *   0x0001  Vehicle Identification Request               -> always reply
+ *   0x0002  Vehicle Identification Request with EID      -> reply on EID match
+ *   0x0003  Vehicle Identification Request with VIN      -> reply on VIN match
+ * The buf/n pair is the raw datagram. Returns 1 if caller should reply,
+ * 0 if the request must be silently ignored. */
+static int should_reply(const broker_cfg_t *cfg,
+                        const uint8_t *buf, size_t n,
+                        uint16_t pt)
+{
+    if (n < DOIP_HEADER_LEN) return 0;
+    if (buf[0] != DOIP_PROTO_VER || buf[1] != DOIP_PROTO_VER_INV) return 0;
+
+    switch (pt) {
+    case DOIP_PT_VEH_ID_REQ:
+        return 1;
+
+    case DOIP_PT_VEH_ID_REQ_EID:
+        if (n < DOIP_HEADER_LEN + DOIP_EID_LEN) return 0;
+        return memcmp(buf + DOIP_HEADER_LEN, cfg->eid, DOIP_EID_LEN) == 0;
+
+    case DOIP_PT_VEH_ID_REQ_VIN:
+        if (n < DOIP_HEADER_LEN + DOIP_VIN_LEN) return 0;
+        return memcmp(buf + DOIP_HEADER_LEN, cfg->vin, DOIP_VIN_LEN) == 0;
+
+    default:
+        return 0;
+    }
+}
+
 static int extract_orig_dst(const struct msghdr *msg, struct in_addr *dst)
 {
     for (struct cmsghdr *cm = CMSG_FIRSTHDR(msg);
@@ -416,22 +519,17 @@ int main(int argc, char **argv)
          * to DM's specific-bind sockets and we never see them here. */
         if (orig_dst.s_addr != htonl(INADDR_BROADCAST)) continue;
 
-        if (buf[0] != DOIP_PROTO_VER || buf[1] != DOIP_PROTO_VER_INV) continue;
         uint16_t pt = (uint16_t)((buf[2] << 8) | buf[3]);
-        if (pt != DOIP_PT_VEH_ID_REQ) continue;
+        if (!should_reply(&cfg, buf, (size_t)n, pt)) continue;
 
-        ssize_t s = sendto(tx, resp, resp_len, 0,
-                           (struct sockaddr *)&src, sizeof(src));
-        if (s < 0) {
-            syslog(LOG_WARNING,
-                   "doip_broker: sendto %s:%u failed: %s",
-                   inet_ntoa(src.sin_addr), ntohs(src.sin_port),
-                   strerror(errno));
-        } else {
-            syslog(LOG_INFO,
-                   "doip_broker: replied %zd B to %s:%u (orig_dst=255.255.255.255)",
-                   s, inet_ntoa(src.sin_addr), ntohs(src.sin_port));
+        if (!rate_limit_ok()) {
+            syslog(LOG_NOTICE,
+                   "doip_broker: rate-limited reply to %s:%u (pt=0x%04X)",
+                   inet_ntoa(src.sin_addr), ntohs(src.sin_port), pt);
+            continue;
         }
+
+        send_response(tx, &src, resp, resp_len, pt);
     }
 
     syslog(LOG_INFO, "doip_broker stopping");
