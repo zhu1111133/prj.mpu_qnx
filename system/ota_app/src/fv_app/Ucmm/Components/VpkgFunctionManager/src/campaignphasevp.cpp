@@ -31,17 +31,11 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 
-/* POSIX stubs: redirect open/ftruncate/close to controllable stubs
-   so that syscall failure paths (ENOSPC, EIO, etc.) can be exercised in UT.
-   The posix_stubs.hpp header lives in the stub dir which is only on the
-   include path during UT compilation, so __has_include gates this correctly. */
-#ifdef __has_include
-#if __has_include("posix_stubs.hpp")
+#ifdef UNIT_TEST
 #include "posix_stubs.hpp"
 #define open(path, flags, mode) stub_open(path, flags, mode)
 #define ftruncate(fd, size) stub_ftruncate(fd, size)
 #define close(fd) stub_close(fd)
-#endif
 #endif
 
 // PRQA S 2442, 5003 EOF 

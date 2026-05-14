@@ -77,6 +77,8 @@ private:
     Status m_resultOfRecovery{Status::NotInitialized};
 };
 
+extern bool g_vpkgCheckAuthResult;
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

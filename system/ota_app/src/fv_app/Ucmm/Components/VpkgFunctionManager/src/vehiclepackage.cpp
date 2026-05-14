@@ -43,14 +43,14 @@ inline std::string toString(const TransferIdType& tid)
 }
 }  // namespace
 
-bool g_vpkgCheckAuthResult = true;
-
 namespace bosch
 {
 namespace bsw
 {
 namespace ucmm
 {
+
+bool g_vpkgCheckAuthResult = true;
 VPkg::VPkg(ComponentParameterRef& paraRef,
            PkgMgr::Ptr& pkgMgr,
            StepMgr& stepMgr,
@@ -90,7 +90,6 @@ Bool VPkg::extract(VPkgFormat format)
 
 Bool VPkg::extractTar() const
 {
-#ifndef UNIT_TEST
     const String workDirectory = ota_paths::UCMM_WORK_DIRECTORY;
     const String vpkgTar = ota_paths::VEHICLEPKG_TAR;
     const String signTar = ota_paths::SIGNEDCONTAINER_TAR;
@@ -101,15 +100,11 @@ Bool VPkg::extractTar() const
         if (files.size() == 0UL) {
             Log_Error(m_paraRef.log) << "VPkg::Extract: failed (output size is 0) on extraction of " << vpkgTar;
             return false;
-            // return ara::core::Result<bool>::FromError(
-            //     ara::ucm::pkgmgr::MakeErrorCode(ara::ucm::pkgmgr::UCMErrorDomainErrc::PackageInconsistent));
         }
     }
     catch (...) {
         Log_Error(m_paraRef.log) << "VPkg::Extract: failed on exception during extraction of " << vpkgTar;
         return false;
-        // return ara::core::Result<bool>::FromError(
-        //     ara::ucm::pkgmgr::MakeErrorCode(ara::ucm::pkgmgr::UCMErrorDomainErrc::InvalidPackageManifest));
     }
 
     Log_Debug(m_paraRef.log) << "VPkg::Extract: succeeded extracting" << vpkgTar << "to" << workDirectory;
@@ -121,27 +116,18 @@ Bool VPkg::extractTar() const
         if (files.size() == 0UL) {
             Log_Error(m_paraRef.log) << "VPkg::Extract: failed on extraction of" << signTar;
             return false;
-            //return ara::core::Result<bool>::FromError(
-            //    ara::ucm::pkgmgr::MakeErrorCode(ara::ucm::pkgmgr::UCMErrorDomainErrc::PackageInconsistent));
         }
         if (!swupdate::utl::fileExists(ota_paths::MANIFEST_JSON)) {
             Log_Error(m_paraRef.log) << "VPkg::CheckAuthentication: failed to access manifest from " << signTar;
             return false;
-            // return ara::core::Result<bool>::FromError(
-            //     ara::ucm::pkgmgr::MakeErrorCode(ara::ucm::pkgmgr::UCMErrorDomainErrc::PackageInconsistent));
         }
     }
     catch (...) {
         Log_Error(m_paraRef.log) << "VPkg::CheckAuthentication: failed on exception during extraction data from"
                                  << signTar << "to" << workDirectory;
         return false;
-        // return ara::core::Result<bool>::FromError(
-        //     ara::ucm::pkgmgr::MakeErrorCode(ara::ucm::pkgmgr::UCMErrorDomainErrc::InvalidPackageManifest));
     }
     return true;
-#else
-    return false;
-#endif
 }
 
 Bool VPkg::extractZip() const

@@ -10,8 +10,6 @@
 #include "zipUtility.hpp"
 #include "tarwrapper.hpp"
 
-extern bool g_vpkgCheckAuthResult;
-
 namespace bosch
 {
 namespace bsw
@@ -356,12 +354,12 @@ TEST(VPkgTest, OpenVehiclePackageFailsWhenAuthenticationFails)
 
     bosch::bsw::swupdate::zip::g_decompressResult = true;
     bosch::bsw::swupdate::utl::g_fileExistsResult = true;
-    ::g_vpkgCheckAuthResult = false;
+    g_vpkgCheckAuthResult = false;
 
     EXPECT_FALSE(pkg.openVehiclePackage());
     EXPECT_EQ(pkg.getResultOfRecovery(), VPkg::Status::FailedWithCompleteFile);
 
-    ::g_vpkgCheckAuthResult = true;
+    g_vpkgCheckAuthResult = true;
 }
 
 }  // namespace ucmm
