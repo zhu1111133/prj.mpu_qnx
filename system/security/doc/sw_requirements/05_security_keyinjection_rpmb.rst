@@ -198,7 +198,7 @@ Replay Protected Memory Block
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_01
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407, CB_507493, CB_507491, CB_276459, CB_507503, CB_507466
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
@@ -214,7 +214,7 @@ Replay Protected Memory Block
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_02
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
@@ -238,11 +238,13 @@ Replay Protected Memory Block
    :da_status: Agreed
    :da_test_platform: Review
    :da_verification_criteria: 1. Code review - verify that keys written to RPMB secure storage is encrypted using AES CBC-256 mode before being written to the partition. 
-                              1. Verify that the implementation adheres to MISRA C/C++ coding rules and is free of static analysis defects (Coverity/QAC).
+                              2. Verify that the implementation adheres to MISRA C/C++ coding rules and is free of static analysis defects (Coverity/QAC).
    :da_cfr_index: Low
    :da_req_category: REQ
 
    Before keys are stored into RPMB, security component shall encrypt the keys using AES CBC-256 mode to ensure the confidentiality of the keys.
+
+.. note:: Requirement REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_03 is already implemented by Horizon. No additional implementation from Bosch.
 
 .. req-sw:: RPMB Data Integrity
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04
@@ -260,7 +262,7 @@ Replay Protected Memory Block
 
    Before keys are written/read, to/from RPMB, security component shall generate/verify the integrity using HMAC-SHA256 algorithm.
 
-.. note:: Requirement REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04 is an innate requirement of RPMB and there is no implementation from Bosch.
+.. note:: Requirement REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04 is an inherent RPMB requirement and does not require any additional Bosch-specific implementation.
 
 .. req-sw:: RPMB Secure Storage Path Convention
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_05
@@ -319,7 +321,7 @@ Key Injection Application
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_08
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
@@ -355,7 +357,7 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_10
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_507466, CB_507467
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
@@ -372,7 +374,7 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_11
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
@@ -383,13 +385,13 @@ Functional Behaviour
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The security component on MPU shall return ``KEYID INVALID`` as response to fv_sec on MCU if the Key ID in the key payload is other than the keys listed in table RPMB Dynamic Key Storage.
+   The security component on MPU shall return ``KEYID INVALID`` as response to fv_sec on MCU if the Key ID in the key payload is other than the keys listed in table ``RPMB Dynamic Key Storage``.
 
 .. req-sw:: Key Length Validation
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_12
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
@@ -400,13 +402,13 @@ Functional Behaviour
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The security component shall return ``KEY TYPE INVALID`` as response to fv_sec on MCU if the injected key length does not match the key length listed in table RPMB Dynamic Key Storage
+   The security component on MPU shall return ``KEY TYPE INVALID`` as response to fv_sec on MCU if the injected key length does not match the key length listed in table ``RPMB Dynamic Key Storage``.
 
 .. req-sw:: Key Initialization Validation
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_13
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
@@ -418,7 +420,7 @@ Functional Behaviour
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The security component shall return ``OK`` as response if the secure storage Trusted Application initialization is successful, else ``GENERAL ERROR`` to fv_sec
+   The security component on MPU shall return ``RESP OK`` as response if the secure storage Trusted Application initialization is successful, else ``RESP GENERAL ERROR`` to fv_sec on MCU.
 
 .. req-sw:: Subfunction 01 — Key Injection Execution After Successful Init
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_14
@@ -457,7 +459,7 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_16
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
@@ -469,7 +471,7 @@ Functional Behaviour
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The security component shall respond with the return codes to fv_sec on MCU after remapping to it to corresponding return code during key injection into RPMB.
+   The security component on MPU shall respond with the return codes to fv_sec on MCU after remapping it to corresponding internal return code during key injection into RPMB.
 
 .. req-sw:: Key injection IPC response message format
   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECTION_17
