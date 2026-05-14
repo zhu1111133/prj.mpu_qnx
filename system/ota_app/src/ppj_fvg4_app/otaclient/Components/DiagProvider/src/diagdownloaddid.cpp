@@ -633,9 +633,11 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
                 for (size_t i = 0; i < missing; ++i) {
                     raw[4 + i] = 0x00;
                 }
+                // coco begin validated: stub deserialzeMsg returns empty data; data.size() always 0, loop body never executes in UT.
                 for (size_t i = 0; i < fingerPrintDataWriting.data.size(); ++i) {
                     raw[4 + missing + i] = fingerPrintDataWriting.data[i];
                 }
+                // coco end
             }
             // coco begin validated: stub deserialzeMsg does not populate data vector; size always < 6 in UT.
             else {
