@@ -115,7 +115,7 @@ class IMAGE_HEADER(object):
 
     def __init__(self, conf, antirollback_ver=0,
                  load_address=0, entry_address=0, crypt_mode=0,
-                 header_key_file=None, key_type="SM4-GCM") -> None:
+                 header_key_file=None, key_type="SM4-GCM", key_variant=None) -> None:
         self.soc = g_sec_env["soc"]
         self.reserved = g_sec_env["format"][self.soc]["reserved"]
         self.header_format = g_sec_env["format"][self.soc]["header"]
@@ -142,8 +142,62 @@ class IMAGE_HEADER(object):
         self.imgsec = nor_img_sec()
 
         if header_key_file is not None:
-            with open(header_key_file, "r") as f:
-                self.header_key = f.read()
+            self.encryption_status = None
+            # fips variant = L0 (pre-provisioning) lifecycle: device KTK is all-zero.
+            # Use the local zero key file regardless of KMS ON/OFF so the device
+            # can decrypt the image with its zero eFuse KTK.
+            # Only ohp variant uses the real KMS-derived KTK.
+            is_fips_variant = (key_variant == "fips")
+            if is_kms_enabled and not is_fips_variant:
+                if KMS_AVAILABLE:
+                    debug_log(f"[KMS ON] Using KMS for encryption: partition={conf['base_name']}, variant={key_variant}")
+                    partition_to_kms_key = {
+                        "sbl": "sbl_encrypt",
+                        "sbl_r": "sbl_r_encrypt",
+                        "spl": "spl_encrypt",
+                        "mcu": "mcu_encrypt",
+                        "mcuos": "mcu_encrypt",
+                        "keyimage": "keyimg_encrypt",
+                        "fpt": "fpt_encrypt",
+                        "hsm": "hsm_fw_encrypt",
+                        "ivf": "ivf_encrypt",
+                        "keystorage": "keystore_encrypt",
+                        # Uppercase variants
+                        "SBL": "sbl_encrypt",
+                        "SPL": "spl_encrypt",
+                        "MCU": "mcu_encrypt",
+                        "HSM_FW": "hsm_fw_encrypt",
+                        "IVF": "ivf_encrypt",
+                    }
+                    kms_key_id = partition_to_kms_key.get(conf["base_name"])
+                    if kms_key_id:
+                        debug_log(f"[KMS] Deriving key for {conf['base_name']} with kms_key_id={kms_key_id}")
+                        try:
+                            self.header_key = do_key_deriving_kms(kms_key_id, key_variant)
+                            debug_log(f"[KMS] Key derived for {conf['base_name']} (kms_key_id={kms_key_id}, variant={key_variant})")
+                        except Exception as e:
+                            debug_log(f"[KMS ERROR] Failed to derive key for {conf['base_name']}: {e}")
+                            raise HBImgError(f"KMS key derivation failed for {conf['base_name']}: {e}")
+                    else:
+                        debug_log(f"[KMS ERROR] No KMS key mapping for partition: {conf['base_name']}")
+                        raise HBImgError(f"No KMS key mapping for partition: {conf['base_name']}")
+                else:
+                    debug_log(f"[KMS ON] KMS Python module not available! Failing build.")
+                    raise HBImgError("KMS mode enabled but KMS Python module not available. Check kms_keyderive_mcu import and environment.")
+            else:
+                # KMS OFF path, OR KMS ON + fips variant (L0 zero-key path).
+                # fips = L0 lifecycle: device KTK is zero, so always use local zero key file.
+                if is_kms_enabled and is_fips_variant:
+                    debug_log(f"[KMS ON] fips/L0 variant: using zero local key (not KMS) for partition={conf['base_name']}")
+                else:
+                    debug_log(f"[KMS OFF] Using local key for partition: {conf['base_name']}")
+                try:
+                    with open(header_key_file, "r") as f:
+                        self.header_key = f.read().strip()
+                    debug_log(f"[KMS OFF/fips] Local key loaded from {header_key_file}")
+                except Exception as e:
+                    debug_log(f"[KMS ERROR] Failed to load local key from {header_key_file}: {e}")
+                    raise HBImgError(f"Local key loading failed for {conf['base_name']}: {e}")
         # with open(part_key_file, "rb") as f:
         #     part_key = f.read()
         #     self.part_key = \
@@ -352,10 +406,12 @@ class HBImg(object):
 
         if g_sec_env.get(self.conf["base_name"], None) and self.conf["secure"]:
             part_sec = g_sec_env[self.conf["base_name"]]
-            key_type = part_sec[self.conf["keys"][0]]
+            key_variant = self.conf["keys"][0]  # e.g. "fips" or "ohp" or "sm4-gcm"
+            key_type = part_sec[key_variant]
             header_key_file = part_sec["keys"][key_type]
             encrypt_type = g_sec_env["type"][key_type]
         else:
+            key_variant = None
             header_key_file = None
             encrypt_type = None
 
@@ -367,7 +423,8 @@ class HBImg(object):
                                   g_env["antirollback_ver"],
                                   load_addr, entry_addr,
                                   int(g_env["crypt_ia_mode"]),
-                                  header_key_file, encrypt_type)
+                                  header_key_file, encrypt_type,
+                                  key_variant=key_variant)
         header = header_obj.to_img(img_name)
 
         with open(img_name, 'rb') as f:
