@@ -29,9 +29,9 @@ void LogInfo(const std::string& name, const char* fmt, ...)
 {
     va_list args{};
     va_start(args, fmt);
-    (void)printf("[INFO] %s: ", name.c_str());
-    (void)vprintf(fmt, args);
-    (void)printf("\n");
+    static_cast<void>(printf("[INFO] %s: ", name.c_str()));
+    static_cast<void>(vprintf(fmt, args));
+    static_cast<void>(printf("\n"));
     va_end(args);
 }
 
@@ -39,9 +39,9 @@ void LogError(const std::string& name, const char* fmt, ...)
 {
     va_list args{};
     va_start(args, fmt);
-    (void)fprintf(stderr, "[ERROR] %s: ", name.c_str());
-    (void)vfprintf(stderr, fmt, args);
-    (void)fprintf(stderr, "\n");
+    static_cast<void>(fprintf(stderr, "[ERROR] %s: ", name.c_str()));
+    static_cast<void>(vfprintf(stderr, fmt, args));
+    static_cast<void>(fprintf(stderr, "\n"));
     va_end(args);
 }
 
@@ -49,9 +49,9 @@ void LogWarn(const std::string& name, const char* fmt, ...)
 {
     va_list args{};
     va_start(args, fmt);
-    (void)fprintf(stderr, "[WARN] %s: ", name.c_str());
-    (void)vfprintf(stderr, fmt, args);
-    (void)fprintf(stderr, "\n");
+    static_cast<void>(fprintf(stderr, "[WARN] %s: ", name.c_str()));
+    static_cast<void>(vfprintf(stderr, fmt, args));
+    static_cast<void>(fprintf(stderr, "\n"));
     va_end(args);
 }
 // PRQA S 2012 --
@@ -63,10 +63,10 @@ void LogWarn(const std::string& name, const char* fmt, ...)
 StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
                                                const std::string& f_smsID,
                                                const std::string& f_toID)
-    : m_smsProxy{nullptr}
-    , m_name(f_name)
-    , m_isConnected{false}
+    : m_name(f_name)
+    , m_smsProxy{nullptr}
     , m_toProxy{nullptr}
+    , m_isConnected{false}
 {
     LogInfo(m_name, "Initializing STM Proxy...");
 
@@ -211,9 +211,6 @@ bool StateMachineInOutProxy::getState(std::string& out_state,
                                       bool& out_inTransition)
 {
     /* Read to satisfy QAC */
-    (void)out_state;
-    (void)out_inTransition;
-
     if (!m_isConnected || !m_toProxy)
     {
         LogError(m_name, "Cannot getState: Not connected.");
