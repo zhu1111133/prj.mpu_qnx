@@ -135,8 +135,8 @@ stages:
           qac_min_severity: ${{ parameters.VARIANT.qac.qac_min_severity }}
           quality_diff_check_dry_run: ${{ parameters.VARIANT.qac.quality_diff_check_dry_run }}
 
-  - job: qac_suppressions_violation_scan
-    displayName: Helix QAC suppressions violation scan
+  - job: qac_suppressions_violation_scan_${{ parameters.VARIANT.name }}
+    displayName: Helix QAC suppressions violation scan for ${{ parameters.VARIANT.name }}
     timeoutInMinutes: 120
     pool:
       name: $(default_pool)
@@ -144,6 +144,7 @@ stages:
       clean: all
     container: default_image
     condition: eq(${{ parameters.VARIANT.qac.suppressions_violation_scan }}, true)
+               eq(${{ coalesce(parameters.VARIANT.qac.suppressions_violation_scan, false) }}, true)
 
     steps:
     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
@@ -183,7 +184,7 @@ stages:
 
     - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
       parameters:
-        artifact_name: qac_suppressions_violation_scan
+        artifact_name: qac_suppressions_violation_scan_${{ parameters.VARIANT.name }}
         path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/suppression-violations
         publish_on_fail: true
 
