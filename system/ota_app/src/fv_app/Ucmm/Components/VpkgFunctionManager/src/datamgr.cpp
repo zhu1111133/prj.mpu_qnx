@@ -30,6 +30,7 @@ namespace bsw
 namespace ucmm
 {
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
+/* PRQA S 4632 5 # Map initializer may allocate; constructor is noexcept for AUTOSAR compliance */
 DataMgr::DataMgr(swupdate::log::Logger::Ptr logger) noexcept
     : m_logger{std::move(logger)}
     , m_isReady{false}
@@ -150,6 +151,7 @@ Percent DataMgr::getProgress()
         }
         progress += static_cast<Double>(it.second) * static_cast<Double>(getStepWeight(it.first)) / 100.0;
     }
+    /* PRQA S 3016 1 # Intentional: floor() ensures safe truncation before cast to Percent */
     return static_cast<Percent>(alldone ? 100 : static_cast<Percent>(floor(progress)));
 }
 

@@ -35,6 +35,7 @@
    so that syscall failure paths (ENOSPC, EIO, etc.) can be exercised in UT.
    The posix_stubs.hpp header lives in the stub dir which is only on the
    include path during UT compilation, so __has_include gates this correctly. */
+/* PRQA S 1165 1 # __has_include required to conditionally include UT POSIX stubs */
 #if __has_include("posix_stubs.hpp")
 #include "posix_stubs.hpp"
 #define open(path, flags, mode) stub_open(path, flags, mode)
@@ -157,6 +158,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
         /* PRQA S 3224 EOF #RB_DEVIATION_PJ-W3_qacpp_3224 */
         errno = 0;
         /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
+        /* PRQA S 2427 2 # POSIX API flags require fundamental unsigned int casts */
         const auto open_flags = static_cast<unsigned int>(O_RDWR) | static_cast<unsigned int>(O_CREAT);
         const auto open_mode = static_cast<unsigned int>(S_IRUSR) | static_cast<unsigned int>(S_IWUSR) | static_cast<unsigned int>(S_IRGRP) | static_cast<unsigned int>(S_IROTH);
         m_fd = open(m_vpkgFilePath.c_str(), open_flags, open_mode);

@@ -30,6 +30,7 @@
 
 /* UT hook: when stub jsonstore_throw_hook.hpp is on include path (UT builds only),
    JSON_TRY_GUARD throws to exercise catch(...) blocks. In production, it's a no-op. */
+/* PRQA S 1165 1 # __has_include required to conditionally include UT hook header */
 #if __has_include("jsonstore_throw_hook.hpp")
 #include "jsonstore_throw_hook.hpp"
 #else

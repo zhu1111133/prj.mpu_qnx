@@ -146,7 +146,7 @@ private:
     /// \param[in,out] swp_step software package step to process
     /// \param[in] name name of the software package to remove
     /// \return true if all transfers in this step are completed
-    bool handleXferDoneCheck(mnf_parser::SoftwarePackageStep& swp_step, const SoftwarePackageName& name);
+    bool handleXferDoneCheck(mnf_parser::SoftwarePackageStep& swp_step, const SoftwarePackageName& name) const;
 
     /// \brief Handle process-done step check for a single software package step
     ///

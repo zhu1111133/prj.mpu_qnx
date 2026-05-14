@@ -34,6 +34,7 @@ std::shared_ptr<ConfigStorer> the_config_storer_instance{std::make_shared<Config
 
 std::shared_ptr<ConfigStorer> ConfigStorer::get_instance()
 {
+/* PRQA S 1165 1 # __has_include required to conditionally include UT stubs */
 #if __has_include("posix_stubs.hpp")
     if (g_configStorerThrowInTry()) { throw 42; }
 #endif

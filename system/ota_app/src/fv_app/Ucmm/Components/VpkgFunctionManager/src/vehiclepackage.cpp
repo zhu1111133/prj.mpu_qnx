@@ -43,6 +43,7 @@ inline std::string toString(const TransferIdType& tid)
 }
 }  // namespace
 
+/* PRQA S 2300, 2311, 2641 1 # Global variable is an intentional UT hook for authentication control */
 bool g_vpkgCheckAuthResult = true;
 
 namespace bosch

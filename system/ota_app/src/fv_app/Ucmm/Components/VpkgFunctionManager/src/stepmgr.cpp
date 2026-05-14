@@ -175,7 +175,7 @@ Vector<SoftwarePackageName> StepMgr::getUcmStepProcessList(const String& ucm_id)
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-bool StepMgr::handleXferDoneCheck(mnf_parser::SoftwarePackageStep& swp_step, const SoftwarePackageName& name)
+bool StepMgr::handleXferDoneCheck(mnf_parser::SoftwarePackageStep& swp_step, const SoftwarePackageName& name) const
 {
     for (auto transfer_itr = swp_step.get_transfer().begin(); transfer_itr != swp_step.get_transfer().end();) {
         Log_Debug(m_paraRef.log) << "StepMgr::handleXferDoneCheck() storing = " << static_cast<std::uint32_t>(transfer_itr->get_storing());
