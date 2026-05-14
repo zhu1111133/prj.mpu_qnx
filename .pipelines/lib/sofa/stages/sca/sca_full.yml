@@ -143,8 +143,7 @@ stages:
     workspace:
       clean: all
     container: default_image
-    condition: eq(${{ parameters.VARIANT.qac.suppressions_violation_scan }}, true)
-               eq(${{ coalesce(parameters.VARIANT.qac.suppressions_violation_scan, false) }}, true)
+    condition: eq(${{ coalesce(parameters.VARIANT.qac.suppressions_violation_scan, false) }}, true)
 
     steps:
     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
