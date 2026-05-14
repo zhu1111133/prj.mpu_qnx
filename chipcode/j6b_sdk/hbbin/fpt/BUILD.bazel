@@ -1,0 +1,118 @@
+"""
+chipcode/j6b_sdk/hbbin/fpt — Flash Partition Table package generation.
+
+Mirrors native: mk_fpt() in hbbin/build.sh which:
+  1. Copies flash_key.pkg → TARGET_DEPLOY_DIR/fpt/
+  2. Runs fpt/hpack/mk_pkg.sh ${FLASH_MODEL}  (packs HPACK key material)
+  3. Runs gen_fpt.py -f ./fips/fpt_nose.json   (generates fpt_nose.bin)
+  4. Runs gen_fpt.py -f ./fips/fpt.json        (generates fpt.bin)
+  5. Runs gen_fpt.py -f ./fips/fpt_L0.json     (generates fpt_L0.bin)
+  6. Runs hb_pack.py add_mac for fpt.bin and fpt_L0.bin
+
+gen_fpt.py reads these env vars at startup:
+  GPT_CONFIG        — path to j6b-gpt.json
+  GPT_RECOVERY_CONFIG — path to j6b-gpt-recovery.json
+  PRODUCT_IMAGE_DIR — directory containing the GPT JSON copies
+  TARGET_DEPLOY_DIR — output deploy directory
+
+These must be passed via --action_env in .bazelrc or set in the environment
+before invoking bazel.
+
+Build:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/fpt:fpt_packages
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+# ---------------------------------------------------------------------------
+# fpt_packages — runs gen_fpt.py for all three FPT variants + HPACK MAC.
+#
+# Outputs:
+#   fpt_nose.bin   — nose (no-security) FPT image
+#   fpt.bin        — standard FPT image (with HPACK MAC)
+#   fpt_L0.bin     — L0 life-level FPT image (with HPACK MAC)
+#   flash_key.pkg  — flash encryption key package (pre-built, copied as-is)
+#
+# Requires these --action_env values (set via .bazelrc or environment):
+#   GPT_CONFIG, GPT_RECOVERY_CONFIG, PRODUCT_IMAGE_DIR, TARGET_DEPLOY_DIR,
+#   PART_CRYPT_KEY_PATH, FLASH_MODEL
+# ---------------------------------------------------------------------------
+genrule(
+    name = "fpt_packages",
+    srcs = glob([
+        "fips/**",
+        "hpack/**",
+        "gen_fpt.py",
+        "flash_key.pkg",
+    ]),
+    outs = [
+        "fpt_nose.bin",
+        "fpt.bin",
+        "fpt_L0.bin",
+        "flash_key.pkg.out",
+    ],
+    cmd = """
+        set -e
+        WSROOT=$$PWD
+        FPT=$$WSROOT/chipcode/j6b_sdk/hbbin/fpt
+        HPACK=$$FPT/hpack
+        # Use absolute OUTDIR — $(@D) is relative to execroot, so it breaks after any cd.
+        OUTDIR=$$WSROOT/$(@D)
+
+        # Activate the SDK Python venv so that hb_pack.py dependencies
+        # (bitstruct, fastecdsa, cryptography) are importable.
+        # envsetup.sh creates this venv at ~/.local/build-python3-env.
+        VENV="$${HOME}/.local/build-python3-env"
+        if [ -f "$$VENV/bin/activate" ]; then
+            source "$$VENV/bin/activate"
+        else
+            echo "ERROR: Python venv not found at $$VENV — run '. envsetup.sh full' first" >&2
+            exit 1
+        fi
+
+        # Apply fallback defaults and validate required vars.
+        export FLASH_MODEL=$${FLASH_MODEL:-gd25}
+        export PART_BUILD_WITH_KMS_KEYS=$${PART_BUILD_WITH_KMS_KEYS:-n}
+
+        if [ -z "$${TARGET_DEPLOY_DIR}" ]; then
+            echo "ERROR: $${TARGET_DEPLOY_DIR} is unset. Source envsetup.sh before running bazel." >&2
+            exit 1
+        fi
+        if [ -z "$${PART_CRYPT_KEY_PATH}" ]; then
+            echo "ERROR: PART_CRYPT_KEY_PATH is unset. Source envsetup.sh before running bazel." >&2
+            exit 1
+        fi
+
+        mkdir -p $${TARGET_DEPLOY_DIR}/fpt $${TARGET_DEPLOY_DIR}/ivf
+
+        # Step 1: Pack HPACK key material (reads FLASH_MODEL env var)
+        cd $$HPACK
+        bash mk_pkg.sh $$FLASH_MODEL
+        cd $$FPT
+
+        # Step 2a: Copy flash_key.pkg to TARGET_DEPLOY_DIR/fpt/ before calling gen_fpt.py.
+        # fpt.json / fpt_nose.json / fpt_L0.json all reference:
+        #   "$${TARGET_DEPLOY_DIR}/fpt/flash_key.pkg"
+        # Native mk_fpt() does this as its first copy step.
+        cp $$FPT/flash_key.pkg $${TARGET_DEPLOY_DIR}/fpt/flash_key.pkg
+
+        # Step 2b: Generate FPT images (reads GPT_CONFIG, PRODUCT_IMAGE_DIR, TARGET_DEPLOY_DIR)
+        python3 gen_fpt.py -f fips/fpt_nose.json
+        python3 gen_fpt.py -f fips/fpt.json
+        python3 gen_fpt.py -f fips/fpt_L0.json
+
+        # Step 3: Add MACs via hb_pack.py
+        export HPACK_KEY_PATH=$${PART_CRYPT_KEY_PATH}/hpack/
+        cd $$HPACK
+        python3 scripts/hb_pack.py add_mac:L2:fpt $${TARGET_DEPLOY_DIR}/fpt/fpt.bin configs/fpt_gd25.json
+        python3 scripts/hb_pack.py add_mac:L0:fpt $${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin configs/fpt_gd25.json
+
+        # Collect outputs
+        cp $${TARGET_DEPLOY_DIR}/fpt/fpt_nose.bin  $$OUTDIR/fpt_nose.bin
+        cp $${TARGET_DEPLOY_DIR}/fpt/fpt.bin       $$OUTDIR/fpt.bin
+        cp $${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin    $$OUTDIR/fpt_L0.bin
+        cp $$FPT/flash_key.pkg                     $$OUTDIR/flash_key.pkg.out
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)

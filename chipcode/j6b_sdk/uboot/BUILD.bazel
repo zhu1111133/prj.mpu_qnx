@@ -1,0 +1,54 @@
+"""
+chipcode/j6b_sdk/uboot — U-Boot bootloader for J6B MPC4.
+
+Wraps the existing U-Boot Makefile build as a Bazel genrule.
+The user only invokes:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/uboot:uboot
+
+Outputs:
+  u-boot.bin       — main U-Boot image
+  u-boot-spl.bin   — SPL (secondary program loader)
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "uboot",
+    srcs = glob(
+        ["**"],
+        exclude = [
+            "**/*.pyc",
+            "**/__pycache__/**",
+            ".git/**",
+        ],
+    ),
+    outs = [
+        "u-boot.bin",
+        "u-boot-spl.bin",
+    ],
+    cmd = """
+        set -e
+        WSROOT=$$PWD
+        UBOOT=$$WSROOT/chipcode/j6b_sdk/uboot
+        # Use absolute OUTDIR — $(@D) is relative to execroot, so it breaks after any cd.
+        OUTDIR=$$WSROOT/$(@D)
+
+        # Out-of-tree build directory (avoids polluting source tree)
+        BUILD_DIR=$$(mktemp -d)
+
+        cd $$UBOOT
+        make ARCH=arm O=$$BUILD_DIR hobot_j6b_mpc4_defconfig
+        make ARCH=arm O=$$BUILD_DIR CROSS_COMPILE=$$CROSS_COMPILE -j$$(nproc)
+
+        cp $$BUILD_DIR/u-boot.bin         $$OUTDIR/u-boot.bin
+        cp $$BUILD_DIR/spl/u-boot-spl.bin $$OUTDIR/u-boot-spl.bin
+        rm -rf $$BUILD_DIR
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "uboot_module",
+    actual = ":uboot",
+)

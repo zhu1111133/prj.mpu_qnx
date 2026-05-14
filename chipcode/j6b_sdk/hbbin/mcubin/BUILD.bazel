@@ -1,0 +1,49 @@
+"""
+chipcode/j6b_sdk/hbbin/mcubin — Pre-built MCU binaries (SBL + MCU firmware).
+
+Mirrors native: mk_mcubin() in hbbin/build.sh which copies:
+  - sbl/debug/*           → TARGET_DEPLOY_DIR/sbl/
+  - mcu_product_debug/*   → TARGET_DEPLOY_DIR/mcu/J6_MCU_ALL/
+  - mcu/*                 → TARGET_DEPLOY_DIR/mcu/
+
+All binaries are pre-built (no compilation performed).
+The default alias targets debug mode, matching HR_TARGET_MODE=debug in out/.config.
+
+Build:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/mcubin:mcubin
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "mcubin_debug",
+    srcs = glob(
+        [
+            "sbl/debug/**",
+            "mcu_product_debug/**",
+            "mcu/**",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "mcubin_release",
+    srcs = glob(
+        [
+            "sbl/release/**",
+            "mcu_product_release/**",
+            "mcu/**",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+)
+
+# Default: debug mode (HR_TARGET_MODE=debug in out/.config)
+alias(
+    name = "mcubin",
+    actual = ":mcubin_debug",
+    visibility = ["//visibility:public"],
+)

@@ -7,11 +7,33 @@ Build all boot components:
 
 package(default_visibility = ["//visibility:public"])
 
-# boot_libs is a convenience alias listing all boot DTB targets.
+# Pre-built BL31 firmware binary (debug mode).
+# Mirrors native: mk_bl31() copies hbbin/boot/j6b/debug/bl31.bin → TARGET_DEPLOY_DIR/bl31/
+filegroup(
+    name = "bl31_debug",
+    srcs = ["j6b/debug/bl31.bin"],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "bl31_release",
+    srcs = ["j6b/release/bl31.bin"],
+    visibility = ["//visibility:public"],
+)
+
+# Default: debug mode (HR_TARGET_MODE=debug in out/.config)
+alias(
+    name = "bl31_bin",
+    actual = ":bl31_debug",
+    visibility = ["//visibility:public"],
+)
+
+# boot_libs: all boot deliverables — bl31.bin + hobot-j6b-bl31.dtb
 # Only j6b is built in debug-qnx-64; j6e has no native build/hbbin output.
 filegroup(
     name = "boot_libs",
     srcs = [
+        ":bl31_bin",
         "//chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts:bl31_dtb",
     ],
     visibility = ["//visibility:public"],

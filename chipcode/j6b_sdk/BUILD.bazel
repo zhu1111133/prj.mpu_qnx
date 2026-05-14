@@ -1,1 +1,24 @@
 # Package marker for chipcode/j6b_sdk — Bazel targets live under subdirectories.
+
+package(default_visibility = ["//visibility:public"])
+
+# ---------------------------------------------------------------------------
+# all_modules — top-level aggregator replacing `paral_build.py build all`.
+#
+# Builds every migrated component in one command:
+#   bazel build --config=qnx_aarch64 //chipcode/j6b_sdk:all_modules
+#
+# Extend this list as more components are migrated from native/Make/CMake.
+# ---------------------------------------------------------------------------
+filegroup(
+    name = "all_modules",
+    srcs = [
+        # External C/C++ libraries (liblog, zlib, cjson, jsoncpp, hpatchz, etc.)
+        "//chipcode/j6b_sdk/external:external_module",
+        # hbbin components (boot, qnxdts, ddr, mcubin, fpt, hsm, keyimage, static_config, misc, scp, r52stl, benchmark)
+        "//chipcode/j6b_sdk/hbbin:hbbin_module",
+        # U-Boot bootloader (genrule wrapping make)
+        "//chipcode/j6b_sdk/uboot:uboot_module",
+    ],
+    visibility = ["//visibility:public"],
+)

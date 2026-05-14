@@ -1,0 +1,16 @@
+"""
+chipcode/j6b_sdk/hbbin/scp — Pre-built SCP (System Control Processor) binary.
+
+Mirrors native: mk_scp() copies scp/ → TARGET_DEPLOY_DIR/
+
+Build:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/hbbin/scp:scp
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "scp",
+    srcs = glob(["*.bin"]),
+    visibility = ["//visibility:public"],
+)

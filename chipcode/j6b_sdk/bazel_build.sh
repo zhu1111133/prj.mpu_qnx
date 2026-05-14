@@ -2,8 +2,8 @@
 #Copyright: Horizon Robotic
 #Function: This script is the build highlevel interface.
 
-if [ -f ${HR_TOP_DIR}/../../boschadpter/scripts/extbuild.sh ]; then
-    source ${HR_TOP_DIR}/../../boschadpter/scripts/extbuild.sh
+if [ -f ${HR_TOP_DIR}/../../boschadpter/scripts/bazel/extbuild.sh ]; then
+    source ${HR_TOP_DIR}/../../boschadpter/scripts/bazel/extbuild.sh
 fi
 
 # Does the capture script fail to execute
@@ -645,7 +645,7 @@ function build_clean
 		echo "(e.g.) clean kernel, run \"bazel_build.sh clean kernel\""
 		return
 	fi
-    echo "==========Start clean $1 module==========="
+    echo "==========Start clean bazel output==========="
 
 	bazel clean
 
@@ -660,8 +660,8 @@ function build_cleanall
 		echo "(e.g.) clean all, run \"build.sh cleanall\""
 		return
 	fi
-	echo "==========Start clean all module==========="
-	paral_build.py clean all
+	echo "==========Start clean all external dependencies==========="
+	bazel clean --expunge
 
 	rm -rf ${OUTPUT_HBROOTFS_DIR}
 	finish_build
