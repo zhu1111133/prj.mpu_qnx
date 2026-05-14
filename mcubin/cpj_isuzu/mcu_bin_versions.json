@@ -2,7 +2,7 @@
   "conan_user": "mpc4_mcu",
   "conan_channel": "test",
   "versions": {
-    "cpj_isuzu_app_2b": "20260514+83479+2b9b7492",
-    "ppj_fvg4_sbl": "20260514+83479+2b9b7492"
+    "cpj_isuzu_app_2b": "20260514+83578+f334f8b3",
+    "ppj_fvg4_sbl": "20260514+83578+f334f8b3"
   }
 }
