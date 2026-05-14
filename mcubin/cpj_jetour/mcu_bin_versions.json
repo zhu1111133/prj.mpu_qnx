@@ -1,0 +1,9 @@
+{
+  "conan_user": "mpc4_mcu",
+  "conan_channel": "test",
+  "versions": {
+    "cpj_jetour_app_1b": "20260514+83702+7bf7f2d3",
+    "cpj_jetour_app_1bb_b2": "20260514+83702+7bf7f2d3",
+    "ppj_fvg4_sbl": "20260514+83702+7bf7f2d3"
+  }
+}
