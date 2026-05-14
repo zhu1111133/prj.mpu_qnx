@@ -66,6 +66,7 @@ class Mpc4MpuConanfile(ConanFile):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
             #integrate QNX toolchain
             # self.requires("qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release")
+            self.requires("libcxx-bosch/1.0-pre4")
             self.requires("qnx_toolchain/2.0.0@horizon_sdk/release")
             # integrate VRTE packages: SDK, target and VRTEB
             self.requires("prp-class1-sdk-package-conan2/23.4.1@vrte-ci-prj13/stable")
@@ -93,6 +94,11 @@ class Mpc4MpuConanfile(ConanFile):
 
     def generate(self):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
+            # Get the path to the libcxx package
+            libcxx_dep = self.dependencies["libcxx-bosch"]
+            #libcxx_package_path = os.path.join(libcxx_dep.package_folder, "libcxx")
+            libcxx_package_path = libcxx_dep.package_folder
+
             ### QNX toolchain integration ###
             # Get the path to the qnx_toolchain package
             qnx_dep = self.dependencies["qnx_toolchain"]
@@ -103,6 +109,9 @@ class Mpc4MpuConanfile(ConanFile):
             qnxsdp_env_path = os.path.join(qnx_package_path, "qnxsdp-env.sh")
             with open("qnxsdp_setup.sh", "w") as f:
                 f.write(f"#!/bin/bash\n")
+                f.write(f"# Bosch libcxx library\n")
+                f.write(f"export LIBCXX_PATH=\"{libcxx_package_path}\"\n")
+                f.write(f"echo LIBCXX_PATH=$LIBCXX_PATH\n")
                 f.write(f"# QNX toolchain setup\n")
                 f.write(f"export QNX_TOOLCHAIN_PATH=\"{qnx_package_path}\"\n")
                 f.write(f"echo QNX_TOOLCHAIN_PATH=$QNX_TOOLCHAIN_PATH\n")
