@@ -120,13 +120,17 @@ https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/260
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_keyimage_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_serial_scriptAdoptive_changes.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes.patch  --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v02.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v03.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v04.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes_v02.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes_v03.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_secpol_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/flash_patchs/security_fpt_recovery_removal_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/flash_patchs/security_retrycount.patch --whitespace=nowarn
 ```
 ## BSP V2 patches
 Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/819147757/patchV2.zip?version=1&modificationDate=1763454110000&api=v2 <br>
@@ -230,6 +234,7 @@ To build Series variant add option **-b true** to the build commands. Refer belo
 
 ```sh
 ./build.sh -P ppj_fvg4 -b true
+./build.sh -P cpj_byd -b true
 ```
 
 #### cpj_nissan variant

@@ -69,7 +69,7 @@ void SecRequester::stop()
 
 bool SecRequester::ProcessSecureContainerHeader(const String& secureContainerPath,
                                                 const String& headerPath,
-                                                const String& encryptedContainerPath)
+                                                const String& encryptedContainerPath) const
 {
     constexpr auto kHeaderSize = static_cast<std::streamsize>(kSecureHeaderSizeBytes);
     constexpr auto kCopyBufferSize = static_cast<std::streamsize>(kSecurePayloadCopyBufferSizeBytes);
@@ -82,7 +82,7 @@ bool SecRequester::ProcessSecureContainerHeader(const String& secureContainerPat
     }
 
     Array<Char, static_cast<std::size_t>(kHeaderSize)> headerBuffer{};
-    secureContainer.read(headerBuffer.data(), kHeaderSize);
+    std::ignore = secureContainer.read(headerBuffer.data(), kHeaderSize);
     const auto readSize = secureContainer.gcount();
     if (readSize != kHeaderSize)
     {
@@ -99,14 +99,12 @@ bool SecRequester::ProcessSecureContainerHeader(const String& secureContainerPat
         return false;
     }
 
-    headerFile.write(headerBuffer.data(), readSize);
-    // coco begin validated: std::ofstream write to /tmp never fails in UT; disk-full or I/O error cannot be triggered
+    std::ignore = headerFile.write(headerBuffer.data(), readSize);
     if (!headerFile.good())
     {
         Log_Error(m_paraRef.log) << "Failed to write secure header file: " << headerPath;
         return false;
     }
-    // coco end
 
     /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ofstream encryptedContainerFile(encryptedContainerPath.c_str(), std::ios::binary | std::ios::trunc);
@@ -119,21 +117,19 @@ bool SecRequester::ProcessSecureContainerHeader(const String& secureContainerPat
     Array<Char, static_cast<std::size_t>(kCopyBufferSize)> payloadBuffer{};
     while (secureContainer.good())
     {
-        secureContainer.read(payloadBuffer.data(), kCopyBufferSize);
+        std::ignore = secureContainer.read(payloadBuffer.data(), kCopyBufferSize);
         const auto payloadSize = secureContainer.gcount();
         if (payloadSize <= 0)
         {
             break;
         }
 
-        encryptedContainerFile.write(payloadBuffer.data(), payloadSize);
-        // coco begin validated: std::ofstream write to /tmp never fails in UT; disk-full or I/O error cannot be triggered
+        std::ignore = encryptedContainerFile.write(payloadBuffer.data(), payloadSize);
         if (!encryptedContainerFile.good())
         {
             Log_Error(m_paraRef.log) << "Failed to write encrypted container file: " << encryptedContainerPath;
             return false;
         }
-        // coco end
     }
 
     Log_Debug(m_paraRef.log) << "Secure container header generated at: " << headerPath;
@@ -142,7 +138,7 @@ bool SecRequester::ProcessSecureContainerHeader(const String& secureContainerPat
 }
 
 bool SecRequester::ProcessDummySecureContainerPayload(const String& containerFilePath,
-                                                      const String& decryptedFilePath)
+                                                      const String& decryptedFilePath) const
 {
     constexpr auto kHeaderSize = static_cast<std::streamsize>(kSecureHeaderSizeBytes);
     constexpr auto kCopyBufferSize = static_cast<std::streamsize>(kSecurePayloadCopyBufferSizeBytes);
@@ -156,7 +152,7 @@ bool SecRequester::ProcessDummySecureContainerPayload(const String& containerFil
     }
 
     Array<Char, static_cast<std::size_t>(kHeaderSize)> headerBuffer{};
-    secureContainer.read(headerBuffer.data(), kHeaderSize);
+    std::ignore = secureContainer.read(headerBuffer.data(), kHeaderSize);
     const auto readSize = secureContainer.gcount();
     if (readSize != kHeaderSize)
     {
@@ -176,28 +172,26 @@ bool SecRequester::ProcessDummySecureContainerPayload(const String& containerFil
     Array<Char, static_cast<std::size_t>(kCopyBufferSize)> payloadBuffer{};
     while (secureContainer.good())
     {
-        secureContainer.read(payloadBuffer.data(), kCopyBufferSize);
+        std::ignore = secureContainer.read(payloadBuffer.data(), kCopyBufferSize);
         const auto payloadSize = secureContainer.gcount();
         if (payloadSize <= 0)
         {
             break;
         }
 
-        decryptedFile.write(payloadBuffer.data(), payloadSize);
-        // coco begin validated: std::ofstream write to /tmp never fails in UT; disk-full or I/O error cannot be triggered
+        std::ignore = decryptedFile.write(payloadBuffer.data(), payloadSize);
         if (!decryptedFile.good())
         {
             Log_Error(m_paraRef.log) << "Failed to write decrypted payload file: " << decryptedFilePath;
             return false;
         }
-        // coco end
     }
 
     Log_Debug(m_paraRef.log) << "Dummy secure payload generated at: " << decryptedFilePath;
     return true;
 }
 
-UInt32 SecRequester::CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const
+UInt32 SecRequester::CalculateCrc32(const Vector<UInt8>& data, std::size_t length)
 {
     // Initialize the CRC value to 0
     // PRQA S 2811 # Required by zlib API; Z_NULL is the correct null initializer per zlib convention
@@ -210,7 +204,7 @@ UInt32 SecRequester::CalculateCrc32(const Vector<UInt8>& data, std::size_t lengt
     return static_cast<UInt32>(crc);
 }
 
-bool SecRequester::VerifySecureHeaderCrc(const String& headerPath)
+bool SecRequester::VerifySecureHeaderCrc(const String& headerPath) const
 {
     std::ifstream headerFile(headerPath.c_str(), std::ios::binary);
     if (!headerFile.is_open())
@@ -219,7 +213,7 @@ bool SecRequester::VerifySecureHeaderCrc(const String& headerPath)
         return false;
     }
 
-    headerFile.seekg(0, std::ios::end);
+    std::ignore = headerFile.seekg(0, std::ios::end);
     const auto headerSize = headerFile.tellg();
     if (headerSize <= 0)
     {
@@ -227,16 +221,15 @@ bool SecRequester::VerifySecureHeaderCrc(const String& headerPath)
         return false;
     }
 
-    headerFile.seekg(0, std::ios::beg);
+    std::ignore = headerFile.seekg(0, std::ios::beg);
     Vector<UInt8> headerBytes(static_cast<std::size_t>(headerSize));
-    headerFile.read(reinterpret_cast<Char*>(headerBytes.data()), headerSize);
-    // coco begin validated: ifstream::read always reads exact headerSize bytes from small regular temp files in UT
+    
+    std::ignore = headerFile.read(reinterpret_cast<Char*>(headerBytes.data()), headerSize);// PRQA S 3030 # std::istream::read requires Char*; buffer stores raw binary data safely cast
     if (headerFile.gcount() != headerSize)
     {
         Log_Error(m_paraRef.log) << "Failed to read secure header for CRC check: " << headerPath;
         return false;
     }
-    // coco end
 
     constexpr std::size_t kCrcByteSize = kSecureHeaderCrcSizeBytes;
     if (headerBytes.size() <= kCrcByteSize)
@@ -266,7 +259,7 @@ bool SecRequester::VerifySecureHeaderCrc(const String& headerPath)
     return true;
 }
 
-bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath)
+bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath) const
 {
     constexpr std::size_t kEcdsaByteSize = kSecureHeaderEcdsaSizeBytes;
     std::ifstream headerFile(headerPath.c_str(), std::ios::binary);
@@ -277,7 +270,8 @@ bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const Stri
     }
 
     Vector<UInt8> ecdsaBytes(kEcdsaByteSize);
-    headerFile.read(reinterpret_cast<char*>(ecdsaBytes.data()), static_cast<std::streamsize>(kEcdsaByteSize));
+    
+    std::ignore = headerFile.read(reinterpret_cast<char*>(ecdsaBytes.data()), static_cast<std::streamsize>(kEcdsaByteSize));// PRQA S 3030 # required by std::istream::read for binary data
     const auto readSize = headerFile.gcount();
     if (readSize != static_cast<std::streamsize>(kEcdsaByteSize))
     {
@@ -293,15 +287,13 @@ bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const Stri
         Log_Error(m_paraRef.log) << "Failed to open ECDSA output file: " << ecdsaPath;
         return false;
     }
-
-    ecdsaFile.write(reinterpret_cast<const char*>(ecdsaBytes.data()), static_cast<std::streamsize>(ecdsaBytes.size()));
-    // coco begin validated: std::ofstream write to /tmp never fails in UT; disk-full or I/O error cannot be triggered
+    
+    std::ignore = ecdsaFile.write(reinterpret_cast<const char*>(ecdsaBytes.data()), static_cast<std::streamsize>(ecdsaBytes.size()));// PRQA S 3030 # std::ostream::write requires const char*; binary buffer safely cast
     if (!ecdsaFile.good())
     {
         Log_Error(m_paraRef.log) << "Failed to write ECDSA output file: " << ecdsaPath;
         return false;
     }
-    // coco end
 
     Log_Debug(m_paraRef.log) << "ECDSA data generated at: " << ecdsaPath;
     return true;
@@ -321,16 +313,14 @@ bool SecRequester::ExtractIvFromSecureHeader(const String& headerPath,
         return false;
     }
 
-    headerFile.seekg(kIvOffset, std::ios::beg);
-    // coco begin validated: seekg cannot fail on regular temp files with valid offset in UT
+    std::ignore = headerFile.seekg(kIvOffset, std::ios::beg);
     if (!headerFile.good())
     {
         Log_Error(m_paraRef.log) << "Failed to seek IV offset in secure header: " << headerPath;
         return false;
     }
-    // coco end
-
-    headerFile.read(reinterpret_cast<char*>(iv.data()), kIvSize);
+    
+    std::ignore = headerFile.read(reinterpret_cast<char*>(iv.data()), kIvSize); // PRQA S 3030 # binary read into uint8_t buffer via required API signature
     const auto readSize = headerFile.gcount();
     if (readSize != kIvSize)
     {
@@ -358,16 +348,14 @@ bool SecRequester::ExtractContainerHashFromSecureHeader(const String& headerPath
         return false;
     }
 
-    headerFile.seekg(kContainerHashOffset, std::ios::beg);
-    // coco begin validated: seekg cannot fail on regular temp files with valid offset in UT
+    std::ignore = headerFile.seekg(kContainerHashOffset, std::ios::beg);
     if (!headerFile.good())
     {
         Log_Error(m_paraRef.log) << "Failed to seek container hash offset in secure header: " << headerPath;
         return false;
     }
-    // coco end
-
-    headerFile.read(reinterpret_cast<char*>(containerHash.data()), kContainerHashSize);
+    
+    std::ignore = headerFile.read(reinterpret_cast<char*>(containerHash.data()), kContainerHashSize); // PRQA S 3030 # binary read into buffer; cast required by std::istream
     const auto readSize = headerFile.gcount();
     if (readSize != kContainerHashSize)
     {
@@ -382,13 +370,13 @@ bool SecRequester::ExtractContainerHashFromSecureHeader(const String& headerPath
 }
 
 
-bool SecRequester::SecureContainerPreprocess(const String& container_file_path,
+bool SecRequester::SecureContainerPreprocess(const String& container_file_path, //PRQA S 4678
                                              const String& header_file_path,
                                              const String& encrypted_file_path,
                                              const String& ecdsa_file_path,
                                              Array<UInt8, kSecureHeaderIvSizeBytes>& iv,
                                              Array<UInt8, kSecureHeaderContainerHashSizeBytes>& container_hash,
-                                             DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult)
+                                             DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult) const//PRQA S 4287
 {
     // Step 1. split secure container
     if (!ProcessSecureContainerHeader(container_file_path, header_file_path, encrypted_file_path))
@@ -466,7 +454,7 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
 
     std::ignore = msg;
 
-    const auto sendVerifyResult = [&](SecurityVerifyResult result) {
+    const auto sendVerifyResult = [this, &msg](SecurityVerifyResult result) {
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagSecurityVerifyRes>(result));
     };
         

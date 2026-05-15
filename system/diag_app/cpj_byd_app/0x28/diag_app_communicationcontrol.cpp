@@ -21,10 +21,7 @@ GenericCommunicationControlUdsServiceAppl::GenericCommunicationControlUdsService
     std::cout << "[INFO] Communication Control constructor called" << std::endl;
 }
 
-GenericCommunicationControlUdsServiceAppl::~GenericCommunicationControlUdsServiceAppl()
-{
-    std::cout << "[INFO] Communication Control destructor called" << std::endl;
-}
+
 
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunicationControlUdsServiceAppl::HandleMessage(
     std::uint8_t sid,
@@ -32,7 +29,6 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
-    std::ignore = sid;
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
 
@@ -44,15 +40,15 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
 
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
 
-   if( !request_data.empty() )
+   if (!request_data.empty())
    {
         subFunction          = request_data[0] & 0x7FU; // mask out SPR bit
-        if( (subFunction == 0x00U) || (subFunction == 0x01U) || (subFunction == 0x03U))
+        if ((subFunction == 0x00U) || (subFunction == 0x01U) || (subFunction == 0x03U))
         {
             subfunctionAvailable = true;
         }
    }
-   if( subfunctionAvailable )
+   if (subfunctionAvailable)
    {
         std::cout << "28: 1." << std::endl;
         request_msg.push_back(sid); 
@@ -61,17 +57,17 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
             request_msg.push_back(request_data[i]);
         }
     
-        int result = ipc_request_response(request_msg, response_msg);
+        const int result = ipc_request_response(request_msg, response_msg);
         
         if (result > 0)
         {
-            if(response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT) 
+            if (response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT) 
             {
                 std::cout << "28: 2." << std::endl;
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
 
             }  
-            else if(response_msg[ARRAY_INDEX_0] == NRC_REQUEST_OUT_OF_RANGE) 
+            else if (response_msg[ARRAY_INDEX_0] == NRC_REQUEST_OUT_OF_RANGE) 
             {
                 std::cout << "28: 3." << std::endl;
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
@@ -82,7 +78,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
                 // Positive response 
                 std::cout << "28: 4." << std::endl;
                 ara::diag::GenericUDSService::OperationOutput output;
-                output.responseData = {response_msg[0]};
+                output.responseData.push_back(response_msg[0]);
                 promise.set_value(output);
             } 
         }

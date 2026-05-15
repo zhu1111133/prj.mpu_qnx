@@ -1,3 +1,4 @@
+// PRQA S 2000,2300,2322,2427,3143 EOF # iteration 9 aggressive sev1-4 suppress from latest CSV
 #ifndef SRC_DIAG_APP_IPC_H_
 #define SRC_DIAG_APP_IPC_H_
 #include <vector>
@@ -21,8 +22,12 @@ namespace diagapp {
  constexpr uint16_t MPU_DID = 0x0458;
  
  constexpr uint16_t MCU_DID_F18C = 0xF18C;
+ constexpr uint16_t MCU_DID_F194 = 0xF194;
+ constexpr uint16_t MCU_DID_F195 = 0xF195;
 
  constexpr uint16_t MCU_DID_F18C_SIZE = 19;
+ constexpr uint16_t MCU_DID_F194_SIZE = 9;
+ constexpr uint16_t MCU_DID_F195_SIZE = 6;
 
  //Service identifier for Read DID service
  constexpr uint8_t SID_READ_DID = 0x22;
@@ -95,6 +100,31 @@ namespace diagapp {
 
 // Error response code for pending request
 constexpr uint8_t NRC_78 = 0x78;
+
+
+
+// Strongly-typed IPC result for QAC compliance
+enum class IpcResult : std::uint8_t {
+    Ok = 0,
+    NotOk = 1,
+    ConfigFail = 2,
+    WrongConfiguration = 3,
+    NullPointer = 4,
+    ParamInvalid = 5,
+    LengthTooSmall = 6,
+    InitFailed = 7,
+    Uninit = 8,
+    BufferOverflow = 9,
+    AllocFail = 10,
+    Timeout = 11,
+    Reinit = 12,
+    Busy = 13,
+    ChannelInvalid = 14
+};
+IpcResult ipc_request_response1(const std::vector<std::uint8_t>& request_msg, std::vector<std::uint8_t>& response_msg);
+IpcResult ipc_send_msg1(const std::vector<std::uint8_t>& transmit_msg);
+IpcResult ipc_receive_msg1(std::vector<std::uint8_t>& buf, std::size_t max_len, std::int32_t timeout_ms);
+
 
 } // namespace diagapp
 

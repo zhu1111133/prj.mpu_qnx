@@ -29,6 +29,7 @@
 #include <thread>
 #include <sstream>
 #include "monkey.hpp"
+#include "sourcelocation.hpp"
 #include <set>
 #include <functional>
 #include "ara/ara_core_includes.h" /*PRQA S 1012 ++*/
@@ -92,7 +93,7 @@ using ClockType = std::chrono::system_clock;
 using InstallTriggerCallback = std::function<void()>;
 
 /* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
-#define STUB [[maybe_unused]] const swupdate::debug::Monkey m(__builtin_FILE(), __builtin_FUNCTION(), static_cast<Int32>(__builtin_LINE()), logComponentName())
+#define STUB [[maybe_unused]] const swupdate::debug::Monkey m(swupdate::utl::SourceLocation::current(), logComponentName())
 
 }  // namespace bsw
 }  // namespace bosch

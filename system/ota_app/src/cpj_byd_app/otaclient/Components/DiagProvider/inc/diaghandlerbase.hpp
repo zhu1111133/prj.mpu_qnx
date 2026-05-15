@@ -86,6 +86,7 @@ public:
 
 protected:
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
+    bool safeMapContains(SeqId seqId);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
 

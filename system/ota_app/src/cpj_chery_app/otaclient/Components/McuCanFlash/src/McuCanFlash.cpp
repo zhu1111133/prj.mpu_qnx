@@ -23,6 +23,7 @@
 /* PRQA S 1060 ++ */
 #include "commonconst.hpp"
 #include "typesdefine.hpp"
+#include "otaclient_cmdline.hpp"
 
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/
@@ -106,6 +107,29 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kDiagUpgradeStart,std::bind(&McuCanFlash::McuResponseRID, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetResultInd,std::bind(&McuCanFlash::McuResponseDID, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagReadDidByMcu,std::bind(&McuCanFlash::McuReadDidReqFromDiagProvider, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagSecurityVerify,[this]( Message& msg){
+        // Proper dynamic cast for msg
+        const auto diagResult = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
+        {
+            if (diagResult) {
+                Log_Debug(m_paraRef.log) << "Received security verify event, processing result.";
+                // Use DiagSecurityVerifyRes result to set secResult and error code
+
+                /* PRQA S 1014 ++ */ // QAC suppression: see line 33, 34, 38, 41, 42, 43
+                this->secResult = static_cast<uint8_t>(diagResult->getSecurityVerifyResult());
+                if (this->secResult == 0) {
+                    Log_Debug(m_paraRef.log) << "Security verification successful.";
+                } else {
+                    Log_Warn(m_paraRef.log) << "Security verification failed.";
+                }
+            } else {
+                Log_Debug(m_paraRef.log) << "Received security verify event, but could not cast msg to DiagSecurityVerifyRes.";
+            }
+            this->secRequesterResponseReceived = true;
+            secRequesterConditionVariable.notify_all();
+        }
+
+    });
 
 }
 
@@ -238,8 +262,20 @@ void McuCanFlash::processService34(void){
     memcpy(&Service34_req_data, &McuUDSpayload[0],IPCRecivedDataLength);
     Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
-    Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
-    msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+
+    const auto secureboot_result = ota_is_secureboot();
+    if (secureboot_result.is_secureboot == false) {
+        if (secureboot_result.error != CmdlineParseError::Success) {
+            Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        } else {
+            Log_Info(m_paraRef.log) << "Secure boot disabled, use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        }
+        msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+    } else {
+        Log_Info(m_paraRef.log) << "Secure boot enabled, use secure container path:" << ota_paths::SECURE_CONTAINER_PATH;
+        msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
+    }
+
     Ser34_request_size = Service34_req_data.FileSize;
     /* PRQA S 4117 ++ */ // QAC suppression: see line 77, 174, 254, 375, 381, 487
     Total_Size_recived =0;
