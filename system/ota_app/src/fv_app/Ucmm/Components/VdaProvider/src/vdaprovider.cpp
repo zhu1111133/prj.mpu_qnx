@@ -37,7 +37,8 @@ ara::core::String toString(const SafetyConditionsVectorType& conditions)
     if (!conditions.empty()) {
         auto it = conditions.cbegin();
         ret += (*it);
-        for (++it; it != conditions.cend(); ++it) { /* PRQA S 3360 EOF #RB_DEVIATION_PJ-W3_qacpp_3360 */
+        ++it;
+        for (; it != conditions.cend(); ++it) {
             ret += ", " + (*it);
         }
     }
@@ -54,7 +55,8 @@ ara::core::String toString(const SafetyStatesVectorType& states)
     if (!states.empty()) {
         auto it = states.cbegin();
         ret += SafetyStateStrMap[*it];
-        for (++it; it != states.cend(); ++it) {
+        ++it;
+        for (; it != states.cend(); ++it) {
             ret += ", " + SafetyStateStrMap[*it];
         }
     }

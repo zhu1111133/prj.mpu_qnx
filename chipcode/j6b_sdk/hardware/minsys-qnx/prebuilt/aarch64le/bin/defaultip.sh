@@ -8,6 +8,7 @@ echo "Detected board_id = $board_id"
 
 ## Add customer interface
 if [ -f /opt/eth/defaultip.sh ]; then
+	chmod -R 550 /opt/eth
 	/opt/eth/defaultip.sh
 else
 

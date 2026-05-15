@@ -60,9 +60,6 @@
 
     secpolpush
 
-    #enable secpolgenerate
-    #etc/init.d/enable_secpolgen.sh
-
     #on -u 0 secpolgenerate -v -u -t 50
     on -u 0 secpolgenerate -l -v     #monitoring,restricted,verbose,slog2 mode
 
@@ -81,7 +78,7 @@
     reopen /dev/ser1
 
 	waitfor /dev/pf
-	#enable firewal
+	#enable firewall
 	etc/init.d/firewall.sh &
 
 	[+session] ksh &
@@ -316,8 +313,10 @@ fi
 [uid=6011 gid=6011 perms=644] /etc/pf.os=../../../install/etc/pf.os
 [uid=6010 gid=6010 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
 [uid=0 gid=0 perms=644] /etc/pf_bosch.conf=../../../install/etc/pf_bosch.conf
+@RELEASE_ONLY@ [uid=0 gid=0 perms=644] /etc/pf_plant.conf=../../../install/etc/pf_plant.conf
 [uid=169 gid=169 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
 [uid=361 gid=361 perms=755] /usr/bin/safety_check.sh=../../../install/aarch64le/bin/safety_check.sh
+
 ################################################################################################
 ## PCI
 ################################################################################################
@@ -771,7 +770,7 @@ p_profile_g:x:6144:
 [uid=6002 gid=6002 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
 [uid=6002 gid=6002 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall.sh
-[uid=0 gid=0 perms=0744] /etc/init.d/enable_secpolgen.sh = ../../../install/etc/init.d/enable_secpolgen.sh
+@RELEASE_ONLY@ [uid=0 gid=0 perms=0744] /etc/init.d/firewallplant.sh = ../../../install/etc/init.d/firewallplant.sh
 [uid=347 gid=347 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap
 
 # for emmc booting and root fs mount

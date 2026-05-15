@@ -68,7 +68,7 @@ void AsyncLogWriter::write(const std::shared_ptr<LogContext>& ctx, Logger& logge
         // coco begin validated: pending queue never exceeds maxSize in UT; overflow path not triggered
         if (m_pending.size() > m_maxSize) {
             // too busy to flush to disk, abandon the logs in pending list, instead, add a notification log in it.
-            std::shared_ptr<LogContext> errorCtx = std::make_shared<LogContext>(LogLevel::LError, __builtin_FILE(), __builtin_FUNCTION(), static_cast<bosch::bsw::UInt32>(__builtin_LINE()), "AsyncLogWriter");
+            std::shared_ptr<LogContext> errorCtx = std::make_shared<LogContext>(LogLevel::LError, utl::SourceLocation::current(), "AsyncLogWriter");
             (*errorCtx) << "too busy to write log, abandon " << m_pending.size() << " lines log!!!";
             m_pending.clear();
             /* PRQA S 3803 EOF #RB_DEVIATION_PJ-W3_qacpp_3803 */
