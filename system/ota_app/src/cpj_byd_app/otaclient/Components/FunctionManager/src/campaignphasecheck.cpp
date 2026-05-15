@@ -27,7 +27,6 @@
 #include "message_security.hpp"
 #include "message_da.hpp"
 #include "otaclientpath.hpp"
-#include "otaclient_const.hpp"
 #include "timehelper.hpp"
 
 /* PRQA S 2442,5003 EOF */

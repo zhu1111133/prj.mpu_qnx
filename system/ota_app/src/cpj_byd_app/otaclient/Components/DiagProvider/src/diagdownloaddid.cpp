@@ -23,7 +23,7 @@
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
 #include <ara/diag/generic_data_identifier.h>   /*PRQA S 1012 ++*/
 #include <memory>
-#include <cctype>
+//#include <cctype>
 #include <fstream>
 #include <algorithm>
 #include <array>
@@ -31,7 +31,7 @@
 #include <sstream>
 #include <iomanip>
 
-#include "didmessage.hpp"
+//#include "didmessage.hpp"
 #include "serviceconditiontypes.hpp"
 
 /* PRQA S 2442,5003 EOF */
@@ -147,13 +147,13 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     Log_Debug(m_paraRef.log) << "Policy Check Passed for DID 0x" << std::hex << dataIdentifier;
 
     // Response data of positive respone message
-    switch (dataIdentifier) {
-    default: {
-        Log_Error(m_paraRef.log) << "[DiagDownloadDid] Unsupported DID: " << std::hex << dataIdentifier;
-        promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
-        break;
-    }
-    }
+    //switch (dataIdentifier) {
+    //default: {
+    //    Log_Error(m_paraRef.log) << "[DiagDownloadDid] Unsupported DID: " << std::hex << dataIdentifier;
+    //    promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+    //    break;
+    //}
+    //}
     return future;
 }
 
