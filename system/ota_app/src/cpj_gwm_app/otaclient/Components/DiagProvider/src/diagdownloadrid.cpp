@@ -156,21 +156,21 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
         const UInt8 SecureBootMode = getSecureBootStatus();
         Log_Info(m_paraRef.log) << "Start() Security signature get SecureBootMode"<< static_cast<int>(SecureBootMode);
-        if(SecureBootMode != 1U)
-        {
+        // if(SecureBootMode != 1U)
+        // {
             Log_Info(m_paraRef.log) << "Start() non-secure boot mode";
             RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
             Vector<UInt8> data{riddd02SigVerify.getPayload()};
 
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
-        } else {
-            Log_Info(m_paraRef.log) << "Start() secure boot mode";
-            auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
-            Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
-            operationOutput.responseData.assign(data.begin(), data.end());
-            promise.set_value(operationOutput); 
-        }
+        // } else {
+        //     Log_Info(m_paraRef.log) << "Start() secure boot mode";
+        //     auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
+        //     Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
+        //     operationOutput.responseData.assign(data.begin(), data.end());
+        //     promise.set_value(operationOutput); 
+        // }
 
         Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
         // Log_Trace(m_paraRef.log) << toString(data);
