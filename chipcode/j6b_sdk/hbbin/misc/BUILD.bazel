@@ -17,3 +17,33 @@ filegroup(
     ]),
     visibility = ["//visibility:public"],
 )
+
+# ---------------------------------------------------------------------------
+# misc_deploy — copies misc/ → TARGET_DEPLOY_DIR/misc/
+# Mirrors native: mk_misc() in hbbin/build.sh
+# ---------------------------------------------------------------------------
+genrule(
+    name = "misc_deploy",
+    srcs = [],
+    outs = [
+        "emmc_recovery.img",
+        "flash_recovery_evm.img",
+        "fpt_recovery.img",
+        "misc_a.bin",
+        "ufs_recovery.img",
+    ],
+    cmd = """
+        set -e
+        if [ -z "$${TARGET_DEPLOY_DIR}" ]; then
+            echo "ERROR: TARGET_DEPLOY_DIR is unset." >&2; exit 1
+        fi
+        SRC=$$PWD/chipcode/j6b_sdk/hbbin/misc
+        mkdir -p $${TARGET_DEPLOY_DIR}/misc
+        for f in emmc_recovery.img flash_recovery_evm.img fpt_recovery.img misc_a.bin ufs_recovery.img; do
+            cp $$SRC/$$f $${TARGET_DEPLOY_DIR}/misc/$$f
+            cp $$SRC/$$f $(@D)/$$f
+        done
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)

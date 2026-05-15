@@ -17,22 +17,23 @@ package(default_visibility = ["//visibility:public"])
 filegroup(
     name = "hbbin_module",
     srcs = [
-        # --- boot ---
-        # bl31.bin (pre-built) + hobot-j6b-bl31.dtb (cpp→dtc→bl31_config_parse)
+        # --- boot: bl31.bin → deploy/bl31/ and DTBs → deploy/acore_cfg/ ---
         # native: mk_bl31() + mk_acore_cfg()
-        "//chipcode/j6b_sdk/hbbin/boot:boot_libs",
+        "//chipcode/j6b_sdk/hbbin/boot:bl31_deploy",
+        "//chipcode/j6b_sdk/hbbin/boot:acore_cfg_deploy",
 
         # --- QNX DTS → 11 DTBs ---
         # native: mk_qnxdtb()
         "//chipcode/j6b_sdk/hbbin/qnxdts:qnxdts_dtbs",
 
-        # --- DDR firmware binary (build.py → sigi_build.sh → make → ddrc_init_r52.bin) ---
+        # --- DDR firmware binary (build.py → ddrc_init_r52.bin) → deploy/ddr/ ---
         # native: mk_ddr()
         "//chipcode/j6b_sdk/hbbin/ddr:ddr_bin",
 
-        # --- MCU binaries (pre-built SBL + MCU firmware) ---
-        # native: mk_mcubin()
-        "//chipcode/j6b_sdk/hbbin/mcubin",
+        # --- MCU binaries: SBL → deploy/sbl/, MCU → deploy/mcu/ ---
+        # native: mk_mcubin() → mk_sbl() + mk_mcu()
+        "//chipcode/j6b_sdk/hbbin/mcubin:sbl_deploy",
+        "//chipcode/j6b_sdk/hbbin/mcubin:mcu_deploy",
 
         # --- FPT packages (gen_fpt.py + hb_pack.py MAC) ---
         # native: mk_fpt()
@@ -42,28 +43,32 @@ filegroup(
         # native: mk_hsm()
         "//chipcode/j6b_sdk/hbbin/hsm:hsm_packages",
 
-        # --- Key images (fips / oscca, pre-built) ---
+        # --- Key images (fips, pre-built) → deploy/keyimage/ ---
         # native: mk_keyimage()
-        "//chipcode/j6b_sdk/hbbin/keyimage",
+        "//chipcode/j6b_sdk/hbbin/keyimage:keyimage_deploy",
 
-        # --- Static config binaries (pre-built) ---
+        # --- Static config binaries (pre-built) → deploy/static_config/ ---
         # native: mk_static_bin()
-        "//chipcode/j6b_sdk/hbbin/static_config",
+        "//chipcode/j6b_sdk/hbbin/static_config:static_config_deploy",
 
-        # --- Misc recovery images (pre-built) ---
+        # --- Misc recovery images (pre-built) → deploy/misc/ ---
         # native: mk_misc()
-        "//chipcode/j6b_sdk/hbbin/misc",
+        "//chipcode/j6b_sdk/hbbin/misc:misc_deploy",
 
-        # --- SCP binary (pre-built) ---
+        # --- SCP binary (pre-built) → deploy/scp/ ---
         # native: mk_scp()
-        "//chipcode/j6b_sdk/hbbin/scp",
+        "//chipcode/j6b_sdk/hbbin/scp:scp_deploy",
 
-        # --- R52 STL binary (pre-built) ---
+        # --- R52 STL binary (pre-built) → deploy/r52stl/ ---
         # native: mk_r52stl()
-        "//chipcode/j6b_sdk/hbbin/r52stl",
+        "//chipcode/j6b_sdk/hbbin/r52stl:r52stl_deploy",
 
         # --- Static indicator benchmark (7z archive) ---
         # native: mk_static_indicator_benchmark()
         "//chipcode/j6b_sdk/hbbin/static_indicator_benchmark:static_indicator_benchmark_tool",
+
+        # --- libhb_powman.so.1 → TARGET_DEPLOY_DIR/rootfs/lib/ ---
+        # native: copied in hbbin_module() before ifs-hobot-j6b-r.bin build
+        "//chipcode/j6b_sdk/install/aarch64le/lib:libhb_powman_deploy",
     ],
 )

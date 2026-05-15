@@ -31,3 +31,30 @@ alias(
     actual = ":keyimage_fips",
     visibility = ["//visibility:public"],
 )
+
+# ---------------------------------------------------------------------------
+# keyimage_deploy — copies fips/keyimage.bin → TARGET_DEPLOY_DIR/keyimage/
+# Mirrors native: mk_keyimage() in hbbin/build.sh
+# ---------------------------------------------------------------------------
+genrule(
+    name = "keyimage_deploy",
+    srcs = [],
+    outs = [
+        "keyimage.bin",
+        "keyimage_recovery.bin",
+    ],
+    cmd = """
+        set -e
+        if [ -z "$${TARGET_DEPLOY_DIR}" ]; then
+            echo "ERROR: TARGET_DEPLOY_DIR is unset." >&2; exit 1
+        fi
+        SRC=$$PWD/chipcode/j6b_sdk/hbbin/keyimage/fips
+        mkdir -p $${TARGET_DEPLOY_DIR}/keyimage/recovery
+        cp $$SRC/keyimage.bin          $${TARGET_DEPLOY_DIR}/keyimage/keyimage.bin
+        cp $$SRC/recovery/keyimage.bin $${TARGET_DEPLOY_DIR}/keyimage/recovery/keyimage.bin
+        cp $$SRC/keyimage.bin          $(@D)/keyimage.bin
+        cp $$SRC/recovery/keyimage.bin $(@D)/keyimage_recovery.bin
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)

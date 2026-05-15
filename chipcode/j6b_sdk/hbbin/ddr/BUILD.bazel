@@ -43,7 +43,11 @@ genrule(
             "ddr_cc_rules.bzl",
         ],
     ),
-    outs = ["ddrc_init_r52.bin"],
+    outs = [
+        "ddrc_init_r52.bin",
+        "board_j6b_r52_ddrc.bin",
+        "board_j6b_r52_ddrc_init_r52.bin",
+    ],
     cmd = """
         set -e
         WSROOT=$$PWD
@@ -69,7 +73,18 @@ genrule(
         cd $$DDR
         python3 build.py board_j6b_r52 --re_build -o=$$BUILD_OUT
 
+        # Copy key binaries to Bazel output dir (flat, Bazel-tracked)
         cp $$BUILD_OUT/board_j6b_r52/ddrc_init_r52.bin $$OUTDIR/ddrc_init_r52.bin
+        cp $$BUILD_OUT/board_j6b_r52/ddrc.bin           $$OUTDIR/board_j6b_r52_ddrc.bin
+        cp $$BUILD_OUT/board_j6b_r52/ddrc_init_r52.bin  $$OUTDIR/board_j6b_r52_ddrc_init_r52.bin
+
+        # Deploy to TARGET_DEPLOY_DIR/ddr/ (mirrors native mk_ddr)
+        if [ -n "$${TARGET_DEPLOY_DIR}" ]; then
+            mkdir -p $${TARGET_DEPLOY_DIR}/ddr/board_j6b_r52
+            cp $$BUILD_OUT/board_j6b_r52/ddrc_init_r52.bin $${TARGET_DEPLOY_DIR}/ddr/ddrc_init_r52.bin
+            cp $$BUILD_OUT/board_j6b_r52/ddrc.bin           $${TARGET_DEPLOY_DIR}/ddr/board_j6b_r52/ddrc.bin
+            cp $$BUILD_OUT/board_j6b_r52/ddrc_init_r52.bin  $${TARGET_DEPLOY_DIR}/ddr/board_j6b_r52/ddrc_init_r52.bin
+        fi
     """,
     local = True,
     visibility = ["//visibility:public"],

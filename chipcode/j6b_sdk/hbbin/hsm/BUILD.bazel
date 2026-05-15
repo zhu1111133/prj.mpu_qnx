@@ -26,10 +26,14 @@ package(default_visibility = ["//visibility:public"])
 # ---------------------------------------------------------------------------
 # hsm_packages — calls mk_pkg.sh to produce HSM firmware packages.
 #
-# Outputs:
-#   cmd_load_hsmfw    — HSM load command binary
-#   cmd_exit_hsmfw    — HSM exit command binary
-#   hsmfw_se.pkg      — HSM secure-element firmware package
+# Outputs in TARGET_DEPLOY_DIR/hsm/ (L2 key):
+#   cmd_load_hsmfw, cmd_exit_hsmfw, hsmfw_se.pkg
+# Outputs in TARGET_DEPLOY_DIR/hsm/ (L0 zero-key):
+#   cmd_load_hsmfw_L0, cmd_exit_hsmfw_L0, hsmfw_se_L0.pkg
+# Outputs in TARGET_DEPLOY_DIR/hsm_ohp/ (L4 OHP key):
+#   cmd_load_hsmfw, cmd_exit_hsmfw, hsmfw_se.pkg
+# Outputs in TARGET_DEPLOY_DIR/hsm_testkey/ (testkey copies from mk_pkg.sh):
+#   cmd_load_hsmfw, cmd_exit_hsmfw, hsmfw_se.pkg
 #
 # Requires these --action_env values (set via .bazelrc or environment):
 #   PART_CRYPT_KEY_PATH, PART_BUILD_WITH_KMS_KEYS, TARGET_DEPLOY_DIR,
@@ -44,9 +48,22 @@ genrule(
         "mk_pkg.sh",
     ]),
     outs = [
+        # hsm/ L2 (standard key)
         "cmd_load_hsmfw",
         "cmd_exit_hsmfw",
         "hsmfw_se.pkg",
+        # hsm/ L0 (zero-key variants)
+        "cmd_load_hsmfw_L0",
+        "cmd_exit_hsmfw_L0",
+        "hsmfw_se_L0.pkg",
+        # hsm_ohp/ L4 (OHP)
+        "hsm_ohp_cmd_load_hsmfw",
+        "hsm_ohp_cmd_exit_hsmfw",
+        "hsm_ohp_hsmfw_se.pkg",
+        # hsm_testkey/ (testkey copies)
+        "hsm_testkey_cmd_load_hsmfw",
+        "hsm_testkey_cmd_exit_hsmfw",
+        "hsm_testkey_hsmfw_se.pkg",
     ],
     cmd = """
         set -e
@@ -86,10 +103,22 @@ genrule(
         cd $$HSM
         bash mk_pkg.sh
 
-        # Collect outputs from TARGET_DEPLOY_DIR/hsm/
-        cp $${TARGET_DEPLOY_DIR}/hsm/cmd_load_hsmfw $$OUTDIR/cmd_load_hsmfw
-        cp $${TARGET_DEPLOY_DIR}/hsm/cmd_exit_hsmfw $$OUTDIR/cmd_exit_hsmfw
-        cp $${TARGET_DEPLOY_DIR}/hsm/hsmfw_se.pkg   $$OUTDIR/hsmfw_se.pkg
+        # Collect outputs — hsm/ L2
+        cp $${TARGET_DEPLOY_DIR}/hsm/cmd_load_hsmfw    $$OUTDIR/cmd_load_hsmfw
+        cp $${TARGET_DEPLOY_DIR}/hsm/cmd_exit_hsmfw    $$OUTDIR/cmd_exit_hsmfw
+        cp $${TARGET_DEPLOY_DIR}/hsm/hsmfw_se.pkg      $$OUTDIR/hsmfw_se.pkg
+        # hsm/ L0 (zero-key)
+        cp $${TARGET_DEPLOY_DIR}/hsm/cmd_load_hsmfw_L0 $$OUTDIR/cmd_load_hsmfw_L0
+        cp $${TARGET_DEPLOY_DIR}/hsm/cmd_exit_hsmfw_L0 $$OUTDIR/cmd_exit_hsmfw_L0
+        cp $${TARGET_DEPLOY_DIR}/hsm/hsmfw_se_L0.pkg   $$OUTDIR/hsmfw_se_L0.pkg
+        # hsm_ohp/ L4
+        cp $${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_load_hsmfw $$OUTDIR/hsm_ohp_cmd_load_hsmfw
+        cp $${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_exit_hsmfw $$OUTDIR/hsm_ohp_cmd_exit_hsmfw
+        cp $${TARGET_DEPLOY_DIR}/hsm_ohp/hsmfw_se.pkg   $$OUTDIR/hsm_ohp_hsmfw_se.pkg
+        # hsm_testkey/ (testkey copies)
+        cp $${TARGET_DEPLOY_DIR}/hsm_testkey/cmd_load_hsmfw $$OUTDIR/hsm_testkey_cmd_load_hsmfw
+        cp $${TARGET_DEPLOY_DIR}/hsm_testkey/cmd_exit_hsmfw $$OUTDIR/hsm_testkey_cmd_exit_hsmfw
+        cp $${TARGET_DEPLOY_DIR}/hsm_testkey/hsmfw_se.pkg   $$OUTDIR/hsm_testkey_hsmfw_se.pkg
     """,
     local = True,
     visibility = ["//visibility:public"],

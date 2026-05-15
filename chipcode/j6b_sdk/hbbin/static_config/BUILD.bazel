@@ -17,3 +17,46 @@ filegroup(
     ]),
     visibility = ["//visibility:public"],
 )
+
+# ---------------------------------------------------------------------------
+# static_config_deploy — copies static_config/ → TARGET_DEPLOY_DIR/static_config/
+# Mirrors native: mk_static_bin() in hbbin/build.sh
+# ---------------------------------------------------------------------------
+genrule(
+    name = "static_config_deploy",
+    srcs = [],
+    outs = [
+        "j6b_static_config.json",
+        "static_config_1b.bin",
+        "static_config_1b_ion_ext.bin",
+        "static_config_1bb_b2.bin",
+        "static_config_1bb_c0.bin",
+        "static_config_2b.bin",
+        "static_config_2b_b1.bin",
+        "static_config_2bb_b1_svc.bin",
+        "static_config_2bb_b2.bin",
+        "static_config_2bb_b2_svc.bin",
+        "static_config_2bb_c0.bin",
+        "static_config_2bb_chery.bin",
+    ],
+    cmd = """
+        set -e
+        if [ -z "$${TARGET_DEPLOY_DIR}" ]; then
+            echo "ERROR: TARGET_DEPLOY_DIR is unset." >&2; exit 1
+        fi
+        SRC=$$PWD/chipcode/j6b_sdk/hbbin/static_config
+        mkdir -p $${TARGET_DEPLOY_DIR}/static_config
+        for f in j6b_static_config.json \\
+                 static_config_1b.bin static_config_1b_ion_ext.bin \\
+                 static_config_1bb_b2.bin static_config_1bb_c0.bin \\
+                 static_config_2b.bin static_config_2b_b1.bin \\
+                 static_config_2bb_b1_svc.bin static_config_2bb_b2.bin \\
+                 static_config_2bb_b2_svc.bin static_config_2bb_c0.bin \\
+                 static_config_2bb_chery.bin; do
+            cp $$SRC/$$f $${TARGET_DEPLOY_DIR}/static_config/$$f
+            cp $$SRC/$$f $(@D)/$$f
+        done
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)

@@ -14,3 +14,25 @@ filegroup(
     srcs = glob(["*.bin"]),
     visibility = ["//visibility:public"],
 )
+
+# ---------------------------------------------------------------------------
+# r52stl_deploy — copies r52stl.bin → TARGET_DEPLOY_DIR/r52stl/
+# Mirrors native: mk_r52stl() in hbbin/build.sh
+# ---------------------------------------------------------------------------
+genrule(
+    name = "r52stl_deploy",
+    srcs = [],
+    outs = ["r52stl_out.bin"],
+    cmd = """
+        set -e
+        if [ -z "$${TARGET_DEPLOY_DIR}" ]; then
+            echo "ERROR: TARGET_DEPLOY_DIR is unset." >&2; exit 1
+        fi
+        SRC=$$PWD/chipcode/j6b_sdk/hbbin/r52stl/r52stl.bin
+        mkdir -p $${TARGET_DEPLOY_DIR}/r52stl
+        cp $$SRC $${TARGET_DEPLOY_DIR}/r52stl/r52stl.bin
+        cp $$SRC $(@D)/r52stl_out.bin
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)
