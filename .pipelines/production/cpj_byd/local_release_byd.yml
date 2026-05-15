@@ -99,11 +99,11 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: false
       unittests:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["ut_gcc"]
+        unittest_variants: ["ut_gcc_cpj_byd"]
         splunk_upload: false
         artifactory_upload: false
       taco:

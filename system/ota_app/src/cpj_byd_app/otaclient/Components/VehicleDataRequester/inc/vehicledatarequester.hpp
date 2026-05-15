@@ -106,7 +106,6 @@ private:
     UInt8 reqGearPosition();
     UInt16 reqVoltage();
     void reqMcuSoftwareVersion();
-    void processVehicleData(const Vector<UInt8>& data);
 
     // Initialize IPC channel
     Bool initialize_ipc();

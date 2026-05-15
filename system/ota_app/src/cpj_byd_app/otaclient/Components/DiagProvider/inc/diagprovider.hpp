@@ -128,11 +128,12 @@ private:
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
+    bool safeMapContains(SeqId seqId) const;
     bool SigVerificationResult{false};
 
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
-    std::mutex m_promiseMapMutex{};            /// protects m_promiseMap
+    mutable std::mutex m_promiseMapMutex{};            /// protects m_promiseMap
     ComponentParameterRef& m_paraRef;
     DiagDownloadRequester::Ptr m_diagDownloadRequest;
     UInt8 m_expectedTransferDataSeq;

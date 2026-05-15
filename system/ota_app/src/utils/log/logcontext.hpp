@@ -25,6 +25,7 @@
 #include <sstream>
 #include <memory>
 
+#include "sourcelocation.hpp"
 #include "stream.hpp"
 #include "typesdefine.hpp"
 
@@ -63,6 +64,7 @@ public:
     using Ptr = std::shared_ptr<LogContext>;
 
     LogContext(const LogLevel level, const Char* file, const Char* function, UInt32 line, const Char* module);
+    LogContext(LogLevel level, const utl::SourceLocation& location, const Char* module);
 
 public:
     /**

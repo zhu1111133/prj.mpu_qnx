@@ -30,6 +30,11 @@ namespace bsw
 {
 namespace swupdate
 {
+namespace utl
+{
+class SourceLocation;
+}  // namespace utl
+
 namespace debug
 {
 // redefine for typesdefine.hpp include "monkey.hpp"
@@ -38,6 +43,7 @@ class Monkey
 {
 public:
     Monkey(const char* fileName, const char* functionName, Int32 line, const char* module);
+    Monkey(const utl::SourceLocation& location, const char* module);
     Monkey(Monkey&) = delete;
     Monkey& operator=(const Monkey&) = delete;
     virtual ~Monkey();

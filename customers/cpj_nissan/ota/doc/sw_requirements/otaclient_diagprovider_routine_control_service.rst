@@ -53,6 +53,13 @@ The following chapter describes all requirements for `OTA dia routine control se
 
    The SW shall send a positive response for the subfunction 01 (StartRoutine) when a valid routine identifier is provided and the routine is successfully stopped.
 
+   Implementation note (secureboot):
+
+   .. code-block:: text
+
+      secureboot disabled  ->  signature verify step is skipped; positive response is returned directly.
+      secureboot enabled   ->  signature data (384 bytes RSA3K) is verified against the downloaded package.
+
    .. code-block:: text
 
       Send: 31 01 DD 02 XX XX XX ... (384 byte of RSA3K data)
@@ -75,6 +82,13 @@ The following chapter describes all requirements for `OTA dia routine control se
    :da_cfr_index: Low
 
    The SW shall send a positive response for the subfunction 01 (StartRoutine) when a valid routine identifier is provided and the routine is successfully stopped.
+
+   Implementation note (secureboot path selection):
+
+   .. code-block:: text
+
+      secureboot disabled  ->  install triggered with /ota/bsw/update.zip     (SW_PACKAGE_PATH)
+      secureboot enabled   ->  install triggered with /ota/bsw/update_dec.zip  (SECURE_DECRYPT_CONTAINER_PATH)
 
    .. code-block:: text
 
@@ -166,6 +180,10 @@ The following chapter describes all requirements for `OTA dia routine control se
                                  - Expected positive response: 71 01 02 A0 20 0B
                               e) Send 31 01 02 A0 04 (ChangeToCopyingInProgress from Idle)
                                  - Expected positive response: 71 01 02 A0 20 02
+                              f) After any 31 01 02 A0 XX (Start), send 31 03 02 A0 (RequestResults)
+                                 - Expected positive response: 71 03 02 A0 RI SF
+                                   where RI and SF mirror the routineInfo and statusFlag bytes
+                                   from the most recent 31 01 02 A0 response
    :da_cfr_index: Low
 
    The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0x02A0,
@@ -226,6 +244,27 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x82 = UpdateErrorDetected
                0x83 = RollBackInProgress
                0x84 = RollbackComplete
+
+      Response code (31 03 – RequestResults):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    | SF    |
+         | 71    | 03    | 02     | A0     | XX    | YY    |
+
+         Byte Description:
+            RI (XX) - mirrors the cached routineInfo from the most recent 31 01 02 A0 response.
+            SF (YY) - mirrors the cached statusFlag from the most recent 31 01 02 A0 response.
+               The SW stores both bytes in DiagProvider::m_rid_02A0_LastIndicates and
+               m_rid_02A0_LastStatus (defaults: 0x21 / 0x00) and returns them verbatim.
+
+      Implementation note:
+         - The last RoutineInfo and statusFlag from any 31 01 02 A0 execution are cached in
+           DiagProvider::m_rid_02A0_LastIndicates and DiagProvider::m_rid_02A0_LastStatus.
+         - 31 03 02 A0 (RequestResults) replays these two cached bytes without re-executing
+           the FOTA status change logic.
+         - ChangeRequest 0x02 (ChangeToCopyingInProgress from InstallationInProgress) and
+           ChangeRequest 0x04 (ChangeToCopyingInProgress from Idle) trigger a software install.
+           When secureboot is enabled (hobotboot.secureboot=1), the install uses
+           SECURE_DECRYPT_CONTAINER_PATH (/ota/bsw/update_dec.zip); otherwise
+           SW_PACKAGE_PATH (/ota/bsw/update.zip) is used.
 
 
 .. req-sw:: RoutineControl service for FOTA system reset (RID 02A4)
@@ -329,6 +368,10 @@ The following chapter describes all requirements for `OTA dia routine control se
                               b) Send 31 01 02 A2 02 (select Bank B)
                                  - Expected positive response: 71 01 02 A2 20 02
                               c) If the boot chain set fails, expected response: 71 01 02 A2 21 XX
+                              d) After sending 31 01 02 A2 XX (Start), send 31 03 02 A2 (RequestResults)
+                                 - Expected positive response: 71 03 02 A2 RI BN
+                                   where RI and BN mirror the routineInfo and bankNumber bytes
+                                   from the most recent 31 01 02 A2 response
    :da_cfr_index: Low
 
    The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0x02A2,
@@ -438,6 +481,23 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x01 = Bank A
                0x02 = Bank B
 
+      Response code (31 03 – RequestResults):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    | BN    |
+         | 71    | 03    | 02     | A2     | XX    | YY    |
+
+         Byte Description:
+            RI (XX) - mirrors the cached routineInfo from the most recent 31 01 02 A2 response.
+            BN (YY) - mirrors the cached bankNumber from the most recent 31 01 02 A2 response.
+               The SW stores both bytes in DiagProvider::m_rid_02A2_LastIndicates and
+               m_rid_02A2_LastBank (defaults: 0x21 / 0x01) and returns them verbatim.
+
+      Implementation note:
+         - The result of the most recent 31 01 02 A2 (StartRoutine) — set via
+           diagNissanSwitchRequestCallback() — is cached in DiagProvider::m_rid_02A2_LastIndicates
+           and DiagProvider::m_rid_02A2_LastBank.
+         - 31 03 02 A2 (RequestResults) replays these two cached bytes without re-executing
+           the bank-switch logic.
+
 
 .. req-sw:: RoutineControl service for switch boot chain to opposite bank (RID C002)
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_10
@@ -456,6 +516,10 @@ The following chapter describes all requirements for `OTA dia routine control se
                                  - Expected positive response: 71 01 C0 02 20
                               c) If the current active bank cannot be determined or the switch fails,
                                  expected response: 71 01 C0 02 21
+                              d) After sending 31 01 C0 02 (Start), send 31 03 C0 02 (RequestResults)
+                                 - Expected positive response: 71 03 C0 02 XX
+                                   where XX mirrors the routineInfo byte from the most recent
+                                   31 01 C0 02 response (0x20 if switch succeeded, 0x21 if failed)
    :da_cfr_index: Low
 
    The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0xC002,
@@ -499,9 +563,20 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x21 = Failure    (current bank unknown, or ota_tool call failed)
                0x22 = Inprogress
 
+      Response code (31 03 – RequestResults):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
+         | 71    | 03    | C0     | 02     | XX    |
+
+         Byte Description:
+            RI (XX) - mirrors the cached routineInfo from the most recent 31 01 C0 02 response.
+               The SW stores the result in DiagProvider::m_rid_C002_LastResult
+               (default 0x21) and returns it verbatim.
+
       Implementation note:
          - Current bank is read via DiagGetActiveBootChainReq / diagGetActiveBootChainReq().get().
          - out.bootchain returns "A" or "B"; any other value (empty/unknown) results in RI = 0x21.
+         - The result of the most recent 31 01 C0 02 execution is cached in
+           DiagProvider::m_rid_C002_LastResult and replayed verbatim by 31 03 C0 02.
 
 .. req-sw:: RoutineControl service for self check / digest verify (RID FF06)
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_11
@@ -520,9 +595,16 @@ The following chapter describes all requirements for `OTA dia routine control se
                                  - Expected positive response: 71 01 FF 06 21 01 (error / cannot compute)
    :da_cfr_index: Low
 
-   The SW shall compute the SHA-256 hash of the software package file at ``SW_PACKAGE_PATH`` (``/ota/bsw/update.zip``)
-   using the Poco SHA2Engine library, convert the digest to a 64-character uppercase hex string, and compare it
-   with the value stored in persistence slot ``DID_FD01`` (written by service 2E FD01).
+   The SW shall compute the SHA-256 hash of the software package file using the Poco SHA2Engine library,
+   convert the digest to a 64-character uppercase hex string, and compare it with the value stored in
+   persistence slot ``DID_FD01`` (written by service 2E FD01).
+
+   The file path used for hashing depends on the secureboot state:
+
+   .. code-block:: text
+
+      secureboot disabled  ->  hash /ota/bsw/update.zip      (SW_PACKAGE_PATH)
+      secureboot enabled   ->  hash /ota/bsw/update_dec.zip  (SECURE_DECRYPT_CONTAINER_PATH)
 
    The computed hash shall be printed via Log_Debug for traceability.
 
@@ -566,13 +648,16 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x01 = Failed  (computed SHA-256 does NOT match DID_FD01 stored digest)
 
       Implementation note:
+         - The file path is selected at runtime via ota_is_secureboot():
+              secureboot disabled  ->  SW_PACKAGE_PATH            (/ota/bsw/update.zip)
+              secureboot enabled   ->  SECURE_DECRYPT_CONTAINER_PATH (/ota/bsw/update_dec.zip)
          - SHA-256 is computed with Poco::SHA2Engine256 via Poco::DigestStream and Poco::FileInputStream.
          - The digest is converted to 64 uppercase hex characters before comparison.
          - The stored digest in slot "DID_FD01" is also a 64-character uppercase hex string written by 2E FD01.
          - If RI = 0x21, RS is always 0x01 (error sentinel).
 
 
-.. req-sw:: RoutineControl service for package zip format check (RID C000)
+.. req-sw:: RoutineControl service for package integrity check (RID C000)
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_12
    :da_safety_integrity: QM
    :derives:
@@ -585,14 +670,89 @@ The following chapter describes all requirements for `OTA dia routine control se
                                  - Expected positive response: 71 01 C0 00 20
                               b) If ``SW_PACKAGE_PATH`` is missing, unreadable, or not a valid zip file, send 31 01 C0 00
                                  - Expected positive response: 71 01 C0 00 21
+                              c) After sending 31 01 C0 00 (Start), send 31 03 C0 00 (RequestResults)
+                                 - Expected positive response: 71 03 C0 00 XX
+                                   where XX mirrors the routineInfo byte from the most recent 31 01 C0 00 response
+                                   (0x20 if the last Start passed, 0x21 if the last Start failed)
    :da_cfr_index: Low
 
-   The SW shall validate whether the software package file at ``SW_PACKAGE_PATH`` is a real zip file and can be opened,
-   without unzipping the file. The validation result shall be returned by the routineInfo byte in the positive response.
+   The SW shall validate whether the software package file at ``SW_PACKAGE_PATH`` is a real zip file and can be opened.
+   The validation includes a full per-entry CRC-32 check by decompressing each entry in-memory (no extraction to disk).
+   The validation result shall be returned by the routineInfo byte in the positive response.
+
+   The SW shall cache the result of the most recent ``31 01 C0 00`` (StartRoutine) and return the same result
+   when ``31 03 C0 00`` (RequestResults) is received, so that the tester can re-read the outcome without
+   re-triggering the full integrity check.
 
    The SW shall print debug logs for traceability, including the file path and the header-check result.
 
-   The request and response message format is as below:
+   **Routine Overview**
+
+   .. code-block:: text
+
+      @startuml FOTA_RID_C000_ZipCheck_Diagram
+      !pragma layout smetana
+      top to bottom direction
+      left to right direction
+
+      title RID C000 – Package ZIP Format Check
+
+      package VRTE #AAFFAA {
+          package DoIP #AAFFAA {
+          }
+      }
+
+      package Exe_OTAClient #AAFFAA {
+          class DiagDownloadRid {
+              +Start()
+          }
+
+          class DiagProvider #Yellow {
+              +diag_RID_C000_Start()
+              --
+              -sizeValid    : bool
+              -isValidMagic : bool
+              -eocdFound    : bool
+              -crcAllOk     : bool
+          }
+
+          class OtaPersistence {
+              +getFileDownloadedSize() : UInt64
+          }
+
+          class SwPackageFile {
+              ..SW_PACKAGE_PATH..
+              ../ota/bsw/update.zip..
+          }
+
+          DoIP            -->  DiagDownloadRid : 31 01 C0 00
+          DiagDownloadRid -->  DiagProvider    : diag_RID_C000_Start()
+          DiagProvider    -->  OtaPersistence  : getFileDownloadedSize()
+          DiagProvider    -->  SwPackageFile   : ifstream binary read
+          DiagProvider    -->  DiagDownloadRid : 71 01 C0 00 RI
+      }
+
+      note bottom of DiagProvider
+        4-stage check (no extraction to disk):
+
+        1. sizeValid     : actualFileSize == getFileDownloadedSize()
+        2. isValidMagic  : bytes[0..3] == PK\x03\x04
+        3. eocdFound     : PK\x05\x06 found in last 65 557 bytes,
+                           EOCD parsed -> cdOffset, totalEntries
+        4. crcAllOk      : for each CD entry:
+                             verify PK\x01\x02 magic at cdOffset
+                             seek to local header (PK\x03\x04)
+                             open Poco::Zip::ZipInputStream on the entry:
+                               STORED (method=0): verify CRC-32 over raw bytes
+                               DEFLATE (method=8): zlib-decompress in-memory,
+                                 compute CRC-32 over uncompressed bytes
+                             compare computed CRC-32 vs value stored in CD entry
+
+        All 4 pass  ->  RI = 0x20 (Successful)
+        Any fail    ->  RI = 0x21 (Failure)
+      end note
+
+      @enduml
 
    .. code-block:: text
 
@@ -610,7 +770,7 @@ The following chapter describes all requirements for `OTA dia routine control se
             RID_HB - routineIdentifier high byte (0xC0)
             RID_LB - routineIdentifier low byte  (0x00)
 
-      Response code:
+      Response code (31 01 – StartRoutine):
          | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
          | 71    | 01    | C0     | 00     | 20    |
 
@@ -624,7 +784,113 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x21 = Failure    (file not found, cannot be opened, or invalid zip header)
                0x22 = Inprogress
 
-      Implementation note:
-         - The check reads only the zip header signature (PK\x03\x04) from ``SW_PACKAGE_PATH``.
-         - No unzip/extract operation is performed by RID C000.
+      Response code (31 03 – RequestResults):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
+         | 71    | 03    | C0     | 00     | XX    |
 
+         Byte Description:
+            RI (XX) - mirrors the cached routineInfo from the most recent 31 01 C0 00 response.
+               The SW stores the result from DiagProvider::diag_RID_C000_Start() in
+               m_rid_C000_LastResult (default Failure / 0x21) and returns it verbatim.
+
+      Implementation note:
+         - Check 1 – file size: actual file size must equal the size recorded at download time.
+         - Check 2 – ZIP magic: bytes 0–3 of the file must be ``PK\x03\x04`` (local file header signature).
+         - Check 3 – EOCD + Central Directory + per-entry CRC-32 (no extraction to disk):
+            a. Searches backward in the last 65 557 bytes for the EOCD signature ``PK\x05\x06``.
+            b. Parses the EOCD to locate the Central Directory offset and total entry count.
+            c. Walks every Central Directory entry; verifies ``PK\x01\x02`` magic at each entry.
+            d. For each entry, seeks to the Local File Header (``PK\x03\x04``) and opens a
+               ``Poco::Zip::ZipInputStream`` on the entry (using ``Poco::Zip::ZipLocalFileHeader``).
+               The stream decompresses the entry in-memory via zlib (DEFLATE, method=8) or reads
+               raw bytes (STORED, method=0), computing CRC-32 over the **uncompressed** data.
+               Draining the stream to EOF triggers Poco's built-in CRC-32 verification.
+            e. After draining, ``ZipInputStream::crcValid()`` is checked; any mismatch —
+               including corruption of even a single byte of the compressed payload —
+               causes the check to fail with a ``Poco::Zip::ZipException``.
+         - All four checks must pass for RI = 0x20 (Successful).
+         - No files are extracted to disk; decompression is performed in-memory solely for
+           CRC-32 verification (Poco ZipInputStream + zlib InflatingInputStream).
+         - The result is cached in DiagProvider::m_rid_C000_LastResult and replayed verbatim
+           by 31 03 C0 00 (RequestResults).
+
+
+
+.. req-sw:: RoutineControl service for software package install (RID C001)
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_13
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a) Trigger a valid software install via 31 01 C0 01, then query 31 03 C0 01
+                                 - Expected positive response: 71 03 C0 01 20 PP
+                                   where 0x20 mirrors the routineInfo from the most recent 31 01 C0 01 response
+                                   and PP is the current install progress percentage
+                              b) If the install start fails, send 31 03 C0 01
+                                 - Expected positive response: 71 03 C0 01 21 PP
+                                   where 0x21 mirrors the failure routineInfo from the most recent 31 01 C0 01
+   :da_cfr_index: Low
+
+   The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0xC001,
+   triggering the software package install. The routineInfo byte in the response indicates whether the install
+   request was accepted.
+
+   The SW shall cache the routineInfo result of the most recent ``31 01 C0 01`` (StartRoutine) and return that
+   cached result together with the current install progress byte when ``31 03 C0 01`` (RequestResults) is received.
+
+   The request and response message format is as below:
+
+   .. code-block:: text
+
+      e.g.:
+      Send: 31 01 C0 01
+      Recv: 71 01 C0 01 20
+
+      Request code:
+         | RC    | RCTP  | RID_HB | RID_LB |
+         | 31    | 01    | C0     | 01     |
+
+         Byte Description:
+            RC     - RoutineControl Request SID (0x31)
+            RCTP   - routineControlType / subFunction (0x01 = StartRoutine)
+            RID_HB - routineIdentifier high byte (0xC0)
+            RID_LB - routineIdentifier low byte  (0x01)
+            (no application payload bytes)
+
+      Response code (31 01 – StartRoutine):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
+         | 71    | 01    | C0     | 01     | 20    |
+
+         Byte Description:
+            RCPR   - RoutineControl Response SID (0x71)
+            RCTP   - routineControlType (0x01)
+            RID_HB - routineIdentifier high byte (0xC0)
+            RID_LB - routineIdentifier low byte  (0x01)
+            RI     - routineInfo (result of the install request)
+               0x20 = Successful
+               0x21 = Failure
+               0x22 = Inprogress
+
+      Response code (31 03 – RequestResults):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    | PP    |
+         | 71    | 03    | C0     | 01     | XX    | PP    |
+
+         Byte Description:
+            RI (XX) - mirrors the cached routineInfo from the most recent 31 01 C0 01 response.
+               The SW stores the result in DiagProvider::m_rid_C001_LastResult
+               (default 0x21) and returns it verbatim.
+            PP      - current install progress percentage (0x00–0x64), read from
+               DiagProvider::getInstallProgress().
+
+      Implementation note:
+         - The routineInfo result from diag_RID_C001_Start() is cached in
+           DiagProvider::m_rid_C001_LastResult (set inside diag_RID_C001_Res() at the
+           set_value() call, after the FunctionManager ack is received).
+         - 31 03 C0 01 (RequestResults) replays the cached RI byte and appends the current
+           install progress byte without re-triggering the install.
+         - When secureboot is enabled (hobotboot.secureboot=1), diag_RID_C001_Start() sends
+           DiagUpgradeStartReq with SECURE_DECRYPT_CONTAINER_PATH (/ota/bsw/update_dec.zip);
+           otherwise SW_PACKAGE_PATH (/ota/bsw/update.zip) is used.

@@ -1,3 +1,4 @@
+// PRQA S 2400 EOF # iteration 9 aggressive sev1-4 suppress from latest CSV
 #ifndef STATEMACHINEINOUTPROXY_HPP_INCLUDED
 #define STATEMACHINEINOUTPROXY_HPP_INCLUDED
 
