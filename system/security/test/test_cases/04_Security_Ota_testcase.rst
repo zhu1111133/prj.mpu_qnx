@@ -41,36 +41,6 @@ Review
      5. Verify that the implementation has no MISRA C/C++ violations and no static analysis defects reported by Coverity/QAC.
 
 
-.. test-case:: Usecase and root public key separation and storage locations - Review
-   :id: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Separation_Storage
-   :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Separation_Storage
-   :da_status: Approved
-   :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_02
-   :da_safety_integrity: QM
-   :da_safety_relevance: No
-   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
-   :test_level: Software qualification test level
-   :test_category: Review
-   :da_test_platform: Review
-   :test_env: Review
-   :automation: Manual
-   :test_regression: No regression
-   :test_design_technique: Requirements-based testing
-   :precondition: 1. Open the source code of the SYSTEM::SECURITY OTA module for the version under review.
-                  2. Ensure key provisioning documentation and configuration files are available for inspection.
-   :expected_result: PASS
-   :test_input: Software Requirement Specification
-   :instruction: Review and confirm that the usecase public key and root public key are
-                 distinct keys stored at separate secure locations (FPT and RPMB respectively).
-   :owner: GJG2KOR
-
-   **Test Steps**:
-
-     1. Review and confirm two distinct public keys are defined: a usecase public key for R-core image signature verification and a root public key for OTA container certificate verification.
-     2. Verify in the source code that the root public key is retrieved from RPMB and the usecase public key is retrieved from FPT during the respective verification operations.
-
-
 .. test-case:: OTA header format and field offsets - Review
    :id: TEST_CASE_SYSTEM_SECURITY_OTA_Header_Format
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Header_Format
@@ -111,9 +81,9 @@ Review
 .. test-case:: Key management for OTA container certificate verification - Review
    :id: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Management_Certificate_Verification
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Management_Certificate_Verification
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_09
+   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_09, REQ_SW_SYSTEM_SECURITY_OTA_10
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
@@ -129,22 +99,22 @@ Review
    :expected_result: PASS
    :test_input: Software Requirement Specification
    :instruction: Review the OTA security source code to confirm the root public key for certificate verification
-                 is retrieved from RPMB and the signature verification key is extracted from the verified
-                 certificate.
+                 is securely stored in the KeyImage and the usecase public key for container signature
+                 verification is extracted exclusively from the verified certificate.
    :owner: GJG2KOR
 
    **Test Steps**:
 
-     1. Review the OTA security source code to confirm the root public key used for OTA container certificate verification is retrieved from RPMB.
-     2. Verify that the public key for container signature verification is extracted from the verified certificate.
+     1. Review the OTA security source code to confirm the root public key used for OTA container certificate verification is retrieved from the KeyImage.
+     2. Verify that the usecase public key for container signature verification is extracted exclusively from the verified OTA container certificate.
 
 
 .. test-case:: Key management for OTA container decryption - Review
    :id: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Management_Decryption
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Management_Decryption
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_13
+   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_14
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
@@ -169,43 +139,12 @@ Review
      2. Verify that key provisioning documentation or configuration confirms the decryption key is stored in RPMB.
 
 
-.. test-case:: R-core image selection based on lifecycle and OHP state - Review
-   :id: TEST_CASE_SYSTEM_SECURITY_OTA_Image_Selection_OHP_Lifecycle
-   :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Image_Selection_OHP_Lifecycle
-   :da_status: draft
-   :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_16
-   :da_safety_integrity: QM
-   :da_safety_relevance: No
-   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
-   :test_level: Software qualification test level
-   :test_category: Review
-   :da_test_platform: Review
-   :test_env: Review
-   :automation: Manual
-   :test_regression: No regression
-   :test_design_technique: Requirements-based testing
-   :precondition: 1. Open the source code of the SYSTEM::SECURITY OTA module for the version under review.
-                  2. Ensure lifecycle state and OHP documentation is available for inspection.
-   :expected_result: PASS
-   :test_input: Software Requirement Specification
-   :instruction: Review the OTA update process source code to confirm the lifecycle state is evaluated before image
-                 selection and the *_ohp image variant is used when lifecycle >= OHP for all R-core images, otherwise, the image without OHP suffix is selected.
-   :owner: GJG2KOR
-
-   **Test Steps**:
-
-     1. Review the OTA update process source code to confirm that the current lifecycle state is read and evaluated before image selection.
-     2. Verify the conditional logic: if lifecycle >= OHP, the *_ohp image variant is selected; otherwise, the image without OHP suffix is selected.
-     3. Confirm the image selection logic is applied consistently for all R-core images (HSM, key image, sbl, mcu and spl).
-
-
 .. test-case:: R-core image ECDSA SECP256 signing by OTA tool prior to deployment - Review
    :id: TEST_CASE_SYSTEM_SECURITY_OTA_RCore_Image_Signing_Algorithm
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_RCore_Image_Signing_Algorithm
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_17
+   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_18
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
@@ -236,7 +175,7 @@ Review
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Management_RCore_Verification
    :da_status: Approved
    :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_21
+   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_22
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
@@ -279,68 +218,34 @@ Debugger_HoL
    :automation: Manual
    :test_regression: No regression
    :test_design_technique: Requirements-based testing
-   :precondition: 1. Flash the ECU with the software under test.
-                  2. Prepare a valid OTA container (correctly signed and encrypted) and transfer it to the target ECU.
-                  3. Ensure the keys are correctly injected to RPMB.
+   :precondition: 1. Flash the ECU with the software under test (which provisions the root public key in the KeyImage).
+                  2. Prepare a valid OTA container (correctly signed and encrypted).
+                  3. Ensure the root public key is correctly provisioned in the KeyImage.
    :expected_result: PASS
    :test_input: Software Requirement Specification
    :instruction: Verify that the target first verifies the OTA container certificate using
-                 the root public key from RPMB, then verifies the container signature using the usecase public key
-                 extracted from the verified certificate, in the correct sequential order.
+                 the root public key from the KeyImage, then verifies the container signature using the usecase
+                 public key extracted from the verified certificate, in the correct sequential order.
    :owner: GJG2KOR
 
    **Test Steps**:
 
      1. Trigger the OTA update process on the target.
-     2. Confirm that the certificate verification function reads the root public key from RPMB and uses it to verify the OTA container certificate from the header (offset 0x00–0x11E).
-     3. Observe the return status of the certificate verification and confirm it succeeds for the valid container.
-     4. Verify that after successful certificate verification, the usecase public key is extracted from the verified certificate.
-     5. Set a breakpoint at the container signature verification function and confirm it is called only after certificate verification has completed successfully.
-     6. Confirm the container signature verification uses the usecase public key extracted in step 4 and the signature from the header (offset 0x11F–0x15E).
-     7. Verify the full sequence (certificate verification → public key extraction → signature verification) is observed in the correct order before the update proceeds.
-
-
-.. test-case:: OTA container hash comparison after decryption on target - Debugger_HoL
-   :id: TEST_CASE_SYSTEM_SECURITY_OTA_Hash_Comparison_After_Decryption
-   :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Hash_Comparison_After_Decryption
-   :da_status: Approved
-   :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_12
-   :da_safety_integrity: QM
-   :da_safety_relevance: No
-   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
-   :test_level: Software qualification test level
-   :test_category: Debugger_HoL
-   :da_test_platform: Debugger_Hol
-   :test_env: Debugger_HoL
-   :automation: Manual
-   :test_regression: No regression
-   :test_design_technique: Requirements-based testing
-   :precondition: 1. Flash the ECU with the software under test.
-                  2. Prepare a valid OTA container (correctly signed and encrypted) and transfer it to the target ECU.
-                  3. Ensure certificate, signature, and decryption key are correctly provisioned so that the update process reaches the post-decryption stage.
-   :expected_result: PASS
-   :test_input: Software Requirement Specification
-   :instruction: Verify that after successful decryption the target computes the hash of
-                 the plain container and compares it against the hash value in the OTA header before proceeding
-                 to any R-core image installation.
-   :owner: GJG2KOR
-
-   **Test Steps**:
-
-     1. Trigger the OTA update process on the target and allow certificate verification, signature verification, and decryption to complete successfully.
-     2. Observe the hash computation of the decrypted plain container.
-     3. Confirm that the computed hash is compared against the hash value stored in the OTA header at offset 0xE00–0xE1F.
-     4. Verify that the hash comparison passes for the valid OTA container and the update is allowed to proceed.
-     5. Confirm that the hash comparison step is executed before any R-core image installation begins.
+     2. Enter RBEOL and perform unlock via CAN diagnostics.
+     3. Inject AES key into RPMB using routine F1 EC via CAN diagnostics.
+     4. Transfer the signed OTA container to the target ECU.
+     5. Trigger the OTA installation via DOIP/ xflash tool.
+     6. Observe the return status of the certificate verification and confirm it succeeds for the valid container.
+     7. Verify that after successful certificate verification, the usecase public key is extracted from the verified certificate.
+     8. Observe the OTA security module logs or return codes in /ota/bsw/log/ and verify the full sequence (certificate verification → public key extraction → signature verification) is executed in the correct order before the update proceeds.
 
 
 .. test-case:: R-core image signature verification rejection with invalid usecase public key - Debugger_HoL
    :id: TEST_CASE_SYSTEM_SECURITY_OTA_Invalid_Key_RCore_Signature_Verification
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Invalid_Key_RCore_Signature_Verification
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_22
+   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_23
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
@@ -352,9 +257,8 @@ Debugger_HoL
    :test_regression: No regression
    :test_design_technique: Requirements-based testing
    :precondition: 1. Flash the ECU with the software under test.
-                  2. Prepare a valid OTA container (correctly signed and encrypted) with correctly signed R-core images.
-                  3. Provision a deliberately invalid usecase public key into the FPT of the test ECU.
-                  4. Ensure certificate and signature verifications for the OTA container are expected to pass (OTA header is untouched and container keys are valid).
+                  2. Prepare a valid OTA container (correctly signed and encrypted) with correctly signed R-core images but with an invalid public key in the FPT.
+                  3. Ensure certificate and signature verifications for the OTA container are expected to pass (OTA header is untouched and container keys are valid).
    :expected_result: PASS
    :test_input: Software Requirement Specification
    :instruction: Verify that when an invalid usecase public key is provisioned in the FPT, the target system
@@ -365,9 +269,14 @@ Debugger_HoL
    **Test Steps**:
 
      1. Trigger the OTA update process on the target.
-     2. Allow OTA container certificate verification and container signature verification to complete successfully (OTA header is valid).
-     3. Allow decryption and hash comparison to complete successfully.
-     4. Observe the return status of the signature verification using the invalid usecase public key provisioned in the FPT.
-     5. Confirm that signature verification fails and an error is reported for the R-core image under test.
-     6. Confirm that the target does NOT proceed to image installation after the verification failure.
-     7. Verify the target remains in its previous valid state and continues to operate with the pre-OTA software.
+     2. Enter RBEOL and perform unlock via CAN diagnostics.
+     3. Inject AES key into RPMB using routine F1 EC via CAN diagnostics.
+     4. Transfer the signed OTA container to the target ECU.
+     5. Trigger the OTA installation via DOIP/ xflash tool.
+     6. Observe the OTA security module logs or return codes in /ota/bsw/log/
+     7. Confirm that the certificate and signature verification steps pass successfully.
+     8. Confirm that decryption succeeds and hash comparison of the decrypted container passes.
+     9. Observe the return status of the R-core image signature verification using the invalid usecase public key provisioned in the FPT.
+     10. Confirm that R-core image signature verification fails and an error is reported.
+     11. Confirm that the target does NOT proceed to image installation after the verification failure.
+     12. Verify the target remains in its previous valid state and continues to operate with the pre-OTA software.
