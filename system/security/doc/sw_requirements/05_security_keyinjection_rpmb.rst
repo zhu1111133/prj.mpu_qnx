@@ -198,84 +198,87 @@ Replay Protected Memory Block
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_01
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407, CB_507493, CB_507491, CB_276459, CB_507503, CB_507466
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
-   :da_test_platform: BSW_HoL
-   :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key and 31| 03| F1EC to check the status of injected key.
-                              2. 71 01| F1EC| 32| 00 and 71 03| F1EC| 30| 00 received as response.
+   :da_status: Agreed
+   :da_test_platform: Review
+   :da_verification_criteria: 1. Review the interface used to inject the key into RPMB
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The system shall use the RPMB (Replay Protected Memory Block) partition of the eMMC for storing the keys injected via UDS 0x31 Routine.
+   The security component shall use the RPMB (Replay Protected Memory Block) partition of the eMMC for storing the keys injected via UDS 0x31 Routine.
 
 .. req-sw:: Key Injection Access Control via UDS Service
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_02
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL
    :da_verification_criteria: Attempt key injection via UDS service 0x31 RID 0xF1EC without unlocking SEC_LVL_31 (RB Secure Access). 
                               Verify the request is rejected. Then unlock SEC_LVL_31 and confirm the injection proceeds.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   Key injection via UDS service 0x31 RID 0xF1EC shall be protected by RB Secure Access (SEC_LVL_31).
+   The security component shall provide a mechanism to inject the keys into RPMB after unlocking RB Secure Access on MCU.
 
 .. req-sw:: RPMB Data Encryption
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_03
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407, CB_507463
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, DMU4KOR.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: Review
    :da_verification_criteria: 1. Code review - verify that keys written to RPMB secure storage is encrypted using AES CBC-256 mode before being written to the partition. 
                               2. Verify that the implementation adheres to MISRA C/C++ coding rules and is free of static analysis defects (Coverity/QAC).
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The Keys injected into RPMB partition shall be encrypted using AES CBC-256 mode to ensure confidentiality of the keys.
+   Before keys are stored into RPMB, security component shall encrypt the keys using AES CBC-256 mode to ensure the confidentiality of the keys.
+
+.. note:: Requirement REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_03 is already implemented by Horizon. No additional implementation from Bosch.
 
 .. req-sw:: RPMB Data Integrity
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407, CB_507503, CB_507467
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, DMU4KOR.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: Review
    :da_verification_criteria: Code and concept review. Verify that the key injection process includes HMAC-SHA256 computation and verification to ensure the integrity and authenticity of the data being injected into RPMB.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   RPMB shall use symmetric key authentication HMAC-SHA256 to ensure the authenticity and integrity of the data.
+   Before keys are written/read, to/from RPMB, security component shall generate/verify the integrity using HMAC-SHA256 algorithm.
+
+.. note:: Requirement REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04 is an inherent RPMB requirement and does not require any additional Bosch-specific implementation.
 
 .. req-sw:: RPMB Secure Storage Path Convention
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_05
    :da_safety_integrity: QM
    :derives: CB_507473, CB_507493, CB_507491, CB_276459, CB_507503
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, DMU4KOR.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: Review
    :da_verification_criteria: Verify that the key can be accessed for cryptographic operations using the path ``/storage/secure/RB_SEC_STORAGE_`` + Key ID value.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   Each injected key shall be stored in RPMB secure storage under the path ``/storage/secure/RB_SEC_STORAGE_`` concatenated with the Key ID value.
+   For every injected key, security component shall store the key in RPMB under the path ``/storage/secure/RB_SEC_STORAGE_`` concatenated with the Key ID value.
 
 Key Injection Application
 -------------------------------
@@ -284,52 +287,52 @@ Key Injection Application
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_06
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, DMU4KOR.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: Debugger_HoL
    :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key and 31| 03| F1EC to check the status of injected key.
-                              2. Observe the trace prints (IPC instance and channel)
+                              1. Observe the trace prints (IPC instance and channel)
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   Key injection commands from MCU shall be transmitted to MPU over IPC Instance 3, Channel 0. 
+   The security components on MPU shall receive the key injection commands from fv_sec component on MCU over IPC Instance 3, Channel 0.
    
 .. req-sw:: Key Injection Response Routing via IPC
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_07
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, DMU4KOR.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: Debugger_HoL
    :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key and 31| 03| F1EC to check the status of injected key.
                               2. Observe the trace prints (IPC instance and channel)
    :da_cfr_index: Low
    :da_req_category: REQ
    
-   The MPU shall send the key injection response back to MCU over IPC Instance 3, Channel 1.
+   The security component on MPU shall send the respective key injection response back to fv_sec on MCU over IPC Instance 3, Channel 1.
 
 .. req-sw:: IPC Background Polling Thread
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_08
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL, Debugger_SoL
    :da_verification_criteria: 1. Disable the key inject application via SSH and trigger UDS service 0x31 RID 0xF1EC. Since the application is unavailable, key injection request is rejected (NRC 0x10 - General Reject is received)
                               1. Unit test ReadIPCdataPerEachcycle_sec function.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The Key Injection application shall launch a dedicated background thread after IPC channel initialization to handle the incoming IPC key injection request.
+   The security component shall poll for key injection request over IPC.
 
 Functional Behaviour
 -------------------------------
@@ -338,78 +341,78 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_09
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, DMU4KOR.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: Review
    :da_verification_criteria: Review the IPC RX frame received by the MPU and verify that the key payload contains the Key ID, Key Length, and the key data of the declared length.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The key payload in the IPC request frame shall contain Key ID (1 byte) + Key Length (2 bytes) + Key Data (N bytes).
+   The security component shall receive the key payload using the IPC, containing Key ID (1 byte) + Key Length (2 bytes) + Key Data (N bytes).
 
 .. req-sw:: Subfunction 01 — Key Injection Initialisation
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_10
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_507466, CB_507467
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL, Debugger_SoL
    :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key 71| 01| F1EC| 32| 00 is received as response.
                               1. Unit test InitKeyInjection function.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The Key Injection Application shall invoke ``InitKeyInjection`` interface with the key payload to validate the Key ID, key length and initialise the secure storage Trusted Application when IPC subfunction 0x01 is received.
+   When Key Injection request with subfunction 0x01 is received over the IPC, the security component shall validate the Key ID, key length and initialize the secure storage Trusted Application.
 
 .. req-sw:: Key ID Validation
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_11
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL, Debugger_SoL
    :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key, with keyid in keypayload not matching any key ID in Key List. 71| 01| F1EC| 31| 01 is received as response.
                               2. Unit test InitKeyInjection function for condition in (1.) and check the return value, it should be E_KEYID_INVALID.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The Key Injection Application shall return E_KEYID_INVALID to MCU if the Key ID in the key payload is not present in the supported key list.
+   The security component on MPU shall return ``KEYID INVALID`` as response to fv_sec on MCU if the Key ID in the key payload is other than the keys listed in table ``RPMB Dynamic Key Storage``.
 
 .. req-sw:: Key Length Validation
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_12
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL, Debugger_SoL
    :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key, with Key length in payload set to 'x' and Key data provided is x bytes where x is not a supported key length. 71| 01| F1EC| 31| 02 is received as response.
                               2. Unit test InitKeyInjection function for condition in (1.) and check the return value, it should be E_KEY_TYPE_INVALID.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The Key Injection Application shall return E_KEY_TYPE_INVALID to MCU if the injected key length does not match the key length supported by the key type.
+   The security component on MPU shall return ``KEY TYPE INVALID`` as response to fv_sec on MCU if the injected key length does not match the key length listed in table ``RPMB Dynamic Key Storage``.
 
 .. req-sw:: Key Initialization Validation
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_13
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL, Debugger_SoL
    :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key 71| 01| F1EC| 32| 00 is received as response.
                               2. Unit test ``InitKeyInjection`` with a successful TA initialization and confirm the return value is E_RESP_OK.
@@ -417,34 +420,34 @@ Functional Behaviour
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The Key Injection Application shall return E_RESP_OK if the secure storage Trusted Application initialization is successful, else it shall return E_RESP_GENERAL_ERROR to the MCU.
+   The security component on MPU shall return ``RESP OK`` as response if the secure storage Trusted Application initialization is successful, else ``RESP GENERAL ERROR`` to fv_sec on MCU.
 
 .. req-sw:: Subfunction 01 — Key Injection Execution After Successful Init
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_14
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, DMU4KOR.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: Debugger_SoL, Debugger_HoL
    :da_verification_criteria: 1. Unit test ``InjectKeyIntoRPMB`` function.
                               2. Modify the return value of InitKeyInjection function and verify that the keys are not injected into RPMB.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The Key Injection Application shall call ``InjectKeyIntoRPMB`` interface to perform the key injection into RPMB only when ``InitKeyInjection`` returns E_RESP_OK.
+   The security component shall perform the key injection into RPMB on successful key injection request validation and secure storage Trusted Application initialization.
 
 .. req-sw:: Key Store Error Code Mapping
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_15
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, DMU4KOR. Requirement is obsolete as function names are not in scope for SWE.1 and will be handled in design.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Obsolete
    :da_test_platform: Debugger_SoL
    :da_verification_criteria: Unit test InjectKeyResult function
    :da_cfr_index: Low
@@ -456,11 +459,11 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_16
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, VMT2KOR and DMU4KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL, Debugger_SoL
    :da_verification_criteria: 1. Send UDS command 31| 03| F1EC service to check the routine results 71| 01| F1EC| 30| xx is received as response. (Refer Key Injection Return Codes table for expected value of xx based on the result of key injection)
                               2. After a key injection sequence triggered by subfunction 0x01, send an IPC subfunction 0x03 request and verify the response byte contains the same result code as was returned by the last ``InjectKeyIntoRPMB`` call.
@@ -468,23 +471,23 @@ Functional Behaviour
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The Key Injection application shall return the result of the key injection operation stored in the global result variable as the response result code when IPC subfunction 0x03 is received.
+   The security component on MPU shall respond with the return codes to fv_sec on MCU after remapping it to corresponding internal return code during key injection into RPMB.
 
 .. req-sw:: Key injection IPC response message format
   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECTION_17
   :da_safety_integrity: QM
   :derives: CB_507472, CB_507471, CB_276406, CB_507473
-  :da_general_comment: Reviewed by NJN6KOR, DBE6KOR. 
+  :da_general_comment: Reviewed by NJN6KOR, DBE6KOR, DMU4KOR. 
   :da_safety_relevance: NO
   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
   :da_security_relevance: YES
-  :da_status: Submitted
+  :da_status: Agreed
   :da_test_platform: Debugger_HoL
   :da_verification_criteria: 1. Monitor the data sent via IPC to MCU when F1EC service is triggered.
   :da_cfr_index: Low
   :da_req_category: REQ
 
-  The Key Injection application shall construct an RPMB key injection response message containing:
+  The security component on MPU shall construct an RPMB key injection response message containing:
       | messageID (request identifier)
       | subfunc (subfunction)
       | response code (key length)
