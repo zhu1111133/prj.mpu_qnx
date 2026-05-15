@@ -72,7 +72,7 @@
     # Wait for serial device to be created by uart1 service
     waitfor /dev/ser1 10
 
-    #@RELEASE_ONLY@ on -u 0 /bin/enable_uart.sh default
+    @RELEASE_ONLY@ on -u 0 /bin/enable_uart.sh default
 
     # Now reopen the serial console
     reopen /dev/ser1
