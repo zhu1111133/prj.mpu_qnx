@@ -90,7 +90,7 @@ steps:
 
     elif [ "$SERIES" = "true" ]; then
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | sed 's/_series$//')
-      $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -b true -s $SW_RELEASE_VERSION
+      $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -b true -t release -s $SW_RELEASE_VERSION
 
 
     else
@@ -114,7 +114,7 @@ steps:
     find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/$(OUT_DIR_SUFFIX)/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
       echo "Processing: $file"
       sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
-      sed -i "s|/home/${container_user}|AGENT_CONTAINER_HOME|g" "$file"
+      sed -i "s|${CONAN_HOME}|AGENT_CONAN_HOME|g" "$file"
     done
   displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
   continueOnError: true
