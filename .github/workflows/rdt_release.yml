@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 30
 
     container:
-      image: artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-03-19.111433-base
+      image: artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-05-13.225355-base
       credentials:
         username: ${{ secrets.TECHNICAL_USER_NT_EMAIL }}
         password: ${{ secrets.TECHNICAL_USER_TOKEN_BDC_ARTIFACTORY_02 }}

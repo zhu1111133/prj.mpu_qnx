@@ -1,12 +1,23 @@
 #!/bin/ksh
 waitfor etc/pf_bosch.conf 3
 
+# if [ -e "etc/pf_bosch.conf" ]; then
+#     pfctl -F all -ef etc/pf_bosch.conf &
+#     echo "Intended firewall configuration pf_bosch.conf is enabled"
+# else
+#     echo "firewall configuration does not exist and firewall is not enabled"
+# fi
+
 if [ -e "etc/pf_bosch.conf" ]; then
-    pfctl -ef etc/pf_bosch.conf &
-    echo "Intended firewall configuration pf_bosch.conf is enabled"
-elif [ -e "etc/pf.conf" ]; then
-    pfctl -ef etc/pf.conf &
-    echo "default firewall configuration pf.conf is enabled"
+    pfctl -F all -ef etc/pf_bosch.conf &
+    if [ $? -eq 0 ]; then
+        echo "Intended firewall configuration pf_bosch.conf is enabled"
+        exit 0
+    else
+        echo "Failed to load and enable pf_bosch.conf firewall configuration" >&2
+        exit 1
+    fi
 else
-    echo "firewall configuration does not exist"
+    echo "pf_bosch.conf firewall configuration does not exist and firewall is not enabled"
+    exit 2
 fi

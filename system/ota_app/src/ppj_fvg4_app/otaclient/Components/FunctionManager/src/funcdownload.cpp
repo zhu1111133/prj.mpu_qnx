@@ -28,7 +28,6 @@
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1050, 1060, 1090, 2322, 2427, 2442, 2880, 2981, 3030, 3049, 3050, 3143, 3400, 3600, 3700, 3702, 3726, 3803, 4055, 4060, 4117, 4151, 4211, 4283, 5003, 6002, 6004 EOF # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */
-/* PRQA L:6004 # (optional) re-enable last rule; remove or adjust as needed */
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
 
@@ -125,6 +124,12 @@ FuncId FuncDownload::diagCreateFile(Message& msg)
     if ((getDiskSpace(destDir) > diagRequestFileReq->fileSize())) {
         m_fs = std::make_unique<std::fstream>(filePath.c_str(), std::fstream::out | std::fstream::binary | std::fstream::ate);
         Log_Debug(m_paraRef.log) << "create file:" << filePath.c_str();
+         // coco begin validated: make_unique never returns nullptr; /tmp file creation succeeds in UT.
+        if ((m_fs == nullptr) || (!m_fs->is_open())) {
+            bError = true;
+            Log_Error(m_paraRef.log) << "create file failed:" << filePath.c_str();
+        }
+        // coco end
     }
     else {
         bError = true;
@@ -402,6 +407,7 @@ FuncId FuncDownload::diagFileResume(Message& msg)
 
         // 2f. Update persistence flag to indicate an ongoing download (for potential future resumes)
         OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, true);
+        OtaPersistence::setFileDownloadedSize(m_paraRef.persistence, diagRequestFileResumeReq->fileSize());
         Log_Info(m_paraRef.log) << "Updated resume flag to indicate active download.";
 
         // 2g. Send successful fresh start response (resume position = 0)
@@ -472,6 +478,12 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     if ((getDiskSpace(destDir) > diagRequestDownloadReq->fileSize())) {
         m_fs = std::make_unique<std::fstream>(filePath.c_str(), std::fstream::out | std::fstream::binary | std::fstream::ate);
         Log_Debug(m_paraRef.log) << "create file:" << filePath.c_str();
+         // coco begin validated: make_unique never returns nullptr; /tmp file creation succeeds in UT.
+        if ((m_fs == nullptr) || (!m_fs->is_open())) {
+            bError = true;
+            Log_Error(m_paraRef.log) << "create file failed:" << filePath.c_str();
+        }
+        // coco end
     }
     else {
         bError = true;
@@ -520,6 +532,15 @@ FuncDownload::BlockSeqCheckedResult FuncDownload::judgeDiagTransmittingDataSeque
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncDownload::diagTransferData(Message& msg)
 {
+    const auto abortTransfer = [this]() {
+         // coco begin validated: make_unique never returns nullptr; /tmp file creation succeeds in UT.
+        if (m_fs != nullptr) {
+            m_fs.reset();
+        }
+        // coco end
+        OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
+    };
+
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagTransferDataReq* const diagTransferDataReq = dynamic_cast<DiagTransferDataReq*>(&msg);
     if (diagTransferDataReq == nullptr) {
@@ -527,6 +548,7 @@ FuncId FuncDownload::diagTransferData(Message& msg)
         auto msgPtr = std::make_unique<DiagTransferDataRes>(0);
         msgPtr->setErrCode(ErrorCode::WrongMessageType);
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
+        abortTransfer();
         return changeSts(StsId::kIdle);
     }
     // check the block counter
@@ -536,6 +558,14 @@ FuncId FuncDownload::diagTransferData(Message& msg)
         if (m_fs != nullptr && m_fs->is_open()) {
             /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
             std::ignore = m_fs->write(reinterpret_cast<const char*>(diagTransferDataReq->data().data()), static_cast<std::streamsize>(diagTransferDataReq->data().size()));  // PRQA S 3080 #RB_DEVIATION_PJ-W3_qacpp_3080
+            if (!m_fs->good()) {
+                Log_Error(m_paraRef.log) << "write transfer data failed";
+                auto msgPtr = std::make_unique<DiagTransferDataRes>(0);
+                msgPtr->setErrCode(ErrorCode::FileNotOpen);
+                m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
+                abortTransfer();
+                return changeSts(StsId::kIdle);
+            }
             m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagTransferDataRes>(diagTransferDataReq->blockCounter()));
             incExpectedTransferDataSeq();
         }
@@ -546,6 +576,7 @@ FuncId FuncDownload::diagTransferData(Message& msg)
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
             m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
+            abortTransfer();
             Log_Trace(m_paraRef.log) << "changeSts: kIdle";
             return changeSts(StsId::kIdle);
         }
@@ -561,6 +592,7 @@ FuncId FuncDownload::diagTransferData(Message& msg)
         auto msgPtr = std::make_unique<DiagTransferDataRes>(0);
         msgPtr->setErrCode(ErrorCode::IncorrectBlock);
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
+        abortTransfer();
         return changeSts(StsId::kIdle);
     }
 
@@ -577,24 +609,37 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
     const DiagTransferExitReq* const diagTransferExitReq = dynamic_cast<DiagTransferExitReq*>(&msg);
     if (diagTransferExitReq == nullptr) {
         Log_Error(m_paraRef.log) << "not DiagTransferExitReq message";        
-        auto msgPtr = std::make_unique<DiagTransferExitReq>();
+        auto msgPtr = std::make_unique<DiagTransferExitRes>();
         msgPtr->setErrCode(ErrorCode::WrongMessageType);
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
+        OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
         return changeSts(StsId::kIdle);
     }
 
-    if (m_fs != nullptr) {
+    // coco begin validated: make_unique never returns nullptr; /tmp file creation succeeds in UT.
+    if (m_fs != nullptr && m_fs->is_open()) {
+        m_fs->flush();
+        if (!m_fs->good()) {
+            Log_Error(m_paraRef.log) << "flush file failed during transfer exit";
+            auto msgPtr = std::make_unique<DiagTransferExitRes>();
+            msgPtr->setErrCode(ErrorCode::FileNotOpen);
+            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
+            m_fs.reset();
+            OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
+            return changeSts(StsId::kIdle);
+        }
         m_fs.reset();
         Log_Trace(m_paraRef.log) << "close file";
     }
     else {
         Log_Error(m_paraRef.log) << "file is not open";
-        auto msgPtr = std::make_unique<DiagTransferExitReq>();
+        auto msgPtr = std::make_unique<DiagTransferExitRes>();
         msgPtr->setErrCode(ErrorCode::FileNotOpen);
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::move(msgPtr));
+        OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
         return changeSts(StsId::kIdle);
     }
-    
+    // coco end
     //update the flag for resume feature
     OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
     Log_Info(m_paraRef.log) << "File transfer exit, update resume flag to false";

@@ -42,7 +42,7 @@ enum hb_wdt_pause_assert {
  * @def  HB_WDT_GETSTATUS
  *  ioctl cmd to get status
  */
-#define HB_WDT_GETSTATUS	_IO(WDT_MAGIC_NUM, 4U)
+#define HB_WDT_GETSTATUS	_IOR(WDT_MAGIC_NUM, 4U, int)
 /**
  * @def  HB_WDT_SETTIMEOUT
  *  ioctl cmd to set timeout
@@ -52,12 +52,12 @@ enum hb_wdt_pause_assert {
  * @def  HB_WDT_GETTIMEOUT
  *  ioctl cmd to get timeout
  */
-#define HB_WDT_GETTIMEOUT	_IO(WDT_MAGIC_NUM, 6U)
+#define HB_WDT_GETTIMEOUT	_IOR(WDT_MAGIC_NUM, 6U, int)
 /**
  * @def  HB_WDT_GETTIMELEFT
  *  ioctl cmd to get timeleft
  */
-#define HB_WDT_GETTIMELEFT	_IO(WDT_MAGIC_NUM, 7U)
+#define HB_WDT_GETTIMELEFT	_IOR(WDT_MAGIC_NUM, 7U, int)
 /**
  * @def  HB_WDT_SETMODE
  *  ioctl cmd to set mode
@@ -67,7 +67,7 @@ enum hb_wdt_pause_assert {
  * @def  HB_WDT_GETMODE
  *  ioctl cmd to get mode
  */
-#define HB_WDT_GETMODE		_IO(WDT_MAGIC_NUM, 9U)
+#define HB_WDT_GETMODE		_IOR(WDT_MAGIC_NUM, 9U, int)
 /**
  * @def  HB_WDT_PAUSE
  *  ioctl cmd to pause

@@ -33,8 +33,7 @@ from das_metamodel.needs import REQ as requirement
 from das_metamodel import DAS
 # NOT intended to be overwritten, but extendable.
 
-# -- Project information -----------------------------------------------------
-project = "prj-mpu-qnx-ppj-fvg4"
+
 
 # path config
 mpu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
@@ -62,7 +61,8 @@ add_rst_prolog = ""
 # -- General configuration -----------------------------------------------------------------------------------
 
 # General information about the project. Should from conf_custom.py
-project = "mpc4-mpu-qnx"
+project = "mpc4-mpu-qnx-ppj-fvg4"
+elefanto_namespace = "urn:mpc4-mpu-qnx-ppj-fvg4:"
 html_show_copyright = False
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -136,6 +136,8 @@ include_patterns = [
     "doc_symlink/system/security/doc/**",
     "doc_symlink/system/qnx_bsp/doc/**",
     "doc_symlink/system/ota_app/doc/**",
+    "doc_symlink/system/diag_app/ppj_fvg4_app/stm/doc/**",
+    "doc_symlink/system/diag_app/ppj_fvg4_app/stm/test/test_cases/**",
     "doc_symlink/arch/doc/**",
     "doc_symlink/tools/sw_int_test/**",
     # Test management artifacts
@@ -262,7 +264,7 @@ metamodel_extra_ontology.serialize(destination=elefanto_schema_path)
 elefanto_allow_violations = False
 elefanto_allow_warnings = False
 
-elefanto_shapes_blacklist = [DAS["BoschRequirement-satisfiesRequirement"], DAS["SoftwareRequirementL5-satisfiesRequirement"], DAS["Requirement-isVerfiedByTestCase"]]
+elefanto_shapes_blacklist = [DAS["BoschRequirement-satisfiesRequirement"], DAS["SoftwareRequirementL5-satisfiesRequirement"], DAS["Requirement-isVerfiedByTestCase"], DAS["AgreedRequirement-isDerivedFrom"], DAS["AgreedRequirement-isVerifiedBy"]]
 
 # This error message is used for all detected errors of the same kind
 error_msg = 'The sphinx-needs {0} is defined by the platform and is not intended to be overwritten.'

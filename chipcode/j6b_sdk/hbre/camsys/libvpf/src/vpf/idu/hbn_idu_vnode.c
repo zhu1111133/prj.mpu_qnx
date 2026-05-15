@@ -228,6 +228,10 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 #endif
 	vnode_entity_t *vnode = NULL;
 
+	if (idu == NULL) {
+		vpf_err("idu is null\n");
+		return -HB_DISP_INPUT_POINTER_NULL;
+	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 	disp_cfg = (disp_cfg_t *)idu;
 	disp_node_id = disp_cfg->ctx_id;
@@ -266,7 +270,7 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	idu_get_dpi_clk_rate(vnode_magic_id, &dpi_clk);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (dpi_clk == MAX_PLUS_IDU_PCLK) {
+	if ((dpi_clk == MAX_PLUS_IDU_PCLK) && (0 != disp_cfg->output_cfg.csi_tx_cfg.fps)) {
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		disp_cfg->output_cfg.timing.pix_rate = MAX_PLUS_IDU_PCLK / 1000U;
 		ret = idu_cal_timing_param(disp_cfg->output_cfg.width,

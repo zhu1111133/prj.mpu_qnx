@@ -32,7 +32,6 @@
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1050, 2322, 2442, 2528, 3400, 3721, 4117, 4120, 4126, 4151, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */
-/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
 
@@ -77,14 +76,12 @@ void CampaignPhaseBase::notifyProgress() const
 {
     Log_Trace(m_paraRef.log) << "notifyProgress";
 
-    DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
-/* PRQA S 4117 ++ */
-    Percent progress = m_paraRef.dataMgr->getProgress();
-/* PRQA S 4117 ++ */
-    DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
-    String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
-    ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
-    Bool notify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
+    const DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
+    const Percent progress = m_paraRef.dataMgr->getProgress();
+    const DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
+    const String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
+    const ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
+    const Bool notify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
 
     std::stringstream ss;
     ss << "[diag:" << DiagGetResultInd::str(diagResult) << "]";
@@ -108,8 +105,7 @@ PhaseId CampaignPhaseBase::getCampaignHistoryRes(Message& msg) const
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const FuncGetCampaignHistoryRes* const resMsg = dynamic_cast<FuncGetCampaignHistoryRes*>(&msg);
         if (nullptr == resMsg) {
-            Log_Error(m_paraRef.log) << "not FuncGetCampaignHistoryRes message";
-            return getPhaseId();
+            return failAndIdle("CampaignPhaseBase::getCampaignHistoryRes");
         }
         ErrorCode errorCode = resMsg->calculateFailureError();
         Log_Info(m_paraRef.log) << "getCampaignHistoryRes: " << errorCode;
@@ -133,6 +129,32 @@ void CampaignPhaseBase::cleanCampaignFlags() const
     OtaPersistence::setStartRevertFlag(m_paraRef.persistence, false);
     OtaPersistence::setStartActivateFlag(m_paraRef.persistence, false);
     OtaPersistence::setActivatingFlag(m_paraRef.persistence, false);
+    OtaPersistence::setSystemMode(m_paraRef.persistence, 1);
+}
+
+bool CampaignPhaseBase::tryRequestHistory(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const
+{
+    bool waitingForHistory = false;
+    Log_Info(m_paraRef.log) << "tryRequestHistory: result=" << result << " needHistory=" << needGetErrorCode;
+    if (!result && needGetErrorCode) {
+        // Ask UcmmRequester for the last campaign error code persisted by UCM/UCMM.
+        m_event.sendEvent(seqId, EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
+        waitingForHistory = true;
+    }
+    cleanCampaignFlags();
+    return waitingForHistory;
+}
+
+PhaseId CampaignPhaseBase::failAndIdle(const char* context) const
+{
+    // A dynamic_cast on a response message failed. This means an unexpected message type
+    // reached this handler - an internal contract violation. Log it, clean persistent flags
+    // so subsequent boots do not re-enter a broken campaign, and return to Idle.
+    Log_Error(m_paraRef.log) << context << ": unexpected message type, aborting campaign";
+    m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::WrongMessageType);
+    cleanCampaignFlags();
+    notifyProgress();
+    return PhaseId::kIdle;
 }
 
 }  // namespace otaclient

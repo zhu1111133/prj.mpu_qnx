@@ -47,7 +47,7 @@
   
   
     <title>19.1. J6X电源状态</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -645,7 +645,7 @@
 <li><p>过程：</p>
 <ol class="arabic simple">
 <li><p>KL15等触发VR5510上电流程，VR5510按照OTP设计，给AON及MCU域供电。</p></li>
-<li><p>Romcode引导HSM以及SBL。</p></li>
+<li><p>ROM Code引导HSM以及SBL。</p></li>
 <li><p>SBL引导AUTOSAR，至此SOC处于MCU only状态。</p></li>
 </ol>
 </li>
@@ -703,13 +703,9 @@
 </ul>
 <div class="admonition important">
 <p class="admonition-title">重要</p>
-<p>hb_powman框架通过INET Socket实现各client与server之间的通信，故需要放开对应的网络端口权限，目前默认使用端口定义如下：</p>
-<p>文件路径： <code class="docutils literal notranslate"><span class="pre">hbre/power-ctl/src/hb_powman/os/qnx/connect.c</span></code></p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define HB_POWMAN_SERVER_IP   ("127.0.0.1")</span>
-<span class="cp">#define HB_POWMAN_SERVER_PORT (50000)</span>
-<span class="cp">#define HB_POWMAN_SERVER_PATH ("127.0.0.1:50000")</span>
-</pre></div>
-</div>
+<p>hb_powman框架通过UNIX Socket实现各client与server之间的通信，故需要放开对应的Socket文件目录访问权限，目前默认使用路径定义如下：</p>
+<p>代码路径： <code class="docutils literal notranslate"><span class="pre">hbre/power-ctl/src/hb_powman/os/qnx/connect.c</span></code></p>
+<p>Socket路径： <code class="docutils literal notranslate"><span class="pre">/var/log/hb_powman.socket</span></code></p>
 </div>
 <p>MCU sample请参考 <a class="reference internal" href="../../sample_doc/platform_samples/sample_doc_platform_samples_power_control_qnx.html"><span class="doc">电源管理使用示例</span></a></p>
 </section>

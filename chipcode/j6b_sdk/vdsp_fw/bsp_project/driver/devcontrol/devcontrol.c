@@ -61,7 +61,7 @@ struct vdsp_boot_data {
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static XosThread trace_thread_tcb;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static uint8_t trace_thread_stack[HB_THREAD_STACK_SIZE_1];/*PRQA S 4532*/
+static uint8_t trace_thread_stack[HB_THREAD_STACK_SIZE_1] __attribute__((aligned(8)));
 static uint32_t running_state = 0;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int32_t g_vdsp_thread_stop = 0;
@@ -817,7 +817,7 @@ int32_t dev_thread_func(void * arg, int32_t unused)
 
 	ret = vdsp_vic_int_to_acore(dsp_id, IPI_REASON_BOOT_SYNC);
 	if(ret) {
-		DSP_ERR("vdsp_vic_int_to_acore failed, ret = %d\n", ret);
+		DSP_WARN("vdsp_vic_int_to_acore, ret = %d\n", ret);
 	}
 	mbox_log_enable();
 

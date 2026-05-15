@@ -359,6 +359,14 @@ namespace Executable
             m_diagCustomerDidVector.push_back(std::move(ReadIOCALParameterPtr));
             auto ConfigCodeInDatasetPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_ConfigCodeInDataset_470B_Data"));
             m_diagCustomerDidVector.push_back(std::move(ConfigCodeInDatasetPtr));
+            auto AftersalesCalibrationPreconditionStatusPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_AftersalesCalibrationPreconditionStatus_400F_Data"));
+            m_diagCustomerDidVector.push_back(std::move(AftersalesCalibrationPreconditionStatusPtr));
+            auto AftersalesCalibrationResultPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_AftersalesCalibrationResult_4010_Data"));
+            m_diagCustomerDidVector.push_back(std::move(AftersalesCalibrationResultPtr));
+            auto AftersalesCalibrationResultDeltaPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_AftersalesCalibrationResultDelta_4011_Data"));
+            m_diagCustomerDidVector.push_back(std::move(AftersalesCalibrationResultDeltaPtr));
+            auto FrontCameraCalibrationResultPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_FrontCameraCalibrationResult_0102_Data"));
+            m_diagCustomerDidVector.push_back(std::move(FrontCameraCalibrationResultPtr));
             for (auto& diagCustomerDid : m_diagCustomerDidVector)
             {
                 std::ignore = diagCustomerDid->Offer();
@@ -366,16 +374,22 @@ namespace Executable
 
             auto CheckProgrammingPreconditionsPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine0203"));
             m_diagCustomerRidVector.push_back(std::move(CheckProgrammingPreconditionsPtr));
-            auto EOLPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4081"));
-            m_diagCustomerRidVector.push_back(std::move(EOLPtr));
-            auto IOCALPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4084"));
-            m_diagCustomerRidVector.push_back(std::move(IOCALPtr));
+            auto SvcEOLPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4081"));
+            m_diagCustomerRidVector.push_back(std::move(SvcEOLPtr));
+            auto SvcIOCALPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4084"));
+            m_diagCustomerRidVector.push_back(std::move(SvcIOCALPtr));
             auto EthernetCableDiagPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4085"));
             m_diagCustomerRidVector.push_back(std::move(EthernetCableDiagPtr));
             auto MasterSlaveModePtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4086"));
             m_diagCustomerRidVector.push_back(std::move(MasterSlaveModePtr));
             auto EthernetEnableTestModePtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4087"));
             m_diagCustomerRidVector.push_back(std::move(EthernetEnableTestModePtr));
+            auto SvcAftersalesEOLPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine4082"));
+            m_diagCustomerRidVector.push_back(std::move(SvcAftersalesEOLPtr));
+            auto FrontCameraEOLPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine800B"));
+            m_diagCustomerRidVector.push_back(std::move(FrontCameraEOLPtr));
+            auto FrontCameraIOCALPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine800C"));
+            m_diagCustomerRidVector.push_back(std::move(FrontCameraIOCALPtr));
             for (auto& diagCustomerRid : m_diagCustomerRidVector)
             {
                 std::ignore = diagCustomerRid->Offer();

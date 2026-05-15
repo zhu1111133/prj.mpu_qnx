@@ -34,6 +34,15 @@ namespace diagapp {
     //POSITIVE RESPONSE for CLEAR DTC
     constexpr uint8_t POS_RESP_CLEAR_DTC = 0x54;
 
+    //Service identifier for Read DTC service
+    constexpr uint8_t SID_READ_DTC = 0x19;
+    constexpr uint8_t REPORT_NUMBER_OF_DTC_BY_STATUS_MASK = 0x01;
+    constexpr uint8_t REPORT_DTC_BY_STATUS_MASK = 0x02;
+    constexpr uint8_t REPORT_DTC_SNAPSHOT_RECORD_BY_DTC_NUMBER = 0x04;
+    constexpr uint8_t REPORT_DTC_EXT_DATA_RECORD_BY_DTC_NUMBER = 0x06;
+    constexpr uint8_t REPORT_SUPPORTED_DTC = 0x0A;
+    constexpr uint8_t POS_RESP_READ_DTC = 0x59; //POSITIVE RESPONSE for READ DTC
+
     //Service identifier for Read DID service
     constexpr uint8_t SID_READ_DID = 0x22;
     //POSITIVE RESPONSE for Read DID

@@ -384,7 +384,7 @@ void UCMProvider::transferDataRes(Message& msg)
         if (ucmTransferDataRes != nullptr) {
             result = ucmTransferDataRes->getResult();
             if (!result) {
-                Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode();
+                Log_Error(m_paraRef.log) << "transferDataRes error: " << msg.getErrCode();
                 /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
                 out.error_code = static_cast<ApplicationErrorsType>(msg.getErrCode());
             }
@@ -397,7 +397,7 @@ void UCMProvider::transferDataRes(Message& msg)
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
         // workaround: set error code to the Output, ucmm checks the Value is ApplicationErrorsType::Ok or not
         //p->SetError(msg.getErrCode());
-        Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode();
+        Log_Error(m_paraRef.log) << "transferDataRes error: " << msg.getErrCode();
         out.error_code = static_cast<ApplicationErrorsType>(msg.getErrCode());
     }
 
@@ -428,7 +428,7 @@ void UCMProvider::transferExitRes(const Message& msg)
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
         // workaround: set error code to the Output, ucmm checks the Value is ApplicationErrorsType::Ok or not
         //p->SetError(msg.getErrCode());
-        Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode();
+        Log_Error(m_paraRef.log) << "transferExitRes error: " << msg.getErrCode();
         out.error_code = static_cast<ApplicationErrorsType>(msg.getErrCode());
     }
 
@@ -460,7 +460,7 @@ void UCMProvider::processSwPackageRes(Message& msg)
             result = ucmProcessSwPackageRes->getResult();
             Log_Info(m_paraRef.log) << "process package result: " << std::boolalpha << result;
             if (!result) {
-                Log_Error(m_paraRef.log) << __func__ << " process package error";
+                Log_Error(m_paraRef.log) << "processSwPackageRes process package error";
                 out.error_code = static_cast<ApplicationErrorsType>(swupdate::com::ErrorCode::ProcessedSoftwarePackageInconsistent);
             }
         }
@@ -472,7 +472,7 @@ void UCMProvider::processSwPackageRes(Message& msg)
         //XXX fixed me, p->SetError() would set com error, swupdate::com::ErrorCode does not match with ara::core::ErrorCode
         // workaround: set error code to the Output, ucmm checks the Value is ApplicationErrorsType::Ok or not
         //p->SetError(msg.getErrCode());
-        Log_Error(m_paraRef.log) << __func__ << " error: " << msg.getErrCode();
+        Log_Error(m_paraRef.log) << "processSwPackageRes error: " << msg.getErrCode();
         out.error_code = static_cast<ApplicationErrorsType>(msg.getErrCode());
     }
 

@@ -47,7 +47,7 @@
   
   
     <title>16.1. 引言</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -856,51 +856,51 @@ Debug脚本当中，以下内容作为介绍。</p>
 <section id="id6">
 <h4 id="id6"><span class="section-number">16.2.4.1.1. </span>操作方法<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
 <p>以劳德巴赫为例。</p>
-<p>需要使用的工具位于{sdk_dir}/tools/debugger_tools/trace32/j6b。</p>
+<p>需要使用的工具位于<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/tools/debugger_tools/trace32/j6b</span></code>。</p>
 <p>对于没有在0x20240084写上0x40的情况。</p>
-<p>首先执行j6b_hsm_auth.cmm打开对Host的Debug权限控制。</p>
-<p>然后如果需要对MCU Domain调试，执行j6b_attach_mcu.cmm，连接上Host MCU核心。</p>
+<p>首先执行<code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth.cmm</span></code>打开对Host的Debug权限控制。</p>
+<p>然后如果需要对MCU Domain调试，执行<code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code>，连接上Host MCU核心。</p>
 <p>如果需要对Main Domain调试，需要将软件连接情况调成system.down，在MCU shell中执行。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x20240084 0x40</span>
 </pre></div>
 </div>
-<p>执行j6b_a520_4core_attach.cmm，连接上Host Main核心。</p>
+<p>执行<code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code>，连接上Host Main核心。</p>
 <p>注意：调试Main Domain暂停CPU时，需要先执行以下命令关闭watchdog，避免触发重启。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 <p>对于提前在0x20240084写上0x40的情况。</p>
-<p>首先执行j6b_hsm_auth_3dap.cmm打开对Host的Debug权限控制。</p>
-<p>然后如果对MCU Domain调试，需要执行j6b_mcu_attach_3dap.cmm，连接上Host MCU核心。</p>
-<p>如果对Main Domain调试，需要执行j6b_a520_4core_attach.cmm，连接上Host Main核心。</p>
+<p>首先执行<code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_3dap.cmm</span></code>打开对Host的Debug权限控制。</p>
+<p>然后如果对MCU Domain调试，需要执行<code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code>，连接上Host MCU核心。</p>
+<p>如果对Main Domain调试，需要执行<code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code>，连接上Host Main核心。</p>
 <p>注意：调试Main Domain暂停CPU时，需要先执行以下命令关闭watchdog，避免触发重启。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 </section>
 <section id="debug">
 <h4 id="debug"><span class="section-number">16.2.4.1.2. </span>Debug内容的变更<a class="headerlink" href="#debug" title="Link to this heading">¶</a></h4>
-<p>在LC进入IFD与RMA时，需要通过密钥鉴权才能打开Debug通路。需要更新j6b_hsm_auth.cmm脚本，在触发硬件鉴权前向Password寄存器写入eFuse中预烧录的Debug Authentication Key。增加密钥的相关部分修改完的内容格式如下。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Data.Set<span class="w"> </span>APB3:0x20C15040<span class="w"> </span>%Long<span class="w"> </span>0x00000000
-Data.Set<span class="w"> </span>APB3:0x20C15044<span class="w"> </span>%Long<span class="w"> </span>0x00000000
-Data.Set<span class="w"> </span>APB3:0x20C15048<span class="w"> </span>%Long<span class="w"> </span>0x00000000
-Data.Set<span class="w"> </span>APB3:0x20C1504c<span class="w"> </span>%Long<span class="w"> </span>0x00000000
+<p>在LC进入IFD与RMA时，需要通过密钥鉴权才能打开Debug通路。需要更新<code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth.cmm</span></code>脚本，在触发硬件鉴权前向Password寄存器写入eFuse中预烧录的Debug Authentication Key。增加密钥的相关部分修改完的内容格式如下。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Data.Set APB3:0x20C15040 %Long 0x00000000
+Data.Set APB3:0x20C15044 %Long 0x00000000
+Data.Set APB3:0x20C15048 %Long 0x00000000
+Data.Set APB3:0x20C1504c %Long 0x00000000
 
-Data.Set<span class="w"> </span>APB3:0x20C15060<span class="w"> </span>%Long<span class="w"> </span>0x00000022
-Data.Set<span class="w"> </span>APB3:0x20C1506c<span class="w"> </span>%Long<span class="w"> </span>0x1
+Data.Set APB3:0x20C15060 %Long 0x00000022
+Data.Set APB3:0x20C1506c %Long 0x1
 
-Data.Set<span class="w"> </span>APB3:0x20C15060<span class="w"> </span>%Long<span class="w"> </span>0x00000042
-Data.Set<span class="w"> </span>APB3:0x20C1506c<span class="w"> </span>%Long<span class="w"> </span>0x1
+Data.Set APB3:0x20C15060 %Long 0x00000042
+Data.Set APB3:0x20C1506c %Long 0x1
 </pre></div>
 </div>
 </section>
 <section id="id7">
 <h4 id="id7"><span class="section-number">16.2.4.1.3. </span>内容简介<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
-<p>j6b_hsm_auth.cmm与j6b_hsm_auth_3dap.cmm的作用是通过访问auth_reg进行鉴权操作。在LC处于OHP以及之前，其操作为向寄存器中写入相应的鉴权指令，配置指令为Host passwd鉴权，之后触发硬件鉴权。</p>
-<p>j6b_attach_mcu.cmm与j6b_mcu_attach_3dap.cmm的作用是连接MCU Domain。</p>
-<p>j6b_a520_4core_attach.cmm的作用是连接Main Domain。</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth.cmm</span></code>与<code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_3dap.cmm</span></code>的作用是通过访问auth_reg进行鉴权操作。在LC处于OHP以及之前，其操作为向寄存器中写入相应的鉴权指令，配置指令为Host passwd鉴权，之后触发硬件鉴权。</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code>与<code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code>的作用是连接MCU Domain。</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code>的作用是连接Main Domain。</p>
 </section>
 </section>
 <section id="id8">
@@ -909,35 +909,35 @@ Data.Set<span class="w"> </span>APB3:0x20C1506c<span class="w"> </span>%Long<spa
 <section id="id9">
 <h4 id="id9"><span class="section-number">16.2.4.2.1. </span>操作方法<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h4>
 <p>以劳德巴赫为例。</p>
-<p>需要使用的工具位于{sdk_dir}/tools/debugger_tools/trace32/j6b。</p>
+<p>需要使用的工具位于<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/tools/debugger_tools/trace32/j6b</span></code>。</p>
 <p>对于没有在0x20240084写上0x40的情况。</p>
-<p>首先执行j6b_hsm_auth_soft.cmm打开对Host的Debug权限控制。</p>
-<p>然后如果需要对MCU Domain调试，执行j6b_attach_mcu.cmm，连接上Host MCU核心。</p>
+<p>首先执行<code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_soft.cmm</span></code>打开对Host的Debug权限控制。</p>
+<p>然后如果需要对MCU Domain调试，执行<code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code>，连接上Host MCU核心。</p>
 <p>如果需要对Main Domain调试，需要将软件连接情况调成system.down，在MCU shell中执行。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x20240084 0x40</span>
 </pre></div>
 </div>
-<p>执行j6b_a520_4core_attach.cmm，连接上Host Main核心。</p>
+<p>执行<code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code>，连接上Host Main核心。</p>
 <p>注意：调试Main Domain暂停CPU时，需要先执行以下命令关闭watchdog，避免触发重启。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 <p>对于提前在0x20240084写上0x40的情况。</p>
-<p>首先执行j6b_hsm_auth_soft_3dap.cmm打开对Host的Debug权限控制。</p>
-<p>然后如果对MCU Domain调试，需要执行j6b_mcu_attach_3dap.cmm，连接上Host MCU核心。</p>
-<p>如果对Main Domain调试，需要执行j6b_a520_4core_attach.cmm，连接上Host Main核心。</p>
+<p>首先执行<code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_soft_3dap.cmm</span></code>打开对Host的Debug权限控制。</p>
+<p>然后如果对MCU Domain调试，需要执行<code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code>，连接上Host MCU核心。</p>
+<p>如果对Main Domain调试，需要执行<code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code>，连接上Host Main核心。</p>
 <p>注意：调试Main Domain暂停CPU时，需要先执行以下命令关闭watchdog，避免触发重启。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 </section>
 <section id="id10">
 <h4 id="id10"><span class="section-number">16.2.4.2.2. </span>内容简介<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
-<p>j6b_hsm_auth_soft.cmm与j6b_hsm_auth_soft_3dap.cmm的作用是通过访问auth_reg进行鉴权操作。在LC处于OHP以及之前，其操作为向寄存器中写入相应的鉴权指令，其操作为向寄存器中写入相应的鉴权指令，配置指令为Host软件鉴权，之后触发软件鉴权。</p>
-<p>j6b_attach_mcu.cmm与j6b_mcu_attach_3dap.cmm的作用是连接MCU Domain。</p>
-<p>j6b_a520_4core_attach.cmm的作用是连接Main Domain。</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_soft.cmm</span></code>与<code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_soft_3dap.cmm</span></code>的作用是通过访问auth_reg进行鉴权操作。在LC处于OHP以及之前，其操作为向寄存器中写入相应的鉴权指令，其操作为向寄存器中写入相应的鉴权指令，配置指令为Host软件鉴权，之后触发软件鉴权。</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code>与<code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code>的作用是连接MCU Domain。</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code>的作用是连接Main Domain。</p>
 </section>
 </section>
 <section id="id11">
@@ -945,41 +945,41 @@ regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
 <section id="id12">
 <h4 id="id12"><span class="section-number">16.2.4.3.1. </span>操作方法<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
 <p>以windows的TRACE32调试器为例。</p>
-<p>需要使用的工具位于{sdk_dir}/tools/debugger_tools/trace32/j6b。</p>
-<p>将sysdebug.py中的ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’)中的dll路径更换为自己的路径，通常在trace32的路径下。</p>
+<p>需要使用的工具位于<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/tools/debugger_tools/trace32/j6b</span></code>。</p>
+<p>将<code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code>中的ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’)中的dll路径更换为自己的路径，通常在trace32的路径下。</p>
 <p>对于没有在0x20240084写上0x40的情况。</p>
-<p>首先执行sysdebug.py打开对Host的Debug权限控制。</p>
-<p>然后如果对MCU Domain调试，需要执行j6b_attach_mcu.cmm，连接上Host MCU核心。</p>
+<p>首先执行<code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code>打开对Host的Debug权限控制。</p>
+<p>然后如果对MCU Domain调试，需要执行<code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code>，连接上Host MCU核心。</p>
 <p>如果对Main Domain调试，需要将软件连接情况调成system.down，在MCU shell中执行。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x20240084 0x40</span>
 </pre></div>
 </div>
-<p>执行j6b_a520_4core_attach.cmm，连接上Host Main核心。</p>
+<p>执行<code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code>，连接上Host Main核心。</p>
 <p>注意：调试Main Domain暂停CPU时，需要先执行以下命令关闭watchdog，避免触发重启。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 <p>对于提前在0x20240084写上0x40的情况。</p>
-<p>修改sysdebug.py中执行的sysdebug_part1.cmm脚本为sysdebug_part1_3dap.cmm。</p>
-<p>执行sysdebug.py打开对Host的Debug权限控制。</p>
-<p>然后如果对MCU Domain调试，需要执行j6b_mcu_attach_3dap.cmm，连接上Host MCU核心。</p>
-<p>如果需要对Main Domain调试，需要执行j6b_a520_4core_attach.cmm，连接上Host Main核心。</p>
+<p>修改<code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code>中执行的<code class="docutils literal notranslate"><span class="pre">sysdebug_part1.cmm</span></code>脚本为<code class="docutils literal notranslate"><span class="pre">sysdebug_part1_3dap.cmm</span></code>。</p>
+<p>执行<code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code>打开对Host的Debug权限控制。</p>
+<p>然后如果对MCU Domain调试，需要执行<code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code>，连接上Host MCU核心。</p>
+<p>如果需要对Main Domain调试，需要执行<code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code>，连接上Host Main核心。</p>
 <p>注意：调试Main Domain暂停CPU时，需要先执行以下命令关闭watchdog，避免触发重启。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 </section>
 <section id="id13">
 <h4 id="id13"><span class="section-number">16.2.4.3.2. </span>Debug内容的变更<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h4>
-<p>为保障加密结果的正确性，需要使sysdebug.py中的变量key与储存在板端的Debug Authentication Key保持一致。</p>
-<p>为了保障Debug Authentication Key的安全性，sysdebug.py中的函数encrypt应该替换成与操作者隔离的服务器中执行的程序进行加密，脚本中只交换随机数信息以及密文信息。</p>
+<p>为保障加密结果的正确性，需要使<code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code>中的变量key与储存在板端的Debug Authentication Key保持一致。</p>
+<p>为了保障Debug Authentication Key的安全性，<code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code>中的函数encrypt应该替换成与操作者隔离的服务器中执行的程序进行加密，脚本中只交换随机数信息以及密文信息。</p>
 </section>
 <section id="id14">
 <h4 id="id14"><span class="section-number">16.2.4.3.3. </span>工作流程图<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h4>
 <p>对称鉴权挑战应答的流程如下图所示。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image410.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image44.png"/>
 </section>
 </section>
 <section id="id15">
@@ -987,41 +987,41 @@ regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
 <section id="id16">
 <h4 id="id16"><span class="section-number">16.2.4.4.1. </span>操作方法<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h4>
 <p>以windows的TRACE32调试器为例。</p>
-<p>需要使用的工具位于{sdk_dir}/tools/debugger_tools/trace32/j6b。</p>
-<p>将asydebug.py中的ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’)中的dll路径更换为自己的路径，通常在trace32的路径下。</p>
+<p>需要使用的工具位于<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/tools/debugger_tools/trace32/j6b</span></code>。</p>
+<p>将<code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code>中的ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’)中的dll路径更换为自己的路径，通常在trace32的路径下。</p>
 <p>对于没有在0x20240084写上0x40的情况。</p>
-<p>首先执行asydebug.py打开对Host的Debug权限控制。</p>
-<p>然后对MCU Domain调试，需要执行j6b_attach_mcu.cmm，连接上Host MCU核心。</p>
+<p>首先执行<code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code>打开对Host的Debug权限控制。</p>
+<p>然后对MCU Domain调试，需要执行<code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code>，连接上Host MCU核心。</p>
 <p>对Main Domain调试，需要将软件连接情况调成system.down，在MCU shell中执行。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x20240084 0x40</span>
 </pre></div>
 </div>
-<p>执行j6b_a520_4core_attach.cmm，连接上Host Main核心。</p>
+<p>执行<code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code>，连接上Host Main核心。</p>
 <p>注意：调试Main Domain暂停CPU时，需要先执行以下命令关闭watchdog，避免触发重启。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 <p>对于提前在0x20240084写上0x40的情况。</p>
-<p>修改asydebug.py中执行的asydebug_part1.cmm脚本为asydebug_part1_3dap.cmm。</p>
-<p>执行asydebug.py打开对Host的Debug权限控制。</p>
-<p>然后对MCU Domain调试，需要执行j6b_mcu_attach_3dap.cmm，连接上Host MCU核心。</p>
-<p>对Main Domain调试，需要执行j6b_a520_4core_attach.cmm，连接上Host Main核心。</p>
+<p>修改<code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code>中执行的<code class="docutils literal notranslate"><span class="pre">asydebug_part1.cmm</span></code>脚本为<code class="docutils literal notranslate"><span class="pre">asydebug_part1_3dap.cmm</span></code>。</p>
+<p>执行<code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code>打开对Host的Debug权限控制。</p>
+<p>然后对MCU Domain调试，需要执行<code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code>，连接上Host MCU核心。</p>
+<p>对Main Domain调试，需要执行<code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code>，连接上Host Main核心。</p>
 <p>注意：调试Main Domain暂停CPU时，需要先执行以下命令关闭watchdog，避免触发重启。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 </section>
 <section id="id17">
 <h4 id="id17"><span class="section-number">16.2.4.4.2. </span>Debug内容的变更<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h4>
-<p>在asydebug_part1.cmm的asydebug/ec_usercertificate.der处需要使用der格式的证书，该证书由keyimage中的ecdsa-p256证书签出。asydebug.py脚本中使用的私钥为该证书对应的私钥。</p>
-<p>为了保证私钥的安全性，asydebug.py中的secure_debug_sign函数应该替换为与操作者隔离的服务器中执行的程序进行签名，脚本中只交换随机数信息以及签名信息。</p>
+<p>在<code class="docutils literal notranslate"><span class="pre">asydebug_part1.cmm</span></code>的<code class="docutils literal notranslate"><span class="pre">asydebug/ec_usercertificate.der</span></code>处需要使用der格式的证书，该证书由keyimage中的ecdsa-p256证书签出。<code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code>脚本中使用的私钥为该证书对应的私钥。</p>
+<p>为了保证私钥的安全性，<code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code>中的secure_debug_sign函数应该替换为与操作者隔离的服务器中执行的程序进行签名，脚本中只交换随机数信息以及签名信息。</p>
 </section>
 <section id="id18">
 <h4 id="id18"><span class="section-number">16.2.4.4.3. </span>工作流程图<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h4>
 <p>非对称鉴权挑战应答的流程如下图所示。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image59.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image55.png"/>
 </section>
 </section>
 </section>
@@ -1034,14 +1034,14 @@ regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
 </section>
 <section id="hb-apdp">
 <span id="id20"></span><h2 id="hb-apdp"><span class="section-number">16.3.2. </span>HB_APDP的生成<a class="headerlink" href="#hb-apdp" title="Link to this heading">¶</a></h2>
-<img alt="" class="img-zoomable align-center" src="../../_images/image66.png"/>
-<p>uidlist.txt中记录着所有该次生成HB_APDP分区镜像能够支持的UID。perm中记录着权限信息。执行make_hb_apdp.sh脚本即可生成相应的HB_APDP分区镜像。另外，需要keyimage中的ecdsa-p256证书对应的私钥进行签名，用以进行镜像校验。</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image61.png"/>
+<p><code class="docutils literal notranslate"><span class="pre">uidlist.txt</span></code>中记录着所有该次生成HB_APDP分区镜像能够支持的UID。<code class="docutils literal notranslate"><span class="pre">perm</span></code>中记录着权限信息。执行<code class="docutils literal notranslate"><span class="pre">make_hb_apdp.sh</span></code>脚本即可生成相应的HB_APDP分区镜像。另外，需要keyimage中的ecdsa-p256证书对应的私钥进行签名，用以进行镜像校验。</p>
 <p>其中：</p>
-<p>perm为一个32bit的二进制文件，里面每个bit代表着一个可以配置的功能的权限。具体支持的权限参考 <a class="reference internal" href="#support-apdp-perm"><span class="std std-ref">已经支持的权限控制</span></a>。</p>
-<p>uidlist.txt为包含着需要支持的UID的列表，每个UID长度16字节。可以从/sys/class/boardinfo/soc_uid中获取，并按如下命令转换为打包脚本所需的信息。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/class/boardinfo/soc_uid
-//获取uid<span class="w"> </span>xxxxxxx
-<span class="nb">echo</span><span class="w"> </span>xxxxxxx<span class="w"> </span>&gt;&gt;<span class="w"> </span>uidlist.txt
+<p><code class="docutils literal notranslate"><span class="pre">perm</span></code>为一个32bit的二进制文件，里面每个bit代表着一个可以配置的功能的权限。具体支持的权限参考 <a class="reference internal" href="#support-apdp-perm"><span class="std std-ref">已经支持的权限控制</span></a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">uidlist.txt</span></code>为包含着需要支持的UID的列表，每个UID长度16字节。可以从<code class="docutils literal notranslate"><span class="pre">/sys/class/boardinfo/soc_uid</span></code>中获取，并按如下命令转换为打包脚本所需的信息。</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cat /sys/class/boardinfo/soc_uid</span>
+<span class="go">//获取uid xxxxxxx</span>
+<span class="go">echo xxxxxxx &gt;&gt; uidlist.txt</span>
 </pre></div>
 </div>
 </section>

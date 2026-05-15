@@ -32,6 +32,8 @@
 #endif
 #define div_u64(x, y)           ((x) / (y))
 
+#define XDOMAIN_B_Rserved   0x41B00000  /* size 0x01 */
+
 #define	MII_OUI_xxNXP				0x006037
 #define	MII_MODEL_xxNXP_1103	0x1
 #define	MII_STR_xxNXP_1103	"NXP 1103 100M PHY"

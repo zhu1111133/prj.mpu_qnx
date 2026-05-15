@@ -38,9 +38,9 @@ extern "C" {
 
 /* mem config */
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
-#define VDSP_TCM_BASE_DEV_ADDR				(0x23000000)
+#define VDSP_TCM_BASE_DEV_ADDR				(0x23000000U)
 #else
-#define VDSP_TCM_BASE_DEV_ADDR				(0x08000000)
+#define VDSP_TCM_BASE_DEV_ADDR				(0x08000000U)
 #endif
 
 #define VDSP_TCM_BASE_ADDR				(VDSP_TCM_BASE_DEV_ADDR)
@@ -52,12 +52,21 @@ extern "C" {
 #endif
 
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
-#define VDSP_TCM_SIZE               			(0x100000)
+#define VDSP_TCM_SIZE               			(0x100000U)
 #else
-#define VDSP_TCM_SIZE               			(0x90000)
+#define VDSP_TCM_SIZE               			(0x90000U)
 #endif
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define VDSP_DTCM_SIZE               			(0x80000U)
+#else
 #define VDSP_DTCM_SIZE               			(0x40000U)
+#endif
+
+#define DRAM0_BASE_ADDR					(VDSP_TCM_BASE_DEV_ADDR)
+#define DRAM0_SIZE					(VDSP_DTCM_SIZE)
+#define DRAM1_BASE_ADDR					(DRAM0_BASE_ADDR + DRAM0_SIZE)
+#define DRAM1_SIZE					(VDSP_DTCM_SIZE)
 
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 #define VDSP_RESERVED_IOVA_DDR				(0xB2400000)

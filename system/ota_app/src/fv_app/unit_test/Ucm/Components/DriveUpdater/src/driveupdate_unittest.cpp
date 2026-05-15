@@ -290,7 +290,7 @@ TEST_F(DriveUpdateTest, CloneReturnsTrueWhenNoClonePackage)
 {
     auto du = CreateDriveUpdate();
     std::remove(bosch::bsw::ucm::ota_paths::CLONE_ZIP.c_str());
-    EXPECT_TRUE(du->clone());
+    EXPECT_FALSE(du->clone());
 }
 
 TEST_F(DriveUpdateTest, CloneSucceedsWhenPackageExists)

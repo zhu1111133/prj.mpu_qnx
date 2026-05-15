@@ -5075,9 +5075,6 @@ static void vpu_release_internal_res(hb_vpu_dev_t *dev,
 			osal_spin_unlock(&dev->vpu_spinlock);
 		}
 		VPU_DBG_DEV(dev->device, "irqenable = %llu\n", dev->vpu_irqenable);
-#ifdef __QNX__
-		hb_vpu_set_all_client_exit();
-#endif
 		(void)vpu_request_reload_firmware(dev);
 	}
 }

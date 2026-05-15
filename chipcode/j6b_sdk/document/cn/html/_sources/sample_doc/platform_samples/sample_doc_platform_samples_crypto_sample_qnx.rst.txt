@@ -10,7 +10,7 @@ Crypto Sample
 软件架构说明
 -------------
 libhb_crypto和openssl provider均通过调用TA进入OP-TEE，OP-TEE再通过IPC将请求转发至HSM执行。
-具体支持算法参考: :doc:`支持算法 <../../j6_security/crypto_algo/j6_security_crypto_algo_interface_zh_CN_qnx>`。
+具体支持算法参考: :doc:`支持算法 <../../j6_security/crypto_algo/j6_security_crypto_algo_interface_zh_CN>`。
 
 libhb_crypto软件架构框图如下图所示 ：
 

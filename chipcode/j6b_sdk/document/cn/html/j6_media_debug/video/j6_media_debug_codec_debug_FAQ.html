@@ -47,7 +47,7 @@
   
   
     <title>7.5. 常见问题</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -653,7 +653,7 @@ range是可以设置vui信息的，这样通过ffmpeg解码时根据vui信息指
 <section id="id5">
 <h3 id="id5"><span class="section-number">7.5.2.8. </span>当编码大片蓝天时，出现了一些异常的条纹<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <p>问题背景：当编码大片蓝天时，出现了一些异常的条纹形状是什么原因？</p>
-<img alt="" class="align-center" src="../../_images/image142.png"/>
+<img alt="" class="align-center" src="../../_images/image14.png"/>
 <p>问题解答：原始图片中存在较多的噪点，压缩后噪点分布不规律，看着像是条纹状，其实是对噪点压缩导致，这种现象属于codec硬件特性，无法消除。</p>
 </section>
 <section id="cbravbr">
@@ -688,7 +688,7 @@ range是可以设置vui信息的，这样通过ffmpeg解码时根据vui信息指
 <section id="mp4">
 <h3 id="mp4"><span class="section-number">7.5.3.1. </span>封装后的MP4时间较预期变长<a class="headerlink" href="#mp4" title="Link to this heading">¶</a></h3>
 <p>问题背景：muxer封装后生成的MP4播放时间预计为30秒，但实际播放mp4文件时时间显示为1个小时。</p>
-<img alt="" class="align-center" src="../../_images/image104.png"/>
+<img alt="" class="align-center" src="../../_images/image101.png"/>
 <p>问题解决：主要是因为video的时间基设置不准确导致。</p>
 <p>音频和视频一同封装为mp4时，video时间基的分子和分母设置为固定值。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">numerator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span>
@@ -699,7 +699,7 @@ range是可以设置vui信息的，这样通过ffmpeg解码时根据vui信息指
 <section id="flac">
 <h3 id="flac"><span class="section-number">7.5.3.2. </span>flac编码时压缩率不符合要求<a class="headerlink" href="#flac" title="Link to this heading">¶</a></h3>
 <p>问题背景：flac编码时，压缩率超出范围。</p>
-<img alt="" class="align-center" src="../../_images/image132.png"/>
+<img alt="" class="align-center" src="../../_images/image131.png"/>
 <p>问题解决：flac编码时compression
 level需要用户自己设定，如果没有对mc_flac_enc_config_t进行初始化，会产生随机值。</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 示例</span>

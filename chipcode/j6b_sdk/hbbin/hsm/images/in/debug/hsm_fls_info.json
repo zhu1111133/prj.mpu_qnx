@@ -2,43 +2,43 @@
     "Fls_Config": [
         {
             "name": "Fls_ModeCfg",
-            "addr": 235936,
+            "addr": 235704,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "SectorCnt",
-            "addr": 235940,
+            "addr": 235708,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "Fls_SectorCfg",
-            "addr": 235944,
+            "addr": 235712,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "Fls_LldCfg",
-            "addr": 235948,
+            "addr": 235716,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "Fls_JobEndNotification",
-            "addr": 235952,
+            "addr": 235720,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "Fls_JobErrorNotification",
-            "addr": 235956,
+            "addr": 235724,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "Fls_CrcValue",
-            "addr": 235960,
+            "addr": 235728,
             "size": 4,
             "is_pointer": false
         }
@@ -46,31 +46,31 @@
     "Fls_ModeConfig": [
         {
             "name": "DefaultMode",
-            "addr": 235984,
+            "addr": 235752,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "Fls_MaxReadOnFastMode",
-            "addr": 235988,
+            "addr": 235756,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "Fls_MaxWriteOnFastMode",
-            "addr": 235992,
+            "addr": 235760,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "Fls_MaxReadOnNormalMode",
-            "addr": 235996,
+            "addr": 235764,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "Fls_MaxWriteOnNormalMode",
-            "addr": 236000,
+            "addr": 235768,
             "size": 4,
             "is_pointer": false
         }
@@ -78,31 +78,31 @@
     "Fls_SectorConfig": [
         {
             "name": "Fls_SectorHwAddr",
-            "addr": 236056,
+            "addr": 235824,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "Fls_SectorEndAddr",
-            "addr": 236060,
+            "addr": 235828,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "Fls_SectorSize",
-            "addr": 236064,
+            "addr": 235832,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "Fls_SectorPageSize",
-            "addr": 236068,
+            "addr": 235836,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "Fls_SectorFlag",
-            "addr": 236072,
+            "addr": 235840,
             "size": 4,
             "is_pointer": true
         }
@@ -110,43 +110,43 @@
     "Fls_LldConfig": [
         {
             "name": "FlashConfigCount",
-            "addr": 235964,
+            "addr": 235732,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "FlashConfig",
-            "addr": 235968,
+            "addr": 235736,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "XspiConfigCount",
-            "addr": 235972,
+            "addr": 235740,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "XspiConfig",
-            "addr": 235976,
+            "addr": 235744,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "FlashConfigUsed",
-            "addr": 235980,
+            "addr": 235748,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "XspiConfigUsed",
-            "addr": 235981,
+            "addr": 235749,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "MemAlign",
-            "addr": 235982,
+            "addr": 235750,
             "size": 1,
             "is_pointer": false
         }
@@ -154,19 +154,19 @@
     "Fls_SectorCfgHwAddress": [
         {
             "name": "[0]",
-            "addr": 236020,
+            "addr": 235788,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1]",
-            "addr": 236024,
+            "addr": 235792,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2]",
-            "addr": 236028,
+            "addr": 235796,
             "size": 4,
             "is_pointer": false
         }
@@ -174,19 +174,19 @@
     "Fls_SectorCfgEndAddr": [
         {
             "name": "[0]",
-            "addr": 236004,
+            "addr": 235772,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1]",
-            "addr": 236008,
+            "addr": 235776,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2]",
-            "addr": 236012,
+            "addr": 235780,
             "size": 4,
             "is_pointer": false
         }
@@ -194,19 +194,19 @@
     "Fls_SectorCfgSize": [
         {
             "name": "[0]",
-            "addr": 236044,
+            "addr": 235812,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1]",
-            "addr": 236048,
+            "addr": 235816,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2]",
-            "addr": 236052,
+            "addr": 235820,
             "size": 4,
             "is_pointer": false
         }
@@ -214,19 +214,19 @@
     "Fls_SectorCfgPageSize": [
         {
             "name": "[0]",
-            "addr": 236032,
+            "addr": 235800,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1]",
-            "addr": 236036,
+            "addr": 235804,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2]",
-            "addr": 236040,
+            "addr": 235808,
             "size": 4,
             "is_pointer": false
         }
@@ -234,19 +234,19 @@
     "Fls_SectorCfgFlag": [
         {
             "name": "[0]",
-            "addr": 236016,
+            "addr": 235784,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1]",
-            "addr": 236017,
+            "addr": 235785,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2]",
-            "addr": 236018,
+            "addr": 235786,
             "size": 1,
             "is_pointer": false
         }
@@ -254,1779 +254,2163 @@
     "Fls_FlashConfig": [
         {
             "name": "[0].Type",
-            "addr": 236580,
+            "addr": 236348,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].CmdExtType",
-            "addr": 236584,
+            "addr": 236352,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].CurrentProto.DataIoMode",
-            "addr": 236588,
+            "addr": 236356,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].CurrentProto.AddrIoMode",
-            "addr": 236588,
+            "addr": 236356,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].CurrentProto.CmdIoMode",
-            "addr": 236588,
+            "addr": 236356,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].CurrentProto.Dtr",
-            "addr": 236588,
+            "addr": 236356,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].MemAlignment",
-            "addr": 236589,
+            "addr": 236357,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Cs",
-            "addr": 236590,
+            "addr": 236358,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].DropEn",
-            "addr": 236591,
+            "addr": 236359,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].AddrWidth",
-            "addr": 236592,
+            "addr": 236360,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Reserved[0]",
-            "addr": 236593,
+            "addr": 236361,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Reserved[1]",
-            "addr": 236594,
+            "addr": 236362,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Reserved[2]",
-            "addr": 236595,
+            "addr": 236363,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].FlashPulseTime",
-            "addr": 236596,
+            "addr": 236364,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[0].FlashRecoveryTime",
-            "addr": 236598,
+            "addr": 236366,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[0].ReservedNReg[0]",
-            "addr": 236600,
+            "addr": 236368,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ReservedNReg[1]",
-            "addr": 236604,
+            "addr": 236372,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ReservedNReg[2]",
-            "addr": 236608,
+            "addr": 236376,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ReservedReg[0]",
-            "addr": 236612,
+            "addr": 236380,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ReservedReg[1]",
-            "addr": 236616,
+            "addr": 236384,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].AddrBytesReg",
-            "addr": 236620,
+            "addr": 236388,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ReadDummyReg",
-            "addr": 236624,
+            "addr": 236392,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].IoModeReg",
-            "addr": 236628,
+            "addr": 236396,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ReservedNVal[0]",
-            "addr": 236632,
+            "addr": 236400,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReservedNVal[1]",
-            "addr": 236633,
+            "addr": 236401,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReservedNVal[2]",
-            "addr": 236634,
+            "addr": 236402,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReservedVal[0]",
-            "addr": 236635,
+            "addr": 236403,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReservedVal[1]",
-            "addr": 236636,
+            "addr": 236404,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].AddrBytesVal",
-            "addr": 236637,
+            "addr": 236405,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadDummyVal",
-            "addr": 236638,
+            "addr": 236406,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].IoModeVal",
-            "addr": 236639,
+            "addr": 236407,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadNRegDummy",
-            "addr": 236640,
+            "addr": 236408,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].WriteVRegOpCode",
-            "addr": 236641,
+            "addr": 236409,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadVRegOpCode",
-            "addr": 236642,
+            "addr": 236410,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].WriteNRegOpCode",
-            "addr": 236643,
+            "addr": 236411,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadNRegOpCode",
-            "addr": 236644,
+            "addr": 236412,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ConfigFlag.ReservedNVReg",
-            "addr": 236645,
+            "addr": 236413,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ConfigFlag.ReservedReg",
-            "addr": 236645,
+            "addr": 236413,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ConfigFlag.AddrBytesReg",
-            "addr": 236645,
+            "addr": 236413,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ConfigFlag.ReadDummyReg",
-            "addr": 236645,
+            "addr": 236413,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ConfigFlag.IoModeReg",
-            "addr": 236645,
+            "addr": 236413,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].EraseOpCode",
-            "addr": 236646,
+            "addr": 236414,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadOpCode",
-            "addr": 236647,
+            "addr": 236415,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ProgramOpCode",
-            "addr": 236648,
+            "addr": 236416,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadDummy",
-            "addr": 236649,
+            "addr": 236417,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadSrAddrBytes",
-            "addr": 236650,
+            "addr": 236418,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadSrDummy",
-            "addr": 236651,
+            "addr": 236419,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadSrDataBytes",
-            "addr": 236652,
+            "addr": 236420,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadIdAddrBytes",
-            "addr": 236653,
+            "addr": 236421,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadIdDummy",
-            "addr": 236654,
+            "addr": 236422,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Info",
-            "addr": 236656,
+            "addr": 236424,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[0].XspiDsCfg",
-            "addr": 236660,
+            "addr": 236428,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[0].XspiCfgUsed",
-            "addr": 236664,
+            "addr": 236432,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].ReadDtrOnly",
-            "addr": 236665,
+            "addr": 236433,
             "size": 1,
             "is_pointer": false
         },
         {
+            "name": "[0].WrsrExtNum",
+            "addr": 236436,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[0].WrsrCmd",
+            "addr": 236440,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[0].SrVal[0]",
+            "addr": 236441,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[0].SrVal[1]",
+            "addr": 236442,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[0].SrVal[2]",
+            "addr": 236443,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[0].SrValNum",
+            "addr": 236444,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[1].WrsrCmd",
+            "addr": 236448,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[1].SrVal[0]",
+            "addr": 236449,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[1].SrVal[1]",
+            "addr": 236450,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[1].SrVal[2]",
+            "addr": 236451,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[1].SrValNum",
+            "addr": 236452,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[2].WrsrCmd",
+            "addr": 236456,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[2].SrVal[0]",
+            "addr": 236457,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[2].SrVal[1]",
+            "addr": 236458,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[2].SrVal[2]",
+            "addr": 236459,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[0].WrsrExtOp[2].SrValNum",
+            "addr": 236460,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
             "name": "[1].Type",
-            "addr": 236668,
+            "addr": 236464,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].CmdExtType",
-            "addr": 236672,
+            "addr": 236468,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].CurrentProto.DataIoMode",
-            "addr": 236676,
+            "addr": 236472,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].CurrentProto.AddrIoMode",
-            "addr": 236676,
+            "addr": 236472,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].CurrentProto.CmdIoMode",
-            "addr": 236676,
+            "addr": 236472,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].CurrentProto.Dtr",
-            "addr": 236676,
+            "addr": 236472,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].MemAlignment",
-            "addr": 236677,
+            "addr": 236473,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Cs",
-            "addr": 236678,
+            "addr": 236474,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].DropEn",
-            "addr": 236679,
+            "addr": 236475,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].AddrWidth",
-            "addr": 236680,
+            "addr": 236476,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Reserved[0]",
-            "addr": 236681,
+            "addr": 236477,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Reserved[1]",
-            "addr": 236682,
+            "addr": 236478,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Reserved[2]",
-            "addr": 236683,
+            "addr": 236479,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].FlashPulseTime",
-            "addr": 236684,
+            "addr": 236480,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[1].FlashRecoveryTime",
-            "addr": 236686,
+            "addr": 236482,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[1].ReservedNReg[0]",
-            "addr": 236688,
+            "addr": 236484,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ReservedNReg[1]",
-            "addr": 236692,
+            "addr": 236488,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ReservedNReg[2]",
-            "addr": 236696,
+            "addr": 236492,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ReservedReg[0]",
-            "addr": 236700,
+            "addr": 236496,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ReservedReg[1]",
-            "addr": 236704,
+            "addr": 236500,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].AddrBytesReg",
-            "addr": 236708,
+            "addr": 236504,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ReadDummyReg",
-            "addr": 236712,
+            "addr": 236508,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].IoModeReg",
-            "addr": 236716,
+            "addr": 236512,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ReservedNVal[0]",
-            "addr": 236720,
+            "addr": 236516,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReservedNVal[1]",
-            "addr": 236721,
+            "addr": 236517,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReservedNVal[2]",
-            "addr": 236722,
+            "addr": 236518,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReservedVal[0]",
-            "addr": 236723,
+            "addr": 236519,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReservedVal[1]",
-            "addr": 236724,
+            "addr": 236520,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].AddrBytesVal",
-            "addr": 236725,
+            "addr": 236521,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadDummyVal",
-            "addr": 236726,
+            "addr": 236522,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].IoModeVal",
-            "addr": 236727,
+            "addr": 236523,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadNRegDummy",
-            "addr": 236728,
+            "addr": 236524,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].WriteVRegOpCode",
-            "addr": 236729,
+            "addr": 236525,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadVRegOpCode",
-            "addr": 236730,
+            "addr": 236526,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].WriteNRegOpCode",
-            "addr": 236731,
+            "addr": 236527,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadNRegOpCode",
-            "addr": 236732,
+            "addr": 236528,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ConfigFlag.ReservedNVReg",
-            "addr": 236733,
+            "addr": 236529,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ConfigFlag.ReservedReg",
-            "addr": 236733,
+            "addr": 236529,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ConfigFlag.AddrBytesReg",
-            "addr": 236733,
+            "addr": 236529,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ConfigFlag.ReadDummyReg",
-            "addr": 236733,
+            "addr": 236529,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ConfigFlag.IoModeReg",
-            "addr": 236733,
+            "addr": 236529,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].EraseOpCode",
-            "addr": 236734,
+            "addr": 236530,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadOpCode",
-            "addr": 236735,
+            "addr": 236531,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ProgramOpCode",
-            "addr": 236736,
+            "addr": 236532,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadDummy",
-            "addr": 236737,
+            "addr": 236533,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadSrAddrBytes",
-            "addr": 236738,
+            "addr": 236534,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadSrDummy",
-            "addr": 236739,
+            "addr": 236535,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadSrDataBytes",
-            "addr": 236740,
+            "addr": 236536,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadIdAddrBytes",
-            "addr": 236741,
+            "addr": 236537,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadIdDummy",
-            "addr": 236742,
+            "addr": 236538,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Info",
-            "addr": 236744,
+            "addr": 236540,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[1].XspiDsCfg",
-            "addr": 236748,
+            "addr": 236544,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[1].XspiCfgUsed",
-            "addr": 236752,
+            "addr": 236548,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].ReadDtrOnly",
-            "addr": 236753,
+            "addr": 236549,
             "size": 1,
             "is_pointer": false
         },
         {
+            "name": "[1].WrsrExtNum",
+            "addr": 236552,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[0].WrsrCmd",
+            "addr": 236556,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[0].SrVal[0]",
+            "addr": 236557,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[0].SrVal[1]",
+            "addr": 236558,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[0].SrVal[2]",
+            "addr": 236559,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[0].SrValNum",
+            "addr": 236560,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[1].WrsrCmd",
+            "addr": 236564,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[1].SrVal[0]",
+            "addr": 236565,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[1].SrVal[1]",
+            "addr": 236566,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[1].SrVal[2]",
+            "addr": 236567,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[1].SrValNum",
+            "addr": 236568,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[2].WrsrCmd",
+            "addr": 236572,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[2].SrVal[0]",
+            "addr": 236573,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[2].SrVal[1]",
+            "addr": 236574,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[2].SrVal[2]",
+            "addr": 236575,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[1].WrsrExtOp[2].SrValNum",
+            "addr": 236576,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
             "name": "[2].Type",
-            "addr": 236756,
+            "addr": 236580,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].CmdExtType",
-            "addr": 236760,
+            "addr": 236584,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].CurrentProto.DataIoMode",
-            "addr": 236764,
+            "addr": 236588,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].CurrentProto.AddrIoMode",
-            "addr": 236764,
+            "addr": 236588,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].CurrentProto.CmdIoMode",
-            "addr": 236764,
+            "addr": 236588,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].CurrentProto.Dtr",
-            "addr": 236764,
+            "addr": 236588,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].MemAlignment",
-            "addr": 236765,
+            "addr": 236589,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Cs",
-            "addr": 236766,
+            "addr": 236590,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].DropEn",
-            "addr": 236767,
+            "addr": 236591,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].AddrWidth",
-            "addr": 236768,
+            "addr": 236592,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Reserved[0]",
-            "addr": 236769,
+            "addr": 236593,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Reserved[1]",
-            "addr": 236770,
+            "addr": 236594,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Reserved[2]",
-            "addr": 236771,
+            "addr": 236595,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].FlashPulseTime",
-            "addr": 236772,
+            "addr": 236596,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[2].FlashRecoveryTime",
-            "addr": 236774,
+            "addr": 236598,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[2].ReservedNReg[0]",
-            "addr": 236776,
+            "addr": 236600,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ReservedNReg[1]",
-            "addr": 236780,
+            "addr": 236604,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ReservedNReg[2]",
-            "addr": 236784,
+            "addr": 236608,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ReservedReg[0]",
-            "addr": 236788,
+            "addr": 236612,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ReservedReg[1]",
-            "addr": 236792,
+            "addr": 236616,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].AddrBytesReg",
-            "addr": 236796,
+            "addr": 236620,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ReadDummyReg",
-            "addr": 236800,
+            "addr": 236624,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].IoModeReg",
-            "addr": 236804,
+            "addr": 236628,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ReservedNVal[0]",
-            "addr": 236808,
+            "addr": 236632,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReservedNVal[1]",
-            "addr": 236809,
+            "addr": 236633,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReservedNVal[2]",
-            "addr": 236810,
+            "addr": 236634,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReservedVal[0]",
-            "addr": 236811,
+            "addr": 236635,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReservedVal[1]",
-            "addr": 236812,
+            "addr": 236636,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].AddrBytesVal",
-            "addr": 236813,
+            "addr": 236637,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadDummyVal",
-            "addr": 236814,
+            "addr": 236638,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].IoModeVal",
-            "addr": 236815,
+            "addr": 236639,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadNRegDummy",
-            "addr": 236816,
+            "addr": 236640,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].WriteVRegOpCode",
-            "addr": 236817,
+            "addr": 236641,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadVRegOpCode",
-            "addr": 236818,
+            "addr": 236642,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].WriteNRegOpCode",
-            "addr": 236819,
+            "addr": 236643,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadNRegOpCode",
-            "addr": 236820,
+            "addr": 236644,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ConfigFlag.ReservedNVReg",
-            "addr": 236821,
+            "addr": 236645,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ConfigFlag.ReservedReg",
-            "addr": 236821,
+            "addr": 236645,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ConfigFlag.AddrBytesReg",
-            "addr": 236821,
+            "addr": 236645,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ConfigFlag.ReadDummyReg",
-            "addr": 236821,
+            "addr": 236645,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ConfigFlag.IoModeReg",
-            "addr": 236821,
+            "addr": 236645,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].EraseOpCode",
-            "addr": 236822,
+            "addr": 236646,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadOpCode",
-            "addr": 236823,
+            "addr": 236647,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ProgramOpCode",
-            "addr": 236824,
+            "addr": 236648,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadDummy",
-            "addr": 236825,
+            "addr": 236649,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadSrAddrBytes",
-            "addr": 236826,
+            "addr": 236650,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadSrDummy",
-            "addr": 236827,
+            "addr": 236651,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadSrDataBytes",
-            "addr": 236828,
+            "addr": 236652,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadIdAddrBytes",
-            "addr": 236829,
+            "addr": 236653,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadIdDummy",
-            "addr": 236830,
+            "addr": 236654,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Info",
-            "addr": 236832,
+            "addr": 236656,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[2].XspiDsCfg",
-            "addr": 236836,
+            "addr": 236660,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[2].XspiCfgUsed",
-            "addr": 236840,
+            "addr": 236664,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].ReadDtrOnly",
-            "addr": 236841,
+            "addr": 236665,
             "size": 1,
             "is_pointer": false
         },
         {
+            "name": "[2].WrsrExtNum",
+            "addr": 236668,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[0].WrsrCmd",
+            "addr": 236672,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[0].SrVal[0]",
+            "addr": 236673,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[0].SrVal[1]",
+            "addr": 236674,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[0].SrVal[2]",
+            "addr": 236675,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[0].SrValNum",
+            "addr": 236676,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[1].WrsrCmd",
+            "addr": 236680,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[1].SrVal[0]",
+            "addr": 236681,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[1].SrVal[1]",
+            "addr": 236682,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[1].SrVal[2]",
+            "addr": 236683,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[1].SrValNum",
+            "addr": 236684,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[2].WrsrCmd",
+            "addr": 236688,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[2].SrVal[0]",
+            "addr": 236689,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[2].SrVal[1]",
+            "addr": 236690,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[2].SrVal[2]",
+            "addr": 236691,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[2].WrsrExtOp[2].SrValNum",
+            "addr": 236692,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
             "name": "[3].Type",
-            "addr": 236844,
+            "addr": 236696,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].CmdExtType",
-            "addr": 236848,
+            "addr": 236700,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].CurrentProto.DataIoMode",
-            "addr": 236852,
+            "addr": 236704,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].CurrentProto.AddrIoMode",
-            "addr": 236852,
+            "addr": 236704,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].CurrentProto.CmdIoMode",
-            "addr": 236852,
+            "addr": 236704,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].CurrentProto.Dtr",
-            "addr": 236852,
+            "addr": 236704,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].MemAlignment",
-            "addr": 236853,
+            "addr": 236705,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Cs",
-            "addr": 236854,
+            "addr": 236706,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].DropEn",
-            "addr": 236855,
+            "addr": 236707,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].AddrWidth",
-            "addr": 236856,
+            "addr": 236708,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Reserved[0]",
-            "addr": 236857,
+            "addr": 236709,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Reserved[1]",
-            "addr": 236858,
+            "addr": 236710,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Reserved[2]",
-            "addr": 236859,
+            "addr": 236711,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].FlashPulseTime",
-            "addr": 236860,
+            "addr": 236712,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[3].FlashRecoveryTime",
-            "addr": 236862,
+            "addr": 236714,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[3].ReservedNReg[0]",
-            "addr": 236864,
+            "addr": 236716,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ReservedNReg[1]",
-            "addr": 236868,
+            "addr": 236720,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ReservedNReg[2]",
-            "addr": 236872,
+            "addr": 236724,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ReservedReg[0]",
-            "addr": 236876,
+            "addr": 236728,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ReservedReg[1]",
-            "addr": 236880,
+            "addr": 236732,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].AddrBytesReg",
-            "addr": 236884,
+            "addr": 236736,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ReadDummyReg",
-            "addr": 236888,
+            "addr": 236740,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].IoModeReg",
-            "addr": 236892,
+            "addr": 236744,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ReservedNVal[0]",
-            "addr": 236896,
+            "addr": 236748,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReservedNVal[1]",
-            "addr": 236897,
+            "addr": 236749,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReservedNVal[2]",
-            "addr": 236898,
+            "addr": 236750,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReservedVal[0]",
-            "addr": 236899,
+            "addr": 236751,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReservedVal[1]",
-            "addr": 236900,
+            "addr": 236752,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].AddrBytesVal",
-            "addr": 236901,
+            "addr": 236753,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadDummyVal",
-            "addr": 236902,
+            "addr": 236754,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].IoModeVal",
-            "addr": 236903,
+            "addr": 236755,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadNRegDummy",
-            "addr": 236904,
+            "addr": 236756,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].WriteVRegOpCode",
-            "addr": 236905,
+            "addr": 236757,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadVRegOpCode",
-            "addr": 236906,
+            "addr": 236758,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].WriteNRegOpCode",
-            "addr": 236907,
+            "addr": 236759,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadNRegOpCode",
-            "addr": 236908,
+            "addr": 236760,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ConfigFlag.ReservedNVReg",
-            "addr": 236909,
+            "addr": 236761,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ConfigFlag.ReservedReg",
-            "addr": 236909,
+            "addr": 236761,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ConfigFlag.AddrBytesReg",
-            "addr": 236909,
+            "addr": 236761,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ConfigFlag.ReadDummyReg",
-            "addr": 236909,
+            "addr": 236761,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ConfigFlag.IoModeReg",
-            "addr": 236909,
+            "addr": 236761,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].EraseOpCode",
-            "addr": 236910,
+            "addr": 236762,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadOpCode",
-            "addr": 236911,
+            "addr": 236763,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ProgramOpCode",
-            "addr": 236912,
+            "addr": 236764,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadDummy",
-            "addr": 236913,
+            "addr": 236765,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadSrAddrBytes",
-            "addr": 236914,
+            "addr": 236766,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadSrDummy",
-            "addr": 236915,
+            "addr": 236767,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadSrDataBytes",
-            "addr": 236916,
+            "addr": 236768,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadIdAddrBytes",
-            "addr": 236917,
+            "addr": 236769,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadIdDummy",
-            "addr": 236918,
+            "addr": 236770,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Info",
-            "addr": 236920,
+            "addr": 236772,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[3].XspiDsCfg",
-            "addr": 236924,
+            "addr": 236776,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[3].XspiCfgUsed",
-            "addr": 236928,
+            "addr": 236780,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].ReadDtrOnly",
-            "addr": 236929,
+            "addr": 236781,
             "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtNum",
+            "addr": 236784,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[0].WrsrCmd",
+            "addr": 236788,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[0].SrVal[0]",
+            "addr": 236789,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[0].SrVal[1]",
+            "addr": 236790,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[0].SrVal[2]",
+            "addr": 236791,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[0].SrValNum",
+            "addr": 236792,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[1].WrsrCmd",
+            "addr": 236796,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[1].SrVal[0]",
+            "addr": 236797,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[1].SrVal[1]",
+            "addr": 236798,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[1].SrVal[2]",
+            "addr": 236799,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[1].SrValNum",
+            "addr": 236800,
+            "size": 4,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[2].WrsrCmd",
+            "addr": 236804,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[2].SrVal[0]",
+            "addr": 236805,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[2].SrVal[1]",
+            "addr": 236806,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[2].SrVal[2]",
+            "addr": 236807,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].WrsrExtOp[2].SrValNum",
+            "addr": 236808,
+            "size": 4,
             "is_pointer": false
         }
     ],
     "Fls_XspiConfig": [
         {
             "name": "[0].XspiInstance",
-            "addr": 237092,
+            "addr": 236972,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].CurrentCs",
-            "addr": 237096,
+            "addr": 236976,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].FlashType",
-            "addr": 237100,
+            "addr": 236980,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DqsSel",
-            "addr": 237104,
+            "addr": 236984,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].RdDelSel",
-            "addr": 237105,
+            "addr": 236985,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].SdrEdge",
-            "addr": 237106,
+            "addr": 236986,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].DqsDropEn",
-            "addr": 237107,
+            "addr": 236987,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].UserDlyEn",
-            "addr": 237108,
+            "addr": 236988,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].TxDly",
-            "addr": 237109,
+            "addr": 236989,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].RxDly",
-            "addr": 237110,
+            "addr": 236990,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].DllMode",
-            "addr": 237111,
+            "addr": 236991,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].CsdaDelay",
-            "addr": 237112,
+            "addr": 236992,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].CseotDelay",
-            "addr": 237113,
+            "addr": 236993,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].CssotDelay",
-            "addr": 237114,
+            "addr": 236994,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].UseIntr",
-            "addr": 237115,
+            "addr": 236995,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].FreqSel",
-            "addr": 237116,
+            "addr": 236996,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].FreqDiv",
-            "addr": 237117,
+            "addr": 236997,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].FlashPulseTime",
-            "addr": 237118,
+            "addr": 236998,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[0].FlashRecoveryTime",
-            "addr": 237120,
+            "addr": 237000,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[0].TimeoutUs",
-            "addr": 237124,
+            "addr": 237004,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].XspiInstance",
-            "addr": 237128,
+            "addr": 237008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].CurrentCs",
-            "addr": 237132,
+            "addr": 237012,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].FlashType",
-            "addr": 237136,
+            "addr": 237016,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DqsSel",
-            "addr": 237140,
+            "addr": 237020,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].RdDelSel",
-            "addr": 237141,
+            "addr": 237021,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].SdrEdge",
-            "addr": 237142,
+            "addr": 237022,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].DqsDropEn",
-            "addr": 237143,
+            "addr": 237023,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].UserDlyEn",
-            "addr": 237144,
+            "addr": 237024,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].TxDly",
-            "addr": 237145,
+            "addr": 237025,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].RxDly",
-            "addr": 237146,
+            "addr": 237026,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].DllMode",
-            "addr": 237147,
+            "addr": 237027,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].CsdaDelay",
-            "addr": 237148,
+            "addr": 237028,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].CseotDelay",
-            "addr": 237149,
+            "addr": 237029,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].CssotDelay",
-            "addr": 237150,
+            "addr": 237030,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].UseIntr",
-            "addr": 237151,
+            "addr": 237031,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].FreqSel",
-            "addr": 237152,
+            "addr": 237032,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].FreqDiv",
-            "addr": 237153,
+            "addr": 237033,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].FlashPulseTime",
-            "addr": 237154,
+            "addr": 237034,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[1].FlashRecoveryTime",
-            "addr": 237156,
+            "addr": 237036,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[1].TimeoutUs",
-            "addr": 237160,
+            "addr": 237040,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].XspiInstance",
-            "addr": 237164,
+            "addr": 237044,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].CurrentCs",
-            "addr": 237168,
+            "addr": 237048,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].FlashType",
-            "addr": 237172,
+            "addr": 237052,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DqsSel",
-            "addr": 237176,
+            "addr": 237056,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].RdDelSel",
-            "addr": 237177,
+            "addr": 237057,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].SdrEdge",
-            "addr": 237178,
+            "addr": 237058,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].DqsDropEn",
-            "addr": 237179,
+            "addr": 237059,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].UserDlyEn",
-            "addr": 237180,
+            "addr": 237060,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].TxDly",
-            "addr": 237181,
+            "addr": 237061,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].RxDly",
-            "addr": 237182,
+            "addr": 237062,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].DllMode",
-            "addr": 237183,
+            "addr": 237063,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].CsdaDelay",
-            "addr": 237184,
+            "addr": 237064,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].CseotDelay",
-            "addr": 237185,
+            "addr": 237065,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].CssotDelay",
-            "addr": 237186,
+            "addr": 237066,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].UseIntr",
-            "addr": 237187,
+            "addr": 237067,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].FreqSel",
-            "addr": 237188,
+            "addr": 237068,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].FreqDiv",
-            "addr": 237189,
+            "addr": 237069,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].FlashPulseTime",
-            "addr": 237190,
+            "addr": 237070,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[2].FlashRecoveryTime",
-            "addr": 237192,
+            "addr": 237072,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[2].TimeoutUs",
-            "addr": 237196,
+            "addr": 237076,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].XspiInstance",
-            "addr": 237200,
+            "addr": 237080,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].CurrentCs",
-            "addr": 237204,
+            "addr": 237084,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].FlashType",
-            "addr": 237208,
+            "addr": 237088,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DqsSel",
-            "addr": 237212,
+            "addr": 237092,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].RdDelSel",
-            "addr": 237213,
+            "addr": 237093,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].SdrEdge",
-            "addr": 237214,
+            "addr": 237094,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].DqsDropEn",
-            "addr": 237215,
+            "addr": 237095,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].UserDlyEn",
-            "addr": 237216,
+            "addr": 237096,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].TxDly",
-            "addr": 237217,
+            "addr": 237097,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].RxDly",
-            "addr": 237218,
+            "addr": 237098,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].DllMode",
-            "addr": 237219,
+            "addr": 237099,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].CsdaDelay",
-            "addr": 237220,
+            "addr": 237100,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].CseotDelay",
-            "addr": 237221,
+            "addr": 237101,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].CssotDelay",
-            "addr": 237222,
+            "addr": 237102,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].UseIntr",
-            "addr": 237223,
+            "addr": 237103,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].FreqSel",
-            "addr": 237224,
+            "addr": 237104,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].FreqDiv",
-            "addr": 237225,
+            "addr": 237105,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].FlashPulseTime",
-            "addr": 237226,
+            "addr": 237106,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[3].FlashRecoveryTime",
-            "addr": 237228,
+            "addr": 237108,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[3].TimeoutUs",
-            "addr": 237232,
+            "addr": 237112,
             "size": 4,
             "is_pointer": false
         }
@@ -2034,553 +2418,553 @@
     "Fls_FlashInfor": [
         {
             "name": "[0].Name",
-            "addr": 236932,
+            "addr": 236812,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[0].Id[0]",
-            "addr": 236936,
+            "addr": 236816,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[1]",
-            "addr": 236937,
+            "addr": 236817,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[2]",
-            "addr": 236938,
+            "addr": 236818,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[3]",
-            "addr": 236939,
+            "addr": 236819,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[4]",
-            "addr": 236940,
+            "addr": 236820,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[5]",
-            "addr": 236941,
+            "addr": 236821,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[6]",
-            "addr": 236942,
+            "addr": 236822,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[7]",
-            "addr": 236943,
+            "addr": 236823,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[8]",
-            "addr": 236944,
+            "addr": 236824,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[9]",
-            "addr": 236945,
+            "addr": 236825,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[10]",
-            "addr": 236946,
+            "addr": 236826,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[11]",
-            "addr": 236947,
+            "addr": 236827,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[12]",
-            "addr": 236948,
+            "addr": 236828,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[13]",
-            "addr": 236949,
+            "addr": 236829,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[14]",
-            "addr": 236950,
+            "addr": 236830,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].Id[15]",
-            "addr": 236951,
+            "addr": 236831,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].IdLen",
-            "addr": 236952,
+            "addr": 236832,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[0].EraseSize",
-            "addr": 236956,
+            "addr": 236836,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].SectorSize",
-            "addr": 236960,
+            "addr": 236840,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].NSectors",
-            "addr": 236964,
+            "addr": 236844,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[0].PageSize",
-            "addr": 236966,
+            "addr": 236846,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[0].Flags",
-            "addr": 236968,
+            "addr": 236848,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[1].Name",
-            "addr": 236972,
+            "addr": 236852,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[1].Id[0]",
-            "addr": 236976,
+            "addr": 236856,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[1]",
-            "addr": 236977,
+            "addr": 236857,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[2]",
-            "addr": 236978,
+            "addr": 236858,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[3]",
-            "addr": 236979,
+            "addr": 236859,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[4]",
-            "addr": 236980,
+            "addr": 236860,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[5]",
-            "addr": 236981,
+            "addr": 236861,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[6]",
-            "addr": 236982,
+            "addr": 236862,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[7]",
-            "addr": 236983,
+            "addr": 236863,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[8]",
-            "addr": 236984,
+            "addr": 236864,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[9]",
-            "addr": 236985,
+            "addr": 236865,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[10]",
-            "addr": 236986,
+            "addr": 236866,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[11]",
-            "addr": 236987,
+            "addr": 236867,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[12]",
-            "addr": 236988,
+            "addr": 236868,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[13]",
-            "addr": 236989,
+            "addr": 236869,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[14]",
-            "addr": 236990,
+            "addr": 236870,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].Id[15]",
-            "addr": 236991,
+            "addr": 236871,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].IdLen",
-            "addr": 236992,
+            "addr": 236872,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[1].EraseSize",
-            "addr": 236996,
+            "addr": 236876,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].SectorSize",
-            "addr": 237000,
+            "addr": 236880,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].NSectors",
-            "addr": 237004,
+            "addr": 236884,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[1].PageSize",
-            "addr": 237006,
+            "addr": 236886,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[1].Flags",
-            "addr": 237008,
+            "addr": 236888,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[2].Name",
-            "addr": 237012,
+            "addr": 236892,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[2].Id[0]",
-            "addr": 237016,
+            "addr": 236896,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[1]",
-            "addr": 237017,
+            "addr": 236897,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[2]",
-            "addr": 237018,
+            "addr": 236898,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[3]",
-            "addr": 237019,
+            "addr": 236899,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[4]",
-            "addr": 237020,
+            "addr": 236900,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[5]",
-            "addr": 237021,
+            "addr": 236901,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[6]",
-            "addr": 237022,
+            "addr": 236902,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[7]",
-            "addr": 237023,
+            "addr": 236903,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[8]",
-            "addr": 237024,
+            "addr": 236904,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[9]",
-            "addr": 237025,
+            "addr": 236905,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[10]",
-            "addr": 237026,
+            "addr": 236906,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[11]",
-            "addr": 237027,
+            "addr": 236907,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[12]",
-            "addr": 237028,
+            "addr": 236908,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[13]",
-            "addr": 237029,
+            "addr": 236909,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[14]",
-            "addr": 237030,
+            "addr": 236910,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].Id[15]",
-            "addr": 237031,
+            "addr": 236911,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].IdLen",
-            "addr": 237032,
+            "addr": 236912,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[2].EraseSize",
-            "addr": 237036,
+            "addr": 236916,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].SectorSize",
-            "addr": 237040,
+            "addr": 236920,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].NSectors",
-            "addr": 237044,
+            "addr": 236924,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[2].PageSize",
-            "addr": 237046,
+            "addr": 236926,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[2].Flags",
-            "addr": 237048,
+            "addr": 236928,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[3].Name",
-            "addr": 237052,
+            "addr": 236932,
             "size": 4,
             "is_pointer": true
         },
         {
             "name": "[3].Id[0]",
-            "addr": 237056,
+            "addr": 236936,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[1]",
-            "addr": 237057,
+            "addr": 236937,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[2]",
-            "addr": 237058,
+            "addr": 236938,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[3]",
-            "addr": 237059,
+            "addr": 236939,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[4]",
-            "addr": 237060,
+            "addr": 236940,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[5]",
-            "addr": 237061,
+            "addr": 236941,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[6]",
-            "addr": 237062,
+            "addr": 236942,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[7]",
-            "addr": 237063,
+            "addr": 236943,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[8]",
-            "addr": 237064,
+            "addr": 236944,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[9]",
-            "addr": 237065,
+            "addr": 236945,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[10]",
-            "addr": 237066,
+            "addr": 236946,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[11]",
-            "addr": 237067,
+            "addr": 236947,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[12]",
-            "addr": 237068,
+            "addr": 236948,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[13]",
-            "addr": 237069,
+            "addr": 236949,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[14]",
-            "addr": 237070,
+            "addr": 236950,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].Id[15]",
-            "addr": 237071,
+            "addr": 236951,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].IdLen",
-            "addr": 237072,
+            "addr": 236952,
             "size": 1,
             "is_pointer": false
         },
         {
             "name": "[3].EraseSize",
-            "addr": 237076,
+            "addr": 236956,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].SectorSize",
-            "addr": 237080,
+            "addr": 236960,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].NSectors",
-            "addr": 237084,
+            "addr": 236964,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[3].PageSize",
-            "addr": 237086,
+            "addr": 236966,
             "size": 2,
             "is_pointer": false
         },
         {
             "name": "[3].Flags",
-            "addr": 237088,
+            "addr": 236968,
             "size": 2,
             "is_pointer": false
         }
@@ -2588,1321 +2972,1321 @@
     "DsCfg": [
         {
             "name": "[0].GlobalSeqCfg",
-            "addr": 236132,
+            "addr": 235900,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].GlobalSeqCfg1",
-            "addr": 236136,
+            "addr": 235904,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DirectAccessCfg",
-            "addr": 236140,
+            "addr": 235908,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DirectAccessRmp",
-            "addr": 236144,
+            "addr": 235912,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DirectAccessRmp1",
-            "addr": 236148,
+            "addr": 235916,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].RstSeqCfg0",
-            "addr": 236152,
+            "addr": 235920,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].RstSeqCfg1",
-            "addr": 236156,
+            "addr": 235924,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ErsSeqCfg0",
-            "addr": 236160,
+            "addr": 235928,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ErsSeqCfg1",
-            "addr": 236164,
+            "addr": 235932,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ErsSeqCfg2",
-            "addr": 236168,
+            "addr": 235936,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ProgSeqCfg0",
-            "addr": 236172,
+            "addr": 235940,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ProgSeqCfg1",
-            "addr": 236176,
+            "addr": 235944,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ProgSeqCfg2",
-            "addr": 236180,
+            "addr": 235948,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ReadSeqCfg0",
-            "addr": 236184,
+            "addr": 235952,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ReadSeqCfg1",
-            "addr": 236188,
+            "addr": 235956,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].ReadSeqCfg2",
-            "addr": 236192,
+            "addr": 235960,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].WeSeqCfg0",
-            "addr": 236196,
+            "addr": 235964,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].StatSeqCfg0",
-            "addr": 236200,
+            "addr": 235968,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].StatSeqCfg1",
-            "addr": 236204,
+            "addr": 235972,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].StatSeqCfg2",
-            "addr": 236208,
+            "addr": 235976,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].StatSeqCfg3",
-            "addr": 236212,
+            "addr": 235980,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].StatSeqCfg4",
-            "addr": 236216,
+            "addr": 235984,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].StatSeqCfg5",
-            "addr": 236220,
+            "addr": 235988,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].StatSeqCfg7",
-            "addr": 236224,
+            "addr": 235992,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].StatSeqCfg8",
-            "addr": 236228,
+            "addr": 235996,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].StatSeqCfg9",
-            "addr": 236232,
+            "addr": 236000,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].StatSeqCfg10",
-            "addr": 236236,
+            "addr": 236004,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.GlobalSeqCfg",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.GlobalSeqCfg1",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.DirectAccessCfg",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.DirectAccessRmp",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.DirectAccessRmp1",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.RstSeqCfg0",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.RstSeqCfg1",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.ErsSeqCfg0",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.ErsSeqCfg1",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.ErsSeqCfg2",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.ProgSeqCfg0",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.ProgSeqCfg1",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.ProgSeqCfg2",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.ReadSeqCfg0",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.ReadSeqCfg1",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.ReadSeqCfg2",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.WeSeqCfg0",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.StatSeqCfg0",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.StatSeqCfg1",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.StatSeqCfg2",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.StatSeqCfg3",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.StatSeqCfg4",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.StatSeqCfg5",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.StatSeqCfg7",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.StatSeqCfg8",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.StatSeqCfg9",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.StatSeqCfg10",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[0].DsCfgEn.Reserved",
-            "addr": 236240,
+            "addr": 236008,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].GlobalSeqCfg",
-            "addr": 236244,
+            "addr": 236012,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].GlobalSeqCfg1",
-            "addr": 236248,
+            "addr": 236016,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DirectAccessCfg",
-            "addr": 236252,
+            "addr": 236020,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DirectAccessRmp",
-            "addr": 236256,
+            "addr": 236024,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DirectAccessRmp1",
-            "addr": 236260,
+            "addr": 236028,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].RstSeqCfg0",
-            "addr": 236264,
+            "addr": 236032,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].RstSeqCfg1",
-            "addr": 236268,
+            "addr": 236036,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ErsSeqCfg0",
-            "addr": 236272,
+            "addr": 236040,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ErsSeqCfg1",
-            "addr": 236276,
+            "addr": 236044,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ErsSeqCfg2",
-            "addr": 236280,
+            "addr": 236048,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ProgSeqCfg0",
-            "addr": 236284,
+            "addr": 236052,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ProgSeqCfg1",
-            "addr": 236288,
+            "addr": 236056,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ProgSeqCfg2",
-            "addr": 236292,
+            "addr": 236060,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ReadSeqCfg0",
-            "addr": 236296,
+            "addr": 236064,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ReadSeqCfg1",
-            "addr": 236300,
+            "addr": 236068,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].ReadSeqCfg2",
-            "addr": 236304,
+            "addr": 236072,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].WeSeqCfg0",
-            "addr": 236308,
+            "addr": 236076,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].StatSeqCfg0",
-            "addr": 236312,
+            "addr": 236080,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].StatSeqCfg1",
-            "addr": 236316,
+            "addr": 236084,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].StatSeqCfg2",
-            "addr": 236320,
+            "addr": 236088,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].StatSeqCfg3",
-            "addr": 236324,
+            "addr": 236092,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].StatSeqCfg4",
-            "addr": 236328,
+            "addr": 236096,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].StatSeqCfg5",
-            "addr": 236332,
+            "addr": 236100,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].StatSeqCfg7",
-            "addr": 236336,
+            "addr": 236104,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].StatSeqCfg8",
-            "addr": 236340,
+            "addr": 236108,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].StatSeqCfg9",
-            "addr": 236344,
+            "addr": 236112,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].StatSeqCfg10",
-            "addr": 236348,
+            "addr": 236116,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.GlobalSeqCfg",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.GlobalSeqCfg1",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.DirectAccessCfg",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.DirectAccessRmp",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.DirectAccessRmp1",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.RstSeqCfg0",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.RstSeqCfg1",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.ErsSeqCfg0",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.ErsSeqCfg1",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.ErsSeqCfg2",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.ProgSeqCfg0",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.ProgSeqCfg1",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.ProgSeqCfg2",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.ReadSeqCfg0",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.ReadSeqCfg1",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.ReadSeqCfg2",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.WeSeqCfg0",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.StatSeqCfg0",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.StatSeqCfg1",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.StatSeqCfg2",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.StatSeqCfg3",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.StatSeqCfg4",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.StatSeqCfg5",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.StatSeqCfg7",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.StatSeqCfg8",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.StatSeqCfg9",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.StatSeqCfg10",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[1].DsCfgEn.Reserved",
-            "addr": 236352,
+            "addr": 236120,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].GlobalSeqCfg",
-            "addr": 236356,
+            "addr": 236124,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].GlobalSeqCfg1",
-            "addr": 236360,
+            "addr": 236128,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DirectAccessCfg",
-            "addr": 236364,
+            "addr": 236132,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DirectAccessRmp",
-            "addr": 236368,
+            "addr": 236136,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DirectAccessRmp1",
-            "addr": 236372,
+            "addr": 236140,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].RstSeqCfg0",
-            "addr": 236376,
+            "addr": 236144,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].RstSeqCfg1",
-            "addr": 236380,
+            "addr": 236148,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ErsSeqCfg0",
-            "addr": 236384,
+            "addr": 236152,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ErsSeqCfg1",
-            "addr": 236388,
+            "addr": 236156,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ErsSeqCfg2",
-            "addr": 236392,
+            "addr": 236160,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ProgSeqCfg0",
-            "addr": 236396,
+            "addr": 236164,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ProgSeqCfg1",
-            "addr": 236400,
+            "addr": 236168,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ProgSeqCfg2",
-            "addr": 236404,
+            "addr": 236172,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ReadSeqCfg0",
-            "addr": 236408,
+            "addr": 236176,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ReadSeqCfg1",
-            "addr": 236412,
+            "addr": 236180,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].ReadSeqCfg2",
-            "addr": 236416,
+            "addr": 236184,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].WeSeqCfg0",
-            "addr": 236420,
+            "addr": 236188,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].StatSeqCfg0",
-            "addr": 236424,
+            "addr": 236192,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].StatSeqCfg1",
-            "addr": 236428,
+            "addr": 236196,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].StatSeqCfg2",
-            "addr": 236432,
+            "addr": 236200,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].StatSeqCfg3",
-            "addr": 236436,
+            "addr": 236204,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].StatSeqCfg4",
-            "addr": 236440,
+            "addr": 236208,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].StatSeqCfg5",
-            "addr": 236444,
+            "addr": 236212,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].StatSeqCfg7",
-            "addr": 236448,
+            "addr": 236216,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].StatSeqCfg8",
-            "addr": 236452,
+            "addr": 236220,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].StatSeqCfg9",
-            "addr": 236456,
+            "addr": 236224,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].StatSeqCfg10",
-            "addr": 236460,
+            "addr": 236228,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.GlobalSeqCfg",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.GlobalSeqCfg1",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.DirectAccessCfg",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.DirectAccessRmp",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.DirectAccessRmp1",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.RstSeqCfg0",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.RstSeqCfg1",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.ErsSeqCfg0",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.ErsSeqCfg1",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.ErsSeqCfg2",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.ProgSeqCfg0",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.ProgSeqCfg1",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.ProgSeqCfg2",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.ReadSeqCfg0",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.ReadSeqCfg1",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.ReadSeqCfg2",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.WeSeqCfg0",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.StatSeqCfg0",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.StatSeqCfg1",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.StatSeqCfg2",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.StatSeqCfg3",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.StatSeqCfg4",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.StatSeqCfg5",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.StatSeqCfg7",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.StatSeqCfg8",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.StatSeqCfg9",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.StatSeqCfg10",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[2].DsCfgEn.Reserved",
-            "addr": 236464,
+            "addr": 236232,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].GlobalSeqCfg",
-            "addr": 236468,
+            "addr": 236236,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].GlobalSeqCfg1",
-            "addr": 236472,
+            "addr": 236240,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DirectAccessCfg",
-            "addr": 236476,
+            "addr": 236244,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DirectAccessRmp",
-            "addr": 236480,
+            "addr": 236248,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DirectAccessRmp1",
-            "addr": 236484,
+            "addr": 236252,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].RstSeqCfg0",
-            "addr": 236488,
+            "addr": 236256,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].RstSeqCfg1",
-            "addr": 236492,
+            "addr": 236260,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ErsSeqCfg0",
-            "addr": 236496,
+            "addr": 236264,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ErsSeqCfg1",
-            "addr": 236500,
+            "addr": 236268,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ErsSeqCfg2",
-            "addr": 236504,
+            "addr": 236272,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ProgSeqCfg0",
-            "addr": 236508,
+            "addr": 236276,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ProgSeqCfg1",
-            "addr": 236512,
+            "addr": 236280,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ProgSeqCfg2",
-            "addr": 236516,
+            "addr": 236284,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ReadSeqCfg0",
-            "addr": 236520,
+            "addr": 236288,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ReadSeqCfg1",
-            "addr": 236524,
+            "addr": 236292,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].ReadSeqCfg2",
-            "addr": 236528,
+            "addr": 236296,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].WeSeqCfg0",
-            "addr": 236532,
+            "addr": 236300,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].StatSeqCfg0",
-            "addr": 236536,
+            "addr": 236304,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].StatSeqCfg1",
-            "addr": 236540,
+            "addr": 236308,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].StatSeqCfg2",
-            "addr": 236544,
+            "addr": 236312,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].StatSeqCfg3",
-            "addr": 236548,
+            "addr": 236316,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].StatSeqCfg4",
-            "addr": 236552,
+            "addr": 236320,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].StatSeqCfg5",
-            "addr": 236556,
+            "addr": 236324,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].StatSeqCfg7",
-            "addr": 236560,
+            "addr": 236328,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].StatSeqCfg8",
-            "addr": 236564,
+            "addr": 236332,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].StatSeqCfg9",
-            "addr": 236568,
+            "addr": 236336,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].StatSeqCfg10",
-            "addr": 236572,
+            "addr": 236340,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.GlobalSeqCfg",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.GlobalSeqCfg1",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.DirectAccessCfg",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.DirectAccessRmp",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.DirectAccessRmp1",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.RstSeqCfg0",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.RstSeqCfg1",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.ErsSeqCfg0",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.ErsSeqCfg1",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.ErsSeqCfg2",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.ProgSeqCfg0",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.ProgSeqCfg1",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.ProgSeqCfg2",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.ReadSeqCfg0",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.ReadSeqCfg1",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.ReadSeqCfg2",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.WeSeqCfg0",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.StatSeqCfg0",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.StatSeqCfg1",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.StatSeqCfg2",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.StatSeqCfg3",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.StatSeqCfg4",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.StatSeqCfg5",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.StatSeqCfg7",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.StatSeqCfg8",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.StatSeqCfg9",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.StatSeqCfg10",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         },
         {
             "name": "[3].DsCfgEn.Reserved",
-            "addr": 236576,
+            "addr": 236344,
             "size": 4,
             "is_pointer": false
         }
@@ -3910,433 +4294,433 @@
     "Fls_FlashTable": [
         {
             "name": "[0].Fls_Id[0]",
-            "addr": 283302,
-            "size": 1,
-            "is_pointer": false
-        },
-        {
-            "name": "[0].Fls_Id[1]",
-            "addr": 283303,
-            "size": 1,
-            "is_pointer": false
-        },
-        {
-            "name": "[0].Fls_Id[2]",
-            "addr": 283304,
-            "size": 1,
-            "is_pointer": false
-        },
-        {
-            "name": "[0].Fls_Id[3]",
-            "addr": 283305,
-            "size": 1,
-            "is_pointer": false
-        },
-        {
-            "name": "[0].Fls_Id[4]",
-            "addr": 283306,
-            "size": 1,
-            "is_pointer": false
-        },
-        {
-            "name": "[0].Fls_Id[5]",
-            "addr": 283307,
-            "size": 1,
-            "is_pointer": false
-        },
-        {
-            "name": "[0].Fls_Id[6]",
-            "addr": 283308,
-            "size": 1,
-            "is_pointer": false
-        },
-        {
-            "name": "[0].Fls_Id[7]",
-            "addr": 283309,
-            "size": 1,
-            "is_pointer": false
-        },
-        {
-            "name": "[0].Fls_Id[8]",
             "addr": 283310,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[0].Fls_Id[9]",
+            "name": "[0].Fls_Id[1]",
             "addr": 283311,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[0].Fls_Id[10]",
+            "name": "[0].Fls_Id[2]",
             "addr": 283312,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[0].Fls_Id[11]",
+            "name": "[0].Fls_Id[3]",
             "addr": 283313,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[0].Fls_Id[12]",
+            "name": "[0].Fls_Id[4]",
             "addr": 283314,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[0].Fls_Id[13]",
+            "name": "[0].Fls_Id[5]",
             "addr": 283315,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[0].Fls_Id[14]",
+            "name": "[0].Fls_Id[6]",
             "addr": 283316,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[0].Fls_Id[15]",
+            "name": "[0].Fls_Id[7]",
             "addr": 283317,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[0].Fls_IdLen",
+            "name": "[0].Fls_Id[8]",
             "addr": 283318,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[0].Fls_Index",
+            "name": "[0].Fls_Id[9]",
             "addr": 283319,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[0]",
+            "name": "[0].Fls_Id[10]",
             "addr": 283320,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[1]",
+            "name": "[0].Fls_Id[11]",
             "addr": 283321,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[2]",
+            "name": "[0].Fls_Id[12]",
             "addr": 283322,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[3]",
+            "name": "[0].Fls_Id[13]",
             "addr": 283323,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[4]",
+            "name": "[0].Fls_Id[14]",
             "addr": 283324,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[5]",
+            "name": "[0].Fls_Id[15]",
             "addr": 283325,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[6]",
+            "name": "[0].Fls_IdLen",
             "addr": 283326,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[7]",
+            "name": "[0].Fls_Index",
             "addr": 283327,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[8]",
+            "name": "[1].Fls_Id[0]",
             "addr": 283328,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[9]",
+            "name": "[1].Fls_Id[1]",
             "addr": 283329,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[10]",
+            "name": "[1].Fls_Id[2]",
             "addr": 283330,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[11]",
+            "name": "[1].Fls_Id[3]",
             "addr": 283331,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[12]",
+            "name": "[1].Fls_Id[4]",
             "addr": 283332,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[13]",
+            "name": "[1].Fls_Id[5]",
             "addr": 283333,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[14]",
+            "name": "[1].Fls_Id[6]",
             "addr": 283334,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Id[15]",
+            "name": "[1].Fls_Id[7]",
             "addr": 283335,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_IdLen",
+            "name": "[1].Fls_Id[8]",
             "addr": 283336,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[1].Fls_Index",
+            "name": "[1].Fls_Id[9]",
             "addr": 283337,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[0]",
+            "name": "[1].Fls_Id[10]",
             "addr": 283338,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[1]",
+            "name": "[1].Fls_Id[11]",
             "addr": 283339,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[2]",
+            "name": "[1].Fls_Id[12]",
             "addr": 283340,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[3]",
+            "name": "[1].Fls_Id[13]",
             "addr": 283341,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[4]",
+            "name": "[1].Fls_Id[14]",
             "addr": 283342,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[5]",
+            "name": "[1].Fls_Id[15]",
             "addr": 283343,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[6]",
+            "name": "[1].Fls_IdLen",
             "addr": 283344,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[7]",
+            "name": "[1].Fls_Index",
             "addr": 283345,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[8]",
+            "name": "[2].Fls_Id[0]",
             "addr": 283346,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[9]",
+            "name": "[2].Fls_Id[1]",
             "addr": 283347,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[10]",
+            "name": "[2].Fls_Id[2]",
             "addr": 283348,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[11]",
+            "name": "[2].Fls_Id[3]",
             "addr": 283349,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[12]",
+            "name": "[2].Fls_Id[4]",
             "addr": 283350,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[13]",
+            "name": "[2].Fls_Id[5]",
             "addr": 283351,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[14]",
+            "name": "[2].Fls_Id[6]",
             "addr": 283352,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Id[15]",
+            "name": "[2].Fls_Id[7]",
             "addr": 283353,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_IdLen",
+            "name": "[2].Fls_Id[8]",
             "addr": 283354,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[2].Fls_Index",
+            "name": "[2].Fls_Id[9]",
             "addr": 283355,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[0]",
+            "name": "[2].Fls_Id[10]",
             "addr": 283356,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[1]",
+            "name": "[2].Fls_Id[11]",
             "addr": 283357,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[2]",
+            "name": "[2].Fls_Id[12]",
             "addr": 283358,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[3]",
+            "name": "[2].Fls_Id[13]",
             "addr": 283359,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[4]",
+            "name": "[2].Fls_Id[14]",
             "addr": 283360,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[5]",
+            "name": "[2].Fls_Id[15]",
             "addr": 283361,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[6]",
+            "name": "[2].Fls_IdLen",
             "addr": 283362,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[7]",
+            "name": "[2].Fls_Index",
             "addr": 283363,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[8]",
+            "name": "[3].Fls_Id[0]",
             "addr": 283364,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[9]",
+            "name": "[3].Fls_Id[1]",
             "addr": 283365,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[10]",
+            "name": "[3].Fls_Id[2]",
             "addr": 283366,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[11]",
+            "name": "[3].Fls_Id[3]",
             "addr": 283367,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[12]",
+            "name": "[3].Fls_Id[4]",
             "addr": 283368,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[13]",
+            "name": "[3].Fls_Id[5]",
             "addr": 283369,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[14]",
+            "name": "[3].Fls_Id[6]",
             "addr": 283370,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Id[15]",
+            "name": "[3].Fls_Id[7]",
             "addr": 283371,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_IdLen",
+            "name": "[3].Fls_Id[8]",
             "addr": 283372,
             "size": 1,
             "is_pointer": false
         },
         {
-            "name": "[3].Fls_Index",
+            "name": "[3].Fls_Id[9]",
             "addr": 283373,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].Fls_Id[10]",
+            "addr": 283374,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].Fls_Id[11]",
+            "addr": 283375,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].Fls_Id[12]",
+            "addr": 283376,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].Fls_Id[13]",
+            "addr": 283377,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].Fls_Id[14]",
+            "addr": 283378,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].Fls_Id[15]",
+            "addr": 283379,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].Fls_IdLen",
+            "addr": 283380,
+            "size": 1,
+            "is_pointer": false
+        },
+        {
+            "name": "[3].Fls_Index",
+            "addr": 283381,
             "size": 1,
             "is_pointer": false
         }

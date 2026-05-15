@@ -12,28 +12,6 @@ else
 	echo "APP: start not found"
 fi
 
-# VLAN list
-vlans="
-69 192.168.69.11 4
-62 192.168.62.11 4
-"
-
-echo "$vlans" | while read vlanid ip pcp; do
-  [ -z "$vlanid" ] && continue
-
-  iface="vlan${vlanid}"
-
-  echo "Configuring $iface (VLAN $vlanid, IP $ip, PCP $pcp)..."
-  ifconfig $iface create
-  ifconfig $iface vlan $vlanid vlandev dwceqos0
-  ifconfig $iface vlanpcp $pcp
-  ifconfig $iface $ip/24 up
-done
-
-arp -s 192.168.62.31 02:51:52:00:00:1F
-arp -s 192.168.62.32 02:51:52:00:00:20
-pfctl -d
-
 
 echo "BSW: App initialization"
 
@@ -53,7 +31,7 @@ board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
 
 
 case "$board_id" in
-    0x14|0xCC1)
+    0x2890A28|0x48890AA8)
 		sleep 1
 		echo "start camera_dv_test"
 		chmod -R +x /opt/camera_dv_test/

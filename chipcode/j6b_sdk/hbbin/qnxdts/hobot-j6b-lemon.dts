@@ -75,3 +75,7 @@
 				<0x28>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
 				<0x2C>, <0x1D>, <0x1E>, <0xF>;    //cfg12-15
 };
+
+&remoteproc_vdsp0 {
+	clock_max_freq = <900000000>;
+};

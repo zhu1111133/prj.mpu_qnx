@@ -1452,7 +1452,7 @@
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="routeActivationType">0</SD>
-                                <SD GID="sourceAddress">3712</SD>
+                                <SD GID="sourceAddress">3954</SD>
                               </SDG>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
@@ -1460,7 +1460,7 @@
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="routeActivationType">1</SD>
-                                <SD GID="sourceAddress">3712</SD>
+                                <SD GID="sourceAddress">3954</SD>
                               </SDG>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
@@ -1468,7 +1468,7 @@
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="routeActivationType">224</SD>
-                                <SD GID="sourceAddress">3712</SD>
+                                <SD GID="sourceAddress">3954</SD>
                               </SDG>
                             </SDG>
                           </SDG>
@@ -1476,7 +1476,7 @@
                       </ADMIN-DATA>
                       <EID>187723572641799</EID>
                       <GID>0</GID>
-                      <LOGICAL-ADDRESS>128</LOGICAL-ADDRESS>
+                      <LOGICAL-ADDRESS>8320</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
@@ -1492,9 +1492,9 @@
                       </NETWORK-INTERFACES>
                       <REQUEST-CONFIGURATIONS>
                         <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>128</END-ADDRESS>
+                          <END-ADDRESS>8320</END-ADDRESS>
                           <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
-                          <START-ADDRESS>128</START-ADDRESS>
+                          <START-ADDRESS>8320</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
                     </DO-IP-INSTANTIATION>

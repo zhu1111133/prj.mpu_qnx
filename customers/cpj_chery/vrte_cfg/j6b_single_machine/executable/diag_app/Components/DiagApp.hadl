@@ -2,7 +2,7 @@ import AUTOSAR.StdTypes.uint8_t
 
 package RB.DiagApp namespace DiagApp {
     
-    interface<DiagnosticDataIdentifierInterface> DataIdentifier_MyPort 
+    interface<DiagnosticDataIdentifierInterface> DataIdentifier_MyPort
     {
         read(value of uint8_t)
     }
@@ -48,45 +48,59 @@ package RB.DiagApp namespace DiagApp {
         /*Port for Global Real Time DID 4004*/
         provide PP_GlobalRealTime_4004_Data for DataIdentifierInterface
         /*Port for Production Mode DID 4005*/
-        provide PP_ProductionMode_4005_Data for DataIdentifierInterface   
+        provide PP_ProductionMode_4005_Data for DataIdentifierInterface
         /*Port for ETH Port Link Status DID 4008*/
-        provide PP_ETHPortLinkStatus_4008_Data for DataIdentifierInterface  
+        provide PP_ETHPortLinkStatus_4008_Data for DataIdentifierInterface
         /*Port for Minimum SQI of the Ethernet Port DID 4009*/
-        provide PP_ETHPortMinSQI_4009_Data for DataIdentifierInterface 
+        provide PP_ETHPortMinSQI_4009_Data for DataIdentifierInterface
         /*Port for Current Port SQI DID 400B*/
-        provide PP_CurrentPortSQI_400B_Data for DataIdentifierInterface 
+        provide PP_CurrentPortSQI_400B_Data for DataIdentifierInterface
         /*Port for Master/Slave Status DID 400C*/
         provide PP_MasterSlaveStatus_400C_Data for DataIdentifierInterface 
         /*Port for Test Mode Status DID 400D*/
-        provide PP_TestModeStatus_400D_Data for DataIdentifierInterface         
+        provide PP_TestModeStatus_400D_Data for DataIdentifierInterface
         /*Port for System Supplier ECU Hardware Version Number DID F193*/
-        provide PP_SystemSupplierECUHWVersion_F193_Data for DataIdentifierInterface          
+        provide PP_SystemSupplierECUHWVersion_F193_Data for DataIdentifierInterface
         /*Port for System Supplier ECU Software Version Number DID F195*/
-        provide PP_SystemSupplierECUSWVersion_F195_Data for DataIdentifierInterface    
+        provide PP_SystemSupplierECUSWVersion_F195_Data for DataIdentifierInterface
         /*Port for ECU Serial Number DID F18C*/
-        provide PP_ECUSerialNumber_F18C_Data for DataIdentifierInterface    
+        provide PP_ECUSerialNumber_F18C_Data for DataIdentifierInterface
         /*Port for System Name DID F197*/
-        provide PP_SystemName_F197_Data for DataIdentifierInterface    
+        provide PP_SystemName_F197_Data for DataIdentifierInterface
         /*Port for Read EOL Parameter DID 4007*/
-        provide PP_ReadEOLParameter_4007_Data for DataIdentifierInterface   
+        provide PP_ReadEOLParameter_4007_Data for DataIdentifierInterface
         /*Port for Read IOCAL Parameter DID 4C0F*/
-        provide PP_ReadIOCALParameter_4C0F_Data for DataIdentifierInterface 
+        provide PP_ReadIOCALParameter_4C0F_Data for DataIdentifierInterface
         /*Port for Read Config Code In Dataset DID 470B*/
-        provide PP_ConfigCodeInDataset_470B_Data for DataIdentifierInterface 
+        provide PP_ConfigCodeInDataset_470B_Data for DataIdentifierInterface
+        /*Port for Aftersales Calibration Precondition Status DID 400F*/
+        provide PP_AftersalesCalibrationPreconditionStatus_400F_Data for DataIdentifierInterface
+        /*Port for Aftersales Calibration Result DID 4010*/
+        provide PP_AftersalesCalibrationResult_4010_Data for DataIdentifierInterface
+        /*Port for Aftersales Calibration Result Delta DID 4011*/
+        provide PP_AftersalesCalibrationResultDelta_4011_Data for DataIdentifierInterface
+        /*Port for Front Camera Calibration Result DID 0102*/
+        provide PP_FrontCameraCalibrationResult_0102_Data for DataIdentifierInterface
         
 
         /*Port for check programming preconditions rid 0203*/
         provide PPortPrototype_Routine0203 for DiagnosticRoutineInterface
-        /*Port for EOL rid 4081*/
+        /*Port for SVC EOL rid 4081*/
         provide PPortPrototype_Routine4081 for DiagnosticRoutineInterface
-        /*Port for IOCAL rid 4084*/
+        /*Port for SVC IOCAL rid 4084*/
         provide PPortPrototype_Routine4084 for DiagnosticRoutineInterface
         /*Port for Ethernet Cable Diag rid 4085*/
         provide PPortPrototype_Routine4085 for DiagnosticRoutineInterface
         /*Port for Master Slave Mode rid 4086*/
         provide PPortPrototype_Routine4086 for DiagnosticRoutineInterface
         /*Port for Ethernet Enable Test Mode rid 4087*/
-        provide PPortPrototype_Routine4087 for DiagnosticRoutineInterface        
+        provide PPortPrototype_Routine4087 for DiagnosticRoutineInterface
+        /*Port for SVC Aftersales EOL rid 4082*/
+        provide PPortPrototype_Routine4082 for DiagnosticRoutineInterface
+        /*Port for Front Camera EOL rid 800B*/
+        provide PPortPrototype_Routine800B for DiagnosticRoutineInterface
+        /*Port for Front Camera IOCAL rid 800C*/
+        provide PPortPrototype_Routine800C for DiagnosticRoutineInterface
 
 
         provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface

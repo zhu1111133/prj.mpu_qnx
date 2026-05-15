@@ -324,8 +324,8 @@ Channel allocation
 .. image:: media_en/EB_Channel_Assign.png
     :align: center
 
-* Channels 13 to 27: These are internal channels within the MCU used for voltage monitoring. These 15 channels cannot be deleted, and their thresholds and monitoring modes are not configurable.
-* Channels 0-8: Customer-defined channels, configured according to the customer's actual usage scenario.
+* Channels 13 ~ 27: These are internal channels within the MCU used for voltage monitoring. These 15 channels must strictly adhere to their default configuration; they must not be deleted, nor may their thresholds or monitoring modes be altered. Any modifications may result in unexpected issues—such as ADC self-test failures or boot anomalies.
+* Channels 0 ~ 8: Customer-defined channels, configured according to the customer's actual usage scenario.
 
 Main configuration process for custom channels
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

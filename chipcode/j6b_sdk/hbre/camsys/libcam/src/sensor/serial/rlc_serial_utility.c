@@ -598,7 +598,7 @@ static int32_t rsemi_serial_i2c_addr_map(sensor_info_t *sensor_info, rlcdes_ops_
 	if (rlcops->get_pipe_info)
 		(void)rlcops->get_pipe_info(deserial_if, &epipe_info);
 	
-	lock_timeout = epipe_info.pipe_num * 500 - 100 + (20 * sensor_info->deserial_port);
+	lock_timeout = epipe_info.pipe_num * 800 - 100 + (20 * sensor_info->deserial_port);
 	/* map serial i2c addr */
 	ret = hb_vin_i2c_try_lock(bus, lock_timeout);
 	if (ret < 0)
