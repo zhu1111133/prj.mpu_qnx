@@ -276,6 +276,7 @@ char g_cable_diag{};     //PRQA S 2300,2313 //Dv test
 char g_SQI_status{};     //PRQA S 2300,2313 //Dv test
 uint32_t g_test_mode_value{};  //PRQA S 2300,2313 //Dv test
 std::atomic<std::uint8_t> g_send_requested{0};
+constexpr std::int32_t kResTimeoutVal{1800};
 
 // Declarations moved to global scope below to avoid ambiguity with extern symbols.
 
@@ -838,7 +839,7 @@ namespace Executable
     {
     public:
         // PRQA S 2203,2323,3803 EOF
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mDidF18C{root_ctx},mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx}),mGenericReadDtcUdsServiceAppl(root_ctx),mGenericClearDtcUdsServiceAppl(root_ctx),mGenericCommunicationControlUdsServiceAppl(root_ctx),mGenericControlDtcSettingUdsServiceAppl(root_ctx)
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mDidF18C{root_ctx},mDidF194{root_ctx},mDidF195{root_ctx},mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx}),mGenericReadDtcUdsServiceAppl(root_ctx),mGenericClearDtcUdsServiceAppl(root_ctx),mGenericCommunicationControlUdsServiceAppl(root_ctx),mGenericControlDtcSettingUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -848,6 +849,8 @@ namespace Executable
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
             static_cast<void>(mDidF18C.Offer());
+            static_cast<void>(mDidF194.Offer());
+            static_cast<void>(mDidF195.Offer());
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
 			mSecurityAccessAppl.Offer();
@@ -892,6 +895,8 @@ namespace Executable
     private:
         diagapp::MyReadWrite mMyReadWrite;
         diagapp::DID_F18C mDidF18C;
+        diagapp::DID_F194 mDidF194;
+        diagapp::DID_F195 mDidF195;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
@@ -1128,6 +1133,78 @@ int ipc_receive_msg(std::vector<uint8_t>& buf, const size_t max_len, const int t
     buf.resize(recv_ret);
     return recv_ret;
 }
+
+namespace diagapp {
+
+    // Implementation of the general request/response function
+    IpcResult ipc_request_response1(const std::vector<std::uint8_t>& request_msg, std::vector<std::uint8_t>& response_msg) {
+        // 1. Send the request to MCU
+        // PRQA S 3804 # Return value intentionally ignored; side effects only
+        int send_ret = ipcfhal_send(
+            &ipcf_generic_ch_tx,
+            request_msg.data(),
+            static_cast<int>(request_msg.size())
+        );
+        if (send_ret < 0) {
+            printf(" send to MCU failed!\n");
+            return IpcResult::NotOk;
+        }
+
+        // 2. Wait for the response from MCU
+        const std::size_t max_response_len = (response_msg.capacity() > 0U) ? response_msg.capacity() : response_msg.size();
+        if (max_response_len == 0U) {
+            return IpcResult::LengthTooSmall;
+        }
+
+        response_msg.resize(max_response_len);
+
+        int32_t timeout_ms = kResTimeoutVal;
+        int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<std::uint32_t>(max_response_len), timeout_ms, &ipcf_generic_ch);
+
+        if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
+            std::cerr << "Recv timeout: ret=" << recv_ret << std::endl;
+            return IpcResult::Timeout;
+        } else if (recv_ret < 0) {
+            std::cerr << "Recv failed: ret=" << recv_ret << std::endl;
+            // Map other errors to NotOk for now (can be extended)
+            return IpcResult::NotOk;
+        } else {
+            response_msg.resize(static_cast<std::size_t>(recv_ret));
+            return IpcResult::Ok;
+        }
+    }
+
+    IpcResult ipc_send_msg1(const std::vector<std::uint8_t>& transmit_msg) {
+        // PRQA S 3804 # Return value intentionally ignored; side effects only
+        int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<int>(transmit_msg.size()));
+        if (send_ret < 0) {
+            printf(" send to MCU failed!\n");
+            return IpcResult::NotOk;
+        }
+        return IpcResult::Ok;
+    }
+
+    IpcResult ipc_receive_msg1(std::vector<std::uint8_t>& buf, std::size_t max_len, std::int32_t timeout_ms) {
+        if (max_len == 0) {
+            return IpcResult::LengthTooSmall;
+        }
+
+        buf.resize(max_len);
+        int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<std::uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
+        if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
+            std::cerr << "ipc_receive_msg: recv timeout" << std::endl;
+            return IpcResult::Timeout;
+        } else if (recv_ret < 0) {
+            std::cerr << "ipc_receive_msg: recv failed: " << recv_ret << std::endl;
+            return IpcResult::NotOk;
+        } else {
+            buf.resize(static_cast<std::size_t>(recv_ret));
+            return IpcResult::Ok;
+        }
+    }
+} // namespace diagapp
+
+
 void cleanup_ipc()
 {
     printf("Cleaning up IPC channels.\n");
