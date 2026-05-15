@@ -10,12 +10,13 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :derives: CB_840781
    :da_status: Submitted
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "pidin ar"
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    Driver name: devb-sdmmc-hobotj6x
@@ -30,9 +31,10 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_840781
    :da_verification_criteria: EMMC initialization can be verified by checking "devb-sdmmc-hobotj6x" from the proccess list (ps -A). - emmc initialization can be checked by the presence of "/dev/emmc0". -Check for error/warning with slog2info for emmc driver. -slog2info -S | grep -i devb-sdmmc-hobotj6x
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    Emmc initialization parameter can be checked using the qnx command "pidin -p devb-sdmmc-hobotj6x arg"
@@ -43,9 +45,10 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_840781
    :da_verification_criteria: emmc initialization parameter can be checked using the qnx command "pidin -p devb-sdmmc-hobotj6x arg"
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    The driver shall be enabled to control the driver's interface to the SD/MMC host controller.
@@ -58,9 +61,10 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_840781
    :da_verification_criteria: emmc initialization parameter can be checked using the qnx command "pidin -p devb-sdmmc-hobotj6x arg". -The command line option used shall include "sdio addr= 0x2500e200"
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    The driver shall be initialized with adress <value> of the interface derived from TRM.
@@ -75,9 +79,10 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_840781
    :da_verification_criteria: emmc initialization parameter can be checked using the qnx command "pidin -p devb-sdmmc-hobotj6x arg". -The command line option used shall include "sdio *,irq=132,*"
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    The driver shall be initialized with interrupt <value> used by the controller derived from TRM.
@@ -92,9 +97,10 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_840781
    :da_verification_criteria: emmc initialization parameter can be checked using the qnx command "pidin -p devb-sdmmc-hobotj6x arg". -The command line options shall include "emmc,*"
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    The driver shall provide the board specific option that states an eMMC device is connected to the interface.
@@ -107,9 +113,10 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_840781
    :da_verification_criteria: emmc initialization parameter can be checked using the qnx command "pidin -p devb-sdmmc-hobotj6x arg". -The command line options shall include "naming=0#@,*"
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    The Driver shall set the device/partition naming scheme to user-defined name.
@@ -139,7 +146,7 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_verification_criteria: 1)Power on MPC4 and jump into uboot by using MPU serial port any key input within 3 seconds.
                               2)Get eMMC pin status by using command 'pinmux status -a'.
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    eMMC driver variant handling of Uboot according to Board ID, board ID info 'boardid_adc_ch0' can be obtained from structure 'sci_boot_flags' which address defined by 'SCI_BOOT_FLAGS_BASE'.

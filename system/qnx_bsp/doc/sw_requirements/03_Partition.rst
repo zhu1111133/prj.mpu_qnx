@@ -109,6 +109,7 @@ The following chapter describes all requirements for `partition`.
    :da_test_platform: Debugger_HoL
    :da_req_category: REQ
    :derives: CB_838346
+   
    ubootenv partition:
    
    U-Boot environment variable configuration partition.

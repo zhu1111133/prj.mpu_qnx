@@ -11,6 +11,7 @@ The following chapter describes all requirements for `IPC`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_840782
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: BSW_SoL
@@ -50,6 +51,7 @@ The following chapter describes all requirements for `IPC`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_840786
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: BSW_SoL

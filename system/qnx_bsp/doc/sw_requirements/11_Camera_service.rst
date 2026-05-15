@@ -11,9 +11,10 @@ The following chapter describes all requirements for `camera service`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_840809
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    camera deserializer should types:
@@ -28,9 +29,10 @@ The following chapter describes all requirements for `camera service`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_840809
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    camera serializer should types:

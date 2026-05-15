@@ -1000,7 +1000,7 @@ The following chapter describes all requirements for `Pinctrl`.
                               3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
                               4)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    MPU Pinctrl implemented by kernel DTS(device tree) files, which located path: 'j6b_sdk/hbbin/qnxdts' and 'j6b_sdk/uboot/arch/arm/dts'.

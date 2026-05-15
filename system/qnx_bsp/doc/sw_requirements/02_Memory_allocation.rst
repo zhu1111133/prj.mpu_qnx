@@ -10,16 +10,16 @@ The following chapter describes all requirements for `memory allocation`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: 
+   :derives: CB_275210
    :da_status: Submitted
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/kernel/debug/ion/heaps/all_heap_info"
    :da_cfr_index: Low
-   :da_test_platform: BSW_SoL
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
-	1b_b0 b1 and 1b_b0 b2 and 1b_b0 c0 and 2b_b b0 and 2b_b b1 and 2b_b b2 and 2b_b c0:
+	For 4GB DDR memory, the default configurations being used and for 2GB DDR memory, ion sizes are configured as below:
 
    ion_reserved: 255M
 
