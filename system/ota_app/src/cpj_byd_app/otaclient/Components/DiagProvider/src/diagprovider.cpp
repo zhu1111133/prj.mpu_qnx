@@ -595,34 +595,6 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
 // PRQA S 4117    ++ // Auto-added QAC suppression
 }
 
-Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationProgressandResultObtaining()
-{
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-
-    // coco begin validated: both g_diagProviderInstallProgress and m_installProgress default to 0; progress-changed log unreachable in UT.
-    if (g_diagProviderInstallProgress != static_cast<UInt32>(m_installProgress)) {
-        Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-                                 << static_cast<UInt32>(m_installProgress) << "% "
-                                 << DiagGetResultInd::str(m_installStatus);
-        g_diagProviderInstallProgress = static_cast<UInt32>(m_installProgress);
-    }
-    // coco end
-
-    Promise<DID_F0F2_InstallProgressObtainingReadAck> p;
-    Future<DID_F0F2_InstallProgressObtainingReadAck> f = p.get_future();
-
-    DID_F0F2_InstallProgressObtainingReadAck didF0F2InstallProgressObtainingReadAck{};
-    didF0F2InstallProgressObtainingReadAck.installProgress = m_installProgress;
-    didF0F2InstallProgressObtainingReadAck.installStatus = static_cast<UInt8>(m_installStatus);
-// PRQA S 4117    ++ // Auto-added QAC suppression
-    p.set_value(didF0F2InstallProgressObtainingReadAck);
-
-    return f;
-}
-
 Future<RID_FF13_SoftwareInstallProgressCheckStartAck> DiagProvider::diagSoftwareInstallProgressCheck()
 {
     static UInt32 installProgress{0};
