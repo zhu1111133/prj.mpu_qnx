@@ -29,6 +29,9 @@
 // Network includes for Ethernet register access
 #include <net/if.h>
 #include <unistd.h>
+#include <fcntl.h>
+#include <sys/mman.h>
+#include <cstdint>
 
 // Add for STM state request
 #include "sm_manager.hpp"
@@ -186,59 +189,91 @@ void EnableOTA(void)
     }
 }
 
-//PRQA S 2410 ++ 
-bool IsOtaUpdateRequested(void)
+// SRAM_Reserved partition (Bosch reserved): the MCU publishes the current
+// stm_apuSoc0States_ten enum value here so the MPU diag app can detect when
+// the ECU has entered programming/reprogramming mode without going through a
+// temporary file (/ota/ota_mode_signature.txt).
+constexpr std::uintptr_t kSramReprogrammingFlagAddr{0x3FFFF000U};
+constexpr std::size_t    kSramReprogrammingFlagSize{0x1000U}; // 4K
+constexpr std::uint32_t  kStmReprogrammingWord{
+    static_cast<std::uint32_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0OnProgramming_e)};
+
+//PRQA S 2410 ++
+// Maps the SRAM_Reserved region via /dev/mem and reads the 32-bit STM state
+// word published by the MCU. Returns true on success and writes the value to
+// @p outValue; returns false if the mapping/read fails.
+bool ReadStmStateFromSram(std::uint32_t& outValue)
 {
-    bool flag = false;
-    std::array<char, 32U> buf{};
-
-    FILE* fp = fopen("/ota/ota_mode_signature.txt", "r");
-    if (fp != nullptr)
+    bool ok = false;
+    const int fd = open("/dev/mem", O_RDONLY | O_SYNC); //PRQA S 5024, 5031
+    if (fd >= 0)
     {
-        if (fgets(buf.data(), static_cast<int>(buf.size()), fp) != nullptr)
+        void* const map = mmap(nullptr,
+                               kSramReprogrammingFlagSize,
+                               PROT_READ,
+                               MAP_SHARED,
+                               fd,
+                               static_cast<off_t>(kSramReprogrammingFlagAddr));
+        if (map != MAP_FAILED)
         {
-            /* remove newline if present */
-            //PRQA S 5029, 5223, 2839, 2956 ++
-            buf[strcspn(buf.data(), "\r\n")] = '\0';
-            //PRQA S 5029, 5223, 2839, 2956 --
-
-            if (strcmp(buf.data(), "FDE8") == 0)
-            {
-                flag = true;
-            }
+            const volatile std::uint32_t* const ptr =
+                static_cast<const volatile std::uint32_t*>(map);
+            outValue = *ptr;
+            std::ignore = munmap(map, kSramReprogrammingFlagSize);
+            ok = true;
         }
-        std::ignore = fclose(fp);
+        else
+        {
+            std::cerr << "[DIAG]: Failed to mmap SRAM_Reserved at 0x"
+                      << std::hex << kSramReprogrammingFlagAddr << std::dec
+                      << " for reprogramming-state read." << std::endl;
+        }
+        std::ignore = close(fd);
     }
-
-    return flag;
+    else
+    {
+        std::cerr << "[DIAG]: Failed to open /dev/mem for reprogramming-state read."
+                  << std::endl;
+    }
+    return ok;
 }
 //PRQA S 2410 --
 
-//PRQA S 2410 ++ 
-bool IsOtaprocessisrunning(void)
+//PRQA S 2410 ++
+// Returns true when the STM state word in SRAM equals stm_apuSoc0OnProgramming_e
+// (kStmReprogrammingWord). When true, logs that the ECU is currently in
+// reprogramming mode.
+bool IsReprogrammingModeActive(void)
 {
-    bool flag = false;
-    std::array<char, 32U> buf{};
+    std::uint32_t value{0U};
+    bool active = false;
 
-    FILE* fp = fopen("/ota/ota_mode_signature.txt", "r");
-    if (fp != nullptr)
+    if (ReadStmStateFromSram(value))
     {
-        if (fgets(buf.data(), static_cast<int>(buf.size()), fp) != nullptr)
+        if (value == kStmReprogrammingWord)
         {
-            /* remove newline if present */
-            //PRQA S 5029, 5223, 2839, 2956 ++
-            buf[strcspn(buf.data(), "\r\n")] = '\0';
-            //PRQA S 5029, 5223, 2839, 2956 --
-
-            if (strcmp(buf.data(), "5C91") == 0)
-            {
-                flag = true;
-            }
+            std::cout << "[DIAG]: ECU is in reprogramming mode "
+                      << "(stm_apuSoc0OnProgramming_e=" << kStmReprogrammingWord
+                      << ")." << std::endl;
+            active = true;
         }
-        std::ignore = fclose(fp);
     }
 
-    return flag;
+    return active;
+}
+//PRQA S 2410 --
+
+//PRQA S 2410 ++
+bool IsOtaUpdateRequested(void)
+{
+    return IsReprogrammingModeActive();
+}
+//PRQA S 2410 --
+
+//PRQA S 2410 ++
+bool IsOtaprocessisrunning(void)
+{
+    return IsReprogrammingModeActive();
 }
 //PRQA S 2410 --
 

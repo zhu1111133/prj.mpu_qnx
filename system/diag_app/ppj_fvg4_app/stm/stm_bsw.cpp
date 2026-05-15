@@ -34,6 +34,8 @@ constexpr std::uint32_t kStmRunningNotificationWord{
     static_cast<std::uint32_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0OnRunning_e)};
 constexpr std::uint32_t kStmShutdownOngoingWord{
     static_cast<std::uint32_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0ShutdownOngoing_e)};
+constexpr std::uint32_t kStmReprogrammingWord{
+    static_cast<std::uint32_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0OnProgramming_e)};
 
 constexpr const char* kIpcStmRxCfgName{"cpu2mcu_ins4ch6"};
 constexpr const char* kIpcStmTxCfgName{"cpu2mcu_ins4ch7"};
@@ -100,6 +102,32 @@ bool IsSleepRequestMessage(const std::vector<std::uint8_t>& msg)
         (static_cast<std::uint32_t>(msg[3]) << 24U);
 
     return value_le == kStmSleepShutdownRequestWord;
+}
+
+/**
+ * @brief Checks whether a received IPC message is a reprogramming-mode notification.
+ *
+ * A valid reprogramming notification is a 4-byte little-endian payload whose
+ * uint32 enum value equals @ref kStmReprogrammingWord
+ * (stm_apuSoc0OnProgramming_e = 5).
+ *
+ * @param[in] msg  Message buffer received from MCU over ch6.
+ * @return true if @p msg signals reprogramming mode, false otherwise.
+ */
+bool IsReprogrammingModeMessage(const std::vector<std::uint8_t>& msg)
+{
+    if (msg.size() != sizeof(std::uint32_t))
+    {
+        return false;
+    }
+
+    const std::uint32_t value_le =
+        static_cast<std::uint32_t>(msg[0]) |
+        (static_cast<std::uint32_t>(msg[1]) << 8U) |
+        (static_cast<std::uint32_t>(msg[2]) << 16U) |
+        (static_cast<std::uint32_t>(msg[3]) << 24U);
+
+    return value_le == kStmReprogrammingWord;
 }
 
 std::vector<std::uint8_t> BuildLe32Payload(std::uint32_t value)
@@ -428,11 +456,25 @@ void ProcessControllerSleepRequest()
         return;
     }
 
+    // Reprogramming-mode notification (stm_apuSoc0OnProgramming_e = 5):
+    // The MCU may signal that the ECU has entered reprogramming mode. In that
+    // case we just log it and return; the actual OTA/programming flow is driven
+    // by the diagnostic session path.
+    if (IsReprogrammingModeMessage(recv_buf))
+    {
+        std::cout << "[STM-IPC] ECU is in reprogramming mode "
+                  << "(stm_apuSoc0OnProgramming_e=" << kStmReprogrammingWord
+                  << ") notification received from MCU." << std::endl;
+        return;
+    }
+
     if (!IsSleepRequestMessage(recv_buf))
     {
         std::cerr << "[STM-IPC] Unknown message from MCU (expected sleep request 0x"
                   << std::hex
                   << kStmSleepShutdownRequestWord
+                  << " or reprogramming 0x"
+                  << kStmReprogrammingWord
                   << std::dec
                   << " as 4-byte enum). Received message size: "
                   << recv_buf.size() << " bytes" << std::endl;
