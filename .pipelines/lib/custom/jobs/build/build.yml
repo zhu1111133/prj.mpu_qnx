@@ -90,7 +90,7 @@ steps:
 
     elif [ "$SERIES" = "true" ]; then
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | sed 's/_series$//')
-      $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -b true -s $SW_RELEASE_VERSION
+      $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -b true -t release -s $SW_RELEASE_VERSION
 
 
     else
