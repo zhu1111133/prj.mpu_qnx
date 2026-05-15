@@ -123,6 +123,7 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_seria
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v02.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v03.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v04.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes_v02.patch --whitespace=nowarn
@@ -157,6 +158,7 @@ https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1105
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1158
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1178
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1285
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1435
 
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
@@ -166,6 +168,7 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/04_patch_ota_scri
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/05_patch_ota_adjust_parse_version.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/06_patch_ota_script_grant_access.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/07_patch_ota_pkg_script_sdk_2.0.0.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/08_patch_ota_adjust_parse_version.patch
 ```
 
 ## BSP V3 patches
