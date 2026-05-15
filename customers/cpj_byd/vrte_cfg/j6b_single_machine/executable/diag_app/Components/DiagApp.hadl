@@ -1,5 +1,7 @@
 import AUTOSAR.StdTypes.uint8_t
 import RB.BYD_DataTypes.BYD_F18C_DataType
+import RB.BYD_DataTypes.BYD_F194_DataType
+import RB.BYD_DataTypes.BYD_F195_DataType
 
 package RB.DiagApp namespace DiagApp {
     interface <DiagnosticDataIdentifierInterface> DataIdentifier_MyPort 
@@ -10,6 +12,15 @@ package RB.DiagApp namespace DiagApp {
     interface<DiagnosticDataIdentifierInterface> DataIdentifier_F18C
     {
     	read(value of BYD_F18C_DataType)
+    }
+    interface<DiagnosticDataIdentifierInterface> DataIdentifier_F194
+    {
+        read(value of BYD_F194_DataType)
+    }
+
+    interface<DiagnosticDataIdentifierInterface> DataIdentifier_F195
+    {
+        read(value of BYD_F195_DataType)
     }
     
     interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
@@ -22,6 +33,8 @@ package RB.DiagApp namespace DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
         provide PPortPrototype_DID_F18C for DataIdentifier_F18C
+        provide PPortPrototype_DID_F194 for DataIdentifier_F194
+        provide PPortPrototype_DID_F195 for DataIdentifier_F195
 	    provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
         provide PPortPrototype_EcuSoftReset for DiagnosticEcuResetInterface
         provide PPortPrototype_SecaLvl2 for DiagnosticSecurityLevelInterface
