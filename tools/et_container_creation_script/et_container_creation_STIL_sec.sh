@@ -220,9 +220,9 @@ if [[ "$FLASH_TYPE_ENABLE" == "1Box" ]]; then
         BANK_HSM="HSM_FW_L0.img"
         BANK_SBL="SBL.img"
         BANK_SPL="spl.img"
-        BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_1BB_B2_V1.0.img"
+        BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_1BB_C0_V1.0.img"
         BANK_B_MCU_FLASH_TYPE=$BANK_A_MCU_FLASH_TYPE
-        BANK_STATIC_CONFIG="static_config_J6B_MPC4_1BB_B2_V1.0.img"
+        BANK_STATIC_CONFIG="static_config_J6B_MPC4_1BB_C0_V1.0.img"
         BANK_CALIB="calib_static.img"
         echo "Using 1Box configuration"
     else
@@ -230,9 +230,9 @@ if [[ "$FLASH_TYPE_ENABLE" == "1Box" ]]; then
         BANK_IVF="IVF.img"
         BANK_SBL="SBL_nose.img"
         BANK_SPL="spl_nose.img"
-        BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_1B_B0_V1.0_nose.img"
+        BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_1BB_C0_V1.0_nose.img"
         BANK_B_MCU_FLASH_TYPE=$BANK_A_MCU_FLASH_TYPE
-        BANK_STATIC_CONFIG="static_config_J6B_MPC4_1B_B0_V1.0_nose.img"
+        BANK_STATIC_CONFIG="static_config_J6B_MPC4_1BB_C0_V1.0_nose.img"
         BANK_CALIB="calib_static.img"
         echo "Using 1Box configuration without secure"
     fi
@@ -243,9 +243,9 @@ elif [[ "$FLASH_TYPE_ENABLE" == "2Box" ]]; then
         BANK_HSM="HSM_FW_L0.img"
         BANK_SBL="SBL.img"
         BANK_SPL="spl.img"
-        BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_2BB_B2_V1.0.img"
+        BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_2BB_C0_V1.0.img"
         BANK_B_MCU_FLASH_TYPE=$BANK_A_MCU_FLASH_TYPE
-        BANK_STATIC_CONFIG="static_config_J6B_MPC4_2BB_B2_V1.0.img"
+        BANK_STATIC_CONFIG="static_config_J6B_MPC4_2BBC0_NIAASN_V1.0.img"
         BANK_CALIB="calib.img"
         echo "Using 2Box configuration"
     else
@@ -253,9 +253,9 @@ elif [[ "$FLASH_TYPE_ENABLE" == "2Box" ]]; then
         BANK_IVF="IVF.img"
         BANK_SBL="SBL_nose.img"
         BANK_SPL="spl_nose.img"
-        BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_2BB_B2_V1.0_nose.img"
+        BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_2BB_C0_V1.0_nose.img"
         BANK_B_MCU_FLASH_TYPE=$BANK_A_MCU_FLASH_TYPE
-        BANK_STATIC_CONFIG="static_config_J6B_MPC4_2BB_B2_V1.0_nose.img"
+        BANK_STATIC_CONFIG="static_config_J6B_MPC4_2BBC0_NIAASN_V1.0_nose.img"
         BANK_CALIB="calib.img"
         echo "Using 2Box configuration without secure"
     fi
