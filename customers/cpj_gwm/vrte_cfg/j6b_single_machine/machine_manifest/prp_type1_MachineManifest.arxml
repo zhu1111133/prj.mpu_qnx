@@ -1469,6 +1469,15 @@
                                 <SD GID="sourceAddress">4097</SD>
                                 <SD GID="routeActivationType">226</SD>
                               </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_4</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">2</SD>
+                                <SD GID="sourceAddress">4097</SD>
+                                <SD GID="routeActivationType">242</SD>
+                              </SDG>
                             </SDG>
                           </SDG>
                         </SDGS>
