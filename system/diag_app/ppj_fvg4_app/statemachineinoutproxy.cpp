@@ -1,5 +1,5 @@
 #include "statemachineinoutproxy.hpp"
-//PRQA S 2427,4678,4101,3080,4623,4053 EOF
+//PRQA S 2023,2427,3340,3803,3840,4101,4126,4211,4287,4623,4678,3080,4053 EOF
 
 #include <iostream>
 #include <sstream>

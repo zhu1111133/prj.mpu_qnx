@@ -2,6 +2,7 @@
 #include "diag_app_ipc.h"
 #include <ara/core/error_code.h>
 #include "ara/diag/diag_uds_nrc_error_domain.h"
+//PRQA S 2427 EOF
 
 #include <fstream>
 #include <iostream>

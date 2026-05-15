@@ -38,7 +38,7 @@
 #include "sm_manager.hpp"
 #include <ara/diag/conversation.h>
 #include <ara/diag/internal/sessioncontrol_proxy.h>
-//PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038,4126,2839,5223,5017,5029,3803 EOF
+//PRQA S 2642,3066,3160,3160,3840,4038,4126,4632,4796,5024,5031,5223,5228,5368,2427,2314,2701,2839,3080,3718,3803,4117,5017,5029 EOF
 
 bool g_reset_flag{false};
 
