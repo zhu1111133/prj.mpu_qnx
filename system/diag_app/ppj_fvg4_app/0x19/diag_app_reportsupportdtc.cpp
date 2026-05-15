@@ -35,7 +35,7 @@ ara::core::Future<T> MakeDiagErrorFuture(ara::diag::DiagUdsNrcErrc errc) noexcep
 
 namespace diagapp 
 { 
-//PRQA S 2017,2323,4632,4331,2008,1800,4117,4102 EOF
+//PRQA S 2017,2323,4632,4331,2008,1800,4117,4102,3803 EOF
 GenericReadDtcUdsServiceAppl::GenericReadDtcUdsServiceAppl(const ara::core::StringView& context)
    : ara::diag::GenericUDSService{ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x19")}
 {
@@ -96,7 +96,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
 
                     output.responseData.reserve(poll_response.size() + 1U);
                     output.responseData.push_back(REPORTSUPPORTEDDTC);
-                    output.responseData.insert(output.responseData.end(), poll_response.cbegin(), poll_response.cend());
+                    output.responseData.insert(output.responseData.cend(), poll_response.cbegin(), poll_response.cend());
 
                     promise.set_value(output);
                     break;

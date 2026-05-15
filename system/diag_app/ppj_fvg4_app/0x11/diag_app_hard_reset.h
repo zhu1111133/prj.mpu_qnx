@@ -16,11 +16,9 @@ class EcuResetHardResetHandler
 {
 public:
    
-   EcuResetHardResetHandler( const ara::core::StringView& root_ctx );
-
+   explicit EcuResetHardResetHandler( const ara::core::StringView& root_ctx );
  
    ~EcuResetHardResetHandler() override;
-
    
    ara::core::Future<void> EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler ) override;
 

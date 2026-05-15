@@ -16,7 +16,7 @@ class EcuResetSoftResetHandler
 {
 public:
    
-   EcuResetSoftResetHandler( const ara::core::StringView& root_ctx );
+   explicit EcuResetSoftResetHandler( const ara::core::StringView& root_ctx );
 
  
    ~EcuResetSoftResetHandler() override;
