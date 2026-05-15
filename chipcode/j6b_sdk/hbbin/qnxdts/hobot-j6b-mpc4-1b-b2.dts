@@ -66,7 +66,7 @@ status = "disabled";
 	};
 	peri_i2c1_mpc4: peri_i2c1_mpc4_func {
 		pinmux {
-			function = "peri_i2c1";
+			function = "peri_gpio";
 			pins = "peri_i2c1_scl", "peri_i2c1_sda";
 		};
 		pinconf {
@@ -77,13 +77,13 @@ status = "disabled";
 	};
 	peri_i2c2_mpc4: peri_i2c2_mpc4_func {
 		pinmux {
-			function = "peri_i2c2";
+			function = "peri_gpio";
 			pins = "peri_sensor4_err","peri_sensor5_err";
 		};
 		pinconf {
 			pins = "peri_sensor4_err","peri_sensor5_err";
 			drive-strength = <2>;
-			bias-disable;
+			bias-pull-down;
 		};
 	};
 	// MPC4 ETH
@@ -194,7 +194,7 @@ status = "disabled";
 		pinconf {
 			pins = "peri_gnss_int";
 			drive-strength = <2>;
-			bias-disable;
+			bias-pull-down;
 		};
 	};
 	vcon_gpios_480: vcon_gpios_480_func {
@@ -238,7 +238,7 @@ status = "disabled";
 		pinconf {
 			pins = "peri_spi0_sclk";
 			drive-strength = <2>;
-			bias-disable;
+			bias-pull-down;
 		};
 	};
 	vcon_gpios_491: vcon_gpios_491_func {
@@ -249,7 +249,7 @@ status = "disabled";
 		pinconf {
 			pins = "peri_spi0_miso";
 			drive-strength = <2>;
-			bias-disable;
+			bias-pull-down;
 		};
 	};
 };
@@ -258,13 +258,13 @@ status = "disabled";
 	// MPC4 LPWM
 	cam_lpwm0_mpc4: cam_lpwm0_mpc4_func {
 		pinmux {
-			function = "cam_lpwm0";
+			function = "cam_gpio";
 			pins = "cam_lpwm0_dout0";
 		};
 		pinconf {
 			pins = "cam_lpwm0_dout0";
 			drive-strength = <2>;
-			bias-disable;
+			bias-pull-down;
 		};
 	};
 	// MPC4 ETH
@@ -288,7 +288,7 @@ status = "disabled";
 		pinconf {
 			pins = "cam_lpwm0_dout1";
 			drive-strength = <2>;
-			bias-pull-up;
+			bias-pull-down;
 		};
 	};
 	vcon_gpios_451: vcon_gpios_451_func {
@@ -299,7 +299,7 @@ status = "disabled";
 		pinconf {
 			pins = "cam_lpwm0_dout2";
 			drive-strength = <2>;
-			bias-disable;
+			bias-pull-down;
 		};
 	};
 	vcon_gpios_453: vcon_gpios_453_func {
@@ -321,7 +321,7 @@ status = "disabled";
 		pinconf {
 			pins = "cam_sensor1_err";
 			drive-strength = <2>;
-			bias-disable;
+			bias-pull-down;
 		};
 	};
 	vcon_gpios_455: vcon_gpios_455_func {
@@ -332,7 +332,7 @@ status = "disabled";
 		pinconf {
 			pins = "cam_sensor2_err";
 			drive-strength = <2>;
-			bias-disable;
+			bias-pull-down;
 		};
 	};
 	vcon_gpios_456: vcon_gpios_456_func {
