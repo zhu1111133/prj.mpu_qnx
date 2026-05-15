@@ -70,7 +70,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
       
     // On POSITIVE RESPONSE for ECU Reset, store
     // the transaction id (tx_id) that will be acknowledged later in ExecuteReset.
-    std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, ErrCode: "
+    std::cout << "[INFO] EcuResetSoftResetHandler::RequestReset called, ErrCode: "
             << static_cast<uint32_t>(response_msg[ARRAY_INDEX_0]) <<"ReceivedTxId: "
             << static_cast<uint32_t>(response_msg[1]) << std::endl;
     if (result == diagapp::IpcResult::Ok)
