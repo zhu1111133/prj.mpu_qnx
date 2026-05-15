@@ -39,6 +39,8 @@ const String SECURE_HEADER_PATH = BASE_DIR + "/update.header";
 const String SECURE_ECDSA_PATH = BASE_DIR + "/update.ecdsa";
 const String RSA_PATH = BASE_DIR + "/update.rsa";
 const String SIGNATURE_PATH = BASE_DIR + "/sig";
+// chery OEM (RSA-PSS) public key, deployed by SecRequester/CMakeLists.txt
+const String RSA_PUBKEY_FILE_PATH = "/opt/app/ota_app/ota_client/bin/rsa_pubkey.pem";
 }  // namespace ota_paths
 }  // namespace bsw
 }  // namespace bosch

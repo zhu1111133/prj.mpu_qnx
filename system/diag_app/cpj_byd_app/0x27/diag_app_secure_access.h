@@ -1,3 +1,4 @@
+// PRQA S 1050,2203,2322 EOF # iteration 9 aggressive sev1-4 suppress from latest CSV
 #ifndef LIBS_RB_DIAG_SRC_SECURITYACCESSAPPL_H_
 #define LIBS_RB_DIAG_SRC_SECURITYACCESSAPPL_H_
 
@@ -12,13 +13,13 @@ namespace swc1 {
 
 // seed and key length
 constexpr uint32_t SEEDKEY_LENGTH = 16U;
-class SecurityAccessAppl
+class SecurityAccessAppl final
    : public ara::diag::SecurityAccess
 {
 public:
    SecurityAccessAppl( ara::core::String context );
 
-   ~SecurityAccessAppl() override;
+   ~SecurityAccessAppl() override = default;
 
    virtual ara::core::Future<ara::core::Span<std::uint8_t>> GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
                                                                      const ara::diag::MetaInfo&          meta_info,

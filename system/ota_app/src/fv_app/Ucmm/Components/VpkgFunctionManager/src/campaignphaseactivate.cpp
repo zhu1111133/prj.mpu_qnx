@@ -202,7 +202,7 @@ PhaseId CampaignPhaseActivate::pmActivateRes(Message& msg)
             stsId = StsId::kDone;
         }
         else {
-            Log_Error(m_paraRef.log) << __func__ << " activate error: " << m_activateErrorCode;
+            Log_Error(m_paraRef.log) << "activateDone activate error: " << m_activateErrorCode;
             resmsg->setErrCode(m_activateErrorCode);
         }
         m_event.sendEvent(m_activateSeqId, EventId::EventUcmmProvider, std::move(resmsg));
@@ -243,7 +243,7 @@ PhaseId CampaignPhaseActivate::vpmRollback(const Message& msg)
         }
         const Bool result = m_vpkg->openVehiclePackage();
         if (!result) {
-            Log_Error(m_paraRef.log) << __func__ << " error: " << swupdate::com::ErrorCode::NotAbleToRollback;
+            Log_Error(m_paraRef.log) << "vpmRollback error: " << swupdate::com::ErrorCode::NotAbleToRollback;
             m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmProvider, std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmRollback), swupdate::com::ErrorCode::NotAbleToRollback));
             return changeSts(StsId::kIdle);
         }
@@ -324,7 +324,8 @@ static String ToString(SafetyStatesVectorType const& states)// PRQA S 2314 # Sta
     if (!states.empty()) {
         auto it = states.cbegin();
         ret += SafetyStateStrMap[*it];
-        for (++it; it != states.cend(); ++it) { /* PRQA S 3360 EOF #RB_DEVIATION_PJ-W3_qacpp_3360 */
+        ++it;
+        for (; it != states.cend(); ++it) {
             ret += ", " + SafetyStateStrMap[*it];
         }
     }
@@ -415,7 +416,7 @@ PhaseId CampaignPhaseActivate::vsmSafetyState(Message& msg)
             msg.getSeqId(), EventId::EventVsmProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VsmSafetyStateRes>()));
     }
     else {
-        Log_Error(m_paraRef.log) << __func__ << " failed to respond";
+        Log_Error(m_paraRef.log) << "vsmVehicleCheck failed to respond";
     }
 
     return changeSts(stsId);

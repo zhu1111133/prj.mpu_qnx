@@ -72,7 +72,10 @@ function all()
 		exit 1
 	}
 
-	build_dtb_bin
+	build_dtb_bin || {
+		echo "Update dtb failed"
+		exit 1
+	}
 }
 
 

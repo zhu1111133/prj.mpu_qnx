@@ -641,7 +641,7 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
-    auto secureboot_result = ota_is_secureboot();
+    const auto secureboot_result = ota_is_secureboot();
     if (secureboot_result.is_secureboot == false) {
         if (secureboot_result.error != CmdlineParseError::Success) {
             Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", install with non-sec container path:" << ota_paths::SW_PACKAGE_PATH;
@@ -923,7 +923,7 @@ Future<RID_DD0F_BlockPartitionSwitchStartAck> DiagProvider::diagBlockPartitionSw
         Log_Info(m_paraRef.log) << "Block partition switch flag set to true";
     }
 
-    RID_DD0F_BlockPartitionSwitchStartAck ack{indicates};
+    const RID_DD0F_BlockPartitionSwitchStartAck ack{indicates};
     p.set_value(ack);
     return f;
 }
@@ -976,13 +976,13 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
         const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
         if (diagSecurityVerifyRes != nullptr) {
             SecurityVerifyStartAck::IndicatesType type{SecurityVerifyStartAck::IndicatesType::Successful};
-            DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
+            const DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
             type = static_cast<SecurityVerifyStartAck::IndicatesType>(result);
 
             const SecurityVerifyStartAck securityVerifyStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
             //Promise<SecurityVerifyStartAck>* const p = pr.get<Promise<SecurityVerifyStartAck>>();
-            auto* p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);  
+            auto* const p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);
             // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
             if (nullptr != p) {
                 p->set_value(securityVerifyStartAck);

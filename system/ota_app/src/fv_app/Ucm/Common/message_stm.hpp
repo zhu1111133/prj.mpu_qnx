@@ -58,7 +58,7 @@ public:
     MessageStm& operator=(const MessageStm& that) = default;
     /// Move Semantics
     MessageStm& operator=(MessageStm&&) = delete;
-    ~MessageStm() override {} /*PRQA S 2635, 0204 EOF*/
+    ~MessageStm() override = default;
 };
 
 class StmRequestUpdateSessionReq : public MessageStm

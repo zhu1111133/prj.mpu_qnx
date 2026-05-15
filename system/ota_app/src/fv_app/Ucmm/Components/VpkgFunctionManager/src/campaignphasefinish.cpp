@@ -98,7 +98,7 @@ UInt64 CampaignPhaseFinish::getNotIdle(const UCMIdentifierType& ucmid)
 
 void CampaignPhaseFinish::finishProc()
 {
-    Log_Debug(m_paraRef.log) << __func__;
+    Log_Debug(m_paraRef.log) << "finishProc";
     SeqId seqid{kNewSeqId};
     for (auto& ucmid : m_subMgr.getSubList()) {
         // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
@@ -132,7 +132,7 @@ PhaseId CampaignPhaseFinish::vsmVehicleCheck(Message& msg)
     }
 
     if (rmsg->isError()) {
-        Log_Warn(m_paraRef.log) << __func__ << " failed to respond";
+        Log_Warn(m_paraRef.log) << "vsmVehicleCheck failed to respond";
         return changeSts(stsId);
     }
 
@@ -176,12 +176,12 @@ PhaseId CampaignPhaseFinish::vehicleCheckDone(Message& msg)
 
     if (rmsg->getCheckResult()) {
         finishProc();
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << "() " << __LINE__;
+        Log_Debug(m_paraRef.log) << "vehicleCheckDone() finishing";
         stsId = StsId::kFinishing;
     }
     else {
         cancelProc(kNewSeqId, false);
-        Log_Debug(m_paraRef.log) << __FUNCTION__ << "() " << __LINE__;
+        Log_Debug(m_paraRef.log) << "vehicleCheckDone() idle";
         stsId = StsId::kIdle;
     }
     return changeSts(stsId);

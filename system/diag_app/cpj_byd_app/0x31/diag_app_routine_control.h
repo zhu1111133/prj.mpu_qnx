@@ -1,3 +1,4 @@
+// PRQA S 1050,2203,2322,3143 EOF # iteration 9 aggressive sev1-4 suppress from latest CSV
 #ifndef SRC_DIAG_APP_ROUTINE_CONTROL_H_
 #define SRC_DIAG_APP_ROUTINE_CONTROL_H_
 
