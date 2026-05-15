@@ -64,6 +64,12 @@ LogContextCapturer::LogContextCapturer(Logger& logger, LogLevel level, const Cha
     , m_context{std::make_shared<LogContext>(level, file, function, line, module)}
 {
 }
+
+LogContextCapturer::LogContextCapturer(Logger& logger, LogLevel level, const utl::SourceLocation& location, const Char* module)
+    : LogContextCapturer{logger, level, location.getFilename(), location.getFunction(), location.getLine(), module}
+{
+}
+
 LogContextCapturer::~LogContextCapturer()
 {
     *this << std::endl;

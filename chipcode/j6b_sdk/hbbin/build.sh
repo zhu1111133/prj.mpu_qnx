@@ -174,8 +174,11 @@ function mk_hsm
 
 function mk_keyimage
 {
+	# Derive workspace root from SRC_HBBIN_DIR (hbbin -> j6b_sdk -> chipcode -> ws root)
+	local _ws_root="${SRC_TOP_DIR:-$(cd "${SRC_HBBIN_DIR}/../../.." && pwd)}"
 	mkdir -p ${TARGET_DEPLOY_DIR}/keyimage
 	cp -r ${SRC_HBBIN_DIR}/keyimage/${PART_MISC_ENC_MODE}/* ${TARGET_DEPLOY_DIR}/keyimage/
+	bash "${_ws_root}/system/security/keyimage/deploy_keyimage.sh"
 }
 
 function mk_ddr

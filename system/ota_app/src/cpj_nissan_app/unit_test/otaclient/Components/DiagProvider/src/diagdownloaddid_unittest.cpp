@@ -1,0 +1,273 @@
+#include <string>
+#include <vector>
+#include <cstdint>
+#include <sstream>
+#include <iomanip>
+
+#define private public
+#define protected public
+#include "diagdownloaddid.hpp"
+#include "diagprovider.hpp"
+#undef protected
+#undef private
+
+#include "gtest/gtest.h"
+
+using namespace bosch::bsw;
+using namespace bosch::bsw::otaclient;
+
+class DiagDownloadDidTest : public ::testing::Test {
+protected:
+    void SetUp() override {
+        m_log = std::make_shared<swupdate::log::Logger>();
+        m_per = std::make_shared<swupdate::per::Persistence>();
+        m_per2 = std::make_shared<swupdate::per::Persistence>();
+        m_paraRef = std::make_unique<ComponentParameterRef>(m_log, m_per, m_per2);
+        m_event = std::make_shared<swupdate::com::Event>();
+        m_provider = std::make_shared<DiagProvider>(*m_paraRef, m_event);
+        m_did = std::make_shared<DiagDownloadDid>(*m_paraRef, ara::core::InstanceSpecifier{"DiagDid"}, m_provider);
+    }
+    swupdate::log::Logger::Ptr m_log;
+    swupdate::per::Persistence::Ptr m_per;
+    swupdate::per::Persistence::Ptr m_per2;
+    std::unique_ptr<ComponentParameterRef> m_paraRef;
+    swupdate::com::Event::Ptr m_event;
+    DiagProvider::Ptr m_provider;
+    std::shared_ptr<DiagDownloadDid> m_did;
+};
+
+// ── Constructor ──
+
+TEST_F(DiagDownloadDidTest, Constructor_CreatesValidDidHandler) {
+    ASSERT_NE(m_did, nullptr);
+    EXPECT_NE(m_did->m_providerPtr, nullptr);
+}
+
+// ── Read: DID_SOFTWARE_FINGERPRINT (0xF184) ──
+
+TEST_F(DiagDownloadDidTest, Read_SoftwareFingerprint_ReturnsValidFuture) {
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_SOFTWARE_FINGERPRINT, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+// ── Read: DID_SW_VERSION (0x198D) ──
+
+TEST_F(DiagDownloadDidTest, Read_SwVersion_ReturnsValidFuture) {
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_SW_VERSION, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+// ── Read: DID_CURRENT_RUNNING_PATITION_INFO (0xF0F0) ──
+
+TEST_F(DiagDownloadDidTest, Read_CurrentRunningPartitionInfo_ReturnsValidFuture) {
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_CURRENT_RUNNING_PATITION_INFO, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+// ── Read: DID_NUMBER_OF_PROGRAM_ATTEMPTS (0xF0F1) ──
+
+TEST_F(DiagDownloadDidTest, Read_ProgramAttempts_ReturnsValidFuture) {
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_NUMBER_OF_PROGRAM_ATTEMPTS, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+// ── Read: DID_INSTALLATION_PROGRESS (0xF0F2) ──
+
+TEST_F(DiagDownloadDidTest, Read_InstallationProgress_ReturnsValidFuture) {
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_INSTALLATION_PROGRESS, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+// ── Read: DID_NUMBER_OF_PROGRAM_SUCCESS (0xF0F3) ──
+
+TEST_F(DiagDownloadDidTest, Read_ProgramSuccess_ReturnsValidFuture) {
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_NUMBER_OF_PROGRAM_SUCCESS, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+// ── Read: DID_HASH_VALUE (0xF0F4) ──
+
+TEST_F(DiagDownloadDidTest, Read_HashValue_ReturnsValidFuture) {
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_HASH_VALUE, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+// ── Read: unknown DID ──
+
+TEST_F(DiagDownloadDidTest, Read_UnknownDid_ReturnsValidFuture) {
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(0xFFFF, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagDownloadDidTest, Read_UnknownDid_Zero_ReturnsValidFuture) {
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(0x0000, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+// ── Write: DID_SOFTWARE_FINGERPRINT ──
+
+TEST_F(DiagDownloadDidTest, Write_SoftwareFingerprint_ReturnsValidFuture) {
+    std::vector<uint8_t> payload(10, 0x41);
+    ara::core::Span<const uint8_t> span(payload);
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Write(DID_SOFTWARE_FINGERPRINT, span, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagDownloadDidTest, Write_SoftwareFingerprint_EmptyPayload) {
+    std::vector<uint8_t> payload;
+    ara::core::Span<const uint8_t> span(payload);
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Write(DID_SOFTWARE_FINGERPRINT, span, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+// ── Write: unknown DID ──
+
+TEST_F(DiagDownloadDidTest, Write_UnknownDid_ReturnsValidFuture) {
+    std::vector<uint8_t> payload{0x01, 0x02};
+    ara::core::Span<const uint8_t> span(payload);
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Write(0xFFFF, span, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+// ── handleFingerPrintReadData ──
+
+TEST_F(DiagDownloadDidTest, HandleFingerPrintReadData_AllZeroGetDefaults) {
+    UInt8 year = 0, month = 0, day = 0;
+    String data;
+    m_did->handleFingerPrintReadData(year, month, day, data);
+    EXPECT_EQ(year, UDS_F184CMD_YEARS_DEFAULT_VALUE);
+    EXPECT_EQ(month, UDS_F184CMD_MONTHS_DEFAULT_VALUE);
+    EXPECT_EQ(day, UDS_F184CMD_DAYS_DEFAULT_VALUE);
+    EXPECT_EQ(data.size(), static_cast<size_t>(UDS_F184CMD_FINGERPRINT_TOTAL_LEN));
+}
+
+TEST_F(DiagDownloadDidTest, HandleFingerPrintReadData_NonZeroUnchanged) {
+    UInt8 year = 25, month = 12, day = 31;
+    String data = "0123456789";
+    m_did->handleFingerPrintReadData(year, month, day, data);
+    EXPECT_EQ(year, 25);
+    EXPECT_EQ(month, 12);
+    EXPECT_EQ(day, 31);
+    EXPECT_EQ(data, "0123456789");
+}
+
+TEST_F(DiagDownloadDidTest, HandleFingerPrintReadData_ZeroYearOnly) {
+    UInt8 year = 0, month = 5, day = 15;
+    String data = "abcdefghij";
+    m_did->handleFingerPrintReadData(year, month, day, data);
+    EXPECT_EQ(year, UDS_F184CMD_YEARS_DEFAULT_VALUE);
+    EXPECT_EQ(month, 5);
+    EXPECT_EQ(day, 15);
+    EXPECT_EQ(data, "abcdefghij");
+}
+
+TEST_F(DiagDownloadDidTest, HandleFingerPrintReadData_EmptyDataFilled) {
+    UInt8 year = 24, month = 6, day = 15;
+    String data;
+    m_did->handleFingerPrintReadData(year, month, day, data);
+    EXPECT_EQ(data.size(), static_cast<size_t>(UDS_F184CMD_FINGERPRINT_TOTAL_LEN));
+    for (size_t i = 0; i < data.size(); ++i) {
+        EXPECT_EQ(data[i], '\0');
+    }
+}
+
+// ── JudgeFingerPrintWriteData: valid data ──
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_ValidData_ReturnsTrue) {
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "ABCDEF"));
+}
+
+// ── JudgeFingerPrintWriteData: invalid month ──
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_MonthBelowMin_ReturnsFalse) {
+    EXPECT_FALSE(m_did->JudgeFingerPrintWriteData(0, 15, "ABCDEF"));
+}
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_MonthAboveMax_ReturnsFalse) {
+    EXPECT_FALSE(m_did->JudgeFingerPrintWriteData(13, 15, "ABCDEF"));
+}
+
+// ── JudgeFingerPrintWriteData: invalid day ──
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_DayBelowMin_ReturnsFalse) {
+    EXPECT_FALSE(m_did->JudgeFingerPrintWriteData(6, 0, "ABCDEF"));
+}
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_DayAboveMax_ReturnsFalse) {
+    EXPECT_FALSE(m_did->JudgeFingerPrintWriteData(6, 32, "ABCDEF"));
+}
+
+// ── JudgeFingerPrintWriteData: non-printable char ──
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_NonPrintableChar_ReturnsFalse) {
+    std::string badData = "AB\x01" "CD";
+    EXPECT_FALSE(m_did->JudgeFingerPrintWriteData(6, 15, badData));
+}
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_HighBitNonPrintable_ReturnsFalse) {
+    std::string data = "AB";
+    data += static_cast<char>(0x80);
+    EXPECT_FALSE(m_did->JudgeFingerPrintWriteData(6, 15, data));
+}
+
+// ── JudgeFingerPrintWriteData: boundary & additional ──
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_BoundaryMonthJanuary) {
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(1, 15, "ABCDEF"));
+}
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_BoundaryMonthDecember) {
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(12, 15, "ABCDEF"));
+}
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_BoundaryDayFirst) {
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 1, "ABCDEF"));
+}
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_BoundaryDayLast) {
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 31, "ABCDEF"));
+}
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_EmptyData_ReturnsFalse) {
+    EXPECT_FALSE(m_did->JudgeFingerPrintWriteData(6, 15, ""));
+}
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_SpacesAccepted) {
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB CD "));
+}
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_TabAccepted) {
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, "AB\tCD"));
+}
+
+TEST_F(DiagDownloadDidTest, JudgeFingerPrint_AllPrintableAscii) {
+    std::string printable;
+    for (int c = 0x20; c <= 0x7E; ++c) {
+        printable += static_cast<char>(c);
+    }
+    EXPECT_TRUE(m_did->JudgeFingerPrintWriteData(6, 15, printable));
+}

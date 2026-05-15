@@ -214,7 +214,7 @@ void VehicleDataRequester::queryMcuVehicleData()
     // call the EventService::stop() will set the flag to true
     while (!m_endflag && !m_stopQuery) {
         if (!g_vehicleDataIpcIsReady.load()) {
-            Log_Warn(m_paraRef.log) << __func__ << " ipc not ready";
+            Log_Warn(m_paraRef.log) << "queryMcuVehicleData ipc not ready";
             std::this_thread::sleep_for(std::chrono::seconds(2));
             continue;
         }
@@ -330,7 +330,7 @@ void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg)
     //const FuncGetVehicleStatusReq* const reqMsg = dynamic_cast<FuncGetVehicleStatusReq*>(&msg);
     //if (nullptr != reqMsg) {
     //    if (!g_ipc_is_ready) {
-    //        Log_Warn(m_paraRef.log) << __func__ << " ipc not ready";
+    //        Log_Warn(m_paraRef.log) << "queryMcuVehicleData ipc not ready";
     //    }
     //    else {
     //        reqVehicleSpeed();

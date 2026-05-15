@@ -23,12 +23,13 @@ namespace swc1 {
 
 SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
    : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl2"))
+   , m_OEMSeed{}
+   , m_OEMKey{}
+   , m_getSeedCalled{0U}
 {
 }
 
-SecurityAccessAppl::~SecurityAccessAppl()
-{
-}
+
 // PRQA S 2008  3 # this function parameter (cancellationHandler) is defined by VRTE code gen, can't modify
 
 ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
@@ -52,7 +53,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
 
    m_OEMSeed.assign(&response_msg[ARRAY_INDEX_2], &response_msg[ARRAY_INDEX_2 + SEEDKEY_LENGTH]);
 
-   ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
+   const ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
    
    std::cout << "Request Seed:result" <<result<< std::endl;
 
@@ -88,7 +89,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    request_msg.push_back(subfunc_to_request);
    static_cast<void>(request_msg.insert(request_msg.cend(),&key[0],&key[SEEDKEY_LENGTH]));
 
-   int result = ipc_request_response(request_msg, response_msg);
+   const int result = ipc_request_response(request_msg, response_msg);
 
    std::cout << "Compare Resp: 1." <<static_cast<unsigned int>(response_msg[ARRAY_INDEX_0])<<static_cast<unsigned int>(response_msg[ARRAY_INDEX_1])<<static_cast<unsigned int>(response_msg[ARRAY_INDEX_2])<< std::endl;
    std::cout << "Compare Resp: 2." <<result<< std::endl;

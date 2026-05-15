@@ -21,10 +21,7 @@ GenericReadDtcUdsServiceAppl::GenericReadDtcUdsServiceAppl(const ara::core::Stri
     std::cout << "[INFO] DTC constructor called" << std::endl;
 }
 
-GenericReadDtcUdsServiceAppl::~GenericReadDtcUdsServiceAppl()
-{
-    std::cout << "[INFO] dtc destructor called" << std::endl;
-}
+
 
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcUdsServiceAppl::HandleMessage(
     std::uint8_t sid,
@@ -46,13 +43,16 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
         return promise.get_future();
     }*/
 
-    if (request_data.size() > 0) {
-        std::vector<uint8_t> response = {0x0A, 0x00};
+    if (!request_data.empty())
+    {
+        const std::vector<uint8_t> response{0x0A, 0x00};
         ara::diag::GenericUDSService::OperationOutput output;
         output.responseData = response;
         promise.set_value(output);
         return promise.get_future();
-    } else {
+        }
+    else
+    {
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
         return promise.get_future();
     }

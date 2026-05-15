@@ -1,0 +1,3 @@
+#ifndef ARA_VEHICLE_INCLUDE_STUB_H
+#define ARA_VEHICLE_INCLUDE_STUB_H
+#endif

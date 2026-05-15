@@ -2,6 +2,7 @@
 #include "logcontext.hpp"
 
 using namespace bosch::bsw::swupdate::log;
+using bosch::bsw::swupdate::utl::SourceLocation;
 
 TEST(LogContextTest, ConstructorSetsFieldsCorrectly)
 {
@@ -19,4 +20,15 @@ TEST(LogContextTest, StreamOperatorAppendsToBuffer)
     ctx << "hello " << 123;
     EXPECT_NE(ctx.str().find("hello"), std::string::npos);
     EXPECT_NE(ctx.str().find("123"), std::string::npos);
+}
+
+TEST(LogContextTest, ConstructorAcceptsSourceLocation)
+{
+    const SourceLocation location{"loc.cpp", "locFunc", 7U};
+    LogContext ctx(LogLevel::LWarn, location, "TestModule");
+
+    EXPECT_EQ(ctx.getLogLevel(), LogLevel::LWarn);
+    EXPECT_EQ(ctx.getLine(), 7U);
+    EXPECT_EQ(ctx.getFile(), "loc.cpp");
+    EXPECT_EQ(ctx.getFunction(), "locFunc");
 }

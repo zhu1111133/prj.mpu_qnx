@@ -1,0 +1,38 @@
+diff --git a/build_tools/hobot_tools/secure_tools/kms_script/hb_kms_j6b.sh b/build_tools/hobot_tools/secure_tools/kms_script/hb_kms_j6b.sh
+index 3cf2fab6dd..06b15821bc 100755
+--- a/build_tools/hobot_tools/secure_tools/kms_script/hb_kms_j6b.sh
++++ b/build_tools/hobot_tools/secure_tools/kms_script/hb_kms_j6b.sh
+@@ -76,8 +76,12 @@ function mk_fpt()
+ 	cd -
+ 	cp flash_key.pkg out/fpt
+ 	./gen_fpt.py -f fips/${fpt_conf}
+-	export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
+ 	cd ${TOP_DIR}/fpt/hpack/
++	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ] && [ -n "${KMS_HPACK_KEY_PATH}" ]; then
++		export HPACK_KEY_PATH="${KMS_HPACK_KEY_PATH}"
++	else
++		export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
++	fi
+ 	if [[ "$fpt_conf" == *"_nose.json" ]];then
+ 		echo "nose no need mac"
+ 	elif [[ "$fpt_conf" == *"_L0.json" ]];then
+diff --git a/hbbin/kms_hck_derive.py b/hbbin/kms_hck_derive.py
+index cb3707bf70..97a406de5c 100755
+--- a/hbbin/kms_hck_derive.py
++++ b/hbbin/kms_hck_derive.py
+@@ -46,13 +46,14 @@ def main():
+     kms_script_dir = sys.argv[1]
+     key_use_case_id = sys.argv[2]
+     output_file = sys.argv[3]
++    key_variant = None
+ 
+     if kms_script_dir not in sys.path:
+         sys.path.insert(0, kms_script_dir)
+     kms_mod = importlib.import_module("kms_keyderive_mcu")
+     do_key_deriving_kms = kms_mod.do_key_deriving_kms
+ 
+-    key_hex = do_key_deriving_kms(key_use_case_id)
++    key_hex = do_key_deriving_kms(key_use_case_id, key_variant)
+     key_bytes = bytes.fromhex(key_hex)
+ 
+     out_dir = os.path.dirname(os.path.abspath(output_file))
