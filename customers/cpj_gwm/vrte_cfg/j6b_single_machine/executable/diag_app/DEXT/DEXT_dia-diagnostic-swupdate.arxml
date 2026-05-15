@@ -1428,6 +1428,7 @@
                     <DIAGNOSTIC-REQUEST-FILE-TRANSFER>
                       <SHORT-NAME>DataTransfer_38</SHORT-NAME>
                       <CATEGORY></CATEGORY>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_prog_SecLev1</ACCESS-PERMISSION-REF>
                       <REQUEST-FILE-TRANSFER-CLASS-REF DEST="DIAGNOSTIC-REQUEST-FILE-TRANSFER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RequestFileTransferClass_0</REQUEST-FILE-TRANSFER-CLASS-REF>
                     </DIAGNOSTIC-REQUEST-FILE-TRANSFER>
                     <DIAGNOSTIC-ROUTINE-CONTROL>
@@ -1442,6 +1443,7 @@
                     </DIAGNOSTIC-ROUTINE-CONTROL>
                     <DIAGNOSTIC-ROUTINE-CONTROL>
                       <SHORT-NAME>RoutineControl_Routine_202</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_SecLev1</ACCESS-PERMISSION-REF>
                       <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
                       <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_202</ROUTINE-REF>
                     </DIAGNOSTIC-ROUTINE-CONTROL>
@@ -1472,6 +1474,7 @@
                     </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
                     <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
                       <SHORT-NAME>WDBI_F0FF</SHORT-NAME>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_prog_SecLev1</ACCESS-PERMISSION-REF>
                       <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F0FF</DATA-IDENTIFIER-REF>
                       <WRITE-CLASS-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass_0</WRITE-CLASS-REF>
                     </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
