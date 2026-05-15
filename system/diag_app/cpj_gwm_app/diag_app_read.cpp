@@ -456,7 +456,7 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
                 (void) ara::Runtime::GetInstance( "/tcpDisconnectApp" );
                 TcpDisconnectApp obj;
 
-                std::this_thread::sleep_for( std::chrono::milliseconds( 100 ) );
+                std::this_thread::sleep_for( std::chrono::milliseconds( 200 ) );
 
                 obj.waitForServiceAndTrigger( 0x1001 );
 
@@ -465,7 +465,7 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
                 }).detach();
 
                 std::thread([](){
-                    std::this_thread::sleep_for(std::chrono::seconds(3));
+                    std::this_thread::sleep_for(std::chrono::milliseconds(3500));
                     std::cout << "[INFO] F1BA: Executing system reboot now" << std::endl;
                     static_cast<void>(std::system("reboot")); // PRQA S 5031, 5368 # Intentional system reboot after OTA install
                 }).detach();
@@ -561,7 +561,7 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
                 (void) ara::Runtime::GetInstance( "/tcpDisconnectApp" );
                 TcpDisconnectApp obj;
 
-                std::this_thread::sleep_for( std::chrono::milliseconds( 100 ) );
+                std::this_thread::sleep_for( std::chrono::milliseconds( 200 ) );
 
                 obj.waitForServiceAndTrigger( 0x1001 );
 
@@ -570,7 +570,7 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
                 }).detach();
 
                 std::thread([](){
-                    std::this_thread::sleep_for(std::chrono::seconds(3));
+                    std::this_thread::sleep_for(std::chrono::milliseconds(3500));
                     std::cout << "[INFO] F1AC: Executing system reboot now" << std::endl;
                     static_cast<void>(std::system("reboot")); // PRQA S 5031, 5368 # Intentional system reboot after OTA install
                 }).detach();
