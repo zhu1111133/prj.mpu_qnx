@@ -197,34 +197,11 @@ void DiagProvider::startServer()
     }
     // coco end
 
-    auto fingerPrintDataPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Fingerprint_Data"), this->shared_from_this());
-    m_diagDownloadDidVector.push_back(std::move(fingerPrintDataPtr));
-
-    auto currentPartitionInfoPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Current_Partition_Info"), this->shared_from_this());
-    m_diagDownloadDidVector.push_back(std::move(currentPartitionInfoPtr));
-
-    auto programAttemptsNumPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Program_Attempts_Num"), this->shared_from_this());
-    m_diagDownloadDidVector.push_back(std::move(programAttemptsNumPtr));
-
-    auto installResultsPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Install_Results"), this->shared_from_this());
-    m_diagDownloadDidVector.push_back(std::move(installResultsPtr));
-
-    auto programSuccessNumPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Program_Success_Num"), this->shared_from_this());
-    m_diagDownloadDidVector.push_back(std::move(programSuccessNumPtr));
-
-    auto hashvaluePtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Hash_Value"), this->shared_from_this());
-    m_diagDownloadDidVector.push_back(std::move(hashvaluePtr));
-
-    auto swVersionPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Version"), this->shared_from_this());
-    m_diagDownloadDidVector.push_back(std::move(swVersionPtr));
+    //auto swVersionPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Version"), this->shared_from_this());
+    //m_diagDownloadDidVector.push_back(std::move(swVersionPtr));
     for (auto& diagDownloadDid : m_diagDownloadDidVector) {
         std::ignore = diagDownloadDid->Offer();
     }
-
-    auto securitySignatureVerifyPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Security_Signature_Verify"), this->shared_from_this());
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-    m_diagDownloadRidVector.push_back(std::move(securitySignatureVerifyPtr));
 
     auto versionInstallationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Installation"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(versionInstallationPtr));
