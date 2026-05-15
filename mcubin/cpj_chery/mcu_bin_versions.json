@@ -2,14 +2,14 @@
   "conan_user": "mpc4_mcu",
   "conan_channel": "test",
   "versions": {
-    "ppj_fvg4_app_1b": "20260515+84467+c597471a",
-    "ppj_fvg4_app_2b": "20260515+84467+c597471a",
-    "ppj_fvg4_sbl": "20260515+84467+c597471a",
-    "ppj_fvg4_app_2bb_b2": "20260515+84467+c597471a",
-    "ppj_fvg4_app_1bb_b2": "20260515+84467+c597471a",
-    "ppj_fvg4_app_2bb_b1_svc": "20260515+84467+c597471a",
-    "ppj_fvg4_app_2bb_b2_svc": "20260515+84467+c597471a",
-    "ppj_fvg4_series_2bb_b2": "20260515+84467+c597471a",
-    "ppj_fvg4_series_1bb_b2": "20260515+84467+c597471a"
+    "ppj_fvg4_app_1b": "20260515+84612+c597471a",
+    "ppj_fvg4_app_2b": "20260515+84612+c597471a",
+    "ppj_fvg4_sbl": "20260515+84612+c597471a",
+    "ppj_fvg4_app_2bb_b2": "20260515+84612+c597471a",
+    "ppj_fvg4_app_1bb_b2": "20260515+84612+c597471a",
+    "ppj_fvg4_app_2bb_b1_svc": "20260515+84612+c597471a",
+    "ppj_fvg4_app_2bb_b2_svc": "20260515+84612+c597471a",
+    "ppj_fvg4_series_2bb_b2": "20260515+84612+c597471a",
+    "ppj_fvg4_series_1bb_b2": "20260515+84612+c597471a"
   }
 }
