@@ -1478,6 +1478,41 @@
                                 <SD GID="sourceAddress">4097</SD>
                                 <SD GID="routeActivationType">242</SD>
                               </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_5</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="sourceAddress">3712</SD>
+                                <SD GID="routeActivationType">1</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_6</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">0</SD>
+                                <SD GID="sourceAddress">3840</SD>
+                                <SD GID="routeActivationType">1</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_7</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">1</SD>
+                                <SD GID="sourceAddress">4096</SD>
+                                <SD GID="routeActivationType">1</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_8</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">2</SD>
+                                <SD GID="sourceAddress">4097</SD>
+                                <SD GID="routeActivationType">1</SD>
+                              </SDG>
                             </SDG>
                           </SDG>
                         </SDGS>
