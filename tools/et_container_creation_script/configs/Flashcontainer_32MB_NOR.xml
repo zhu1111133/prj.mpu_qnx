@@ -3,11 +3,11 @@
   <MC-TYPES>
     <MC-TYPE flashdeviceId="0x01" name="MCU_APPLICATION">
 
-      <SESSION name="fpt_nose_image" isCertificate="False">
-        <BUILD-ARTEFACT>fpt_nose.img</BUILD-ARTEFACT>
+      <SESSION name="fpt_image" isCertificate="False">
+        <BUILD-ARTEFACT>fpt.img</BUILD-ARTEFACT>
         <TARGET-START-ADR>0x0</TARGET-START-ADR>
         <TARGET-END-ADR>0x00008000</TARGET-END-ADR>
-		<MD5SUM>32MB_NOR_FPT_NOSE_IMAGE_HASH</MD5SUM>
+		<MD5SUM>32MB_NOR_FPT_IMAGE_HASH</MD5SUM>
         <Device>NOR</Device>
       </SESSION>
 	  
@@ -27,32 +27,32 @@
         <Device>NOR</Device>
       </SESSION>
 
-      <SESSION name="SBL_nose_image_a" isCertificate="False">
-        <BUILD-ARTEFACT>SBL_nose.img</BUILD-ARTEFACT>
+      <SESSION name="SBL_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>SBL.img</BUILD-ARTEFACT>
         <TARGET-START-ADR>0x000f8000</TARGET-START-ADR>
         <TARGET-END-ADR>0x001b8000</TARGET-END-ADR>
 		<MD5SUM>32MB_NOR_SBL_NODE_IMAGE_A_HASH</MD5SUM>
         <Device>NOR</Device>
       </SESSION>
 	  
-	  <SESSION name="SBL_nose_image_b" isCertificate="False">
-        <BUILD-ARTEFACT>SBL_nose.img</BUILD-ARTEFACT>
+	  <SESSION name="SBL_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>SBL.img</BUILD-ARTEFACT>
         <TARGET-START-ADR>0x001b8000</TARGET-START-ADR>
         <TARGET-END-ADR>0x00278000</TARGET-END-ADR>
 		<MD5SUM>32MB_NOR_SBL_NODE_IMAGE_B_HASH</MD5SUM>
         <Device>NOR</Device>
       </SESSION>
 	  
-	  <SESSION name="spl_nose_image_a" isCertificate="False">
-        <BUILD-ARTEFACT>spl_nose.img</BUILD-ARTEFACT>
+	  <SESSION name="spl_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>spl.img</BUILD-ARTEFACT>
         <TARGET-START-ADR>0x00278000</TARGET-START-ADR>
         <TARGET-END-ADR>0x002d8000</TARGET-END-ADR>
 		<MD5SUM>32MB_NOR_SPL_NODE_IMAGE_A_HASH</MD5SUM>
         <Device>NOR</Device>
       </SESSION>
 	  
-	  <SESSION name="spl_nose_image_b" isCertificate="False">
-        <BUILD-ARTEFACT>spl_nose.img</BUILD-ARTEFACT>
+	  <SESSION name="spl_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>spl.img</BUILD-ARTEFACT>
         <TARGET-START-ADR>0x002d8000</TARGET-START-ADR>
         <TARGET-END-ADR>0x00338000</TARGET-END-ADR>
 		<MD5SUM>32MB_NOR_SPL_NODE_IMAGE_B_HASH</MD5SUM>
@@ -60,7 +60,7 @@
       </SESSION>
 
       <SESSION name="mcu_image_a" isCertificate="False">
-        <BUILD-ARTEFACT>MCU_J6B_MPC4_1BB_C0_V1.0_nose.img</BUILD-ARTEFACT>
+        <BUILD-ARTEFACT>MCU_J6B_MPC4_1BB_C0_V1.0.img</BUILD-ARTEFACT>
         <TARGET-START-ADR>0x00338000</TARGET-START-ADR>
         <TARGET-END-ADR>0x008b8000</TARGET-END-ADR>
 		<MD5SUM>32MB_NOR_MCU_IMAGE_A_HASH</MD5SUM>
@@ -68,7 +68,7 @@
       </SESSION>
 	  
 	  <SESSION name="mcu_image_b" isCertificate="False">
-        <BUILD-ARTEFACT>MCU_J6B_MPC4_1BB_C0_V1.0_nose.img</BUILD-ARTEFACT>
+        <BUILD-ARTEFACT>MCU_J6B_MPC4_1BB_C0_V1.0.img</BUILD-ARTEFACT>
         <TARGET-START-ADR>0x008b8000</TARGET-START-ADR>
         <TARGET-END-ADR>0x00e38000</TARGET-END-ADR>
 		<MD5SUM>32MB_NOR_MCU_IMAGE_B_HASH</MD5SUM>

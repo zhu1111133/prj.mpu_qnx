@@ -140,11 +140,11 @@ mkdir -p "$FLASHED_OUT_IMG_PATH"
 # Determine MCU flash types based on FLASH_TYPE_ENABLE
 echo "Processing image: $TMP_PATH (Type: $FLASH_TYPE_ENABLE)"
 if [[ "$FLASH_TYPE_ENABLE" == "1Box" ]]; then 
-    BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_1BB_C0_V1.0_nose.img"
+    BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_1BB_C0_V1.0.img"
     BANK_B_MCU_FLASH_TYPE=$BANK_A_MCU_FLASH_TYPE
     echo "Using 1Box configuration"
 elif [[ "$FLASH_TYPE_ENABLE" == "2Box" ]]; then
-    BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_2B_B0_V1.0_nose.img"
+    BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_2B_B0_V1.0.img"
     BANK_B_MCU_FLASH_TYPE=$BANK_A_MCU_FLASH_TYPE
     echo "Using 2Box configuration"
 else 
@@ -154,19 +154,19 @@ fi
 
 # Initialize NOR flash image (32MB)
 dd if=/dev/zero of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1M count=32
-dd if="${TMP_PATH}/fpt_nose.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=0 conv=notrunc
+dd if="${TMP_PATH}/fpt.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=0 conv=notrunc
 
 # Flash IVF images (Bank A and Bank B)
 dd if="${TMP_PATH}/IVF.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=32 conv=notrunc
 dd if="${TMP_PATH}/IVF.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=64 conv=notrunc
 
 # Flash SBL images (Bank A and Bank B)
-dd if="${TMP_PATH}/SBL_nose.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=992 conv=notrunc
-dd if="${TMP_PATH}/SBL_nose.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=1760 conv=notrunc
+dd if="${TMP_PATH}/SBL.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=992 conv=notrunc
+dd if="${TMP_PATH}/SBL.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=1760 conv=notrunc
 
 # Flash SPL images (Bank A and Bank B)
-dd if="${TMP_PATH}/spl_nose.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=2528 conv=notrunc
-dd if="${TMP_PATH}/spl_nose.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=2912 conv=notrunc
+dd if="${TMP_PATH}/spl.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=2528 conv=notrunc
+dd if="${TMP_PATH}/spl.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=2912 conv=notrunc
 
 dd if="${TMP_PATH}/$BANK_A_MCU_FLASH_TYPE" of=${FLASHED_OUT_IMG_PATH}/nor_flash.img bs=1K seek=3296 conv=notrunc
 dd if="${TMP_PATH}/$BANK_B_MCU_FLASH_TYPE" of=${FLASHED_OUT_IMG_PATH}/nor_flash.img bs=1K seek=8928 conv=notrunc
@@ -227,23 +227,23 @@ if [ -n "$CONFIG_PATH" ]; then
         cp $CONFIG_PATH/Customer.xml ${FLASHED_OUT_IMG_PATH}/Customer.xml
     fi
     # Generate MD5 checksums for all images
-    NOR_32MB_FPT_NOSE_IMAGE_HASH=$(md5sum "${TMP_PATH}/fpt_nose.img" | awk '{print $1}')
+    NOR_32MB_FPT_IMAGE_HASH=$(md5sum "${TMP_PATH}/fpt.img" | awk '{print $1}')
 
     NOR_32MB_IVF_IMAGE_A_HASH=$(md5sum "${TMP_PATH}/IVF.img" | awk '{print $1}')
     NOR_32MB_IVF_IMAGE_B_HASH=$(md5sum "${TMP_PATH}/IVF.img" | awk '{print $1}')
 
-    NOR_32MB_SBL_NODE_IMAGE_A_HASH=$(md5sum "${TMP_PATH}/SBL_nose.img" | awk '{print $1}')
-    NOR_32MB_SBL_NODE_IMAGE_B_HASH=$(md5sum "${TMP_PATH}/SBL_nose.img" | awk '{print $1}')
+    NOR_32MB_SBL_NODE_IMAGE_A_HASH=$(md5sum "${TMP_PATH}/SBL.img" | awk '{print $1}')
+    NOR_32MB_SBL_NODE_IMAGE_B_HASH=$(md5sum "${TMP_PATH}/SBL.img" | awk '{print $1}')
 
-    NOR_32MB_SPL_NODE_IMAGE_A_HASH=$(md5sum "${TMP_PATH}/spl_nose.img" | awk '{print $1}')
-    NOR_32MB_SPL_NODE_IMAGE_B_HASH=$(md5sum "${TMP_PATH}/spl_nose.img" | awk '{print $1}')
+    NOR_32MB_SPL_NODE_IMAGE_A_HASH=$(md5sum "${TMP_PATH}/spl.img" | awk '{print $1}')
+    NOR_32MB_SPL_NODE_IMAGE_B_HASH=$(md5sum "${TMP_PATH}/spl.img" | awk '{print $1}')
 
     NOR_32MB_MCU_IMAGE_A_HASH=$(md5sum "${TMP_PATH}/${BANK_A_MCU_FLASH_TYPE}" | awk '{print $1}')
     NOR_32MB_MCU_IMAGE_B_HASH=$(md5sum "${TMP_PATH}/${BANK_B_MCU_FLASH_TYPE}" | awk '{print $1}')
 
     # Update XML configuration with MD5 checksums
     if [ -n "$CONFIG_PATH" ] && [ -f "${CONFIG_PATH}/Flashcontainer_32MB_NOR.xml" ]; then
-        sed -e "s/32MB_NOR_FPT_NOSE_IMAGE_HASH/${NOR_32MB_FPT_NOSE_IMAGE_HASH}/g" \
+        sed -e "s/32MB_NOR_FPT_IMAGE_HASH/${NOR_32MB_FPT_IMAGE_HASH}/g" \
             -e "s/32MB_NOR_IVF_IMAGE_A_HASH/${NOR_32MB_IVF_IMAGE_A_HASH}/g" \
             -e "s/32MB_NOR_IVF_IMAGE_B_HASH/${NOR_32MB_IVF_IMAGE_B_HASH}/g" \
             -e "s/32MB_NOR_SBL_NODE_IMAGE_A_HASH/${NOR_32MB_SBL_NODE_IMAGE_A_HASH}/g" \
