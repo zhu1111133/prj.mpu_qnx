@@ -11,6 +11,36 @@ package(default_visibility = ["//visibility:public"])
 
 filegroup(
     name = "scp",
-    srcs = glob(["*.bin"]),
+    srcs = glob([
+        "*.bin",
+        "scp",
+    ]),
+    visibility = ["//visibility:public"],
+)
+
+# ---------------------------------------------------------------------------
+# scp_deploy — copies scp/ → TARGET_DEPLOY_DIR/scp/
+# Mirrors native: mk_scp() in hbbin/build.sh
+# ---------------------------------------------------------------------------
+genrule(
+    name = "scp_deploy",
+    srcs = [],
+    outs = [
+        "scp_binary",
+        "scp.bin",
+    ],
+    cmd = """
+        set -e
+        if [ -z "$${TARGET_DEPLOY_DIR}" ]; then
+            echo "ERROR: TARGET_DEPLOY_DIR is unset." >&2; exit 1
+        fi
+        SRC=$$PWD/chipcode/j6b_sdk/hbbin/scp
+        mkdir -p $${TARGET_DEPLOY_DIR}/scp
+        cp $$SRC/scp     $${TARGET_DEPLOY_DIR}/scp/scp
+        cp $$SRC/scp.bin $${TARGET_DEPLOY_DIR}/scp/scp.bin
+        cp $$SRC/scp     $(@D)/scp_binary
+        cp $$SRC/scp.bin $(@D)/scp.bin
+    """,
+    local = True,
     visibility = ["//visibility:public"],
 )

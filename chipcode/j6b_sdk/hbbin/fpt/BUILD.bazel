@@ -27,11 +27,15 @@ package(default_visibility = ["//visibility:public"])
 # ---------------------------------------------------------------------------
 # fpt_packages — runs gen_fpt.py for all three FPT variants + HPACK MAC.
 #
-# Outputs:
-#   fpt_nose.bin   — nose (no-security) FPT image
-#   fpt.bin        — standard FPT image (with HPACK MAC)
-#   fpt_L0.bin     — L0 life-level FPT image (with HPACK MAC)
-#   flash_key.pkg  — flash encryption key package (pre-built, copied as-is)
+# Outputs in TARGET_DEPLOY_DIR/fpt/:
+#   fpt_nose.bin, fpt.bin, fpt_L0.bin  — binary FPT images
+#   fpt_nose.json, fpt.json, fpt_L0.json — JSON config copies (written by gen_fpt.py)
+#   flash_key.pkg                        — flash encryption key package
+#   ivt_nose.pkg, ivt_se.pkg, ivt_se_L0.pkg — IVT packages (from hpack)
+#   hscp_nose.pkg, hscp_se.pkg, hscp_se_L0.pkg — HSCP packages (from hpack)
+#
+# Outputs in TARGET_DEPLOY_DIR/ivf/:
+#   ivf_nose.pkg, ivf_se.pkg, ivf_se_L0.pkg — IVF packages (from hpack)
 #
 # Requires these --action_env values (set via .bazelrc or environment):
 #   GPT_CONFIG, GPT_RECOVERY_CONFIG, PRODUCT_IMAGE_DIR, TARGET_DEPLOY_DIR,
@@ -46,10 +50,28 @@ genrule(
         "flash_key.pkg",
     ]),
     outs = [
+        # FPT binaries
         "fpt_nose.bin",
         "fpt.bin",
         "fpt_L0.bin",
+        # JSON config copies written by gen_fpt.py to TARGET_DEPLOY_DIR/fpt/
+        "fpt_nose.json",
+        "fpt.json",
+        "fpt_L0.json",
+        # flash key package
         "flash_key.pkg.out",
+        # IVT packages (→ TARGET_DEPLOY_DIR/fpt/)
+        "ivt_nose.pkg",
+        "ivt_se.pkg",
+        "ivt_se_L0.pkg",
+        # IVF packages (→ TARGET_DEPLOY_DIR/ivf/)
+        "ivf_nose.pkg",
+        "ivf_se.pkg",
+        "ivf_se_L0.pkg",
+        # HSCP packages (→ TARGET_DEPLOY_DIR/fpt/)
+        "hscp_nose.pkg",
+        "hscp_se.pkg",
+        "hscp_se_L0.pkg",
     ],
     cmd = """
         set -e
@@ -107,11 +129,28 @@ genrule(
         python3 scripts/hb_pack.py add_mac:L2:fpt $${TARGET_DEPLOY_DIR}/fpt/fpt.bin configs/fpt_gd25.json
         python3 scripts/hb_pack.py add_mac:L0:fpt $${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin configs/fpt_gd25.json
 
-        # Collect outputs
+        # Collect outputs — FPT binaries
         cp $${TARGET_DEPLOY_DIR}/fpt/fpt_nose.bin  $$OUTDIR/fpt_nose.bin
         cp $${TARGET_DEPLOY_DIR}/fpt/fpt.bin       $$OUTDIR/fpt.bin
         cp $${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin    $$OUTDIR/fpt_L0.bin
+        # JSON config copies written by gen_fpt.py
+        cp $${TARGET_DEPLOY_DIR}/fpt/fpt_nose.json $$OUTDIR/fpt_nose.json
+        cp $${TARGET_DEPLOY_DIR}/fpt/fpt.json      $$OUTDIR/fpt.json
+        cp $${TARGET_DEPLOY_DIR}/fpt/fpt_L0.json   $$OUTDIR/fpt_L0.json
+        # flash key package
         cp $$FPT/flash_key.pkg                     $$OUTDIR/flash_key.pkg.out
+        # IVT packages (→ fpt/ in deploy)
+        cp $${TARGET_DEPLOY_DIR}/fpt/ivt_nose.pkg  $$OUTDIR/ivt_nose.pkg
+        cp $${TARGET_DEPLOY_DIR}/fpt/ivt_se.pkg    $$OUTDIR/ivt_se.pkg
+        cp $${TARGET_DEPLOY_DIR}/fpt/ivt_se_L0.pkg $$OUTDIR/ivt_se_L0.pkg
+        # IVF packages (→ ivf/ in deploy)
+        cp $${TARGET_DEPLOY_DIR}/ivf/ivf_nose.pkg  $$OUTDIR/ivf_nose.pkg
+        cp $${TARGET_DEPLOY_DIR}/ivf/ivf_se.pkg    $$OUTDIR/ivf_se.pkg
+        cp $${TARGET_DEPLOY_DIR}/ivf/ivf_se_L0.pkg $$OUTDIR/ivf_se_L0.pkg
+        # HSCP packages (→ fpt/ in deploy)
+        cp $${TARGET_DEPLOY_DIR}/fpt/hscp_nose.pkg  $$OUTDIR/hscp_nose.pkg
+        cp $${TARGET_DEPLOY_DIR}/fpt/hscp_se.pkg    $$OUTDIR/hscp_se.pkg
+        cp $${TARGET_DEPLOY_DIR}/fpt/hscp_se_L0.pkg $$OUTDIR/hscp_se_L0.pkg
     """,
     local = True,
     visibility = ["//visibility:public"],

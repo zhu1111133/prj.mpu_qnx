@@ -47,3 +47,127 @@ alias(
     actual = ":mcubin_debug",
     visibility = ["//visibility:public"],
 )
+
+# ---------------------------------------------------------------------------
+# sbl_deploy — copies sbl/debug/* → TARGET_DEPLOY_DIR/sbl/
+# Mirrors native: mk_sbl() in mcubin/build.sh
+# ---------------------------------------------------------------------------
+genrule(
+    name = "sbl_deploy",
+    srcs = [],
+    outs = [
+        "J6B_BootLoader_DEBUG_NoDDR.bin",
+        "J6_BootLoader_DEBUG.bin",
+        "cmd_exit_sbl",
+        "cmd_load_sbl",
+        "rpu_cpj_isuzu_sbl.bin",
+        "rpu_cpj_nissan_sbl.bin",
+        "rpu_ppj_fvg4_sbl.bin",
+        "sbl.pkg",
+    ],
+    cmd = """
+        set -e
+        if [ -z "$${TARGET_DEPLOY_DIR}" ]; then
+            echo "ERROR: TARGET_DEPLOY_DIR is unset." >&2; exit 1
+        fi
+        SRC=$$PWD/chipcode/j6b_sdk/hbbin/mcubin/sbl/debug
+        mkdir -p $${TARGET_DEPLOY_DIR}/sbl
+        cp $$SRC/J6B_BootLoader_DEBUG_NoDDR.bin $${TARGET_DEPLOY_DIR}/sbl/
+        cp $$SRC/J6_BootLoader_DEBUG.bin         $${TARGET_DEPLOY_DIR}/sbl/
+        cp $$SRC/cmd_exit                        $${TARGET_DEPLOY_DIR}/sbl/
+        cp $$SRC/cmd_load_sbl                    $${TARGET_DEPLOY_DIR}/sbl/
+        cp $$SRC/rpu_cpj_isuzu_sbl.bin           $${TARGET_DEPLOY_DIR}/sbl/
+        cp $$SRC/rpu_cpj_nissan_sbl.bin          $${TARGET_DEPLOY_DIR}/sbl/
+        cp $$SRC/rpu_ppj_fvg4_sbl.bin            $${TARGET_DEPLOY_DIR}/sbl/
+        cp $$SRC/sbl.pkg                         $${TARGET_DEPLOY_DIR}/sbl/
+        cp $$SRC/J6B_BootLoader_DEBUG_NoDDR.bin   $(@D)/J6B_BootLoader_DEBUG_NoDDR.bin
+        cp $$SRC/J6_BootLoader_DEBUG.bin          $(@D)/J6_BootLoader_DEBUG.bin
+        cp $$SRC/cmd_exit                         $(@D)/cmd_exit_sbl
+        cp $$SRC/cmd_load_sbl                     $(@D)/cmd_load_sbl
+        cp $$SRC/rpu_cpj_isuzu_sbl.bin            $(@D)/rpu_cpj_isuzu_sbl.bin
+        cp $$SRC/rpu_cpj_nissan_sbl.bin           $(@D)/rpu_cpj_nissan_sbl.bin
+        cp $$SRC/rpu_ppj_fvg4_sbl.bin             $(@D)/rpu_ppj_fvg4_sbl.bin
+        cp $$SRC/sbl.pkg                          $(@D)/sbl.pkg
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)
+
+# ---------------------------------------------------------------------------
+# mcu_deploy — copies mcu/ + mcu_product_debug/* → TARGET_DEPLOY_DIR/mcu/
+# Mirrors native: mk_mcu() in mcubin/build.sh
+# ---------------------------------------------------------------------------
+genrule(
+    name = "mcu_deploy",
+    srcs = [],
+    outs = [
+        # mcu/ subdirs
+        "J6_MCU_Brandy_J6M_Brandy_V2.0.bin",
+        "J6_MCU_Galaxy_J6_MCU_DEBUG.bin",
+        "J6_MCU_Starfish_J6E_SIP_Starfish_V2.0.bin",
+        "J6_MCU_Starfish_J6M_SIP_Starfish_V2.0.bin",
+        # mcu_product_debug/* → mcu/J6_MCU_ALL/
+        "J6B_MCU_MPC4_1BB_B2_V1.0.bin",
+        "J6B_MCU_MPC4_1BB_C0_V1.0.bin",
+        "J6B_MCU_MPC4_1B_B0_V1.0.bin",
+        "J6B_MCU_MPC4_1B_ION_EXT_V1.0.bin",
+        "J6B_MCU_MPC4_2BB_B2_SVC_V1.0.bin",
+        "J6B_MCU_MPC4_2BB_B2_V1.0.bin",
+        "J6B_MCU_MPC4_2BB_C0_V1.0.bin",
+        "J6B_MCU_MPC4_2BB_CHERY_V1.0.bin",
+        "J6B_MCU_MPC4_2B_B0_V1.0.bin",
+        "J6B_MCU_MPC4_2B_B1_SVC_V1.0.bin",
+        "J6E_Midtrim_A_recovery.bin",
+        "J6_MCU.zip",
+        "rpu_cpj_isuzu_app_1b.bin",
+        "rpu_cpj_isuzu_app_2b.bin",
+        "rpu_cpj_isuzu_app_recovery.bin",
+        "rpu_cpj_nissan_app_1b.bin",
+        "rpu_cpj_nissan_app_2b.bin",
+        "rpu_cpj_nissan_app_recovery.bin",
+        "rpu_ppj_fvg4_app_1b.bin",
+        "rpu_ppj_fvg4_app_2b.bin",
+        "rpu_ppj_fvg4_ppj_fvg4_app_1b.bin",
+        "rpu_ppj_fvg4_ppj_fvg4_app_2b.bin",
+    ],
+    cmd = """
+        set -e
+        if [ -z "$${TARGET_DEPLOY_DIR}" ]; then
+            echo "ERROR: TARGET_DEPLOY_DIR is unset." >&2; exit 1
+        fi
+        MCUBIN=$$PWD/chipcode/j6b_sdk/hbbin/mcubin
+
+        # mcu/ subdirs → TARGET_DEPLOY_DIR/mcu/
+        mkdir -p $${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Brandy
+        mkdir -p $${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Galaxy
+        mkdir -p $${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Starfish
+        cp $$MCUBIN/mcu/J6_MCU_Brandy/J6M_Brandy_V2.0.bin       $${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Brandy/
+        cp $$MCUBIN/mcu/J6_MCU_Galaxy/J6_MCU_DEBUG.bin           $${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Galaxy/
+        cp $$MCUBIN/mcu/J6_MCU_Starfish/J6E_SIP_Starfish_V2.0.bin $${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Starfish/
+        cp $$MCUBIN/mcu/J6_MCU_Starfish/J6M_SIP_Starfish_V2.0.bin $${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Starfish/
+
+        # mcu_product_debug/* → TARGET_DEPLOY_DIR/mcu/J6_MCU_ALL/
+        mkdir -p $${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL
+        cp $$MCUBIN/mcu_product_debug/* $${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/
+
+        # Flat copies to $(@D)/ for Bazel output tracking
+        cp $$MCUBIN/mcu/J6_MCU_Brandy/J6M_Brandy_V2.0.bin        $(@D)/J6_MCU_Brandy_J6M_Brandy_V2.0.bin
+        cp $$MCUBIN/mcu/J6_MCU_Galaxy/J6_MCU_DEBUG.bin            $(@D)/J6_MCU_Galaxy_J6_MCU_DEBUG.bin
+        cp $$MCUBIN/mcu/J6_MCU_Starfish/J6E_SIP_Starfish_V2.0.bin $(@D)/J6_MCU_Starfish_J6E_SIP_Starfish_V2.0.bin
+        cp $$MCUBIN/mcu/J6_MCU_Starfish/J6M_SIP_Starfish_V2.0.bin $(@D)/J6_MCU_Starfish_J6M_SIP_Starfish_V2.0.bin
+        for f in J6B_MCU_MPC4_1BB_B2_V1.0.bin J6B_MCU_MPC4_1BB_C0_V1.0.bin \
+                 J6B_MCU_MPC4_1B_B0_V1.0.bin J6B_MCU_MPC4_1B_ION_EXT_V1.0.bin \
+                 J6B_MCU_MPC4_2BB_B2_SVC_V1.0.bin J6B_MCU_MPC4_2BB_B2_V1.0.bin \
+                 J6B_MCU_MPC4_2BB_C0_V1.0.bin J6B_MCU_MPC4_2BB_CHERY_V1.0.bin \
+                 J6B_MCU_MPC4_2B_B0_V1.0.bin J6B_MCU_MPC4_2B_B1_SVC_V1.0.bin \
+                 J6E_Midtrim_A_recovery.bin J6_MCU.zip \
+                 rpu_cpj_isuzu_app_1b.bin rpu_cpj_isuzu_app_2b.bin rpu_cpj_isuzu_app_recovery.bin \
+                 rpu_cpj_nissan_app_1b.bin rpu_cpj_nissan_app_2b.bin rpu_cpj_nissan_app_recovery.bin \
+                 rpu_ppj_fvg4_app_1b.bin rpu_ppj_fvg4_app_2b.bin \
+                 rpu_ppj_fvg4_ppj_fvg4_app_1b.bin rpu_ppj_fvg4_ppj_fvg4_app_2b.bin; do
+            cp $$MCUBIN/mcu_product_debug/$$f $(@D)/$$f
+        done
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)
