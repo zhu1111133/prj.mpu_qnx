@@ -2,8 +2,9 @@
 board_id_file="/sys/class/boardinfo/adc_boardid"
 default_board_id="unknown"
 
-ota_mode_sign_file="/ota/ota_mode_signature.txt"
-default_ota_mode_sign="0000"
+# SRAM OTA mode flag address and expected FOTA signature
+sram_ota_flag_addr="0x3FFFF000"
+fota_signature="0xA6A6A6A6"
 
 asw_start_script="/asw/target_dir/start.sh"
 asw_start_log="/asw/target_dir/start.log"
@@ -13,7 +14,7 @@ vrte_start_log="/opt/vrte/etc/start.log"
 
 #assign default values
 board_id="$default_board_id"
-ota_mode_sign="$default_ota_mode_sign"
+ota_mode_sign="0x00000000"
 
 # Get the board_id
 if [ -r "$board_id_file" ]; then
@@ -24,29 +25,26 @@ if [ -r "$board_id_file" ]; then
 fi
 echo "board_id: $board_id"
 
-# Get the ota_mode_sign
-if [ -r "$ota_mode_sign_file" ]; then
-    tmp=$(tr -d ' \n' < "$ota_mode_sign_file")
-    if [ -n "$tmp" ]; then
-        ota_mode_sign="$tmp"
-    fi
-fi
-echo "ota_mode_sign: $ota_mode_sign"
-
-# Decide the system mode
-if [ "$ota_mode_sign" = "ABFC" ]; then
-    echo "FOTA SOFTWARE MODE, skipping ASW"
-    # Acknowledge OTA_MODE
-    if ! echo "FDE8" > "$ota_mode_sign_file" 2>/dev/null; then
-        echo "Warning: cannot write to $ota_mode_sign_file"
+# Get the OTA mode flag from SRAM
+if command -v devmem >/dev/null 2>&1; then
+    # Read 32-bit value from SRAM at 0x3FFFF000
+    ota_mode_sign=$(devmem "$sram_ota_flag_addr" 32 2>/dev/null)
+    if [ -n "$ota_mode_sign" ]; then
+        echo "ota_mode_sign (from SRAM): $ota_mode_sign"
+    else
+        echo "Warning: failed to read SRAM at $sram_ota_flag_addr, defaulting to 0x00000000"
+        ota_mode_sign="0x00000000"
     fi
 else
-    echo "DEFAULT SOFTWARE MODE"
+    echo "Warning: devmem command not found, cannot read SRAM, defaulting to 0x00000000"
+    ota_mode_sign="0x00000000"
+fi
 
-    # reset to default mode   
-    if ! echo "$default_ota_mode_sign" > "$ota_mode_sign_file" 2>/dev/null; then
-        echo "Warning: cannot write to $ota_mode_sign_file"
-    fi
+# Decide the system mode
+if [ "$ota_mode_sign" = "$fota_signature" ]; then
+    echo "FOTA SOFTWARE MODE (SRAM flag=$fota_signature), skipping ASW"
+else
+    echo "DEFAULT SOFTWARE MODE (SRAM flag=$ota_mode_sign)"
 
     # start ASW
     if [ -x "$asw_start_script" ]; then
