@@ -60,8 +60,7 @@ public:
 private:
     Bool isInWhilteList(const Vector<String>& whiltelist, const String& filePath);
     Vector<String> m_pathMasterWhileList{
-        "/ota/bsw/update.zip",
-        "/ota/bsw/update_enc_signed.zip"};
+        "/ota/bsw/MPC_APP.zip"};
 
 private:
     std::shared_ptr<DiagProvider> m_providerPtr;
