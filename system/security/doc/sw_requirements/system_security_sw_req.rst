@@ -26,3 +26,4 @@ Software Requirements Summary
     07_ASLR.rst
     08_Keyimage.rst
     09_qnx_trusted_disk.rst
+    11_Security_FCH.rst
