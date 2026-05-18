@@ -1443,7 +1443,6 @@
                     </DIAGNOSTIC-ROUTINE-CONTROL>
                     <DIAGNOSTIC-ROUTINE-CONTROL>
                       <SHORT-NAME>RoutineControl_Routine_202</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_SecLev1</ACCESS-PERMISSION-REF>
                       <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
                       <ROUTINE-REF DEST="DIAGNOSTIC-ROUTINE">/Diagnostic_Description/DCM/UDS/Routines/Routine_202</ROUTINE-REF>
                     </DIAGNOSTIC-ROUTINE-CONTROL>
