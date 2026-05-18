@@ -1,0 +1,88 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "vpfhl",
+    srcs = [
+        "src/vpfhl/gdc/gdc_ex.c",
+    ] + glob(["src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src/vpfhl",
+        "src/vpfhl/gdc",
+        "src/vpfhl/pym",
+        "src/vpfhl/sth",
+        "src/vpfhl/utils",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/src/vpfhl",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/src/vpfhl/gdc",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/src/vpfhl/pym",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/src/vpfhl/sth",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/camsys/libvpfhl/src/vpfhl/utils",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:libvpf_headers",
+        "//chipcode/j6b_sdk/hbre/camsys:camsys_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "vpfhl_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src/vpfhl",
+        "src/vpfhl/gdc",
+        "src/vpfhl/pym",
+        "src/vpfhl/sth",
+        "src/vpfhl/utils",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libvpfhl_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src/vpfhl",
+        "src/vpfhl/gdc",
+        "src/vpfhl/pym",
+        "src/vpfhl/sth",
+        "src/vpfhl/utils",
+    ],
+    visibility = ["//visibility:public"],
+)

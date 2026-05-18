@@ -1,0 +1,28 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "minizip",
+    srcs = [
+        "ioapi.c",
+        "unzip.c",
+        "zip.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "MINIZIP_FOPEN_NO_64",
+    ],
+    copts = [
+        "-Wall",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "minizip_headers",
+    actual = ":minizip",
+    visibility = ["//visibility:public"],
+)

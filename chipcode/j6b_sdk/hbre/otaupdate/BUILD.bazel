@@ -1,0 +1,79 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "ota_common",
+    srcs = [
+        "src/common/ota_boot_control_ivf.c",
+    ] + glob(["host/**/*.h", "src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src/common",
+        "src/common/aarch64",
+        "src/common/aarch64/so.le",
+        "src/inc",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+        "OTA_CLONE",
+        "OTA_MCU_SPL_OHP",
+        "OTA_REGEX_VERSION",
+        "OTA_SKIP_MAIN_BACK",
+        "OTA_USE_IVF",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate/src/common",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate/src/common/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate/src/common/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/otaupdate/src/inc",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/external/minizip:minizip_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lregex",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "ota_common_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src/common",
+        "src/common/aarch64",
+        "src/common/aarch64/so.le",
+        "src/inc",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "otaupdate_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src/common",
+        "src/common/aarch64",
+        "src/common/aarch64/so.le",
+        "src/inc",
+    ],
+    visibility = ["//visibility:public"],
+)

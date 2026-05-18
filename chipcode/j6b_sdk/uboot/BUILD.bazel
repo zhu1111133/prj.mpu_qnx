@@ -1,0 +1,68 @@
+"""
+uboot Makefile wrapper for Bazel.
+
+uboot uses Kbuild — a highly complex recursive build system with cross-directory
+source references that are incompatible with Bazel's strict package boundary rules.
+Rather than converting all 1000+ subdirectories, this single genrule wraps the
+existing Makefile and exposes the final binaries as Bazel outputs.
+
+Usage:
+  bazel build //chipcode/j6b_sdk/uboot:uboot_bin
+  bazel build //chipcode/j6b_sdk/uboot:uboot_spl_bin
+  bazel build //chipcode/j6b_sdk/uboot:uboot_all  # builds both
+"""
+
+genrule(
+    name = "uboot_bin",
+    srcs = glob(
+        ["**/*"],
+        exclude = [
+            "BUILD.bazel",
+            "**/*.bazel",
+            "out/**",
+        ],
+    ),
+    outs = ["u-boot.bin"],
+    cmd = """
+        set -e
+        OUT=$$(mktemp -d)
+        SRC=$$(pwd)/chipcode/j6b_sdk/uboot
+        make -C $$SRC ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- O=$$OUT hobot_j6b_mpc4_defconfig
+        make -C $$SRC ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- O=$$OUT -j$$(nproc)
+        cp $$OUT/u-boot.bin $@
+        rm -rf $$OUT
+    """,
+    visibility = ["//visibility:public"],
+)
+
+genrule(
+    name = "uboot_spl_bin",
+    srcs = glob(
+        ["**/*"],
+        exclude = [
+            "BUILD.bazel",
+            "**/*.bazel",
+            "out/**",
+        ],
+    ),
+    outs = ["u-boot-spl.bin"],
+    cmd = """
+        set -e
+        OUT=$$(mktemp -d)
+        SRC=$$(pwd)/chipcode/j6b_sdk/uboot
+        make -C $$SRC ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- O=$$OUT hobot_j6b_mpc4_defconfig
+        make -C $$SRC ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- O=$$OUT -j$$(nproc)
+        cp $$OUT/spl/u-boot-spl.bin $@
+        rm -rf $$OUT
+    """,
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "uboot_all",
+    srcs = [
+        ":uboot_bin",
+        ":uboot_spl_bin",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,41 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hsm_provider",
+    srcs = glob(["src/*.c"], exclude = ["src/openssl_patch.c"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/src",
+        "-Ichipcode/j6b_sdk/hbre/openssl-engine/include/openssl/crypto",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto:hsm_crypto_headers",
+        "//chipcode/j6b_sdk/hbre/openssl-engine/include:include_headers",
+        "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hsm_provider_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

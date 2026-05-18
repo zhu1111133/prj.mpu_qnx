@@ -1,0 +1,35 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "boardinfo",
+    srcs = [
+        "src/boardinfo.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/boardinfo",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/boardinfo/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/boardinfo/src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "boardinfo_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

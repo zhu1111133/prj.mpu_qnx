@@ -1,0 +1,27 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hrut_remoteproc_log",
+    srcs = [
+        "hrut_remoteproc_log.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hrut_remoteproc_log_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    visibility = ["//visibility:public"],
+)

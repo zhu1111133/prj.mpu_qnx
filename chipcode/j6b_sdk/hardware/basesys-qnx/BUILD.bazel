@@ -1,0 +1,13 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "basesys-qnx_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["dynamic_debug/**", "helper/**", "libof/**", "sysfs/**"], allow_empty = True),
+    includes = [
+        ".",
+        "pps",
+        "ptp",
+        "rtc",
+    ],
+    visibility = ["//visibility:public"],
+)

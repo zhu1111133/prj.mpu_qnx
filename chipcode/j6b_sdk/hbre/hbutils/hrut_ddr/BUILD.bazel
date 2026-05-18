@@ -1,0 +1,41 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "hrut_ddr",
+    srcs = [
+        "hrut_ddr.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_ddr",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_ddr/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_ddr/aarch64/le",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hrut_ddr_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+    ],
+    visibility = ["//visibility:public"],
+)

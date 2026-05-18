@@ -1,0 +1,58 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hbtimesynchal",
+    srcs = [
+        "src/hobot_clock_hal.c",
+        "src/hobot_clock_hal_qnx.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    defines = [
+        "TIMESYNC_QNX",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/timesync",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/timesync/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/timesync/src",
+        "-Wall",
+        "-g",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx:basesys-qnx_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hbtimesynchal_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "timesync_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

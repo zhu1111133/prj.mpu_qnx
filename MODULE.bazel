@@ -1,0 +1,13 @@
+module(
+    name = "mpc4",
+    version = "0.1",
+)
+
+bazel_dep(name = "rules_cc", version = "0.1.1")
+bazel_dep(name = "platforms", version = "0.0.10")
+
+register_toolchains("//toolchain/qnx_aarch64:qnx_aarch64_toolchain")
+
+# Auto-detect QNX SDP from Conan2 cache
+qnx_sdp_detect = use_extension("//toolchain/qnx_aarch64:extensions.bzl", "qnx_sdp_detect")
+use_repo(qnx_sdp_detect, "qnx_sdp")
