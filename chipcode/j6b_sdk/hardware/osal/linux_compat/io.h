@@ -12,11 +12,11 @@
 #define le32_to_cpu(val) (val)
 #define le64_to_cpu(val) (val)
 
-#define isb()		asm volatile("isb" : : : "memory")
+#define isb()		__asm__ volatile("isb" : : : "memory")
 /* coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02 */
-#define dmb(opt)	asm volatile("dmb " #opt : : : "memory")
+#define dmb(opt)	__asm__ volatile("dmb " #opt : : : "memory")
 /* coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02 */
-#define dsb_opt(opt)	asm volatile("dsb " #opt : : : "memory")
+#define dsb_opt(opt)	__asm__ volatile("dsb " #opt : : : "memory")
 
 #define dma_mb()	dmb(osh)
 #define dma_rmb()	dmb(oshld)
@@ -26,28 +26,28 @@
 #define __raw_writeb __raw_writeb
 static inline void __raw_writeb(u8 val, volatile void __iomem *addr)
 {
-	asm volatile("strb %w0, [%1]" : : "rZ" (val), "r" (addr));
+	__asm__ volatile("strb %w0, [%1]" : : "rZ" (val), "r" (addr));
 }
 
 //coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 #define __raw_writew __raw_writew
 static inline void __raw_writew(u16 val, volatile void __iomem *addr)
 {
-	asm volatile("strh %w0, [%1]" : : "rZ" (val), "r" (addr));
+	__asm__ volatile("strh %w0, [%1]" : : "rZ" (val), "r" (addr));
 }
 
 //coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 #define __raw_writel __raw_writel
 static inline void __raw_writel(u32 val, volatile void __iomem *addr)
 {
-	asm volatile("str %w0, [%1]" : : "rZ" (val), "r" (addr));
+	__asm__ volatile("str %w0, [%1]" : : "rZ" (val), "r" (addr));
 }
 
 //coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 #define __raw_writeq __raw_writeq
 static inline void __raw_writeq(u64 val, volatile void __iomem *addr)
 {
-	asm volatile("str %x0, [%1]" : : "rZ" (val), "r" (addr));
+	__asm__ volatile("str %x0, [%1]" : : "rZ" (val), "r" (addr));
 }
 
 //coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
@@ -55,7 +55,7 @@ static inline void __raw_writeq(u64 val, volatile void __iomem *addr)
 static inline u8 __raw_readb(const volatile void __iomem *addr)
 {
 	u8 val;
-	asm volatile("ldrb %w0, [%1]"
+	__asm__ volatile("ldrb %w0, [%1]"
 		     : "=r" (val) : "r" (addr));
 	return val;
 }
@@ -66,7 +66,7 @@ static inline u16 __raw_readw(const volatile void __iomem *addr)
 {
 	u16 val;
 
-	asm volatile("ldrh %w0, [%1]"
+	__asm__ volatile("ldrh %w0, [%1]"
 		     : "=r" (val) : "r" (addr));
 	return val;
 }
@@ -76,7 +76,7 @@ static inline u16 __raw_readw(const volatile void __iomem *addr)
 static inline u32 __raw_readl(const volatile void __iomem *addr)
 {
 	u32 val;
-	asm volatile("ldr %w0, [%1]"
+	__asm__ volatile("ldr %w0, [%1]"
 		     : "=r" (val) : "r" (addr));
 	return val;
 }
@@ -86,7 +86,7 @@ static inline u32 __raw_readl(const volatile void __iomem *addr)
 static inline u64 __raw_readq(const volatile void __iomem *addr)
 {
 	u64 val;
-	asm volatile("ldr %0, [%1]"
+	__asm__ volatile("ldr %0, [%1]"
 		     : "=r" (val) : "r" (addr));
 	return val;
 }
@@ -104,7 +104,7 @@ static inline u64 __raw_readq(const volatile void __iomem *addr)
 	 * later instructions. This ensures that a subsequent call to	\
 	 * udelay() will be ordered due to the ISB in get_cycles().	\
 	 */								\
-	asm volatile("eor	%0, %1, %1\n"				\
+	__asm__ volatile("eor	%0, %1, %1\n"				\
 		     "cbnz	%0, ."					\
 		     : "=r" (tmp) : "r" ((unsigned long)(v))		\
 		     : "memory");					\

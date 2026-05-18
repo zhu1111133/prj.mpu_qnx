@@ -3005,9 +3005,9 @@ static inline uint64_t syscount_get(void)
 {
 	uint64_t value;
 #ifdef __linux__
-	asm volatile("mrs %0, cntpct_el0" : "=r" (value));
+	__asm__ volatile("mrs %0, cntpct_el0" : "=r" (value));
 #else 
-	asm volatile("mrs %0, " __stringify(cntvct_el0) : "=r" (value));
+	__asm__ volatile("mrs %0, " __stringify(cntvct_el0) : "=r" (value));
 #endif
 	return value;
 }

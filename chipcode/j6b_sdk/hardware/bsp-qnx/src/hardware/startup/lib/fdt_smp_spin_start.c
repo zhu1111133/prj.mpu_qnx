@@ -23,11 +23,11 @@
 #include <libfdt.h>
 
 #if defined(__aarch64__)
-	#define CACHE_FLUSH(addr) asm volatile("dc cvac,%0" :: "r"(addr))
-	#define SIGNAL() asm volatile("sev")
+	#define CACHE_FLUSH(addr) __asm__ volatile("dc cvac,%0" :: "r"(addr))
+	#define SIGNAL() __asm__ volatile("sev")
 #elif defined(__ARM__)
-	#define CACHE_FLUSH(addr) asm volatile("mcr p15,0,%0,c7,c6,2" :: "r"(addr))
-	#define SIGNAL() asm volatile("sev")
+	#define CACHE_FLUSH(addr) __asm__ volatile("mcr p15,0,%0,c7,c6,2" :: "r"(addr))
+	#define SIGNAL() __asm__ volatile("sev")
 #elif defined(__X86__) || defined(__X86_64__)
 	// nothing to do
 	#define CACHE_FLUSH(addr)

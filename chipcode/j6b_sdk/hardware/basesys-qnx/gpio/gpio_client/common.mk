@@ -18,7 +18,7 @@ include $(MKFILES_ROOT)/qmacros.mk
 -include $(PROJECT_ROOT)/roots.mk
 -include $(PROJECT_ROOT)/$(SECTION)/pinfo.mk
 LIBS+=qh slog2
-CCFLAGS = -g -O2 -Werror -fPIC
+CCFLAGS += -g -O2 -Werror -fPIC
 CCFLAGS+= -DENABLE_OSAL_PR_SLOG2
 CCFLAGS+= -DQH_LOG_USER_CONTEXT_NAME="\"GPIO_CLIENT\""
 LDFLAGS += -N32K

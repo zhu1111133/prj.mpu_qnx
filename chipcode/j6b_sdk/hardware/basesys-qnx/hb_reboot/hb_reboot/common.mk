@@ -9,7 +9,7 @@ include $(MKFILES_ROOT)/qmacros.mk
 LIBS=shutdown hb_shutdown
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
-CCFLAGS = -g
+CCFLAGS += -g
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

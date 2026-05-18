@@ -17,9 +17,9 @@ typedef struct list_head {
 
 #define __OSAL_WRITE_ONCE(x, val)						\
 do {									\
-	*(volatile typeof(x) *)&(x) = (val);				\
+	*(volatile __typeof__(x) *)&(x) = (val);				\
 } while (0)
-#define __OSAL_READ_ONCE(x)	(*(const volatile typeof(x) *)&(x))
+#define __OSAL_READ_ONCE(x)	(*(const volatile __typeof__(x) *)&(x))
 #define container_of(ptr, type, member) ({				\
 	void *__mptr = (void *)(ptr);					\
 	((type *)(__mptr - offsetof(type, member))); })
@@ -138,7 +138,7 @@ static inline int32_t osal_list_empty(osal_list_head_t *head)
  * @param[in] member: the name of the list_head within the struct.
  */
 #define osal_list_prev_entry(pos, member) \
-    osal_list_entry((pos)->member.prev, typeof(*(pos)), member)
+    osal_list_entry((pos)->member.prev, __typeof__(*(pos)), member)
 
 /**
  * @brief osal_list_next_entry - get the next element in list
@@ -146,7 +146,7 @@ static inline int32_t osal_list_empty(osal_list_head_t *head)
  * @param[in] member: the name of the list_head within the struct.
  */
 #define osal_list_next_entry(pos, member) \
-        osal_list_entry((pos)->member.next, typeof(*(pos)), member)
+        osal_list_entry((pos)->member.next, __typeof__(*(pos)), member)
 
 /**
  * @brief osal_list_for_each    -   iterate over a list
@@ -191,7 +191,7 @@ static inline int32_t osal_list_empty(osal_list_head_t *head)
  * @param[in] member: the name of the list_head within the struct.
  */
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-#define osal_list_for_each_entry(pos, head, member) for ((pos) = osal_list_first_entry(head, typeof(*(pos)), member); &(pos)->member != (head); (pos) = osal_list_next_entry(pos, member))
+#define osal_list_for_each_entry(pos, head, member) for ((pos) = osal_list_first_entry(head, __typeof__(*(pos)), member); &(pos)->member != (head); (pos) = osal_list_next_entry(pos, member))
 
 /**
  * @brief osal_list_for_each_entry_safe - iterate over list of given type safe against removal of list entry
@@ -201,7 +201,7 @@ static inline int32_t osal_list_empty(osal_list_head_t *head)
  * @param[in] member: the name of the list_head within the struct.
  */
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-#define osal_list_for_each_entry_safe(pos, n, head, member) for ((pos) = osal_list_first_entry(head, typeof(*(pos)), member), (n) = osal_list_next_entry(pos, member); &(pos)->member != (head); (pos) = (n), (n) = osal_list_next_entry(n, member))
+#define osal_list_for_each_entry_safe(pos, n, head, member) for ((pos) = osal_list_first_entry(head, __typeof__(*(pos)), member), (n) = osal_list_next_entry(pos, member); &(pos)->member != (head); (pos) = (n), (n) = osal_list_next_entry(n, member))
 
 /**
  * @brief osal_list_for_each_entry_reverse - iterate backwards over list of given type.
@@ -210,7 +210,7 @@ static inline int32_t osal_list_empty(osal_list_head_t *head)
  * @param[in] member: the name of the list_head within the struct.
  */
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-#define osal_list_for_each_entry_reverse(pos, head, member) for ((pos) = osal_list_last_entry(head, typeof(*(pos)), member); &(pos)->member != (head); (pos) = osal_list_prev_entry(pos, member))
+#define osal_list_for_each_entry_reverse(pos, head, member) for ((pos) = osal_list_last_entry(head, __typeof__(*(pos)), member); &(pos)->member != (head); (pos) = osal_list_prev_entry(pos, member))
 
 /**
  * @brief osal_list_for_each_entry_safe_reverse - iterate backwards over list safe against removal
@@ -223,6 +223,6 @@ static inline int32_t osal_list_empty(osal_list_head_t *head)
 
  */
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-#define osal_list_for_each_entry_safe_reverse(pos, n, head, member) for ((pos) = osal_list_last_entry(head, typeof(*(pos)), member), (n) = osal_list_prev_entry(pos, member); &(pos)->member != (head); (pos) = (n), (n) = osal_list_prev_entry(n, member))
+#define osal_list_for_each_entry_safe_reverse(pos, n, head, member) for ((pos) = osal_list_last_entry(head, __typeof__(*(pos)), member), (n) = osal_list_prev_entry(pos, member); &(pos)->member != (head); (pos) = (n), (n) = osal_list_prev_entry(n, member))
 
 #endif

@@ -28,7 +28,7 @@ unsigned
 spin_smp_num_cpu(void) {
 	// The "yield" is to give any other cores a chance to run the
 	// code in spin_smp_init.S.
-	asm("yield");
+	__asm__("yield");
 	return spin_num_cpu;
 }
 
@@ -54,7 +54,7 @@ spin_smp_start(unsigned cpu, void (*start)(void)) {
 
 	// Wait for other processor to notice
 	while(spin_start_addr != 0) {
-		asm("yield");
+		__asm__("yield");
 	}
 
 	return 1;

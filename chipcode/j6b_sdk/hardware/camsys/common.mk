@@ -13,7 +13,7 @@ LIBS+=drvr hbmem ion-client regmap qh of camsys slog2 miscfs smmu hb_powman sock
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 WARNING_SET= -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign
-CCFLAGS += -g  $(WARNING_SET) CCFLAGS = -g -DISP_J6 -DCONFIG_HOBOT_CHIP_J6X -DCONFIG_HOBOT_IDE_WRAPPER -DCONFIG_HOBOT_DISPLAY_WRITEBACK -DCAMSYS_STL
+CCFLAGS += -g  $(WARNING_SET) -DISP_J6 -DCONFIG_HOBOT_CHIP_J6X -DCONFIG_HOBOT_IDE_WRAPPER -DCONFIG_HOBOT_DISPLAY_WRITEBACK -DCAMSYS_STL
 CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"camsys\""
 #include $(PROJECT_ROOT)/pinfo.mk
 

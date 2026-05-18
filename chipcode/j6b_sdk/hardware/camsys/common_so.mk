@@ -16,7 +16,7 @@ LIBS+=fusa-driver drvr hbmem ion-client regmap qh of slog2 ptpclock globaltime p
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=lib
 WARNING_SET= -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign
-CCFLAGS += -g  $(WARNING_SET) CCFLAGS = -g -DISP_J6 -DCONFIG_HOBOT_CHIP_J6X -DCONFIG_HOBOT_IDE_WRAPPER -DCONFIG_HOBOT_DISPLAY_WRITEBACK \
+CCFLAGS += -g  $(WARNING_SET) -DISP_J6 -DCONFIG_HOBOT_CHIP_J6X -DCONFIG_HOBOT_IDE_WRAPPER -DCONFIG_HOBOT_DISPLAY_WRITEBACK \
 			-DCIM_TIME_SYNC
 CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"camsys\"" -Wno-format
 CCFLAGS += -DENABLE_QNX_SMMU

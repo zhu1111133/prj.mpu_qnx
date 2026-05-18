@@ -11,6 +11,11 @@
 #include "./regmap/regmap.h"
 #include "./regmap_lib.h"
 
+#if defined(LITTLE_ENDIAN) && !defined(__LITTLE_ENDIAN)
+#define __LITTLE_ENDIAN
+#endif
+
+
 struct regmap_mmio_context {
 	void __iomem *regs;
 	unsigned int val_bytes;

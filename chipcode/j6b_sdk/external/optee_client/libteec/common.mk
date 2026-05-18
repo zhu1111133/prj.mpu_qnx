@@ -13,7 +13,7 @@ include $(PROJECT_ROOT)/pinfo.mk
 
 LIBS+=socket
 NAME=teec
-CCFLAGS=-DBINARY_PREFIX=\"LT\"
+CCFLAGS +=-DBINARY_PREFIX=\"LT\"
 LDFLAGS = -fPIC -shared
 EXCLUDE_OBJS=teec_benchmark.o
 # USEFILE=$(PROJECT_ROOT)/$(NAME).use

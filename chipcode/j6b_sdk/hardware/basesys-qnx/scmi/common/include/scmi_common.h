@@ -84,12 +84,12 @@ struct scmi_drv {
 
 #define FIELD_PREP(_mask, _val)						\
 ({								\
-	((typeof(_mask))(_val) << __bf_shf(_mask)) & (_mask);	\
+	((__typeof__(_mask))(_val) << __bf_shf(_mask)) & (_mask);	\
 })
 
 #define FIELD_GET(_mask, _reg)						\
 ({								\
-	(typeof(_mask))(((_reg) & (_mask)) >> __bf_shf(_mask));	\
+	(__typeof__(_mask))(((_reg) & (_mask)) >> __bf_shf(_mask));	\
 })
 
 #define MSG_ID_MASK		GENMASK(7U, 0U)
@@ -106,12 +106,12 @@ struct scmi_drv {
 #define MSG_TOKEN_MAX		(MSG_XTRACT_TOKEN(MSG_TOKEN_ID_MASK) + 1)
 
 #define put_unaligned_t(type, val, ptr) do {					\
-	struct { type x; } __attribute__ ((packed)) *__pptr = (typeof(__pptr))(ptr);		\
+	struct { type x; } __attribute__ ((packed)) *__pptr = (__typeof__(__pptr))(ptr);		\
 	__pptr->x = (val);							\
 } while (0)
 
 #define get_unaligned_t(type, ptr) ({						\
-	const struct { type x; } __attribute__ ((packed)) *__pptr = (typeof(__pptr))(ptr);	\
+	const struct { type x; } __attribute__ ((packed)) *__pptr = (__typeof__(__pptr))(ptr);	\
 	__pptr->x;								\
 })
 
