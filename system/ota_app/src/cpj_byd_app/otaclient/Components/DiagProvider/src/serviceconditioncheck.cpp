@@ -157,10 +157,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         auto functionalCheck = [](const CheckContext& ctx) -> UdsNrc {
             return ctx.isFunctionalRequest ? UdsNrc::kRequestOutOfRange : kNoError; 
         };
-        
-        auto unknownRidCheck = [](const CheckContext&) -> UdsNrc { 
-            return UdsNrc::kRequestOutOfRange; 
-        };
 
         strategy.globalChecks = {
             // can be updated by customer project
@@ -169,22 +165,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             functionalCheck // Use variable instead of inline lambda
         };
 
-        strategy.subFunctionRules[0xFF12u] = {
-        };
-
-        strategy.subFunctionRules[0xFF13u] = {
-        };
-
-        strategy.subFunctionRules[0xFF11u] = {
-        };
-
-        strategy.subFunctionRules[0x0204u] = {
-        };
-
-        strategy.subFunctionRules[0xFF15u] = {
-        };
-
-        strategy.defaultSubFunctionRule = { unknownRidCheck };
+        strategy.defaultSubFunctionRule = {};
 
         return strategy;
     }(),
@@ -193,18 +174,12 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x22u, "ReadDataByIdentifier_Service");
-        
-        // Extract nested lambda
-        auto unknownDidCheck = [](const CheckContext&) -> UdsNrc { 
-            return UdsNrc::kRequestOutOfRange; 
-        };
-
         strategy.globalChecks = {
             // no reqdata, length is 0
             MakeDataLengthCheck(0, 0) 
         };
 
-        strategy.defaultSubFunctionRule = { unknownDidCheck };
+        strategy.defaultSubFunctionRule = { };
 
         return strategy;
     }(),
@@ -213,18 +188,12 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     []() -> ServiceCheckStrategy {
         auto strategy = CreateStrategy(0x2Eu, "WriteDataByIdentifier_Service");
-        
-        // Extract nested lambda
-        auto unknownDidCheck = [](const CheckContext&) -> UdsNrc { 
-            return UdsNrc::kRequestOutOfRange; 
-        };
-
         strategy.globalChecks = {
             // Length check not needed, will be handled by VRTE
 
         };
 
-        strategy.defaultSubFunctionRule = { unknownDidCheck };
+        strategy.defaultSubFunctionRule = {};
         return strategy;
     }(),
 

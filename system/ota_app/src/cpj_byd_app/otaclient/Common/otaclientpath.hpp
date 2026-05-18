@@ -31,8 +31,8 @@ namespace ota_paths
 const String OTACLIENT_WORK_DIR = OTACLIENT_DIR + "/tmp";
 const String VIHICLE_PACKAGE_NAME = "vehiclepkg";
 const String OTACLIENT_MANIFEST_NAME = "manifest.json";
-const String SW_PACKAGE_PATH = BASE_DIR + "/update.zip";
-const String SECURE_CONTAINER_PATH = BASE_DIR + "/update_enc_signed.zip";
+const String SW_PACKAGE_PATH = BASE_DIR + "/MPC_APP.zip"; // BYD requirement, the software package name shall be MPC_APP.zip
+const String SECURE_CONTAINER_PATH = BASE_DIR + "/MPC_APP.zip";// BYD requirement, the software package name shall be MPC_APP.zip
 const String SECURE_ENCRYPT_CONTAINER_PATH = BASE_DIR + "/update_enc.zip";
 const String SECURE_DECRYPT_CONTAINER_PATH = BASE_DIR + "/update_dec.zip";
 const String SECURE_HEADER_PATH = BASE_DIR + "/update.header";

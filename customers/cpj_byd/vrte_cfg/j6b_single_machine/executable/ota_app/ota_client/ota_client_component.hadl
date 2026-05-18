@@ -15,20 +15,6 @@ package ota_app {
 		component Diag_SWC {
 			/*Port for service 36 37 38*/
 			provide PP_Data_Transfer for Svi_Update_DataTransfer
-			/*Port for fingerprint data did f184*/
-			provide PP_Fingerprint_Data for Update_Diag_DID
-			/*Port for partition info did f0f0*/
-			provide PP_Current_Partition_Info for Update_Diag_DID
-			/*Port for Number of programming attempts did f0f1*/
-			provide PP_Program_Attempts_Num for Update_Diag_DID
-			/*Port for Obtaining the installation results did f0f2*/
-			provide PP_Install_Results for Update_Diag_DID
-			/*Port for Number of programming successes did f0f3*/
-			provide PP_Program_Success_Num for Update_Diag_DID
-			/*Port for SW version did 198D*/
-			provide PP_SW_Version for Update_Diag_DID
-			/*Port for Security signature verification rid DD02*/
-			provide PP_Security_Signature_Verify for Update_Diag_RID
 			/*Port for Version installation rid FF12*/
 			provide PP_Version_Installation for Update_Diag_RID
 			/*Port for Software install progress check rid FF13*/
