@@ -1,0 +1,26 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "zlib",
+    srcs = glob(["*.c", "contrib/**/*.h", "examples/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "HAVE_HIDDEN",
+        "_LARGEFILE64_SOURCE=1",
+    ],
+    copts = [
+        "-O",
+        "-O3",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "zlib_headers",
+    actual = ":zlib",
+    visibility = ["//visibility:public"],
+)

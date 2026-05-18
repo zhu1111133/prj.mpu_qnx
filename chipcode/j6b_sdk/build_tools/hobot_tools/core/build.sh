@@ -585,7 +585,7 @@ function build_preaction
 
 		# get toolchain
 		mkdir -p ${HR_TOP_DIR}/install
-		cp -rf ${HR_TOP_DIR}/prebuilt/* ${HR_TOP_DIR}/install
+		rsync -a --exclude="BUILD.bazel" ${HR_TOP_DIR}/prebuilt/ ${HR_TOP_DIR}/install/
 
 		if [[ "$1" == "--help" ]];then
 			echo "build toolchain"

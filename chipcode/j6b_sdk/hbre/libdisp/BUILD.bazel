@@ -1,0 +1,74 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "idu",
+    srcs = [
+        "src/idu_interface.c",
+    ],
+    hdrs = glob(["inc/**/*.h", "inc/**/*.hpp", "inc/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/so.le",
+        ".",
+        "aarch64",
+        "inc",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "CONFIG_HOBOT_CHIP_J6X",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libdisp/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libdisp",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libdisp/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libdisp/inc",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libdisp/src",
+        "-O2",
+        "-Wall",
+        "-Wno-format",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:libvpf_headers",
+        "//chipcode/j6b_sdk/hbre/camsys:camsys_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:cjson",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:vpf",
+        "//chipcode/j6b_sdk/hbre/libhbmem:hbmem",
+        "//chipcode/j6b_sdk/install:alog",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "idu_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "inc",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libdisp_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "inc",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

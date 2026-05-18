@@ -1,0 +1,43 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "qveeprom",
+    srcs = [
+        "veeprom.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/so.le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/qveeprom/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/qveeprom",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/qveeprom/aarch64",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "qveeprom_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)

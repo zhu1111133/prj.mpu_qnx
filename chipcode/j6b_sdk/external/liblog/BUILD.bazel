@@ -1,0 +1,68 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "alog",
+    srcs = glob(["*.c", "*.cpp", "logcat/**/*.h"], exclude = ["dyndbg_shell.cpp"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/so.le",
+        ".",
+        "aarch64",
+        "include",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external/liblog/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/external/liblog",
+        "-iquote",
+        "chipcode/j6b_sdk/external/liblog/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/external/liblog/include",
+        "-O2",
+        "-Wall",
+        "-Wno-format",
+        "-Wno-unused-but-set-variable",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lqh",
+        "-lslog2",
+        "-lepoll",
+        "-lregex",
+        "-lsocket",
+        "-leventfd",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "alog_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "liblog_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+    ],
+    visibility = ["//visibility:public"],
+)

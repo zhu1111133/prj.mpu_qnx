@@ -1,0 +1,45 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "osal_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        "qnx",
+        ".",
+        "common/inc",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/dynamic_debug:dynamic_debug_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/liblinux_compat/regmap:regmap_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:sysfs_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["qnx/osal_io.c"])
+
+exports_files(["linux_compat/clk.c"])
+
+exports_files(["linux_compat/compat_string.c"])
+
+exports_files(["common/src/osal_common_fifo.c"])
+
+exports_files(["linux_compat/rbtree.c"])
+
+exports_files(["linux_compat/reset.c"])
+
+exports_files(["linux_compat/runtime.c"])
+
+# Optional opt-in library exposing osal/linux_compat/*.h via -isystem.
+# Added by make2bazel for consumers whose Make compile had
+# -I.../osal/linux_compat/ (e.g. ratelimit.h, regmap.h).  Declared
+# BEFORE //install:install_headers so workspace headers win the
+# -isystem search over install/'s prebuilt stubs.  NOT in osal_headers
+# because the dir also contains math.h/ioctl.h/types.h shadows.
+cc_library(
+    name = "linux_compat_headers",
+    hdrs = glob(["linux_compat/*.h"], allow_empty = True),
+    includes = ["linux_compat"],
+    visibility = ["//visibility:public"],
+)

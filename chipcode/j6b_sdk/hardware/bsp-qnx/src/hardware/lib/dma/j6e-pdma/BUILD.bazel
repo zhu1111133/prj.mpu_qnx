@@ -1,0 +1,55 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "j6e-pdma",
+    srcs = [
+        "j6e-pdma-base.c",
+        "j6e-pdma.c",
+        "slogf.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/a-le",
+        "aarch64/so-le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "VARIANT_a",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma/aarch64/a-le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma/aarch64/so-le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma/aarch64",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lslog2",
+        "-ldrvr",
+        "-lsmmuS",
+        "-lcacheS",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "j6e-pdma_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/a-le",
+        "aarch64/so-le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)

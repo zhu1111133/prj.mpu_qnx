@@ -1,0 +1,74 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hbtimesynchal",
+    srcs = [
+        "src/hobot_clock_hal.c",
+        "src/hobot_clock_hal_qnx.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/so.le",
+        ".",
+        "aarch64",
+        "include",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "TIMESYNC_QNX",
+        "USER_API_VERSION_MAJOR=1",
+        "USER_API_VERSION_MINOR=0",
+        "USER_API_VERSION_PATCH=0",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/timesync/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/timesync",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/timesync/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/timesync/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/timesync/src",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/pps:pps_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/ptp:ptp_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/rtc:rtc_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hbtimesynchal_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "timesync_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

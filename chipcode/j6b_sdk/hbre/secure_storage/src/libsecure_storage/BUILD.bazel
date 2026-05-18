@@ -1,0 +1,62 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "secure_storage",
+    srcs = glob(["keymaster/*.c", "secure_storage/*.c", "secure_storage_api/*.c", "secure_storage_api/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/so.le",
+        ".",
+        "aarch64",
+        "keymaster",
+        "secure_storage",
+        "secure_storage_api",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+        "USER_API_VERSION_MAJOR=0",
+        "USER_API_VERSION_MINOR=1",
+        "USER_API_VERSION_PATCH=0",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/libsecure_storage/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/libsecure_storage",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/libsecure_storage/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/libsecure_storage/keymaster",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/libsecure_storage/secure_storage",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/secure_storage/src/libsecure_storage/secure_storage_api",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto:hsm_crypto_headers",
+        "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto:hsm_crypto",
+        "//chipcode/j6b_sdk/install:alog",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libsecure_storage_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "keymaster",
+        "secure_storage",
+        "secure_storage_api",
+    ],
+    visibility = ["//visibility:public"],
+)

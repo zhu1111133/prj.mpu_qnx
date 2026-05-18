@@ -1,0 +1,76 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "ion-client",
+    srcs = [
+        "//chipcode/j6b_sdk/hardware/osal:qnx/osal_io.c",
+        "ion_client.c",
+        "libhb_smmu.c",
+    ],
+    hdrs = glob(["inc/**/*.h", "inc/**/*.hpp", "inc/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/dll.le",
+        ".",
+        "aarch64",
+        "inc",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "VARIANT_dll",
+        "__LITTLE_ENDIAN",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/ion_client/aarch64/dll.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/ion_client",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/ion_client/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/ion_client/inc",
+        "-O2",
+        "-Wall",
+        "-mno-outline-atomics",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:sysfs_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:hbmem",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/install:alog",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+    ],
+    linkopts = [
+        "-lcache",
+        "-lsmmu",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "ion-client_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/dll.le",
+        "aarch64",
+        "inc",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "ion_client_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/dll.le",
+        "aarch64",
+        "inc",
+    ],
+    visibility = ["//visibility:public"],
+)

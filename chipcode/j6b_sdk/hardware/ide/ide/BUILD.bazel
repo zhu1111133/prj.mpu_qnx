@@ -1,0 +1,17 @@
+exports_files(["hb_ide_wrapper_drv.c"])
+
+exports_files(["hb_ide_wrapper_drv_qnx.c"])
+
+exports_files(["hardware/hb_ide_wrapper_hardware.c"])
+
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "ide_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+        "hardware",
+    ],
+    visibility = ["//visibility:public"],
+)

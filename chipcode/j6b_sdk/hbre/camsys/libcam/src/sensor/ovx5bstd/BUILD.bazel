@@ -1,0 +1,50 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "ovx5bstd",
+    srcs = [
+        "ovx5bstd_utility.c",
+    ],
+    hdrs = glob(["inc/**/*.h", "inc/**/*.hpp", "inc/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    defines = [
+        "CAM_DIAG",
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-Wall",
+        "-Werror-implicit-function-declaration",
+        "-Wno-pointer-sign",
+        "-Wno-sizeof-pointer-memaccess",
+        "-Wno-unused-but-set-variable",
+        "-Wno-unused-function",
+        "-Wno-unused-variable",
+        "-fno-strict-aliasing",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/serial:serial",
+        "//chipcode/j6b_sdk/hbre/camsys/libcam:camera",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx5bstd:ovx5bstd_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/sc361atstd:sc361atstd_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/serial:serial_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libcam:libcam_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:libvpf_headers",
+        "//chipcode/j6b_sdk/hbre/camsys:camsys_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:cjson",
+        "//chipcode/j6b_sdk/install:alog",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:vpf",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "ovx5bstd_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)

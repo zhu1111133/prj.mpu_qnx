@@ -1,0 +1,38 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "basesys-qnx_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["dynamic_debug/**", "helper/**", "libfusa-driver/**", "sysfs/**"], allow_empty = True),
+    includes = [
+        "pps",
+        "ptp",
+        "rtc",
+        ".",
+        "libof/include",
+        "remoteproc",
+        "rpmsg",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["remoteproc/crypto.c"])
+
+exports_files(["remoteproc/firmware.c"])
+
+exports_files(["rpmsg/idr.c"])
+
+exports_files(["remoteproc/remoteproc_core.c"])
+
+exports_files(["remoteproc/remoteproc_elf_loader.c"])
+
+exports_files(["remoteproc/remoteproc_virtio.c"])
+
+exports_files(["rpmsg/rpmsg_core.c"])
+
+exports_files(["rpmsg/rpmsg_ns.c"])
+
+exports_files(["rpmsg/virtio.c"])
+
+exports_files(["rpmsg/virtio_ring.c"])
+
+exports_files(["rpmsg/virtio_rpmsg_bus.c"])

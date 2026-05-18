@@ -1,0 +1,47 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "hrut_remoteproc_timesync",
+    srcs = [
+        "hrut_remoteproc_timesync.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "qnx/aarch64/le",
+        "qnx/aarch64",
+        ".",
+        "qnx",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_remoteproc_timesync/qnx/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_remoteproc_timesync/qnx/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_remoteproc_timesync",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_remoteproc_timesync/qnx",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:alog",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hrut_remoteproc_timesync_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "qnx/aarch64/le",
+        "qnx/aarch64",
+        "qnx",
+    ],
+    visibility = ["//visibility:public"],
+)

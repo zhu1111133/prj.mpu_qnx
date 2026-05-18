@@ -1,0 +1,64 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "regmap",
+    srcs = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/liblinux_compat/regmap:regmap-mmio.c",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/liblinux_compat/regmap:regmap.c",
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat/rbtree.c",
+        "src/regmap_lib.c",
+    ] + glob(["src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/so.le",
+        ".",
+        "aarch64",
+        "include",
+        "src",
+    ],
+    defines = [
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libregmap/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libregmap",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libregmap/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libregmap/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libregmap/src",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/liblinux_compat/regmap:regmap_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:libof_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx:basesys-qnx_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+    ],
+    linkopts = [
+        "-lqh",
+        "-lslog2",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libregmap_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

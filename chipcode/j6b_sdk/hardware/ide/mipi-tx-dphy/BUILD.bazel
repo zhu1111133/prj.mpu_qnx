@@ -1,0 +1,16 @@
+exports_files(["hb_mipi_tx_dphy_debug.c"])
+
+exports_files(["hb_mipi_tx_dphy_drv.c"])
+
+exports_files(["hb_mipi_tx_dphy_drv_qnx.c"])
+
+exports_files(["hb_mipi_tx_dphy_ops.c"])
+
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "mipi-tx-dphy_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)

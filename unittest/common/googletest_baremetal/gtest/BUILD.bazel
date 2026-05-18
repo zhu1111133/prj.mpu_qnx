@@ -118,7 +118,7 @@ cc_library(
             "@com_google_absl//absl/types:variant",
         ],
         "//conditions:default": [],
-    }),
+    }) + ["//unittest/common/googletest_baremetal/ext:ext_headers"],
 )
 
 cc_library(

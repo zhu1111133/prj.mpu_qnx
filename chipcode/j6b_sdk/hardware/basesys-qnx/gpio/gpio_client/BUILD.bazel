@@ -1,0 +1,13 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "gpio_client_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        "public",
+        ".",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["libgpio.c"])

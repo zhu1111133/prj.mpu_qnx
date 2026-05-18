@@ -1,0 +1,49 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "ckteec",
+    srcs = glob(["src/*.c", "src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/optee_client/public",
+        '-DBINARY_PREFIX=\\"LT\\"',
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "ckteec_headers",
+    actual = ":ckteec",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libckteec_headers",
+    actual = ":ckteec",
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["src/ck_debug.c"])
+
+exports_files(["src/ck_helpers.c"])
+
+exports_files(["src/invoke_ta.c"])
+
+exports_files(["src/pkcs11_api.c"])
+
+exports_files(["src/pkcs11_processing.c"])
+
+exports_files(["src/pkcs11_token.c"])
+
+exports_files(["src/serialize_ck.c"])
+
+exports_files(["src/serializer.c"])

@@ -1,0 +1,31 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hrut_boot_control",
+    srcs = [
+        "hrut_boot_control.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "./",
+        ".",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_boot_control/./",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_boot_control",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hrut_boot_control_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "./",
+    ],
+    visibility = ["//visibility:public"],
+)

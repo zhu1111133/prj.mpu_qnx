@@ -1,0 +1,43 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "hrut_mac",
+    srcs = [
+        "hrut_mac.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "aarch64/le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_mac",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hbre/hbutils/qveeprom:qveeprom_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/hbutils/qveeprom:qveeprom",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hrut_mac_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)

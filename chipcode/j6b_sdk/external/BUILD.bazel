@@ -1,0 +1,285 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+cc_library(
+    name = "cjson",
+    srcs = [
+        "//chipcode/j6b_sdk/external/cjson:cJSON.c",
+    ] + glob(["qnx_tools/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/external/cjson:cjson_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hpatchz",
+    srcs = [
+        "//chipcode/j6b_sdk/external/hpatchz:builds/android_ndk_jni_mk/hpatch.c",
+        "//chipcode/j6b_sdk/external/hpatchz:file_for_patch.c",
+        "//chipcode/j6b_sdk/external/hpatchz:libHDiffPatch/HPatch/patch.c",
+    ] + glob(["qnx_tools/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    includes = [
+        ".",
+        "qnx_tools",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external",
+        "-iquote",
+        "chipcode/j6b_sdk/external/qnx_tools",
+        "-Wall",
+        "-Wno-misleading-indentation",
+        "-Wno-unused-but-set-variable",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/external/hpatchz:hpatchz_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "jsoncpp",
+    srcs = [
+        "//chipcode/j6b_sdk/external/jsoncpp:src/lib_json/json_reader.cpp",
+        "//chipcode/j6b_sdk/external/jsoncpp:src/lib_json/json_value.cpp",
+        "//chipcode/j6b_sdk/external/jsoncpp:src/lib_json/json_writer.cpp",
+    ] + glob(["qnx_tools/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/external/jsoncpp:jsoncpp_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "minizip",
+    srcs = [
+        "//chipcode/j6b_sdk/external/minizip:ioapi.c",
+        "//chipcode/j6b_sdk/external/minizip:unzip.c",
+        "//chipcode/j6b_sdk/external/minizip:zip.c",
+    ] + glob(["qnx_tools/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "MINIZIP_FOPEN_NO_64",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/external/minizip:minizip_headers",
+    ],
+    linkopts = [
+        "-lc",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "ckteec",
+    srcs = [
+        "//chipcode/j6b_sdk/external/optee_client/libckteec:src/ck_debug.c",
+        "//chipcode/j6b_sdk/external/optee_client/libckteec:src/ck_helpers.c",
+        "//chipcode/j6b_sdk/external/optee_client/libckteec:src/invoke_ta.c",
+        "//chipcode/j6b_sdk/external/optee_client/libckteec:src/pkcs11_api.c",
+        "//chipcode/j6b_sdk/external/optee_client/libckteec:src/pkcs11_processing.c",
+        "//chipcode/j6b_sdk/external/optee_client/libckteec:src/pkcs11_token.c",
+        "//chipcode/j6b_sdk/external/optee_client/libckteec:src/serialize_ck.c",
+        "//chipcode/j6b_sdk/external/optee_client/libckteec:src/serializer.c",
+    ] + glob(["qnx_tools/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external",
+        "-Wall",
+        '-DBINARY_PREFIX=\\"LT\\"',
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/external/optee_client/libckteec:libckteec_headers",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "teec",
+    srcs = [
+        "//chipcode/j6b_sdk/external/optee_client/libteec:src/tee_client_api.c",
+        "//chipcode/j6b_sdk/external/optee_client/libteec:src/teec_trace.c",
+    ] + glob(["qnx_tools/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external",
+        "-Wall",
+        '-DBINARY_PREFIX=\\"LT\\"',
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/external/optee_client/libteec:libteec_headers",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+    ],
+    linkopts = [
+        "-lsocket",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "tee-supplicant",
+    srcs = [
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/handle.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/hmac_sha2.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/qnx_ufs/qnx_rpmb_emmc.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/rpmb.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/sha2.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/tee_socket.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/tee_supp_fs.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/tee_supplicant.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/teec_ta_load.c",
+    ] + glob(["qnx_tools/**/*.h", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "CFG_GP_SOCKETS=1",
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "DEBUGLEVEL_1",
+        "NDEBUG",
+        "RPMB_EMU=1",
+        "VARIANT_emu",
+        "VARIANT_rpmb",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external",
+        "-Wall",
+        '-DBINARY_PREFIX=\\"TEEC\\"',
+        '-DTEEC_LOAD_PATH=\\"/system/lib\\"',
+        '-DTEE_FS_PARENT_PATH=\\"/userdata/data/tee\\"',
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:teec",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:tee-supplicant_headers",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/external/optee_client/libteec:libteec_headers",
+    ],
+    linkopts = [
+        "-lsocket",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "tee-supplicant-emu-rpmb",
+    srcs = [
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/handle.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/hmac_sha2.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/qnx_ufs/qnx_rpmb_emmc.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/rpmb.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/sha2.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/tee_socket.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/tee_supp_fs.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/tee_supplicant.c",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:src/teec_ta_load.c",
+    ] + glob(["qnx_tools/**/*.h", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "CFG_GP_SOCKETS=1",
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "DEBUGLEVEL_1",
+        "NDEBUG",
+        "RPMB_EMU=1",
+        "VARIANT_emu",
+        "VARIANT_rpmb",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external",
+        "-Wall",
+        '-DBINARY_PREFIX=\\"TEEC\\"',
+        '-DTEEC_LOAD_PATH=\\"/system/lib\\"',
+        '-DTEE_FS_PARENT_PATH=\\"/userdata/data/tee\\"',
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:teec",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:tee-supplicant_headers",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/external/optee_client/libteec:libteec_headers",
+    ],
+    linkopts = [
+        "-lsocket",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "external_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["cjson/**", "hpatchz/**", "jsoncpp/**", "liblog/**", "minizip/**", "optee_client/**", "zlib/**"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    visibility = ["//visibility:public"],
+)

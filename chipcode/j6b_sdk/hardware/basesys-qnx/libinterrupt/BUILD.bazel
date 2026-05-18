@@ -1,0 +1,53 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "interrupt",
+    srcs = [
+        "src/irq_router.c",
+    ] + glob(["public/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "aarch64/so.le",
+        ".",
+        "aarch64",
+        "include",
+        "public",
+        "src",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libinterrupt/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libinterrupt",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libinterrupt/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libinterrupt/include",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libinterrupt/public",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/libinterrupt/src",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/interrupt:interrupt_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "libinterrupt_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/so.le",
+        "aarch64",
+        "include",
+        "public",
+        "src",
+    ],
+    visibility = ["//visibility:public"],
+)

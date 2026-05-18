@@ -1,0 +1,9 @@
+exports_files(["hb_idu_stl_drv.c"])
+
+exports_files(["hb_mipi_csi_tx_stl_drv.c"])
+
+cc_library(
+    name = "ide_stl_headers",
+    hdrs = glob(["*.h"]),
+    visibility = ["//visibility:public"],
+)

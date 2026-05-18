@@ -1,0 +1,289 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "eth_stl",
+    srcs = [
+        "eth_stl/gmac_stl.c",
+    ] + glob(["can_stl/**/*.h", "eth_stl/**/*.h", "gpio_stl/**/*.h", "hwspinlock_stl/**/*.h", "i2c_stl/**/*.h", "mailbox_stl/**/*.h", "mdma_stl/**/*.h", "mmc_stl/**/*.h", "pinctrl_stl/**/*.h", "vdsp_stl/**/*.h", "xpcs_stl/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "eth_stl/aarch64/so.le",
+        "eth_stl/aarch64",
+        ".",
+        "eth_stl",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "IPC_QNX",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/eth_stl/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/eth_stl/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/eth_stl",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib",
+        "//chipcode/j6b_sdk/install:alog",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "gpio_stl",
+    srcs = [
+        "gpio_stl/gpio_stl.c",
+    ] + glob(["can_stl/**/*.h", "eth_stl/**/*.h", "gpio_stl/**/*.h", "hwspinlock_stl/**/*.h", "i2c_stl/**/*.h", "mailbox_stl/**/*.h", "mdma_stl/**/*.h", "mmc_stl/**/*.h", "pinctrl_stl/**/*.h", "vdsp_stl/**/*.h", "xpcs_stl/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "gpio_stl/aarch64/so.le",
+        "gpio_client/public",
+        "gpio_stl/aarch64",
+        ".",
+        "gpio_stl",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/gpio_stl/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/gpio_client/public",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/gpio_stl/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/gpio_stl",
+        "-O2",
+        "-Wall",
+        "-Werror",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib",
+        "//chipcode/j6b_sdk/install:alog",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hwspinlock_stl",
+    srcs = [
+        "hwspinlock_stl/hwspinlock_stl.c",
+    ] + glob(["can_stl/**/*.h", "eth_stl/**/*.h", "gpio_stl/**/*.h", "hwspinlock_stl/**/*.h", "i2c_stl/**/*.h", "mailbox_stl/**/*.h", "mdma_stl/**/*.h", "mmc_stl/**/*.h", "pinctrl_stl/**/*.h", "vdsp_stl/**/*.h", "xpcs_stl/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "hwspinlock_stl/aarch64/so.le",
+        "hwspinlock_stl/aarch64",
+        ".",
+        "hwspinlock_stl",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/hwspinlock_stl/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/hwspinlock_stl/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/hwspinlock_stl",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver:libfusa-driver_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib",
+        "//chipcode/j6b_sdk/install:alog",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "mailbox_stl",
+    srcs = [
+        "mailbox_stl/mailbox_stl.c",
+    ] + glob(["can_stl/**/*.h", "eth_stl/**/*.h", "gpio_stl/**/*.h", "hwspinlock_stl/**/*.h", "i2c_stl/**/*.h", "mailbox_stl/**/*.h", "mdma_stl/**/*.h", "mmc_stl/**/*.h", "pinctrl_stl/**/*.h", "vdsp_stl/**/*.h", "xpcs_stl/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "mailbox_stl/aarch64/so.le",
+        "mailbox_stl/aarch64",
+        ".",
+        "mailbox_stl",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "IPC_QNX",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/mailbox_stl/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/mailbox_stl/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/mailbox_stl",
+        "-Wall",
+        "-Wno-unused-function",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver:libfusa-driver_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib",
+        "//chipcode/j6b_sdk/install:alog",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "mdma_stl",
+    srcs = [
+        "mdma_stl/mdma_stl.c",
+    ] + glob(["can_stl/**/*.h", "eth_stl/**/*.h", "gpio_stl/**/*.h", "hwspinlock_stl/**/*.h", "i2c_stl/**/*.h", "mailbox_stl/**/*.h", "mdma_stl/**/*.h", "mmc_stl/**/*.h", "pinctrl_stl/**/*.h", "vdsp_stl/**/*.h", "xpcs_stl/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "mdma_stl/aarch64/so.le",
+        "mdma_stl/aarch64",
+        ".",
+        "mdma_stl",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "IPC_QNX",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/mdma_stl/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/mdma_stl/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/mdma_stl",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib",
+        "//chipcode/j6b_sdk/install:alog",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "mmc_stl",
+    srcs = [
+        "mmc_stl/mmc_stl.c",
+    ] + glob(["can_stl/**/*.h", "eth_stl/**/*.h", "gpio_stl/**/*.h", "hwspinlock_stl/**/*.h", "i2c_stl/**/*.h", "mailbox_stl/**/*.h", "mdma_stl/**/*.h", "mmc_stl/**/*.h", "pinctrl_stl/**/*.h", "vdsp_stl/**/*.h", "xpcs_stl/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "mmc_stl/aarch64/so.le",
+        "mmc_stl/aarch64",
+        ".",
+        "mmc_stl",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "IPC_QNX",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/mmc_stl/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/mmc_stl/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/mmc_stl",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib",
+        "//chipcode/j6b_sdk/install:alog",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "vdsp_stl",
+    srcs = [
+        "vdsp_stl/vdsp_stl.c",
+    ] + glob(["can_stl/**/*.h", "eth_stl/**/*.h", "gpio_stl/**/*.h", "hwspinlock_stl/**/*.h", "i2c_stl/**/*.h", "mailbox_stl/**/*.h", "mdma_stl/**/*.h", "mmc_stl/**/*.h", "pinctrl_stl/**/*.h", "vdsp_stl/**/*.h", "xpcs_stl/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    includes = [
+        "vdsp_stl/qnx/aarch64/so.le",
+        "vdsp_stl/qnx/aarch64",
+        "vdsp_stl/qnx",
+        ".",
+        "vdsp_stl",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/vdsp_stl/qnx/aarch64/so.le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/vdsp_stl/qnx/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/vdsp_stl/qnx",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/stl/vdsp_stl",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"vdsp_stl\\"',
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver:libfusa-driver_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib",
+        "//chipcode/j6b_sdk/install:alog",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "eth_stl_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "eth_stl/aarch64/so.le",
+        "eth_stl/aarch64",
+        "eth_stl",
+    ],
+    visibility = ["//visibility:public"],
+)

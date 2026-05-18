@@ -1,0 +1,10 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "openssl-engine_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = ["hsm_crypto/**", "hsm_provider/**", "include/**"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    visibility = ["//visibility:public"],
+)

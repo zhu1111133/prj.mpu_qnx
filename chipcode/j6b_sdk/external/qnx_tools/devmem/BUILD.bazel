@@ -1,0 +1,42 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "devmem",
+    srcs = [
+        "devmem.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "aarch64/le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external/qnx_tools/devmem/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/external/qnx_tools/devmem",
+        "-iquote",
+        "chipcode/j6b_sdk/external/qnx_tools/devmem/aarch64",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"devmem\\"',
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "devmem_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)

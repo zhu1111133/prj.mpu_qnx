@@ -1,0 +1,143 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "hrut_remoteproc_log",
+    srcs = [
+        "hrut_remoteproc_log.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "aarch64/le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log/aarch64",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "hrut_log_utils",
+    srcs = [
+        "hrut_log_utils/hrut_log_utils.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "hrut_log_utils/aarch64/le",
+        "hrut_log_utils/aarch64",
+        ".",
+        "hrut_log_utils",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:teec",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "hsm_log",
+    srcs = [
+        "hsm_log/hsm_log.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "hsm_log/aarch64/le",
+        "hsm_log/aarch64",
+        ".",
+        "hsm_log",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log/hsm_log",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:teec",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "optee_log",
+    srcs = [
+        "optee_log/optee_log.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "optee_log/aarch64/le",
+        "optee_log/aarch64",
+        ".",
+        "optee_log",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/hbutils/log/optee_log",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:teec",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hrut_remoteproc_log_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)

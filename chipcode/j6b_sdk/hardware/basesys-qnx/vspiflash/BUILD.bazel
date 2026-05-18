@@ -1,0 +1,90 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "hobot_vspi",
+    srcs = [
+        "//chipcode/j6b_sdk/hardware/basesys-common/mailbox:ipc/common/hb_ipc.c",
+        "//chipcode/j6b_sdk/hardware/basesys-common/mailbox:ipc/common/ipc_queue.c",
+        "//chipcode/j6b_sdk/hardware/basesys-common/mailbox:ipc/common/ipc_shm.c",
+        "//chipcode/j6b_sdk/hardware/basesys-common/mailbox:ipc/os/hb_ipc_cfg.c",
+        "//chipcode/j6b_sdk/hardware/basesys-common/mailbox:ipc/os/ipc_os.c",
+        "//chipcode/j6b_sdk/hardware/basesys-common/mailbox:mbox/common/mbox_common.c",
+        "//chipcode/j6b_sdk/hardware/basesys-common/mailbox:mbox/os/qnx/mbox_api_qnx.c",
+        "//chipcode/j6b_sdk/hardware/basesys-common/mailbox:mbox/os/qnx/mbox_os_qnx.c",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/interrupt:lib/irq_router.c",
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat/clk.c",
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat/compat_string.c",
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat/rbtree.c",
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat/reset.c",
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat/runtime.c",
+        "hobot_vspi.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        "aarch64/le",
+        ".",
+        "aarch64",
+    ],
+    defines = [
+        "ENABLE_OSAL_PR_SLOG2",
+        "IPC_QNX",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/vspiflash/aarch64/le",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/vspiflash",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/vspiflash/aarch64",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"hobot_vspi\\"',
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal:linux_compat_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-common/mailbox:mailbox_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:helper_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/interrupt:interrupt_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:libof_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:sysfs_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof:of",
+        "//chipcode/j6b_sdk/install:fusa-driver",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/install:regmap",
+        "//chipcode/j6b_sdk/install:of",
+        "//chipcode/j6b_sdk/hbre/power-ctl:hb_powman",
+    ],
+    linkopts = [
+        "-ldrvr",
+        "-lqh",
+        "-lslog2",
+        "-lsocket",
+        "-lepoll",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hobot_vspi_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "vspiflash_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64/le",
+        "aarch64",
+    ],
+    visibility = ["//visibility:public"],
+)

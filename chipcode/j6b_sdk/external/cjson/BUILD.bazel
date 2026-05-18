@@ -1,0 +1,33 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "cjson",
+    srcs = [
+        "cJSON.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "EXT_LF64SRC",
+        "__EXT_LF64SRC",
+    ],
+    copts = [
+        "-iquote",
+        "chipcode/j6b_sdk/external/cjson",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "cjson_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["cJSON.c"])

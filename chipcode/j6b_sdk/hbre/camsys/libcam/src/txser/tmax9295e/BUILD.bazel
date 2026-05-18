@@ -1,0 +1,41 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "tmax9295e",
+    srcs = [
+        "tmax9295e.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl", "**/*.ci", "**/*.S", "**/*.s"], allow_empty = True),
+    defines = [
+        "CAM_DIAG",
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-Wall",
+        "-Werror-implicit-function-declaration",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/hbre/camsys/libcam:camera",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libcam/src/txser/tmax9295e:tmax9295e_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libcam:libcam_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:libvpf_headers",
+        "//chipcode/j6b_sdk/hbre/camsys:camsys_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+        "//chipcode/j6b_sdk/install:cjson",
+        "//chipcode/j6b_sdk/install:alog",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:vpf",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "tmax9295e_headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
