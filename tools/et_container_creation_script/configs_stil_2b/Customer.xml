@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PROJECT_INFO>
+  <PROJECT_DATA>
+    <INFO>
+      <REVISION>01</REVISION>
+      <HISTORY></HISTORY>
+      <DATE> </DATE>
+      <PROJECT>
+        <PROJECT-INFO>
+          <COMMENT/>
+          <PROJ-GENERATION>4</PROJ-GENERATION>
+          <PROJ-DOMAIN>Bosch</PROJ-DOMAIN>
+          <ECU-FAMILY-DESC>MPC4-S</ECU-FAMILY-DESC>
+          <ECU-FAMILY-IDENT>1</ECU-FAMILY-IDENT>
+          <CUSTOMER> </CUSTOMER>  
+          <PROJECT-DESC>FVG4</PROJECT-DESC>
+          <TTNR>0203B00583</TTNR>
+          <ECR></ECR>
+          <SW-VERSION> </SW-VERSION>
+          <RESPONSIBLES>
+            <RESPONSIBLE>
+              <COMPANY> </COMPANY>
+              <DEPARTMENT> </DEPARTMENT>
+              <ROLE> </ROLE>
+              <PERSON-NAME>Markus Breig</PERSON-NAME>
+              <PHONE> </PHONE>
+              <EMAIL> </EMAIL>
+            </RESPONSIBLE>
+          </RESPONSIBLES>
+        </PROJECT-INFO>
+      </PROJECT>
+    </INFO>
+  </PROJECT_DATA>
+    <SECURITY>
+        <HSM_BOOT>TRUE</HSM_BOOT>					<!-- TO BE MODIFIED ACCORDING CUSTOMER --> 
+        <SLOT_ID> </SLOT_ID>			            <!-- WILL BE PROVIDED BY MPC4 SECURITY TEAM -->
+    </SECURITY>
+  <FILES>
+    <FILE name="ITC_LIST" value="Dem_DDL.csv"/>
+    <FILE name="PDM" value="pdm_dataitems.xml"/>
+    <FILE name="OVERWRITING_ITC_LIST_RUNIN" value="whitelist_RunIn.csv"/>
+  </FILES>
+    <PIT_INFO>
+      <CUSTOMER_PLUG_ID comment="1=Pf-Connector 20PIN, 2=Pf-Connector 16PIN, 3..." > </CUSTOMER_PLUG_ID>	<!-- TO BE MODIFIED ACCORDING CUSTOMER -->
+    </PIT_INFO>
+  <COM_BUS_INFO>
+        <TSW>
+        <BUS_TYPE comment="Supported: CAN">CAN</BUS_TYPE>
+        <BUS_CHANNEL comment="Chassis=3">3</BUS_CHANNEL>		<!-- Do not modify: Flashing is done via Chassis CAN for all projects -->
+        </TSW>
+        <CSW>
+        <BUS_TYPE comment="Supported: CAN, BR">BR</BUS_TYPE>							<!-- TO BE MODIFIED ACCORDING CUSTOMER (Diagnostics-Channel) -->
+        <BUS_CHANNEL comment="MCAN:Chassis=3"></BUS_CHANNEL>	<!-- TO BE MODIFIED ACCORDING CUSTOMER (Diagnostics-Channel) -->
+        </CSW>
+    </COM_BUS_INFO>
+  <DIAGNOSTIC>
+    <SESSIONS>
+      <SESSION name="PREPARE_FT" description="Actions to be executed to prepare the Final-Test">
+        <DATAPOINTERS>		<!-- TO BE MODIFIED ACCORDING CUSTOMER -->
+        </DATAPOINTERS>
+      </SESSION>
+      <SESSION name="PREPARE_RI" description="Actions to be executed to prepare the RunIn-Test">
+        <DATAPOINTERS>		<!-- TO BE MODIFIED ACCORDING CUSTOMER -->
+        </DATAPOINTERS>
+      </SESSION>
+      <SESSION name="DELIVERY" description="Actions to be executed the set device to delivery state in Final-Test">
+        <DATAPOINTERS>		<!-- TO BE MODIFIED ACCORDING CUSTOMER -->
+        </DATAPOINTERS>
+      </SESSION>
+      <SESSION name="DELIVERY_RI" description="Actions to be executed the set device to delivery state in RunIn-Test">
+        <DATAPOINTERS>		<!-- TO BE MODIFIED ACCORDING CUSTOMER -->
+        </DATAPOINTERS>
+      </SESSION>
+      <SESSION name="RBEOL_SERVICES" description="Datapointer for RBEOL diagnostics">
+        <DATAPOINTERS>
+		  <DATAPOINTER name="RBEOL_SW_check" datablockName="RBEOL_CswID" direction="" dataFormatIdentifier="uds"/>
+          <DATAPOINTER name="RBEOL_ReadITC" datablockName="RBEOL_ReadITC" direction="read" dataFormatIdentifier="uds"/>
+          <DATAPOINTER name="RBEOL_EraseITC" datablockName="RBEOL_EraseITC" direction="write" dataFormatIdentifier="uds"/>
+          <DATAPOINTER name="RBEOL_ReqChallenge" datablockName="RBEOL_ReqChallenge" direction="write" dataFormatIdentifier="uds"/>
+          <DATAPOINTER name="RBEOL_SendKey" datablockName="RBEOL_SendKey" direction="write" dataFormatIdentifier="uds"/>
+		  <DATAPOINTER name="RBEOL_ReqChallenge_Dynamic" datablockName="RBEOL_ReqChallenge_Dynamic" direction="write" dataFormatIdentifier="uds"/>
+          <DATAPOINTER name="RBEOL_SendKey_Dynamic" datablockName="RBEOL_SendKey_Dynamic" direction="write" dataFormatIdentifier="uds"/>        
+		</DATAPOINTERS>
+      </SESSION>
+    </SESSIONS>
+    <DATABLOCKS>
+      <!--  Platform -->
+    
+      <!--  Routines -->
+    </DATABLOCKS>
+    <BOSCH_DATABLOCKS>
+      <DATABLOCK name="RBEOL_Activate_Security" length="" pdmID="" diagMode="RB_EOL" comment="activate secure mode">BA01;FA01</DATABLOCK>
+      <DATABLOCK name="RBEOL_Check_Security_State" length="" pdmID="" diagMode="RB_EOL" comment="check security state">BA00;FA00</DATABLOCK>
+      <DATABLOCK name="RBEOL_CswID" length="" pdmID="" diagMode="RB_EOL" comment="Extract data according PAV and compare COMMIT_ID_SHORT against BOM Pos. 554.1 ">22F1DD;62F1DD</DATABLOCK>    
+      <DATABLOCK name="RBEOL_ReadITC" length="" pdmID="" diagMode="RB_EOL" comment="check against Bosch failure list">1902FF;5902</DATABLOCK>
+      <DATABLOCK name="RBEOL_EraseITC" length="" pdmID="" diagMode="RB_EOL" comment="erase RBfailures and customer DTCs">14FFFFFF;54</DATABLOCK>
+	  <DATABLOCK name="RBEOL_ReqChallenge" length="" pdmID="" diagMode="RB_EOL" comment="RequestChallenge">2761;6761</DATABLOCK>
+      <DATABLOCK name="RBEOL_SendKey" length="" pdmID="" diagMode="RB_EOL" comment="send key to ECU">2762308201718001018101019F29406CC7B2D3E18DCF10CE76E95DCDE884A4755295D4583245D974A76DCB544D91FF180EC98BEEDB2121A0ECF90F4415128B9BC1FA2EB412793ADB6F57D538F74345BF2A8201230482011F7F2182011A7F4E81D35F290100422052424132465647345F312F434F4D4D4F4E313A434E3A44554D4D5930303030317F4952060D2B06010401A946934815010802864104B93D52A9FB9201B44C8DBE290F5CEB1033740B4531F7B66D569C66534BD5048A6BD9332BFEB2AC2FEBA6117805A6DD5023CEB7804DA9B8C655915C0F0193CCB55F201C52424134443633393435313839374231454443443A504E30303030317F4C2406102B06010401A9469348150201338767015310200000000000000100000000000000005F25060205000900095F24060208000900085F374025B9D60FD9E8DAFC00D202CB3A3FAF6C3E6CE969D0FA46AC7C758A67C50387B8A8E8CD66E3F23186D38CF2B353B2294938A2AB926416AD8D2DE48E72FC4175E4;6762</DATABLOCK>   <!-- TO BE MODIFIED ACCORDING CUSTOMER -->
+	  <DATABLOCK name="RBEOL_ReqChallenge_Dynamic" length="" pdmID="" diagMode="RB_EOL" comment="RequestChallenge (Dynamic Password)">2761;6761</DATABLOCK>
+      <DATABLOCK name="RBEOL_SendKey_Dynamic" length="" pdmID="" diagMode="RB_EOL" comment="send key to ECU (Dynamic Password)">2762;6762</DATABLOCK>
+    </BOSCH_DATABLOCKS>
+  </DIAGNOSTIC>
+</PROJECT_INFO>
+

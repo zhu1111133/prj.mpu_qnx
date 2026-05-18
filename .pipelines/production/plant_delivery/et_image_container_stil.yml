@@ -1,0 +1,83 @@
+# Copyright (C) 2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+trigger: none
+
+pr: none
+
+variables:
+  - group: technical-user-credentials
+  - template: /.pipelines/vars/global_variables.yml
+  - template: /.pipelines/vars/containers.yml
+  - name: artifactory_base_path
+    ${{ if eq(parameters.upload_to_release, true) }}:
+      value: $(artifactory_release_base_path_plant_delivery)
+    ${{ else }}:
+      value: $(artifactory_dev_base_path_plant_delivery)
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+
+parameters:
+- name: sw_release_version
+  type: string
+  default: "TBDel_FVG4_2602.1.2_DV"
+
+- name: upload_to_release
+  type: boolean
+  default: false
+
+- name: VARIANTS
+  displayName: Stage Configuration of Variants
+  type: object
+  default:
+  - name: rbadas_etna_2_armv8_qnx_qcc12_opt
+    et_container_generation:
+      enabled: true
+      download:
+        # Application (ET) package — .tar.gz
+        img_path: "mpc4-generic-develop-local/prj.mpc4_qnx/FVG4_TRIM_1.3.0_DV/output_20260323_132144/ppj_fvg4_dv_FVG4_TRIM_1.3.0_DV_output.tar.gz"
+        # STIL package — .zip
+        stil_img_path: "mpc4-generic-temp-local/STIL_delivery/MCU_MPU_J6B_EVM_TWOBOX_V0.1.zip"
+      OneBox_generation: true
+      TwoBox_generation: true
+
+- name: ARTIFACT_TYPES
+  displayName: Artifact types to upload to Artifactory
+  type: object
+  default:
+    - build
+
+stages:
+- template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
+- ${{ each variant in parameters.VARIANTS }}:
+  - template: /.pipelines/lib/custom/stages/container_creation/container_creation_stil.yml
+    parameters:
+      VARIANT: ${{ variant }}
+      SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}

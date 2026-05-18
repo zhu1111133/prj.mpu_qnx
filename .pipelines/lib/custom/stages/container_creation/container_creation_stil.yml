@@ -1,0 +1,71 @@
+# Copyright (C) 2024-2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+parameters:
+  - name: VARIANT
+    type: object
+    default: ''
+  - name: SW_RELEASE_VERSION
+    type: string
+    default: ''
+
+stages:
+  # Download ET (Application) package — .tar.gz
+  - stage: download_rbadas_${{ parameters.VARIANT.name }}_stage
+    condition: and(succeeded(), succeeded('pipeline_preparation'))
+    jobs:
+      - template: /.pipelines/lib/custom/jobs/container_creation/download_rbadas_et_img.yml
+        parameters:
+          VARIANT: ${{ parameters.VARIANT }}
+
+  # Download STIL package — .zip
+  - stage: download_rbadas_stil_${{ parameters.VARIANT.name }}_stage
+    condition: and(succeeded(), succeeded('pipeline_preparation'))
+    jobs:
+      - template: /.pipelines/lib/custom/jobs/container_creation/download_rbadas_stil_img.yml
+        parameters:
+          VARIANT: ${{ parameters.VARIANT }}
+
+  # Generate STIL containers (both ET + STIL inputs fed to script)
+  - stage: create_et_container_stil_1b_${{ parameters.VARIANT.name }}_stage
+    condition: |
+      and(
+        succeeded(),
+        succeeded('pipeline_preparation'),
+        succeeded('download_rbadas_${{ parameters.VARIANT.name }}_stage'),
+        succeeded('download_rbadas_stil_${{ parameters.VARIANT.name }}_stage')
+      )
+    jobs:
+      - ${{ if eq(parameters.VARIANT.et_container_generation.OneBox_generation, true) }}:
+        - template: /.pipelines/lib/custom/jobs/container_creation/container_creation.yml
+          parameters:
+            VARIANT: ${{ parameters.VARIANT }}
+            et_generation_type: 1Box
+            artifact_name: 'ET_GEN_1BOX_STIL_${{ parameters.VARIANT.name }}'
+            stil_enabled: true
+
+      - ${{ if eq(parameters.VARIANT.et_container_generation.TwoBox_generation, true) }}:
+        - template: /.pipelines/lib/custom/jobs/container_creation/container_creation.yml
+          parameters:
+            VARIANT: ${{ parameters.VARIANT }}
+            et_generation_type: 2Box
+            artifact_name: 'ET_GEN_2BOX_STIL_${{ parameters.VARIANT.name }}'
+            stil_enabled: true
+
+  # Upload generated STIL containers to Artifactory
+  - stage: upload_mpc4_stil_${{ parameters.VARIANT.name }}_stage
+    condition: |
+      and(
+        succeeded(),
+        succeeded('pipeline_preparation'),
+        succeeded('create_et_container_stil_1b_${{ parameters.VARIANT.name }}_stage')
+      )
+    jobs:
+      - template: /.pipelines/lib/custom/jobs/container_creation/upload_mpc4_et_container.yml
+        parameters:
+          VARIANT: ${{ parameters.VARIANT }}
+          SW_RELEASE_VERSION: ${{ parameters.SW_RELEASE_VERSION }}

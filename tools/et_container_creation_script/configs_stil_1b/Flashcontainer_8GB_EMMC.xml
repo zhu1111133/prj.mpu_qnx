@@ -1,0 +1,179 @@
+<FLASH_INFO>
+
+  <MC-TYPES>
+    <MC-TYPE flashdeviceId="0x01" name="MPU_APPLICATION">
+	
+	  <SESSION name="gpt_main_image" isCertificate="False">
+        <BUILD-ARTEFACT>gpt_main.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x0</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00000400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_GPT_MAIN_IMAGE_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="acorecfg_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>acore_cfg.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00001400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00002400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_ACORECFG_IMAGE_A_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+	  
+	  <SESSION name="acorecfg_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>acore_cfg_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00002400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00003400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_ACORECFG_IMAGE_B_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="bl31_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>bl31.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00003400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00004400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_BL31_IMAGE_A_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+	  
+	  <SESSION name="bl31_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>bl31_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00004400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00005400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_BL31_IMAGE_B_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="optee_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>optee.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00005400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00009400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_OPTEE_IMAGE_A_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+	  
+	  <SESSION name="optee_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>optee_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00009400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x0000d400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_OPTEE_IMAGE_B_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>  
+
+      <SESSION name="uboot_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>uboot.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x0000d400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00011400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_UBOOT_IMAGE_A_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+	  
+	  <SESSION name="uboot_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>uboot_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00011400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00015400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_UBOOT_IMAGE_B_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="vbmeta_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>vbmeta.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00015400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00015c00</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_VBMETA_IMAGE_A_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+	  
+	  <SESSION name="vbmeta_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>vbmeta_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00015c00</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00016400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_VBMETA_IMAGE_B_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="boot_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>boot.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00016400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00034400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_BOOT_IMAGE_A_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+	  
+	  <SESSION name="boot_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>boot_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00034400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00052400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_BOOT_IMAGE_B_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="system_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>system.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00052400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x000e8400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_SYSTEM_IMAGE_A_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>  
+	  
+	  <SESSION name="system_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>system_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x000e8400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x0017e400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_SYSTEM_IMAGE_B_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+	  
+
+      <SESSION name="basesystem_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>basesystem.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x0017e400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00188400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_BASESYSTEM_IMAGE_A_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>  
+	  
+	  <SESSION name="basesystem_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>basesystem_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00188400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00192400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_BASESYSTEM_IMAGE_B_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION> 
+
+      <SESSION name="asw_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>asw.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00192400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00492400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_ASW_IMAGE_A_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>  
+
+      <SESSION name="bsw_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>bsw.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00792400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00892400</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_BSW_IMAGE_A_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>	  
+
+	  <SESSION name="calib_static_image" isCertificate="False">
+        <BUILD-ARTEFACT>calib_static.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00DB2400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00DB2C00</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_CALIB_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION> 
+	  
+	  <SESSION name="dataset_image" isCertificate="False">
+        <BUILD-ARTEFACT>dataset.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00DB2C00</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00DF2C00</TARGET-END-ADR>
+		<MD5SUM>8G_EMMC_DATASET_HASH</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION> 
+
+    </MC-TYPE>
+
+
+  </MC-TYPES>
+</FLASH_INFO>

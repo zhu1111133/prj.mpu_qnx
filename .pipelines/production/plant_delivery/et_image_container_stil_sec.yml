@@ -1,0 +1,481 @@
+# Copyright (C) 2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+#
+#  STIL Sec Container Generation Pipeline  (MPU Repo)
+#
+#  Trigger  : Manual only
+#  Inputs   : ET/BSW package (.tar.gz)  — mandatory
+#             STIL package   (.zip)     — mandatory
+#             CSW package    (.tar.gz)  — optional (leave empty to skip)
+#  Flow     :
+#    Stage 1 — Validate inputs   : warn on flash type mismatch, display summary
+#    Stage 2 — Download ET/BSW   : jf rt download → downloaded_artifacts/et_bsw/
+#    Stage 2 — Download STIL     : jf rt download → downloaded_artifacts/stil/  (parallel)
+#    Stage 2 — Download CSW      : jf rt download → downloaded_artifacts/csw/   (parallel, optional)
+#    Stage 3 — Generate container: et_container_creation_STIL_sec.sh
+#    Stage 4 — Upload            : jf rt upload → Artifactory plant_delivery/
+#
+#=================================================================================
+
+trigger: none
+
+pr: none
+
+# ---------------------------------------------------------------------------
+# Variables
+# ---------------------------------------------------------------------------
+variables:
+  - group: technical-user-credentials
+  - template: /.pipelines/vars/global_variables.yml
+  - template: /.pipelines/vars/containers.yml
+  - name: artifactory_base_path
+    ${{ if eq(parameters.upload_to_release, true) }}:
+      value: $(artifactory_release_base_path_plant_delivery)
+    ${{ else }}:
+      value: $(artifactory_dev_base_path_plant_delivery)
+
+# ---------------------------------------------------------------------------
+# Container
+# ---------------------------------------------------------------------------
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+
+# ===========================================================================
+# PARAMETERS
+# ===========================================================================
+parameters:
+
+  # ── Release version ──────────────────────────────────────────────────────
+  - name: sw_release_version
+    displayName: "Release version (Artifactory parent folder, e.g. FVG4_2.2.0)"
+    type: string
+    default: "FVG4_2.2.0"
+
+  # ── Container label ───────────────────────────────────────────────────────
+  - name: container_label
+    displayName: "Container label (subfolder under release version, e.g. container_STIL_2.6)"
+    type: string
+    default: "container_STIL_2.6"
+
+  # ── Flash type ────────────────────────────────────────────────────────────
+  - name: flash_type
+    displayName: "Flash type"
+    type: string
+    default: "2Box"
+    values:
+      - 1Box
+      - 2Box
+
+  # ── Secure mode ───────────────────────────────────────────────────────────
+  # If true, -b true is appended to the script call (HSM/L0 images)
+  - name: secure
+    displayName: "Secure package (-b true for HSM/L0 images)"
+    type: boolean
+    default: false
+
+  # ── ET/BSW package ────────────────────────────────────────────────────────
+  - name: et_bsw_img_path
+    displayName: "ET/BSW package path on Artifactory (mandatory, .tar.gz)"
+    type: string
+    default: "mpc4-generic-develop-local/prj.mpc4_qnx/FVG4_2.2.0/output_20260416_111059/ppj_fvg4_FVG4_2.2.0_output.tar.gz"
+
+  # ── STIL package ──────────────────────────────────────────────────────────
+  - name: stil_img_path
+    displayName: "STIL package path on Artifactory (mandatory, .zip)"
+    type: string
+    default: "mpc4-generic-temp-local/STIL_delivery/MCU_MPU_J6B_EVM_ONEBOX_V3.1.zip"
+
+  # ── CSW package ───────────────────────────────────────────────────────────
+  # Leave empty to skip CSW download entirely. Script runs without -e flag.
+  - name: csw_img_path
+    displayName: "CSW package path on Artifactory (optional, .tar.gz — leave empty to skip)"
+    type: string
+    default: ""
+
+  # ── Upload control ────────────────────────────────────────────────────────
+  - name: upload_to_release
+    displayName: "Upload to release repo (false = dev/temp repo)"
+    type: boolean
+    default: false
+
+# ===========================================================================
+# STAGES
+# ===========================================================================
+stages:
+
+  # =========================================================================
+  # STAGE 1 — Validate inputs
+  # Warns if STIL URL hints at wrong box type. Never fails the pipeline.
+  # =========================================================================
+  - stage: Validate_Inputs
+    displayName: "Stage 1 — Validate inputs"
+    jobs:
+      - job: Validate
+        displayName: "Validate and display pipeline inputs"
+        container: default_image
+        pool:
+          name: $(default_pool)
+        steps:
+          - script: |
+              echo "================================================"
+              echo " STIL Sec Container Generation"
+              echo " Flash type      : ${{ parameters.flash_type }}"
+              echo " Secure          : ${{ parameters.secure }}"
+              echo " SW release ver  : ${{ parameters.sw_release_version }}"
+              echo " Container label : ${{ parameters.container_label }}"
+              echo " ET/BSW path     : ${{ parameters.et_bsw_img_path }}"
+              echo " STIL path       : ${{ parameters.stil_img_path }}"
+              echo " CSW path        : ${{ parameters.csw_img_path }}"
+              echo " Upload target   : $(artifactory_base_path)"
+              echo "================================================"
+            displayName: "Display inputs"
+
+          - script: |
+              set -e
+              STIL_PATH="${{ parameters.stil_img_path }}"
+              FLASH_TYPE="${{ parameters.flash_type }}"
+
+              # Warn if STIL URL hints at the wrong box type
+              STIL_LOWER=$(echo "$STIL_PATH" | tr '[:upper:]' '[:lower:]')
+              if echo "$STIL_LOWER" | grep -q "onebox\|one_box\|1box\|1b_"; then
+                STIL_HINT="1Box"
+              elif echo "$STIL_LOWER" | grep -q "twobox\|two_box\|2box\|2b_"; then
+                STIL_HINT="2Box"
+              else
+                STIL_HINT="unknown"
+              fi
+
+              if [ "$STIL_HINT" = "unknown" ]; then
+                echo "INFO: Could not determine box type hint from STIL URL — skipping mismatch check."
+              elif [ "$STIL_HINT" != "$FLASH_TYPE" ]; then
+                echo "##[warning]STIL package URL appears to be for '$STIL_HINT' but flash type '$FLASH_TYPE' was selected."
+                echo "##[warning]Please verify your inputs. The pipeline will continue regardless."
+              else
+                echo "OK: STIL URL matches selected flash type ($FLASH_TYPE)."
+              fi
+
+              # Info if CSW not provided
+              if [ -z "${{ parameters.csw_img_path }}" ]; then
+                echo "INFO: No CSW package path provided — CSW download stage will be skipped."
+              fi
+            displayName: "Check STIL URL vs flash type"
+
+  # =========================================================================
+  # STAGE 2a — Download ET/BSW package
+  # Downloads the .tar.gz ET/BSW package from Artifactory.
+  # Runs in parallel with STIL and CSW downloads.
+  # =========================================================================
+  - stage: Download_ET_BSW
+    displayName: "Stage 2a — Download ET/BSW package"
+    dependsOn: Validate_Inputs
+    condition: succeeded('Validate_Inputs')
+    jobs:
+      - job: Download_ET_BSW
+        displayName: "jf rt download ET/BSW → downloaded_artifacts/et_bsw/"
+        container: default_image
+        pool:
+          name: $(default_pool)
+        steps:
+          - script: |
+              echo "================================================"
+              echo " Downloading ET/BSW package"
+              echo " Path : ${{ parameters.et_bsw_img_path }}"
+              echo "================================================"
+              DOWNLOAD_DIR="$(Build.ArtifactStagingDirectory)/downloaded_artifacts/et_bsw"
+              mkdir -p "$DOWNLOAD_DIR"
+              export CI=true
+              jf rt download \
+                --url="$ARTIFACTORY02_SERVER_URL" \
+                --user="$ARTIFACTORY02_USER" \
+                --password="$ARTIFACTORY02_TOKEN" \
+                --flat=true \
+                "${{ parameters.et_bsw_img_path }}" "$DOWNLOAD_DIR/"
+              echo "ET/BSW download complete."
+              ls -lh "$DOWNLOAD_DIR"
+            displayName: "Download ET/BSW package"
+            env:
+              ARTIFACTORY02_SERVER_URL: https://artifactory-02.boschdevcloud.com/artifactory/
+              ARTIFACTORY02_USER: $(technical-user-name-artifactory-02)
+              ARTIFACTORY02_TOKEN: $(technical-user-token-bdc-artifactory-02)
+
+          - task: Cache@2
+            inputs:
+              key: 'et_bsw_v$(Build.BuildId)'
+              path: $(Build.ArtifactStagingDirectory)/downloaded_artifacts/et_bsw
+              cacheHitVar: 'CACHE_HIT_ET_BSW'
+
+  # =========================================================================
+  # STAGE 2b — Download STIL package
+  # Downloads the .zip STIL package from Artifactory.
+  # Runs in parallel with ET/BSW and CSW downloads.
+  # =========================================================================
+  - stage: Download_STIL
+    displayName: "Stage 2b — Download STIL package"
+    dependsOn: Validate_Inputs
+    condition: succeeded('Validate_Inputs')
+    jobs:
+      - job: Download_STIL
+        displayName: "jf rt download STIL → downloaded_artifacts/stil/"
+        container: default_image
+        pool:
+          name: $(default_pool)
+        steps:
+          - script: |
+              echo "================================================"
+              echo " Downloading STIL package"
+              echo " Path : ${{ parameters.stil_img_path }}"
+              echo "================================================"
+              DOWNLOAD_DIR="$(Build.ArtifactStagingDirectory)/downloaded_artifacts/stil"
+              mkdir -p "$DOWNLOAD_DIR"
+              export CI=true
+              jf rt download \
+                --url="$ARTIFACTORY02_SERVER_URL" \
+                --user="$ARTIFACTORY02_USER" \
+                --password="$ARTIFACTORY02_TOKEN" \
+                --flat=true \
+                "${{ parameters.stil_img_path }}" "$DOWNLOAD_DIR/"
+              echo "STIL download complete."
+              ls -lh "$DOWNLOAD_DIR"
+            displayName: "Download STIL package"
+            env:
+              ARTIFACTORY02_SERVER_URL: https://artifactory-02.boschdevcloud.com/artifactory/
+              ARTIFACTORY02_USER: $(technical-user-name-artifactory-02)
+              ARTIFACTORY02_TOKEN: $(technical-user-token-bdc-artifactory-02)
+
+          - task: Cache@2
+            inputs:
+              key: 'stil_v$(Build.BuildId)'
+              path: $(Build.ArtifactStagingDirectory)/downloaded_artifacts/stil
+              cacheHitVar: 'CACHE_HIT_STIL'
+
+  # =========================================================================
+  # STAGE 2c — Download CSW package (optional)
+  # If csw_img_path is empty, the script exits 0 immediately and the stage
+  # result is Succeeded, so the generate stage condition is satisfied.
+  # Runs in parallel with ET/BSW and STIL downloads.
+  # =========================================================================
+  - stage: Download_CSW
+    displayName: "Stage 2c — Download CSW package (optional)"
+    dependsOn: Validate_Inputs
+    condition: succeeded('Validate_Inputs')
+    jobs:
+      - job: Download_CSW
+        displayName: "jf rt download CSW → downloaded_artifacts/csw/ (skip if empty)"
+        container: default_image
+        pool:
+          name: $(default_pool)
+        steps:
+          - script: |
+              CSW_PATH="${{ parameters.csw_img_path }}"
+              if [ -z "$CSW_PATH" ]; then
+                echo "INFO: No CSW package path provided — skipping CSW download."
+                exit 0
+              fi
+              echo "================================================"
+              echo " Downloading CSW package"
+              echo " Path : $CSW_PATH"
+              echo "================================================"
+              DOWNLOAD_DIR="$(Build.ArtifactStagingDirectory)/downloaded_artifacts/csw"
+              mkdir -p "$DOWNLOAD_DIR"
+              export CI=true
+              jf rt download \
+                --url="$ARTIFACTORY02_SERVER_URL" \
+                --user="$ARTIFACTORY02_USER" \
+                --password="$ARTIFACTORY02_TOKEN" \
+                --flat=true \
+                "$CSW_PATH" "$DOWNLOAD_DIR/"
+              echo "CSW download complete."
+              ls -lh "$DOWNLOAD_DIR"
+            displayName: "Download CSW package (or skip if not provided)"
+            env:
+              ARTIFACTORY02_SERVER_URL: https://artifactory-02.boschdevcloud.com/artifactory/
+              ARTIFACTORY02_USER: $(technical-user-name-artifactory-02)
+              ARTIFACTORY02_TOKEN: $(technical-user-token-bdc-artifactory-02)
+
+          - task: Cache@2
+            inputs:
+              key: 'csw_v$(Build.BuildId)'
+              path: $(Build.ArtifactStagingDirectory)/downloaded_artifacts/csw
+              cacheHitVar: 'CACHE_HIT_CSW'
+            condition: ne('${{ parameters.csw_img_path }}', '')
+
+  # =========================================================================
+  # STAGE 3 — Generate STIL sec flash container
+  # Restores all caches, locates the downloaded files, assembles the script
+  # command and runs it. The CSW stage result is accepted as Succeeded OR
+  # Skipped to handle the empty-path case cleanly.
+  # =========================================================================
+  - stage: Generate_Container
+    displayName: "Stage 3 — Generate STIL sec flash container"
+    dependsOn:
+      - Download_ET_BSW
+      - Download_STIL
+      - Download_CSW
+    condition: |
+      and(
+        succeeded('Download_ET_BSW'),
+        succeeded('Download_STIL'),
+        in(dependencies.Download_CSW.result, 'Succeeded', 'Skipped')
+      )
+    jobs:
+      - job: Generate_Container
+        displayName: "et_container_creation_STIL_sec.sh -t ${{ parameters.flash_type }}"
+        container: default_image
+        pool:
+          name: $(default_pool)
+        steps:
+          - checkout: self
+            clean: true
+            lfs: true
+
+          # Restore ET/BSW cache
+          - task: Cache@2
+            inputs:
+              key: 'et_bsw_v$(Build.BuildId)'
+              path: $(Build.ArtifactStagingDirectory)/downloaded_artifacts/et_bsw
+              cacheHitVar: 'CACHE_HIT_ET_BSW'
+
+          # Restore STIL cache
+          - task: Cache@2
+            inputs:
+              key: 'stil_v$(Build.BuildId)'
+              path: $(Build.ArtifactStagingDirectory)/downloaded_artifacts/stil
+              cacheHitVar: 'CACHE_HIT_STIL'
+
+          # Restore CSW cache (only if CSW was provided)
+          - task: Cache@2
+            inputs:
+              key: 'csw_v$(Build.BuildId)'
+              path: $(Build.ArtifactStagingDirectory)/downloaded_artifacts/csw
+              cacheHitVar: 'CACHE_HIT_CSW'
+            condition: ne('${{ parameters.csw_img_path }}', '')
+
+          - script: |
+              set -exo pipefail
+
+              # Locate downloaded packages
+              ET_BSW_FILE=$(find "$(Build.ArtifactStagingDirectory)/downloaded_artifacts/et_bsw" -name "*.tar.gz" | head -1)
+              STIL_FILE=$(find "$(Build.ArtifactStagingDirectory)/downloaded_artifacts/stil" -name "*.zip" | head -1)
+
+              if [ -z "$ET_BSW_FILE" ]; then
+                echo "##[error]ET/BSW package not found in downloaded_artifacts/et_bsw/"
+                exit 1
+              fi
+              if [ -z "$STIL_FILE" ]; then
+                echo "##[error]STIL package not found in downloaded_artifacts/stil/"
+                exit 1
+              fi
+
+              echo "ET/BSW package : $ET_BSW_FILE"
+              echo "STIL package   : $STIL_FILE"
+
+              # Prepare output directory
+              OUTPUT_PATH="$(Build.SourcesDirectory)/plant_output_${{ parameters.flash_type }}"
+              mkdir -p "$OUTPUT_PATH"
+
+              # Build script command
+              SCRIPT="tools/et_container_creation_script/et_container_creation_STIL_sec.sh"
+              CMD="$SCRIPT -t ${{ parameters.flash_type }} -i $ET_BSW_FILE -s $STIL_FILE -o $OUTPUT_PATH"
+
+              # Append secure flag if enabled
+              if [ "$SECURE_INPUT" = "True" ] || [ "$SECURE_INPUT" = "true" ]; then
+                CMD="$CMD -b true"
+              fi
+
+              # Append CSW if provided and found
+              CSW_PATH="${{ parameters.csw_img_path }}"
+              if [ -n "$CSW_PATH" ]; then
+                CSW_FILE=$(find "$(Build.ArtifactStagingDirectory)/downloaded_artifacts/csw" -name "*.tar.gz" | head -1)
+                if [ -z "$CSW_FILE" ]; then
+                  echo "##[warning]CSW path was provided but no .tar.gz found in downloaded_artifacts/csw/ — continuing without CSW."
+                else
+                  echo "CSW package    : $CSW_FILE"
+                  CMD="$CMD -e $CSW_FILE"
+                fi
+              else
+                echo "INFO: No CSW package path provided — running without CSW."
+              fi
+
+              echo "================================================"
+              echo "Running: $CMD"
+              echo "================================================"
+              eval "$CMD"
+
+            displayName: "Run et_container_creation_STIL_sec.sh"
+            workingDirectory: $(Build.SourcesDirectory)
+            env:
+              SECURE_INPUT: ${{ parameters.secure }}
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              pathToPublish: $(Build.SourcesDirectory)/plant_output_${{ parameters.flash_type }}/
+              artifactName: 'STIL_SEC_${{ parameters.flash_type }}_CONTAINER'
+              publishLocation: 'Container'
+            displayName: "Publish ${{ parameters.flash_type }} STIL sec artifacts"
+            condition: succeeded()
+
+  # =========================================================================
+  # STAGE 4 — Upload to Artifactory
+  # Upload path: <base_path><sw_release_version>/<container_label>/
+  # e.g. mpc4-generic-release-local/plant_delivery/FVG4_2.2.0/container_STIL_2.6/
+  # =========================================================================
+  - stage: Upload_Container
+    displayName: "Stage 4 — Upload STIL sec containers to Artifactory"
+    dependsOn: Generate_Container
+    condition: succeeded('Generate_Container')
+    jobs:
+      - job: Upload_Container
+        displayName: "jf rt upload → $(artifactory_base_path)${{ parameters.sw_release_version }}/${{ parameters.container_label }}/"
+        container: default_image
+        pool:
+          name: $(default_pool)
+        steps:
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              artifactName: 'STIL_SEC_${{ parameters.flash_type }}_CONTAINER'
+              targetPath: $(Build.ArtifactStagingDirectory)/artifacts/
+            displayName: "Download STIL sec ${{ parameters.flash_type }} artifacts"
+
+          - script: |
+              set -e
+              UPLOAD_DIR="$(Build.ArtifactStagingDirectory)/artifacts/"
+              DEST_PATH="$(artifactory_base_path)${{ parameters.sw_release_version }}/${{ parameters.container_label }}/"
+
+              echo "================================================"
+              echo " Uploading STIL sec ${{ parameters.flash_type }} artifacts"
+              echo " Source      : $UPLOAD_DIR"
+              echo " Destination : ${ARTIFACTORY02_SERVER_URL}${DEST_PATH}"
+              echo "================================================"
+
+              if [ ! -d "$UPLOAD_DIR" ] || [ -z "$(ls -A $UPLOAD_DIR)" ]; then
+                echo "##[error]No artifacts found in $UPLOAD_DIR — nothing to upload."
+                exit 1
+              fi
+
+              export CI=true
+              jf rt u \
+                --url="$ARTIFACTORY02_SERVER_URL" \
+                --user="$ARTIFACTORY02_USER" \
+                --password="$ARTIFACTORY02_TOKEN" \
+                --flat=true \
+                "$UPLOAD_DIR**" "$DEST_PATH"
+
+              echo "Upload complete."
+              echo "Location: ${ARTIFACTORY02_SERVER_URL}${DEST_PATH}"
+            displayName: "Upload artifacts to Artifactory"
+            env:
+              ARTIFACTORY02_SERVER_URL: https://artifactory-02.boschdevcloud.com/artifactory/
+              ARTIFACTORY02_USER: $(technical-user-name-artifactory-02)
+              ARTIFACTORY02_TOKEN: $(technical-user-token-bdc-artifactory-02)

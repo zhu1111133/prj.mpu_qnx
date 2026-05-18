@@ -15,6 +15,9 @@ parameters:
   - name: artifact_name
     type: string
     default: ''
+  - name: stil_enabled
+    type: boolean
+    default: false
 
 jobs:
   - job: create_et_container_${{ parameters.et_generation_type }}_${{ parameters.VARIANT.name }}_job
@@ -26,26 +29,74 @@ jobs:
     continueOnError: true
     steps:
       - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+
+      # Cache for ET (application) artifact
       - task: Cache@2
         inputs:
           key: 'rbadas_et_${{ parameters.VARIANT.name }}_v$(Build.BuildId)'
           path: $(Build.ArtifactStagingDirectory)/downloaded_artifacts/${{ parameters.VARIANT.name }}
           cacheHitVar: 'CACHE_HIT'
-      - bash: |
-          set -exo pipefail
-          # image_path=${{ parameters.VARIANT.et_container_generation.download.img_path }}
-          image_path=$(find $(Build.ArtifactStagingDirectory)/downloaded_artifacts/${{ parameters.VARIANT.name }} -name "*.tar.gz")
-          
-          config_path=tools/et_container_creation_script/configs
-          output_path=$(Build.SourcesDirectory)/build/${{ parameters.VARIANT.name }}/et_gen_${{ lower(parameters.et_generation_type) }}/
-          mkdir -p "$output_path"
-          tools/et_container_creation_script/et_container_creation.sh -t ${{ parameters.et_generation_type }} -i ${image_path} -o ${output_path} -c ${config_path}
-        displayName: 'Generate ${{ parameters.et_generation_type }} container'
-        workingDirectory: $(Build.SourcesDirectory)
-      - task: PublishBuildArtifacts@1
-        inputs:
-          pathToPublish: $(Build.SourcesDirectory)/build/${{ parameters.VARIANT.name }}/et_gen_${{ lower(parameters.et_generation_type) }}/
-          artifactName: ${{ parameters.artifact_name }}
-          publishLocation: 'Container'
-        displayName: 'Publish ${{ parameters.et_generation_type }} artifacts'
-        condition: succeeded()
+
+      # Cache for STIL artifact (only used when stil_enabled is true)
+      - ${{ if eq(parameters.stil_enabled, true) }}:
+        - task: Cache@2
+          inputs:
+            key: 'rbadas_stil_${{ parameters.VARIANT.name }}_v$(Build.BuildId)'
+            path: $(Build.ArtifactStagingDirectory)/downloaded_artifacts/${{ parameters.VARIANT.name }}_stil
+            cacheHitVar: 'CACHE_HIT_STIL'
+
+      # Normal container generation (no STIL)
+      - ${{ if eq(parameters.stil_enabled, false) }}:
+        - bash: |
+            set -exo pipefail
+            image_path=$(find $(Build.ArtifactStagingDirectory)/downloaded_artifacts/${{ parameters.VARIANT.name }} -name "*.tar.gz")
+
+            config_path=tools/et_container_creation_script/configs
+            output_path=$(Build.SourcesDirectory)/build/${{ parameters.VARIANT.name }}/et_gen_${{ lower(parameters.et_generation_type) }}/
+            mkdir -p "$output_path"
+            tools/et_container_creation_script/et_container_creation.sh \
+              -t ${{ parameters.et_generation_type }} \
+              -i ${image_path} \
+              -o ${output_path} \
+              -c ${config_path}
+          displayName: 'Generate ${{ parameters.et_generation_type }} container'
+          workingDirectory: $(Build.SourcesDirectory)
+
+      # STIL container generation (ET + STIL inputs)
+      - ${{ if eq(parameters.stil_enabled, true) }}:
+        - bash: |
+            set -exo pipefail
+            et_image_path=$(find $(Build.ArtifactStagingDirectory)/downloaded_artifacts/${{ parameters.VARIANT.name }} -name "*.tar.gz")
+            stil_image_path=$(find $(Build.ArtifactStagingDirectory)/downloaded_artifacts/${{ parameters.VARIANT.name }}_stil -name "*.zip")
+
+            config_path=tools/et_container_creation_script/configs
+            output_path=$(Build.SourcesDirectory)/build/${{ parameters.VARIANT.name }}/et_gen_${{ lower(parameters.et_generation_type) }}_stil/
+            mkdir -p "$output_path"
+            tools/et_container_creation_script/et_container_creation_STIL.sh \
+              -t ${{ parameters.et_generation_type }} \
+              -i ${et_image_path} \
+              -s ${stil_image_path} \
+              -o ${output_path} \
+              -c ${config_path}
+          displayName: 'Generate ${{ parameters.et_generation_type }} STIL container'
+          workingDirectory: $(Build.SourcesDirectory)
+
+      # Publish for normal container
+      - ${{ if eq(parameters.stil_enabled, false) }}:
+        - task: PublishBuildArtifacts@1
+          inputs:
+            pathToPublish: $(Build.SourcesDirectory)/build/${{ parameters.VARIANT.name }}/et_gen_${{ lower(parameters.et_generation_type) }}/
+            artifactName: ${{ parameters.artifact_name }}
+            publishLocation: 'Container'
+          displayName: 'Publish ${{ parameters.et_generation_type }} artifacts'
+          condition: succeeded()
+
+      # Publish for STIL container
+      - ${{ if eq(parameters.stil_enabled, true) }}:
+        - task: PublishBuildArtifacts@1
+          inputs:
+            pathToPublish: $(Build.SourcesDirectory)/build/${{ parameters.VARIANT.name }}/et_gen_${{ lower(parameters.et_generation_type) }}_stil/
+            artifactName: ${{ parameters.artifact_name }}
+            publishLocation: 'Container'
+          displayName: 'Publish ${{ parameters.et_generation_type }} STIL artifacts'
+          condition: succeeded()
