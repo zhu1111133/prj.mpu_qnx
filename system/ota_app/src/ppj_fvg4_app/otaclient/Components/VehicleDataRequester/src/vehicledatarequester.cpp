@@ -49,6 +49,8 @@ constexpr int32_t SMP_4KB_LEN = 1024 * 4;      /**< sample send and recv data le
 constexpr uint32_t SMP_SLEEP_1S = 1U;          /**< sample sleep 1s*/
 constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json";  // need to be checked
 constexpr int32_t RES_TIMEOUT_VAL = 1000;      /**< recv timeout value*/
+constexpr int32_t kOtaRequestMaxRetry = 5;       /**< configurable retry count for OTA IPC requests */
+constexpr auto kOtaRequestRetryInterval = std::chrono::milliseconds(200);
 
 constexpr size_t kVehicleDataMaxRespBufferSize = 4096;
 
@@ -138,6 +140,10 @@ VehicleDataRequester::VehicleDataRequester(ComponentParameterRef& paraRef, Event
     registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&VehicleDataRequester::funcGetVehicleStatusReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStartQueryVehicleStatus, std::bind(&VehicleDataRequester::startQueryReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStopQueryVehicleStatus, std::bind(&VehicleDataRequester::stopQueryReq, this, std::placeholders::_1));
+
+    // Register STMRequester -> VehicleDataRequester callbacks
+    registerEventCallback(MsgId::kStmChangeSystemModeToMcu, std::bind(&VehicleDataRequester::stmChangeSystemModeToMcuReq, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kStmRebootToMcu, std::bind(&VehicleDataRequester::stmRebootToMcuReq, this, std::placeholders::_1));
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::start()
@@ -523,6 +529,193 @@ Int32 VehicleDataRequester::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* d
     Log_Debug(m_paraRef.log) << "ipcfhal_send fail!";
     return -1;
     // coco end
+}
+
+/* -------------------------------------------------------------------------- */
+/*  STMRequester → VehicleDataRequester: Change System Mode via IPC            */
+/* -------------------------------------------------------------------------- */
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design. */
+void VehicleDataRequester::stmChangeSystemModeToMcuReq(Message& msg)
+{
+    const StmChangeSystemModeToMcuReq* const reqmsg = dynamic_cast<StmChangeSystemModeToMcuReq*>(&msg);
+    if (nullptr == reqmsg) {
+        Log_Error(m_paraRef.log) << "not StmChangeSystemModeToMcuReq message";
+        getEvent().sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<StmChangeSystemModeToMcuRes>(false));
+        return;
+    }
+
+    const UInt8 mode = static_cast<UInt8>(reqmsg->getMode());
+    Log_Info(m_paraRef.log) << "STMRequester requests system mode change to " << mode << " via IPC";
+
+    if (!g_vehicleDataIpcIsReady.load()) {
+        Log_Error(m_paraRef.log) << "IPC not ready, cannot change system mode";
+        getEvent().sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<StmChangeSystemModeToMcuRes>(false));
+        return;
+    }
+    const Bool result = ipcChangeSystemMode(mode);
+
+    if (result) {
+        Log_Info(m_paraRef.log) << "System mode change IPC request sent successfully";
+        getEvent().sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<StmChangeSystemModeToMcuRes>(true));
+    }
+    else {
+        Log_Error(m_paraRef.log) << "System mode change IPC request failed";
+        getEvent().sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<StmChangeSystemModeToMcuRes>(false));
+    }
+}
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design. */
+void VehicleDataRequester::stmRebootToMcuReq(Message& msg)
+{
+    const StmRebootToMcuReq* const reqmsg = dynamic_cast<StmRebootToMcuReq*>(&msg);
+    if (nullptr == reqmsg) {
+        Log_Error(m_paraRef.log) << "not StmRebootToMcuReq message";
+        getEvent().sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<StmRebootToMcuRes>(false));
+        return;
+    }
+
+    Log_Info(m_paraRef.log) << "STMRequester requests system reboot via IPC";
+
+    if (!g_vehicleDataIpcIsReady.load()) {
+        Log_Error(m_paraRef.log) << "IPC not ready, cannot request reboot";
+        getEvent().sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<StmRebootToMcuRes>(false));
+        return;
+    }
+    const Bool result = ipcSystemReboot();
+
+    if (result) {
+        Log_Info(m_paraRef.log) << "Reboot IPC request sent successfully";
+        getEvent().sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<StmRebootToMcuRes>(true));
+    }
+    else {
+        Log_Error(m_paraRef.log) << "Reboot IPC request failed";
+        getEvent().sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<StmRebootToMcuRes>(false));
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  IPC Helper: Change System Mode                                            */
+/* -------------------------------------------------------------------------- */
+
+Bool VehicleDataRequester::ipcChangeSystemMode(UInt8 mode)
+{
+    const Bool isUpdateMode = (mode == 0U);
+    const UInt8 requestId = isUpdateMode
+        ? static_cast<UInt8>(IPCRequesID::Programming)
+        : static_cast<UInt8>(IPCRequesID::ExitProgramming);
+    constexpr UInt8 kStateInitial = 0x00U;
+    constexpr UInt8 kStatePending = 0x01U;
+    constexpr UInt8 kStateCompleted = 0x02U;
+    const Int32 maxRetry = kOtaRequestMaxRetry;
+
+    Vector<UInt8> request_msg;
+    request_msg.push_back(requestId);
+
+    for (Int32 attempt = 1; attempt <= maxRetry; ++attempt) {
+        Vector<UInt8> response_msg(kVehicleDataMaxRespBufferSize);
+        const Int32 result = ipc_request_response(request_msg, response_msg);
+
+        const Bool respIdMatch = (result > 0) && (response_msg[0] == requestId);
+
+        if (respIdMatch) {
+            const UInt8 resp_length = response_msg[1];
+            if (resp_length >= 1U) {
+                const UInt8 state = response_msg[2];
+                if (state == kStateCompleted) {
+                    Log_Info(m_paraRef.log) << "MCU accepted system mode change to " << requestId
+                                            << " on attempt " << attempt;
+                    return true;
+                }
+
+                if (state == kStatePending) {
+                    Log_Info(m_paraRef.log) << "MCU mode-change request pending, attempt="
+                                            << attempt << "/" << maxRetry;
+                }
+                else if (state == kStateInitial) {
+                    Log_Warn(m_paraRef.log) << "MCU mode-change request still initial, attempt="
+                                            << attempt << "/" << maxRetry;
+                }
+                else {
+                    Log_Warn(m_paraRef.log) << "MCU mode-change response state unknown=" << static_cast<UInt32>(state)
+                                            << ", attempt=" << attempt << "/" << maxRetry;
+                }
+            }
+            else {
+                Log_Warn(m_paraRef.log) << "MCU rejected system mode change, resp_length=" << resp_length
+                                        << ", attempt=" << attempt << "/" << maxRetry;
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "IPC change system mode failed, result=" << result
+                                    << ", attempt=" << attempt << "/" << maxRetry;
+        }
+
+        if (attempt < maxRetry) {
+            std::this_thread::sleep_for(kOtaRequestRetryInterval);
+        }
+    }
+
+    return false;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  IPC Helper: System Reboot                                                 */
+/* -------------------------------------------------------------------------- */
+
+Bool VehicleDataRequester::ipcSystemReboot()
+{
+    constexpr UInt8 kStateInitial = 0x00U;
+    constexpr UInt8 kStatePending = 0x01U;
+    constexpr UInt8 kStateCompleted = 0x02U;
+
+    Vector<UInt8> request_msg;
+    const UInt8 requestId = static_cast<UInt8>(IPCRequesID::Reboot);
+    request_msg.push_back(requestId);
+
+    for (Int32 attempt = 1; attempt <= kOtaRequestMaxRetry; ++attempt) {
+        Vector<UInt8> response_msg(kVehicleDataMaxRespBufferSize);
+        const Int32 result = ipc_request_response(request_msg, response_msg);
+
+        const Bool respIdMatch = (result > 0) && (response_msg[0] == requestId);
+        if (respIdMatch) {
+            const UInt8 resp_length = response_msg[1];
+            if (resp_length >= 1U) {
+                const UInt8 state = response_msg[2];
+                if (state == kStateCompleted) {
+                    Log_Info(m_paraRef.log) << "MCU accepted reboot request on attempt " << attempt;
+                    return true;
+                }
+
+                if (state == kStatePending) {
+                    Log_Info(m_paraRef.log) << "MCU reboot request pending, attempt="
+                                            << attempt << "/" << kOtaRequestMaxRetry;
+                }
+                else if (state == kStateInitial) {
+                    Log_Warn(m_paraRef.log) << "MCU reboot request still initial, attempt="
+                                            << attempt << "/" << kOtaRequestMaxRetry;
+                }
+                else {
+                    Log_Warn(m_paraRef.log) << "MCU reboot response state unknown=" << static_cast<UInt32>(state)
+                                            << ", attempt=" << attempt << "/" << kOtaRequestMaxRetry;
+                }
+            }
+            else {
+                Log_Warn(m_paraRef.log) << "MCU rejected reboot request, resp_length=" << resp_length
+                                        << ", attempt=" << attempt << "/" << kOtaRequestMaxRetry;
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "IPC reboot failed, result=" << result
+                                    << ", attempt=" << attempt << "/" << kOtaRequestMaxRetry;
+        }
+
+        if (attempt < kOtaRequestMaxRetry) {
+            std::this_thread::sleep_for(kOtaRequestRetryInterval);
+        }
+    }
+
+    return false;
 }
 
 }  // namespace otaclient

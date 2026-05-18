@@ -938,6 +938,119 @@ private:
     Bool m_result;
 };
 
+/* -------------------------------------------------------------------------- */
+/*  STMRequester → VehicleDataRequester: Change System Mode (update/normal)    */
+/* -------------------------------------------------------------------------- */
+
+class StmChangeSystemModeToMcuReq : public MessageFunc
+{
+public:
+    using SystemModeType = enum class SystemModeType : uint8_t {
+        kUpdate = 0x00U,
+        kNormal = 0x01U
+    };
+
+    explicit StmChangeSystemModeToMcuReq(SystemModeType mode)
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kStmChangeSystemModeToMcu)}
+        , m_mode{mode}
+    {
+    }
+    ~StmChangeSystemModeToMcuReq() override = default;
+
+    SystemModeType getMode() const
+    {
+        return m_mode;
+    }
+
+private:
+    SystemModeType m_mode;
+};
+
+class StmChangeSystemModeToMcuRes : public MessageFunc
+{
+public:
+    explicit StmChangeSystemModeToMcuRes(Bool success)
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kStmChangeSystemModeToMcu)}
+        , m_success{success}
+    {
+    }
+    ~StmChangeSystemModeToMcuRes() override = default;
+
+    Bool isSuccess() const
+    {
+        return m_success;
+    }
+
+private:
+    Bool m_success;
+};
+
+/* -------------------------------------------------------------------------- */
+/*  STMRequester → VehicleDataRequester: Request System Reboot                */
+/* -------------------------------------------------------------------------- */
+
+class StmRebootToMcuReq : public MessageFunc
+{
+public:
+    StmRebootToMcuReq()
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kStmRebootToMcu)}
+    {
+    }
+    ~StmRebootToMcuReq() override = default;
+};
+
+class StmRebootToMcuRes : public MessageFunc
+{
+public:
+    explicit StmRebootToMcuRes(Bool success)
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kStmRebootToMcu)}
+        , m_success{success}
+    {
+    }
+    ~StmRebootToMcuRes() override = default;
+
+    Bool isSuccess() const
+    {
+        return m_success;
+    }
+
+private:
+    Bool m_success;
+};
+
+/* -------------------------------------------------------------------------- */
+/*  UCMMRequester → StmRequester: Request MCU enter update mode (with wait)    */
+/* -------------------------------------------------------------------------- */
+
+class UcmmRequestUpdateModeReq : public MessageFunc
+{
+public:
+    UcmmRequestUpdateModeReq()
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kUcmmRequestUpdateMode)}
+    {
+    }
+    ~UcmmRequestUpdateModeReq() override = default;
+};
+
+class UcmmRequestUpdateModeRes : public MessageFunc
+{
+public:
+    explicit UcmmRequestUpdateModeRes(Bool success)
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kUcmmRequestUpdateMode)}
+        , m_success{success}
+    {
+    }
+    ~UcmmRequestUpdateModeRes() override = default;
+
+    Bool isSuccess() const
+    {
+        return m_success;
+    }
+
+private:
+    Bool m_success;
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

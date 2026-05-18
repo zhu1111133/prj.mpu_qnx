@@ -25,6 +25,7 @@
 #include "messageid.hpp"
 #include "message_fun.hpp"
 #include "typesdefine.hpp"
+#include "otapersistence.hpp"
 
 /* PRQA S 2442,5003 EOF */
 // PRQA S 4211 EOF # 4211 inline function definition in header included here
@@ -100,6 +101,14 @@ StmRequester::StmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&StmRequester::funcSystemModeChangeReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncSystemReboot,
                           std::bind(&StmRequester::funcSystemRebootReq, this, std::placeholders::_1));
+    // Register callbacks for IPC responses from VehicleDataRequester
+    registerEventCallback(MsgId::kStmChangeSystemModeToMcu,
+                          std::bind(&StmRequester::stmChangeSystemModeToMcuRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kStmRebootToMcu,
+                          std::bind(&StmRequester::stmRebootToMcuRes, this, std::placeholders::_1));
+    // Register callback for UCMMRequester's update mode request
+    registerEventCallback(MsgId::kUcmmRequestUpdateMode,
+                          std::bind(&StmRequester::ucmmRequestUpdateModeReq, this, std::placeholders::_1));
 
     std::ignore = m_modeType.emplace_back(ModeType::kInvalid);  // soc
 }
@@ -240,25 +249,22 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
     // }
 
     if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kSWUpdate) {
-        Log_Info(m_paraRef.log) << "request stm to change system mode to update";
-        OtaPersistence::setSystemMode(m_paraRef.persistence, 0);        
+        Log_Info(m_paraRef.log) << "request system mode change to update via IPC";
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 0);
+        sendSystemModeChangeToMcu(ModeType::kUpdate);
     }
     else if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kNormal) {
-        Log_Info(m_paraRef.log) << "set ota mode to DEFAULT";
-        std::ofstream modeSignature{"/ota/ota_mode_signature.txt", std::ios::out | std::ios::trunc};
-        modeSignature << "0000\n";
-        static_cast<void>(modeSignature.flush());
-        if (!modeSignature.good()) {
-            Log_Error(m_paraRef.log) << "Write 0000 to ota_mode_signature.txt failed!";
-        }
-
-        Log_Info(m_paraRef.log) << "request stm to change system mode to nomal";
-        OtaPersistence::setSystemMode(m_paraRef.persistence, 1);        
+        Log_Info(m_paraRef.log) << "request system mode change to normal via IPC";
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 1);
         // Notify Function Manager to Normal mode
         stmExitUpdateModeReq(StmSystemMode::kNormal);
     }
     else {
         Log_Error(m_paraRef.log) << "request stm to change to unknown system mode ";
+        getEvent().sendEvent(msg.getSeqId(),
+                             msg.getSrcId(),
+                             std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, msg.getMsgId()),
+                                                       ErrorCode::RequestToStmExitFailed));
     }
     // bool isError{false};
     // ara::sm::SysModeType mode = ara::sm::SysModeType::kSysModeNormal;
@@ -344,7 +350,7 @@ void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
     STUB;
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("queryMode");
     // call the EventService::stop() will set the flag to true
-    while (!m_endflag) {
+        // while (!m_endflag) {
         // if (nullptr == m_ecuStateProxy) {
         //     init();
         //     if (nullptr == m_ecuStateProxy) {
@@ -370,26 +376,52 @@ void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
         // const ara::sm::EcuModeType res = result.Value();
         // updateModeSyncStatus(res);
 
-        // if (isUpdateMode()) {
-        //     Log_Info(m_paraRef.log) << "All Ecus in update mode";
-        //     stmEnterUpdateModeReq(StmSystemMode::kUpdate);
-        //     break;
-        // }
-        // else if (isNormalMode()) {
-        //     Log_Info(m_paraRef.log) << "All Ecus in normal mode";
-        //     stmExitUpdateModeReq(StmSystemMode::kNormal);
-        //     break;
-        // }
-        // else {
-        //     // todo should update the FSM to failed
-        //     stmEnterUpdateModeReq(StmSystemMode::kError);
-        //     stmExitUpdateModeReq(StmSystemMode::kError);
-        //     Log_Error(m_paraRef.log) << "LCM Mode is not defined, not update or normal";
-        //     break;
-        // }
-        // never reach this code now
-        //std::this_thread::sleep_for(std::chrono::seconds(3));
+    // On OTA process startup, ensure MCU is in normal mode first.
+    // This prevents the ECU from being stuck in update mode if OTA fails unexpectedly.
+    Log_Info(m_paraRef.log) << "OTA process started; sending initial normal mode request to MCU";
 
+    // Reset response flag before sending request
+    {
+        std::lock_guard<std::mutex> lock(m_modeRespMutex);
+        m_modeRespReceived = false;
+        m_modeRespSuccess = false;
+    }
+
+    sendSystemModeChangeToMcu(ModeType::kNormal);
+
+    // Wait for the IPC response from VehicleDataRequester (timeout 5s)
+    Bool clearModeOk = false;
+    {
+        std::unique_lock<std::mutex> lock(m_modeRespMutex);
+        if (m_modeRespCv.wait_for(lock, std::chrono::seconds(5), [this]() {
+                return m_modeRespReceived;
+            }))
+        {
+            clearModeOk = m_modeRespSuccess;
+            if (m_modeRespSuccess) {
+                Log_Info(m_paraRef.log) << "Initial normal mode change to MCU succeeded";
+            }
+            else {
+                Log_Error(m_paraRef.log)
+                    << "Initial normal mode change to MCU FAILED -- ECU may be in uncertain state";
+            }
+        }
+        else {
+            Log_Error(m_paraRef.log)
+                << "Timeout waiting for MCU mode-change response -- proceeding with caution";
+        }
+    }
+
+    if (!clearModeOk) {
+        Log_Error(m_paraRef.log)
+            << "Startup clear MCU update-mode failed: exit OTA internal mode and return idle";
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 1);
+        stmEnterUpdateModeReq(StmSystemMode::kError);
+        return;
+    }
+
+    // call the EventService::stop() will set the flag to true
+    while (!m_endflag) {
         const UInt8 otasystemmode = OtaPersistence::getSystemMode(m_paraRef.persistence, 0);
         Log_Info(m_paraRef.log) << "Get system mode: " << otasystemmode;
         if (otasystemmode == 0) {
@@ -433,43 +465,62 @@ bool StmRequester::isNormalMode()
     return true;
 }
 
-// void StmRequester::updateModeSyncStatus(const ara::sm::EcuModeType& status)
-// {
-//     STUB;
-//     Log_Info(m_paraRef.log) << toString(status);
+/* -------------------------------------------------------------------------- */
+/*  Send System Mode Change to MCU via VehicleDataRequester IPC                */
+/* -------------------------------------------------------------------------- */
 
-//     if (status.SysModes[0] == ara::sm::SysModeType::kSysModeNormal) {
-//         m_modeType.at(static_cast<UInt8>(ECUId::ECUMaster_SOC)) = ModeType::kNormal;
-//     }
-//     else if (status.SysModes[0] == ara::sm::SysModeType::kSysModeSWUpdate) {
-//         m_modeType.at(static_cast<UInt8>(ECUId::ECUMaster_SOC)) = ModeType::kUpdate;
-//     }
-//     else {
-//         Log_Info(m_paraRef.log) << "MasterSoc is not kSysModeNormal or kSysModeSWUpdate";
-//     }
-// }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design. */
+void StmRequester::sendSystemModeChangeToMcu(ModeType mode)
+{
+    STUB;
+    StmChangeSystemModeToMcuReq::SystemModeType mcuMode;
+    if (mode == ModeType::kUpdate) {
+        mcuMode = StmChangeSystemModeToMcuReq::SystemModeType::kUpdate;
+    }
+    else {
+        mcuMode = StmChangeSystemModeToMcuReq::SystemModeType::kNormal;
+    }
+
+    Log_Info(m_paraRef.log) << "Sending system mode change request to VehicleDataRequester, mode=" 
+                           << static_cast<UInt32>(mcuMode);
+
+    /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
+    std::unique_ptr<StmChangeSystemModeToMcuReq> msgPtr = std::make_unique<StmChangeSystemModeToMcuReq>(mcuMode);
+    std::ignore = m_event.setMsgId(*msgPtr.get());
+    m_event.sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Send System Reboot to MCU via VehicleDataRequester IPC                     */
+/* -------------------------------------------------------------------------- */
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design. */
+void StmRequester::sendSystemRebootToMcu()
+{
+    STUB;
+    Log_Info(m_paraRef.log) << "Sending reboot request to VehicleDataRequester";
+
+    /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
+    std::unique_ptr<StmRebootToMcuReq> msgPtr = std::make_unique<StmRebootToMcuReq>();
+    std::ignore = m_event.setMsgId(*msgPtr.get());
+    m_event.sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));
+}
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // coco begin validated: funcSystemRebootReq invokes system("reboot") which halts the system; cannot be tested in UT
 void StmRequester::funcSystemRebootReq(const Message& msg)
 {
     STUB;
-    std::ignore = msg;
-    // if (nullptr == m_ecu_resetProxy) {
-    //     init();
-    //     if (nullptr == m_ecu_resetProxy) {
-    //         Log_Error(m_paraRef.log) << "m_ecu_resetProxy null";
-    //         getEvent().sendEvent(msg.getSeqId(),
-    //                              msg.getSrcId(),
-    //                              std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, msg.getMsgId()),
-    //                                                        ErrorCode::RequestToStmRebootFailed));
-    //         return;
-    //     }
-    // }
-    // constexpr ara::sm::CustomResetRequestDataType set_SysMode{static_cast<ara::sm::CustomResetRequestType>(0), 0};
-    // Log_Info(m_paraRef.log) << "Request reset";
-    // std::ignore = m_ecu_resetProxy->CustomResetRequest.Set(set_SysMode);
-    
+    constexpr auto kRebootWatchdogTimeout = std::chrono::seconds(15);
+    // Reboot is externally controlled. This watchdog only records abnormal no-reboot cases.
+    std::thread([this, kRebootWatchdogTimeout]() {
+        std::this_thread::sleep_for(kRebootWatchdogTimeout);
+        Log_Warn(m_paraRef.log)
+            << "Reboot watchdog timeout: process still alive after "
+            << kRebootWatchdogTimeout.count()
+            << "s since reboot request";
+    }).detach();
+
     // Persisted flags are written via filesystem I/O; force a sync before reboot to reduce loss risk.
     Log_Info(m_paraRef.log) << "Flush filesystem caches and request reset.";
     const Int32 syncRet = system("sync"); // PRQA S 5031, 5368, 5024 EOF
@@ -478,12 +529,186 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     }
     std::this_thread::sleep_for(std::chrono::seconds(3));
 
+    // Send reboot request to VehicleDataRequester for IPC to MCU
+    sendSystemRebootToMcu();
+
     const Int32 ret = system("reboot"); // PRQA S 5031, 5368, 5024 EOF
     if (ret != 0) {
         Log_Error(m_paraRef.log) << "request reboot failed";
     }
 }
 // coco end
+
+/* -------------------------------------------------------------------------- */
+/*  Handle IPC Response from VehicleDataRequester: System Mode Change          */
+/* -------------------------------------------------------------------------- */
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design. */
+void StmRequester::stmChangeSystemModeToMcuRes(Message& msg)
+{
+    STUB;
+    Log_Info(m_paraRef.log) << "stmChangeSystemModeToMcuRes received, seqId=" << msg.getSeqId();
+    const StmChangeSystemModeToMcuRes* const resmsg = dynamic_cast<StmChangeSystemModeToMcuRes*>(&msg);
+    if (nullptr == resmsg) {
+        Log_Error(m_paraRef.log) << "Invalid StmChangeSystemModeToMcuRes message received";
+        {
+            std::lock_guard<std::mutex> lock(m_modeRespMutex);
+            m_modeRespSuccess = false;
+            m_modeRespReceived = true;
+        }
+        m_modeRespCv.notify_one();
+        return;
+    }
+
+    const Bool success = resmsg->isSuccess();
+
+    // Store result and notify waiting thread
+    {
+        std::lock_guard<std::mutex> lock(m_modeRespMutex);
+        m_modeRespSuccess = success;
+        m_modeRespReceived = true;
+    }
+    m_modeRespCv.notify_one();
+
+    swupdate::com::SeqId pendingSeqId = swupdate::com::kNewSeqId;
+    swupdate::com::DstEventId pendingSrcId = swupdate::com::EventId::EventFunctionManager;
+    Bool hasPendingUcmmRequest = false;
+    {
+        std::lock_guard<std::mutex> lock(m_ucmmUpdateReqMutex);
+        if (m_ucmmUpdateReqPending) {
+            hasPendingUcmmRequest = true;
+            pendingSeqId = m_ucmmUpdateReqSeqId;
+            pendingSrcId = m_ucmmUpdateReqSrcId;
+            m_ucmmUpdateReqPending = false;
+        }
+    }
+    Log_Info(m_paraRef.log) << "Mode-change response pendingUcmm=" << hasPendingUcmmRequest
+                            << " pendingSeqId=" << pendingSeqId
+                            << " success=" << success;
+
+    if (success) {
+        Log_Info(m_paraRef.log) << "MCU system mode change succeeded (IPC via VehicleDataRequester)";
+    }
+    else {
+        Log_Error(m_paraRef.log)
+            << "MCU system mode change FAILED (IPC via VehicleDataRequester) "
+               "-- possible causes: IPC send failed, recv timeout, or MCU rejected request";
+    }
+
+    if (hasPendingUcmmRequest) {
+        if (success) {
+            OtaPersistence::setSystemMode(m_paraRef.persistence, 0);
+        }
+        else {
+            OtaPersistence::setSystemMode(m_paraRef.persistence, 1);
+        }
+        getEvent().sendEvent(pendingSeqId, pendingSrcId,
+                             std::make_unique<UcmmRequestUpdateModeRes>(success));
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Handle IPC Response from VehicleDataRequester: System Reboot               */
+/* -------------------------------------------------------------------------- */
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design. */
+void StmRequester::stmRebootToMcuRes(Message& msg)
+{
+    STUB;
+    const StmRebootToMcuRes* const resmsg = dynamic_cast<StmRebootToMcuRes*>(&msg);
+    if (nullptr == resmsg) {
+        Log_Error(m_paraRef.log) << "Invalid StmRebootToMcuRes message received";
+        getEvent().sendEvent(swupdate::com::kNewSeqId,
+                             EventId::EventFunctionManager,
+                             std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kOtherFailures,
+                                                                   "invalid reboot response from MCU",
+                                                                   ErrorCode::WrongMessageType));
+        return;
+    }
+
+    if (resmsg->isSuccess()) {
+        Log_Info(m_paraRef.log) << "MCU reboot request succeeded (IPC via VehicleDataRequester)";
+    }
+    else {
+        Log_Error(m_paraRef.log)
+            << "MCU reboot request FAILED (IPC via VehicleDataRequester) "
+               "-- possible causes: IPC send failed, recv timeout, or MCU rejected request";
+        getEvent().sendEvent(swupdate::com::kNewSeqId,
+                             EventId::EventFunctionManager,
+                             std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kOtherFailures,
+                                                                   "MCU reboot request failed",
+                                                                   ErrorCode::RequestToStmRebootFailed));
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Handle UCMMRequester's request: switch MCU to update mode (synchronous)    */
+/* -------------------------------------------------------------------------- */
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design. */
+void StmRequester::ucmmRequestUpdateModeReq(Message& msg)
+{
+    STUB;
+    const UcmmRequestUpdateModeReq* const reqmsg = dynamic_cast<UcmmRequestUpdateModeReq*>(&msg);
+    if (nullptr == reqmsg) {
+        Log_Error(m_paraRef.log) << "Invalid UcmmRequestUpdateModeReq message received";
+        getEvent().sendEvent(msg.getSeqId(), msg.getSrcId(),
+                             std::make_unique<UcmmRequestUpdateModeRes>(false));
+        return;
+    }
+
+    Log_Info(m_paraRef.log)
+        << "UCMMRequester requests MCU enter update mode; persisting flag and sending IPC...";
+
+    // Register pending UCMM reply before sending IPC request.
+    {
+        std::lock_guard<std::mutex> lock(m_ucmmUpdateReqMutex);
+        m_ucmmUpdateReqPending = true;
+        m_ucmmUpdateReqSeqId = msg.getSeqId();
+        m_ucmmUpdateReqSrcId = msg.getSrcId();
+    }
+    Log_Info(m_paraRef.log) << "Registered pending UCMM update-mode request, seqId=" << msg.getSeqId();
+
+    // Reset startup wait flags and send IPC request to VehicleDataRequester.
+    {
+        std::lock_guard<std::mutex> lock(m_modeRespMutex);
+        m_modeRespReceived = false;
+        m_modeRespSuccess = false;
+    }
+
+    // Send IPC request to VehicleDataRequester
+    sendSystemModeChangeToMcu(ModeType::kUpdate);
+    Log_Info(m_paraRef.log) << "Sent update-mode IPC request for seqId=" << msg.getSeqId();
+
+    // Do not block EventService thread here. If response does not arrive in time,
+    // timeout worker reports failure back to UCMMRequester.
+    const swupdate::com::SeqId timeoutSeqId = msg.getSeqId();
+    std::thread([this, timeoutSeqId]() {
+        std::this_thread::sleep_for(std::chrono::seconds(10));
+
+        swupdate::com::SeqId pendingSeqId = swupdate::com::kNewSeqId;
+        swupdate::com::DstEventId pendingSrcId = swupdate::com::EventId::EventFunctionManager;
+        Bool shouldTimeoutFail = false;
+        {
+            std::lock_guard<std::mutex> lock(m_ucmmUpdateReqMutex);
+            if (m_ucmmUpdateReqPending && m_ucmmUpdateReqSeqId == timeoutSeqId) {
+                shouldTimeoutFail = true;
+                pendingSeqId = m_ucmmUpdateReqSeqId;
+                pendingSrcId = m_ucmmUpdateReqSrcId;
+                m_ucmmUpdateReqPending = false;
+            }
+        }
+
+        if (shouldTimeoutFail) {
+            Log_Error(m_paraRef.log)
+                << "Timeout waiting for MCU update-mode response (requested by UCMMRequester), seqId="
+                << timeoutSeqId;
+            OtaPersistence::setSystemMode(m_paraRef.persistence, 1);
+            getEvent().sendEvent(pendingSeqId, pendingSrcId,
+                                 std::make_unique<UcmmRequestUpdateModeRes>(false));
+        }
+    }).detach();
+}
 
 }  // namespace otaclient
 }  // namespace bsw

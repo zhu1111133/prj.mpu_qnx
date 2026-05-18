@@ -189,6 +189,17 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const StmEnterUpdateModeReq* const rmsg = dynamic_cast<StmEnterUpdateModeReq*>(&msg);
         if (rmsg != nullptr) {
+            if (rmsg->getSystemMode() == StmSystemMode::kError) {
+                Log_Error(m_paraRef.log) << "STM startup clear update-mode failed";
+                m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
+                m_paraRef.dataMgr->setUpgradeErrorCode(swupdate::com::ErrorCode::RequestToStmExitFailed);
+                m_paraRef.dataMgr->setUpgradeDetailInfo("Startup clear MCU update-mode failed");
+                notifyProgress();
+                updateFinish();
+                resetResource();
+                return FuncId::kIdle;
+            }
+
             Bool campaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
             Bool updateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
             Bool revertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);

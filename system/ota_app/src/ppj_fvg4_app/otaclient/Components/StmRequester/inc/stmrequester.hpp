@@ -87,6 +87,19 @@ private:
     void stmEnterUpdateModeReq(StmSystemMode mode = StmSystemMode::kUpdate);
     void stmExitUpdateModeReq(StmSystemMode mode = StmSystemMode::kNormal);
 
+    // Send mode change request to VehicleDataRequester via IPC
+    void sendSystemModeChangeToMcu(ModeType mode);
+    // Send reboot request to VehicleDataRequester via IPC
+    void sendSystemRebootToMcu();
+
+    // Handle IPC response from VehicleDataRequester for system mode change
+    void stmChangeSystemModeToMcuRes(Message& msg);
+    // Handle IPC response from VehicleDataRequester for system reboot
+    void stmRebootToMcuRes(Message& msg);
+
+    // Handle UCMMRequester's request to switch MCU into update mode (synchronous)
+    void ucmmRequestUpdateModeReq(Message& msg);
+
     bool isUpdateMode();
     bool isNormalMode();
     //void updateModeSyncStatus(const ara::sm::EcuModeType& status);
@@ -105,6 +118,18 @@ private:
     std::mutex m_mutex{};
     Vector<ModeType> m_modeType{};
     std::thread m_queryThread{};
+
+    // Synchronization: wait for IPC mode-change response from VehicleDataRequester
+    std::mutex              m_modeRespMutex{};
+    std::condition_variable m_modeRespCv{};
+    Bool                    m_modeRespReceived{false};   /**< response flag */
+    Bool                    m_modeRespSuccess{false};    /**< response result */
+
+    // Pending async reply to UCMMRequester for update-mode switch.
+    std::mutex              m_ucmmUpdateReqMutex{};
+    Bool                    m_ucmmUpdateReqPending{false};
+    swupdate::com::SeqId    m_ucmmUpdateReqSeqId{swupdate::com::kNewSeqId};
+    swupdate::com::DstEventId m_ucmmUpdateReqSrcId{swupdate::com::EventId::EventFunctionManager};
 };
 
 }  // namespace otaclient

@@ -116,6 +116,9 @@ private:
 
     void sendError(swupdate::com::MsgId msgId, swupdate::com::SeqId seqId, swupdate::com::DstEventId dstId, swupdate::com::ErrorCode code);
 
+    // Handle response from StmRequester for update-mode request
+    void ucmmRequestUpdateModeRes(Message& msg);
+
 private:
     using Lock = std::lock_guard<std::mutex>;
     std::mutex m_mutex{};
@@ -134,6 +137,12 @@ private:
 
     std::atomic<bool> m_finishRevert{false};      // check REVERT ongoing
     std::atomic<bool> m_revertDone{false};        // check REVERT done or not
+
+    // Synchronization: wait for StmRequester's update-mode response
+    std::mutex              m_updateModeRespMutex{};
+    std::condition_variable m_updateModeRespCv{};
+    Bool                    m_updateModeRespReceived{false};
+    Bool                    m_updateModeRespSuccess{false};
  
 };
 

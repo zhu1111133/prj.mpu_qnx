@@ -102,6 +102,8 @@ enum class MsgId : UInt16
     kUcmmReset = 0x0045,
     kUcmmCancelAsRevert = 0x0046,
     kUcmmCancelAsRollback = 0x0047,
+    // UCMMRequester -> StmRequester: request MCU enter update mode (synchronous)
+    kUcmmRequestUpdateMode = 0x0048,
 
     // Stm Requester Message id
     kStmEnterUpdateMode = 0x0050,
@@ -109,6 +111,10 @@ enum class MsgId : UInt16
     kStmRequestUpdateSession = 0x0052,
     kStmStopUpdateSession = 0x0053,
     kStmParamCheckFinish = 0x0054,
+    // STMRequester -> VehicleDataRequester: request MCU change system mode (update/normal)
+    kStmChangeSystemModeToMcu = 0x0055,
+    // STMRequester -> VehicleDataRequester: request MCU reboot
+    kStmRebootToMcu = 0x0056,
 
     // DiagProvider message id
     kDiagGetResultInd = 0x0060,
@@ -339,6 +345,8 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kStmRequestUpdateSession, "kStmRequestUpdateSession"},
             {MsgId::kStmStopUpdateSession, "kStmStopUpdateSession"},
             {MsgId::kStmParamCheckFinish, "kStmParamCheckFinish"},
+            {MsgId::kStmChangeSystemModeToMcu, "kStmChangeSystemModeToMcu"},
+            {MsgId::kStmRebootToMcu, "kStmRebootToMcu"},
             {MsgId::kVpmAllowCampaign, "kVpmAllowCampaign"},
             {MsgId::kVpmCancelCampaign, "kVpmCancelCampaign"},
             {MsgId::kVpmSwPackageInventory, "kVpmSwPackageInventory"},

@@ -205,6 +205,9 @@ UCMMRequester::UCMMRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr
                           std::bind(&UCMMRequester::cancelAsRollbackReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncGetCampaignHistory,
                           std::bind(&UCMMRequester::getCampaignHistoryReq, this, std::placeholders::_1));
+    // Register callback for update-mode response from StmRequester
+    registerEventCallback(MsgId::kUcmmRequestUpdateMode,
+                          std::bind(&UCMMRequester::ucmmRequestUpdateModeRes, this, std::placeholders::_1));
     if (m_payloadSize == 0) {
         m_payloadSize = SWPKG_BLOCK_SIZE;
     }
@@ -1211,6 +1214,55 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
         }
 
         if (upgradeRs == swupdate::com::UpgradeResultType::kInstallSucceed) {
+            // ================================================================
+            // Request MCU enter update mode via StmRequester (synchronous)
+            // Wait for confirmed response before proceeding with state updates
+            // ================================================================
+            Log_Info(m_paraRef.log)
+                << "Install succeeded; requesting MCU enter update mode via StmRequester...";
+
+            // Reset response flag before sending request
+            {
+                std::lock_guard<std::mutex> lock(m_updateModeRespMutex);
+                m_updateModeRespReceived = false;
+                m_updateModeRespSuccess = false;
+            }
+
+            // Send request to StmRequester
+            /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
+            getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester,
+                                 std::make_unique<UcmmRequestUpdateModeReq>());
+
+            // Wait for response (timeout 15s)
+            Bool updateModeOk = false;
+            {
+                std::unique_lock<std::mutex> lock(m_updateModeRespMutex);
+                if (m_updateModeRespCv.wait_for(lock, std::chrono::seconds(15), [this]() {
+                        return m_updateModeRespReceived;
+                    }))
+                {
+                    updateModeOk = m_updateModeRespSuccess;
+                }
+                else {
+                    Log_Error(m_paraRef.log)
+                        << "Timeout waiting for StmRequester update-mode response";
+                }
+            }
+
+            if (!updateModeOk) {
+                Log_Error(m_paraRef.log)
+                    << "MCU update-mode request failed; aborting and reporting error";
+                m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
+                m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RequestToStmEnterFailed);
+                notifyProgress();
+                getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager,
+                                     std::make_unique<UcmmUpdateFinishReq>(false, true));
+                break;
+            }
+
+            Log_Info(m_paraRef.log)
+                << "MCU confirmed in update mode; proceeding with state updates";
+
             // Stay in update mode, only reboot system
             // XXX could MCU still in update mode after reboot?
             // Log_Info(m_paraRef.log) << "UCMMRequester request system mode change --> normal";
@@ -1322,6 +1374,45 @@ void UCMMRequester::sendError(swupdate::com::MsgId msgId, swupdate::com::SeqId s
 {
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     getEvent().sendEvent(seqId, dstId, std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, msgId), code));
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Handle response from StmRequester: update-mode request result              */
+/* -------------------------------------------------------------------------- */
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design. */
+void UCMMRequester::ucmmRequestUpdateModeRes(Message& msg)
+{
+    const UcmmRequestUpdateModeRes* const resmsg = dynamic_cast<UcmmRequestUpdateModeRes*>(&msg);
+    if (nullptr == resmsg) {
+        Log_Error(m_paraRef.log) << "Invalid UcmmRequestUpdateModeRes message received";
+        {
+            std::lock_guard<std::mutex> lock(m_updateModeRespMutex);
+            m_updateModeRespSuccess = false;
+            m_updateModeRespReceived = true;
+        }
+        m_updateModeRespCv.notify_one();
+        return;
+    }
+
+    const Bool success = resmsg->isSuccess();
+
+    // Store result and notify waiting thread
+    {
+        std::lock_guard<std::mutex> lock(m_updateModeRespMutex);
+        m_updateModeRespSuccess = success;
+        m_updateModeRespReceived = true;
+    }
+    m_updateModeRespCv.notify_one();
+
+    if (success) {
+        Log_Info(m_paraRef.log) << "MCU entered update mode successfully (via StmRequester)";
+    }
+    else {
+        Log_Error(m_paraRef.log)
+            << "MCU FAILED to enter update mode (via StmRequester) "
+               "-- possible causes: IPC failed, timeout, or MCU rejected";
+    }
 }
 
 }  // namespace otaclient

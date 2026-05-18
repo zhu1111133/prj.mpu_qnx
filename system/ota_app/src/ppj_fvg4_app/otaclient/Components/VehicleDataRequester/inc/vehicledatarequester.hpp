@@ -51,6 +51,9 @@ enum class IPCRequesID : UInt8
     VehicleSpeed = 0x01,
     GearPosition = 0x02, 
     McuSoftwareVersion = 0x03,
+    Programming = 0x04,        // OTA requests MCU to change system mode to update
+    Reboot = 0x05,             // OTA requests MCU to reboot
+    ExitProgramming = 0x06,    // OTA requests MCU to change system mode to normal
 };
 
 using ActualGearEnum = enum class ActualGearEnumType : UInt8 {
@@ -121,6 +124,14 @@ private:
     void startQueryReq(const Message& msg);
     void startQueryThread();
     void stopQueryThread();
+
+    // STMRequester -> VehicleDataRequester: change system mode via IPC
+    void stmChangeSystemModeToMcuReq(Message& msg);
+    void stmRebootToMcuReq(Message& msg);
+
+    // IPC helpers for new request types
+    Bool ipcChangeSystemMode(UInt8 mode);  // mode: 0=update, 1=normal
+    Bool ipcSystemReboot();
 
 private:
     using Lock = std::lock_guard<std::mutex>;
