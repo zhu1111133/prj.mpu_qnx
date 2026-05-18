@@ -96,30 +96,30 @@ After successful certificate verification, the host shall securely store securit
    :id: REQ_SW_SYSTEM_SECURITY_FCH_01
    :da_safety_integrity: QM
    :derives: CB_599348, CB_507450
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL
    :da_verification_criteria: Method 1: Power cycle the ECU with a valid OmniVision sensor connected. Verify in security manager
-      logs that the FCH sensor certificate is read and verified using the OmniVision
+      logs that the sensor certificate is read and verified using the OmniVision
       global public key fetched at runtime from the keyimage partition.
       Method 2: Trigger an ECU reset and confirm certificate verification is re-executed on every
       power-up/reset cycle.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The Security Manager shall provide an application programming interface (API) that enables 
-   the calling software to verify the FCH sensor certificate.
+   The Security Manager shall provide an application programming interface (API) that enables
+   the calling software to verify the sensor certificate.
 
 .. req-sw:: Sensor Certificate Verification Failure Handling.
    :id: REQ_SW_SYSTEM_SECURITY_FCH_02
    :da_safety_integrity: QM
    :derives: CB_599348
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL
    :da_verification_criteria: Method 1: Supply a sensor with a tampered certificate. Verify the security manager logs
       SA_FCH_ERR_CERT_INVALID, aborts the authentication sequence, and streaming is not started.
@@ -128,10 +128,15 @@ After successful certificate verification, the host shall securely store securit
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If sensor certificate verification fails (invalid signature, DER parse error, or CA key
-   unavailable), the security manager shall abort the authentication sequence, log the failure
-   with error code ``SA_FCH_ERR_CERT_INVALID`` or ``SA_FCH_ERR_KEYIMAGE_FAILED``. 
-   The camera application shall be notified so that streaming is not started.
+   If sensor certificate verification fails, the security manager shall abort the authentication
+   sequence, log the failure with an error code, and notify the camera application so that
+   streaming is not started.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_CERT_INVALID``: Invalid certificate signature or DER parse error.
+      * ``SA_FCH_ERR_KEYIMAGE_FAILED``: OmniVision CA key unavailable from keyimage.
 
 ECDH Key Pair Generation
 ------------------------
@@ -148,7 +153,7 @@ sensor/host together with its corresponding signature.
    :id: REQ_SW_SYSTEM_SECURITY_FCH_03
    :da_safety_integrity: QM
    :derives: CB_599348
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
       implemented on the MPC4 platform: ECDH key pair generation is part of frame authentication sequence. 
       GMAC dynamic row selection for frame authentication requires copying the full image to DDR per
       frame, impacting system performance; increased DDR bandwidth was not recommended.
@@ -169,7 +174,7 @@ sensor/host together with its corresponding signature.
    :id: REQ_SW_SYSTEM_SECURITY_FCH_04
    :da_safety_integrity: QM
    :derives: CB_599348
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
       implemented on the MPC4 platform: ECDH key pair generation is part of frame authentication sequence. 
       GMAC dynamic row selection for frame authentication requires copying the full image to DDR per
       frame, impacting system performance; increased DDR bandwidth was not recommended.
@@ -183,10 +188,15 @@ sensor/host together with its corresponding signature.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If the HSM fails to generate the ECDH key pair (``SA_FCH_ERR_HSM_FAILED``), the security
-   manager shall not proceed to share any public key with the sensor, shall invalidate any
-   partial HSM key handle, and shall report the failure to the camera application. The
+   If the HSM fails to generate the ECDH key pair, the security manager shall not proceed
+   to share any public key with the sensor, shall invalidate any partial HSM key handle,
+   and shall report the failure with an error code to the camera application. The
    authentication sequence shall be aborted.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_HSM_FAILED``: HSM failed to generate the ECDH key pair.
 
 Sensor ECDH Public Key Verification
 ------------------------------------
@@ -214,7 +224,7 @@ from the authenticated certificate to ensure the ECDH public key has not been ta
    :id: REQ_SW_SYSTEM_SECURITY_FCH_05
    :da_safety_integrity: QM
    :derives: CB_599348
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
       implemented on the MPC4 platform: ECDH key verification is part of frame authentication sequence. 
       GMAC dynamic row selection for frame authentication requires copying the full image to DDR per
       frame, impacting system performance; increased DDR bandwidth was not recommended.
@@ -235,7 +245,7 @@ from the authenticated certificate to ensure the ECDH public key has not been ta
    :id: REQ_SW_SYSTEM_SECURITY_FCH_06
    :da_safety_integrity: QM
    :derives: CB_599348
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
       implemented on the MPC4 platform: ECDH key verification is part of frame authentication sequence. 
       GMAC dynamic row selection for frame authentication requires copying the full image to DDR per
       frame, impacting system performance; increased DDR bandwidth was not recommended.
@@ -249,10 +259,15 @@ from the authenticated certificate to ensure the ECDH public key has not been ta
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If the sensor ECDH public key signature verification fails (``SA_FCH_ERR_ECDH_VERIFY_FAILED``),
-   indicating a possible man-in-the-middle attack or sensor tampering, the security manager
-   shall discard the unverified public key, zero any internal copy, abort the SSK generation
-   sequence, and report the failure to the camera application. Streaming shall not be started.
+   If the sensor ECDH public key signature verification fails, indicating a possible
+   man-in-the-middle attack or sensor tampering, the security manager shall discard the
+   unverified public key, zero any internal copy, abort the SSK generation sequence, and
+   report the failure with an error code to the camera application. Streaming shall not be started.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_ECDH_VERIFY_FAILED``: Sensor ECDH public key signature verification failed.
 
 Random Parameters Generation
 -----------------------------
@@ -273,7 +288,7 @@ Before SSK generation, the host shall generate cryptographic random values using
    :id: REQ_SW_SYSTEM_SECURITY_FCH_07
    :da_safety_integrity: QM
    :derives: CB_599348
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
       implemented on the MPC4 platform: NONCE and IV generation is part of frame authentication sequence. 
       GMAC dynamic row selection for frame authentication requires copying the full image to DDR per
       frame, impacting system performance; increased DDR bandwidth was not recommended.
@@ -294,7 +309,7 @@ Before SSK generation, the host shall generate cryptographic random values using
    :id: REQ_SW_SYSTEM_SECURITY_FCH_08
    :da_safety_integrity: QM
    :derives: CB_599348
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
       implemented on the MPC4 platform: NONCE and IV generation is part of frame authentication sequence. 
       GMAC dynamic row selection for frame authentication requires copying the full image to DDR per
       frame, impacting system performance; increased DDR bandwidth was not recommended.
@@ -309,10 +324,15 @@ Before SSK generation, the host shall generate cryptographic random values using
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If the hardware TRNG fails to generate the NONCE or IV (``SA_FCH_ERR_TRNG_FAILED``), the
-   security manager shall not use any partial or previously generated random value as a
-   substitute, shall zero the output buffers, abort the authentication sequence, and report
-   the failure to the camera application. Streaming shall not be started.
+   If the hardware TRNG fails to generate the NONCE or IV, the security manager shall not
+   use any partial or previously generated random value as a substitute, shall zero the
+   output buffers, abort the authentication sequence, and report the failure with an error
+   code to the camera application. Streaming shall not be started.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_TRNG_FAILED``: Hardware TRNG failed to generate the NONCE or IV.
 
 Shared Secret Computation
 --------------------------
@@ -331,7 +351,7 @@ The SSK is then used to derive authentication keys (AKEY and RSKEY) required for
    :id: REQ_SW_SYSTEM_SECURITY_FCH_09
    :da_safety_integrity: QM
    :derives: CB_599348, CB_507450
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
       implemented on the MPC4 platform: Computation of SSK is part of frame authentication sequence. 
       GMAC dynamic row selection for frame authentication requires copying the full image to DDR per
       frame, impacting system performance; increased DDR bandwidth was not recommended.
@@ -352,7 +372,7 @@ The SSK is then used to derive authentication keys (AKEY and RSKEY) required for
    :id: REQ_SW_SYSTEM_SECURITY_FCH_10
    :da_safety_integrity: QM
    :derives: CB_599348, CB_507450
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
       implemented on the MPC4 platform: Computation of SSK is part of frame authentication sequence. 
       GMAC dynamic row selection for frame authentication requires copying the full image to DDR per
       frame, impacting system performance; increased DDR bandwidth was not recommended.
@@ -367,11 +387,16 @@ The SSK is then used to derive authentication keys (AKEY and RSKEY) required for
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If the ECDH shared secret computation or the SHA-256 KDF derivation of AKEY/RSKEY fails
-   (``SA_FCH_ERR_SSK_COMPUTE_FAILED`` or ``SA_FCH_ERR_HSM_FAILED``), the security manager
-   shall zero all intermediate secret material (SSK, KDF input buffer), shall not import any
-   partial key into the HSM, abort the SSK generation sequence, and report the failure to
-   the camera application. Streaming shall not be started.
+   If the ECDH shared secret computation or the SHA-256 KDF derivation of AKEY/RSKEY fails,
+   the security manager shall zero all intermediate secret material (SSK, KDF input buffer),
+   shall not import any partial key into the HSM, abort the SSK generation sequence, and
+   report the failure with an error code to the camera application. Streaming shall not be started.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_SSK_COMPUTE_FAILED``: ECDH shared secret computation or KDF derivation failed.
+      * ``SA_FCH_ERR_HSM_FAILED``: HSM failure during SSK computation.
 
 Frame Authentication with GMAC
 -------------------------------
@@ -421,7 +446,7 @@ The sensor embeds a 128-bit GMAC tag in the column ID row of each frame.
    :id: REQ_SW_SYSTEM_SECURITY_FCH_11
    :da_safety_integrity: QM
    :derives: CB_599360
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
       implemented on the MPC4 platform: Authentication of frames is part of frame authentication sequence. 
       GMAC dynamic row selection for frame authentication requires copying the full image to DDR per
       frame, impacting system performance; increased DDR bandwidth was not recommended.
@@ -442,7 +467,7 @@ The sensor embeds a 128-bit GMAC tag in the column ID row of each frame.
    :id: REQ_SW_SYSTEM_SECURITY_FCH_12
    :da_safety_integrity: QM
    :derives: CB_599348, CB_599360
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR. Rejection Reason - Frame authentication is not
       implemented on the MPC4 platform: Authentication of frames is part of frame authentication sequence. 
       GMAC dynamic row selection for frame authentication requires copying the full image to DDR per
       frame, impacting system performance; increased DDR bandwidth was not recommended.
@@ -460,14 +485,19 @@ The sensor embeds a 128-bit GMAC tag in the column ID row of each frame.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   If the GMAC tag of a received video frame does not match the locally computed tag
-   (``SA_FCH_ERR_FRAME_AUTH_FAILED``), the security manager shall discard the
-   unauthenticated frame, log the failure with the current frame number, and notify the
-   camera application. On repeated consecutive failures, the security manager shall trigger
-   SSK rotation or halt streaming as configured by the camera application policy.
-   Additionally, if the frame counter approaches the ``ssk_fc`` limit
-   (``SA_FCH_ERR_SSK_ROTATION_NEEDED``), the security manager shall proactively initiate
-   SSK update before the limit is reached to avoid an SSK expiry condition.
+   If the GMAC tag of a received video frame does not match the locally computed tag, the
+   security manager shall discard the unauthenticated frame, log the failure with an error
+   code and the current frame number, and notify the camera application. On repeated
+   consecutive failures, the security manager shall trigger SSK rotation or halt streaming
+   as configured by the camera application policy. Additionally, if the frame counter
+   approaches the ``ssk_fc`` limit, the security manager shall proactively initiate SSK
+   update before the limit is reached to avoid an SSK expiry condition.
+
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_FRAME_AUTH_FAILED``: GMAC tag of received frame does not match locally computed tag.
+      * ``SA_FCH_ERR_SSK_ROTATION_NEEDED``: Frame counter approaching the ``ssk_fc`` limit; SSK rotation required.
 
 EEPROM Data Verification
 ------------------------
@@ -493,10 +523,10 @@ The verification is performed in two steps:
    :id: REQ_SW_SYSTEM_SECURITY_FCH_13
    :da_safety_integrity: QM
    :derives: CB_599358
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL
    :da_verification_criteria: 1. Power cycle the ECU with a valid FCH sensor and its corresponding EEPROM.
                               1. Allow sensor authentication to complete.
@@ -507,22 +537,22 @@ The verification is performed in two steps:
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   On every power cycle, the security manager shall provide an API to validate EEPROM data by verifying the ECDSA-256 signature and matching the EEPROM UID 
-   and sensor certificate against RAM-held sensor authentication data before normal operation.
+   The security manager shall provide an API to validate EEPROM data by verifying the 
+   ECDSA-256 signature and matching the EEPROM UID and sensor certificate against
+   RAM-held sensor authentication data.
 
 .. req-sw:: FCH EEPROM–Sensor Mismatch Detection.
    :id: REQ_SW_SYSTEM_SECURITY_FCH_14
    :da_safety_integrity: QM
    :derives: CB_599358
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL
    :da_verification_criteria: Method 1: Modify the UID or sensor certificate data stored in the EEPROM, Power cycle the ECU with the
       modified EEPROM and a valid FCH sensor. Verify that ECDSA-256 signature verification fails(data tampered) 
       and the mismatch is logged as ``SA_FCH_ERR_EEPROM_MISMATCH``.
-      
       Method 2: Connect an EEPROM from a different FCH sensor (valid EEPROM but wrong pairing).
       Verify that ECDSA-256 signature verification succeeds but the UID or sensor certificate
       does not match the RAM-held values, the mismatch is logged as ``SA_FCH_ERR_EEPROM_MISMATCH``.
@@ -530,26 +560,37 @@ The verification is performed in two steps:
    :da_req_category: REQ
 
    If the UID or sensor certificate (public key / serial number) read from the EEPROM does not
-   match the corresponding values obtained during the sensor authentication step , 
-   the security manager shall detect the inconsistency as an incorrect EEPROM–sensor pairing.
+   match the corresponding values obtained during the sensor authentication step, the security
+   manager shall report the mismatch with an error code.
 
-.. req-sw:: FCH EEPROM Data Verification on Every Power Cycle.
+   .. note::
+      Error codes:
+
+      * ``SA_FCH_ERR_EEPROM_MISMATCH``: UID or sensor certificate does not match the
+        RAM-held values from the sensor authentication step.
+
+.. req-sw:: FCH Sensor Pairing Consistency Check on Every Power Cycle.
    :id: REQ_SW_SYSTEM_SECURITY_FCH_15
    :da_safety_integrity: QM
    :derives: CB_599358
-   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
+   :da_general_comment: Reviewed with UGA5KOR, DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
-   :da_status: Submitted
+   :da_status: Agreed
    :da_test_platform: BSW_HoL
-   :da_verification_criteria: Power cycle the ECU multiple times with the same valid FCH sensor and paired EEPROM.
-      Verify that EEPROM data integrity and consistency verification is executed and logged on
-      every power cycle without exception.
+   :da_verification_criteria: Method 1: Power cycle the ECU multiple times with the same valid FCH sensor and paired EEPROM.
+      Verify that the sensor pairing consistency check (UID and sensor certificate comparison
+      between EEPROM and RAM-held sensor authentication data) is executed and logged on every
+      power cycle without exception.
+      Method 2: Replace the sensor with a different FCH sensor between power cycles. Verify that
+      the pairing consistency check detects the sensor change and logs ``SA_FCH_ERR_EEPROM_MISMATCH``.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The EEPROM data verification (ECDSA-256 signature check and pairing consistency check)
-   shall be performed on every power cycle.
+   On every power cycle, the sensor pairing consistency check shall be performed to confirm
+   that the currently authenticated sensor (identified by UID and sensor certificate) matches
+   the paired sensor recorded in the EEPROM, ensuring the same sensor is connected across
+   power cycles and detecting any sensor substitution.
 
 Glossary
 --------
