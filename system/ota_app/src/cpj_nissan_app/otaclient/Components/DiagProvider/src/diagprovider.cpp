@@ -1475,9 +1475,24 @@ Future<RID_C001_StartAck> DiagProvider::diag_RID_C001_Start(const Vector<UInt8>&
     Future<RID_C001_StartAck> f = p.get_future();
 
     auto secureboot_flag = ota_is_secureboot();
-    auto msgPtr = (secureboot_flag.is_secureboot) ?
-        std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH) :
-        std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+    std::unique_ptr<DiagUpgradeStartReq> msgPtr;
+    if (secureboot_flag.is_secureboot) {
+        msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH);
+        Log_Warn(m_paraRef.log) << "Secure boot enabled, start security verify.";
+        auto diagSecurityVerifyAck = diagSecurityVerify().get(); /*PRQA S 0469 ++ */
+        if (diagSecurityVerifyAck.getIndicates() == static_cast<UInt8>(SecurityVerifyStartAck::IndicatesType::Successful)) {
+            Log_Info(m_paraRef.log) << "Security verify passed, continue FOTA sequence.";
+        }
+        else {
+            Log_Error(m_paraRef.log) << "Security verify failed, aborting FOTA sequence.";
+            m_rid_C001_LastResult = RID_C001_StartAck::IndicatesType::Failure;
+            p.set_value(RID_C001_StartAck{RID_C001_StartAck::IndicatesType::Failure});
+            return f;
+        }
+    }
+    else {
+        msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+    }
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     seqidToSrcReqMap[id] = SrcReqType::RID_C001;
     safeMapEmplace(id, std::move(p));

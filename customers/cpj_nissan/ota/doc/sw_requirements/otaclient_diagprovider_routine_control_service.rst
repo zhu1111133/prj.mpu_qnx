@@ -894,3 +894,7 @@ The following chapter describes all requirements for `OTA dia routine control se
          - When secureboot is enabled (hobotboot.secureboot=1), diag_RID_C001_Start() sends
            DiagUpgradeStartReq with SECURE_DECRYPT_CONTAINER_PATH (/ota/bsw/update_dec.zip);
            otherwise SW_PACKAGE_PATH (/ota/bsw/update.zip) is used.
+         - When secureboot is enabled, diag_RID_C001_Start() performs a security verification
+           step (diagSecurityVerify()) before forwarding the request to FunctionManager.
+           If verification fails, m_rid_C001_LastResult is set to Failure (0x21) and the
+           routine returns a failure response immediately without sending DiagUpgradeStartReq.
