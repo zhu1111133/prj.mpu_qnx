@@ -761,7 +761,8 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
     return ret;
 }
 
-Bool DiagDownloadDid::JudgeFingerPrintF0FFWriteData(UInt8 month,
+Bool DiagDownloadDid::JudgeFingerPrintF0FFWriteData(UInt8 year,
+                                                    UInt8 month,
                                                     UInt8 day,
                                                     UInt8 hour,
                                                     UInt8 minute,
@@ -772,6 +773,10 @@ Bool DiagDownloadDid::JudgeFingerPrintF0FFWriteData(UInt8 month,
                                                     const Vector<UInt8>& supplierSpecificFingerPrintData,
                                                     const Vector<UInt8>& fotaMasterNodeSerialNumber) const
 {
+    if (year < UDS_F0FFCMD_YEARS_MIN_VALUE || year > UDS_F0FFCMD_YEARS_MAX_VALUE) {
+        Log_Error(m_paraRef.log) << "Fingerprint F0FF year is illegal! : " << static_cast<UInt32>(year);
+        return false;
+    }
     if (month < UDS_F184CMD_MONTHS_MIN_VALUE || month > UDS_F184CMD_MONTHS_MAX_VALUE) {
         Log_Error(m_paraRef.log) << "Fingerprint F0FF month is illegal! : " << static_cast<UInt32>(month);
         return false;
@@ -851,12 +856,14 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
             }
             else {
+                UInt8 decYear = 0;
                 UInt8 decMonth = 0;
                 UInt8 decDay = 0;
                 UInt8 decHour = 0;
                 UInt8 decMinute = 0;
                 UInt8 decSecond = 0;
-                if (!bcdToDec(fingerPrintDataWriting.month, decMonth)
+                if (!bcdToDec(fingerPrintDataWriting.year, decYear)
+                    || !bcdToDec(fingerPrintDataWriting.month, decMonth)
                     || !bcdToDec(fingerPrintDataWriting.day, decDay)
                     || !bcdToDec(fingerPrintDataWriting.hour, decHour)
                     || !bcdToDec(fingerPrintDataWriting.minute, decMinute)
@@ -864,7 +871,8 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
                     Log_Error(m_paraRef.log) << "Write fingerprint F0FF: BCD decode failed!";
                     promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
                 }
-                else if (JudgeFingerPrintF0FFWriteData(decMonth,
+                else if (JudgeFingerPrintF0FFWriteData(decYear,
+                                                  decMonth,
                                                   decDay,
                                                   decHour,
                                                   decMinute,

@@ -50,6 +50,8 @@ constexpr UInt8 UDS_F184CMD_YEARS_DEFAULT_VALUE = 0;
 constexpr UInt8 UDS_F184CMD_MONTHS_DEFAULT_VALUE = 1;
 constexpr UInt8 UDS_F184CMD_DAYS_DEFAULT_VALUE = 1;
 constexpr UInt8 UDS_F184CMD_FINGERPRINT_TOTAL_LEN = 10;
+constexpr UInt8 UDS_F0FFCMD_YEARS_MIN_VALUE = 0;
+constexpr UInt8 UDS_F0FFCMD_YEARS_MAX_VALUE = 99;
 constexpr UInt8 UDS_F0FFCMD_HOURS_MIN_VALUE = 0;
 constexpr UInt8 UDS_F0FFCMD_HOURS_MAX_VALUE = 23;
 constexpr UInt8 UDS_F0FFCMD_MINUTES_MIN_VALUE = 0;
@@ -92,7 +94,8 @@ private:
     void handleFingerPrintF0FFReadData(UInt8& year, UInt8& month, UInt8& day, UInt8& hour, UInt8& minute, UInt8& second, String& data);
     void handleSwVersionRead(String& data);
     Bool JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data) const;
-    Bool JudgeFingerPrintF0FFWriteData(UInt8 month,
+    Bool JudgeFingerPrintF0FFWriteData(UInt8 year,
+                                       UInt8 month,
                                        UInt8 day,
                                        UInt8 hour,
                                        UInt8 minute,

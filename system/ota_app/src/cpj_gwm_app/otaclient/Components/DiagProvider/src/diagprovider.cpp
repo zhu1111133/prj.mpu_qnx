@@ -303,7 +303,16 @@ UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransfer
     }
 
     if (bWorkModeInvalid) {
-        if (m_diagHandler) {
+        const WorkMode wm = static_cast<WorkMode>(udstransfile.workmode);
+        const bool dataFormatRequired = (wm == WorkMode::AddFile) || (wm == WorkMode::ReplaceFile) || (wm == WorkMode::ReadFile)
+                                        || (wm == WorkMode::ResumeFile);
+        if (dataFormatRequired && !isValidUds38DataFormatIdentifier(udstransfile.dataForamt)) {
+            Log_Error(m_paraRef.log) << "invalid dataFormatIdentifier for RequestFileTransfer: 0x"
+                                     << std::hex << static_cast<UInt32>(udstransfile.dataForamt);
+            uDS_38_RequestingtoTransferFileAck.setError(UDSMessage::UDSError::UDSNG);
+            uDS_38_RequestingtoTransferFileAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+        }
+        else if (m_diagHandler) {
             uDS_38_RequestingtoTransferFileAck = m_diagHandler->transferFile(udstransfile).get(); /*PRQA S 0469 ++*/
         }
         else {

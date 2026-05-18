@@ -138,6 +138,14 @@ enum class WorkMode : UInt16
     ResumeFile = 0x06,
 };
 
+// dataFormatIdentifier (GWM spec): only 0x00 (no compression, no encryption) is supported
+constexpr UInt8 UDS_38_DATA_FORMAT_NO_COMPRESSION_NO_ENCRYPTION = 0x00;
+
+inline bool isValidUds38DataFormatIdentifier(UInt8 dataFormat)
+{
+    return dataFormat == UDS_38_DATA_FORMAT_NO_COMPRESSION_NO_ENCRYPTION;
+}
+
 class UDS_34_RequestingtoDownload : public UDSMessage
 {
 public:
