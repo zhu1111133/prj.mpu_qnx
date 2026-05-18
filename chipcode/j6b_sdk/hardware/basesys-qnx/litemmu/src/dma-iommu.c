@@ -423,8 +423,8 @@ static int cookie_init_hw_msi_region(struct iommu_dma_cookie *cookie,
 static int iommu_dma_ranges_sort(void *priv, const struct list_head *a,
 		const struct list_head *b)
 {
-	struct resource_entry *res_a = list_entry(a, typeof(*res_a), node);
-	struct resource_entry *res_b = list_entry(b, typeof(*res_b), node);
+	struct resource_entry *res_a = list_entry(a, __typeof__(*res_a), node);
+	struct resource_entry *res_b = list_entry(b, __typeof__(*res_b), node);
 
 	return res_a->res->start > res_b->res->start;
 }

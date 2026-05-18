@@ -8,7 +8,7 @@ include $(MKFILES_ROOT)/qmacros.mk
 include $(PROJECT_ROOT)/pinfo.mk
 
 NAME=alog
-CCFLAGS := -O2 -Wno-format -Wno-unused-but-set-variable
+CCFLAGS += -O2 -Wno-format -Wno-unused-but-set-variable
 LDFLAGS = -fPIC -shared
 LIBS+=qh slog2 epoll regex socket eventfd
 

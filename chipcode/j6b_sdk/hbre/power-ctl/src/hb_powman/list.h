@@ -39,7 +39,7 @@
 
 #define container_of(ptr, type, member)                         \
 ({                                                              \
-        const __typeof(((type *)0)->member) *__p = (ptr);       \
+        const __typeof__(((type *)0)->member) *__p = (ptr);       \
         (type *)((uintptr_t)__p - offsetof(type, member));      \
 })
 
@@ -59,7 +59,7 @@ struct list_head {
 #define	barrier()			__asm__ __volatile__("": : :"memory")
 
 
-#define	ACCESS_ONCE(x)			(*(volatile __typeof(x) *)&(x))
+#define	ACCESS_ONCE(x)			(*(volatile __typeof__(x) *)&(x))
 
 #define	WRITE_ONCE(x,v) do {		\
 	barrier();			\
@@ -68,7 +68,7 @@ struct list_head {
 } while (0)
 
 #define	READ_ONCE(x) ({			\
-	__typeof(x) __var = ({		\
+	__typeof__(x) __var = ({		\
 		barrier();		\
 		ACCESS_ONCE(x);		\
 	});				\
@@ -169,13 +169,13 @@ list_del_init(struct list_head *entry)
 	(!list_empty(ptr) ? list_first_entry(ptr, type, member) : NULL)
 
 #define	list_next_entry(ptr, member)					\
-	list_entry(((ptr)->member.next), typeof(*(ptr)), member)
+	list_entry(((ptr)->member.next), __typeof__(*(ptr)), member)
 
 #define	list_safe_reset_next(ptr, n, member) \
 	(n) = list_next_entry(ptr, member)
 
 #define	list_prev_entry(ptr, member)					\
-	list_entry(((ptr)->member.prev), typeof(*(ptr)), member)
+	list_entry(((ptr)->member.prev), __typeof__(*(ptr)), member)
 
 #define	list_for_each(p, head)						\
 	for (p = (head)->next; p != (head); p = (p)->next)
@@ -184,39 +184,39 @@ list_del_init(struct list_head *entry)
 	for (p = (head)->next, n = (p)->next; p != (head); p = n, n = (p)->next)
 
 #define list_for_each_entry(p, h, field)				\
-	for (p = list_entry((h)->next, typeof(*p), field); &(p)->field != (h); \
-	    p = list_entry((p)->field.next, typeof(*p), field))
+	for (p = list_entry((h)->next, __typeof__(*p), field); &(p)->field != (h); \
+	    p = list_entry((p)->field.next, __typeof__(*p), field))
 
 #define list_for_each_entry_safe(p, n, h, field)			\
-	for (p = list_entry((h)->next, typeof(*p), field),		\
-	    n = list_entry((p)->field.next, typeof(*p), field); &(p)->field != (h);\
-	    p = n, n = list_entry(n->field.next, typeof(*n), field))
+	for (p = list_entry((h)->next, __typeof__(*p), field),		\
+	    n = list_entry((p)->field.next, __typeof__(*p), field); &(p)->field != (h);\
+	    p = n, n = list_entry(n->field.next, __typeof__(*n), field))
 
 #define	list_for_each_entry_from(p, h, field) \
 	for ( ; &(p)->field != (h); \
-	    p = list_entry((p)->field.next, typeof(*p), field))
+	    p = list_entry((p)->field.next, __typeof__(*p), field))
 
 #define	list_for_each_entry_continue(p, h, field)			\
 	for (p = list_next_entry((p), field); &(p)->field != (h);	\
 	    p = list_next_entry((p), field))
 
 #define	list_for_each_entry_safe_from(pos, n, head, member)			\
-	for (n = list_entry((pos)->member.next, typeof(*pos), member);		\
+	for (n = list_entry((pos)->member.next, __typeof__(*pos), member);		\
 	     &(pos)->member != (head);						\
-	     pos = n, n = list_entry(n->member.next, typeof(*n), member))
+	     pos = n, n = list_entry(n->member.next, __typeof__(*n), member))
 
 #define	list_for_each_entry_reverse(p, h, field)			\
-	for (p = list_entry((h)->prev, typeof(*p), field); &(p)->field != (h); \
-	    p = list_entry((p)->field.prev, typeof(*p), field))
+	for (p = list_entry((h)->prev, __typeof__(*p), field); &(p)->field != (h); \
+	    p = list_entry((p)->field.prev, __typeof__(*p), field))
 
 #define	list_for_each_entry_safe_reverse(p, n, h, field)		\
-	for (p = list_entry((h)->prev, typeof(*p), field),		\
-	    n = list_entry((p)->field.prev, typeof(*p), field); &(p)->field != (h); \
-	    p = n, n = list_entry(n->field.prev, typeof(*n), field))
+	for (p = list_entry((h)->prev, __typeof__(*p), field),		\
+	    n = list_entry((p)->field.prev, __typeof__(*p), field); &(p)->field != (h); \
+	    p = n, n = list_entry(n->field.prev, __typeof__(*n), field))
 
 #define	list_for_each_entry_continue_reverse(p, h, field) \
-	for (p = list_entry((p)->field.prev, typeof(*p), field); &(p)->field != (h); \
-	    p = list_entry((p)->field.prev, typeof(*p), field))
+	for (p = list_entry((p)->field.prev, __typeof__(*p), field); &(p)->field != (h); \
+	    p = list_entry((p)->field.prev, __typeof__(*p), field))
 
 #define	list_for_each_prev(p, h) for (p = (h)->prev; p != (h); p = (p)->prev)
 
@@ -462,23 +462,23 @@ static inline int list_is_last(const struct list_head *list,
 	((ptr) ? hlist_entry(ptr, type, member) : NULL)
 
 #define	hlist_for_each_entry(pos, head, member)				\
-	for (pos = hlist_entry_safe((head)->first, typeof(*(pos)), member);\
+	for (pos = hlist_entry_safe((head)->first, __typeof__(*(pos)), member);\
 	     pos;							\
-	     pos = hlist_entry_safe((pos)->member.next, typeof(*(pos)), member))
+	     pos = hlist_entry_safe((pos)->member.next, __typeof__(*(pos)), member))
 
 #define	hlist_for_each_entry_continue(pos, member)			\
-	for (pos = hlist_entry_safe((pos)->member.next, typeof(*(pos)), member); \
+	for (pos = hlist_entry_safe((pos)->member.next, __typeof__(*(pos)), member); \
 	     (pos);							\
-	     pos = hlist_entry_safe((pos)->member.next, typeof(*(pos)), member))
+	     pos = hlist_entry_safe((pos)->member.next, __typeof__(*(pos)), member))
 
 #define	hlist_for_each_entry_from(pos, member)				\
 	for (; (pos);								\
-	     pos = hlist_entry_safe((pos)->member.next, typeof(*(pos)), member))
+	     pos = hlist_entry_safe((pos)->member.next, __typeof__(*(pos)), member))
 
 #define	hlist_for_each_entry_safe(pos, n, head, member)			\
-	for (pos = hlist_entry_safe((head)->first, typeof(*(pos)), member); \
+	for (pos = hlist_entry_safe((head)->first, __typeof__(*(pos)), member); \
 	     (pos) && ({ n = (pos)->member.next; 1; });			\
-	     pos = hlist_entry_safe(n, typeof(*(pos)), member))
+	     pos = hlist_entry_safe(n, __typeof__(*(pos)), member))
 
 extern void list_sort(void *priv, struct list_head *head, int (*cmp)(void *priv,
     struct list_head *a, struct list_head *b));

@@ -41,6 +41,12 @@ if [  "$qnx" = "y" ]; then
             elif [ "$J6B" = "y" ] && [[ ! "$val" =~ -DCONFIG_ARCH_HOBOT_SOC_SIGIB=y ]]; then
                 val="$val-DCONFIG_ARCH_HOBOT_SOC_SIGIB=y"
             fi
+            if [ "$var" = "CCFLAGS" ]; then
+            	val="\"$val -std=c11 -D_QNX_SOURCE\""
+	    elif [ "$var" = "CXXFLAGS" ]; then
+            	val="\"$val -std=c++17 -D_QNX_SOURCE\""
+	    fi
+
         fi
 
         # set into .config

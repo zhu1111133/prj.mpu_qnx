@@ -41,12 +41,12 @@ typedef int64_t	ktime_t;
 
 #define FIELD_PREP(_mask, _val)						\
 ({								\
-	((typeof(_mask))(_val) << __bf_shf(_mask)) & (_mask);	\
+	((__typeof__(_mask))(_val) << __bf_shf(_mask)) & (_mask);	\
 })
 
 #define FIELD_GET(_mask, _reg)						\
 ({								\
-	(typeof(_mask))(((_reg) & (_mask)) >> __bf_shf(_mask));	\
+	(__typeof__(_mask))(((_reg) & (_mask)) >> __bf_shf(_mask));	\
 })
 
 #define ktime_get osal_time_get_ns
@@ -71,14 +71,14 @@ static inline int64_t ktime_add_us(const int64_t kt, const uint64_t usec)
 #define atomic_dec_return_release(ptr)	atomic_sub(ptr, 1)
 #define atomic_set_release(ptr, value)	atomic_store(ptr, value)
 #define atomic_cond_read_relaxed(ptr, cond_expr) ({	\
-	typeof(ptr) __PTR = (ptr);				\
-	typeof(*ptr) VAL;			\
+	__typeof__(ptr) __PTR = (ptr);				\
+	__typeof__(*ptr) VAL;			\
 	for (;;) {						\
 		VAL = READ_ONCE(*__PTR);			\
 		if (cond_expr)					\
 			break;					\
 	}							\
-	(typeof(*ptr))VAL;					\
+	(__typeof__(*ptr))VAL;					\
 })
 #define atomic_long_cond_read_relaxed(ptr, cond_expr)	atomic_cond_read_relaxed(ptr, cond_expr)
 #define smp_cond_load_relaxed(ptr, cond_expr)	atomic_cond_read_relaxed(ptr, cond_expr)
@@ -114,7 +114,7 @@ static inline int ilog2(unsigned int value)
 
 static inline void cpu_relax(void)
 {
-	asm volatile("yield" ::: "memory");
+	__asm__ volatile("yield" ::: "memory");
 }
 
 static inline unsigned long cmpxchg(void *ptr, unsigned long old, unsigned long new)

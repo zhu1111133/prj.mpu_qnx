@@ -68,14 +68,14 @@ typedef uint64_t phys_addr_t;
 #define ALIGN_MASK(x, mask)	(((x) + (mask)) & ~(mask))
 #define __ALIGN_KERNEL_MASK             ALIGN_MASK
 #define __ALIGN_MASK                    ALIGN_MASK
-#define __ALIGN_KERNEL(x, a)            __ALIGN_KERNEL_MASK(x, (typeof(x))(a) - 1)
+#define __ALIGN_KERNEL(x, a)            __ALIGN_KERNEL_MASK(x, (__typeof__(x))(a) - 1)
 
 /* a should be a power of 2 value */
-#define ALIGN(x, a)         ALIGN_MASK(x, (typeof(x))(a) - 1U)
+#define ALIGN(x, a)         ALIGN_MASK(x, (__typeof__(x))(a) - 1U)
 #define ALIGN_DOWN(x, a)    ALIGN((x) - ((a) - 1), (a))
-#define PTR_ALIGN(p, a)    ((typeof(p))ALIGN((unsigned long)(p), (a)))
+#define PTR_ALIGN(p, a)    ((__typeof__(p))ALIGN((unsigned long)(p), (a)))
 //coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
-#define IS_ALIGNED(x, a)   (((x) & ((typeof(x))(a) - 1UL)) == 0UL)
+#define IS_ALIGNED(x, a)   (((x) & ((__typeof__(x))(a) - 1UL)) == 0UL)
 #define PAGE_ALIGN(addr) ALIGN(addr, PAGE_SIZE)
 
 #define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))

@@ -325,7 +325,7 @@ init_one_cpuinfo(unsigned cpunum)
     /* Dump ID registers */
     uint64_t * const dump_space =
         &lsp.cpu.aarch64_idreg_dump.p->idreg[cpunum*AARCH64_IDDUMP_ENTRIES];
-    asm (
+    __asm__ (
         "mrs    x0, S3_0_C0_C1_0\n"
         "mrs    x1, S3_0_C0_C1_1\n"
         "stp    x0, x1, [%[dump]], #16\n"
