@@ -596,7 +596,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
         unittest_variants: ["ut_gcc_cpj_byd"]
-        splunk_upload: false
+        splunk_upload: true
         artifactory_upload: false
       taco:
         enabled: false
