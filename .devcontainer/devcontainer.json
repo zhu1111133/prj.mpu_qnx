@@ -22,6 +22,15 @@
 	"settings": {
 		"terminal.integrated.defaultProfile.linux": "bash"
 	},
+	"forwardPorts": [
+		8123
+	],
+	"portsAttributes": {
+		"8123": {
+			"label": "MPWebServer backend",
+			"onAutoForward": "notify"
+		}
+	},
 	// Add the IDs of extensions you want installed when the container is created.
 	"extensions": [
 		"twxs.cmake",
