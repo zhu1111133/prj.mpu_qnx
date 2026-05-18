@@ -29,15 +29,15 @@ namespace swupdate
 {
 namespace utl
 {
-UInt32 SourceLocation::getLine() const
+std::uint32_t SourceLocation::getLine() const
 {
     return m_line;
 }
-const Char* SourceLocation::getFilename() const
+const char* SourceLocation::getFilename() const
 {
     return m_filename;
 }
-const Char* SourceLocation::getFunction() const
+const char* SourceLocation::getFunction() const
 {
     return m_function;
 }

@@ -5,6 +5,7 @@
 #include "gtest/gtest.h"
 #include "fileUtility.hpp"
 
+
 namespace {
 
 using bosch::bsw::swupdate::utl::fileGetSize;
@@ -18,6 +19,7 @@ using bosch::bsw::swupdate::utl::File;
 using bosch::bsw::swupdate::utl::FileType;
 using bosch::bsw::swupdate::utl::deleteFile;
 using bosch::bsw::swupdate::utl::getCurrentPath;
+using bosch::bsw::swupdate::utl::unLockFile;
 
 class FileUtilityTest : public ::testing::Test
 {
@@ -108,6 +110,56 @@ TEST_F(FileUtilityTest, GetCurrentPathReturnsValidPath)
 {
     const auto path = getCurrentPath();
     EXPECT_FALSE(path.empty());
+}
+
+TEST_F(FileUtilityTest, FileGetSizeEmptyFilenameReturnsZero)
+{
+    EXPECT_EQ(fileGetSize(""), 0U);
+}
+
+TEST_F(FileUtilityTest, FileExistsEmptyFilenameReturnsFalse)
+{
+    EXPECT_FALSE(fileExists(""));
+}
+
+TEST_F(FileUtilityTest, FileGetDirEmptyOrTrailingSlash)
+{
+    EXPECT_EQ(fileGetDir(""), "");
+    EXPECT_EQ(fileGetDir("/path/to/dir/"), "/path/to/dir/");
+}
+
+TEST_F(FileUtilityTest, FileGetDirNoSlash)
+{
+    EXPECT_EQ(fileGetDir("filename.txt"), "filename.txt");
+}
+
+TEST_F(FileUtilityTest, FileGetNameEmptyOrTrailingSlash)
+{
+    EXPECT_EQ(fileGetName(""), "");
+    EXPECT_EQ(fileGetName("/path/"), "");
+}
+
+TEST_F(FileUtilityTest, FileGetNameNoSlash)
+{
+    EXPECT_EQ(fileGetName("filename.txt"), "filename.txt");
+}
+
+TEST_F(FileUtilityTest, UnLockFileWithInvalidFd)
+{
+    unLockFile(-1);
+    unLockFile(0);
+    SUCCEED();
+}
+
+TEST_F(FileUtilityTest, CreatePathWithExistingDir)
+{
+    EXPECT_TRUE(createPath("/tmp/fileUtility_test/newsubdir/file"));
+    rmdir("/tmp/fileUtility_test/newsubdir");
+}
+
+TEST_F(FileUtilityTest, CreatePathFailsOnInvalidPath)
+{
+    EXPECT_FALSE(createPath("/proc/0/invalid/deep/path/file"));
 }
 
 }  // namespace

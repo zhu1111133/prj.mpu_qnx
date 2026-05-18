@@ -997,7 +997,18 @@ struct DID_F184_FingerPrintDataWriting {
     UInt8 month{0};
     UInt8 day{0};
     Vector<UInt8> data;
-    Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
+    Bool deserialzeMsg(const Vector<UInt8>& msg) {
+        if (msg.size() >= 4U) {
+            supplierId = msg[0];
+            year = msg[1];
+            month = msg[2];
+            day = msg[3];
+            if (msg.size() > 4U) {
+                data.assign(msg.begin() + 4, msg.end());
+            }
+        }
+        return true;
+    }
 };
 struct DID_198D_SwVersionReadingAck {
     explicit DID_198D_SwVersionReadingAck(Vector<UInt8>) {}

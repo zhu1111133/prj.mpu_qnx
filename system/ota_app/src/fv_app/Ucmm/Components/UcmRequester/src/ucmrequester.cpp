@@ -126,7 +126,7 @@ void UCMRequester::reqTransferStart(Message& msg)
     ara::core::Future<ara::ucm::pkgmgr::OutputTransferStart> future = m_araproxy->TransferStart(ucmreq->getSize());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "Timeout at " << __func__ << ":" << __LINE__;
+        Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqTransferStart";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
     }
@@ -175,7 +175,7 @@ void UCMRequester::reqTransferData(Message& msg)
     ara::core::Future<ara::ucm::pkgmgr::OutputTransferData> future = m_araproxy->TransferData(ucmreq->getId(), ucmreq->getData(), ucmreq->getBlockCounter());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "Timeout at " << __func__ << ":" << __LINE__;
+        Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqTransferData";
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyCallTimeout);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
@@ -186,7 +186,7 @@ void UCMRequester::reqTransferData(Message& msg)
         const ara::ucm::pkgmgr::OutputTransferData& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
             /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-            Log_Error(m_paraRef.log) << __func__ << " TransferData error: " << static_cast<Int32>(out.error_code)
+            Log_Error(m_paraRef.log) << "UCMRequester::reqTransferData TransferData error: " << static_cast<Int32>(out.error_code)
                                      << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
             resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
         }
@@ -225,7 +225,7 @@ void UCMRequester::reqTransferExit(Message& msg)
     ara::core::Future<ara::ucm::pkgmgr::OutputTransferExit> future = m_araproxy->TransferExit(ucmreq->getId());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "Timeout at " << __func__ << ":" << __LINE__;
+        Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqTransferExit";
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyCallTimeout);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
@@ -239,12 +239,12 @@ void UCMRequester::reqTransferExit(Message& msg)
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputTransferExit& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
-            Log_Error(m_paraRef.log) << __func__ << " TransferExit error: " << static_cast<Int32>(out.error_code)
+            Log_Error(m_paraRef.log) << "UCMRequester::reqTransferExit TransferExit error: " << static_cast<Int32>(out.error_code)
                                      << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
             resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
         }
         else {
-            Log_Info(m_paraRef.log) << __func__ << " ok";
+            Log_Info(m_paraRef.log) << "UCMRequester::reqTransferExit ok";
         }
     }
     else {
@@ -284,7 +284,7 @@ void UCMRequester::reqProcessSwPackage(Message& msg)
     // Workaround: There is bug in ara::com communication between master and slave: if the method call needs more than 10 minutes, requester
     // never receives the response from provider. We wait less time than otaclient(30 minutes) here, then we won't block revert reqRevertProcessedSwPackages()
     if (future.wait_for(std::chrono::seconds(20 * 60)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "Timeout at(20 minutes) " << __func__ << ":" << __LINE__;
+        Log_Error(m_paraRef.log) << "Timeout at(20 minutes) UCMRequester::reqProcessSwPackage";
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyCallTimeout);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
@@ -294,12 +294,12 @@ void UCMRequester::reqProcessSwPackage(Message& msg)
         const ara::ucm::pkgmgr::OutputProcessSwPackage& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
             /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-            Log_Error(m_paraRef.log) << __func__ << " ProcessSwPackage error: " << static_cast<Int32>(out.error_code)
+            Log_Error(m_paraRef.log) << "UCMRequester::reqProcessSwPackage ProcessSwPackage error: " << static_cast<Int32>(out.error_code)
                                      << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
             resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
         }
         else {
-            Log_Info(m_paraRef.log) << __func__ << " ok";
+            Log_Info(m_paraRef.log) << "UCMRequester::reqProcessSwPackage ok";
         }
     }
     else {
@@ -336,7 +336,7 @@ void UCMRequester::reqRevertProcessedSwPackages(Message& msg)
     ara::core::Future<ara::ucm::pkgmgr::OutputRevertProcessedSwPackages> future = m_araproxy->RevertProcessedSwPackages();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "Timeout at(30 minutes) " << __func__ << ":" << __LINE__;
+        Log_Error(m_paraRef.log) << "Timeout at(30 minutes) UCMRequester::reqRevertProcessedSwPackages";
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyCallTimeout);
         getEvent().sendEvent(ucmreq->getSeqId(), EventId::EventFunctionManager, std::move(resMsg));
         return;
@@ -346,12 +346,12 @@ void UCMRequester::reqRevertProcessedSwPackages(Message& msg)
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputRevertProcessedSwPackages& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
-            Log_Error(m_paraRef.log) << __func__ << " RevertProcessedSwPackages error: " << static_cast<Int32>(out.error_code)
+            Log_Error(m_paraRef.log) << "UCMRequester::reqRevertProcessedSwPackages RevertProcessedSwPackages error: " << static_cast<Int32>(out.error_code)
                                      << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
             resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
         }
         else {
-            Log_Info(m_paraRef.log) << __func__ << " ok";
+            Log_Info(m_paraRef.log) << "UCMRequester::reqRevertProcessedSwPackages ok";
         }
     }
     else {
@@ -389,7 +389,7 @@ void UCMRequester::reqRollback(Message& msg)
     ara::core::Future<ara::ucm::pkgmgr::OutputRollback> future = m_araproxy->Rollback();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "Timeout at " << __func__ << ":" << __LINE__;
+        Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqRollback";
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyCallTimeout);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
@@ -398,12 +398,12 @@ void UCMRequester::reqRollback(Message& msg)
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputRollback& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
-            Log_Error(m_paraRef.log) << __func__ << " OutputRollback error: " << static_cast<Int32>(out.error_code)
+            Log_Error(m_paraRef.log) << "UCMRequester::reqRollback OutputRollback error: " << static_cast<Int32>(out.error_code)
                                      << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
             resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
         }
         else {
-            Log_Info(m_paraRef.log) << __func__ << " ok";
+            Log_Info(m_paraRef.log) << "UCMRequester::reqRollback ok";
         }
     }
     else {
@@ -440,7 +440,7 @@ void UCMRequester::reqActivate(Message& msg)
     ara::core::Future<ara::ucm::pkgmgr::OutputActivate> future = m_araproxy->Activate();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "Timeout at " << __func__ << ":" << __LINE__;
+        Log_Error(m_paraRef.log) << "Timeout at UCMRequester::reqActivate";
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyCallTimeout);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
@@ -449,12 +449,12 @@ void UCMRequester::reqActivate(Message& msg)
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputActivate& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
-            Log_Error(m_paraRef.log) << __func__ << " OutputActivate error: " << static_cast<Int32>(out.error_code)
+            Log_Error(m_paraRef.log) << "UCMRequester::reqActivate OutputActivate error: " << static_cast<Int32>(out.error_code)
                                      << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
             resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
         }
         else {
-            Log_Info(m_paraRef.log) << __func__ << " ok";
+            Log_Info(m_paraRef.log) << "UCMRequester::reqActivate ok";
         }
     }
     else {
@@ -492,7 +492,7 @@ void UCMRequester::reqFinish(Message& msg)
     ara::core::Future<ara::ucm::pkgmgr::OutputFinish> future = m_araproxy->Finish();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << "Timeout at(30 minutes) " << __func__ << ":" << __LINE__;
+        Log_Error(m_paraRef.log) << "Timeout at(30 minutes) UCMRequester::reqFinish";
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyCallTimeout);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
@@ -501,12 +501,12 @@ void UCMRequester::reqFinish(Message& msg)
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputFinish& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
-            Log_Error(m_paraRef.log) << __func__ << " OutputFinish error: " << static_cast<Int32>(out.error_code)
+            Log_Error(m_paraRef.log) << "UCMRequester::reqFinish OutputFinish error: " << static_cast<Int32>(out.error_code)
                                      << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
             resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
         }
         else {
-            Log_Info(m_paraRef.log) << __func__ << " ok";
+            Log_Info(m_paraRef.log) << "UCMRequester::reqFinish ok";
         }
     }
     else {

@@ -21,11 +21,10 @@
 
 #ifndef SOURCELOCATION_HPP
 #define SOURCELOCATION_HPP
+#include <cstdint>
 #include <string>
 #include <cstddef>
 #include <ostream>
-
-#include "typesdefine.hpp"
 
 namespace bosch
 {
@@ -47,7 +46,7 @@ public:
 	 * @param line
 	 * @return
 	 */
-    static constexpr SourceLocation current(const Char* filename = __builtin_FILE(), const Char* function = __builtin_FUNCTION(), UInt32 line = static_cast<UInt32>(__builtin_LINE()))
+    static constexpr SourceLocation current(const char* filename = __builtin_FILE(), const char* function = __builtin_FUNCTION(), std::uint32_t line = static_cast<std::uint32_t>(__builtin_LINE()))
     {
         return SourceLocation(filename, function, line);
     }
@@ -58,7 +57,7 @@ public:
 	 * @param function
 	 * @param line
 	 */
-    explicit constexpr SourceLocation(const Char* filename = __builtin_FILE(), const Char* function = __builtin_FUNCTION(), UInt32 line = static_cast<UInt32>(__builtin_LINE()))
+    explicit constexpr SourceLocation(const char* filename = __builtin_FILE(), const char* function = __builtin_FUNCTION(), std::uint32_t line = static_cast<std::uint32_t>(__builtin_LINE()))
     {
         m_filename = filename;
         m_function = function;
@@ -66,14 +65,14 @@ public:
     }
 
 public:
-    UInt32 getLine() const;
-    const Char* getFilename() const;
-    const Char* getFunction() const;
+    std::uint32_t getLine() const;
+    const char* getFilename() const;
+    const char* getFunction() const;
 
 private:
-    UInt32 m_line{0U};
-    const Char* m_filename{nullptr};
-    const Char* m_function{nullptr};
+    std::uint32_t m_line{0U};
+    const char* m_filename{nullptr};
+    const char* m_function{nullptr};
 };
 
 inline std::ostream& operator<<(std::ostream& os, const SourceLocation& location)
