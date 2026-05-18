@@ -57,6 +57,16 @@ genrule(
         $(location //chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/src:bl31_config_parse) -f "$@" > /dev/null 2>&1
 
         rm -f "$$OUT/hobot-j6b-bl31.dts.tmp"
+
+        # Mirror to native build output path
+        HR_TARGET_MODE=$${HR_TARGET_MODE:-debug}
+        if [ -n "$${HR_TOP_DIR}" ]; then
+            NATIVE_OUT=$$HR_TOP_DIR/out/$$HR_TARGET_MODE-qnx-64/build/hbbin/boot/j6b/bl31-dts
+        else
+            NATIVE_OUT=$$WSROOT/chipcode/j6b_sdk/out/$$HR_TARGET_MODE-qnx-64/build/hbbin/boot/j6b/bl31-dts
+        fi
+        mkdir -p $$NATIVE_OUT
+        cp "$@" $$NATIVE_OUT/hobot-j6b-bl31.dtb
     """,
     local = True,
     tools = ["//chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/src:bl31_config_parse"],

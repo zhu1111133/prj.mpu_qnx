@@ -23,6 +23,16 @@ genrule(
         WSROOT=$$PWD
         SRC=$$WSROOT/chipcode/j6b_sdk/hbbin/static_indicator_benchmark/src
         7z a "$@" "$$SRC"/* > /dev/null
+
+        # Mirror to native build output path
+        HR_TARGET_MODE=$${HR_TARGET_MODE:-debug}
+        if [ -n "$${HR_TOP_DIR}" ]; then
+            NATIVE_OUT=$$HR_TOP_DIR/out/$$HR_TARGET_MODE-qnx-64/build/hbbin/static_indicator_benchmark
+        else
+            NATIVE_OUT=$$WSROOT/chipcode/j6b_sdk/out/$$HR_TARGET_MODE-qnx-64/build/hbbin/static_indicator_benchmark
+        fi
+        mkdir -p $$NATIVE_OUT
+        cp "$@" $$NATIVE_OUT/
     """,
     local = True,
 )

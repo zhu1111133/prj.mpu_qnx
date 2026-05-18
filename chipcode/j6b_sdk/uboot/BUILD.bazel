@@ -6,8 +6,12 @@ The user only invokes:
   bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/uboot:uboot
 
 Outputs:
-  u-boot.bin       — main U-Boot image
-  u-boot-spl.bin   — SPL (secondary program loader)
+  u-boot.bin          — main U-Boot image
+  spl/u-boot-spl.bin  — SPL (secondary program loader)
+  u-boot-dtb.img      — U-Boot with embedded DT
+  u-boot-fit-dtb.bin  — FIT image with DT
+  u-boot-nodtb.bin    — U-Boot without DT
+  System.map          — symbol map
 """
 
 package(default_visibility = ["//visibility:public"])
@@ -24,14 +28,28 @@ genrule(
     ),
     outs = [
         "u-boot.bin",
-        "u-boot-spl.bin",
+        "spl/u-boot-spl.bin",
+        "u-boot-dtb.img",
+        "u-boot-fit-dtb.bin",
+        "u-boot-nodtb.bin",
+        "System.map",
     ],
     cmd = """
         set -e
         WSROOT=$$PWD
         UBOOT=$$WSROOT/chipcode/j6b_sdk/uboot
-        # Use absolute OUTDIR — $(@D) is relative to execroot, so it breaks after any cd.
-        OUTDIR=$$WSROOT/$(@D)
+
+        # Fixed output directory matching native build structure
+        if [ -n "$${HR_TOP_DIR}" ]; then
+            OUTDIR=$${HR_TOP_DIR}/out/$${HR_TARGET_MODE:-debug}-qnx-64/build/uboot
+        else
+            OUTDIR=$$WSROOT/chipcode/j6b_sdk/out/$${HR_TARGET_MODE:-debug}-qnx-64/build/uboot
+        fi
+        mkdir -p $$OUTDIR
+
+        # Resolve Bazel output dir to absolute path before any cd
+        BAZEL_OUTDIR=$$PWD/$(@D)
+        mkdir -p $$BAZEL_OUTDIR/spl
 
         # Out-of-tree build directory (avoids polluting source tree)
         BUILD_DIR=$$(mktemp -d)
@@ -40,9 +58,28 @@ genrule(
         make ARCH=arm O=$$BUILD_DIR hobot_j6b_mpc4_defconfig
         make ARCH=arm O=$$BUILD_DIR CROSS_COMPILE=$$CROSS_COMPILE -j$$(nproc)
 
-        cp $$BUILD_DIR/u-boot.bin         $$OUTDIR/u-boot.bin
-        cp $$BUILD_DIR/spl/u-boot-spl.bin $$OUTDIR/u-boot-spl.bin
+        # Copy full build tree to native output path and Bazel output directory
+        cp -a $$BUILD_DIR/. $$OUTDIR/
+        cp -a $$BUILD_DIR/. $$BAZEL_OUTDIR/
         rm -rf $$BUILD_DIR
+
+        # Deploy to target/deploy, mirroring native uboot build.sh
+        if [ -n "$${TARGET_DEPLOY_DIR}" ]; then
+            mkdir -p $${TARGET_DEPLOY_DIR}/uboot
+            mkdir -p $${TARGET_DEPLOY_DIR}/spl
+            cp $$OUTDIR/u-boot.bin $${TARGET_DEPLOY_DIR}/uboot/u-boot.bin
+            cp $$OUTDIR/spl/u-boot-spl.bin $${TARGET_DEPLOY_DIR}/spl/u-boot-spl.bin
+
+            # Generate u-boot.img.bin using mk_hb_img.py (matches package-step pre_cmd in uboot.json)
+            MK_HB_IMG=$$WSROOT/chipcode/j6b_sdk/build_tools/hobot_tools/secure_tools/mk_hb_img.py
+            PRIV_KEY=$${PART_CRYPT_KEY_PATH}/spl_rsa_common_img_priv.pem
+            PUB_KEY=$${PART_CRYPT_KEY_PATH}/spl_rsa_common_img_pub.der.sign
+            if [ -f "$$PRIV_KEY" ] && [ -f "$$PUB_KEY" ] && python3 -c "import fastecdsa" 2>/dev/null; then
+                python3 $$MK_HB_IMG $${TARGET_DEPLOY_DIR}/uboot/u-boot.bin \
+                    $${TARGET_DEPLOY_DIR}/uboot/u-boot.img.bin \
+                    $$PRIV_KEY 0xAB200000 1 $$PUB_KEY 0 0 3 BL33
+            fi
+        fi
     """,
     local = True,
     visibility = ["//visibility:public"],

@@ -1,0 +1,187 @@
+"""
+chipcode/j6b_sdk/optee — OP-TEE Trusted OS build wrapper.
+
+Build:
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/optee:optee_module
+"""
+
+package(default_visibility = ["//visibility:public"])
+
+OPTEE_TA_UUIDS = [
+    "7949bc6d-5955-4316-bfe3-739f69c04b0f",  # aead
+    "ff96edcf-bf0b-4422-90bd-a7221864fcc2",  # akcipher
+    "023f8f1a-292a-432b-8fc4-de8471358067",  # avb
+    "dcc75b9c-4af2-4067-ad6f-b6577be824ae",  # hb_secure_save
+    "7e53c7a0-d449-423e-8dce-7cb794236ddd",  # hb_secure_storage
+    "dd9f392e-b49d-450e-bffa-1791764777a5",  # kpp
+    "f1ea903b-847e-4a10-9eb5-ec87a4cf5280",  # md
+    "fd02c9da-306c-48c7-a49c-bbd827ae86ee",  # pkcs11
+    "e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304",  # skcipher
+    "f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c",  # trusted_keys
+]
+
+# ---------------------------------------------------------------------------
+# optee_build — native Make-based build wrapped by Bazel.
+# Mirrors optee/build.sh: build() + TA() + ta_dev_kit().
+# ---------------------------------------------------------------------------
+genrule(
+    name = "optee_build",
+    srcs = glob(
+        ["**"],
+        exclude = [
+            "**/*.pyc",
+            "**/__pycache__/**",
+            "BUILD.bazel",
+        ],
+    ),
+    outs = [
+        "conf.cmake",
+        "conf.mk",
+        "core/tee-pager_v2.bin",
+        "ta/aead/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta",
+        "ta/akcipher/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta",
+        "ta/avb/023f8f1a-292a-432b-8fc4-de8471358067.ta",
+        "ta/hb_secure_save/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta",
+        "ta/hb_secure_storage/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta",
+        "ta/kpp/dd9f392e-b49d-450e-bffa-1791764777a5.ta",
+        "ta/md/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta",
+        "ta/pkcs11/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta",
+        "ta/skcipher/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta",
+        "ta/trusted_keys/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta",
+        "export-ta_arm64/lib/libutee.a",
+    ],
+    cmd = """
+        set -e
+        WSROOT=$$PWD
+        OPTEE_DIR=$$WSROOT/chipcode/j6b_sdk/optee
+        
+        # Set defaults for environment variables if not provided
+        CROSS_COMPILE=$${CROSS_COMPILE:-}
+        HR_TARGET_PROJECT=$${HR_TARGET_PROJECT:-}
+        PART_CRYPT_KEY_PATH=$${PART_CRYPT_KEY_PATH:-}
+        USE_MINI_HSM=$${USE_MINI_HSM:-}
+        HR_TARGET_MODE=$${HR_TARGET_MODE:-debug}
+        TARGET_DEPLOY_DIR=$${TARGET_DEPLOY_DIR:-}
+        CC_VER_STR=$${CC_VER_STR:-}
+        HR_TOP_DIR=$${HR_TOP_DIR:-}
+
+        if [ -z "$$CROSS_COMPILE" ]; then
+            echo "ERROR: CROSS_COMPILE is unset." >&2; exit 1
+        fi
+        if [ -z "$$HR_TARGET_PROJECT" ]; then
+            echo "ERROR: HR_TARGET_PROJECT is unset." >&2; exit 1
+        fi
+        if [ -z "$$PART_CRYPT_KEY_PATH" ]; then
+            echo "ERROR: PART_CRYPT_KEY_PATH is unset." >&2; exit 1
+        fi
+        if [ ! -f "$$PART_CRYPT_KEY_PATH/optee/default_ta.pem" ]; then
+            echo "ERROR: Missing TA signing key: $$PART_CRYPT_KEY_PATH/optee/default_ta.pem" >&2; exit 1
+        fi
+
+        # Use fixed output directory matching native build structure
+        # Use HR_TOP_DIR if available, otherwise fall back to WSROOT
+        if [ -n "$$HR_TOP_DIR" ]; then
+            OUTDIR=$$HR_TOP_DIR/out/$$HR_TARGET_MODE-qnx-64/build/optee
+        else
+            OUTDIR=$$WSROOT/chipcode/j6b_sdk/out/$$HR_TARGET_MODE-qnx-64/build/optee
+        fi
+        mkdir -p $$OUTDIR
+
+        N=$$(getconf _NPROCESSORS_ONLN)
+
+        # Build release first (matching native build.sh)
+        make -C $$OPTEE_DIR -j$$N \
+            CROSS_COMPILE_ta_arm64=$${CROSS_COMPILE} \
+            PLATFORM=hobot \
+            PLATFORM_FLAVOR=$${HR_TARGET_PROJECT} \
+            ARCH=arm \
+            USE_MINI_HSM=$$USE_MINI_HSM \
+            TEE_CRYPTO_ENABLE=true \
+            TA_SIGN_KEY=$${PART_CRYPT_KEY_PATH}/optee/default_ta.pem \
+            O=$$OUTDIR DEBUG=0
+
+        # Save release binary to temp file before debug build overwrites it
+        RELEASE_PAGER=$$(mktemp)
+        cp $$OUTDIR/core/tee-pager_v2.bin $$RELEASE_PAGER
+
+        # Build debug (overwrites/adds to release build, matching native build.sh)
+        make -C $$OPTEE_DIR -j$$N \
+            CROSS_COMPILE_ta_arm64=$${CROSS_COMPILE} \
+            PLATFORM=hobot \
+            PLATFORM_FLAVOR=$${HR_TARGET_PROJECT} \
+            ARCH=arm \
+            USE_MINI_HSM=$$USE_MINI_HSM \
+            TEE_CRYPTO_ENABLE=true \
+            TA_SIGN_KEY=$${PART_CRYPT_KEY_PATH}/optee/default_ta.pem \
+            O=$$OUTDIR DEBUG=1
+
+        MODE=$${HR_TARGET_MODE:-debug}
+        if [ "$$MODE" != "debug" ] && [ "$$MODE" != "release" ]; then
+            echo "ERROR: HR_TARGET_MODE must be debug or release (got: $$MODE)" >&2; exit 1
+        fi
+
+        # Copy full OUTDIR tree to Bazel output directory (matches native build/optee/ structure)
+        TA_DIR=$$OUTDIR/ta
+        cp -a $$OUTDIR/. $(@D)/
+
+        # Use a temp directory for devkit staging — keeps OUTDIR clean (no devkit/ subdir)
+        DEVKIT_STAGE=$$(mktemp -d)
+        trap "rm -rf $$DEVKIT_STAGE; rm -f $$RELEASE_PAGER" EXIT
+        mkdir -p $$DEVKIT_STAGE/hobot_tee_devkit
+        cp -a $$OPTEE_DIR/external/hobot_tee_devkit/. $$DEVKIT_STAGE/hobot_tee_devkit
+        cp -a $$OUTDIR/export-ta_arm64 $$DEVKIT_STAGE/hobot_tee_devkit/
+
+        if command -v 7z > /dev/null 2>&1; then
+            (cd $$DEVKIT_STAGE && 7z a hobot_tee_devkit.7z hobot_tee_devkit/*)
+        else
+            echo "ERROR: 7z is required to package hobot_tee_devkit.7z" >&2; exit 1
+        fi
+        if [ -n "$${TARGET_DEPLOY_DIR}" ]; then
+            mkdir -p $${TARGET_DEPLOY_DIR}/optee/release
+            mkdir -p $${TARGET_DEPLOY_DIR}/optee/debug
+            
+            # Deploy release binary (saved to temp file before debug build)
+            cp $$RELEASE_PAGER $${TARGET_DEPLOY_DIR}/optee/release/tee-pager_v2.bin
+            
+            # Deploy debug binary
+            cp $$OUTDIR/core/tee-pager_v2.bin $${TARGET_DEPLOY_DIR}/optee/debug/tee-pager_v2.bin
+
+            mkdir -p $${TARGET_DEPLOY_DIR}/optee/$$MODE/ta
+            cp $$TA_DIR/aead/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta $${TARGET_DEPLOY_DIR}/optee/$$MODE/ta/
+            cp $$TA_DIR/akcipher/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta $${TARGET_DEPLOY_DIR}/optee/$$MODE/ta/
+            cp $$TA_DIR/avb/023f8f1a-292a-432b-8fc4-de8471358067.ta $${TARGET_DEPLOY_DIR}/optee/$$MODE/ta/
+            cp $$TA_DIR/hb_secure_save/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta $${TARGET_DEPLOY_DIR}/optee/$$MODE/ta/
+            cp $$TA_DIR/hb_secure_storage/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta $${TARGET_DEPLOY_DIR}/optee/$$MODE/ta/
+            cp $$TA_DIR/kpp/dd9f392e-b49d-450e-bffa-1791764777a5.ta $${TARGET_DEPLOY_DIR}/optee/$$MODE/ta/
+            cp $$TA_DIR/md/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta $${TARGET_DEPLOY_DIR}/optee/$$MODE/ta/
+            cp $$TA_DIR/pkcs11/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta $${TARGET_DEPLOY_DIR}/optee/$$MODE/ta/
+            cp $$TA_DIR/skcipher/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta $${TARGET_DEPLOY_DIR}/optee/$$MODE/ta/
+            cp $$TA_DIR/trusted_keys/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta $${TARGET_DEPLOY_DIR}/optee/$$MODE/ta/
+
+            mkdir -p $${TARGET_DEPLOY_DIR}/optee/$$MODE
+            cp $$DEVKIT_STAGE/hobot_tee_devkit.7z $${TARGET_DEPLOY_DIR}/optee/$$MODE/
+        fi
+
+        if [ -n "$${CC_VER_STR}" ] && [ "$${CC_VER_STR}" = "qnx" ] && [ -n "$${HR_TOP_DIR}" ]; then
+            mkdir -p $${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz
+            cp $$TA_DIR/aead/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta $${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz/
+            cp $$TA_DIR/akcipher/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta $${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz/
+            cp $$TA_DIR/avb/023f8f1a-292a-432b-8fc4-de8471358067.ta $${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz/
+            cp $$TA_DIR/hb_secure_save/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta $${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz/
+            cp $$TA_DIR/hb_secure_storage/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta $${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz/
+            cp $$TA_DIR/kpp/dd9f392e-b49d-450e-bffa-1791764777a5.ta $${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz/
+            cp $$TA_DIR/md/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta $${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz/
+            cp $$TA_DIR/pkcs11/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta $${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz/
+            cp $$TA_DIR/skcipher/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta $${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz/
+            cp $$TA_DIR/trusted_keys/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta $${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz/
+        fi
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "optee_module",
+    srcs = [":optee_build"],
+    visibility = ["//visibility:public"],
+)

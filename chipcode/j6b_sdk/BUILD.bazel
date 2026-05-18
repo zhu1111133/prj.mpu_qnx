@@ -17,6 +17,8 @@ filegroup(
         "//chipcode/j6b_sdk/external:external_module",
         # hbbin components (boot, qnxdts, ddr, mcubin, fpt, hsm, keyimage, static_config, misc, scp, r52stl, benchmark)
         "//chipcode/j6b_sdk/hbbin:hbbin_module",
+        # OP-TEE Trusted OS and Trusted Applications (genrule wrapping make)
+        "//chipcode/j6b_sdk/optee:optee_module",
         # U-Boot bootloader (genrule wrapping make)
         "//chipcode/j6b_sdk/uboot:uboot_module",
     ],

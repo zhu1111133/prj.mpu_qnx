@@ -38,6 +38,10 @@ build:qnx_aarch64 --action_env=CROSS_COMPILE
 build:qnx_aarch64 --action_env=KCFLAGS
 build:qnx_aarch64 --action_env=RB_CUSTOMER_NAME
 build:qnx_aarch64 --action_env=HR_BASE_BOARD_TYPE
+# optee: toolchain, KMS key selection, customer name
+build:qnx_aarch64 --action_env=USE_MINI_HSM
+build:qnx_aarch64 --action_env=CC_VER_STR
+build:qnx_aarch64 --action_env=HR_TOP_DIR
 
 # Debug: verbose subcommands + sandbox inspection
 common:debug --output_filter=ALL
