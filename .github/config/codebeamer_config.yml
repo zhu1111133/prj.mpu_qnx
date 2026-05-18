@@ -1,0 +1,63 @@
+# Copyright (C) 2025-2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+# Common configuration for all projects
+common:
+  ARTIFACTORY_URL: https://artifactory-02.boschdevcloud.com/
+  CODEBEAMER_API_URL: https://ews-emea.api.bosch.com/engineering/software/codebeamer
+  DOCKER_REGISTRY: artifactory-02.boschdevcloud.com
+  TARGET_FILE_NAME: uploaded_baseline_list.json
+  TARGET_DIR: _generated/needs/
+  TARGET_DIR_ARCHIVE: needs.tar
+
+# Project-specific configuration
+projects:
+  ppj_fvg4:
+    ARTIFACTORY_REPOSITORY: mpc4-generic-develop-local/prj.mpu_qnx/docs-as-code/codebeamer/prod/ppj_fvg4/schema_v
+    TRACKER_FILE: customers/ppj_fvg4/codebeamer_configs/codebeamer_trackers.yaml
+    CONFIG_FILE: customers/ppj_fvg4/codebeamer_configs/config.json
+
+  # isuzu:
+  #   ARTIFACTORY_REPOSITORY: mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/codebeamer/prod/isuzu/schema_v
+  #   TRACKER_FILE: cpj_isuzu/codebeamer_configs/codebeamer_trackers.yaml
+  #   CONFIG_FILE: cpj_isuzu/codebeamer_configs/config.json
+
+  # nissan:
+  #   ARTIFACTORY_REPOSITORY: mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/codebeamer/prod/nissan/schema_v
+  #   TRACKER_FILE: cpj_nissan/codebeamer_configs/codebeamer_trackers.yaml
+  #   CONFIG_FILE: cpj_nissan/codebeamer_configs/config.json
+
+  # msil:
+  #   ARTIFACTORY_REPOSITORY: mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/codebeamer/prod/msil/schema_v
+  #   TRACKER_FILE: cpj_msil/codebeamer_configs/codebeamer_trackers.yaml
+  #   CONFIG_FILE: cpj_msil/codebeamer_configs/config.json
+
+  # chery:
+  #   ARTIFACTORY_REPOSITORY: mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/codebeamer/prod/chery/schema_v
+  #   TRACKER_FILE: cpj_chery/codebeamer_configs/codebeamer_trackers.yaml
+  #   CONFIG_FILE: cpj_chery/codebeamer_configs/config.json
+
+  # gwm:
+  #   ARTIFACTORY_REPOSITORY: mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/codebeamer/prod/gwm/schema_v
+  #   TRACKER_FILE: cpj_gwm/codebeamer_configs/codebeamer_trackers.yaml
+  #   CONFIG_FILE: cpj_gwm/codebeamer_configs/config.json
+
+  # jetour:
+  #   ARTIFACTORY_REPOSITORY: mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/codebeamer/prod/jetour/schema_v
+  #   TRACKER_FILE: cpj_jetour/codebeamer_configs/codebeamer_trackers.yaml
+  #   CONFIG_FILE: cpj_jetour/codebeamer_configs/config.json
+
+  # jetour_2box:
+  #   ARTIFACTORY_REPOSITORY: mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/jetour/codebeamer/schema_v
+  #   TRACKER_FILE: cpj_jetour_2box/codebeamer_configs/codebeamer_trackers.yaml
+  #   CONFIG_FILE: cpj_jetour_2box/codebeamer_configs/config.json
+  #   files_pattern: .github/config/patterns/cpj_jetour_2box.txt
+
+  # byd:
+  #   ARTIFACTORY_REPOSITORY: mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/codebeamer/prod/byd/schema_v
+  #   TRACKER_FILE: cpj_byd/codebeamer_configs/codebeamer_trackers.yaml
+  #   CONFIG_FILE: cpj_byd/codebeamer_configs/config.json
