@@ -189,14 +189,17 @@ void EnableOTA(void)
     }
 }
 
-// SRAM_Reserved partition (Bosch reserved): the MCU publishes the current
-// stm_apuSoc0States_ten enum value here so the MPU diag app can detect when
-// the ECU has entered programming/reprogramming mode without going through a
-// temporary file (/ota/ota_mode_signature.txt).
+// SRAM_Reserved partition (Bosch reserved): the MCU publishes a 4-byte magic
+// word at this address so the MPU diag app can detect when the ECU has entered
+// programming/reprogramming mode.  This supplements the legacy file-based
+// handshake (/ota/ota_mode_signature.txt) which is still required by init.sh
+// and the OTA app.
+//   Valid  (set)   = 0x6C6C6C6C  → programming mode active
+//   Invalid(clear) = 0xC6C6C6C6  → programming mode not active
 constexpr std::uintptr_t kSramReprogrammingFlagAddr{0x3FFFF000U};
-constexpr std::size_t    kSramReprogrammingFlagSize{0x1000U}; // 4K
-constexpr std::uint32_t  kStmReprogrammingWord{
-    static_cast<std::uint32_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0OnProgramming_e)};
+constexpr std::size_t    kSramReprogrammingFlagSize{0x1000U}; // 4K (page-aligned)
+constexpr std::uint32_t  kSramValidWord{0x6C6C6C6CU};   // programming mode set
+constexpr std::uint32_t  kSramInvalidWord{0xC6C6C6C6U}; // programming mode clear
 
 //PRQA S 2410 ++
 // Maps the SRAM_Reserved region via /dev/mem and reads the 32-bit STM state
@@ -240,9 +243,8 @@ bool ReadStmStateFromSram(std::uint32_t& outValue)
 //PRQA S 2410 --
 
 //PRQA S 2410 ++
-// Returns true when the STM state word in SRAM equals stm_apuSoc0OnProgramming_e
-// (kStmReprogrammingWord). When true, logs that the ECU is currently in
-// reprogramming mode.
+// Returns true when the SRAM magic word equals kSramValidWord (0x6C6C6C6C),
+// indicating the MCU has set the ECU into programming/reprogramming mode.
 bool IsReprogrammingModeActive(void)
 {
     std::uint32_t value{0U};
@@ -250,12 +252,22 @@ bool IsReprogrammingModeActive(void)
 
     if (ReadStmStateFromSram(value))
     {
-        if (value == kStmReprogrammingWord)
+        if (value == kSramValidWord)
         {
-            std::cout << "[DIAG]: ECU is in reprogramming mode "
-                      << "(stm_apuSoc0OnProgramming_e=" << kStmReprogrammingWord
-                      << ")." << std::endl;
+            std::cout << "[DIAG]: SRAM programming-mode flag is SET (0x"
+                      << std::hex << kSramValidWord << std::dec
+                      << "). ECU is in reprogramming mode." << std::endl;
             active = true;
+        }
+        else if (value == kSramInvalidWord)
+        {
+            // Expected "clear" state — programming mode not active.
+        }
+        else
+        {
+            std::cerr << "[DIAG]: SRAM at 0x" << std::hex << kSramReprogrammingFlagAddr
+                      << " contains unexpected value 0x" << value << std::dec
+                      << ". Treating as programming-mode inactive." << std::endl;
         }
     }
 

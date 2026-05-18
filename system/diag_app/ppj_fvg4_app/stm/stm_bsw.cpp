@@ -208,7 +208,7 @@ void RegisterStmControllerStartupNotifier()
 /**
  * @brief Starts the dedicated HR IPC worker thread for Controller sleep handling.
  *
- * The thread loops, calling ProcessControllerSleepRequest() on each iteration,
+ * The thread loops, calling ProcessControllerRequest() on each iteration,
  * until @p stopMain is set to true. On reception of a shutdown request from
  * the MCU (via ch6), it sends an ACK over ch7 and triggers the SM_CORE
  * Controller -> S_ShutdownVrte transition.
@@ -223,7 +223,7 @@ std::thread StartStmHrIpcWorker(std::atomic<bool>& stopMain)
     {
         while (!stopMain.load())
         {
-            ProcessControllerSleepRequest();
+            ProcessControllerRequest();
         }
     });
 }
@@ -432,7 +432,7 @@ IpcResult NotifyControllerRunningToMcu()
 }
 
 /**
- * @brief Polls ch6 for a sleep/shutdown request from the MCU and handles it.
+ * @brief Polls ch6 for MCU messages and dispatches them.
  *
  * Called repeatedly by the HR IPC worker thread. On each invocation:
  *  -# Returns immediately if the Controller SM is not yet ready.
@@ -440,9 +440,11 @@ IpcResult NotifyControllerRunningToMcu()
  *  -# If a valid sleep request (stm_apuSoc0ShutdownOngoing_e = 7) is received,
  *     sends an ACK over ch7, then calls SMManager::ControllerInstance().TriggerToOff()
  *     to request SM_CORE -> S_ShutdownVrte.
+ *  -# If a reprogramming notification (stm_apuSoc0OnProgramming_e = 5) is received,
+ *     logs the event and returns (OTA flow handled by diag session path).
  *  -# Logs and ignores unrecognised messages.
  */
-void ProcessControllerSleepRequest()
+void ProcessControllerRequest()
 {
     if (!SMManager::ControllerInstance().IsReady())
     {
@@ -456,53 +458,49 @@ void ProcessControllerSleepRequest()
         return;
     }
 
-    // Reprogramming-mode notification (stm_apuSoc0OnProgramming_e = 5):
-    // The MCU may signal that the ECU has entered reprogramming mode. In that
-    // case we just log it and return; the actual OTA/programming flow is driven
-    // by the diagnostic session path.
-    if (IsReprogrammingModeMessage(recv_buf))
+    if (IsSleepRequestMessage(recv_buf))
     {
-        std::cout << "[STM-IPC] ECU is in reprogramming mode "
-                  << "(stm_apuSoc0OnProgramming_e=" << kStmReprogrammingWord
-                  << ") notification received from MCU." << std::endl;
-        return;
-    }
+        // Sleep/shutdown request (stm_apuSoc0ShutdownOngoing_e = 7):
+        // Send ACK to MCU and trigger SM_CORE -> S_ShutdownVrte.
+        const std::vector<std::uint8_t> ack_msg = BuildLe32Payload(kStmShutdownOngoingWord);
+        const IpcResult ack_ret = stm_ipc_send_msg(ack_msg);
+        if (ack_ret == IpcResult::Ok)
+        {
+            std::cout << "[STM-IPC] Sleep ACK sent (stm_apuSoc0ShutdownOngoing_e=7) to MCU."
+                      << std::endl;
+        }
+        else
+        {
+            std::cerr << "[STM-IPC] ERROR: Failed to send sleep ACK to MCU (ret="
+                      << static_cast<std::uint32_t>(ack_ret)
+                      << ")." << std::endl;
+        }
 
-    if (!IsSleepRequestMessage(recv_buf))
-    {
-        std::cerr << "[STM-IPC] Unknown message from MCU (expected sleep request 0x"
-                  << std::hex
-                  << kStmSleepShutdownRequestWord
-                  << " or reprogramming 0x"
-                  << kStmReprogrammingWord
-                  << std::dec
-                  << " as 4-byte enum). Received message size: "
-                  << recv_buf.size() << " bytes" << std::endl;
-        std::cerr << "[STM-IPC-DEBUG] Ignoring." << std::endl;
-        return;
-    }
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
 
-    const std::vector<std::uint8_t> ack_msg = BuildLe32Payload(kStmShutdownOngoingWord);
-    const IpcResult ack_ret = stm_ipc_send_msg(ack_msg);
-    if (ack_ret == IpcResult::Ok)
-    {
-        std::cout << "[STM-IPC] Sleep ACK sent (stm_apuSoc0ShutdownOngoing_e=7) to MCU."
+        std::cout << "[STM-IPC] Requesting SM_CORE -> S_ShutdownVrte." << std::endl;
+        (void)SMManager::ControllerInstance().TriggerToOff();
+
+        std::cout << "[STM-IPC] Shutdown triggered. Waiting for STM/EM managed shutdown sequence."
                   << std::endl;
+    }
+    else if (IsReprogrammingModeMessage(recv_buf))
+    {
+        // Reprogramming-mode notification (stm_apuSoc0OnProgramming_e = 5):
+        // The MCU signals that the ECU has entered reprogramming mode.
+        // Log and return; actual OTA/programming flow is driven by the diagnostic session path.
+        std::cout << "[STM-IPC] Reprogramming mode notification received from MCU "
+                  << "(stm_apuSoc0OnProgramming_e=" << kStmReprogrammingWord
+                  << ")." << std::endl;
     }
     else
     {
-        std::cerr << "[STM-IPC] ERROR: Failed to send sleep ACK to MCU (ret="
-                  << static_cast<std::uint32_t>(ack_ret)
-                  << ")." << std::endl;
+        std::cerr << "[STM-IPC] Unknown message from MCU (expected sleep 0x"
+                  << std::hex << kStmSleepShutdownRequestWord
+                  << " or reprogramming 0x" << kStmReprogrammingWord
+                  << std::dec << " as 4-byte LE payload). Received "
+                  << recv_buf.size() << " bytes. Ignoring." << std::endl;
     }
-
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
-
-    std::cout << "[STM-IPC] Requesting SM_CORE -> S_ShutdownVrte." << std::endl;
-    (void)SMManager::ControllerInstance().TriggerToOff();
-
-    std::cout << "[STM-IPC] Shutdown triggered. Waiting for STM/EM managed shutdown sequence."
-              << std::endl;
 }
 
 } // namespace stm

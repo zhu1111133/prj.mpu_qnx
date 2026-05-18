@@ -128,12 +128,13 @@ IpcResult stm_ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_le
 IpcResult NotifyControllerRunningToMcu();
 
 /**
- * @brief Polls ch6 once for a sleep/shutdown request and handles it.
+ * @brief Polls ch6 once for MCU messages (sleep/shutdown or reprogramming) and handles them.
  *
  * Called repeatedly by the HR IPC worker thread. On a valid sleep request,
  * sends an ACK over ch7 and triggers SM_CORE -> S_ShutdownVrte.
+ * On a reprogramming notification, logs and returns.
  */
-void ProcessControllerSleepRequest();
+void ProcessControllerRequest();
 
 } // namespace stm
 
