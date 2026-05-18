@@ -305,10 +305,7 @@
 [uid=0 gid=0 type=dir dperms=0755] /app/secmanager/bin 
 [uid=0 gid=0 perms=0755] /app/secmanager/bin/keyinject_app=${DEPLOY_BSW_DIR}/app/secmanager/bin/keyinject_app
 [uid=0 gid=0 type=dir dperms=0755] /app/secmanager/etc
-[uid=0 gid=0 perms=0755] /app/secmanager/etc/Sec_ipcfhal_config.json=${DEPLOY_BSW_DIR}/app/secmanager/bin/Sec_ipcfhal_config.json 
-[uid=0 gid=0 type=dir dperms=0755] /app/emmcdvtestapp
-[uid=0 gid=0 type=dir dperms=0755] /app/emmcdvtestapp/bin
-[uid=0 gid=0 perms=0755] /app/emmcdvtestapp/bin/emmcdvtestapp=${DEPLOY_BSW_DIR}/app/emmcdvtestapp/bin/emmcdvtestapp 
+[uid=0 gid=0 perms=0755] /app/secmanager/etc/Sec_ipcfhal_config.json=${DEPLOY_BSW_DIR}/app/secmanager/etc/Sec_ipcfhal_config.json 
 
 [uid=0 gid=0 type=dir dperms=0755] /eth
 [uid=0 gid=0 perms=0755] /eth/defaultip.sh=${DEPLOY_BSW_DIR}/eth/defaultip.sh
