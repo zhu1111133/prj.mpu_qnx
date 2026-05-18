@@ -1,0 +1,10 @@
+root::0:root
+sshd::6:sshd
+nobody::3000:
+qnxuser::__QNXUSER_GID__:qnxuser
+user1::__USER1_GID__:user1
+user2::__USER2_GID__:user2
+user3::__USER3_GID__:user3
+user4::__USER4_GID__:user4
+user5::__USER5_GID__:user5
+user6::__USER6_GID__:user6

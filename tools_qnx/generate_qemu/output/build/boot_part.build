@@ -1,0 +1,5 @@
+[search=/home/tor6hc/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le:/home/tor6hc/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys:/home/tor6hc/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx:.]
+[num_sectors=*80]
+[+dupignore]
+/.boot/qnx_sdp.ifs=output/ifs.bin
+[+optional]
