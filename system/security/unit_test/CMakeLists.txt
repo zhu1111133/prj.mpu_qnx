@@ -10,17 +10,18 @@ cmake_minimum_required(VERSION 3.21)
 #                           add_gtest_rabbit()
 # -----------------------------------------------------------------------
 
-set(KEYINJECT_ROOT  ${CMAKE_CURRENT_SOURCE_DIR}/../keyinjection)
 set(KEYINJECT_TEST_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
 set(KEYINJECT_STUB_ROOT ${KEYINJECT_TEST_ROOT}/stub)
+get_filename_component(KEYINJECT_APP_ROOT "${KEYINJECT_TEST_ROOT}/../keyinjection/app"    REALPATH)
+get_filename_component(KEYINJECT_LIB_ROOT "${KEYINJECT_TEST_ROOT}/../keyinjection/lib"    REALPATH)
 
 # -----------------------------------------------------------------------
 # Static library: SUT source compiled with stub headers taking precedence
 # over the real SDK headers via BEFORE in target_include_directories.
 # -----------------------------------------------------------------------
 add_library(keyinjection_ut STATIC
-    ${KEYINJECT_ROOT}/lib/src/security_app_rpmb_keyinjection.cpp
-    ${KEYINJECT_STUB_ROOT}/stubs.cpp
+   ${KEYINJECT_LIB_ROOT}/src/security_app_rpmb_keyinjection.cpp
+   ${KEYINJECT_STUB_ROOT}/stubs.cpp
 )
 
 target_compile_definitions(keyinjection_ut PRIVATE SIOCGDRVSPEC=0x89F0)
@@ -30,7 +31,7 @@ target_compile_definitions(keyinjection_ut PRIVATE SIOCGDRVSPEC=0x89F0)
 target_include_directories(keyinjection_ut
     PUBLIC
         ${KEYINJECT_STUB_ROOT}          # stub headers (hb_st_key_manager.h etc.)
-        ${KEYINJECT_ROOT}/lib/inc       # security_app_rpmb_keyinjection.hpp
+        ${KEYINJECT_LIB_ROOT}/inc      # security_app_rpmb_keyinjection.hpp
 )
 
 # -----------------------------------------------------------------------
@@ -41,8 +42,8 @@ add_gtest_rabbit(
     TEST_SOURCES
         ${KEYINJECT_TEST_ROOT}/security_app_rpmb_keyinjection_unittest.cpp
     SOURCES_UNDER_TEST
-        ${KEYINJECT_ROOT}/lib/inc/security_app_rpmb_keyinjection.hpp
-        ${KEYINJECT_ROOT}/lib/src/security_app_rpmb_keyinjection.cpp
+        ${KEYINJECT_LIB_ROOT}/inc/security_app_rpmb_keyinjection.hpp
+        ${KEYINJECT_LIB_ROOT}/src/security_app_rpmb_keyinjection.cpp
     LIBRARIES
         keyinjection_ut
         int::unittest_settings
@@ -62,7 +63,7 @@ add_gtest_rabbit(
     TEST_SOURCES
         ${KEYINJECT_TEST_ROOT}/main_unittest.cpp
     SOURCES_UNDER_TEST
-        ${KEYINJECT_ROOT}/app/main.cpp
+       ${KEYINJECT_APP_ROOT}/main.cpp
     LIBRARIES
         keyinjection_ut
         int::unittest_settings

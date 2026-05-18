@@ -209,4 +209,4 @@ stages:
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
       ARTIFACT_PATH: $(artifactory_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
-    #  ./build.sh -P cpj_chery_e0va -d true -s ${{parameters.sw_release_version}}
+    #  ./build.sh -P cpj_chery -v e0va -d true -s ${{parameters.sw_release_version}}

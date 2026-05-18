@@ -27,6 +27,7 @@
 #include <memory>
 #include <ostream>
 #include <cstdint>
+#include "otaclient_cmdline.hpp"
 // PRQA S 5003, 2442 EOF 
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
@@ -45,41 +46,6 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
     return out.str();
 }
 
-bosch::bsw::UInt8 getSecureBootStatus()
-{
-    const char* const path = "/sys/class/boardinfo/cmdline";
-    std::ifstream file(path);
-
-    if (!file.is_open()) {
-        return 2;
-    }
-
-    std::string cmdline;
-    std::getline(file, cmdline);
-    file.close();
-
-    const std::string key = "hobotboot.secureboot=";
-    const size_t pos = cmdline.find(key);
-    if (pos == std::string::npos) {
-        return 3;
-    }
-
-    const size_t val_pos = pos + key.length();
-    if (val_pos >= cmdline.size()) {
-        return 4;
-    }
-
-    const char c = cmdline[val_pos];
-    if (c == '0') {
-        return 0;
-    }
-    else
-    {
-        return 1;
-    }
-
-    return 5;
-}
 }  // namespace
 
 namespace bosch
@@ -131,25 +97,30 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
-        const UInt8 SecureBootMode = getSecureBootStatus();
-        Log_Info(m_paraRef.log) << "Start() Security signature get SecureBootMode"<< static_cast<int>(SecureBootMode);
-        if(SecureBootMode != 1U)
-        {
-            Log_Info(m_paraRef.log) << "Start() non-secure boot mode";
+        const auto secureboot_result = ota_is_secureboot();
+        if (secureboot_result.is_secureboot == false) {
+            if (secureboot_result.error != CmdlineParseError::Success) {
+                Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", skip signature verify and return success";
+            } else {
+                Log_Warn(m_paraRef.log) << "Secure boot disabled, skip signature verify and return success";
+            }
             RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
             Vector<UInt8> data{riddd02SigVerify.getPayload()};
-
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
+            Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
+            Log_Trace(m_paraRef.log) << toString(data);
+            break;
         } else {
-            Log_Info(m_paraRef.log) << "Start() secure boot mode";
+            Log_Info(m_paraRef.log) << "Secure boot enabled, start signature verify";
             auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
             Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput); 
+            Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
+            Log_Trace(m_paraRef.log) << toString(data);
+            break;
         }
-        Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
-        break;
     }
     case RID_VERSION_INSTALLATION: {
         // Response data of positive respone message

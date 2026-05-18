@@ -9,6 +9,7 @@
 
 cmake_minimum_required(VERSION 3.12)
 project(SecurityFirewall_CPJ_Chery)
+get_filename_component(REPO_ROOT_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../../../.." ABSOLUTE)
 
 message(STATUS "CPJ Chery Customer-Specific Firewall Configuration")
 
@@ -34,12 +35,36 @@ else()
     endif()
 endif()
 
-set(QNX_INSTALL_PATH "$ENV{HR_TOP_DIR}/install/etc")
+# Plant firewall file used by IFS image packaging.
+set(FIREWALL_PLANT_SOURCE_FILE "${CMAKE_CURRENT_SOURCE_DIR}/../../platform/pf_plant.conf")
+if(NOT EXISTS "${FIREWALL_PLANT_SOURCE_FILE}")
+    message(WARNING "Plant firewall config not found at ${FIREWALL_PLANT_SOURCE_FILE}, using ${FIREWALL_SOURCE_FILE}")
+    set(FIREWALL_PLANT_SOURCE_FILE "${FIREWALL_SOURCE_FILE}")
+endif()
+
+# Prefer build-provided HR_TOP_DIR; otherwise derive from repository root.
+if(DEFINED ENV{HR_TOP_DIR} AND NOT "$ENV{HR_TOP_DIR}" STREQUAL "")
+    set(QNX_INSTALL_PATH "$ENV{HR_TOP_DIR}/install/etc")
+    message(STATUS "Using HR_TOP_DIR from environment: $ENV{HR_TOP_DIR}")
+else()
+    set(QNX_INSTALL_PATH "${REPO_ROOT_PATH}/chipcode/j6b_sdk/install/etc")
+    message(STATUS "HR_TOP_DIR not set, using fallback install path: ${QNX_INSTALL_PATH}")
+endif()
+
+# Ensure target directory exists
+add_custom_command(
+    OUTPUT ${QNX_INSTALL_PATH}
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${QNX_INSTALL_PATH}
+    COMMENT "Creating install directory: ${QNX_INSTALL_PATH}"
+)
 
 add_custom_target(
     copy_firewall_conf ALL
+    DEPENDS ${QNX_INSTALL_PATH}
     COMMAND ${CMAKE_COMMAND} -E copy ${FILES_TO_INSTALL} ${QNX_INSTALL_PATH}/pf.conf
     COMMENT "Copying CPJ Chery firewall configuration: ${FILES_TO_INSTALL} to ${QNX_INSTALL_PATH}/pf.conf"
     COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_SOURCE_FILE} ${QNX_INSTALL_PATH}/pf_bosch.conf
     COMMENT "Copying CPJ Chery firewall configuration: ${FIREWALL_SOURCE_FILE} to ${QNX_INSTALL_PATH}/pf_bosch.conf"
+    COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_PLANT_SOURCE_FILE} ${QNX_INSTALL_PATH}/pf_plant.conf
+    COMMENT "Copying CPJ Chery plant firewall configuration: ${FIREWALL_PLANT_SOURCE_FILE} to ${QNX_INSTALL_PATH}/pf_plant.conf"
 )

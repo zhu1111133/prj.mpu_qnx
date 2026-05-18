@@ -308,6 +308,60 @@ static void hb_fdt_parse_region_base(void *fdt, int node,
 }
 
 /**
+ * @brief Parse fdt region boardid arrays
+ * @param  fdt: dtb
+ * @param  node: region node offset
+ * @param  region: region pointer
+ * @param  cchar: region name
+ */
+static void hb_fdt_parse_region_boardid(void *fdt, int node,
+					struct conf_firewall_region *region,
+					const char *cchar)
+{
+	int len;
+	const fdt32_t *prop;
+	int count, i;
+
+	/* Init default boardids */
+	for (i = 0; i < HB_FW_REGION_MAX_BOARDIDS; i++) {
+		region->boardids.boardid[i] = CONF_FIREWALL_REGION_BOARDID_DEFAULT;
+	}
+	SET_TP_HEADER(region->boardids.header,
+		      CONF_FIREWALL_TYPE_REGION_BOARDID,
+		      TPD_PROPERTY_MULTI(sizeof(conf_fw_boardid_t), HB_FW_REGION_MAX_BOARDIDS));
+
+	prop = fdt_getprop(fdt, node, "boardid", &len);
+	if (prop == NULL) {
+		printf("INFO: %s: couldn't find boardid property, skip it\n", cchar);
+		return;
+	}
+
+	/* len check */
+	if (len % sizeof(fdt32_t)) {
+		printf("ERROR: %s: Invalid property length %d\n", __func__, len);
+		exit(1);
+	}
+
+	count = len / sizeof(fdt32_t);
+	if (count > HB_FW_REGION_MAX_BOARDIDS) {
+		printf("ERROR: %s: Boardid nums %d exceed max size %d\n",
+		       __func__, count, HB_FW_REGION_MAX_BOARDIDS);
+		exit(1);
+	}
+
+	printf("%s region's boardids:", cchar);
+	for (i = 0; i < count; i++) {
+		region->boardids.boardid[i] = fdt32_to_cpu(prop[i]);
+		printf(" 0x%x", region->boardids.boardid[i]);
+	}
+	printf("\n");
+
+	SET_TP_HEADER(region->boardids.header,
+		      CONF_FIREWALL_TYPE_REGION_BOARDID,
+		      TPD_PROPERTY_MULTI(sizeof(conf_fw_boardid_t), i));
+}
+
+/**
  * @brief set region
  * @param  fdt: dtb
  * @param  type: firewall type
@@ -349,11 +403,7 @@ static int32_t hb_fw_fdt_parse_region(void *fdt, int node, uint32_t type,
 	hb_fdt_parse_master_write_cfg(fdt, node, cchar,
 					  region->master_write_disable.master_disable, type);
 
-	TPD_POPULATE(region->boardid, CONF_FIREWALL_TYPE_REGION_NONE, CONF_FIREWALL_REGION_BOARDID_DEFAULT);
-	if (fdt_read_uint32(fdt, node, "boardid", (uint32_t *) &region->boardid.data) == 0) {
-		printf("Boardid 0x%x\n", region->boardid.data[0]);
-	}
-	SET_TPD_TYPE(&region->boardid, CONF_FIREWALL_TYPE_REGION_BOARDID);
+	hb_fdt_parse_region_boardid(fdt, node, region, cchar);
 
 	printf("Setup %s Region %u\n", cchar, region->index.data[0]);
 
