@@ -17,9 +17,11 @@ namespace mnf_parser
 
 constexpr const std::uint32_t MAXIMUM_CALLER_DEEPNESS = 32U;
 
+inline bool& g_jsonStoreThrowInTry() { static bool v = false; return v; }
+
 class JsonStorer final : public swupdate::json::JsonStorerInterface
 {
-protected:
+public:
     enum class ParserState : std::uint8_t
     {
         STATE_PREFIX = 0U,
@@ -40,7 +42,6 @@ protected:
         STATE_SOFTWARE_PACKAGE_OBJECT
     };
 
-public:
     explicit JsonStorer(ComponentParameterRef& paraRef)
         : m_paraRef{paraRef}
     {
@@ -64,9 +65,9 @@ public:
     bool AddNullToArray() noexcept override final { return true; }
     bool AddNullToObject(const char*) noexcept override final { return true; }
 
-private:
-    bool push_state(ParserState new_state) noexcept
+    bool push_state(ParserState new_state)
     {
+        if (g_jsonStoreThrowInTry()) { throw 42; }
         if (m_stack_index >= MAXIMUM_CALLER_DEEPNESS - 1U) {
             return false;
         }
@@ -78,8 +79,9 @@ private:
         return true;
     }
 
-    bool pop_state() noexcept
+    bool pop_state()
     {
+        if (g_jsonStoreThrowInTry()) { throw 42; }
         if (m_stack_index == 0U) {
             return false;
         }
@@ -92,7 +94,6 @@ private:
 
     static String toString(ParserState value);
 
-private:
     ComponentParameterRef& m_paraRef;
     std::uint32_t m_parsed_mask{0U};
     Array<std::uint32_t, MAXIMUM_CALLER_DEEPNESS> m_mask_stack{};

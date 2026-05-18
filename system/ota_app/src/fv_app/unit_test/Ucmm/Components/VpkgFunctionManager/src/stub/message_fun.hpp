@@ -14,7 +14,7 @@ class CancelAsRevertInd : public swupdate::com::Message
 {
 public:
     CancelAsRevertInd()
-        : Message(swupdate::com::MsgId::kFuncCancelAsRevert)
+        : Message(swupdate::com::MsgType::kEvtInd, swupdate::com::MsgId::kFuncCancelAsRevert)
     {
     }
 };
@@ -23,7 +23,7 @@ class CancelAsRollbackInd : public swupdate::com::Message
 {
 public:
     explicit CancelAsRollbackInd(bool req = false)
-        : Message(swupdate::com::MsgId::kFuncCancelAsRollback)
+        : Message(swupdate::com::MsgType::kEvtInd, swupdate::com::MsgId::kFuncCancelAsRollback)
         , m_req(req)
     {
     }
@@ -38,7 +38,7 @@ class VehicleCheckDoneInd : public swupdate::com::Message
 {
 public:
     explicit VehicleCheckDoneInd(bool r)
-        : Message(swupdate::com::MsgId::kVdaAllowCampaign)
+        : Message(swupdate::com::MsgType::kEvtInd, swupdate::com::MsgId::kVdaAllowCampaign)
         , m_result(r)
     {
     }
@@ -53,7 +53,7 @@ class RollbackDoneInd : public swupdate::com::Message
 {
 public:
     explicit RollbackDoneInd(bool r)
-        : Message(swupdate::com::MsgId::kVpmRollback)
+        : Message(swupdate::com::MsgType::kEvtInd, swupdate::com::MsgId::kVpmRollback)
         , m_result(r)
     {
     }
@@ -68,7 +68,7 @@ class AllStepDoneInd : public swupdate::com::Message
 {
 public:
     explicit AllStepDoneInd(bool rollback)
-        : Message(swupdate::com::MsgId::kFuncUpdateResult)
+        : Message(swupdate::com::MsgType::kEvtInd, swupdate::com::MsgId::kFuncUpdateResult)
         , m_rollback(rollback)
     {
     }
@@ -83,7 +83,7 @@ class CampaignCmpVpInd : public swupdate::com::Message
 {
 public:
     CampaignCmpVpInd()
-        : Message(swupdate::com::MsgId::kCampaignCmpVp)
+        : Message(swupdate::com::MsgType::kEvtInd, swupdate::com::MsgId::kCampaignCmpVp)
     {
     }
 };
@@ -92,7 +92,7 @@ class CheckVPackageInd : public swupdate::com::Message
 {
 public:
     CheckVPackageInd(UInt64 expectedBytes, UInt64 receivedBytes, UInt64 expectedBlock)
-        : Message(swupdate::com::MsgId::kCheckVPackage)
+        : Message(swupdate::com::MsgType::kEvtInd, swupdate::com::MsgId::kCheckVPackage)
         , m_expectedBytes(expectedBytes)
         , m_receivedBytes(receivedBytes)
         , m_expectedBlock(expectedBlock)

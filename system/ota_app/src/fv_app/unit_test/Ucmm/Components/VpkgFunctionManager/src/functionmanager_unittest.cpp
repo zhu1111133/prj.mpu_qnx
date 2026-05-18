@@ -126,4 +126,133 @@ TEST(FunctionManagerTest, StartStopMultipleTimes)
     mgr.stop();
 }
 
+TEST(FunctionManagerTest, FuncIdStreamOperator)
+{
+    std::ostringstream oss;
+    bosch::bsw::ucmm::operator<<(oss, bosch::bsw::ucmm::FuncId::kIdle);
+    EXPECT_FALSE(oss.str().empty());
+}
+
+TEST(FunctionManagerTest, DestructorHandlesStdException)
+{
+    auto logger = std::make_shared<Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto eventPtr = std::make_shared<Event>();
+
+    auto mgr = std::make_unique<FunctionManager>(paraRef, eventPtr);
+    bosch::bsw::swupdate::log::g_logThrowMode() = 1;
+    mgr.reset();
+    bosch::bsw::swupdate::log::g_logThrowMode() = 0;
+}
+
+TEST(FunctionManagerTest, DestructorHandlesUnknownException)
+{
+    auto logger = std::make_shared<Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto eventPtr = std::make_shared<Event>();
+
+    auto mgr = std::make_unique<FunctionManager>(paraRef, eventPtr);
+    bosch::bsw::swupdate::log::g_logThrowMode() = 2;
+    mgr.reset();
+    bosch::bsw::swupdate::log::g_logThrowMode() = 0;
+}
+
+TEST(FunctionManagerTest, RecvProcessesMessagesAndStops)
+{
+    auto logger = std::make_shared<Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto eventPtr = std::make_shared<Event>();
+
+    FunctionManager mgr(paraRef, eventPtr);
+
+    auto idleMsg = std::make_unique<bosch::bsw::swupdate::com::Message>(
+        bosch::bsw::swupdate::com::MsgId::kVpmTransferVehiclePackage);
+    eventPtr->recvQueue.push(std::move(idleMsg));
+    eventPtr->onRecvEmpty = [&mgr]() { mgr.stop(); };
+
+    mgr.start();
+    mgr.Recv();
+}
+
+TEST(FunctionManagerTest, RecvExitsOnNullMessage)
+{
+    auto logger = std::make_shared<Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto eventPtr = std::make_shared<Event>();
+
+    FunctionManager mgr(paraRef, eventPtr);
+    mgr.start();
+    eventPtr->onRecvEmpty = [&mgr]() { mgr.stop(); };
+    mgr.Recv();
+}
+
+TEST(FunctionManagerTest, BuildFuncForHistory)
+{
+    auto logger = std::make_shared<Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto eventPtr = std::make_shared<Event>();
+
+    FunctionManager mgr(paraRef, eventPtr);
+
+    auto historyMsg = std::make_unique<bosch::bsw::swupdate::com::Message>(
+        bosch::bsw::swupdate::com::MsgId::kVpmGetCampaignHistory);
+    eventPtr->recvQueue.push(std::move(historyMsg));
+    eventPtr->onRecvEmpty = [&mgr]() { mgr.stop(); };
+
+    mgr.start();
+    mgr.Recv();
+}
+
+TEST(FunctionManagerTest, RecvWithErrorMessage)
+{
+    auto logger = std::make_shared<Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto eventPtr = std::make_shared<Event>();
+
+    FunctionManager mgr(paraRef, eventPtr);
+    mgr.start();
+
+    auto errMsg = std::make_unique<bosch::bsw::swupdate::com::Message>(
+        bosch::bsw::swupdate::com::MsgId::kError);
+    eventPtr->recvQueue.push(std::move(errMsg));
+    eventPtr->onRecvEmpty = [&mgr]() { mgr.stop(); };
+    mgr.Recv();
+}
+
+TEST(FunctionManagerTest, FuncIdStreamOperatorAllValues)
+{
+    const bosch::bsw::ucmm::FuncId ids[] = {
+        bosch::bsw::ucmm::FuncId::kinit,
+        bosch::bsw::ucmm::FuncId::kIdle,
+        bosch::bsw::ucmm::FuncId::kSync,
+        bosch::bsw::ucmm::FuncId::kCampaign,
+        bosch::bsw::ucmm::FuncId::kDelPkg,
+        bosch::bsw::ucmm::FuncId::kHistory,
+        bosch::bsw::ucmm::FuncId::kError,
+    };
+    for (const auto& id : ids) {
+        std::ostringstream oss;
+        bosch::bsw::ucmm::operator<<(oss, id);
+        EXPECT_FALSE(oss.str().empty());
+    }
+}
+
+TEST(FunctionManagerTest, BuildFuncSyncKinitError)
+{
+    auto logger = std::make_shared<Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto eventPtr = std::make_shared<Event>();
+
+    FunctionManager mgr(paraRef, eventPtr);
+
+    auto funcSync = mgr.buildFunc(bosch::bsw::ucmm::FuncId::kSync);
+    EXPECT_NE(funcSync, nullptr);
+
+    auto funcInit = mgr.buildFunc(bosch::bsw::ucmm::FuncId::kinit);
+    EXPECT_NE(funcInit, nullptr);
+
+    auto funcErr = mgr.buildFunc(bosch::bsw::ucmm::FuncId::kError);
+    EXPECT_NE(funcErr, nullptr);
+}
+
 }  // namespace

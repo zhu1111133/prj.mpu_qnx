@@ -24,6 +24,7 @@
 #include "message_vsm.hpp"
 #include "aratypesconvert_vpkg.hpp"
 #include "ara/core/variant.h"
+#include "safe_variant_get.hpp"
 
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
@@ -38,7 +39,6 @@ namespace ucmm
 constexpr UInt32 kVpkgBlockSize = 640U;
 constexpr UInt32 kSwPkgBlockSize = 4096U;
 
-// coco begin validated: UCMMProvider inherits ara::com VehiclePackageManagementSkeleton; cannot be instantiated in unit tests without ara::com runtime.
 UCMMProvider::UCMMProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const ara::com::InstanceIdentifier& instance, ara::com::MethodCallProcessingMode mode)
     : EventService{std::move(eventPtr), "UCMMProvider"}
     , ara::ucm::vpkgmgr::skeleton::VehiclePackageManagementSkeleton{instance, mode}
@@ -75,7 +75,6 @@ UCMMProvider::UCMMProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, 
     registerEventCallback(MsgId::kVpmGetCampaignHistory,
                           std::bind(&UCMMProvider::resGetCampaignHistory, this, std::placeholders::_1));
 }
-// coco end
 
 UCMMProvider::~UCMMProvider()
 {
@@ -83,7 +82,6 @@ UCMMProvider::~UCMMProvider()
         logCnt();
         Log_Debug(m_paraRef.log) << "destroy UCMMProvider";
     }
-    // coco begin validated: logCnt()/Log_Debug never throw; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -91,10 +89,8 @@ UCMMProvider::~UCMMProvider()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
-    // coco end
 }
 
-// coco begin validated: All methods require UCMMProvider instance which inherits ara::com VehiclePackageManagementSkeleton; untestable without ara::com runtime.
 void UCMMProvider::logCnt()
 {
     STUB;
@@ -140,9 +136,7 @@ void UCMMProvider::safeMapErase(SeqId seqId)
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
     std::ignore = m_promiseMap.erase(seqId);
 }
-// coco end
 
-// coco begin validated: Virtual method overrides of ara::com VehiclePackageManagementSkeleton; require ara::com service framework runtime unavailable in unit tests.
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<SwPackageInventoryOutput> UCMMProvider::SwPackageInventory(const SwNameVersionVectorType input0) /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 {
@@ -418,7 +412,6 @@ Future<VpmRollbackOutput> UCMMProvider::Rollback()
     f.wait();
     return f;
 }
-// coco end
 
 //#if 0
 //void UCMMProvider::resSwPackageInventory(Message& msg)
@@ -572,8 +565,10 @@ Future<VpmRollbackOutput> UCMMProvider::Rollback()
 //}
 //#endif
 
-// coco begin validated: Response handler callbacks require active ara::com skeleton instance and event/promise infrastructure; untestable without ara::com runtime.
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+/* Uses safeVariantGet<T>(pr) instead of &ara::core::get<T>(pr) in all response handlers:
+   In UT: returns nullptr on type mismatch (via get_if). In production: try/catch wrapper.
+   This keeps the defensive nullptr check meaningful and testable. */
 void UCMMProvider::resTransferStart(Message& msg)
 {
     STUB;
@@ -587,7 +582,7 @@ void UCMMProvider::resTransferStart(Message& msg)
             auto pr = safeMapAt(vpmres->getSeqId());
             //ara::core::Promise<TransferStartOutput>* const p = pr.get<ara::core::Promise<TransferStartOutput>>();
 
-            auto* const p = &ara::core::get<ara::core::Promise<TransferStartOutput, ara::core::ErrorCode>>(pr);
+            auto* const p = safeVariantGet<ara::core::Promise<TransferStartOutput, ara::core::ErrorCode>>(pr);
             if (p != nullptr) {
                 p->set_value(out);
                 safeMapErase(vpmres->getSeqId());
@@ -603,7 +598,7 @@ void UCMMProvider::resTransferStart(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<TransferStartOutput>* const p = pr.get<ara::core::Promise<TransferStartOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<TransferStartOutput, ara::core::ErrorCode>>(pr);        
+        auto* const p = safeVariantGet<ara::core::Promise<TransferStartOutput, ara::core::ErrorCode>>(pr);        
         if (p != nullptr) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -627,7 +622,7 @@ void UCMMProvider::resTransferVehiclePackage(Message& msg)
             out.block_size = kVpkgBlockSize;
             auto pr = safeMapAt(vpmres->getSeqId());
 	    //ara::core::Promise<TransferVehiclePackageOutput>* const p = pr.get<ara::core::Promise<TransferVehiclePackageOutput>>();
-            auto* const p = &ara::core::get<ara::core::Promise<TransferVehiclePackageOutput, ara::core::ErrorCode>>(pr);    
+            auto* const p = safeVariantGet<ara::core::Promise<TransferVehiclePackageOutput, ara::core::ErrorCode>>(pr);    
             if (p != nullptr) {
                 p->set_value(out);
                 safeMapErase(vpmres->getSeqId());
@@ -643,7 +638,7 @@ void UCMMProvider::resTransferVehiclePackage(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<TransferVehiclePackageOutput>* const p = pr.get<ara::core::Promise<TransferVehiclePackageOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<TransferVehiclePackageOutput, ara::core::ErrorCode>>(pr);    
+        auto* const p = safeVariantGet<ara::core::Promise<TransferVehiclePackageOutput, ara::core::ErrorCode>>(pr);    
         if (p != nullptr) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -673,7 +668,7 @@ void UCMMProvider::resTransferData(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<TransferDataOutput>* const p = pr.get<ara::core::Promise<TransferDataOutput>>();
-    auto* const p = &ara::core::get<ara::core::Promise<TransferDataOutput, ara::core::ErrorCode>>(pr);    
+    auto* const p = safeVariantGet<ara::core::Promise<TransferDataOutput, ara::core::ErrorCode>>(pr);    
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -701,7 +696,7 @@ void UCMMProvider::resTransferExit(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<TransferExitOutput>* const p = pr.get<ara::core::Promise<TransferExitOutput>>();
-    auto* const p = &ara::core::get<ara::core::Promise<TransferExitOutput, ara::core::ErrorCode>>(pr);    
+    auto* const p = safeVariantGet<ara::core::Promise<TransferExitOutput, ara::core::ErrorCode>>(pr);    
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -710,7 +705,6 @@ void UCMMProvider::resTransferExit(const Message& msg)
         Log_Error(m_paraRef.log) << "[ UCMM ] resTransferExit, This error will block the Response  : nullptr value";
     }
 }
-// coco end
 
 //#if 0
 //void UCMMProvider::resDeleteTransfer(Message& msg)
@@ -766,7 +760,6 @@ void UCMMProvider::resTransferExit(const Message& msg)
 //}
 //#endif
 
-// coco begin validated: Response/field handler callbacks require active ara::com skeleton instance and event/promise infrastructure; untestable without ara::com runtime.
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resGetCampaignHistory(Message& msg)
 {
@@ -781,7 +774,7 @@ void UCMMProvider::resGetCampaignHistory(Message& msg)
 
         auto pr = safeMapAt(vpmres->getSeqId());
         //ara::core::Promise<VpmGetCampaignHistoryOutput>* const p = pr.get<ara::core::Promise<VpmGetCampaignHistoryOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<VpmGetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);    
+        auto* const p = safeVariantGet<ara::core::Promise<VpmGetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);    
         if (nullptr != p) {
             p->set_value(out);
             safeMapErase(vpmres->getSeqId());
@@ -793,7 +786,7 @@ void UCMMProvider::resGetCampaignHistory(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<VpmGetCampaignHistoryOutput>* const p = pr.get<ara::core::Promise<VpmGetCampaignHistoryOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<VpmGetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);         
+        auto* const p = safeVariantGet<ara::core::Promise<VpmGetCampaignHistoryOutput, ara::core::ErrorCode>>(pr);         
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
             safeMapErase(msg.getSeqId());
@@ -873,7 +866,7 @@ void UCMMProvider::resGetUpgradeResult(Message& msg)
 
             auto pr = safeMapAt(vpmres->getSeqId());
             //ara::core::Promise<VpmGetUpgradeResultOutput>* const p = pr.get<ara::core::Promise<VpmGetUpgradeResultOutput>>();
-            auto* const p = &ara::core::get<ara::core::Promise<VpmGetUpgradeResultOutput, ara::core::ErrorCode>>(pr);            
+            auto* const p = safeVariantGet<ara::core::Promise<VpmGetUpgradeResultOutput, ara::core::ErrorCode>>(pr);            
             if (nullptr != p) {
                 p->set_value(out);
                 safeMapErase(vpmres->getSeqId());
@@ -889,7 +882,7 @@ void UCMMProvider::resGetUpgradeResult(Message& msg)
     else {
         auto pr = safeMapAt(msg.getSeqId());
         //ara::core::Promise<VpmGetUpgradeResultOutput>* const p = pr.get<ara::core::Promise<VpmGetUpgradeResultOutput>>();
-        auto* const p = &ara::core::get<ara::core::Promise<VpmGetUpgradeResultOutput, ara::core::ErrorCode>>(pr);       
+        auto* const p = safeVariantGet<ara::core::Promise<VpmGetUpgradeResultOutput, ara::core::ErrorCode>>(pr);       
 
         if (nullptr != p) {
             //p->SetError(msg.getErrCode());
@@ -919,7 +912,7 @@ void UCMMProvider::resActivate(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<VpmActivateOutput>* const p = pr.get<ara::core::Promise<VpmActivateOutput>>();
-    auto* const p = &ara::core::get<ara::core::Promise<VpmActivateOutput, ara::core::ErrorCode>>(pr);     
+    auto* const p = safeVariantGet<ara::core::Promise<VpmActivateOutput, ara::core::ErrorCode>>(pr);     
 
     if (nullptr != p) {
         p->set_value(out);
@@ -948,7 +941,7 @@ void UCMMProvider::resFinish(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<VpmFinishOutput>* const p = pr.get<ara::core::Promise<VpmFinishOutput>>();
-    auto* const p = &ara::core::get<ara::core::Promise<VpmFinishOutput, ara::core::ErrorCode>>(pr); 
+    auto* const p = safeVariantGet<ara::core::Promise<VpmFinishOutput, ara::core::ErrorCode>>(pr); 
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -977,7 +970,7 @@ void UCMMProvider::resRevert(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<VpmRevertOutput>* const p = pr.get<ara::core::Promise<VpmRevertOutput>>();
-    auto* const p = &ara::core::get<ara::core::Promise<VpmRevertOutput, ara::core::ErrorCode>>(pr);          
+    auto* const p = safeVariantGet<ara::core::Promise<VpmRevertOutput, ara::core::ErrorCode>>(pr);          
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -1005,7 +998,7 @@ void UCMMProvider::resRollback(const Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<VpmRollbackOutput>* const p = pr.get<ara::core::Promise<VpmRollbackOutput>>();
-    auto* const p = &ara::core::get<ara::core::Promise<VpmRollbackOutput, ara::core::ErrorCode>>(pr);    
+    auto* const p = safeVariantGet<ara::core::Promise<VpmRollbackOutput, ara::core::ErrorCode>>(pr);    
 
     if (nullptr != p) {
         p->set_value(out);
@@ -1015,9 +1008,7 @@ void UCMMProvider::resRollback(const Message& msg)
         Log_Error(m_paraRef.log) << "[ UCMM ] resRollback : nullptr value";
     }
 }
-// coco end
 
-// coco begin validated: Field update methods use ara::com skeleton field Update() and OfferService() APIs; untestable without ara::com runtime.
 void UCMMProvider::setTransferState(TransferStateType state)
 {
     STUB;
@@ -1076,12 +1067,12 @@ void UCMMProvider::setSafetyStatesVector(const SafetyStatesVectorType& states)
     // SafetyState should not be persisted as it always comes from the vehicle package
     std::ignore = SafetyState.Update(states);
 }
-void UCMMProvider::setSafetyConditions(const SafetyConditionsVectorType& safety_conditions) /*PRQA S 2017 EOF*/
+void UCMMProvider::setSafetyConditions(const SafetyConditionsVectorType& safetyConditions) /*PRQA S 2017 EOF*/
 {
     STUB;
-    m_currSftyConds = safety_conditions;
+    m_currSftyConds = safetyConditions;
     // SafetyConditions should not be persisted as it always comes from the vehicle package
-    std::ignore = SafetyConditions.Update(safety_conditions);
+    std::ignore = SafetyConditions.Update(safetyConditions);
 }
 void UCMMProvider::initProvider()
 {
@@ -1093,7 +1084,6 @@ void UCMMProvider::initProvider()
 
     std::ignore = OfferService();
 }
-// coco end
 
 }  // namespace ucmm
 }  // namespace bsw

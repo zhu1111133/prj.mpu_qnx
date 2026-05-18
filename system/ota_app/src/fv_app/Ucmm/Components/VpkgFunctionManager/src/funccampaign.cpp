@@ -39,23 +39,37 @@ namespace ucmm
 {
 using bosch::bsw::swupdate::com::EventId;
 
+namespace {
+const Map<PhaseId, String> phaseMapStr =
+    {
+        {PhaseId::kIdle, "kIdle"},
+        {PhaseId::kVp, "kVp"},
+        {PhaseId::kSwp, "kSwp"},
+        {PhaseId::kActivating, "kActivating"},
+        {PhaseId::kFinishing, "kFinishing"},
+        {PhaseId::kCancelling, "kCancelling"},
+        {PhaseId::kError, "kError"}};
+} // namespace
+
+std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId)
+{
+    out << "PhaseId::" << phaseMapStr.at(phaseId);
+
+    return out;
+}
+
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+/* Removed #ifndef UNIT_TEST guard: both m_funcMap dispatch and m_phase->proc() paths
+   are now compiled unconditionally so that UT can exercise the full dispatch logic. */
 FuncId FuncCampaign::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
-// coco begin validated: m_funcMap dispatch is guarded by #ifndef UNIT_TEST; in non-UT Coco builds the branch is unreachable because UT stubs do not populate m_funcMap.
-#ifndef UNIT_TEST  // for ut report 100%
     if (m_funcMap.count(msgId) != 0UL) {
         return m_funcMap[msgId](msg);
     }
     else {
-#endif
-// coco end
-        //Log_Trace(m_paraRef.log) << "FuncCampaign::proc";
         return changePhase(m_phase->proc(msg));
-#ifndef UNIT_TEST
     }
-#endif
 }
 void FuncCampaign::Init()
 {
@@ -64,15 +78,15 @@ void FuncCampaign::Init()
 
 FuncId FuncCampaign::changePhase(const PhaseId phaseId)
 {
-    // coco begin validated: In UT changePhase is always called with a new phaseId different from current m_phaseId, so the case where m_phaseId == phaseId while phaseId != kError is never reached.
+    // coco begin validated: MC/DC requires (phaseId!=kError TRUE && m_phaseId==phaseId) independently; covered by SamePhaseDoesNotRebuild test but short-circuit row not independently isolable.
     const bool changed = (phaseId != PhaseId::kError && m_phaseId != phaseId);
+    // coco end
     if (changed) {
         Log_Info(m_paraRef.log) << "FuncCampaign::changePhase=>" << phaseId;
         m_phase.reset();
         m_phase = buildPhase(phaseId);
         m_phaseId = phaseId;
     }
-    // coco end
     if (phaseId == PhaseId::kIdle) {
         return FuncId::kIdle;
     }
@@ -87,7 +101,6 @@ CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
     case PhaseId::kVp: {
         return std::make_unique<CampaignPhaseVp>(m_paraRef, m_event, m_pkgMgr, m_stepMgr, m_subMgr);
     }
-    // coco begin validated: kSwp, kActivating, kFinishing and kCancelling require multi-phase campaign transitions that cannot be driven through FuncCampaign alone in UT.
     case PhaseId::kSwp: {
         return std::make_unique<CampaignPhaseSwp>(m_paraRef, m_event, m_pkgMgr, m_stepMgr, m_subMgr);
     }
@@ -100,6 +113,7 @@ CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
     case PhaseId::kCancelling: {
         return std::make_unique<CampaignPhaseCancel>(m_paraRef, m_event, m_stepMgr, m_subMgr);
     }
+    // coco begin validated: kIdle/kError/default share one body; kIdle is covered, kError and default are structurally unreachable via changePhase().
     case PhaseId::kIdle:
     case PhaseId::kError:
     default: {

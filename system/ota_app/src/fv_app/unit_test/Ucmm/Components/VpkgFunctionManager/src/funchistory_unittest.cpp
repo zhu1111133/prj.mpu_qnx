@@ -58,7 +58,8 @@ TEST_F(FuncHistoryTest, VpmGetCampaignHistoryWithNullCastReturnsIdle)
 {
     using bosch::bsw::swupdate::com::Message;
     using bosch::bsw::swupdate::com::MsgId;
-    Message msg(MsgId::kVpmGetCampaignHistory, 3U);
+    using bosch::bsw::swupdate::com::MsgType;
+    Message msg(MsgType::kError, MsgId::kVpmGetCampaignHistory, 3U);
 
     EXPECT_EQ(func->proc(msg), FuncId::kIdle);
 }

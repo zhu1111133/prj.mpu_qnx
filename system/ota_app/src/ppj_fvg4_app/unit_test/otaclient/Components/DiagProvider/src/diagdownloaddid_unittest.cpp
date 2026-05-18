@@ -196,6 +196,15 @@ TEST_F(DiagDownloadDidTest, Write_SoftwareFingerprint_EmptyPayload) {
     EXPECT_NO_THROW(f.get());
 }
 
+TEST_F(DiagDownloadDidTest, Write_SoftwareFingerprint_PartialSerialData) {
+    std::vector<uint8_t> payload{0x00, 0x00, 0x00, 0x00, 0x41};
+    ara::core::Span<const uint8_t> span(payload);
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Write(DID_SOFTWARE_FINGERPRINT, span, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
 // ── Write: unknown DID ──
 
 TEST_F(DiagDownloadDidTest, Write_UnknownDid_ReturnsValidFuture) {

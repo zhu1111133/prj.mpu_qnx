@@ -43,6 +43,12 @@ public:
 
     PhaseId proc(Message& msg) override;
 
+    /* UT-only setters for driving specific internal states in tests. */
+    void setParallel(bool v) { m_parallel = v; }
+    void setSafeToUpdate(bool v) { m_safeToUpdate = v; }
+    void setApproved(bool v) { m_approved = v; }
+    void setStsId(StsId v) { m_stsId = v; }
+
 private:
     void setSeqIdSwName(swupdate::com::SeqId seqid, const SwNameType& swname);
     SwNameType getSeqIdSwName(swupdate::com::SeqId seqid);
@@ -153,7 +159,9 @@ private:
         {MsgId::kVsmSafetyState, std::bind(&CampaignPhaseSwp::vsmSafetyState, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_waitreadyMap{};
+    PhaseMap m_waitreadyMap{
+        {MsgId::kPmCurrentStatus, std::bind(&CampaignPhaseSwp::pmCurrentStatusWr, this, std::placeholders::_1)},
+    };
 
     Map<StsId, PhaseMap> m_stsMap{
         {StsId::kIdle, m_idleMap},
@@ -176,6 +184,8 @@ private:
     bool m_safeToUpdate{false};
     bool m_parallel{true};
 };
+
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseSwp::StsId& stsId);
 
 }  // namespace ucmm
 }  // namespace bsw

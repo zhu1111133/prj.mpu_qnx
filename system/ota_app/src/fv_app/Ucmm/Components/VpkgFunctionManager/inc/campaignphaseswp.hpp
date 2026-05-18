@@ -214,20 +214,7 @@ private:
     bool m_parallel{true};
 };
 
-inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseSwp::StsId& stsId)
-{
-    /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseSwp::StsId, String> stsMapStr = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
-        {
-            {CampaignPhaseSwp::StsId::kIdle, "kIdle"},
-            {CampaignPhaseSwp::StsId::kApproving, "kApproving"},
-            {CampaignPhaseSwp::StsId::kWorking, "kWorking"},
-            {CampaignPhaseSwp::StsId::kWaitReady, "kWaitReady"},
-            {CampaignPhaseSwp::StsId::kDone, "kDone"},
-        };
-    out << "StsId::" << stsMapStr[stsId];
-    return out;
-}
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseSwp::StsId& stsId);
 
 }  // namespace ucmm
 }  // namespace bsw

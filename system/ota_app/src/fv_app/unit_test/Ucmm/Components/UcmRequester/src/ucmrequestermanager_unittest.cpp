@@ -59,6 +59,24 @@ TEST_F(UCMRequesterMgrTest, StartStop)
     SUCCEED();
 }
 
+TEST_F(UCMRequesterMgrTest, DestructorHandlesStdException)
+{
+    auto mgr = makeMgr();
+    swupdate::log::g_logThrowMode() = 1;
+    mgr.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
+TEST_F(UCMRequesterMgrTest, DestructorHandlesUnknownException)
+{
+    auto mgr = makeMgr();
+    swupdate::log::g_logThrowMode() = 2;
+    mgr.reset();
+    swupdate::log::g_logThrowMode() = 0;
+    SUCCEED();
+}
+
 TEST_F(UCMRequesterMgrTest, StartWithRegisteredUcm)
 {
     auto mgr = makeMgr();
@@ -159,7 +177,7 @@ TEST_F(UCMRequesterMgrTest, CurrentStatusReceived_ProxyNull)
 TEST_F(UCMRequesterMgrTest, GetSwClusterInfo_CastFail)
 {
     auto mgr = makeMgr();
-    swupdate::com::Message wrongMsg(MsgId::kPmGetSwClusterInfo, 1U);
+    swupdate::com::Message wrongMsg(MsgType::kError, MsgId::kPmGetSwClusterInfo, 1U);
     mgr->dispatch(MsgId::kPmGetSwClusterInfo, wrongMsg);
     SUCCEED();
 }
@@ -216,7 +234,7 @@ TEST_F(UCMRequesterMgrTest, GetSwClusterInfo_ProxyNullInLoop)
 TEST_F(UCMRequesterMgrTest, GetSwClusterChangeInfo_CastFail)
 {
     auto mgr = makeMgr();
-    swupdate::com::Message wrongMsg(MsgId::kPmGetSwClusterChangeInfo, 1U);
+    swupdate::com::Message wrongMsg(MsgType::kError, MsgId::kPmGetSwClusterChangeInfo, 1U);
     mgr->dispatch(MsgId::kPmGetSwClusterChangeInfo, wrongMsg);
     SUCCEED();
 }
@@ -263,7 +281,7 @@ TEST_F(UCMRequesterMgrTest, GetSwClusterChangeInfo_ErrorResult)
 TEST_F(UCMRequesterMgrTest, GetSwPackages_CastFail)
 {
     auto mgr = makeMgr();
-    swupdate::com::Message wrongMsg(MsgId::kPmGetSwPackages, 1U);
+    swupdate::com::Message wrongMsg(MsgType::kError, MsgId::kPmGetSwPackages, 1U);
     mgr->dispatch(MsgId::kPmGetSwPackages, wrongMsg);
     SUCCEED();
 }
@@ -311,7 +329,7 @@ TEST_F(UCMRequesterMgrTest, GetSwPackages_ErrorResult)
 TEST_F(UCMRequesterMgrTest, Name##_Parallel_CastFail) { \
     auto mgr = makeMgr(); \
     registerUcm(*mgr); \
-    swupdate::com::Message wrongMsg(MsgId::MsgIdVal, 1U); \
+    swupdate::com::Message wrongMsg(MsgType::kError, MsgId::MsgIdVal, 1U); \
     mgr->dispatch(MsgId::MsgIdVal, wrongMsg); \
     SUCCEED(); \
 }
@@ -378,7 +396,7 @@ TEST_PARALLEL_EVENT_NOT_FOUND(Finish, kPmFinish, UcmFinishReq)
 TEST_F(UCMRequesterMgrTest, Name##_Serial_CastFail) { \
     auto mgr = makeMgr(); \
     mgr->setParallel(false); \
-    swupdate::com::Message wrongMsg(MsgId::MsgIdVal, 1U); \
+    swupdate::com::Message wrongMsg(MsgType::kError, MsgId::MsgIdVal, 1U); \
     mgr->dispatch(MsgId::MsgIdVal, wrongMsg); \
     SUCCEED(); \
 }
@@ -518,7 +536,7 @@ TEST_SERIAL_ERROR_RESULT(Finish, kPmFinish, UcmFinishReq)
 TEST_F(UCMRequesterMgrTest, DeleteTransfer_CastFail)
 {
     auto mgr = makeMgr();
-    swupdate::com::Message wrongMsg(MsgId::kPmDeleteTransfer, 1U);
+    swupdate::com::Message wrongMsg(MsgType::kError, MsgId::kPmDeleteTransfer, 1U);
     mgr->dispatch(MsgId::kPmDeleteTransfer, wrongMsg);
     SUCCEED();
 }
@@ -575,7 +593,7 @@ TEST_F(UCMRequesterMgrTest, DeleteTransfer_ErrorResult)
 TEST_F(UCMRequesterMgrTest, GetSwProcessProgress_CastFail)
 {
     auto mgr = makeMgr();
-    swupdate::com::Message wrongMsg(MsgId::kPmGetSwProcessProgress, 1U);
+    swupdate::com::Message wrongMsg(MsgType::kError, MsgId::kPmGetSwProcessProgress, 1U);
     mgr->dispatch(MsgId::kPmGetSwProcessProgress, wrongMsg);
     SUCCEED();
 }
@@ -622,7 +640,7 @@ TEST_F(UCMRequesterMgrTest, GetSwProcessProgress_ErrorResult)
 TEST_F(UCMRequesterMgrTest, Cancel_CastFail)
 {
     auto mgr = makeMgr();
-    swupdate::com::Message wrongMsg(MsgId::kPmCancel, 1U);
+    swupdate::com::Message wrongMsg(MsgType::kError, MsgId::kPmCancel, 1U);
     mgr->dispatch(MsgId::kPmCancel, wrongMsg);
     SUCCEED();
 }
@@ -679,7 +697,7 @@ TEST_F(UCMRequesterMgrTest, Cancel_ErrorResult)
 TEST_F(UCMRequesterMgrTest, GetHistory_CastFail)
 {
     auto mgr = makeMgr();
-    swupdate::com::Message wrongMsg(MsgId::kPmGetHistory, 1U);
+    swupdate::com::Message wrongMsg(MsgType::kError, MsgId::kPmGetHistory, 1U);
     mgr->dispatch(MsgId::kPmGetHistory, wrongMsg);
     SUCCEED();
 }
@@ -743,7 +761,7 @@ TEST_F(UCMRequesterMgrTest, GetHistory_ErrorResult)
 TEST_F(UCMRequesterMgrTest, GetUpgradeResult_CastFail)
 {
     auto mgr = makeMgr();
-    swupdate::com::Message wrongMsg(MsgId::kPmGetUpgradeResult, 1U);
+    swupdate::com::Message wrongMsg(MsgType::kError, MsgId::kPmGetUpgradeResult, 1U);
     mgr->dispatch(MsgId::kPmGetUpgradeResult, wrongMsg);
     SUCCEED();
 }
@@ -830,6 +848,12 @@ TEST_F(UCMRequesterMgrTest, GetUcmIdList_WithUcm)
     registerUcm(*mgr);
     auto list = mgr->getUcmIdList();
     EXPECT_EQ(1U, list->size());
+}
+
+TEST_F(UCMRequesterMgrTest, DeleteUcmUnknownReturnsFalse)
+{
+    auto mgr = makeMgr();
+    EXPECT_FALSE(mgr->deleteUcm("unknown_ucm_id"));
 }
 
 }  // namespace ucmm

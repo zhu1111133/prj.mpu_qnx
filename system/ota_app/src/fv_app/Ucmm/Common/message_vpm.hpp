@@ -529,12 +529,19 @@ private:
 class VpmGetCampaignHistoryRes : public MessageVpm
 {
 public:
+    /// Default constructor.
+    VpmGetCampaignHistoryRes()
+        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetCampaignHistory)}
+        , m_history{}
+    {
+    }
+
     /// Parameterized constructor.
     explicit VpmGetCampaignHistoryRes(ARATypes::CampaignHistoryType&& history)
         : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetCampaignHistory)}
-        /* PRQA S 2966 EOF #RB_DEVIATION_PJ-W3_dataflow_2966 */
-        , m_history{std::move(history)}
+        , m_history{}
     {
+        m_history = std::move(history);
     }
 
     /// \brief Getter for the history of the package
@@ -546,7 +553,7 @@ public:
     }
 
 private:
-    ARATypes::CampaignHistoryType m_history;  /// variable that holds information about the history of the package
+    ARATypes::CampaignHistoryType m_history{};  /// variable that holds information about the history of the package
 };
 
 /// Vpm:: TransferStateReq MessageVpm

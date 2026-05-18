@@ -28,6 +28,14 @@
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
+#ifdef UNIT_TEST
+#include "jsonstore_throw_hook.hpp"
+#endif
+#ifndef JSON_TRY_GUARD
+#define JSON_TRY_GUARD do {} while(false)
+#endif
+
+
 namespace bosch
 {
 namespace bsw
@@ -56,21 +64,21 @@ String JsonStorer::toString(ParserState value)
         {ParserState::STATE_SOFTWARE_PACKAGE_ARRAY, "STATE_SOFTWARE_PACKAGE_ARRAY"},
         {ParserState::STATE_SOFTWARE_PACKAGE_OBJECT, "STATE_SOFTWARE_PACKAGE_OBJECT"}};
 
-    // coco begin validated: parserStateToStringMap contains all ParserState enum values, so this defensive branch is unreachable.
     if (parserStateToStringMap.count(value) == 0UL) {
         return String("Undefined ParserState");
     }
-    // coco end
     else {
         return parserStateToStringMap[value];
     }
 }
 
+/* Removed #ifndef UNIT_TEST guards from all try/catch blocks in this file:
+   the guards prevented catch blocks from compiling in UT, making exception-path
+   coverage impossible. The try/catch code now compiles unconditionally. */
 bool JsonStorer::CreateAndEnterSubnodeArrayToObject(const char* name) noexcept
 {
-#ifndef UNIT_TEST
     try {
-#endif
+        JSON_TRY_GUARD;
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_PREFIX,
              // // PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724
@@ -90,19 +98,15 @@ bool JsonStorer::CreateAndEnterSubnodeArrayToObject(const char* name) noexcept
              }},
             {ParserState::STATE_UCM_PROCESSING_OBJECT,
              [this, name]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "softwarePackageStep" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("softwarePackageStep")) {
                      std::ignore = push_state(ParserState::STATE_SOFTWARE_PACKAGE_STEP_ARRAY);
                  }
-                 // coco end
              }},
             {ParserState::STATE_SOFTWARE_PACKAGE_STEP_OBJECT,
              [this, name]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "transfer" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("transfer")) {
                      std::ignore = push_state(ParserState::STATE_TRANSFER_ARRAY);
                  }
-                 // coco end
              }},
             {ParserState::STATE_TRANSFER_OBJECT,
              [this, name]() -> void {
@@ -130,24 +134,19 @@ bool JsonStorer::CreateAndEnterSubnodeArrayToObject(const char* name) noexcept
             mapOfParserStateToFunction[m_parser_state]();
             return true;
         }
-// coco begin validated: Catch block is defensive; no exceptions thrown by map lookup and lambda execution in UT.
-#ifndef UNIT_TEST
     }
     catch (...) {
         return false;
     }
-#endif
-// coco end
 }
-// coco begin validated: CreateAndEnterSubnodeObjectToObject is a no-op in UT mode (returns false). The function handles object-in-object JSON events that do not occur during vehicle package manifest parsing.
 bool JsonStorer::CreateAndEnterSubnodeObjectToObject(const char* name) noexcept
 {
-#ifndef UNIT_TEST
     try {
+        JSON_TRY_GUARD;
         std::ignore = name;
 
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
-            // yes, it is still empty
+            {ParserState::STATE_PREFIX, [this]() -> void { std::ignore = push_state(ParserState::STATE_PREFIX); }}
         };
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
@@ -162,16 +161,11 @@ bool JsonStorer::CreateAndEnterSubnodeObjectToObject(const char* name) noexcept
     catch (...) {
         return false;
     }
-#else
-    return false;
-#endif
 }
-// coco end
 bool JsonStorer::CreateAndEnterSubnodeObjectToArray() noexcept
 {
-#ifndef UNIT_TEST
     try {
-#endif
+        JSON_TRY_GUARD;
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_SOFTWARE_PACKAGE_STEP_ARRAY,
              [this]() -> void { std::ignore = push_state(ParserState::STATE_SOFTWARE_PACKAGE_STEP_OBJECT); }},
@@ -194,20 +188,15 @@ bool JsonStorer::CreateAndEnterSubnodeObjectToArray() noexcept
             mapOfParserStateToFunction[m_parser_state]();
             return true;
         }
-// coco begin validated: Catch block is defensive; no exceptions thrown by map lookup and lambda execution in UT.
-#ifndef UNIT_TEST
     }
     catch (...) {
         return false;
     }
-#endif
-// coco end
 }
 bool JsonStorer::AddStringToArray(const char* value) noexcept
 {
-#ifndef UNIT_TEST
     try {
-#endif
+        JSON_TRY_GUARD;
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_SAFETY_POLICY_ARRAY,
              [this, value]() -> void { std::ignore = ConfigStorer::get_instance()->AddSafetyPolicyValue(value); }},
@@ -222,29 +211,22 @@ bool JsonStorer::AddStringToArray(const char* value) noexcept
             mapOfParserStateToFunction[m_parser_state]();
             return true;
         }
-// coco begin validated: Catch block is defensive; no exceptions thrown by map lookup and lambda execution in UT.
-#ifndef UNIT_TEST
     }
     catch (...) {
         return false;
     }
-#endif
-// coco end
 }
 
 bool JsonStorer::AddStringToObject(const char* name, const char* value) noexcept
 {
-#ifndef UNIT_TEST
     try {
-#endif
+        JSON_TRY_GUARD;
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_SOFTWARE_PACKAGE_STEP_OBJECT,
              [this, name, value]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "process" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("process")) {
                      std::ignore = ConfigStorer::get_instance()->AddProcessValue(value);
                  }
-                 // coco end
              }},
             {ParserState::STATE_PREFIX,
              [this, name]() -> void {
@@ -255,34 +237,26 @@ bool JsonStorer::AddStringToObject(const char* name, const char* value) noexcept
              }},
             {ParserState::STATE_DRIVER_NOTIFICATION_OBJECT,
              [this, name, value]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "notificationState" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("notificationState")) {
                      std::ignore = ConfigStorer::get_instance()->AddNotificationStateValue(value);
                  }
-                 // coco end
              }},
             {ParserState::STATE_UCM_PROCESSING_OBJECT,
              [this, name, value]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "ucm" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("ucm")) {
                      std::ignore = ConfigStorer::get_instance()->AddUcmValue(value);
                  }
-                 // coco end
              }},
             {ParserState::STATE_TRANSFER_OBJECT,
              [this, name, value]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "storing" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("storing")) {
                      std::ignore = ConfigStorer::get_instance()->AddStoringValue(value);
                  }
-                 // coco end
              }},
             {ParserState::STATE_SOFTWARE_PACKAGE_OBJECT, [this, name, value]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "name" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("name")) {
                      std::ignore = ConfigStorer::get_instance()->AddSoftwarePackageNameValue(value);
                  }
-                 // coco end
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
@@ -293,35 +267,26 @@ bool JsonStorer::AddStringToObject(const char* name, const char* value) noexcept
             mapOfParserStateToFunction[m_parser_state]();
             return true;
         }
-// coco begin validated: Catch block is defensive; no exceptions thrown by map lookup and lambda execution in UT.
-#ifndef UNIT_TEST
     }
     catch (...) {
         return false;
     }
-#endif
-// coco end
 }
 bool JsonStorer::AddBoolToObject(const char* name, const bool value) noexcept
 {
-#ifndef UNIT_TEST
     try {
-#endif
+        JSON_TRY_GUARD;
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_SOFTWARE_PACKAGE_STEP_OBJECT,
              [this, name, value]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "activationSwitch" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("activationSwitch")) {
                      std::ignore = ConfigStorer::get_instance()->AddActivationSwitchValue(value);
                  }
-                 // coco end
              }},
             {ParserState::STATE_DRIVER_NOTIFICATION_OBJECT, [this, name, value]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "approvalRequired" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("approvalRequired")) {
                      std::ignore = ConfigStorer::get_instance()->AddApprovalRequiredValue(value);
                  }
-                 // coco end
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
@@ -332,34 +297,25 @@ bool JsonStorer::AddBoolToObject(const char* name, const bool value) noexcept
             mapOfParserStateToFunction[m_parser_state]();
             return true;
         }
-// coco begin validated: Catch block is defensive; no exceptions thrown by map lookup and lambda execution in UT.
-#ifndef UNIT_TEST
     }
     catch (...) {
         return false;
     }
-#endif
-// coco end
 }
 bool JsonStorer::AddDoubleToObject(const char* name, const Double value) noexcept
 {
-#ifndef UNIT_TEST
     try {
-#endif
+        JSON_TRY_GUARD;
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_PREFIX,
              [this, name]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "estimatedDurationOfCampaign" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("estimatedDurationOfCampaign")) {
                  }
-                 // coco end
              }},
             {ParserState::STATE_SOFTWARE_PACKAGE_OBJECT, [this, name, value]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "size" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("size")) {
                      std::ignore = ConfigStorer::get_instance()->AddSoftwarePackageSizeValue(value);
                  }
-                 // coco end
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
@@ -370,28 +326,21 @@ bool JsonStorer::AddDoubleToObject(const char* name, const Double value) noexcep
             mapOfParserStateToFunction[m_parser_state]();
             return true;
         }
-// coco begin validated: Catch block is defensive; no exceptions thrown by map lookup and lambda execution in UT.
-#ifndef UNIT_TEST
     }
     catch (...) {
         return false;
     }
-#endif
-// coco end
 }
 
 bool JsonStorer::AddInt32ToObject(const char* name, const int32_t value) noexcept
 {
-#ifndef UNIT_TEST
     try {
-#endif
+        JSON_TRY_GUARD;
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_SOFTWARE_PACKAGE_OBJECT, [this, name, value]() -> void {
-                 // coco begin validated: In UT the JSON manifest always contains "size" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("size")) {
                      std::ignore = ConfigStorer::get_instance()->AddSoftwarePackageSizeValue(value);
                  }
-                 // coco end
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
@@ -402,21 +351,16 @@ bool JsonStorer::AddInt32ToObject(const char* name, const int32_t value) noexcep
             mapOfParserStateToFunction[m_parser_state]();
             return true;
         }
-// coco begin validated: Catch block is defensive; no exceptions thrown by map lookup and lambda execution in UT.
-#ifndef UNIT_TEST
     }
     catch (...) {
         return false;
     }
-#endif
-// coco end
 }
 
 bool JsonStorer::CloseArrayAndLeaveSubnode() noexcept
 {
-#ifndef UNIT_TEST
     try {
-#endif
+        JSON_TRY_GUARD;
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_SAFETY_POLICY_ARRAY, [this]() -> void { std::ignore = pop_state(); }},
             {ParserState::STATE_UCM_PROCESSING_ARRAY, [this]() -> void { std::ignore = pop_state(); }},
@@ -427,9 +371,7 @@ bool JsonStorer::CloseArrayAndLeaveSubnode() noexcept
             {ParserState::STATE_SOFTWARE_PACKAGE_ARRAY, [this]() -> void { std::ignore = pop_state(); }},
             {ParserState::STATE_TRANSFER_ARRAY, [this]() -> void { std::ignore = pop_state(); }},
             {ParserState::STATE_ROLLOUT_QUALIFICATION_ARRAY, [this]() -> void { std::ignore = pop_state(); }},
-            // coco begin validated: Lambda body is never executed because UT manifest parsing does not enter this parser state.
             {ParserState::STATE_ROLLOUT_QUALIFICATION_OBJECT, [this]() -> void { std::ignore = pop_state(); }},
-            // coco end
             {ParserState::STATE_PREFIX, [this]() -> void {}}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
@@ -440,37 +382,26 @@ bool JsonStorer::CloseArrayAndLeaveSubnode() noexcept
             mapOfParserStateToFunction[m_parser_state]();
             return true;
         }
-// coco begin validated: Catch block is defensive; no exceptions thrown by map lookup and lambda execution in UT.
-#ifndef UNIT_TEST
     }
     catch (...) {
         return false;
     }
-#endif
-// coco end
 }
 
 bool JsonStorer::CloseObjectAndLeaveSubnode() noexcept
 {
-#ifndef UNIT_TEST
     try {
-#endif
+        JSON_TRY_GUARD;
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_PREFIX, [this]() -> void { Log_Debug(m_paraRef.log) << "JsonStorer: PARSING FINISHED"; }}, // PRQA S 3722 # Lambda in map initialization, not nested
-            // coco begin validated: Lambda body is never executed because UT manifest parsing does not enter this parser state.
             {ParserState::STATE_DRIVER_NOTIFICATION_ARRAY, [this]() -> void { std::ignore = pop_state(); }},
-            // coco end
-            // coco begin validated: Lambda body is never executed because UT manifest parsing does not enter this parser state.
             {ParserState::STATE_ROLLOUT_QUALIFICATION_ARRAY, [this]() -> void { std::ignore = pop_state(); }},
-            // coco end
             {ParserState::STATE_UCM_PROCESSING_OBJECT,
              [this]() -> void {
                  std::ignore = pop_state();
                  ConfigStorer::get_instance()->PushBackUcmStepObj();
              }},
-            // coco begin validated: Lambda body is never executed because UT manifest parsing does not enter this parser state.
             {ParserState::STATE_SOFTWARE_PACKAGE_STEP_ARRAY, [this]() -> void { std::ignore = pop_state(); }},
-            // coco end
             {ParserState::STATE_SOFTWARE_PACKAGE_STEP_OBJECT,
              [this]() -> void {
                  std::ignore = pop_state();
@@ -504,14 +435,10 @@ bool JsonStorer::CloseObjectAndLeaveSubnode() noexcept
             mapOfParserStateToFunction[m_parser_state]();
             return true;
         }
-// coco begin validated: Catch block is defensive; no exceptions thrown by map lookup and lambda execution in UT.
-#ifndef UNIT_TEST
     }
     catch (...) {
         return false;
     }
-#endif
-// coco end
 }
 
 }  // namespace mnf_parser

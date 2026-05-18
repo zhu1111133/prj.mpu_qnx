@@ -99,7 +99,6 @@ UCMRequesterMgr::~UCMRequesterMgr()
     try {
         logCnt();
     }
-    // coco begin validated: logCnt() calls Log_Debug which never throws; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -107,7 +106,6 @@ UCMRequesterMgr::~UCMRequesterMgr()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
-    // coco end
 }
 
 void UCMRequesterMgr::logCnt()
@@ -229,17 +227,18 @@ bool UCMRequesterMgr::addUcm(const UcmId& uid, InstanceId sid, std::shared_ptr<a
 bool UCMRequesterMgr::deleteUcm(const UcmId& uid)
 {
     const std::lock_guard<std::mutex> lock(m_ucmMutex);
-    const InstanceId sid = m_ucmIdMap[uid];
-    // coco begin validated: operator[] above inserts key if missing; erase() always returns nonzero after insertion, else branch unreachable.
-    if (m_ucmIdMap.erase(uid) != 0UL) {
+    /* Changed operator[] to find() so the else branch is reachable when uid is not registered. */
+    const auto it = m_ucmIdMap.find(uid);
+    if (it != m_ucmIdMap.end()) {
+        const InstanceId sid = it->second;
         m_ucmAvailableEventIds.push_back(m_ucmPtrMap[uid]->getEvent().getSrcId());
+        std::ignore = m_ucmIdMap.erase(it);
         std::ignore = m_ucmPtrMap.erase(uid);
         return ProxyManager::unavailable(sid);
     }
     else {
         return false;
     }
-    // coco end
 }
 
 void UCMRequesterMgr::currentStatusSubscription(const UcmId& uid, std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy)
@@ -283,7 +282,7 @@ void UCMRequesterMgr::reqGetSwClusterInfo(Message& msg)
     SwClusterInfoVectorType swcinfo;
     const std::unique_ptr<UcmIdList> ucm_list = getUcmIdList();
     for (const auto& id : *ucm_list) {
-        std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
+        const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
         if (proxy != nullptr) {
             STUB;
             ara::core::Future<ara::ucm::pkgmgr::OutputGetSwClusterInfo> future = proxy->GetSwClusterInfo();
@@ -296,7 +295,7 @@ void UCMRequesterMgr::reqGetSwClusterInfo(Message& msg)
 
             const ara::core::Result<ara::ucm::pkgmgr::OutputGetSwClusterInfo, ara::core::ErrorCode> result = future.GetResult();
             if (result.HasValue()) {
-                SwClusterInfoVectorType ucmswinfo = result.Value().swcluster_info;
+                const SwClusterInfoVectorType ucmswinfo = result.Value().swcluster_info;
                 std::ignore = swcinfo.insert(swcinfo.cend(), ucmswinfo.cbegin(), ucmswinfo.cend());
             }
         }
@@ -1261,7 +1260,7 @@ void UCMRequesterMgr::reqGetHistory(Message& msg)
     }
     for (const auto& id : ucmList) {
         Log_Info(m_paraRef.log) << "get history for " << id;
-        std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
+        const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
         if (proxy != nullptr) {
             ara::core::Future<ara::ucm::pkgmgr::OutputGetHistory> future = proxy->GetHistory(ucmreq->getTimestampGE(), ucmreq->getTimestampLT());
             if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {
@@ -1271,7 +1270,7 @@ void UCMRequesterMgr::reqGetHistory(Message& msg)
             }
             const ara::core::Result<ara::ucm::pkgmgr::OutputGetHistory, ara::core::ErrorCode> result = future.GetResult();
             if (result.HasValue()) {
-                GetHistoryVectorType ucmHistory = result.Value().history;
+                const GetHistoryVectorType ucmHistory = result.Value().history;
                 std::ignore = campaignHistory.HistoryVector.HistoryVector.insert(campaignHistory.HistoryVector.HistoryVector.cend(), ucmHistory.cbegin(), ucmHistory.cend());
             }
             else {
@@ -1306,7 +1305,7 @@ void UCMRequesterMgr::reqGetUpgradeResult(Message& msg)
         ucmList = *getUcmIdList();
     }
     for (const auto& id : ucmList) {
-        std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
+        const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
         if (proxy != nullptr) {
             incUpgradeResultCnt();
             ara::core::Future<PackageManagerStatusType> future = proxy->CurrentStatus.Get();

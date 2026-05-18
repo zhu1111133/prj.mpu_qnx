@@ -49,8 +49,15 @@ inline UInt64 fileGetSize(const String&)
     return g_fileSizeResult;
 }
 
+inline int& g_allFilesCallCount() { static int v = 0; return v; }
+inline int& g_allFilesEmptyOnCall() { static int v = 0; return v; }
+
 inline Vector<File> getAllFilesAndDirs(const String&)
 {
+    g_allFilesCallCount()++;
+    if (g_allFilesEmptyOnCall() > 0 && g_allFilesCallCount() == g_allFilesEmptyOnCall()) {
+        return {};
+    }
     return g_allFilesAndDirs;
 }
 
@@ -69,7 +76,17 @@ inline bool& dirExistsResultStorage()
 static bool& g_createPathResult = createPathResultStorage();
 static bool& g_dirExistsResult = dirExistsResultStorage();
 
-inline bool createPath(const String&) { return g_createPathResult; }
+inline int& g_createPathCallCount() { static int v = 0; return v; }
+inline int& g_createPathFailOnCall() { static int v = 0; return v; }
+
+inline bool createPath(const String&)
+{
+    g_createPathCallCount()++;
+    if (g_createPathFailOnCall() > 0 && g_createPathCallCount() == g_createPathFailOnCall()) {
+        return false;
+    }
+    return g_createPathResult;
+}
 inline bool createDir(const String&) { return true; }
 inline bool dirExists(const String&) { return g_dirExistsResult; }
 inline void deleteAllFiles(const String&) {}

@@ -149,6 +149,8 @@ private:
     Status m_resultOfRecovery;
 };
 
+extern bool g_vpkgCheckAuthResult;
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

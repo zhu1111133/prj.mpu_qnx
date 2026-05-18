@@ -32,7 +32,8 @@ public:
     virtual ~ManifestParser() = default;
     virtual Bool loadConfigFile(String const& path);
 
-private:
+    /* UT-only: production private methods exposed as public in this stub header
+       to allow direct testing of parse() double-call and saveConfig() data paths. */
     void open(StringView configPath);
     Bool parse();
     void saveConfig();

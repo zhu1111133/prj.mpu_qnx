@@ -34,7 +34,7 @@ class UcmTransferStartRes : public swupdate::com::Message
 {
 public:
     explicit UcmTransferStartRes(const UcmId& id, TransferIdType tid = {})
-        : Message(swupdate::com::MsgId::kPmTransferStart)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmTransferStart)
         , m_ucmId(id)
         , m_tid(std::move(tid))
     {
@@ -73,7 +73,7 @@ class UcmTransferDataRes : public swupdate::com::Message
 {
 public:
     explicit UcmTransferDataRes(const UcmId& id)
-        : Message(swupdate::com::MsgId::kPmTransferData)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmTransferData)
         , m_ucmId(id)
     {
     }
@@ -104,7 +104,7 @@ class UcmTransferExitRes : public swupdate::com::Message
 {
 public:
     explicit UcmTransferExitRes(const UcmId& id)
-        : Message(swupdate::com::MsgId::kPmTransferExit)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmTransferExit)
         , m_ucmId(id)
     {
     }
@@ -135,7 +135,7 @@ class UcmProcessSwPackageRes : public swupdate::com::Message
 {
 public:
     explicit UcmProcessSwPackageRes(const UcmId& id)
-        : Message(swupdate::com::MsgId::kPmProcessSwPackage)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmProcessSwPackage)
         , m_ucmId(id)
     {
     }
@@ -163,7 +163,7 @@ class UcmRevertProcessedSwPackagesRes : public swupdate::com::Message
 {
 public:
     explicit UcmRevertProcessedSwPackagesRes(const UcmId& id)
-        : Message(swupdate::com::MsgId::kPmRevertProcessedSwPackages)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmRevertProcessedSwPackages)
         , m_ucmId(id)
     {
     }
@@ -191,7 +191,7 @@ class UcmRollbackRes : public swupdate::com::Message
 {
 public:
     explicit UcmRollbackRes(const UcmId& id)
-        : Message(swupdate::com::MsgId::kPmRollback)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmRollback)
         , m_ucmId(id)
     {
     }
@@ -219,7 +219,7 @@ class UcmActivateRes : public swupdate::com::Message
 {
 public:
     explicit UcmActivateRes(const UcmId& id)
-        : Message(swupdate::com::MsgId::kPmActivate)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmActivate)
         , m_ucmId(id)
     {
     }
@@ -247,7 +247,7 @@ class UcmFinishRes : public swupdate::com::Message
 {
 public:
     explicit UcmFinishRes(const UcmId& id)
-        : Message(swupdate::com::MsgId::kPmFinish)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmFinish)
         , m_ucmId(id)
     {
     }
@@ -269,7 +269,7 @@ class UcmGetSwClusterInfoRes : public swupdate::com::Message
 {
 public:
     UcmGetSwClusterInfoRes(const UcmId&, ARATypes::SwClusterInfoVectorType)
-        : Message(swupdate::com::MsgId::kPmGetSwClusterInfo)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmGetSwClusterInfo)
     {
     }
 };
@@ -293,7 +293,7 @@ class UcmGetSwClusterChangeInfoRes : public swupdate::com::Message
 {
 public:
     UcmGetSwClusterChangeInfoRes(const UcmId&, ARATypes::SwClusterInfoVectorType = {})
-        : Message(swupdate::com::MsgId::kPmGetSwClusterChangeInfo)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmGetSwClusterChangeInfo)
     {
     }
 };
@@ -317,7 +317,7 @@ class UcmGetSwPackagesRes : public swupdate::com::Message
 {
 public:
     UcmGetSwPackagesRes(const UcmId&, ARATypes::SwPackageInfoVectorType = {})
-        : Message(swupdate::com::MsgId::kPmGetSwPackages)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmGetSwPackages)
     {
     }
 };
@@ -344,7 +344,7 @@ class UcmDeleteTransferRes : public swupdate::com::Message
 {
 public:
     explicit UcmDeleteTransferRes(const UcmId&)
-        : Message(swupdate::com::MsgId::kPmDeleteTransfer)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmDeleteTransfer)
     {
     }
 };
@@ -371,7 +371,7 @@ class UcmGetSwProcessProgressRes : public swupdate::com::Message
 {
 public:
     UcmGetSwProcessProgressRes(const UcmId&, std::uint8_t = 0U)
-        : Message(swupdate::com::MsgId::kPmGetSwProcessProgress)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmGetSwProcessProgress)
     {
     }
 };
@@ -398,7 +398,7 @@ class UcmCancelRes : public swupdate::com::Message
 {
 public:
     explicit UcmCancelRes(const UcmId&)
-        : Message(swupdate::com::MsgId::kPmCancel)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmCancel)
     {
     }
 };
@@ -424,7 +424,7 @@ class UcmGetHistoryRes : public swupdate::com::Message
 {
 public:
     explicit UcmGetHistoryRes(const CampaignHistoryType&)
-        : Message(swupdate::com::MsgId::kPmGetHistory)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmGetHistory)
     {
     }
 };
@@ -448,7 +448,7 @@ class UcmGetUpgradeResultRes : public swupdate::com::Message
 {
 public:
     explicit UcmGetUpgradeResultRes(ARATypes::UpgradeResultVectorType)
-        : Message(swupdate::com::MsgId::kPmGetUpgradeResult)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kPmGetUpgradeResult)
     {
     }
 };
@@ -457,7 +457,7 @@ class UcmCurrentStatusInd : public swupdate::com::Message
 {
 public:
     UcmCurrentStatusInd(const UcmId&, ARATypes::PackageManagerStatusType)
-        : Message(swupdate::com::MsgId::kPmCurrentStatus)
+        : Message(MsgType::kEvtInd, swupdate::com::MsgId::kPmCurrentStatus)
     {
     }
 };

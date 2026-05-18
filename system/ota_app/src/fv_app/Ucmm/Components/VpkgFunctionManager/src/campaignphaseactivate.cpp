@@ -37,7 +37,27 @@ namespace bsw
 {
 namespace ucmm
 {
-using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
+using bosch::bsw::ucmm::ARATypes::CampaignStateType;
+using bosch::bsw::ucmm::ARATypes::SafetyConditions;
+using bosch::bsw::ucmm::ARATypes::SafetyStatesType;
+using bosch::bsw::ucmm::ARATypes::SafetyStatesVectorType;
+using bosch::bsw::ucmm::ARATypes::TransferIdType;
+
+namespace {
+const Map<CampaignPhaseActivate::StsId, String> activateStsMapStr = {
+    {CampaignPhaseActivate::StsId::kIdle, "kIdle"},
+    {CampaignPhaseActivate::StsId::kApproving, "kApproving"},
+    {CampaignPhaseActivate::StsId::kWorking, "kWorking"},
+    {CampaignPhaseActivate::StsId::kCancelling, "kCancelling"},
+    {CampaignPhaseActivate::StsId::kDone, "kDone"},
+};
+} // namespace
+
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseActivate::StsId& stsId)
+{
+    out << "StsId::" << activateStsMapStr.at(stsId);
+    return out;
+}
 
 PhaseId CampaignPhaseActivate::changeSts(const StsId stsId)
 {
@@ -313,7 +333,8 @@ PhaseId CampaignPhaseActivate::pmCurrentStatusIdle(Message& msg)
 //}
 //#endif
 
-static String ToString(SafetyStatesVectorType const& states)// PRQA S 2314 # Static function for internal use only.
+namespace {
+String ToString(SafetyStatesVectorType const& states)
 {
     Map<SafetyStatesType, String> SafetyStateStrMap = {
         {SafetyStatesType::Safe, "Safe"},
@@ -331,6 +352,7 @@ static String ToString(SafetyStatesVectorType const& states)// PRQA S 2314 # Sta
     }
     return ret + "}";
 }
+}  // namespace
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::vdaDriverApproval(Message& msg)

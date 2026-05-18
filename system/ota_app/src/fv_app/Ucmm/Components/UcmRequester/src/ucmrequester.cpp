@@ -82,7 +82,6 @@ UCMRequester::~UCMRequester()
     try {
         logCnt();
     }
-    // coco begin validated: logCnt() calls Log_Debug which never throws; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -90,7 +89,6 @@ UCMRequester::~UCMRequester()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
-    // coco end
 }
 
 void UCMRequester::logCnt()
@@ -122,7 +120,6 @@ void UCMRequester::reqTransferStart(Message& msg)
         return;
     }
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
-    /* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
     ara::core::Future<ara::ucm::pkgmgr::OutputTransferStart> future = m_araproxy->TransferStart(ucmreq->getSize());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::microseconds(comApiTimeoutMicroSec)) == ara::core::future_status::timeout) {

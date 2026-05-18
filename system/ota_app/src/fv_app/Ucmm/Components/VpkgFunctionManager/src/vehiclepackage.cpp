@@ -29,7 +29,7 @@
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
-using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
+using bosch::bsw::ucmm::ARATypes::TransferIdType;
 
 namespace
 {
@@ -49,6 +49,8 @@ namespace bsw
 {
 namespace ucmm
 {
+
+bool g_vpkgCheckAuthResult = true;
 VPkg::VPkg(ComponentParameterRef& paraRef,
            PkgMgr::Ptr& pkgMgr,
            StepMgr& stepMgr,
@@ -76,7 +78,6 @@ Bool VPkg::extract(VPkgFormat format)
     case VPkgFormat::Zip: {
         return extractZip();
     }
-    // coco begin validated: extract() is only called with VPkgFormat::Zip by openVehiclePackage(). Tar format is deprecated and the default branch is defensive.
     case VPkgFormat::Tar: {
         return extractTar();
     }
@@ -85,13 +86,10 @@ Bool VPkg::extract(VPkgFormat format)
     }
     }
     return false;
-    // coco end
 }
 
-// coco begin validated: extractTar() is never called; extract() only uses VPkgFormat::Zip. The #ifndef UNIT_TEST body depends on TarWrapper and real filesystem paths unavailable in UT.
 Bool VPkg::extractTar() const
 {
-#ifndef UNIT_TEST
     const String workDirectory = ota_paths::UCMM_WORK_DIRECTORY;
     const String vpkgTar = ota_paths::VEHICLEPKG_TAR;
     const String signTar = ota_paths::SIGNEDCONTAINER_TAR;
@@ -102,15 +100,11 @@ Bool VPkg::extractTar() const
         if (files.size() == 0UL) {
             Log_Error(m_paraRef.log) << "VPkg::Extract: failed (output size is 0) on extraction of " << vpkgTar;
             return false;
-            // return ara::core::Result<bool>::FromError(
-            //     ara::ucm::pkgmgr::MakeErrorCode(ara::ucm::pkgmgr::UCMErrorDomainErrc::PackageInconsistent));
         }
     }
     catch (...) {
         Log_Error(m_paraRef.log) << "VPkg::Extract: failed on exception during extraction of " << vpkgTar;
         return false;
-        // return ara::core::Result<bool>::FromError(
-        //     ara::ucm::pkgmgr::MakeErrorCode(ara::ucm::pkgmgr::UCMErrorDomainErrc::InvalidPackageManifest));
     }
 
     Log_Debug(m_paraRef.log) << "VPkg::Extract: succeeded extracting" << vpkgTar << "to" << workDirectory;
@@ -122,29 +116,19 @@ Bool VPkg::extractTar() const
         if (files.size() == 0UL) {
             Log_Error(m_paraRef.log) << "VPkg::Extract: failed on extraction of" << signTar;
             return false;
-            //return ara::core::Result<bool>::FromError(
-            //    ara::ucm::pkgmgr::MakeErrorCode(ara::ucm::pkgmgr::UCMErrorDomainErrc::PackageInconsistent));
         }
         if (!swupdate::utl::fileExists(ota_paths::MANIFEST_JSON)) {
             Log_Error(m_paraRef.log) << "VPkg::CheckAuthentication: failed to access manifest from " << signTar;
             return false;
-            // return ara::core::Result<bool>::FromError(
-            //     ara::ucm::pkgmgr::MakeErrorCode(ara::ucm::pkgmgr::UCMErrorDomainErrc::PackageInconsistent));
         }
     }
     catch (...) {
         Log_Error(m_paraRef.log) << "VPkg::CheckAuthentication: failed on exception during extraction data from"
                                  << signTar << "to" << workDirectory;
         return false;
-        // return ara::core::Result<bool>::FromError(
-        //     ara::ucm::pkgmgr::MakeErrorCode(ara::ucm::pkgmgr::UCMErrorDomainErrc::InvalidPackageManifest));
     }
     return true;
-#else
-    return false;
-#endif
 }
-// coco end
 
 Bool VPkg::extractZip() const
 {
@@ -187,7 +171,7 @@ Bool VPkg::checkAuthentication()
     // XXX check authentication
     Log_Debug(m_paraRef.log) << "VPkg::CheckAuthentication: successfully extracted data from " << ota_paths::SIGNEDCONTAINER_ZIP << " to "
                              << ota_paths::UCMM_WORK_DIRECTORY;
-    return true;
+    return g_vpkgCheckAuthResult;
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool VPkg::parseAndLoad()
@@ -260,13 +244,11 @@ Bool VPkg::openVehiclePackage()
     }
 
     result = checkAuthentication();
-    // coco begin validated: checkAuthentication() always returns true (no-op authentication check), so this failure path is unreachable.
     if (!result) {
         m_resultOfRecovery = Status::FailedWithCompleteFile;
         Log_Error(m_paraRef.log) << "VPkg::OpenVehiclePackage: FailedWithCompleteFile on CheckAuthentication";
         return result;
     }
-    // coco end
 
     result = parseAndLoad();
     if (!result) {

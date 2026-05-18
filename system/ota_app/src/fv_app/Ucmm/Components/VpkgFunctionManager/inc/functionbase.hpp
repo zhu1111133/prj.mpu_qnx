@@ -25,6 +25,7 @@
 #include "message.hpp"
 #include "event.hpp"
 #include "componentParameterRef.hpp"
+#include <sstream>
 
 namespace bosch
 {
@@ -43,23 +44,6 @@ enum class FuncId : UInt16
     kHistory = 5U,   /// History state
     kError = 6U,     /// Error
 };
-
-inline std::ostringstream& operator<<(std::ostringstream& out, const FuncId& funcId)
-{
-    /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<FuncId, String> funmap = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
-        {
-            {FuncId::kinit, "kinit"},
-            {FuncId::kIdle, "kIdle"},
-            {FuncId::kSync, "kSync"},
-            {FuncId::kCampaign, "kCampaign"},
-            {FuncId::kDelPkg, "kDelPkg"},
-            {FuncId::kHistory, "kHistory"},
-            {FuncId::kError, "kError"}};
-    out << "FuncId::" << funmap[funcId];
-
-    return out;
-}
 
 using bosch::bsw::swupdate::com::Event;
 using bosch::bsw::swupdate::com::Message;
@@ -97,6 +81,8 @@ protected:
 private:
     const FuncId m_funcId;
 };
+
+std::ostringstream& operator<<(std::ostringstream& out, const FuncId& funcId);
 
 }  // namespace ucmm
 }  // namespace bsw

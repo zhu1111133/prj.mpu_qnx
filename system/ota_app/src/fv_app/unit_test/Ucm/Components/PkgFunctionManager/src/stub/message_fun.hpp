@@ -29,7 +29,7 @@ class FuncStartActivatingRes : public swupdate::com::Message
 {
 public:
     FuncStartActivatingRes(ArtifactType artifactType, Bool result)
-        : Message(swupdate::com::MsgId::kFuncStartActivating)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kFuncStartActivating)
         , m_artifactType(artifactType)
         , m_result(result)
     {
@@ -62,7 +62,7 @@ class FuncStartFinishingRes : public swupdate::com::Message
 {
 public:
     FuncStartFinishingRes(ArtifactType artifactType, Bool result)
-        : Message(swupdate::com::MsgId::kFuncStartFinishing)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kFuncStartFinishing)
         , m_artifactType(artifactType)
         , m_result(result)
     {
@@ -105,7 +105,7 @@ public:
                          Bool result,
                          swupdate::com::ErrorCode errCode = swupdate::com::ErrorCode::Ok,
                          swupdate::com::SeqId seqId = 0U)
-        : Message(swupdate::com::MsgId::kFuncStartUpdating, seqId)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kFuncStartUpdating, seqId)
         , m_artifactType(artifactType)
         , m_result(result)
         , m_errorCode(errCode)
@@ -129,7 +129,7 @@ public:
                         UInt8 progress,
                         const String& info,
                         swupdate::com::ErrorCode code)
-        : Message(swupdate::com::MsgId::kFuncUpdateResult)
+        : Message(MsgType::kEvtInd, swupdate::com::MsgId::kFuncUpdateResult)
         , m_result(result)
         , m_progress(progress)
         , m_info(info)
@@ -187,7 +187,7 @@ public:
                           RevertResultType result,
                           swupdate::com::ErrorCode errCode = swupdate::com::ErrorCode::Ok,
                           swupdate::com::SeqId seqId = 0U)
-        : Message(swupdate::com::MsgId::kFuncCancelAsRevert, seqId)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kFuncCancelAsRevert, seqId)
         , m_artifactType(artifactType)
         , m_result(result)
         , m_errorCode(errCode)
@@ -217,7 +217,7 @@ public:
                             RollbackResultType result,
                             swupdate::com::ErrorCode errCode = swupdate::com::ErrorCode::Ok,
                             swupdate::com::SeqId seqId = 0U)
-        : Message(swupdate::com::MsgId::kFuncCancelAsRollback, seqId)
+        : Message(MsgType::kPrcRes, swupdate::com::MsgId::kFuncCancelAsRollback, seqId)
         , m_artifactType(artifactType)
         , m_result(result)
         , m_errorCode(errCode)

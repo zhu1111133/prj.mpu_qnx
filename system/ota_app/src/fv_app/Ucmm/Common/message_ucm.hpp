@@ -690,12 +690,19 @@ private:
 class UcmGetHistoryRes : public Message
 {
 public:
+    /// Default constructor.
+    UcmGetHistoryRes()
+        : Message{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetHistory)}
+        , m_history{}
+    {
+    }
+
     /// Parameterized constructor.
     explicit UcmGetHistoryRes(ARATypes::CampaignHistoryType&& history)
         : Message{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetHistory)}
-        /* PRQA S 2966 EOF #RB_DEVIATION_PJ-W3_dataflow_2966 */
-        , m_history{std::move(history)}
+        , m_history{}
     {
+        m_history = std::move(history);
     }
 
     /// \brief Getter for the history of the software package
@@ -707,7 +714,7 @@ public:
     }
 
 private:
-    ARATypes::CampaignHistoryType m_history;  /// variable that holds information about the history of the software package
+    ARATypes::CampaignHistoryType m_history{};  /// variable that holds information about the history of the software package
 };
 
 /// Ucm GetId req message

@@ -20,6 +20,7 @@ using swupdate::com::EventId;
 using swupdate::com::Message;
 using swupdate::com::SeqId;
 using swupdate::com::MsgId;
+using swupdate::com::MsgType;
 
 using ::ara::ucm::pkgmgr::OutputSafetyState;
 using ::ara::ucm::pkgmgr::OutputVehicleCheck;

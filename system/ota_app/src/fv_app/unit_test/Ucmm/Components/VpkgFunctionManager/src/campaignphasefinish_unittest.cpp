@@ -409,6 +409,13 @@ TEST(CampaignPhaseFinishTest, ChangeStsWithSameStatusReturnsCurrentPhase)
     EXPECT_EQ(p2, PhaseId::kFinishing);
 }
 
+TEST(CampaignPhaseFinishTest, FinishStsIdStreamOperator)
+{
+    std::ostringstream oss;
+    bosch::bsw::ucmm::operator<<(oss, CampaignPhaseFinish::StsId::kIdle);
+    EXPECT_FALSE(oss.str().empty());
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

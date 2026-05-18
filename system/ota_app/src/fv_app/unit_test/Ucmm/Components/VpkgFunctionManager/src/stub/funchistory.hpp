@@ -13,6 +13,7 @@ namespace ucmm
 {
 using swupdate::com::EventId;
 using swupdate::com::MsgId;
+using swupdate::com::MsgType;
 
 class FuncHistory : public FunctionBase
 {

@@ -18,6 +18,7 @@ using swupdate::app::EventService;
 using swupdate::com::Event;
 using swupdate::com::Message;
 using swupdate::com::MsgId;
+using swupdate::com::MsgType;
 using swupdate::log::Logger;
 using swupdate::per::Persistence;
 
@@ -49,12 +50,17 @@ public:
         return m_cur_transfer_state;
     }
 
-protected:
+    /* UT-only: Recv() exposed as public in this stub header
+       to allow direct testing of the blocking event-loop logic. */
     void Recv() override;
+
+    /* UT-only: buildFunc exposed as public to allow direct testing of
+       switch labels (kSync/kinit/kError/default) that are unreachable
+       through normal Recv→changeFunc call paths. */
+    FunctionBase::Ptr buildFunc(FuncId funcId);
 
 private:
     bool changeFunc(FuncId funcId);
-    FunctionBase::Ptr buildFunc(FuncId funcId);
 
     FuncId m_funcId;
     FunctionBase::Ptr m_currentFunction;

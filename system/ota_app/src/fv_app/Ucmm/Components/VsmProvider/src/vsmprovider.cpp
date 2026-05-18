@@ -32,7 +32,6 @@ namespace bsw
 {
 namespace ucmm
 {
-// coco begin validated: VsmProvider inherits ara::com VehicleStateManagerSkeleton; cannot be instantiated in unit tests without ara::com runtime.
 VsmProvider::VsmProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const com::InstanceIdentifier& instance, ara::com::MethodCallProcessingMode mode)
     : EventService{std::move(eventPtr), "VsmProvider"}
     , ara::ucm::pkgmgr::skeleton::VehicleStateManagerSkeleton{instance, mode}
@@ -46,14 +45,12 @@ VsmProvider::VsmProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, co
     registerEventCallback(MsgId::kVsmSafetyConditions,
                           std::bind(&VsmProvider::setSafetyConditions, this, std::placeholders::_1));
 }
-// coco end
 
 VsmProvider::~VsmProvider()
 {
     try {
         Log_Debug(m_paraRef.log) << "destroy VsmProvider";
     }
-    // coco begin validated: Log_Debug never throws; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -61,11 +58,10 @@ VsmProvider::~VsmProvider()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
-    // coco end
 }
 
-// coco begin validated: All methods require VsmProvider instance which inherits ara::com VehicleStateManagerSkeleton; untestable without ara::com runtime.
-static ara::core::String safetyStatesToString(SafetyStatesVectorType const& states) // PRQA S 2314 # Static function for internal use only.
+namespace {
+ara::core::String safetyStatesToString(SafetyStatesVectorType const& states)
 {
     ara::core::Map<SafetyStatesType, ara::core::String> SafetyStateStrMap = {
         {SafetyStatesType::Safe, "Safe"},
@@ -83,6 +79,7 @@ static ara::core::String safetyStatesToString(SafetyStatesVectorType const& stat
     }
     return ret + "}";
 }
+}  // namespace
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<OutputSafetyState> VsmProvider::SafetyState(const SafetyStatesVectorType input0) /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
@@ -221,14 +218,14 @@ void VsmProvider::setSafetyConditions(Message& msg)
     }
 }
 
-void VsmProvider::setSafetyConditionsInner(const SafetyConditionsVectorType& safety_conditions) /*PRQA S 2017 EOF*/
+void VsmProvider::setSafetyConditionsInner(const SafetyConditionsVectorType& safetyConditions) /*PRQA S 2017 EOF*/
 {
     STUB;
     std::ostringstream oss;
-    oss << "vsmrequester <- vsmprovider: SafetyConditions = " << toString(safety_conditions);
+    oss << "vsmrequester <- vsmprovider: SafetyConditions = " << toString(safetyConditions);
     Log_Debug(m_paraRef.log) << oss.str();
 
-    m_currSftyConds = safety_conditions;
+    m_currSftyConds = safetyConditions;
     // SafetyConditions should not be persisted as it always comes from the vehicle package
 
     // XXX workaround for missing event between OTAClient <--> UCMM
@@ -273,7 +270,6 @@ void VsmProvider::safeMapEmplace(SeqId seqId, DoPromiseTypeVsm&& pr)
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     std::ignore = m_promiseMap.emplace(seqId, std::move(pr));
 }
-// coco end
 
 //#if 0
 //DoPromiseTypeVsm&& VsmProvider::safeMapAt(SeqId seqId)

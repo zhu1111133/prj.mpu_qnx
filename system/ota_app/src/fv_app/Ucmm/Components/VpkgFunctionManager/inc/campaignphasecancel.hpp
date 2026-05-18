@@ -131,19 +131,7 @@ private:
     };
 };
 
-inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseCancel::StsId& stsId)
-{
-    /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseCancel::StsId, String> stsMapStr = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
-        {
-            {CampaignPhaseCancel::StsId::kIdle, "kIdle"},
-            {CampaignPhaseCancel::StsId::kRevert, "kRevert"},
-            {CampaignPhaseCancel::StsId::kRollback, "kRollback"},
-            {CampaignPhaseCancel::StsId::kDone, "kDone"},
-        };
-    out << "StsId::" << stsMapStr[stsId];
-    return out;
-}
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseCancel::StsId& stsId);
 
 }  // namespace ucmm
 }  // namespace bsw

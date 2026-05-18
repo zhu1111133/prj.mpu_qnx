@@ -32,6 +32,7 @@
 #include "message_vpm.hpp"
 #include "stepmgr.hpp"
 #include "submgr.hpp"
+#include <sstream>
 
 namespace bosch
 {
@@ -49,23 +50,6 @@ enum class PhaseId : std::uint16_t
     kCancelling = 5U,
     kError = 6U
 };
-
-inline std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId)
-{
-    /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<PhaseId, String> phaseMapStr = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
-        {
-            {PhaseId::kIdle, "kIdle"},
-            {PhaseId::kVp, "kVp"},
-            {PhaseId::kSwp, "kSwp"},
-            {PhaseId::kActivating, "kActivating"},
-            {PhaseId::kFinishing, "kFinishing"},
-            {PhaseId::kCancelling, "kCancelling"},
-            {PhaseId::kError, "kError"}};
-    out << "PhaseId::" << phaseMapStr[phaseId];
-
-    return out;
-}
 
 using swupdate::com::Event;
 using swupdate::com::Message;
@@ -123,6 +107,8 @@ protected:
 private:
     const PhaseId m_phaseId;
 };
+
+std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId);
 
 }  // namespace ucmm
 }  // namespace bsw

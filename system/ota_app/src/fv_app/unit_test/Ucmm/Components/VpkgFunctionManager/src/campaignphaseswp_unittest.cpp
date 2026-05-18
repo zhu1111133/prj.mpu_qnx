@@ -256,7 +256,7 @@ TEST_F(CampaignPhaseSwpTest, PmCurrentStatusUpdatesSubMgr)
 TEST_F(CampaignPhaseSwpTest, VpmTransferStartNullCastSendsError)
 {
     enterWorkingState();
-    swupdate::com::Message msg(swupdate::com::MsgId::kVpmTransferStart, 20U);
+    swupdate::com::Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVpmTransferStart, 20U);
     const auto p = phase->proc(msg);
     EXPECT_EQ(p, PhaseId::kSwp);
     ASSERT_FALSE(event->sentEvents.empty());
@@ -462,7 +462,7 @@ TEST_F(CampaignPhaseSwpTest, PmGetSwProcessProgressNullCastStaysInState)
 TEST_F(CampaignPhaseSwpTest, VdaDriverApprovalNullCastStaysInState)
 {
     enterApprovingState();
-    swupdate::com::Message msg(swupdate::com::MsgId::kVdaDriverApproval, 130U);
+    swupdate::com::Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVdaDriverApproval, 130U);
     const auto p = phase->proc(msg);
     EXPECT_EQ(p, PhaseId::kSwp);
 }
@@ -480,7 +480,7 @@ TEST_F(CampaignPhaseSwpTest, VdaDriverApprovalWithError)
 TEST_F(CampaignPhaseSwpTest, VsmSafetyStateNullCastStaysInState)
 {
     enterWorkingState();
-    swupdate::com::Message msg(swupdate::com::MsgId::kVsmSafetyState, 140U);
+    swupdate::com::Message msg(swupdate::com::MsgType::kError, swupdate::com::MsgId::kVsmSafetyState, 140U);
     const auto p = phase->proc(msg);
     EXPECT_EQ(p, PhaseId::kSwp);
 }
@@ -1459,6 +1459,579 @@ TEST_F(CampaignPhaseSwpTest, PmCurrentStatusInWaitReadyState)
     UcmCurrentStatusInd statusInd("UCM_A", ARATypes::PackageManagerStatusType::kIdle);
     const auto p = phase->proc(statusInd);
     EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, SwpStsIdStreamOperator)
+{
+    std::ostringstream oss;
+    bosch::bsw::ucmm::operator<<(oss, CampaignPhaseSwp::StsId::kIdle);
+    EXPECT_FALSE(oss.str().empty());
+}
+
+TEST_F(CampaignPhaseSwpTest, CampaignCmpVpNonSuspendedPath)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_stepCompleted = false;
+    cfgStepMgr->m_xferList = {};
+    cfgStepMgr->m_procList = {};
+    createPhaseWithConfigMgr();
+    phase->setSafeToUpdate(true);
+    phase->setApproved(true);
+
+    CampaignCmpVpInd ind;
+    ind.setSeqId(1300U);
+    const auto p = phase->proc(ind);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, RequestedPackageReqNonParallel)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_xferList = {"SWP_A"};
+    createPhaseWithConfigMgr();
+    phase->setParallel(false);
+
+    CampaignCmpVpInd ind;
+    ind.setSeqId(1350U);
+    const auto p = phase->proc(ind);
+    EXPECT_EQ(p, PhaseId::kSwp);
+
+    bool hasRequestedPkg = false;
+    for (auto& e : event->sentEvents) {
+        if (e.message && e.message->getMsgId() == swupdate::com::MsgId::kVpmRequestedPackage) {
+            hasRequestedPkg = true;
+        }
+    }
+    EXPECT_TRUE(hasRequestedPkg);
+}
+
+TEST_F(CampaignPhaseSwpTest, ProcessSwPackageListNonParallelSuspended)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_procList = {"SWP_A"};
+    createPhaseWithConfigMgr();
+    phase->setParallel(false);
+
+    CampaignCmpVpInd cmpVp;
+    cmpVp.setSeqId(1U);
+    phase->proc(cmpVp);
+    VsmSafetyStateReq safetyReq({ARATypes::SafetyStatesType::Safe});
+    safetyReq.setSeqId(2U);
+    phase->proc(safetyReq);
+    VdaDriverApprovalReq approval(true, {ARATypes::SafetyStatesType::Safe});
+    approval.setSeqId(3U);
+    phase->proc(approval);
+    event->sentEvents.clear();
+
+    auto tid = doTransferStart("SWP_A", 1400U);
+    doTransferData(tid, 1401U);
+    cfgStepMgr->m_xferList = {};
+
+    VpmTransferExitReq exitReq(tid);
+    exitReq.setSeqId(1402U);
+    phase->proc(exitReq);
+    UcmTransferExitRes exitRes;
+    exitRes.setSeqId(1402U);
+    const auto p = phase->proc(exitRes);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, ProcessSwPackageListNonParallelNotSuspended)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_procList = {"SWP_A"};
+    createPhaseWithConfigMgr();
+
+    CampaignCmpVpInd cmpVp;
+    cmpVp.setSeqId(1U);
+    phase->proc(cmpVp);
+    VsmSafetyStateReq safetyReq({ARATypes::SafetyStatesType::Safe});
+    safetyReq.setSeqId(2U);
+    phase->proc(safetyReq);
+    VdaDriverApprovalReq approval(true, {ARATypes::SafetyStatesType::Safe});
+    approval.setSeqId(3U);
+    phase->proc(approval);
+    event->sentEvents.clear();
+
+    auto tid = doTransferStart("SWP_A", 1450U);
+    doTransferData(tid, 1451U);
+    cfgStepMgr->m_xferList = {};
+
+    VpmTransferExitReq exitReq(tid);
+    exitReq.setSeqId(1452U);
+    phase->proc(exitReq);
+    UcmTransferExitRes exitRes;
+    exitRes.setSeqId(1452U);
+    phase->proc(exitRes);
+    event->sentEvents.clear();
+
+    VsmSafetyStateReq procSafe({ARATypes::SafetyStatesType::Safe});
+    procSafe.setSeqId(1453U);
+    phase->proc(procSafe);
+    VdaDriverApprovalReq procApp(true, {ARATypes::SafetyStatesType::Safe});
+    procApp.setSeqId(1454U);
+    phase->proc(procApp);
+
+    swupdate::com::SeqId procSeqId = 0U;
+    for (auto& e : event->sentEvents) {
+        if (e.message && e.message->getMsgId() == swupdate::com::MsgId::kPmProcessSwPackage) {
+            procSeqId = e.message->getSeqId();
+        }
+    }
+    ASSERT_NE(procSeqId, 0U);
+    event->sentEvents.clear();
+
+    phase->setParallel(false);
+
+    UcmProcessSwPackageRes res;
+    res.setSeqId(procSeqId);
+    const auto p = phase->proc(res);
+    EXPECT_EQ(p, PhaseId::kSwp);
+
+    bool hasProcessReq = false;
+    for (auto& e : event->sentEvents) {
+        if (e.message && e.message->getMsgId() == swupdate::com::MsgId::kPmProcessSwPackage) {
+            hasProcessReq = true;
+        }
+    }
+    EXPECT_TRUE(hasProcessReq);
+}
+
+TEST_F(CampaignPhaseSwpTest, ProcessSwPackageReqAlreadyProcessing)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_procList = {"SWP_A", "SWP_B"};
+    cfgStepMgr->m_xferList = {"SWP_A", "SWP_B"};
+    createPhaseWithConfigMgr();
+
+    pkgMgr->regSwp("SWP_B", "UCM_A", "1.0", 512);
+
+    CampaignCmpVpInd cmpVp;
+    cmpVp.setSeqId(1U);
+    phase->proc(cmpVp);
+    VsmSafetyStateReq safetyReq({ARATypes::SafetyStatesType::Safe});
+    safetyReq.setSeqId(2U);
+    phase->proc(safetyReq);
+    VdaDriverApprovalReq approval(true, {ARATypes::SafetyStatesType::Safe});
+    approval.setSeqId(3U);
+    phase->proc(approval);
+    event->sentEvents.clear();
+
+    auto tidA = doTransferStart("SWP_A", 1500U);
+    doTransferData(tidA, 1501U);
+    auto tidB = doTransferStart("SWP_B", 1503U);
+    doTransferData(tidB, 1504U);
+    doTransferExit(tidA, 1506U);
+    cfgStepMgr->m_xferList = {};
+    doTransferExit(tidB, 1508U);
+    event->sentEvents.clear();
+
+    VsmSafetyStateReq procSafe({ARATypes::SafetyStatesType::Safe});
+    procSafe.setSeqId(1510U);
+    phase->proc(procSafe);
+    VdaDriverApprovalReq procApp(true, {ARATypes::SafetyStatesType::Safe});
+    procApp.setSeqId(1511U);
+    phase->proc(procApp);
+
+    swupdate::com::SeqId procSeqIdA = 0U;
+    for (auto& e : event->sentEvents) {
+        if (e.message && e.message->getMsgId() == swupdate::com::MsgId::kPmProcessSwPackage) {
+            procSeqIdA = e.message->getSeqId();
+            break;
+        }
+    }
+    ASSERT_NE(procSeqIdA, 0U);
+    event->sentEvents.clear();
+
+    UcmProcessSwPackageRes res;
+    res.setSeqId(procSeqIdA);
+    const auto p = phase->proc(res);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, ProcessSwPackageReqNotXferredPath)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_procList = {"SWP_A", "SWP_C"};
+    createPhaseWithConfigMgr();
+
+    pkgMgr->regSwp("SWP_C", "UCM_A", "1.0", 256);
+    ARATypes::TransferIdType tidC{};
+    tidC[0] = 0xDDU;
+    pkgMgr->setTransferId("SWP_C", tidC);
+
+    CampaignCmpVpInd cmpVp;
+    cmpVp.setSeqId(1U);
+    phase->proc(cmpVp);
+    VsmSafetyStateReq safetyReq({ARATypes::SafetyStatesType::Safe});
+    safetyReq.setSeqId(2U);
+    phase->proc(safetyReq);
+    VdaDriverApprovalReq approval(true, {ARATypes::SafetyStatesType::Safe});
+    approval.setSeqId(3U);
+    phase->proc(approval);
+    event->sentEvents.clear();
+
+    auto tidA = doTransferStart("SWP_A", 1550U);
+    doTransferData(tidA, 1551U);
+    cfgStepMgr->m_xferList = {};
+
+    VpmTransferExitReq exitReq(tidA);
+    exitReq.setSeqId(1553U);
+    phase->proc(exitReq);
+    UcmTransferExitRes exitRes;
+    exitRes.setSeqId(1553U);
+    phase->proc(exitRes);
+    event->sentEvents.clear();
+
+    VsmSafetyStateReq procSafe({ARATypes::SafetyStatesType::Safe});
+    procSafe.setSeqId(1554U);
+    phase->proc(procSafe);
+    VdaDriverApprovalReq procApp(true, {ARATypes::SafetyStatesType::Safe});
+    procApp.setSeqId(1555U);
+    const auto p = phase->proc(procApp);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, PmCurrentStatusWrTransitionToDone)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_procList = {"SWP_A"};
+    createPhaseWithConfigMgr();
+
+    CampaignCmpVpInd cmpVp;
+    cmpVp.setSeqId(1U);
+    phase->proc(cmpVp);
+    VsmSafetyStateReq safetyReq({ARATypes::SafetyStatesType::Safe});
+    safetyReq.setSeqId(2U);
+    phase->proc(safetyReq);
+    VdaDriverApprovalReq approval(true, {ARATypes::SafetyStatesType::Safe});
+    approval.setSeqId(3U);
+    phase->proc(approval);
+    event->sentEvents.clear();
+
+    auto tid = doTransferStart("SWP_A", 1600U);
+    doTransferData(tid, 1601U);
+    cfgStepMgr->m_xferList = {};
+
+    VpmTransferExitReq exitReq(tid);
+    exitReq.setSeqId(1603U);
+    phase->proc(exitReq);
+    UcmTransferExitRes exitRes;
+    exitRes.setSeqId(1603U);
+    phase->proc(exitRes);
+    event->sentEvents.clear();
+
+    VsmSafetyStateReq procSafe({ARATypes::SafetyStatesType::Safe});
+    procSafe.setSeqId(1604U);
+    phase->proc(procSafe);
+    VdaDriverApprovalReq procApp(true, {ARATypes::SafetyStatesType::Safe});
+    procApp.setSeqId(1605U);
+    phase->proc(procApp);
+
+    swupdate::com::SeqId procSeqId = 0U;
+    for (auto& e : event->sentEvents) {
+        if (e.message && e.message->getMsgId() == swupdate::com::MsgId::kPmProcessSwPackage) {
+            procSeqId = e.message->getSeqId();
+        }
+    }
+    ASSERT_NE(procSeqId, 0U);
+    event->sentEvents.clear();
+
+    subMgr->setState("UCM_A", ARATypes::PackageManagerStatusType::kBusy);
+    cfgStepMgr->m_allDone = true;
+    cfgStepMgr->m_procList = {};
+
+    UcmProcessSwPackageRes procRes;
+    procRes.setSeqId(procSeqId);
+    phase->proc(procRes);
+    event->sentEvents.clear();
+
+    UcmCurrentStatusInd statusInd("UCM_A", ARATypes::PackageManagerStatusType::kIdle);
+    const auto p = phase->proc(statusInd);
+    EXPECT_EQ(p, PhaseId::kActivating);
+
+    bool hasAllStepDone = false;
+    for (auto& e : event->sentEvents) {
+        if (e.eventId == swupdate::com::EventId::EventFunctionManager &&
+            e.message && e.message->getMsgId() == swupdate::com::MsgId::kFuncUpdateResult) {
+            hasAllStepDone = true;
+        }
+    }
+    EXPECT_TRUE(hasAllStepDone);
+}
+
+TEST_F(CampaignPhaseSwpTest, VsmSafetyStateResumeStepProcWithProcess)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_procList = {"SWP_A"};
+    cfgStepMgr->getSafetyConditions() = ARATypes::SafetyConditions{"cond1"};
+    createPhaseWithConfigMgr();
+
+    CampaignCmpVpInd cmpVp;
+    cmpVp.setSeqId(1U);
+    phase->proc(cmpVp);
+    VsmSafetyStateReq safe1({ARATypes::SafetyStatesType::Safe});
+    safe1.setSeqId(2U);
+    phase->proc(safe1);
+    VdaDriverApprovalReq app1(true, {ARATypes::SafetyStatesType::Safe});
+    app1.setSeqId(3U);
+    phase->proc(app1);
+    event->sentEvents.clear();
+
+    auto tid = doTransferStart("SWP_A", 1800U);
+    doTransferData(tid, 1801U);
+    cfgStepMgr->m_xferList = {};
+
+    VpmTransferExitReq exitReq(tid);
+    exitReq.setSeqId(1803U);
+    phase->proc(exitReq);
+    UcmTransferExitRes exitRes;
+    exitRes.setSeqId(1803U);
+    phase->proc(exitRes);
+    event->sentEvents.clear();
+
+    VsmSafetyStateReq procSafe({ARATypes::SafetyStatesType::Safe});
+    procSafe.setSeqId(1804U);
+    phase->proc(procSafe);
+    VdaDriverApprovalReq procApp(true, {ARATypes::SafetyStatesType::Safe});
+    procApp.setSeqId(1805U);
+    phase->proc(procApp);
+    event->sentEvents.clear();
+
+    VsmSafetyStateReq unsafeReq({ARATypes::SafetyStatesType::NotSafe});
+    unsafeReq.setSeqId(1806U);
+    phase->proc(unsafeReq);
+    event->sentEvents.clear();
+
+    VsmSafetyStateReq safeReq({ARATypes::SafetyStatesType::Safe});
+    safeReq.setSeqId(1807U);
+    const auto p = phase->proc(safeReq);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, PmCurrentStatusWrNullCastStaysInState)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_procList = {"SWP_A"};
+    createPhaseWithConfigMgr();
+
+    CampaignCmpVpInd cmpVp;
+    cmpVp.setSeqId(1U);
+    phase->proc(cmpVp);
+    VsmSafetyStateReq safetyReq({ARATypes::SafetyStatesType::Safe});
+    safetyReq.setSeqId(2U);
+    phase->proc(safetyReq);
+    VdaDriverApprovalReq approval(true, {ARATypes::SafetyStatesType::Safe});
+    approval.setSeqId(3U);
+    phase->proc(approval);
+    event->sentEvents.clear();
+
+    subMgr->setState("UCM_A", ARATypes::PackageManagerStatusType::kBusy);
+
+    auto tid = doFullTransferCycle("SWP_A", 1850U);
+
+    cfgStepMgr->m_allDone = true;
+    cfgStepMgr->m_xferList = {};
+
+    UcmProcessSwPackageRes res;
+    res.setSeqId(1853U);
+    phase->proc(res);
+    event->sentEvents.clear();
+
+    swupdate::com::Message statusMsg(swupdate::com::MsgId::kPmCurrentStatus, 1860U);
+    const auto p = phase->proc(statusMsg);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, PmCurrentStatusWrBadCastDirect)
+{
+    setupConfigStepMgr();
+    createPhaseWithConfigMgr();
+
+    phase->setStsId(CampaignPhaseSwp::StsId::kWaitReady);
+
+    swupdate::com::Message badMsg(swupdate::com::MsgId::kPmCurrentStatus, 9999U);
+    const auto p = phase->proc(badMsg);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+// ---------------------------------------------------------------------------
+// Coverage gap: approveProc with empty safety conditions
+// (line 352: !m_safeToUpdate FALSE — conditions empty → m_safeToUpdate=true)
+// ---------------------------------------------------------------------------
+
+TEST_F(CampaignPhaseSwpTest, ApproveProcEmptySafetyConditions)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->getSafetyConditions().clear();
+    cfgStepMgr->m_xferList = {"SWP_A"};
+    createPhaseWithConfigMgr();
+
+    CampaignCmpVpInd ind;
+    ind.setSeqId(2000U);
+    const auto p = phase->proc(ind);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+// ---------------------------------------------------------------------------
+// Coverage gap: isExistSwp FALSE (line 1008)
+// xferList contains SWP not registered in pkgMgr
+// ---------------------------------------------------------------------------
+
+TEST_F(CampaignPhaseSwpTest, CheckNeedRsvUnknownSwp)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_xferList = {"SWP_UNKNOWN"};
+    createPhaseWithConfigMgr();
+
+    CampaignCmpVpInd ind;
+    ind.setSeqId(2100U);
+    const auto p = phase->proc(ind);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+// ---------------------------------------------------------------------------
+// MC/DC gap line 846: m_safeToUpdate=true with non-Safe state
+// ---------------------------------------------------------------------------
+
+TEST_F(CampaignPhaseSwpTest, VdaDriverApprovalSafeToUpdateTrueWithNotSafe)
+{
+    setupConfigStepMgr();
+    createPhaseWithConfigMgr();
+
+    CampaignCmpVpInd cmpVp;
+    cmpVp.setSeqId(1U);
+    phase->proc(cmpVp);
+    event->sentEvents.clear();
+
+    phase->setSafeToUpdate(true);
+
+    VdaDriverApprovalReq req(true, {ARATypes::SafetyStatesType::NotSafe});
+    req.setSeqId(2300U);
+    const auto p = phase->proc(req);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+// ---------------------------------------------------------------------------
+// MC/DC gap line 1006: isRsvd=true with isRequested=false
+// Duplicate SWP in xferList → second checkNeedRsv finds first already reserved
+// ---------------------------------------------------------------------------
+
+TEST_F(CampaignPhaseSwpTest, CheckNeedRsvDuplicateSwpInXferList)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_xferList = {"SWP_A", "SWP_A"};
+    createPhaseWithConfigMgr();
+
+    CampaignCmpVpInd ind;
+    ind.setSeqId(2400U);
+    const auto p = phase->proc(ind);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+// ---------------------------------------------------------------------------
+// Coverage gap: getWaitReady != 0 (line 937)
+// Two UCMs busy → allStepDoneProc sets waitReady for both.
+// Only one reports idle → getWaitReady still > 0 for the other.
+// ---------------------------------------------------------------------------
+
+TEST_F(CampaignPhaseSwpTest, PmCurrentStatusWrMultiUcmNotAllReady)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_procList = {"SWP_A"};
+    createPhaseWithConfigMgr();
+    subMgr->regSub("UCM_B");
+
+    CampaignCmpVpInd cmpVp;
+    cmpVp.setSeqId(1U);
+    phase->proc(cmpVp);
+    VsmSafetyStateReq safetyReq({ARATypes::SafetyStatesType::Safe});
+    safetyReq.setSeqId(2U);
+    phase->proc(safetyReq);
+    VdaDriverApprovalReq approval(true, {ARATypes::SafetyStatesType::Safe});
+    approval.setSeqId(3U);
+    phase->proc(approval);
+    event->sentEvents.clear();
+
+    subMgr->setState("UCM_A", ARATypes::PackageManagerStatusType::kBusy);
+    subMgr->setState("UCM_B", ARATypes::PackageManagerStatusType::kBusy);
+
+    auto tid = doFullTransferCycle("SWP_A", 2500U);
+
+    cfgStepMgr->m_allDone = true;
+    cfgStepMgr->m_xferList = {};
+
+    UcmProcessSwPackageRes res;
+    res.setSeqId(2503U);
+    phase->proc(res);
+    event->sentEvents.clear();
+
+    UcmCurrentStatusInd statusInd("UCM_A", ARATypes::PackageManagerStatusType::kIdle);
+    const auto p = phase->proc(statusInd);
+    EXPECT_EQ(p, PhaseId::kSwp);
+}
+
+// ---------------------------------------------------------------------------
+// Coverage gap: getSeqIdCnt > 0 / != 0 (lines 190, 738)
+// Two UCMs processing → VdaGetSwProcessProgress creates 2 sub-requests.
+// First response has count=1 > 0, second has count=0.
+// ---------------------------------------------------------------------------
+
+TEST_F(CampaignPhaseSwpTest, PmGetSwProcessProgressCountNonZero)
+{
+    setupConfigStepMgr();
+    cfgStepMgr->m_procList = {"SWP_A", "SWP_B"};
+    cfgStepMgr->m_xferList = {"SWP_A", "SWP_B"};
+    createPhaseWithConfigMgr();
+    subMgr->regSub("UCM_B");
+    pkgMgr->regSwp("SWP_B", "UCM_B", "1.0", 512);
+
+    CampaignCmpVpInd cmpVp;
+    cmpVp.setSeqId(1U);
+    phase->proc(cmpVp);
+    VsmSafetyStateReq safetyReq({ARATypes::SafetyStatesType::Safe});
+    safetyReq.setSeqId(2U);
+    phase->proc(safetyReq);
+    VdaDriverApprovalReq approval(true, {ARATypes::SafetyStatesType::Safe});
+    approval.setSeqId(3U);
+    phase->proc(approval);
+    event->sentEvents.clear();
+
+    auto tidA = doTransferStart("SWP_A", 2600U);
+    doTransferData(tidA, 2601U);
+    auto tidB = doTransferStart("SWP_B", 2603U);
+    doTransferData(tidB, 2604U);
+    doTransferExit(tidA, 2606U);
+    cfgStepMgr->m_xferList = {};
+    doTransferExit(tidB, 2608U);
+    event->sentEvents.clear();
+
+    VsmSafetyStateReq procSafe({ARATypes::SafetyStatesType::Safe});
+    procSafe.setSeqId(2610U);
+    phase->proc(procSafe);
+    VdaDriverApprovalReq procApp(true, {ARATypes::SafetyStatesType::Safe});
+    procApp.setSeqId(2611U);
+    phase->proc(procApp);
+    event->sentEvents.clear();
+
+    VdaGetSwProcessProgressReq progressReq;
+    progressReq.setSeqId(2620U);
+    phase->proc(progressReq);
+
+    std::vector<swupdate::com::SeqId> progressSeqIds;
+    for (auto& e : event->sentEvents) {
+        if (e.message && e.message->getMsgId() == swupdate::com::MsgId::kPmGetSwProcessProgress) {
+            progressSeqIds.push_back(e.seqId);
+        }
+    }
+    event->sentEvents.clear();
+
+    for (auto sid : progressSeqIds) {
+        UcmGetSwProcessProgressRes res(50U);
+        res.setSeqId(sid);
+        phase->proc(res);
+    }
+    SUCCEED();
 }
 
 }  // namespace ucmm

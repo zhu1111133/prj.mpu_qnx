@@ -77,6 +77,8 @@ private:
     const PhaseId m_phaseId;
 };
 
+std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId);
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

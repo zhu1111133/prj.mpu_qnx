@@ -34,7 +34,22 @@ namespace bsw
 {
 namespace ucmm
 {
-using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
+using bosch::bsw::ucmm::ARATypes::CampaignStateType;
+
+namespace {
+const Map<CampaignPhaseFinish::StsId, String> finishStsMapStr = {
+    {CampaignPhaseFinish::StsId::kIdle, "kIdle"},
+    {CampaignPhaseFinish::StsId::kVehicleChecking, "kVehicleChecking"},
+    {CampaignPhaseFinish::StsId::kFinishing, "kFinishing"},
+    {CampaignPhaseFinish::StsId::kDone, "kDone"},
+};
+} // namespace
+
+std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseFinish::StsId& stsId)
+{
+    out << "StsId::" << finishStsMapStr.at(stsId);
+    return out;
+}
 
 PhaseId CampaignPhaseFinish::changeSts(const StsId stsId)
 {

@@ -27,6 +27,19 @@ namespace ucmm
 {
 namespace mnf_parser
 {
+namespace
+{
+std::shared_ptr<ConfigStorer> the_config_storer_instance{std::make_shared<ConfigStorer>()};
+}  // namespace
+
+std::shared_ptr<ConfigStorer> ConfigStorer::get_instance()
+{
+#ifdef UNIT_TEST
+    if (g_configStorerThrowInTry()) { throw 42; }
+#endif
+    return the_config_storer_instance;
+}
+
 bool ConfigStorer::AddApprovalRequiredValue(bool value)
 {
     m_driver_notification_obj.set_approval_required(value);

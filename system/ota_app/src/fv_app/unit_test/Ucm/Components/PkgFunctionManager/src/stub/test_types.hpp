@@ -52,9 +52,11 @@ constexpr SeqId kNewSeqId = 0U;
 
 enum class MsgType : UInt8
 {
-    kPrcReq = 0U,
-    kPrcRes,
-    kEvtInd,
+    kError = 0U,
+    kPrcReq = 1U,
+    kPrcRes = 2U,
+    kEvtReq = 3U,
+    kEvtInd = 4U,
 };
 
 enum class MsgId : UInt32
@@ -245,6 +247,14 @@ public:
     {
     }
 
+    Message(MsgType msgType, MsgId msgId, SeqId seqId = 0U)
+        : m_msgType(msgType)
+        , m_msgId(msgId)
+        , m_seqId(seqId)
+        , m_srcId(EventId::EventFunctionManager)
+    {
+    }
+
     Message(MessageInfo info,
             ErrorCode,
             EventId srcId = EventId::EventFunctionManager,
@@ -359,8 +369,20 @@ public:
     }
 };
 
+inline int& g_logThrowMode()
+{
+    static int mode = 0;
+    return mode;
+}
+
 inline LogSink WriteLevel(const Logger::Ptr&)
 {
+    if (g_logThrowMode() == 1) {
+        throw std::runtime_error("test: forced log throw");
+    }
+    if (g_logThrowMode() == 2) {
+        throw 42; // NOLINT
+    }
     return LogSink{};
 }
 }  // namespace log
@@ -425,15 +447,19 @@ public:
 };
 
 template <typename Src, typename Dst, typename Conv>
-Dst vectorTypeConvert(const Src&, Conv)
+Dst vectorTypeConvert(const Src& src, Conv conv)
 {
-    return Dst{};
+    Dst dst;
+    for (const auto& item : src) {
+        dst.push_back(conv(item));
+    }
+    return dst;
 }
 
 template <typename Src, typename Dst>
-Dst vectorTypeConvert(const Src&)
+Dst vectorTypeConvert(const Src& src)
 {
-    return Dst{};
+    return Dst(src.begin(), src.end());
 }
 
 template <typename Src, typename Dst>

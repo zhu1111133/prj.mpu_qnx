@@ -221,6 +221,7 @@ target_include_directories(fv_app_ucmmprovider_ut_test
         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmmProvider/src/stub/ara
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
 )
+target_compile_definitions(fv_app_ucmmprovider_ut_test PUBLIC UNIT_TEST)
 
 add_gtest_rabbit(
     NAME "ota_app_FvApp_Ucmm_Components_UcmmProvider_unittest"
@@ -274,6 +275,7 @@ target_include_directories(fv_app_vdaprovider_ut_test
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VdaProvider/src/stub/ara
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
 )
+target_compile_definitions(fv_app_vdaprovider_ut_test PUBLIC UNIT_TEST)
 
 add_gtest_rabbit(
     NAME "ota_app_FvApp_Ucmm_Components_VdaProvider_unittest"
@@ -336,6 +338,7 @@ target_include_directories(fv_app_vpkgfunctionmanager_campaign_ut_test
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
 )
+target_compile_definitions(fv_app_vpkgfunctionmanager_campaign_ut_test PUBLIC UNIT_TEST)
 
 add_gtest_rabbit(
     NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Campaign_unittest"
@@ -384,6 +387,7 @@ target_include_directories(fv_app_vpkgfunctionmanager_manifestparser_ut_test
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
 )
+target_compile_definitions(fv_app_vpkgfunctionmanager_manifestparser_ut_test PUBLIC UNIT_TEST)
 
 add_gtest_rabbit(
     NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_ManifestParser_unittest"
@@ -408,6 +412,7 @@ target_include_directories(fv_app_vpkgfunctionmanager_jsonstore_ut_test
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
 )
+target_compile_definitions(fv_app_vpkgfunctionmanager_jsonstore_ut_test PUBLIC UNIT_TEST)
 
 add_gtest_rabbit(
     NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_JsonStore_unittest"
@@ -431,6 +436,7 @@ target_include_directories(fv_app_vpkgfunctionmanager_dataconfig_ut_test
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
 )
+target_compile_definitions(fv_app_vpkgfunctionmanager_dataconfig_ut_test PUBLIC UNIT_TEST)
 
 add_gtest_rabbit(
     NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_DataConfig_unittest"

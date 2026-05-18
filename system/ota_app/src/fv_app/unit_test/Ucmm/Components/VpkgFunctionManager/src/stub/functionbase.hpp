@@ -24,18 +24,7 @@ enum class FuncId : UInt16
     kError = 6U,
 };
 
-inline std::ostringstream& operator<<(std::ostringstream& out, const FuncId& funcId)
-{
-    static Map<FuncId, String> funmap{{FuncId::kinit, "kinit"},
-                                      {FuncId::kIdle, "kIdle"},
-                                      {FuncId::kSync, "kSync"},
-                                      {FuncId::kCampaign, "kCampaign"},
-                                      {FuncId::kDelPkg, "kDelPkg"},
-                                      {FuncId::kHistory, "kHistory"},
-                                      {FuncId::kError, "kError"}};
-    out << "FuncId::" << funmap[funcId];
-    return out;
-}
+std::ostringstream& operator<<(std::ostringstream& out, const FuncId& funcId);
 
 using bosch::bsw::swupdate::com::Event;
 using bosch::bsw::swupdate::com::Message;

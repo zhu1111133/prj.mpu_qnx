@@ -17,6 +17,7 @@ namespace bsw
 namespace ucmm
 {
 using bosch::bsw::swupdate::com::MsgId;
+using bosch::bsw::swupdate::com::MsgType;
 
 class FuncCampaign : public FunctionBase
 {
@@ -41,7 +42,6 @@ public:
 
     FuncId proc(Message& msg) override;
 
-private:
     void Init();
     FuncId changePhase(PhaseId phaseId);
     CampaignPhaseBase::Ptr buildPhase(PhaseId phaseId);

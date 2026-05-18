@@ -120,17 +120,7 @@ private:
     };
 };
 
-inline std::ostringstream& operator<<(std::ostringstream& out, const FuncHistory::StsId& stsId)
-{
-    /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<FuncHistory::StsId, String> stsMapStr = // PRQA S 2336 # Enum-to-string lookup table, static for performance.
-        {
-            {FuncHistory::StsId::kIdle, "kIdle"},
-            {FuncHistory::StsId::kGetHistory, "kGetHistory"},
-        };
-    out << "StsId::" << stsMapStr[stsId];
-    return out;
-}
+std::ostringstream& operator<<(std::ostringstream& out, const FuncHistory::StsId& stsId);
 
 }  // namespace ucmm
 }  // namespace bsw

@@ -17,6 +17,7 @@ namespace ucmm
 using bosch::bsw::swupdate::com::Event;
 using bosch::bsw::swupdate::com::Message;
 using bosch::bsw::swupdate::com::MsgId;
+using bosch::bsw::swupdate::com::MsgType;
 using swupdate::log::Logger;
 
 class FuncIdle : public FunctionBase
