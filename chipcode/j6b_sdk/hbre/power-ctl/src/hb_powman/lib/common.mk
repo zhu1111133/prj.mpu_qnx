@@ -10,7 +10,7 @@ USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=lib
 
 LIBS=socket epoll
-CCFLAGS = -g
+CCFLAGS += -g
 
 HEADER_FILE = $(PROJECT_ROOT)/../../../include/hb_powman.h
 

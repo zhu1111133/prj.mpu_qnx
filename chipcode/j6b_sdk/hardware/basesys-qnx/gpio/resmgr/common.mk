@@ -13,7 +13,7 @@ LIBS+=alog of qh slog2 miscfs fusa-driver pinctrl_client hb_powman socket epoll
 NAME=gpio
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
-CCFLAGS = -g -O2
+CCFLAGS += -g -O2
 CCFLAGS+= -DENABLE_OSAL_PR_SLOG2
 CCFLAGS+= -DQH_LOG_USER_CONTEXT_NAME="\"GPIO\""
 LDFLAGS += -N32K
