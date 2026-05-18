@@ -15,6 +15,7 @@
 
 using diagapp::SID_ECU_RESET;
 using diagapp::POS_RESP_ECU_RESET;
+using diagapp::NRC_CONDITIONS_NOT_CORRECT;
 using diagapp::ARRAY_INDEX_0;
 using diagapp::MAX_RESP_BUFFER_SIZE;
 
@@ -65,22 +66,41 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
     // Send request over IPC and wait for the response buffer to be filled
-    const int result = ipc_request_response(request_msg, response_msg);
+    const diagapp::IpcResult result =  diagapp::ipc_request_response1(request_msg, response_msg);
       
     // On POSITIVE RESPONSE for ECU Reset, store
     // the transaction id (tx_id) that will be acknowledged later in ExecuteReset.
-    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_ECU_RESET) {
+    if (result == diagapp::IpcResult::Ok)
+    {
+        if (response_msg[ARRAY_INDEX_0] == POS_RESP_ECU_RESET)
+        {
         // Store tx_id from response 
-        if (response_msg.size() > 1) {
-            this->tx_id_from_response = response_msg[1];
-        } else {
-            this->tx_id_from_response = 0; 
+            if (response_msg.size() > 1)
+            {
+                this->tx_id_from_response = response_msg[1];
+            }
+            else
+            {
+                this->tx_id_from_response = 0;
+            }
+
+            promise.set_value();
         }
-        
-        promise.set_value();
-    } else {
+        else if (response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT)
+        {
+            this->tx_id_from_response = 0;
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        }
+        else
+        {
+            this->tx_id_from_response = 0;
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
+        }
+    }
+    else
+    {
         this->tx_id_from_response = 0; 
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
     }
     
     
@@ -96,7 +116,7 @@ void EcuResetSoftResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo)
     ack_msg.push_back(SID_ACK);
     ack_msg.push_back(this->tx_id_from_response);
     // Send the ACK over IPC to trigger the actual soft-reset on the MCU
-    ipc_send_msg(ack_msg);
+    diagapp::ipc_send_msg1(ack_msg);
 
     std::cout << "[INFO] Soft reset trigger on MCU via IPC." << std::endl;
     

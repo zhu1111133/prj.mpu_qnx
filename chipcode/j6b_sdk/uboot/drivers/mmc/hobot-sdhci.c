@@ -564,7 +564,7 @@ static int sdhci_hobot_probe(struct udevice *dev)
 #endif
 
 	struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
-	if ((boot_flags_p->boardid_adc_ch0 == 0x02288048)          // for 1B-B0 [B1]
+	if ((boot_flags_p->boardid_adc_ch0 == 0x02288028)          // for 1B-B0 [B1]
 	   || (boot_flags_p->boardid_adc_ch0 == 0x02880848))       // for 2B-B  [B0]
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_4, ARRAY_SIZE(sdemmc_pins_DS_4), true, true);

@@ -31,7 +31,7 @@ The following chapter describes all requirements for `system diag_app`.
    :da_verification_criteria: a) Send Diagnostic Service ``0x22`` with DID ``0x0459`` and expect a positive response with data ``62 04 59 00``
                               b) Verify that a system reset is triggered
                               c) Verify that after reset, the MPU OTA processes are enabled after writing ``5C91`` in ``ota_mode_signature.txt`` file               
-                              d) Enter Diagnostic Session Control ``0x10 0x02`` or allow diag_app initialization (reboot)
+                              d) Verify the active session ``0x22`` with DID ``0xF186`` and expect a positive response with data ``62 F1 86 02`` which is the programming session. 
                               e) If the value ``FDE8`` is present, verify that it is overwritten with ``5C91`` after 10 02 or restart, if SW is on FOTA 
                                  SOFTWARE MODE
    :da_cfr_index: Low
@@ -40,7 +40,8 @@ The following chapter describes all requirements for `system diag_app`.
    
    The software shall support OTA mode activation and acknowledgement through diagnostic services.
 
-   During Diagnostic Session Control (0x10 02) handling and during diag_app initialization,
+   During Diagnostic Session Control (0x10 02) handling the software shall write the value ``ABFC`` into the file ``ota_mode_signature.txt``
+   and shall trigger a system reset, Once reboot then during diag_app initialization,
    the software shall read the value from the file ``ota_mode_signature.txt`` and shall
    check for the value ``FDE8``.
 

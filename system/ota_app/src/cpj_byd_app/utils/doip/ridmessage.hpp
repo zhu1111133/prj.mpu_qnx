@@ -41,7 +41,6 @@ constexpr UInt8 SID_RID_31_ACK = 0x71;
 // RoutineControl
 constexpr UInt16 RID_VERSION_INSTALLATION = 0xFF12;
 constexpr UInt16 RID_SOFTWARE_INSTALL_PROGRESS_CHECK = 0xFF13;
-constexpr UInt16 RID_SOFTWARE_INSTALL_STATUS_CHECK = 0xFF14;
 constexpr UInt16 RID_FILE_MD5_VALIDATION = 0xFF11;
 constexpr UInt16 RID_DIGITAL_SIGNATURE = 0x0204;
 constexpr UInt16 RID_ENCRYPTION_FACTOR_DISTRIBUTION = 0xFF15;
@@ -205,41 +204,6 @@ public:
         return UDSMessage::getPayload();
     }
     UInt8 installProgress{0x00};
-};
-
-class RID_FF14_SoftwareInstallStatusCheckStart : public RID_MessageBaseStart
-{
-public:
-    RID_FF14_SoftwareInstallStatusCheckStart()
-        : RID_MessageBaseStart{RID_SOFTWARE_INSTALL_STATUS_CHECK}
-    {
-    }
-};
-class RID_FF14_SoftwareInstallStatusCheckStartAck : public RID_MessageBaseStartAck
-{
-public:
-    enum class IndicatesType : UInt8
-    {
-        Successful = 0x00,
-        InProgress = 0x01,
-        BackupSyncSuccessful = 0x02,
-        Failure = 0x03,
-    };
-    explicit RID_FF14_SoftwareInstallStatusCheckStartAck()
-        : RID_MessageBaseStartAck{RID_SOFTWARE_INSTALL_STATUS_CHECK}
-    {
-    }
-    Vector<UInt8> serialzeMsg() override
-    {
-        std::ignore = setValue(installStatus);
-        return Serialzers::serialzeMsg();
-    }
-    Vector<UInt8> getPayload() override
-    {
-        std::ignore = setValue(installStatus);
-        return UDSMessage::getPayload();
-    }
-    IndicatesType installStatus{IndicatesType::Successful};
 };
 
 class RID_FF11_FileMD5ValidationStart : public RID_MessageBaseStart

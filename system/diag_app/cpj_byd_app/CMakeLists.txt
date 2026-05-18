@@ -175,6 +175,8 @@ add_executable(${PROJECT_NAME}
     diag_app_read.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_f18c.cpp
+    ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_f194.cpp
+    ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_f195.cpp
     # Local implementations for EcuReset handlers (located in 0x11)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_hard_reset.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_soft_reset.cpp
