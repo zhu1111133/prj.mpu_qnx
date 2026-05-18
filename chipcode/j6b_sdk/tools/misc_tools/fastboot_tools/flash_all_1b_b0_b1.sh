@@ -307,6 +307,47 @@ fastboot_flash_app() {
 	fi		
 }
 
+fastboot_flash_smoketest() {
+	if [ x"${mode_smoketest}" == x"false" ];then
+		return
+	fi
+	echo "this will flash images to boot, system, SBL_nose , bsw, dataset"
+	fastboot oem interface:blk
+
+	if [ x"${slot_a}" == x"true" ];then
+		fastboot flash -S 32M bsw_a "${img_dir}/bsw.img"
+	fi
+	if [ x"${slot_b}" == x"true" ];then
+		fastboot flash -S 32M bsw_b "${img_dir}/bsw.img"
+	fi
+
+	if [ x"${slot_a}" == x"true" ];then
+		fastboot flash -S 32M system_a "${img_dir}/system.img"
+	fi
+	if [ x"${slot_b}" == x"true" ];then
+		fastboot flash -S 32M system_b "${img_dir}/system.img"
+	fi
+
+	if [ x"${slot_a}" == x"true" ];then
+		fastboot flash -S 32M boot_a "${img_dir}/boot.img"
+	fi
+	if [ x"${slot_b}" == x"true" ];then
+		fastboot flash -S 32M boot_b "${img_dir}/boot.img"
+	fi
+	
+	echo "this will flash all img to mtd device"
+	#### flash nor ####
+	fastboot oem interface:mtd
+	
+	
+	if [ x"${slot_a}" == x"true" ];then
+		fastboot flash SBL_a "${img_dir}/SBL_nose.img"
+	fi
+	if [ x"${slot_b}" == x"true" ];then
+		fastboot flash SBL_b "${img_dir}/SBL_nose.img"
+	fi
+}
+
 fastboot_flash_calib() {
 	if [ x"${mode_calib}" == x"false" ];then
 		return
@@ -416,6 +457,16 @@ case $flash_mode in
 		mode_app="true"
 		mode_calib="true"
 		mode_recovery="true"
+        ;;
+	"Smoketest")
+		echo "fastboot flash mode [$flash_mode]"
+		mode_disk="false"
+		mode_mtd="false"
+		mode_blk="false"
+		mode_app="false"
+		mode_calib="false"
+		mode_recovery="false"
+		mode_smoketest="true"
         ;;
 	*)
 		echo "fastboot flash mode [default]"
@@ -530,6 +581,7 @@ fastboot_flash_blk
 fastboot_flash_app
 fastboot_flash_calib
 fastboot_flash_recovery
+fastboot_flash_smoketest
 
 
 #### set reboot action ####

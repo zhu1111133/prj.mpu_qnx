@@ -31,9 +31,10 @@ steps:
       SOCO06_TOKEN: $(technical-user-token-soco06)
 
   # Build the documentation
-  - bash: |
-      set -eo pipefail
-      $(Build.Repository.LocalPath)/tools/docs/generate_sphinx_doc.sh --${{ parameters.docs_build }}
-    displayName: Build documentation
-    workingDirectory: $(Build.Repository.LocalPath)
+  - ${{ if eq(variables['System.PullRequest.PullRequestId'], '') }}:
+    - bash: |
+        set -eo pipefail
+        $(Build.Repository.LocalPath)/tools/docs/generate_sphinx_doc.sh --${{ parameters.docs_build }}
+      displayName: Build documentation
+      workingDirectory: $(Build.Repository.LocalPath)
 

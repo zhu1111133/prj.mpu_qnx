@@ -55,13 +55,19 @@ stages:
   - ${{ each fast_variant in parameters.VARIANT.taco.fast.fast_variants }}:
     - stage: taco_stage_${{ parameters.VARIANT.name }}_fast_${{ fast_variant }}
       displayName: Run FAST (${{ fast_variant }}) via Taco for ${{ parameters.VARIANT.name }}
+
       ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
         condition: always()
       ${{ else }}:
-        dependsOn:
-          - build_${{ parameters.VARIANT.name }}
-          - taco_docs_build_${{ parameters.VARIANT.name }}
         condition: succeeded()
+        ${{ if coalesce(parameters.VARIANT.taco.fast.pr, false) }}:
+          dependsOn:
+            - build_${{ parameters.VARIANT.name }}
+        ${{ else }}:
+          dependsOn:
+            - build_${{ parameters.VARIANT.name }}
+            - taco_docs_build_${{ parameters.VARIANT.name }}
+
       variables:
         - template: /.pipelines/vars/global_variables.yml
 
@@ -73,8 +79,12 @@ stages:
           workspace:
             clean: all
           container: ${{ parameters.VARIANT.taco.docker_image }}
-          steps:
-            - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+
+          steps:           
+            - checkout: none
+            - ${{ if not(coalesce(parameters.VARIANT.taco.fast.pr, false)) }}:
+              - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+
             - template: /.pipelines/lib/custom/jobs/taco/taco_fast_trigger.yml
               parameters:
                 VARIANT: ${{ parameters.VARIANT }}
@@ -101,7 +111,11 @@ stages:
               ARTIFACTORY_PATH: $[ dependencies.taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}.outputs['fast_artifactory_path.artifactory_path'] ]
               COMMIT_HASH: ${{ parameters.VARIANT.taco.fast.ciParams.COMMIT_HASH }}
             additionalParams: '{"repository_url":"$(Build.Repository.Uri)", "commit_hash":"$(Build.SourceVersion)" }'
-            tacoInput: $[ dependencies.taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}.outputs['taco_trigger.taco_input'] ]
+            ${{ if ne(coalesce(parameters.VARIANT.taco.fast.pr, 'false'), 'true') }}:
+              tacoInput: $[ dependencies.taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}.outputs['taco_trigger.taco_input'] ]
+            ${{ else }}:
+              tacoInput: '{"metadata": {"username": "das9abt", "canoecfg_file": "", "build_exe_path": "", "vtest_proj_path": "", "vtuexe_file": "", "testmod_file": "", "variant_comb": "", "backlog_test_list": []}, "test_list": [{"type": "vTestStudio", "enabled": true, "tc_id": "68b13b42-1574-4569-9bec-86c5896bd422", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "af57b89b-1111-40c3-860f-646dd63ebdfe", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "59b1078a-1732-4151-b537-49051f63c85b", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "4b4c786e-0b78-4aaa-945d-10c99b2654ae", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "e64f1502-9754-4923-b159-9a36b58438d8", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "4a49873e-4bd5-4600-a913-d155ceeb8f9e", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "a34054bb-271a-4344-8162-be764e5d193c", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "af0848a6-cd80-4fc4-ab3d-53c98ede59af", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}]}'
+
 
         # Wait for all dynamically triggered FAST workflow execution jobs
         - job: wait_for_workflows_${{ parameters.VARIANT.name }}_${{ fast_variant }}
@@ -148,13 +162,12 @@ stages:
             - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
                 - name: fast_targets_${{ parameters.VARIANT.name }}_${{ job }}
                   value: $[ dependencies.manual_trigger_ct_${{ fast_variant }}.outputs['prepareWorkflowsJobs.manual_trigger_ct_${{ fast_variant }}_${{ job }}'] ]
-          condition: in(stageDependencies.build_${{ parameters.VARIANT.name }}.build_${{ parameters.VARIANT.name }}.result, 'Succeeded')
+          condition: and(in(stageDependencies.build_${{ parameters.VARIANT.name }}.build_${{ parameters.VARIANT.name }}.result, 'Succeeded'),ne(variables['Build.Reason'], 'PullRequest'))
           pool:
             name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
           workspace:
             clean: all
           container: ${{ parameters.VARIANT.taco.docker_image }}
-
           steps:
             - checkout: self
               clean: true

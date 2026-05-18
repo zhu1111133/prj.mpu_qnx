@@ -10,10 +10,11 @@ parameters:
     type: object
 
 steps:
-  # Download needs.json published by the taco_docs_build stage
-  - template: /.pipelines/lib/custom/jobs/taco/download_needs.yml
-    parameters:
-      VARIANT: ${{ parameters.VARIANT }}
+  - ${{ if ne(coalesce(parameters.VARIANT.taco.fast.pr, 'false'), 'true') }}:
+    # Download needs.json published by the taco_docs_build stage
+    - template: /.pipelines/lib/custom/jobs/taco/download_needs.yml
+      parameters:
+        VARIANT: ${{ parameters.VARIANT }}
 
   - script: |
       echo "Extracting artifact download link..."
@@ -32,25 +33,26 @@ steps:
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
-  - bash: |
-      set -exo pipefail
-      PYTHONUNBUFFERED=1
+  - ${{ if ne(coalesce(parameters.VARIANT.taco.fast.pr, 'false'), 'true') }}:
+    - bash: |
+        set -exo pipefail
+        PYTHONUNBUFFERED=1
 
-      # In case of testing a new taco release, adapt this part accordingly
-      # sudo chmod 777 -R /opt/python/py312/lib/python3.12/site-packages
-      # uv pip install taco==2.XX.X --extra-index-url https://${LOGIN_USER}@bosch.com:${ARTIFACTORY02_BDC_TOKEN}@artifactory-02.boschdevcloud.com/artifactory/api/pypi/docs-as-code-pypi-remote/simple
+        # In case of testing a new taco release, adapt this part accordingly
+        # sudo chmod 777 -R /opt/python/py312/lib/python3.12/site-packages
+        # uv pip install taco==2.XX.X --extra-index-url https://${LOGIN_USER}@bosch.com:${ARTIFACTORY02_BDC_TOKEN}@artifactory-02.boschdevcloud.com/artifactory/api/pypi/docs-as-code-pypi-remote/simple
 
-      # Run taco
-      tools/taco_mpu/src/taco_mpu/scripts/taco.sh fast-trigger \
-        --test-selection ${{ coalesce(replace(parameters.VARIANT.taco.test_selection, '\', '/'), '""') }} \
-        --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }}
+        # Run taco
+        tools/taco_mpu/src/taco_mpu/scripts/taco.sh fast-trigger \
+          --test-selection ${{ coalesce(replace(parameters.VARIANT.taco.test_selection, '\', '/'), '""') }} \
+          --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }}
 
-      echo "##vso[task.setvariable variable=taco_input;isOutput=true]$(cat taco_input)"
-      echo $(cat taco_input)
-      rm taco_input
-    name: taco_trigger
-    displayName: Run Taco FAST for ${{ parameters.VARIANT.name }}
-    target: ${{ parameters.VARIANT.taco.docker_image }}
-    env:
-      LOGIN_USER: $(technical-user-name)
-      ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        echo "##vso[task.setvariable variable=taco_input;isOutput=true]$(cat taco_input)"
+        echo $(cat taco_input)
+        rm taco_input
+      name: taco_trigger
+      displayName: Run Taco FAST for ${{ parameters.VARIANT.name }}
+      target: ${{ parameters.VARIANT.taco.docker_image }}
+      env:
+        LOGIN_USER: $(technical-user-name)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)

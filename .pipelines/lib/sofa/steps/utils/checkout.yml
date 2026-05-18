@@ -72,6 +72,7 @@ steps:
   # for this first we need to roll out a version without using $(code_repo_name) to have a clean setup as agents internally remember the path
   # TODO: Remove workaround and uncomment checkout below -- also remove TODO in issue checker
 
+
   - checkout: ${{ parameters.repo }}
     clean: ${{ parameters.clean }}
     lfs: false  # LFS smudge skipped during checkout; git lfs pull runs separately below
