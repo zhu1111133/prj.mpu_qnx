@@ -1,0 +1,7 @@
+[settings]
+os=Neutrino
+os.version=8.0
+arch=armv8
+compiler=qcc
+compiler.version=12.2
+compiler.libcxx=cxx
