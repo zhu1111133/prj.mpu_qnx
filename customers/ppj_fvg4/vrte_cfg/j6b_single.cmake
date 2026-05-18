@@ -25,10 +25,10 @@ set(EXECUTION_TARGET_PREFIX "${RB_CFG_PATH}/j6b_single_machine")
 message(STATUS "#########################################################################")
 message(STATUS  "#    generate phm com cfg ")
 message(STATUS "#########################################################################")
-file(GLOB_RECURSE PHM_COM_ARXML
-       "${VRTE_SDK_ROOT}/share/arxml/phm-recoverylib-recoveryaction-service-interface.arxml"
-       "${VRTE_SDK_ROOT}/share/arxml/phm-recoverylib-recoveryaction-service-interface-deployment.arxml"
-       )
+# file(GLOB_RECURSE PHM_COM_ARXML
+#        "${VRTE_SDK_ROOT}/share/arxml/phm-recoverylib-recoveryaction-service-interface.arxml"
+#        "${VRTE_SDK_ROOT}/share/arxml/phm-recoverylib-recoveryaction-service-interface-deployment.arxml"
+#        )
 
 # ---------------------------------------------------------------------------------------
 # Project include/exclude arxmls from standard VRTE delivery
@@ -85,14 +85,14 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
 
     # saf-aap-platform-health-management
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/static_arxmls/phm-phmlib-log-context.arxml")
-    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/static_arxmls/phm-rb_phmd-executable.arxml")
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/static_arxmls/phm-rb_phmd-executable.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/static_arxmls/phm-rb_phmd-log-context.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/static_arxmls/phm-recoverylib-log-context.arxml")
-    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/static_arxmls/phm-recoverylib-recoveryaction-service-interface.arxml")
-    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/static_arxmls/phm-recoverylib-recoveryaction-service-interface-deployment.arxml")
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/static_arxmls/phm-recoverylib-recoveryaction-service-interface.arxml")
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/static_arxmls/phm-recoverylib-recoveryaction-service-interface-deployment.arxml")
     #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/exm_superviced_entity.arxml")
-    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/PhmContributionToMachineMapping.arxml")
-    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/PhmRecoveryNotificationMapping.arxml")
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/PhmContributionToMachineMapping.arxml")
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/PhmRecoveryNotificationMapping.arxml")
     #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/PlatformHealthManagementContribution_demoApps.arxml")
     #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/stm_aap_state_manager_supervised_entity_main.arxml")
 
@@ -190,11 +190,11 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     message( "******************VRTE_FS file path ${VRTE_FS_PROCESSOR_CLI_EXE} ")
 
     execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m -fp "**.arxml" -ic "TPS_MANI_CONSTR_10062" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/dia/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/dia)
-    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${VRTE_SDK_ROOT}/share/arxml_integration -fp "**.arxml" -ic "TPS_MANI_CONSTR_10062" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
+    # execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${VRTE_SDK_ROOT}/share/arxml_integration -fp "**.arxml" -ic "TPS_MANI_CONSTR_10062" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
 
     file(GLOB_RECURSE M2M_ARXML
         "${CMAKE_CURRENT_BINARY_DIR}/generator/dia/*.arxml"
-        "${CMAKE_CURRENT_BINARY_DIR}/generator/phm/*.arxml"
+        # "${CMAKE_CURRENT_BINARY_DIR}/generator/phm/*.arxml"
     )
 
     message("The m2m arxmls:::: ${M2M_ARXML} ")
@@ -224,60 +224,60 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     ################################################################ PRP ##################################################
     # EXM
     set(EXM_CFG_FILE_PRP "${FLATCFG_DIR}/exm__${SWCL2_NAME}_flatcfg.bin")
-    set(LOG_EXMD_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_exmd__${SWCL2_NAME}_flatcfg.bin")
+    # set(LOG_EXMD_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_exmd__${SWCL2_NAME}_flatcfg.bin")
     set(PHM_EXMD_CFG_FILE_PRP "${FLATCFG_DIR}/phm_rb_exmd__${SWCL2_NAME}_flatcfg.bin")
-    set(UCMSIPC_CFG_FILE_PRP "${FLATCFG_DIR}/ucmsipc__${SWCL2_NAME}_flatcfg.bin")
+    # set(UCMSIPC_CFG_FILE_PRP "${FLATCFG_DIR}/ucmsipc__${SWCL2_NAME}_flatcfg.bin")
 
     # DIA
     set(ARADIAGD_CFG_FILE_PRP "${FLATCFG_DIR}/aradiagd__${SWCL2_NAME}_flatcfg.bin")
-    set(LOG_DM_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_dm__${SWCL2_NAME}_flatcfg.bin")
+    # set(LOG_DM_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_dm__${SWCL2_NAME}_flatcfg.bin")
     set(STR_DM_CFG_FILE_PRP "${FLATCFG_DIR}/str_rb_dm__${SWCL2_NAME}_flatcfg.bin")
     set(COMCLIENT_DM_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_rb_dm__${SWCL2_NAME}_flatcfg.bin")
 
     # STM
     set(STM_CFG_FILE_PRP "${FLATCFG_DIR}/stm__${SWCL2_NAME}_flatcfg.bin")
-    set(LOG_STM_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_stm__${SWCL2_NAME}_flatcfg.bin")
+    # set(LOG_STM_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_stm__${SWCL2_NAME}_flatcfg.bin")
     set(PHM_STM_CFG_FILE_PRP "${FLATCFG_DIR}/phm_rb_stm__${SWCL2_NAME}_flatcfg.bin")
     set(STR_STM_CFG_FILE_PRP "${FLATCFG_DIR}/str_rb_stm__${SWCL2_NAME}_flatcfg.bin")
     set(LIBARADIAG_STM_CFG_FILE_PRP "${FLATCFG_DIR}/libaradiag_rb_stm__${SWCL2_NAME}_flatcfg.bin")
     set(COMCLIENT_STM_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_rb_stm__${SWCL2_NAME}_flatcfg.bin")
 
     # LOG
-    set(DLT_CFG_FILE_PRP "${FLATCFG_DIR}/log_dltd__${SWCL2_NAME}_flatcfg.bin")
-    set(DLTD_FLEXSAFETY_CFG_FILE "${ARXML_PATH_FOR_PRP}/flatcfg/flexiblesafety/dltd__FlexibleSafety_flatcfg.bin")
+    # set(DLT_CFG_FILE_PRP "${FLATCFG_DIR}/log_dltd__${SWCL2_NAME}_flatcfg.bin")
+    # set(DLTD_FLEXSAFETY_CFG_FILE "${ARXML_PATH_FOR_PRP}/flatcfg/flexiblesafety/dltd__FlexibleSafety_flatcfg.bin")
 
     # IDSM
-    set(IDSM_CFG_FILE_PRP "${FLATCFG_DIR}/idsm__${SWCL2_NAME}_flatcfg.bin")
-    set(STR_IDSM_CFG_FILE_PRP "${FLATCFG_DIR}/str_idsm_daemon__${SWCL2_NAME}_flatcfg.bin")
+    # set(IDSM_CFG_FILE_PRP "${FLATCFG_DIR}/idsm__${SWCL2_NAME}_flatcfg.bin")
+    # set(STR_IDSM_CFG_FILE_PRP "${FLATCFG_DIR}/str_idsm_daemon__${SWCL2_NAME}_flatcfg.bin")
 
     # COM
     set(COM_CFG_FILE_PRP "${ARXML_PATH_FOR_PRP}/flatcfg/com__SWCL_1_flatcfg.bin")
-    set(LOG_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/log_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
+    # set(LOG_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/log_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
     set(COMCLIENT_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
     set(SOMEIP_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/someip__prp_class1_SWCL_flatcfg.bin")
 
-    # SAF
-    set(PHM_CFG_FILE_PRP "${FLATCFG_DIR}/phm__${SWCL2_NAME}_flatcfg.bin")
-    set(LOG_PHMD_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_phmd__${SWCL2_NAME}_flatcfg.bin")
-    set(PHMCORE_CFG_FILE_PRP "${FLATCFG_DIR}/phmcore__${SWCL2_NAME}_flatcfg.bin")
+    # SAF (commented because phm com cfg is not generated due to the phm com arxmls are excluded)
+    # set(PHM_CFG_FILE_PRP "${FLATCFG_DIR}/phm__${SWCL2_NAME}_flatcfg.bin")
+    # set(LOG_PHMD_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_phmd__${SWCL2_NAME}_flatcfg.bin")
+    # set(PHMCORE_CFG_FILE_PRP "${FLATCFG_DIR}/phmcore__${SWCL2_NAME}_flatcfg.bin")
 
     # CRYPTO
-    set(CRYPTO_CFG_FILE_PRP "${FLATCFG_DIR}/crypto__${SWCL2_NAME}_flatcfg.bin")
+    # set(CRYPTO_CFG_FILE_PRP "${FLATCFG_DIR}/crypto__${SWCL2_NAME}_flatcfg.bin")
 
     # UCMS
-    set(UCMS_CFG_FILE_PRP "${FLATCFG_DIR}/ucms__${SWCL2_NAME}_flatcfg.bin")
-    set(LOG_UCM_PKG_CFG_FILE_PRP "${FLATCFG_DIR}/log_ucm_pkgmanager__${SWCL2_NAME}_flatcfg.bin")
-    set(COMCLIENT_UCM_PKG_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_ucm_pkgmanager__${SWCL2_NAME}_flatcfg.bin")
+    # set(UCMS_CFG_FILE_PRP "${FLATCFG_DIR}/ucms__${SWCL2_NAME}_flatcfg.bin")
+    # set(LOG_UCM_PKG_CFG_FILE_PRP "${FLATCFG_DIR}/log_ucm_pkgmanager__${SWCL2_NAME}_flatcfg.bin")
+    # set(COMCLIENT_UCM_PKG_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_ucm_pkgmanager__${SWCL2_NAME}_flatcfg.bin")
 
     # UCMM
-    set(LOG_UCM_VPKG_CFG_FILE_PRP "${FLATCFG_DIR}/log_ucm_vpkgmanager__${SWCL2_NAME}_flatcfg.bin")
-    set(COMCLIENT_UCM_VPKG_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_ucm_vpkgmanager__${SWCL2_NAME}_flatcfg.bin")
-    set(STR_UCM_VPKG_CFG_FILE_PRP "${FLATCFG_DIR}/str_ucm_vpkgmanager__${SWCL2_NAME}_flatcfg.bin")
+    # set(LOG_UCM_VPKG_CFG_FILE_PRP "${FLATCFG_DIR}/log_ucm_vpkgmanager__${SWCL2_NAME}_flatcfg.bin")
+    # set(COMCLIENT_UCM_VPKG_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_ucm_vpkgmanager__${SWCL2_NAME}_flatcfg.bin")
+    # set(STR_UCM_VPKG_CFG_FILE_PRP "${FLATCFG_DIR}/str_ucm_vpkgmanager__${SWCL2_NAME}_flatcfg.bin")
 
     # NM
-    set(NM_CFG_FILE "${ARXML_PATH_FOR_PRP}/flatcfg/flexiblesafety/nm__FlexibleSafety_flatcfg.bin")
-    set(COMCLIENT_NM_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_rb_nm__${SWCL2_NAME}_flatcfg.bin")
-    set(LOG_NM_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_nm__${SWCL2_NAME}_flatcfg.bin")
+    # set(NM_CFG_FILE "${ARXML_PATH_FOR_PRP}/flatcfg/flexiblesafety/nm__FlexibleSafety_flatcfg.bin")
+    # set(COMCLIENT_NM_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_rb_nm__${SWCL2_NAME}_flatcfg.bin")
+    # set(LOG_NM_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_nm__${SWCL2_NAME}_flatcfg.bin")
 
     ################################################################ PRP ##################################################
 
@@ -287,9 +287,9 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     install(FILES
         ${EXM_CFG_FILE_PRP}
-        ${LOG_EXMD_CFG_FILE_PRP}
+        # ${LOG_EXMD_CFG_FILE_PRP}
         ${PHM_EXMD_CFG_FILE_PRP}
-        ${UCMSIPC_CFG_FILE_PRP}
+        # ${UCMSIPC_CFG_FILE_PRP}
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg"
         OPTIONAL
     )
@@ -299,7 +299,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     install(FILES
         ${ARADIAGD_CFG_FILE_PRP}
-        ${LOG_DM_CFG_FILE_PRP}
+        # ${LOG_DM_CFG_FILE_PRP}
         ${STR_DM_CFG_FILE_PRP}
         ${COMCLIENT_DM_CFG_FILE_PRP}
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/dia-diagnostic-manager/etc/ecu-cfg"
@@ -311,7 +311,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     install(FILES
         ${STM_CFG_FILE_PRP}
-        ${LOG_STM_CFG_FILE_PRP}
+        # ${LOG_STM_CFG_FILE_PRP}
         ${PHM_STM_CFG_FILE_PRP}
         ${STR_STM_CFG_FILE_PRP}
         ${LIBARADIAG_STM_CFG_FILE_PRP}
@@ -323,29 +323,29 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # LOG (DLT)
     # ================================
-    install(FILES
-        ${DLTD_FLEXSAFETY_CFG_FILE}
-        ${DLT_CFG_FILE_PRP}
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/dev-aap-dlt/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${DLTD_FLEXSAFETY_CFG_FILE}
+    #     ${DLT_CFG_FILE_PRP}
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/dev-aap-dlt/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     # ================================
     # IDSM
     # ================================
-    install(FILES
-        ${IDSM_CFG_FILE_PRP}
-        ${STR_IDSM_CFG_FILE_PRP}
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/idsm/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${IDSM_CFG_FILE_PRP}
+    #     ${STR_IDSM_CFG_FILE_PRP}
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/idsm/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     # ================================
     # COM (including SOMEIP)
     # ================================
     install(FILES
         ${COM_CFG_FILE_PRP}
-        ${LOG_SOMEIP_CFG_FILE_PRP}
+        # ${LOG_SOMEIP_CFG_FILE_PRP}
         ${COMCLIENT_SOMEIP_CFG_FILE_PRP}
         ${SOMEIP_SOMEIP_CFG_FILE_PRP} # need to set project related when someip is configured 
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/rb-com/etc/ecu-cfg"
@@ -355,44 +355,44 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # SAF
     # ================================
-    install(FILES
-        ${PHM_CFG_FILE_PRP}
-        ${LOG_PHMD_CFG_FILE_PRP}
-        ${PHMCORE_CFG_FILE_PRP}
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/saf-aap-platform-health-management/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${PHM_CFG_FILE_PRP}
+    #     ${LOG_PHMD_CFG_FILE_PRP}
+    #     ${PHMCORE_CFG_FILE_PRP}
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/saf-aap-platform-health-management/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     # ================================
     # CRYPTO
     # ================================
-    install(FILES
-        ${CRYPTO_CFG_FILE_PRP}
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/crypto_daemon/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${CRYPTO_CFG_FILE_PRP}
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/crypto_daemon/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     # ================================
     # UCMS
     # ================================
-    install(FILES
-        ${UCMS_CFG_FILE_PRP}
-        ${LOG_UCM_PKG_CFG_FILE_PRP}
-        ${COMCLIENT_UCM_PKG_CFG_FILE_PRP}
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/ucm-pkgmanager/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${UCMS_CFG_FILE_PRP}
+    #     ${LOG_UCM_PKG_CFG_FILE_PRP}
+    #     ${COMCLIENT_UCM_PKG_CFG_FILE_PRP}
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/ucm-pkgmanager/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     # ================================
     # UCMM
     # ================================
-    install(FILES
-        ${LOG_UCM_VPKG_CFG_FILE_PRP}
-        ${COMCLIENT_UCM_VPKG_CFG_FILE_PRP}
-        ${STR_UCM_VPKG_CFG_FILE_PRP}
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/ucm-vpkgmanager/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${LOG_UCM_VPKG_CFG_FILE_PRP}
+    #     ${COMCLIENT_UCM_VPKG_CFG_FILE_PRP}
+    #     ${STR_UCM_VPKG_CFG_FILE_PRP}
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/ucm-vpkgmanager/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
     # ================================
     # persistency_manager
     # ================================
@@ -404,13 +404,13 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # NM
     # ================================
-    install(FILES
-        ${NM_CFG_FILE}
-        ${COMCLIENT_NM_CFG_FILE_PRP}
-        ${LOG_NM_CFG_FILE_PRP}
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/nm-network-manager/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${NM_CFG_FILE}
+    #     ${COMCLIENT_NM_CFG_FILE_PRP}
+    #     ${LOG_NM_CFG_FILE_PRP}
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/nm-network-manager/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     # ================================
     # aracom-gateway
@@ -436,11 +436,11 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         OPTIONAL
     )
 
-    install(FILES
-        ${FLATCFG_DIR}/log_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/diag_app/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${FLATCFG_DIR}/log_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/diag_app/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     # ================================
     # otaclient
@@ -457,11 +457,11 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         OPTIONAL
     )
 
-    install(FILES
-        ${FLATCFG_DIR}/log_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/ota_client/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${FLATCFG_DIR}/log_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/ota_client/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     install(FILES
         ${FLATCFG_DIR}/str_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
@@ -472,11 +472,11 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # pkgmanager
     # ================================
-    install(FILES
-        ${FLATCFG_DIR}/log_proc_exe_pkgmanager__prp_class1_SWCL_flatcfg.bin
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/pkg_manager/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${FLATCFG_DIR}/log_proc_exe_pkgmanager__prp_class1_SWCL_flatcfg.bin
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/pkg_manager/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     install(FILES
         ${FLATCFG_DIR}/str_proc_exe_pkgmanager__prp_class1_SWCL_flatcfg.bin
@@ -487,11 +487,11 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # vpkgmanager
     # ================================
-    install(FILES
-        ${FLATCFG_DIR}/log_proc_exe_vpkgmanager__prp_class1_SWCL_flatcfg.bin
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/vpkg_manager/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${FLATCFG_DIR}/log_proc_exe_vpkgmanager__prp_class1_SWCL_flatcfg.bin
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/vpkg_manager/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     install(FILES
         ${FLATCFG_DIR}/str_proc_exe_vpkgmanager__prp_class1_SWCL_flatcfg.bin

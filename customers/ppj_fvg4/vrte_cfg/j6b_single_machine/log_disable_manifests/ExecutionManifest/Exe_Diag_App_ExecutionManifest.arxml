@@ -36,7 +36,7 @@
                   <ADMIN-DATA>
                     <SDGS>
                       <SDG GID="VRTE">
-                          <SDG GID="dependencies">
+                        <SDG GID="dependencies">
                           <SD GID="RUNNING">rb_dm</SD>
                         </SDG>
                         <SD GID="uid">0</SD>
@@ -50,8 +50,28 @@
                     <STATE-DEPENDENT-STARTUP-CONFIG>
                       <FUNCTION-GROUP-STATE-IREFS>
                         <FUNCTION-GROUP-STATE-IREF>
-                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/PlatformFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
-                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/PlatformFG/On</TARGET-MODE-DECLARATION-REF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/RestartOS</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Shutdown</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/ShutdownOS</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup</TARGET-MODE-DECLARATION-REF>
                         </FUNCTION-GROUP-STATE-IREF>
                       </FUNCTION-GROUP-STATE-IREFS>
                       <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigs/Proc_Exe_Diag_App_StartupConfig</STARTUP-CONFIG-REF>
@@ -73,12 +93,12 @@
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                       <VALUE>/opt/app/diag_app/etc/ecu-cfg</VALUE>
-                    </TAG-WITH-OPTIONAL-VALUE>                    
+                    </TAG-WITH-OPTIONAL-VALUE>
                   </ENVIRONMENT-VARIABLES>
                   <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
                   <SCHEDULING-PRIORITY>10</SCHEDULING-PRIORITY>
                   <TIMEOUT>
-                    <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
+                    <ENTER-TIMEOUT-VALUE>50.0</ENTER-TIMEOUT-VALUE>
                     <EXIT-TIMEOUT-VALUE>3.0</EXIT-TIMEOUT-VALUE>
                   </TIMEOUT>
                 </STARTUP-CONFIG>
@@ -107,10 +127,11 @@
                   <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/Exe_Diag_App</EXECUTABLE-REF>
                 </PROCESS-DESIGN>
               </ELEMENTS>
-            </AR-PACKAGE>            
+            </AR-PACKAGE>
           </AR-PACKAGES>
         </AR-PACKAGE>
       </AR-PACKAGES>
     </AR-PACKAGE>
   </AR-PACKAGES>
 </AUTOSAR>
+

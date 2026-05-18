@@ -17,16 +17,8 @@
                         <SHORT-NAME>PP_TriggerOut_Controller_StateMachine</SHORT-NAME>
                         <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/StateManagement/TriggerOut_StateMachine</PROVIDED-INTERFACE-TREF>
                     </P-PORT-PROTOTYPE>
-                    <P-PORT-PROTOTYPE>
-                        <SHORT-NAME>PP_TriggerOut_Agent_01_StateMachine</SHORT-NAME>
-                        <PROVIDED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/StateManagement/TriggerOut_StateMachine</PROVIDED-INTERFACE-TREF>
-                    </P-PORT-PROTOTYPE>
                     <R-PORT-PROTOTYPE>
                         <SHORT-NAME>RP_TriggerOut_Controller_StateMachine</SHORT-NAME>
-                        <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/StateManagement/TriggerOut_StateMachine</REQUIRED-INTERFACE-TREF>
-                    </R-PORT-PROTOTYPE>
-                    <R-PORT-PROTOTYPE>
-                        <SHORT-NAME>RP_TriggerOut_Agent_01_StateMachine</SHORT-NAME>
                         <REQUIRED-INTERFACE-TREF DEST="SERVICE-INTERFACE">/RB/VRTE/StateManagement/TriggerOut_StateMachine</REQUIRED-INTERFACE-TREF>
                     </R-PORT-PROTOTYPE>
                   </PORTS>

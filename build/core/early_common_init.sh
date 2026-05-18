@@ -3,6 +3,7 @@ initialize_parameters()
     CLEAN=false
     LIST=false
     BUILD_TYPE="debug"
+    ENABLE_VRTE_LOG=false
     CUSTOMER="ppj_fvg4"
     PROJECT_VARIANT=""
     MODULE_TYPE="all"
@@ -25,6 +26,7 @@ print_early_parameters()
 {
     echo "========================== Parameters =========================="
     echo "BUILD_TYPE            = $BUILD_TYPE"
+    echo "ENABLE_VRTE_LOG       = $ENABLE_VRTE_LOG"
     echo "CUSTOMER              = $CUSTOMER"
     echo "PROJECT_VARIANT       = $PROJECT_VARIANT"
     echo "MODULE_TYPE           = $MODULE_TYPE"

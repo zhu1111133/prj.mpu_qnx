@@ -31,12 +31,7 @@
                   <COMMUNICATION-CONNECTOR-REF DEST="USER-DEFINED-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_MD_communicaiton_connector</COMMUNICATION-CONNECTOR-REF>
                   <SERVICE-INSTANCE-REFS>
                     <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/Controller_Skel</SERVICE-INSTANCE-REF>
-                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/Agent_01_Skel</SERVICE-INSTANCE-REF>
                     <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/TriggerOutController_Skel</SERVICE-INSTANCE-REF>
-                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/TriggerOutAgent_01_Skel</SERVICE-INSTANCE-REF>
-                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UpdateAllowed</SERVICE-INSTANCE-REF>
-                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/UpdateRequest_Skel</SERVICE-INSTANCE-REF>
-                    <SERVICE-INSTANCE-REF DEST="REQUIRED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/RequiredUserDefinedServiceInstances/UpdateRequest_Client</SERVICE-INSTANCE-REF>
                   </SERVICE-INSTANCE-REFS>
                 </USER-DEFINED-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
               </ELEMENTS>

@@ -14,11 +14,11 @@
                   <SHORT-NAME>Executables</SHORT-NAME>
                   <ELEMENTS>
                     <EXECUTABLE>
-                      <SHORT-NAME>arapipcd</SHORT-NAME>
+                      <SHORT-NAME>crypto_daemon</SHORT-NAME>
                       <ADMIN-DATA>
                         <SDGS>
                           <SDG GID="VRTE">
-                            <SD GID="path">/opt/vrte/rb-com/bin/arapipcd</SD>
+                            <SD GID="path">/opt/vrte/crypto_daemon/bin/crypto_daemon</SD>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
@@ -30,7 +30,7 @@
                   <SHORT-NAME>Processes</SHORT-NAME>
                   <ELEMENTS>
                     <PROCESS>
-                      <SHORT-NAME>arapipcd</SHORT-NAME>
+                      <SHORT-NAME>crypto_daemon</SHORT-NAME>
                       <ADMIN-DATA>
                         <SDGS>
                           <SDG GID="VRTE">
@@ -39,14 +39,10 @@
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
-                      <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/FlexibleSafety/Executables/arapipcd</EXECUTABLE-REF>
+                      <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/FlexibleSafety/Executables/crypto_daemon</EXECUTABLE-REF>
                       <STATE-DEPENDENT-STARTUP-CONFIGS>
                         <STATE-DEPENDENT-STARTUP-CONFIG>
                           <FUNCTION-GROUP-STATE-IREFS>
-                            <FUNCTION-GROUP-STATE-IREF>
-                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
-                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Dummy</TARGET-MODE-DECLARATION-REF>
-                            </FUNCTION-GROUP-STATE-IREF>
                             <FUNCTION-GROUP-STATE-IREF>
                               <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
                               <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Restart</TARGET-MODE-DECLARATION-REF>
@@ -67,37 +63,33 @@
                               <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
                               <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Startup</TARGET-MODE-DECLARATION-REF>
                             </FUNCTION-GROUP-STATE-IREF>
-                            <FUNCTION-GROUP-STATE-IREF>
-                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
-                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/MachineFG/Verify</TARGET-MODE-DECLARATION-REF>
-                            </FUNCTION-GROUP-STATE-IREF>
                           </FUNCTION-GROUP-STATE-IREFS>
-                          <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/FlexibleSafety/StartupConfigSets/arapipcd_StartupConfigSet_arapipcd_StartupConfig</STARTUP-CONFIG-REF>
+                          <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/FlexibleSafety/StartupConfigSets/rb_cryptod_StartupConfigSet_rb_cryptod_StartupConfig</STARTUP-CONFIG-REF>
                         </STATE-DEPENDENT-STARTUP-CONFIG>
                       </STATE-DEPENDENT-STARTUP-CONFIGS>
                     </PROCESS>
                     <PROCESS-TO-MACHINE-MAPPING-SET>
-                      <SHORT-NAME>arapipcd_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+                      <SHORT-NAME>rbcryptod_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
                       <PROCESS-TO-MACHINE-MAPPINGS>
                         <PROCESS-TO-MACHINE-MAPPING>
-                          <SHORT-NAME>arapipcd_FlexibleSafety_Mapping</SHORT-NAME>
+                          <SHORT-NAME>rb_cryptod_FlexibleSafety_Mapping</SHORT-NAME>
                           <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
                           <PERSISTENCY-CENTRAL-STORAGE-URI>/opt/vrte/usr/str-metadata</PERSISTENCY-CENTRAL-STORAGE-URI>
-                          <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/arapipcd</PROCESS-REF>
+                          <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/crypto_daemon</PROCESS-REF>
                         </PROCESS-TO-MACHINE-MAPPING>
                       </PROCESS-TO-MACHINE-MAPPINGS>
-                    </PROCESS-TO-MACHINE-MAPPING-SET>
+                    </PROCESS-TO-MACHINE-MAPPING-SET>                    
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
                   <SHORT-NAME>StartupConfigSets</SHORT-NAME>
                   <ELEMENTS>
                     <STARTUP-CONFIG>
-                      <SHORT-NAME>arapipcd_StartupConfigSet_arapipcd_StartupConfig</SHORT-NAME>
+                      <SHORT-NAME>rb_cryptod_StartupConfigSet_rb_cryptod_StartupConfig</SHORT-NAME>
                       <ENVIRONMENT-VARIABLES>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>PROCESSIDENTIFIER</KEY>
-                          <VALUE>arapipcd</VALUE>
+                          <VALUE>crypto_daemon</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>LD_LIBRARY_PATH</KEY>
@@ -105,14 +97,28 @@
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
-                          <VALUE>/opt/vrte/rb-com/etc/ecu-cfg</VALUE>
+                          <VALUE>/opt/vrte/crypto_daemon/etc/ecu-cfg</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>                        
                       </ENVIRONMENT-VARIABLES>
+                      <PROCESS-ARGUMENTS>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>-k</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>ecucfg</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>-c</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>/opt/vrte/crypto_daemon/data</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                      </PROCESS-ARGUMENTS>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
-                      <SCHEDULING-PRIORITY>15</SCHEDULING-PRIORITY>
+                      <SCHEDULING-PRIORITY>3</SCHEDULING-PRIORITY>
                       <TIMEOUT>
-                        <ENTER-TIMEOUT-VALUE>20.0</ENTER-TIMEOUT-VALUE>
-                        <EXIT-TIMEOUT-VALUE>10.0</EXIT-TIMEOUT-VALUE>
+                        <ENTER-TIMEOUT-VALUE>40.0</ENTER-TIMEOUT-VALUE>
+                        <EXIT-TIMEOUT-VALUE>30.0</EXIT-TIMEOUT-VALUE>
                       </TIMEOUT>
                     </STARTUP-CONFIG>
                   </ELEMENTS>

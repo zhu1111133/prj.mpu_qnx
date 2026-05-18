@@ -15,13 +15,11 @@
                   <CATEGORY>PLATFORM_CORE</CATEGORY>
                   <CLAIMED-FUNCTION-GROUP-REFS>
                     <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
-                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/PlatformFG</CLAIMED-FUNCTION-GROUP-REF>
                     <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/UpdateFG</CLAIMED-FUNCTION-GROUP-REF>
                   </CLAIMED-FUNCTION-GROUP-REFS>
                   <CONTAINED-PROCESS-REFS>                                        
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/arapipcd</CONTAINED-PROCESS-REF>                    
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_phmd</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_dm</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_stm_restart_os</CONTAINED-PROCESS-REF>
@@ -43,7 +41,6 @@
                     </VALIDATION-CONFIGURATION>
                   </DIAGNOSTIC-PROPS>
                   <MODULE-INSTANTIATION-REFS>
-                    <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/PhmModuleInstantiation</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiation</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
                   </MODULE-INSTANTIATION-REFS>

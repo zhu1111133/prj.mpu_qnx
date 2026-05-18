@@ -42,6 +42,10 @@
                             <SD GID="role">SM</SD>
                             <SD GID="uid">0</SD>
                             <SD GID="gid">0</SD>
+                            <SDG GID="dependencies">
+                              <SD GID="RUNNING">arapipcd</SD>
+                              <SD GID="RUNNING">dlt_daemon</SD>
+                            </SDG>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
@@ -98,7 +102,12 @@
                           <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
                         </PROCESS-TO-MACHINE-MAPPING>
                       </PROCESS-TO-MACHINE-MAPPINGS>
-                    </PROCESS-TO-MACHINE-MAPPING-SET>                    
+                    </PROCESS-TO-MACHINE-MAPPING-SET>
+                    <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                      <SHORT-NAME>DltApplication_STMTorb_stmMapping</SHORT-NAME>
+                      <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_STM</DLT-APPLICATION-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-APPLICATION-TO-PROCESS-MAPPING>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -126,9 +135,10 @@
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/stm-project/etc/ecu-cfg</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>                        
+                        </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
-                          <KEY>STM_LOG_TO_STDOUT</KEY>
+                          <KEY>DLT_PIPE_DIR</KEY>
+                          <VALUE>/data/vrte_dlt</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
@@ -139,7 +149,76 @@
                       </TIMEOUT>
                     </STARTUP-CONFIG>
                   </ELEMENTS>
-                </AR-PACKAGE>                
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_FGM</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_FGM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_SMM</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SMM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_SH</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SH</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_PLG</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_PLG</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_EH</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_EH</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_CM</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_CM</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>rb_stm_LogChannelMapping_All</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_ALL</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING UUID="">
+                      <SHORT-NAME>rb_stm_LogChannelMapping_PER</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_PER</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
               </AR-PACKAGES>
             </AR-PACKAGE>
             <AR-PACKAGE>
@@ -172,18 +251,55 @@
                       <SHORT-NAME>SwComponentPrototype_TOSM</SHORT-NAME>
                       <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/StateManagementProvidedPorts/STM_TriggerOut_StateMachine</TYPE-TREF>
                     </SW-COMPONENT-PROTOTYPE>
-                    <!-- <SW-COMPONENT-PROTOTYPE>
-                      <SHORT-NAME>SwComponentPrototype_UPAL</SHORT-NAME>
-                      <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/StateManagementProvidedPorts/STMUpdateAllowed</TYPE-TREF>
-                    </SW-COMPONENT-PROTOTYPE>
-                    <SW-COMPONENT-PROTOTYPE>
-                      <SHORT-NAME>SwComponentPrototype_UPRQ</SHORT-NAME>
-                      <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/StateManagementProvidedPorts/STM_RequestUpdate</TYPE-TREF>
-                    </SW-COMPONENT-PROTOTYPE> -->
                   </COMPONENTS>
                 </COMPOSITION-SW-COMPONENT-TYPE>
               </ELEMENTS>
-            </AR-PACKAGE>            
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>DltContexts</SHORT-NAME>
+              <ELEMENTS>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_FGM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for FunctionGroupManager</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>FGM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SMM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for StateMachineManager</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>SMM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_PLG</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for PluginManager</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>PLG</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SH</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for SupervisionHandler</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>SH</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_CM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for ComponentManager</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>CM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_EH</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for EventHandler</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>EH</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_ALL</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for StateManager</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>ALL</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_PER</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for Persistency</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>PER</CONTEXT-ID>
+                </DLT-CONTEXT>
+              </ELEMENTS>
+            </AR-PACKAGE>
           </AR-PACKAGES>
         </AR-PACKAGE>
       </AR-PACKAGES>

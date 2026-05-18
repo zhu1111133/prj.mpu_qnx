@@ -104,6 +104,7 @@ function buildinfo(){
    ./tools-bosch-shared/buildinfo/buildinfo.sh add CUSTOMER "${CUSTOMER}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add CUSTOMER "${PROJECT_VARIANT}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TYPE "${BUILD_TYPE}"
+   ./tools-bosch-shared/buildinfo/buildinfo.sh add ENABLE_VRTE_LOG "${ENABLE_VRTE_LOG}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add BUILD_TAG "${BUILD_TAG}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add PROJECT_ID "${PROJECT_ID}"
    ./tools-bosch-shared/buildinfo/buildinfo.sh add RCORE_VERSION "${buildinfo_mcu}"
@@ -114,7 +115,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:v:m:a:d:s:b:hclM:O: OPT
+while getopts :t:P:v:m:a:d:e:s:b:hclM:O: OPT
 do
     case $OPT in
         h)
@@ -129,6 +130,9 @@ do
             ;;
         t)
             BUILD_TYPE=$OPTARG
+            ;;
+        e)
+            ENABLE_VRTE_LOG=true
             ;;
         P)
             CUSTOMER=$OPTARG
