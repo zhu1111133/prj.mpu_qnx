@@ -40,7 +40,20 @@ set(INSTALL_PATH ".")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
+# Get BUILD_FCH_TEST from environment.
+if(DEFINED ENV{BUILD_FCH_TEST})
+    set(BUILD_FCH_TEST $ENV{BUILD_FCH_TEST} CACHE BOOL "Build FCH test executable")
+    message(STATUS ">>>> BUILD_FCH_TEST:                   ${BUILD_FCH_TEST} (from environment)")
+else()
+    set(BUILD_FCH_TEST OFF CACHE BOOL "Build FCH test executable")
+    message(STATUS ">>>> BUILD_FCH_TEST:                   ${BUILD_FCH_TEST} (default: library only)")
+endif()
+
 # Add firewall subdirectory - customer variation handled in security firewall CMakeLists.txt
 add_subdirectory(${ROOT_PROJECT_PATH}/system/security/firewall SecurityFirewall_Cfg)
+
+# Add FCH (Front Camera Head) security
+add_subdirectory(${ROOT_PROJECT_PATH}/system/security/fch fchsec_app)
+
 add_subdirectory(${ROOT_PROJECT_PATH}/system/security/keyinjection keyinjectionapp)
 add_subdirectory(${ROOT_PROJECT_PATH}/system/security/qtd security_qtdPubKey)
