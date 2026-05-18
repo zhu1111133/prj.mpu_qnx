@@ -46,13 +46,14 @@ def main():
     kms_script_dir = sys.argv[1]
     key_use_case_id = sys.argv[2]
     output_file = sys.argv[3]
+    key_variant = None
 
     if kms_script_dir not in sys.path:
         sys.path.insert(0, kms_script_dir)
     kms_mod = importlib.import_module("kms_keyderive_mcu")
     do_key_deriving_kms = kms_mod.do_key_deriving_kms
 
-    key_hex = do_key_deriving_kms(key_use_case_id)
+    key_hex = do_key_deriving_kms(key_use_case_id, key_variant)
     key_bytes = bytes.fromhex(key_hex)
 
     out_dir = os.path.dirname(os.path.abspath(output_file))

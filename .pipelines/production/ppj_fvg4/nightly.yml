@@ -91,6 +91,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: true
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -191,6 +192,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -278,6 +280,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -345,7 +348,6 @@ parameters:
         enabled: false
         artifactory_upload: false
 
-
     - name: cpj_nissan_pk2c
       build:
         enabled: true
@@ -366,6 +368,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -453,6 +456,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -540,6 +544,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -709,6 +714,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -798,6 +804,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -887,6 +894,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -975,6 +983,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -1035,6 +1044,166 @@ parameters:
         enabled: false
         artifactory_upload: false
 
+    - name: cpj_chery_e0va_series
+      build:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+        docker_image: default_image
+        pool: default_pool
+        series: true
+      qac:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+        docker_image: default_image
+        pool: default_pool
+        qac_variants: ["cpj_chery_e0va_CPP"]
+        splunk_upload: false
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        qac_min_severity: 2
+        artifactory_upload: false
+      coverity:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
+        docker_image: default_image
+        pool: onprem_pool
+        splunk_upload: false
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        coverity_min_impact: "Medium" # for quality diff check tool
+        artifactory_upload: false
+      compiler_warnings:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        docker_image: default_image
+        pool: default_pool
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        warning_min_severity: 0
+        artifactory_upload: false
+      doxygen:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
+        docker_image: default_image
+        pool: default_pool
+        doxygen_variants: ["doxygen_cpj_chery_e0va"]
+        splunk_upload: false
+        artifactory_upload: false
+      coverage:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["dummy"]
+        splunk_upload: false
+        artifactory_upload: false
+      unittests:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+        docker_image: default_image
+        pool: default_pool
+        unittest_variants: ["dummy"]
+        artifactory_upload: false
+      taco:
+        enabled: false
+        docker_image: default_image
+        pool: default_pool
+        target: cpj_byd
+        gtest:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+          preset: dummy
+          target: dummy
+        fast:
+          enabled: false
+          fast_variants: ["nightly_2box"]
+      dafuq:
+        enabled: false
+        artifactory_upload: false
+
+    - name: cpj_chery_t18d_series
+      build:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+        docker_image: default_image
+        pool: default_pool
+        series: true
+      qac:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+        docker_image: default_image
+        pool: default_pool
+        qac_variants: ["cpj_chery_t18d_CPP"]
+        splunk_upload: false
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        qac_min_severity: 2
+        artifactory_upload: false
+      coverity:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
+        docker_image: default_image
+        pool: onprem_pool
+        splunk_upload: false
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        coverity_min_impact: "Medium" # for quality diff check tool
+        artifactory_upload: false
+      compiler_warnings:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        docker_image: default_image
+        pool: default_pool
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        warning_min_severity: 0
+        artifactory_upload: false
+      doxygen:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
+        docker_image: default_image
+        pool: default_pool
+        doxygen_variants: ["doxygen_cpj_chery_t18d"]
+        splunk_upload: false
+        artifactory_upload: false
+      coverage:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["dummy"]
+        splunk_upload: false
+        artifactory_upload: false
+      unittests:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+        docker_image: default_image
+        pool: default_pool
+        unittest_variants: ["dummy"]
+        artifactory_upload: false
+      taco:
+        enabled: false
+        docker_image: default_image
+        pool: default_pool
+        target: cpj_byd
+        gtest:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+          preset: dummy
+          target: dummy
+        fast:
+          enabled: false
+          fast_variants: ["nightly_2box"]
+      dafuq:
+        enabled: false
+        artifactory_upload: false
+
     - name: cpj_gwm
       build:
         enabled: true
@@ -1055,6 +1224,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -1140,6 +1310,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -1220,6 +1391,7 @@ parameters:
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
+        suppressions_violation_scan: false
       coverity:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml

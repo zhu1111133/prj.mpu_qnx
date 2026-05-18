@@ -5,18 +5,15 @@ debug_log="false"
 little_end="true"
 rec_suffix=""
 json_file=""
-PART_BUILD_WITH_KMS_KEYS="n"
-LOCAL_KEYIMAGE_BUILD_WITH_KMS_KEYS="y"
 CUSTOMER_ARG=""
 
 function help() {
-    echo "  Usage: $1 [debug] [bigend|littleend] [recovery] [json_file] --kms [y|n] -P <customer>"
+    echo "  Usage: $1 [debug] [bigend|littleend] [recovery] [json_file] -P <customer>"
     echo "  debug        : Enable debug logs"
     echo "  bigend       : Use big-endian format"
     echo "  littleend    : Use little-endian format (default)"
     echo "  recovery     : Generate recovery keyimage (affects filenames/params)"
     echo "  json_file    : JSON description file (optional, default: key_image.json)"
-    echo "  --kms        : Enable(y) / Disable(n) KMS key derivation"
     echo "  -P           : Customer/Project name (ppj_fvg4|cpj_nissan|cpj_msil|cpj_isuzu|cpj_byd|cpj_chery|cpj_ghac|cpj_gwm|cpj_jetour)"
     exit 1
 }
@@ -39,17 +36,6 @@ while [[ $# -gt 0 ]]; do
         recovery)
             rec_suffix="_r"
             shift
-            ;;
-        --kms)
-            if [[ "$2" == "y" || "$2" == "Y" ]]; then
-                PART_BUILD_WITH_KMS_KEYS="y"
-            elif [[ "$2" == "n" || "$2" == "N" ]]; then
-                PART_BUILD_WITH_KMS_KEYS="n"
-            else
-                echo "ERR: Invalid value for --kms. Use y or n."
-                exit 1
-            fi
-            shift 2
             ;;
         -P)
             if [ -z "$2" ]; then
@@ -139,7 +125,8 @@ case "${RB_CUSTOMER_NAME}" in
         ;;
 esac
 
-exec > >(tee "${script_dir}/customer/${RB_CUSTOMER_NAME}/log.txt") 2>&1
+mkdir -p "${CUSTOMER_BASE_DIR}"
+exec > >(tee "${CUSTOMER_BASE_DIR}/log.txt") 2>&1
 
 export RB_CUSTOMER_NAME
 export CUSTOMER_BASE_DIR
@@ -147,13 +134,9 @@ export CUSTOMER_BASE_DIR
 echo "INFO: Customer base dir = ${CUSTOMER_BASE_DIR}"
 echo "INFO: Exported RB_CUSTOMER_NAME=${RB_CUSTOMER_NAME} for KMS auto-detection"
 
-if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
-    echo "INFO: Build with KMS ON"
-    out_dir="${CUSTOMER_BASE_DIR}/out/kmson"
-else
-    echo "INFO: Build with KMS keys OFF"
-    out_dir="${CUSTOMER_BASE_DIR}/out/kmsoff"
-fi
+out_dir="$(mktemp -d)"
+trap 'rm -rf "${out_dir}"' EXIT
+CUSTOMER_KEYIMAGE_DIR="${script_dir}/../../../customers/${RB_CUSTOMER_NAME}/security/keyimage"
 
 target_name="keyimage${rec_suffix}.bin"
 json_path="${CUSTOMER_BASE_DIR}/keys/${json_file}"
@@ -280,55 +263,10 @@ function gen_key_material() {
         local key_file_basename
         key_file_basename="$(basename "${key_file}")"
 
-        local param=""
-        if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
-            # use kms
-            # choose KMS param based on basename and recovery suffix
-            if [[ "${key_file_basename}" == *"AES_256_for_sbl_in_keyimage"* ]] && ["${LOCAL_KEYIMAGE_BUILD_WITH_KMS_KEYS}" == "n"]; then
-                if [ -z "${rec_suffix}" ]; then
-                    param='sbl_encrypt'
-                else
-                    param='sbl_r_encrypt'
-                fi
-            elif [[ "${key_file_basename}" == *"AES_256_for_keystore_in_keyimage"* ]] && [ "${LOCAL_KEYIMAGE_BUILD_WITH_KMS_KEYS}" == "y" ]; then
-                if [ -z "${rec_suffix}" ]; then
-                    param='keystore_encrypt'
-                else
-                    param=''
-                fi
-            fi
+        if [[ "${key_file_basename}" == *"AES_256_for_sbl_in_keyimage"* ]] && [ -n "${rec_suffix}" ]; then
+            key_file="${key_file/AES_256_for_sbl/AES_256_for_sbl_r}"
         fi
-
-        if [ -n "${param}" ]; then
-            echo "INFO: deriving key using KMS param: ${param}"
-            export PYTHONPATH="${script_dir}/../kms/script:${PYTHONPATH}"
-            python -u - <<PYEOF
-import sys, os
-script_dir = os.path.dirname(os.path.abspath(__file__))
-#sys.path.append(os.path.join(script_dir, "script"))
-sys.path.insert(0, "${script_dir}/../kms/script")
-from kms_keyderive_mcu import do_key_deriving_kms
-print("imported kms_keyderive_mcu from:", __import__("kms_keyderive_mcu").__file__)
-key_hex = do_key_deriving_kms("${param}")
-print("KMS returned key_hex:", key_hex)   
-with open("${out_dir}/temp.txt", "w") as f:
-    f.write(key_hex or "")
-PYEOF
-            status=$?
-            if [ $status -eq 0 ] && [ -f "${out_dir}/temp.txt" ]; then
-                key="$(cat "${out_dir}/temp.txt")"
-                rm -f "${out_dir}/temp.txt"
-                echo "kimg get sbl key value successfully"
-            else
-                out_err "Failed to derive key from KMS (status ${status})"
-            fi
-        else
-            # use local key
-            if [[ "${key_file_basename}" == *"AES_256_for_sbl_in_keyimage"* ]] && [ -n "${rec_suffix}" ]; then
-                key_file="${key_file/AES_256_for_sbl/AES_256_for_sbl_r}"
-            fi
-            local key="$(cat "${key_file}")"
-        fi
+        local key="$(cat "${key_file}")"
 
         cmd_debug "echo ${key_type} ${key}"
         write_key "${key}" "${file}" 
@@ -426,12 +364,12 @@ function scan_key_image_json() {
 }
 
 function gen_key_image() {
-    mkdir -p ${out_dir} && rm ${out_dir}/* 2>/dev/null
+    mkdir -p "${CUSTOMER_KEYIMAGE_DIR}"
     scan_key_image_json
     echo "generate ${target_name} ..."
-    cat $(ls -tr ${out_dir}/*) >${out_dir}/${target_name}
-    cmd_debug "hexdump -C ${out_dir}/${target_name}"
-    echo "destination file path: $(ls ${out_dir}/${target_name})"
+    cat $(ls -tr ${out_dir}/*) >"${CUSTOMER_KEYIMAGE_DIR}/${target_name}"
+    cmd_debug "hexdump -C ${CUSTOMER_KEYIMAGE_DIR}/${target_name}"
+    echo "destination file path: $(ls ${CUSTOMER_KEYIMAGE_DIR}/${target_name})"
 }
 
 function depend_on_tool_check() {
