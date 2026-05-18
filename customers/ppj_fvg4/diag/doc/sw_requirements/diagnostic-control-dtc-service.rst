@@ -9,7 +9,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
 .. req-sw:: Control DTC setting in an unsupported session
    :id: REQ_SW_DIAG_CONTROLDTC_01
    :da_safety_integrity: QM
-   :derives: 275020
+   :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
    :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
@@ -27,7 +27,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
 .. req-sw:: Control DTC setting in invalid subfunction
    :id: REQ_SW_DIAG_CONTROLDTC_02
    :da_safety_integrity: QM
-   :derives: 275020
+   :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
    :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
@@ -46,7 +46,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
 .. req-sw:: Control DTC setting with an invalid length
    :id: REQ_SW_DIAG_CONTROLDTC_03
    :da_safety_integrity: QM
-   :derives: 275020
+   :derives: 
    :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
    :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
@@ -66,7 +66,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    :id: REQ_SW_DIAG_CONTROLDTC_04
    :da_req_category: req
    :da_safety_integrity: QM
-   :derives: 275020
+   :derives: 
    :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
    :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
@@ -84,3 +84,23 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    The SW shall send a positive response for the request code 85 02 and disable all DTCs in the application program. 
    for disabling DTC Request code is 85 02 and Response code is C5 02.
    for disabling DTC Request code is 85 01 and Response code is C5 01.
+
+
+.. req-sw:: Control DTC from extended to default
+   :id: REQ_SW_DIAG_CONTROLDTC_05
+   :da_safety_integrity: QM
+   :derives: 
+   :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Control DTC setting
+   :da_safety_relevance: NO
+   :da_security_relevance: Yes
+   :da_status: Submitted
+   :da_req_category: REQ
+   :da_verification_criteria: a) SW is flashed and running
+                              b) Send valid request in extended session : 85 02(valid is extended)
+                              c) postive response c5 02  is expected.
+   :da_cfr_index: Low
+
+   The Diag_App shall send a positive response for disable dtc request in extended session.
+   If extended session is switched to default ,then disabled DTCs will be enabled due to this session change.
