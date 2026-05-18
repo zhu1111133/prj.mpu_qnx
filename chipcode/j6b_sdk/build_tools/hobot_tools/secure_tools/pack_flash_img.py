@@ -460,11 +460,45 @@ class HBImg(object):
             f.write(img_data)
 
     def add_sign(self, img_name):
-        key = g_sec_env["ota"]["sign-img"]
-        img_sign = IMAGE_SIGN()
-        img_sign.sign_to_img(key, img_name,
-                             g_env["nor_img_split_size"],
-                             g_env["nor_sign_size"])
+        import sys
+        import os
+
+        # KMS ON: sign each NOR image chunk via KMS ECDSA (ota_container_sign key)
+        # KMS OFF: use the local ota_p256_private.pem key (original develop path)
+        _kms_mode = os.getenv("PART_BUILD_WITH_KMS_KEYS", "n").strip().lower() == "y"
+
+        if _kms_mode:
+            # Locate wrapper module relative to this SDK tree.
+            # Expected path: <prj_root>/system/security/kms/script/wrapper/
+            _this_dir = os.path.dirname(os.path.abspath(__file__))
+            for _lvl in range(8):   # walk up from secure_tools/ to prj root
+                _candidate = os.path.join(_this_dir, "system", "security", "kms", "script")
+                if os.path.isdir(_candidate):
+                    if _candidate not in sys.path:
+                        sys.path.insert(0, _candidate)
+                    break
+                _this_dir = os.path.dirname(_this_dir)
+
+            try:
+                from wrapper.sign_nor_images import sign_to_img_kms  # noqa: PLC0415
+            except ImportError as _exc:
+                raise RuntimeError(
+                    "KMS ON but wrapper.sign_nor_images could not be imported. "
+                    "Ensure system/security/kms/script is on PYTHONPATH."
+                ) from _exc
+
+            sign_to_img_kms(
+                img_path=img_name,
+                img_split_size=g_env["nor_img_split_size"],
+                sign_size=g_env["nor_sign_size"],
+            )
+        else:
+            # KMS OFF: original local-key path (unchanged)
+            key = g_sec_env["ota"]["sign-img"]
+            img_sign = IMAGE_SIGN()
+            img_sign.sign_to_img(key, img_name,
+                                 g_env["nor_img_split_size"],
+                                 g_env["nor_sign_size"])
 
 
 class HBImgTool(object):

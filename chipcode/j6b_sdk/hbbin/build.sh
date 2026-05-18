@@ -66,7 +66,34 @@ function mk_fpt
 {
 	mkdir -p ${TARGET_DEPLOY_DIR}/fpt
 	mkdir -p ${TARGET_DEPLOY_DIR}/ivf
-	cp ${SRC_HBBIN_DIR}/fpt/flash_key.pkg ${TARGET_DEPLOY_DIR}/fpt/
+
+	# Generate flash_key.pkg with the correct OTA NOR signing public key.
+	# flash_key.pkg is a 256-byte binary containing the raw EC public key point.
+	# gen_fpt.py embeds it into the FPT binary (fpt.bin / fpt_L0.bin / fpt_nose.bin)
+	# at the "ota_key" and "ota_key_bak" slots per fips/fpt*.json.
+	# The on-device SPL reads the embedded key from that FPT partition to verify
+	# the ECDSA-P256 signatures on OTA NOR image chunks at boot.
+	#
+	# KMS OFF: embed ota_p256_public.pem  (chipcode test key matching ota_p256_private.pem)
+	# KMS ON : embed 6506198_public_key.pem (HSM-backed KMS key, key ID 6506198 / ota_container_sign)
+	#
+	# flashkeypack.py reads the PEM, strips the 27-byte DER SubjectPublicKeyInfo header,
+	# and writes the 65-byte uncompressed EC point (04 || X || Y) zero-padded to 230 bytes.
+	# It must run from the flashkey_tools/ directory (outputs flash_key.pkg to CWD).
+	FLASHKEY_DIR="${SRC_HBBIN_DIR}/../build_tools/hobot_tools/flashkey_tools"
+	FLASHKEY_XML="${FLASHKEY_DIR}/j6_image_layout_flash_key.xml"
+	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+		export FLASH_KEY_OTA_PUBKEY_PEM="${SRC_TOP_DIR}/system/security/keyimage/platform/keys/ecc/6506198_public_key.pem"
+		echo "[KMS ON] Generating flash_key.pkg with KMS OTA public key (ID 6506198): ${FLASH_KEY_OTA_PUBKEY_PEM}"
+	else
+		export FLASH_KEY_OTA_PUBKEY_PEM="${PART_CRYPT_KEY_PATH}/ota/ota_p256_public.pem"
+		echo "[KMS OFF] Generating flash_key.pkg with local OTA public key: ${FLASH_KEY_OTA_PUBKEY_PEM}"
+	fi
+	# Run flashkeypack.py from its own directory so flash_key.pkg lands there
+	(cd "${FLASHKEY_DIR}" && python3 flashkeypack.py "${FLASHKEY_XML}")
+	cp "${FLASHKEY_DIR}/flash_key.pkg" ${TARGET_DEPLOY_DIR}/fpt/
+	unset FLASH_KEY_OTA_PUBKEY_PEM
+
 	cd fpt/hpack
 	./mk_pkg.sh ${FLASH_MODEL}
 	cd -
