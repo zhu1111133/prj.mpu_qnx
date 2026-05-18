@@ -189,8 +189,13 @@ set_conan_profile() {
 # Trigger conan step
 setup_conan() {
     set_conan_profile
+
+    echo "Created conan package for libcxx libraries:"
+    conan create ./conanfile_libcxx.py -pr:h ./tools/conan/profiles/${CONAN_PROFILE}
+
     echo "Installing conan dependencies with profile: $CONAN_PROFILE"
     conan install . -pr:h ./tools/conan/profiles/${CONAN_PROFILE} -of _build
+    
     source _build/qnxsdp_setup.sh
     source _build/vrte_setup.sh
 }

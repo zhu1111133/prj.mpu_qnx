@@ -36,9 +36,9 @@
     ##     i.e. These are the paths searched by setuid/setgid binaries.
     ##          (confstr(_CS_PATH...) and confstr(_CS_LIBPATH...))
     #######################################################################
-    PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin
+    PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/libcxx_bosch:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin
     # [+raw]
-    LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
+    LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/libcxx_bosch:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
     MM_CLEANUP_PRIO=30
     [+keeplinked] procnto-smp-instr -mr -bl -P 220
 }
@@ -93,6 +93,44 @@
     start_sshd
 
 	[pri=10r] /etc/init.d/hobot-appinit.sh &
+
+}
+
+################################################################################################
+## Libcxx script
+################################################################################################
+[perms=0744] .libcxx-script.sh = {
+#!/bin/ksh
+
+echo "Debug: LIBCXX_PATH=${LIBCXX_PATH}"
+
+# Check if the directory /usr/libcxx_bosch exists
+if [ -d /usr ]; then
+    echo "Debug: Directory /usr exists."
+    if [ -d /usr/libcxx_bosch ]; then
+        echo "Debug: Directory /usr/libcxx_bosch exists."
+    else
+        echo "Error: Directory /usr/libcxx_bosch does not exist."
+    fi
+else
+    echo "Error: Directory /usr does not exist."
+fi
+
+# Create the /usr/libcxx_bosch directory
+mkdir -p /usr/libcxx_bosch
+
+# Check if the directory /usr/libcxx_bosch exists
+if [ -d /usr/libcxx_bosch ]; then
+    echo "Debug: Directory /usr/libcxx_bosch exists."
+else
+    echo "Error: Directory /usr/libcxx_bosch does not exist."
+fi
+
+# Copy the libc++ libraries from the Conan package to the target directory
+cp -r ${LIBCXX_PATH}/libcxx/lib/* /usr/libcxx_bosch/
+
+# Create a symbolic link for the library
+ln -s /usr/libcxx_bosch/libc++.so.2 /usr/libcxx_bosch/libc++.so
 
 }
 
@@ -508,8 +546,8 @@ ldqnx-64.so.2=ldqnx-64.so.2
 [type=link]/lib/libm.so=libm.so.3
 /usr/lib/libbacktrace.so.1=libbacktrace.so.1
 [type=link]/usr/lib/libbacktrace.so=libbacktrace.so.1
-/usr/lib/libc++.so.2=libc++.so.2
-[type=link]/usr/lib/libc++.so=libc++.so.2
+/usr/libcxx_bosch/libc++.so.2=libc++.so.2
+[type=link]/usr/libcxx_bosch/libc++.so=libc++.so.2
 /usr/lib/libstdc++.so.6=libstdc++.so.6
 [type=link]/usr/lib/libstdc++.so=libstdc++.so.6
 /usr/lib/libiconv.so.1=libiconv.so.1
