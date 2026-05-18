@@ -367,6 +367,8 @@ namespace Executable
             m_diagCustomerDidVector.push_back(std::move(AftersalesCalibrationResultDeltaPtr));
             auto FrontCameraCalibrationResultPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_FrontCameraCalibrationResult_0102_Data"));
             m_diagCustomerDidVector.push_back(std::move(FrontCameraCalibrationResultPtr));
+            auto DTCFaultNumberMappingPtr = std::make_unique<diagapp::DiagCustomerDid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_DTCFaultNumMapping_F091_Data"));
+            m_diagCustomerDidVector.push_back(std::move(DTCFaultNumberMappingPtr));
             for (auto& diagCustomerDid : m_diagCustomerDidVector)
             {
                 std::ignore = diagCustomerDid->Offer();

@@ -69,6 +69,8 @@ constexpr std::uint16_t DID_4011 = 0x4011;
 constexpr std::uint16_t DID_LENGTH_4011 = 264;
 constexpr std::uint16_t DID_0102 = 0x0102;
 constexpr std::uint16_t DID_LENGTH_0102 = 19;
+constexpr std::uint16_t DID_F091 = 0xF091;
+constexpr std::uint16_t DID_LENGTH_F091 = 4096;
 
 struct cust_DIDList
 {

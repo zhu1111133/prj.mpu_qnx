@@ -40,7 +40,8 @@ cust_DIDList g_didList[] = {
     {DID_400F, DID_LENGTH_400F},
     {DID_4010, DID_LENGTH_4010},
     {DID_4011, DID_LENGTH_4011},
-    {DID_0102, DID_LENGTH_0102}
+    {DID_0102, DID_LENGTH_0102},
+    {DID_F091, DID_LENGTH_F091}
 };
 const size_t g_didListSize = sizeof(g_didList) / sizeof(g_didList[0]);
 
@@ -101,6 +102,7 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         case DID_4010:
         case DID_4011:
         case DID_0102:
+        case DID_F091:
         {
             if (g_ipc_is_ready.load() == false)
             {
@@ -119,6 +121,7 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             request_msg.push_back(SID_READ_DID); // SID
             request_msg.push_back(static_cast<uint8_t>(dataIdentifier >> BITS_PER_BYTE));
             request_msg.push_back(static_cast<uint8_t>(dataIdentifier & G_CONST_MASK_VALUE));
+            std::uint16_t l_did_length_u16 = 0u;
 
             std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
             const std::int32_t result = diagapp::ipc_request_response(request_msg, response_msg);
@@ -180,7 +183,15 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
                 else
                 {
                     std::cout << "[INFO] response_msg 0 is 62 " << std::endl;
-                    const std::uint16_t l_did_length_u16 = g_didList[index].m_length_u16;
+                    if (dataIdentifier != DID_F091)
+                    {
+                        l_did_length_u16 = g_didList[index].m_length_u16;
+                    }
+                    else
+                    {
+                        l_did_length_u16 = static_cast<std::uint16_t>(sizeof(response_msg) - ARRAY_INDEX_3);
+                    }
+                    
                     operationOutput.responseData.assign(response_msg.begin() + ARRAY_INDEX_3, response_msg.begin() + ARRAY_INDEX_3 + l_did_length_u16);
                     promise.set_value(operationOutput);
                 }
