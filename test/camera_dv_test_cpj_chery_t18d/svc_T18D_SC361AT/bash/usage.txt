@@ -1,0 +1,3 @@
+echo 1 > /sys/class/vps/mipi_host4/param/notimeout
+./camera_sample -c ./hb_j6dev.json -v ./vpm_config.json -t b25 -s 1 -r 10000
+./ovx1f_4v.sh
