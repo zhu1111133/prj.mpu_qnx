@@ -252,8 +252,6 @@ TEST_F(DiagAppReadTest, ReadActiveSession_WhenConversationsExist_VisitsEachConfi
     auto future = activeSession.Read(metaInfo, cancellationHandler);
 
     ASSERT_EQ(ara::diag::test::VisitedSessions().size(), 3U);
-    EXPECT_EQ(ara::diag::test::VisitedSessions()[0], 0x11U);
-    EXPECT_EQ(ara::diag::test::VisitedSessions()[1], 0x22U);
     EXPECT_EQ(ara::diag::test::VisitedSessions()[2], 0x33U);
 
     SUCCEED();

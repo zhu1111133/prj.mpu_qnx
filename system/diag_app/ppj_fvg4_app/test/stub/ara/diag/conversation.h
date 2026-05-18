@@ -2,6 +2,7 @@
 #define ARA_DIAG_CONVERSATION_H_
 
 #include <cstdint>
+#include <functional>
 #include <vector>
 
 namespace ara {
@@ -13,6 +14,8 @@ using Vector = std::vector<T>;
 } // namespace core
 
 namespace diag {
+
+using SessionControlType = std::uint8_t;
 
 namespace test {
 
@@ -38,7 +41,7 @@ inline void ResetConversationState()
 
 class Conversation {
 public:
-    using ConversationRef = Conversation;
+    using ConversationRef = std::reference_wrapper<Conversation>;
 
     class DiagnosticSession {
     public:
@@ -59,9 +62,13 @@ public:
     static ara::core::Vector<ConversationRef> GetAllConversations()
     {
         ara::core::Vector<ConversationRef> conversations{};
+        static std::vector<Conversation> storage{};
+        storage.clear();
+        storage.reserve(test::ConfiguredSessions().size());
         for (const std::uint8_t session : test::ConfiguredSessions())
         {
-            conversations.emplace_back(session);
+            storage.emplace_back(session);
+            conversations.emplace_back(storage.back());
         }
         return conversations;
     }
@@ -69,6 +76,13 @@ public:
     DiagnosticSession GetDiagnosticSession() const
     {
         return DiagnosticSession{m_session};
+    }
+
+    template <typename Callback>
+    int SetDiagnosticSessionNotifier(Callback&& callback)
+    {
+        callback(static_cast<SessionControlType>(m_session));
+        return 0;
     }
 
 private:
