@@ -1,0 +1,48 @@
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.uint16_t
+//import ara_ucm.vpkgmgr.VehiclePackageManagement
+//import RB.VRTE.StateManagement.TriggerIn_SetFunctionGroupState
+
+package ota_app {
+	
+		/* doip update data transfer interface */
+		interface <DiagnosticGenericUdsInterface> Svi_Update_DataTransfer
+		/* doip update did interface */
+		interface <DiagnosticDataIdentifierGenericInterface> Update_Diag_DID
+		/* doip update Rid interface */
+		interface <DiagnosticRoutineGenericInterface> Update_Diag_RID
+		
+		component Diag_SWC {
+			/*Port for service 36 37 38*/
+			provide PP_Data_Transfer for Svi_Update_DataTransfer
+			/*Port for fingerprint data did f184*/
+			provide PP_Fingerprint_Data for Update_Diag_DID
+			/*Port for partition info did f0f0*/
+			provide PP_Current_Partition_Info for Update_Diag_DID
+			/*Port for Number of programming attempts did f0f1*/
+			provide PP_Program_Attempts_Num for Update_Diag_DID
+			/*Port for Obtaining the installation results did f0f2*/
+			provide PP_Install_Results for Update_Diag_DID
+			/*Port for Number of programming successes did f0f3*/
+			provide PP_Program_Success_Num for Update_Diag_DID
+			/*Port for SW version did 198D*/
+			provide PP_SW_Version for Update_Diag_DID
+			/*Port for Programming dependency check rid ff01*/
+			provide PP_Program_Dependency_Check for Update_Diag_RID
+			/*Port for Security signature verification rid DD02*/
+			provide PP_Security_Signature_Verify for Update_Diag_RID
+			/*Port for Version installation rid DD03*/
+			provide PP_Version_Insatllation for Update_Diag_RID
+			/*Port for Prevent Partition Switch rid DD0F*/
+			provide PP_Prevent_Partition_Switch for Update_Diag_RID
+			/*Port for Version Switchover rid DD04*/
+			provide PP_Version_Switchover for Update_Diag_RID
+			}
+    
+	component OTAClient {
+		
+//		require dbOTAClient for otaclient_if
+//		require RPortPrototype id single for VehiclePackageManagement
+//		require RPort_SM id single for TriggerIn_SetFunctionGroupState
+	}
+}

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>ProcessDesigns</SHORT-NAME>
+      <ELEMENTS>
+        <PROCESS-DESIGN>
+          <SHORT-NAME>rb_stm_PD</SHORT-NAME>
+          <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/FlexibleSafety/Executables/rb_stm</EXECUTABLE-REF>
+        </PROCESS-DESIGN>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>StateManagement</SHORT-NAME>
+              <ELEMENTS>
+                <DIAGNOSTIC-MONITOR-INTERFACE>
+                  <SHORT-NAME>DiagnosticMonitor</SHORT-NAME>
+                </DIAGNOSTIC-MONITOR-INTERFACE>
+                <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                  <SHORT-NAME>SwComponentType_stm_diag</SHORT-NAME>
+                  <PORTS>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_DiagnosticMonitor_DefaultFG</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="DIAGNOSTIC-MONITOR-INTERFACE">/RB/VRTE/StateManagement/DiagnosticMonitor</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_DiagnosticMonitor_MachineFG</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="DIAGNOSTIC-MONITOR-INTERFACE">/RB/VRTE/StateManagement/DiagnosticMonitor</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_DiagnosticMonitor_CM</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="DIAGNOSTIC-MONITOR-INTERFACE">/RB/VRTE/StateManagement/DiagnosticMonitor</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                    <R-PORT-PROTOTYPE>
+                      <SHORT-NAME>RP_DiagnosticMonitor_PlatformFG</SHORT-NAME>
+                      <REQUIRED-INTERFACE-TREF DEST="DIAGNOSTIC-MONITOR-INTERFACE">/RB/VRTE/StateManagement/DiagnosticMonitor</REQUIRED-INTERFACE-TREF>
+                    </R-PORT-PROTOTYPE>
+                  </PORTS>
+                  <INTERNAL-BEHAVIORS>
+                    <ADAPTIVE-SWC-INTERNAL-BEHAVIOR>
+                      <SHORT-NAME>AdaptiveSwcInternalBehavior_0</SHORT-NAME>
+                      <SERVICE-DEPENDENCYS>
+                        <SWC-SERVICE-DEPENDENCY>
+                          <SHORT-NAME>SwcServiceDependency_0</SHORT-NAME>
+                          <ASSIGNED-PORTS>
+                            <ROLE-BASED-PORT-ASSIGNMENT>
+                              <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/StateManagement/SwComponentType_stm_diag/RP_DiagnosticMonitor_CM</PORT-PROTOTYPE-REF>
+                              <ROLE>DiagnosticMonitor</ROLE>
+                            </ROLE-BASED-PORT-ASSIGNMENT>
+                          </ASSIGNED-PORTS>
+                          <SERVICE-NEEDS>
+                            <DIAGNOSTIC-EVENT-NEEDS>
+                              <SHORT-NAME>DiagnosticEventNeeds</SHORT-NAME>
+                            </DIAGNOSTIC-EVENT-NEEDS>
+                          </SERVICE-NEEDS>
+                        </SWC-SERVICE-DEPENDENCY>
+                        <SWC-SERVICE-DEPENDENCY>
+                          <SHORT-NAME>SwcServiceDependency_1</SHORT-NAME>
+                          <ASSIGNED-PORTS>
+                            <ROLE-BASED-PORT-ASSIGNMENT>
+                              <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/StateManagement/SwComponentType_stm_diag/RP_DiagnosticMonitor_DefaultFG</PORT-PROTOTYPE-REF>
+                              <ROLE>DiagnosticMonitor</ROLE>
+                            </ROLE-BASED-PORT-ASSIGNMENT>
+                          </ASSIGNED-PORTS>
+                          <SERVICE-NEEDS>
+                            <DIAGNOSTIC-EVENT-NEEDS>
+                              <SHORT-NAME>DiagnosticEventNeeds</SHORT-NAME>
+                            </DIAGNOSTIC-EVENT-NEEDS>
+                          </SERVICE-NEEDS>
+                        </SWC-SERVICE-DEPENDENCY>
+                        <SWC-SERVICE-DEPENDENCY>
+                          <SHORT-NAME>SwcServiceDependency_2</SHORT-NAME>
+                          <ASSIGNED-PORTS>
+                            <ROLE-BASED-PORT-ASSIGNMENT>
+                              <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/StateManagement/SwComponentType_stm_diag/RP_DiagnosticMonitor_MachineFG</PORT-PROTOTYPE-REF>
+                              <ROLE>DiagnosticMonitor</ROLE>
+                            </ROLE-BASED-PORT-ASSIGNMENT>
+                          </ASSIGNED-PORTS>
+                          <SERVICE-NEEDS>
+                            <DIAGNOSTIC-EVENT-NEEDS>
+                              <SHORT-NAME>DiagnosticEventNeeds</SHORT-NAME>
+                            </DIAGNOSTIC-EVENT-NEEDS>
+                          </SERVICE-NEEDS>
+                        </SWC-SERVICE-DEPENDENCY>
+                        <SWC-SERVICE-DEPENDENCY>
+                          <SHORT-NAME>SwcServiceDependency_3</SHORT-NAME>
+                          <ASSIGNED-PORTS>
+                            <ROLE-BASED-PORT-ASSIGNMENT>
+                              <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/StateManagement/SwComponentType_stm_diag/RP_DiagnosticMonitor_PlatformFG</PORT-PROTOTYPE-REF>
+                              <ROLE>DiagnosticMonitor</ROLE>
+                            </ROLE-BASED-PORT-ASSIGNMENT>
+                          </ASSIGNED-PORTS>
+                          <SERVICE-NEEDS>
+                            <DIAGNOSTIC-EVENT-NEEDS>
+                              <SHORT-NAME>DiagnosticEventNeeds</SHORT-NAME>
+                            </DIAGNOSTIC-EVENT-NEEDS>
+                          </SERVICE-NEEDS>
+                        </SWC-SERVICE-DEPENDENCY>
+                      </SERVICE-DEPENDENCYS>
+                    </ADAPTIVE-SWC-INTERNAL-BEHAVIOR>
+                  </INTERNAL-BEHAVIORS>
+                </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

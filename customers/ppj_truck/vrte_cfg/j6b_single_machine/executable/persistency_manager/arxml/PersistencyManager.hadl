@@ -1,0 +1,55 @@
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.double
+
+package RB {
+    typedef uint8_v of uint8_t[]
+    typedef double_v of double[]
+
+
+interface<PerKeyValueStorage> KVSIF1 {
+updateStrategy = KEEP_EXISTING
+}
+
+interface<PerKeyValueStorage> vehicleInfo_if {
+        minimumSustainedSize = 1024
+        updateStrategy = KEEP_EXISTING
+        dataElement sparePartNumber of string = {                     //0xF187
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement ecuSerialNumber of string = {                     //0xF18C
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement vinDataIdentifier of string = {                   //0xF190
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement productPartNumber of string = {                   //0xFDF6
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement productSerialNumber of string = {                 //0xFDF7
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement hardwareNumber of string = {                      //0xF089
+            updateStrategy = KEEP_EXISTING
+        }
+        dataElement softwarePartNumber of string = {                  //0xF013
+            updateStrategy = KEEP_EXISTING
+        }
+    }
+
+interface<PerFileStorage> FileProxyIF1 {
+updateStrategy = KEEP_EXISTING
+maxNumberOfFiles = 5
+fileElement File1Proxy = {
+contentURI = "/opt/vrte/usr/startup/FileStorageTestFile_InitialContent",
+fileName = "FileStorageTestFile",
+updateStrategy = KEEP_EXISTING
+}
+}
+
+component Persistency_Manager{     
+	bidirectional DB1_R_PORT for KVSIF1
+	bidirectional File_R_Port for FileProxyIF1
+	bidirectional DB2_R_PORT for  vehicleInfo_if
+	}
+}

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <FILE-INFO-COMMENT>
+    <SDGS>
+      <SDG GID="xAAP">
+        <SD GID="GENERATED">TRUE</SD>
+        <SD GID="GENERATOR">Hadl2Arxml</SD>
+        <SD GID="SOURCE">ota_client_component.hadl</SD>
+      </SDG>
+    </SDGS>
+  </FILE-INFO-COMMENT>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>ota_app</SHORT-NAME>
+      <DESC>
+        <L-2 L="FOR-ALL">import ara_ucm.vpkgmgr.VehiclePackageManagement</L-2>
+        <L-2 L="FOR-ALL">import RB.VRTE.StateManagement.TriggerIn_SetFunctionGroupState</L-2>
+      </DESC>
+      <ELEMENTS>
+        <DIAGNOSTIC-GENERIC-UDS-INTERFACE>
+          <SHORT-NAME>Svi_Update_DataTransfer</SHORT-NAME>
+          <DESC>
+            <L-2 L="FOR-ALL">doip update data transfer interface</L-2>
+          </DESC>
+        </DIAGNOSTIC-GENERIC-UDS-INTERFACE>
+        <DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE>
+          <SHORT-NAME>Update_Diag_DID</SHORT-NAME>
+          <DESC>
+            <L-2 L="FOR-ALL">doip update did interface</L-2>
+          </DESC>
+        </DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE>
+        <DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE>
+          <SHORT-NAME>Update_Diag_RID</SHORT-NAME>
+          <DESC>
+            <L-2 L="FOR-ALL">doip update Rid interface</L-2>
+          </DESC>
+        </DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>Diag_SWC</SHORT-NAME>
+          <PORTS>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Data_Transfer</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for service 36 37 38</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/ota_app/Svi_Update_DataTransfer</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Fingerprint_Data</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for fingerprint data did f184</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Current_Partition_Info</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for partition info did f0f0</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Program_Attempts_Num</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Number of programming attempts did f0f1</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Install_Results</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Obtaining the installation results did f0f2</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Program_Success_Num</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Number of programming successes did f0f3</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_SW_Version</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for SW version did 198D</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Program_Dependency_Check</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Programming dependency check rid ff01</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Security_Signature_Verify</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Security signature verification rid DD02</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Version_Insatllation</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Version installation rid DD03</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Prevent_Partition_Switch</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Prevent Partition Switch rid DD0F</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE>
+              <SHORT-NAME>PP_Version_Switchover</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">Port for Version Switchover rid DD04</L-2>
+              </DESC>
+              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+        <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          <SHORT-NAME>OTAClient</SHORT-NAME>
+        </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

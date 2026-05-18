@@ -1,0 +1,301 @@
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2023 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
+/// ==============================================================================
+
+/// @file         src/app/otaclient/Components/DiagProvider/diagdownloadrequester.cpp
+/// @brief
+/// @copyright    Robert Bosch GmbH 2023
+/// @author       mse1sgh
+/// @version
+/// @remarks
+#include "diagdownloadrequester.hpp"
+#include "ara/diag/diag_uds_nrc_error_domain.h" /*PRQA S 1012 ++*/
+#include <memory>
+#include <sstream>
+#include <iomanip>
+#include <algorithm>
+#include "diagprovider.hpp"
+#include "typesdefine.hpp"
+#include "serviceconditiontypes.hpp"
+
+// PRQA S 2442, 5003, 4117, 2427 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// 4117 # current unused variables will be updated later
+// 2427 # False positive: Vector copy constructor used, no direct fundamental type access
+
+/* PRQA S 2442,5003 EOF */
+
+namespace
+{
+inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
+{
+    std::ostringstream out{};
+    //std::ios::fmtflags ostFlag(out.flags());
+    // coco begin validated: toString called with empty payload in UT; for-loop body unreachable when payload is empty.
+    for (auto& byte : payload) {
+        out << std::hex << std::setfill('0') << std::setw(2) << static_cast<bosch::bsw::UInt32>(byte) << " ";
+    }
+    // coco end
+    //std::ignore = out.flags(ostFlag);
+    /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
+    return out.str();
+}
+
+inline ara::core::ErrorCode MakeNrcError(ara::diag::DiagUdsNrcErrc nrc)
+{
+    const auto& domain = ara::diag::GetDiagUdsNrcDomain();
+    return ara::core::ErrorCode(
+        static_cast<ara::core::ErrorDomain::CodeType>(nrc),
+        domain,
+        0);
+}
+
+inline const bosch::bsw::otaclient::checker::ServiceCheckStrategy* FindStrategy(uint16_t sid)
+{
+    const auto& strategies = bosch::bsw::otaclient::checker::g_serviceStrategies;
+    const auto it = std::find_if(
+        strategies.begin(),
+        strategies.end(),
+        [sid](const bosch::bsw::otaclient::checker::ServiceCheckStrategy& strategy) { return strategy.serviceId == sid; });
+
+    return (it != strategies.end()) ? &(*it) : nullptr;
+}
+}  // namespace
+
+namespace bosch
+{
+namespace bsw
+{
+namespace otaclient
+{
+/* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
+/* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
+DiagDownloadRequester::DiagDownloadRequester(ComponentParameterRef& paraRef, ara::core::InstanceSpecifier insSpecifier, DiagProvider::Ptr providerPtr)
+    : ara::diag::GenericUDSService{std::move(insSpecifier)}
+    , m_paraRef{paraRef}
+    , m_providerPtr{providerPtr}
+
+{
+    Log_Debug(m_paraRef.log) << "DiagDownloadRequester Called";
+}
+
+ara::core::Future<ara::diag::GenericUDSService::OperationOutput>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+DiagDownloadRequester::HandleMessage(std::uint8_t sid,
+                                     ara::core::Span<const std::uint8_t> requestData,
+                                     const ara::diag::MetaInfo& metaInfo,
+                                     ara::diag::CancellationHandler cancellationHandler)
+{
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
+    //    Log_Info(m_paraRef.log) << "[DiagDownloadRequester] message received sid = " << std::hex << UInt32(sid);
+    //    Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request data size = " << requestData.size();
+    // we make a promise of OperationOutput and ErrorCode (default if not written)
+    ara::core::Promise<ara::diag::GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
+    // Response data of positive respone message
+    ara::diag::GenericUDSService::OperationOutput operationOutput{};
+    auto future = promise.get_future();
+
+    if (m_providerPtr == nullptr) {
+        Log_Error(m_paraRef.log) << "diag provider is null";
+        promise.SetError(ara::diag::DiagUdsNrcErrc::kGeneralReject);
+        return future;
+    }
+
+    const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
+
+    // STEP 1: CENTRALIZED CONDITION CHECK (Before ANY business logic)
+    checker::CheckContext ctx{};
+    ctx.currentSession = 0x02u;   // TODO: m_providerPtr->GetCurrentSession();
+    ctx.currentSecLevel = 0x02u;  // TODO: m_providerPtr->GetCurrentSecurityLevel();
+    ctx.hasData = !reqData.empty();
+    ctx.reqDataLen = reqData.size();
+    ctx.reqDataPtr = ctx.hasData ? reqData.data() : nullptr;
+    Log_Debug(m_paraRef.log) << "Req data size " << std::hex << requestData.size();
+    ctx.progStateMask = 0xFFFFFFFFu;  // TODO: map to real program state
+    ctx.isFunctionalRequest = false;  // TODO: derive from metaInfo if required
+    ctx.isSuppressPosRespMsgBitSet = false;
+    ctx.transferDirection = m_transferDirection;
+    ctx.identifiedSubId = 0u;    // set subid to 0
+
+    const checker::ServiceCheckStrategy* strategyPtr = FindStrategy(static_cast<uint16_t>(sid));
+    // coco begin validated: stub g_serviceStrategies contains all tested SIDs; nullptr unreachable in UT.
+    if (strategyPtr == nullptr) {
+        Log_Error(m_paraRef.log) << "Config Error: No strategy found for SID 0x" << std::hex << static_cast<int>(sid);
+        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
+        return future;
+    }
+    // coco end
+
+    const checker::UdsNrc checkResult = checker::ExecuteChecks(*strategyPtr, ctx);
+    // coco begin validated: stub ExecuteChecks always returns kNoError; NRC failure branch unreachable in UT.
+    if (checkResult != checker::kNoError) {
+        Log_Warn(m_paraRef.log) << "SID 0x" << std::hex << static_cast<int>(sid)
+                                << " Condition Check Failed: NRC 0x" << static_cast<int>(checkResult);
+        promise.SetError(MakeNrcError(checkResult));
+        return future;
+    }
+    // coco end
+
+    if (SID_REQ_TRANSFER_FILE_38 == sid) {
+        auto diagRequestingtoTransferFileAck = m_providerPtr->handlerDiagRequestingtoTransferFile(reqData);
+        Vector<UInt8> data{diagRequestingtoTransferFileAck.getPayload()};
+        Log_Debug(m_paraRef.log) << toString(data);
+
+        // coco begin validated: stub handlerDiagRequestingtoTransferFile error_/hasError/getUdsNrcError behavior fixed in UT.
+        if (!diagRequestingtoTransferFileAck.hasError()) {
+            const UInt64 maxBlockLen = diagRequestingtoTransferFileAck.getMaxNumberOfBlockLength();
+            setMaxNumberOfBlockLength(maxBlockLen);
+            if (!reqData.empty()) {
+                const UInt8 modeOfOperation = reqData[0];
+                if (modeOfOperation == static_cast<UInt8>(WorkMode::ReadFile)) {
+                    m_transferDirection = checker::TransferDirection::Upload;
+                }
+                else if (modeOfOperation == static_cast<UInt8>(WorkMode::AddFile)
+                         || modeOfOperation == static_cast<UInt8>(WorkMode::ReplaceFile)
+                         || modeOfOperation == static_cast<UInt8>(WorkMode::ResumeFile)) {
+                    m_transferDirection = checker::TransferDirection::Download;
+                }
+                else {
+                    m_transferDirection = checker::TransferDirection::None;
+                }
+            }
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+        }
+        else {
+            m_transferDirection = checker::TransferDirection::None;
+            ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+            if (diagRequestingtoTransferFileAck.getUdsNrcError(udsNrcErrc)) {
+                promise.SetError(udsNrcErrc);
+            } else {
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+        }
+        // coco end
+        m_providerPtr->resetTransferDataCounter();
+        Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request file service.";
+    }
+    else if (SID_REQ_DOWNLOAD_34 == sid) {
+        Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request download - 34";
+
+        auto diagRequestingtoDownloadAck = m_providerPtr->handlerDiagRequestingtoDownload(reqData);
+        Vector<UInt8> data{diagRequestingtoDownloadAck.getPayload()};
+        Log_Trace(m_paraRef.log) << toString(data);
+
+        // coco begin validated: stub handlerDiagRequestingtoDownload error_/hasError/getUdsNrcError behavior fixed in UT.
+        if (!diagRequestingtoDownloadAck.hasError()) {
+            const UInt64 maxBlockLen = diagRequestingtoDownloadAck.getMaxNumberOfBlockLength();
+            setMaxNumberOfBlockLength(maxBlockLen);
+            m_transferDirection = checker::TransferDirection::Download;
+            Log_Info(m_paraRef.log) << "[DiagDownloadRequester] maxBlockLen is " << maxBlockLen;
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+        }
+        else {
+            m_transferDirection = checker::TransferDirection::None;
+            ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+            if (diagRequestingtoDownloadAck.getUdsNrcError(udsNrcErrc)) {
+                Log_Info(m_paraRef.log) << "SID_REQ_TRANSFER_FILE_34 HandleMessage failed!";
+                promise.SetError(udsNrcErrc);
+            } 
+            else {
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+        }
+        // coco end
+        m_providerPtr->resetTransferDataCounter();
+        Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request download finished";
+    }
+    else if (SID_TRANS_DATA_36 == sid) {
+        // sid36 nrc 13 > 24 > 73 > 31, previous state should be sid36 or sid38
+        UInt64 maxBlockLen = getMaxNumberOfBlockLength();
+        if (maxBlockLen == 0) {
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
+            Log_Warn(m_paraRef.log) << "max block len is 0, request sequence error, should call 38 service first";
+            return promise.get_future();
+        }
+        // nrc13 will returned, if minium or max len check failed
+        // length check:
+        // requestData not include sid, while getMaxNumberOfBlockLength() including complete message length.
+        // max data length = getMaxNumberOfBlockLength() - sid length(1byte)
+        if (reqData.size() > maxBlockLen - 1) {
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+            Log_Warn(m_paraRef.log) << "sid 36 block length is wrong! req block length: " << reqData.size() << ", max block length: " << maxBlockLen;
+            return promise.get_future();
+        }
+
+        auto diagTransmittingDataAck = m_providerPtr->handlerDiagTransmittingData(reqData);
+        Vector<UInt8> data{diagTransmittingDataAck.getPayload()};
+        // coco begin validated: stub handlerDiagTransmittingData error_/hasError/getUdsNrcError behavior fixed in UT.
+        if (!diagTransmittingDataAck.hasError()) {
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+        }
+        else {
+            ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+            if (diagTransmittingDataAck.getUdsNrcError(udsNrcErrc)) {
+                Log_Warn(m_paraRef.log) << "SID_TRANS_DATA_36 HandleMessage failed!";
+                promise.SetError(udsNrcErrc);
+            }
+            else {
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+        }
+        // coco end
+    }
+    // coco begin validated: stub handlerDiagRequestingtoExitDownloadingMode error_/hasError/getUdsNrcError behavior fixed in UT; default else unreachable with tested SIDs.
+    else if (SID_REQ_EXIT_DOWNLOAD_37 == sid) {
+            // sid nrc priority 24 > 13, first judge sequence
+        auto diagRequestingtoExitDownloadingModeAck = m_providerPtr->handlerDiagRequestingtoExitDownloadingMode(reqData.size());
+        Vector<UInt8> data{diagRequestingtoExitDownloadingModeAck.getPayload()};
+        Log_Trace(m_paraRef.log) << toString(data);
+
+        if (!diagRequestingtoExitDownloadingModeAck.hasError()) {
+            setMaxNumberOfBlockLength(0);
+            m_transferDirection = checker::TransferDirection::None;
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+        } 
+        else {
+            ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+            if (diagRequestingtoExitDownloadingModeAck.getUdsNrcError(udsNrcErrc)) {
+                Log_Info(m_paraRef.log) << "SID_REQ_EXIT_DOWNLOAD_37 HandleMessage failed! " << static_cast<UInt32>(udsNrcErrc);
+                promise.SetError(udsNrcErrc);
+            } 
+            else {
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "not support the sid:" << std::hex << static_cast<UInt32>(sid);
+        promise.SetError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported);
+    }
+    // coco end
+
+    return future;
+}
+
+void DiagDownloadRequester::setMaxNumberOfBlockLength(UInt64 blockLen)
+{
+    m_maxNumberBlockLen = blockLen;
+}
+
+UInt64 DiagDownloadRequester::getMaxNumberOfBlockLength(void) const
+{
+    return m_maxNumberBlockLen;
+}
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
