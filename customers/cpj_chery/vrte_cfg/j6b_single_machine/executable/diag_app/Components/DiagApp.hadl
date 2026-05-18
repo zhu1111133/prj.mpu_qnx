@@ -81,7 +81,8 @@ package RB.DiagApp namespace DiagApp {
         provide PP_AftersalesCalibrationResultDelta_4011_Data for DataIdentifierInterface
         /*Port for Front Camera Calibration Result DID 0102*/
         provide PP_FrontCameraCalibrationResult_0102_Data for DataIdentifierInterface
-        
+        /*Port for Mapping between DTC and DTC Number DID F091*/
+        provide PP_DTCFaultNumMapping_F091_Data for DataIdentifierInterface
 
         /*Port for check programming preconditions rid 0203*/
         provide PPortPrototype_Routine0203 for DiagnosticRoutineInterface

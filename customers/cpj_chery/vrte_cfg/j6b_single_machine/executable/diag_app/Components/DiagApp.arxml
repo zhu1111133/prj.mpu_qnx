@@ -304,6 +304,13 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_DTCFaultNumMapping_F091_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Mapping between DTC and DTC Number DID F091</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_Routine0203</SHORT-NAME>
                   <DESC>
                     <L-2 L="FOR-ALL">Port for check programming preconditions rid 0203</L-2>
