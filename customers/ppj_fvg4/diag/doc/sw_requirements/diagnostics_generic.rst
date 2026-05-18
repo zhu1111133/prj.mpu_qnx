@@ -53,6 +53,42 @@ The following chapter describes all requirements for `system diag_app`.
    the software shall write the value ``ABFC`` into the file ``ota_mode_signature.txt``
    and shall trigger a system reset.
 
+.. req-sw:: Functionality of diag_app - Enable/disable SSH and UART
+   :id: REQ_SW_DIAG_GENERIC_03
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: Reviewed with FRN1KOR and VMT2KOR-systemtest team
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a) Diagnostic Service request is sent over DoCAN 2F F1 EE 03 ControlStateInfo1 ControlStateInfo2
+                                - ControlStateInfo1 byte: 0 for disable, 1 for enable SSH
+                                - ControlStateInfo2 byte: 0 for disable, 1 for enable UART
+                              b) Positive response with 2 bytes of response data is sent back to MCU fv_dia
+ 
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   
+   Diag App shall receive the incoming message request from fv_dia MCU over hr_ipc.
+   Diag App shall process the incoming message request based on Service Id and DID received.
+   Diag App shall trigger SSH and UART scripts to enable/disable them based on the control state info bytes received from the incoming message request.
+     - Received request message format from MCU fv_dia over hr_ipc:
+       - Service Id: 0x2F
+       - DID: 0xF1 0xEE
+       - Control Parameter: 0x03
+       - Control State Info: 2 bytes
+          where byte 1 - state of SSH (0 - disable, 1 - enable)
+                byte 2 - state of UART (0 - disable, 1 - enable)
+   Diag App shall send the positive response with 2 bytes of response data back to MCU fv_dia over hr_ipc after processing the incoming message request.
+     - Response message format that is sent back to MCU fv_dia over hr_ipc:
+       - Service Id: 0x6F // positive response
+       - DID: 0xF1 0xEE
+       - Control Parameter: 0x03
+       - Response Data: 2 bytes
+          where byte 1 - state of SSH (0 - enable/disable is not okay, 1 - enable/disable is okay)
+                byte 2 - state of UART (0 - enable/disable is not okay, 1 - enable/disable is okay) 
+
 .. req-sw:: Supports FOTA diagnostic session for software update.
    :id: REQ_SW_DIAG_FOTA_SESSION_1
    :da_safety_integrity: QM
