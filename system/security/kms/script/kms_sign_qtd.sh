@@ -9,5 +9,4 @@
 set -euo pipefail
 
 KMS_SCRIPT_DIR="${ROOT_PROJECT_PATH}/system/security/kms/script"
-
 exec python3 "${KMS_SCRIPT_DIR}/kms_sign_qtd.py" "$@"
