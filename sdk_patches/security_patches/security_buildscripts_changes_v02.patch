@@ -1,0 +1,40 @@
+diff --git a/device/horizon/j6/partition_config_files/sub_config/keyimage.json b/device/horizon/j6/partition_config_files/sub_config/keyimage.json
+index 5609a2fbee..4fff7c9cd4 100644
+--- a/device/horizon/j6/partition_config_files/sub_config/keyimage.json
++++ b/device/horizon/j6/partition_config_files/sub_config/keyimage.json
+@@ -1,6 +1,6 @@
+ {
+ 	"keyimage_common": {
+-		"components":["${TARGET_DEPLOY_DIR}/keyimage/keyimage.bin:32k"],
++		"components":["${ROOT_CUSTOMER_PATH}/security/keyimage/keyimage.bin:32k"],
+ 		"post_cmd":[
+ 			"pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
+ 		],
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/keyimage.json b/device/horizon/j6/partition_config_files/sub_config_kms/keyimage.json
+index 879a4907a8..70d415b496 100644
+--- a/device/horizon/j6/partition_config_files/sub_config_kms/keyimage.json
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/keyimage.json
+@@ -1,6 +1,6 @@
+ {
+     "keyimage_common": {
+-        "components":["${TARGET_DEPLOY_DIR}/keyimage/keyimage.bin:32k"],
++        "components":["${ROOT_CUSTOMER_PATH}/security/keyimage/keyimage.bin:32k"],
+         "post_cmd":[
+             "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
+         ],
+diff --git a/hbbin/build.sh b/hbbin/build.sh
+index f3316e75f4..93b8626b34 100755
+--- a/hbbin/build.sh
++++ b/hbbin/build.sh
+@@ -147,8 +147,11 @@ function mk_hsm
+ 
+ function mk_keyimage
+ {
++	# Derive workspace root from SRC_HBBIN_DIR (hbbin -> j6b_sdk -> chipcode -> ws root)
++	local _ws_root="${SRC_TOP_DIR:-$(cd "${SRC_HBBIN_DIR}/../../.." && pwd)}"
+ 	mkdir -p ${TARGET_DEPLOY_DIR}/keyimage
+ 	cp -r ${SRC_HBBIN_DIR}/keyimage/${PART_MISC_ENC_MODE}/* ${TARGET_DEPLOY_DIR}/keyimage/
++	bash "${_ws_root}/system/security/keyimage/deploy_keyimage.sh"
+ }
+ 
+ function mk_ddr

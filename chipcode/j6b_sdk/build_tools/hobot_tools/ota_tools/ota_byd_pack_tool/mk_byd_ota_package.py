@@ -3,14 +3,18 @@ import argparse
 import hashlib
 import os
 import re
+import shutil
 import sys
 import zipfile
+
+
+TARGET_PRIMARY_ZIP_NAME = "MPC_APP.zip"
 
 
 def parse_args():
     parser = argparse.ArgumentParser(
         description=(
-            "Create BYD package mpc_upgrade.zip with template Sign.json/Config.xml "
+            "Create BYD package UDiskUpgrade_MPC4.zip with template Sign.json/Config.xml "
             "and Bosch container zip files"
         )
     )
@@ -24,13 +28,13 @@ def parse_args():
         "-t",
         "--template-dir",
         required=True,
-        help="Template directory containing Sign.json and Config.xml (for example: ota_byd_pack_tool/mpc_upgrade)",
+        help="Template directory containing Sign.json and Config.xml (for example: ota_byd_pack_tool/UDiskUpgrade_MPC4)",
     )
     parser.add_argument(
         "-o",
         "--output",
         required=True,
-        help="Output mpc_upgrade.zip path",
+        help="Output UDiskUpgrade_MPC4.zip path",
     )
     return parser.parse_args()
 
@@ -67,16 +71,39 @@ def choose_primary_zip(container_zips):
 
     # If there is only one zip, always use it regardless of file name.
     if len(container_zips) == 1:
-        return container_zips[0]
+        arc, src = container_zips[0]
+        return 0, arc, src
 
     # If there are multiple zip files, prefer the legacy default name.
-    for arc, src in container_zips:
+    for index, (arc, src) in enumerate(container_zips):
         if arc == "update_enc_signed.zip":
-            return arc, src
+            return index, arc, src
 
     raise RuntimeError(
         "multiple zip files found, but update_enc_signed.zip is missing; "
         "keep only one zip file or include update_enc_signed.zip"
+    )
+
+
+def prepare_primary_zip_copy(container_zips, primary_zip_index, primary_zip_name, primary_zip_path):
+    if primary_zip_name == TARGET_PRIMARY_ZIP_NAME:
+        return container_zips, primary_zip_name, primary_zip_path
+
+    copied_primary_zip_path = os.path.join(
+        os.path.dirname(primary_zip_path), TARGET_PRIMARY_ZIP_NAME
+    )
+    if os.path.exists(copied_primary_zip_path):
+        raise RuntimeError(
+            f"target zip already exists, can not create primary zip copy: {copied_primary_zip_path}"
+        )
+
+    shutil.copy2(primary_zip_path, copied_primary_zip_path)
+    container_zips[primary_zip_index] = (TARGET_PRIMARY_ZIP_NAME, copied_primary_zip_path)
+
+    return (
+        sorted(container_zips, key=lambda x: x[0]),
+        TARGET_PRIMARY_ZIP_NAME,
+        copied_primary_zip_path,
     )
 
 
@@ -140,7 +167,10 @@ def main():
         container_zips = collect_container_zips(args.container_dir)
         sign_json, config_xml = get_template_files(args.template_dir)
 
-        primary_zip_name, primary_zip_path = choose_primary_zip(container_zips)
+        primary_zip_index, primary_zip_name, primary_zip_path = choose_primary_zip(container_zips)
+        container_zips, primary_zip_name, primary_zip_path = prepare_primary_zip_copy(
+            container_zips, primary_zip_index, primary_zip_name, primary_zip_path
+        )
         primary_zip_md5 = calc_md5(primary_zip_path)
         config_xml_content = build_config_xml_content(
             config_xml, primary_zip_name, primary_zip_md5

@@ -158,6 +158,42 @@ Review
         - ``g_ipc_rx_frame[5..6]`` → Key Length (2 bytes, ``payload_ptr[1..2]``).
         - ``g_ipc_rx_frame[7…N]`` → Key Data (``payload_len`` bytes, starting at ``payload_ptr[3]``).
 
+.. test-case:: RPMB key injection interface - Review
+   :id: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_04
+   :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_04
+   :da_status: approved
+   :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
+   :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_01
+   :da_safety_integrity: QM
+   :da_safety_relevance: No
+   :test_level: Software qualification test level
+   :test_category: Review
+   :da_test_platform: Review
+   :test_env: Review
+   :automation: Manual
+   :test_regression: No regression
+   :test_design_technique: Requirements-based testing
+   :precondition: 1. Open the source code of ``security_app_rpmb_keyinjection.cpp`` for the version under review.
+                  2. Ensure the ``hb_st_key_manager.h`` API documentation is available for reference.
+   :expected_result: PASS
+   :test_input: Software Requirement Specification
+   :instruction: Review ``hb_st_key_store`` interface delivered by Horizon 
+                 to confirm that the keys are written to RPMB secure storage using OPTEE module.
+   :owner: BWW2KOR
+
+   **Test Steps**:
+
+     1. Open ``hb_st_key_manager.h`` and locate the declaration of ``hb_st_key_store``.
+     2. Verify that the function accepts a storage path (``const char *``), a
+        ``hb_key_meta_data`` structure, and a pointer to the raw key data with its length,
+        confirming the interface is sufficient to write a keyed record to secure storage.
+     3. Cross-reference the ``hb_st_key_manager`` library documentation or source to confirm
+        that ``hb_st_key_store`` internally delegates to the OPTEE secure storage Trusted
+        Application (TA) backed by the RPMB partition.
+
+
+
 Debugger_HoL
 ~~~~~~~~~~~~
 

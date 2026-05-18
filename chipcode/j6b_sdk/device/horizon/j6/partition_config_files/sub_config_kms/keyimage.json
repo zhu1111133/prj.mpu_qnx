@@ -1,6 +1,7 @@
+
 {
     "keyimage_common": {
-        "components":["${TARGET_DEPLOY_DIR}/keyimage/keyimage.bin:32k"],
+        "components":["${ROOT_CUSTOMER_PATH}/security/keyimage/keyimage.bin:32k"],
         "post_cmd":[
             "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
         ],
