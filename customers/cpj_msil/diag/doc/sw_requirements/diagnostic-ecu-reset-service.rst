@@ -1,3 +1,7 @@
+.. _diagnostics_mpu-mcu-ecu-reset-service:
+
+DIAGNOSTICS Software Requirements
+=================================
 Diagnostic ecu reset - Customer EOL
 EcuReset (0x11) Service This service requests the ECU to effectively perform a ECU reset based on the content of the reset Type parameter value in the ECU Reset request message. The ECU Reset positive response message  will be sent before the reset is executed in the ECU. 
 Here request is send via doip to mpu and routed to mcu and then mcu performs the reset operation.

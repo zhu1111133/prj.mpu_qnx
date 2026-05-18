@@ -109,6 +109,8 @@ private:
     void logCnt();
     void stopQueryThread();
 
+    void executeFinishInBackground(swupdate::com::SeqId seqId);
+    void executeRevertInBackground(swupdate::com::SeqId seqId);
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "UCMMRequester"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
@@ -126,6 +128,13 @@ private:
     Bool m_enableRollback{false};
     UcmmReqCounter m_reqCounter{};
     std::thread m_queryThread{};
+
+    std::atomic<bool> m_finishActive{false};      // check Finish ongoing
+    std::atomic<bool> m_finishDone{false};        // check Finish done or not
+
+    std::atomic<bool> m_finishRevert{false};      // check REVERT ongoing
+    std::atomic<bool> m_revertDone{false};        // check REVERT done or not
+ 
 };
 
 }  // namespace otaclient

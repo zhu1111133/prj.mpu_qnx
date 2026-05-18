@@ -54,6 +54,10 @@
                           <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/PlatformFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
                           <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/PlatformFG/On</TARGET-MODE-DECLARATION-REF>
                         </FUNCTION-GROUP-STATE-IREF>
+                        <FUNCTION-GROUP-STATE-IREF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/PlatformFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/PlatformFG/Verify</TARGET-MODE-DECLARATION-REF>
+                        </FUNCTION-GROUP-STATE-IREF>
                       </FUNCTION-GROUP-STATE-IREFS>
                       <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigs/Proc_Exe_VpkgManager_StartupConfig</STARTUP-CONFIG-REF>
                     </STATE-DEPENDENT-STARTUP-CONFIG>
@@ -68,6 +72,10 @@
                       <SHORT-NAME>Proc_Exe_VpkgManager_StartupConfig</SHORT-NAME>
                       <ENVIRONMENT-VARIABLES>
                         <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>PATH</KEY>
+                          <VALUE>/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/system/bin:/system/usr/bin:/opt/bin</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>LD_LIBRARY_PATH</KEY>
                           <VALUE>/opt/vrte/lib:/usr/lib:/lib:/proc/boot:/opt/vrte/usr/lib</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
@@ -78,11 +86,7 @@
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>MALLOC_LOCK_RETRY</KEY>
                           <VALUE>0</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>
-                        <TAG-WITH-OPTIONAL-VALUE>
-                          <KEY>DLT_PIPE_DIR</KEY>
-                          <VALUE>/data/</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>                        
                       </ENVIRONMENT-VARIABLES>
                       <PROCESS-ARGUMENTS>
                         <PROCESS-ARGUMENT>

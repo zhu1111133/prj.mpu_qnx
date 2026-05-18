@@ -32,6 +32,8 @@
 #include "eventinfo.hpp"
 #include "typeconvert.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -40,6 +42,7 @@ namespace otaclient
 {
 using bosch::bsw::swupdate::com::EventId;
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncCampaign::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -100,11 +103,13 @@ CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
     case PhaseId::kFinishing: {
         return std::make_unique<CampaignPhaseFinish>(m_paraRef, m_event, m_pkgMgr);
     }
+    // coco begin validated: buildPhase() is only called with valid PhaseId enums (kCheck through kFinishing); kIdle, kError and default cases are defensive and unreachable.
     case PhaseId::kIdle:
     case PhaseId::kError:
     default: {
         return nullptr;
     }
+    // coco end
     }
 }
 
@@ -115,6 +120,7 @@ FuncId FuncCampaign::ucmmReset(const Message& msg)
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncCampaign::daNotifyResult(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

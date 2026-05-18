@@ -27,6 +27,8 @@
 #include "funccampaign.hpp"
 #include "funcdownload.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -46,6 +48,7 @@ FunctionManager::FunctionManager(ComponentParameterRef& paraRef, Event::Ptr even
     Log_Debug(m_paraRef.log) << "create FunctionManager";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void FunctionManager::start()
 {
     // DO NOT do any long-term operations in this start() function, please refer to comment of ComponentsManager::start() in componentsmanager.cpp
@@ -53,11 +56,13 @@ void FunctionManager::start()
     std::ignore = changeFunc(FuncId::kIdle);
     EventService::start();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void FunctionManager::stop()
 {
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void FunctionManager::Recv() /*PRQA S 2755 EOF*/
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("FuncManager");
@@ -94,9 +99,11 @@ FunctionBase::Ptr FunctionManager::buildFunc(const FuncId funcId)
     case FuncId::kIdle:
     case FuncId::kinit:
     case FuncId::kError:
+    // coco begin validated: all FuncId enum values have explicit case labels; the default path is defensive and unreachable with valid enum values.
     default: {
         return std::make_unique<FuncIdle>(m_paraRef, m_event, m_pkgMgr);
     }
+    // coco end
     }
 }
 

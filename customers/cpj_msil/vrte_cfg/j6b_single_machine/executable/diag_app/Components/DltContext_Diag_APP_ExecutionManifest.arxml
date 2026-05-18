@@ -6,17 +6,7 @@
       <AR-PACKAGES>
         <AR-PACKAGE>
           <SHORT-NAME>VRTE</SHORT-NAME>
-          <AR-PACKAGES>
-            <AR-PACKAGE>
-              <SHORT-NAME>DltContexts</SHORT-NAME>
-              <ELEMENTS>
-                <DLT-CONTEXT>
-                  <SHORT-NAME>DltContext_DiagApp</SHORT-NAME>
-                  <CONTEXT-DESCRIPTION>This is DiagApp context with contextid sip</CONTEXT-DESCRIPTION>
-                  <CONTEXT-ID>sip</CONTEXT-ID>
-                </DLT-CONTEXT>
-              </ELEMENTS>
-            </AR-PACKAGE>
+          <AR-PACKAGES>            
           </AR-PACKAGES>
         </AR-PACKAGE>
       </AR-PACKAGES>

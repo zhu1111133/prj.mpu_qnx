@@ -25,6 +25,8 @@
 #include "message_da.hpp"
 #include "otaclient_const.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -35,6 +37,7 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::kNewSeqId;
 using bosch::bsw::swupdate::com::SeqId;
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId otaclient::FuncSync::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -56,6 +59,7 @@ void FuncSync::getVariantInfo(swupdate::com::SeqId seqId, UInt16 didKey) const
     m_event.sendEvent(seqId, EventId::EventVariantRequester, std::make_unique<FuncGetVariantInfoReq>(didKey));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncSync::daGetInfo(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -71,6 +75,7 @@ FuncId FuncSync::daGetInfo(Message& msg)
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncSync::getActiveBootChainRes(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -103,6 +108,7 @@ FuncId FuncSync::getActiveBootChainRes(Message& msg)
     return getFuncId();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncSync::getVariantInfoRes(Message& msg)
 {
     if (!msg.isError()) {

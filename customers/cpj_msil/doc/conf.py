@@ -140,9 +140,11 @@ include_patterns = [
     "doc_symlink/tools/sw_int_test/**",
     # Test management artifacts
     "test/test_management/**",
-    # Customer-specific diagnostics and OTA docs
-    "diag/doc/**",
+    # Customer-specific OTA docs
     "ota/doc/**",
+    "diag/doc/**",
+    "aracom_gw/doc/**",
+
 ]
 
 needs_plus_file_path = str(build_path /"output"/"needs_plus.json")
