@@ -7,12 +7,15 @@ board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
 echo "Detected board_id = $board_id"
 
 ## Add customer interface
-if [ -f /opt/eth/defaultip.sh ]; then
+defaultip_mode=$(cat /opt/eth/.defaultip_mode 2>/dev/null)
+if [ -f /opt/eth/defaultip.sh ] && [ "$defaultip_mode" = "customer" ]; then
+	echo "Customer specific defaultip"
 	/opt/eth/defaultip.sh
 else
 
 	## PF default configuration
 
+	echo "Platform specific defaultip"
 	board_mac_addrss=02:50:51:00:00:0B
 	debug_mac_addrss=02:50:51:00:00:02
 	board_ip_addrss=10.44.0.28
