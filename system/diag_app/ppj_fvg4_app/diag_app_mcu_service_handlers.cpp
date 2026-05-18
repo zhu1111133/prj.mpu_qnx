@@ -1,10 +1,41 @@
 #include "diag_app_mcu_service_handlers.h"
 
+#include <sys/wait.h>
+#include <unistd.h>
+
 #include <iostream>
 
 namespace diagapp {
     namespace {
     constexpr std::uint16_t kDidF1EE{0xF1EEU};
+
+    int runFixedScript(const char* scriptPath, const char* argument)
+    {
+        const pid_t pid = fork();
+        if (pid < 0)
+        {
+            return -1;
+        }
+
+        if (pid == 0)
+        {
+            (void)execl("/bin/sh", "sh", scriptPath, argument, static_cast<char*>(nullptr));
+            _exit(127);
+        }
+
+        int status = 0;
+        if (waitpid(pid, &status, 0) < 0)
+        {
+            return -1;
+        }
+
+        if (WIFEXITED(status))
+        {
+            return WEXITSTATUS(status);
+        }
+
+        return -1;
+    }
     }
 
 void IOCBIHandler_main(const std::vector<std::uint8_t>& rxDataFromMCU)
@@ -42,7 +73,7 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
     if(controlStateInfo[0] == 0x00U)
     {
         std::cout << "[IOCBI] SSH disable request" << std::endl;
-        const int ret = system("sh /etc/init.d/firewallplant.sh disable"); // PRQA S 2427, 5024, 5031, 5368 # Intentional system() call to fixed internal scripts with constant arguments; no user input.
+        const int ret = runFixedScript("/etc/init.d/firewallplant.sh", "disable");
         if (ret != 0) {
             std::cerr << "[ERROR] Failed to disable SSH: " << ret << std::endl;
             l_responseByte_SSH = 0x00U;
@@ -55,7 +86,7 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
     if(controlStateInfo[0] == 0x01U)
     {
         std::cout << "[IOCBI] SSH enable request" << std::endl;
-        const int ret = system("sh /etc/init.d/firewallplant.sh enable"); // PRQA S 2427, 5024, 5031, 5368 # Intentional system() call to fixed internal scripts with constant arguments; no user input.
+        const int ret = runFixedScript("/etc/init.d/firewallplant.sh", "enable");
         if (ret != 0) {
             std::cerr << "[ERROR] Failed to enable SSH: " << ret << std::endl;
             l_responseByte_SSH = 0x00U;
@@ -68,7 +99,7 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
     if(controlStateInfo[1] == 0x00U)
     {
         std::cout << "[IOCBI] UART disable request" << std::endl;
-        const int ret = system("sh /bin/enable_uart.sh default"); // PRQA S 2427, 5024, 5031, 5368 # Intentional system() call to fixed internal scripts with constant arguments; no user input.
+        const int ret = runFixedScript("/bin/enable_uart.sh", "default");
         if (ret != 0) {
             std::cerr << "[ERROR] Failed to disable UART: " << ret << std::endl;
             l_responseByte_UART = 0x00U;
@@ -81,7 +112,7 @@ void IOCBIHandler_0xF1EE(std::uint16_t did,
     if(controlStateInfo[1] == 0x01U)
     {
         std::cout << "[IOCBI] UART enable request" << std::endl;
-        const int ret = system("sh /bin/enable_uart.sh rx_enabled"); // PRQA S 2427, 5024, 5031, 5368 # Intentional system() call to fixed internal scripts with constant arguments; no user input.
+        const int ret = runFixedScript("/bin/enable_uart.sh", "rx_enabled");
         if (ret != 0) {
             std::cerr << "[ERROR] Failed to enable UART: " << ret << std::endl;
             l_responseByte_UART = 0x00U;
