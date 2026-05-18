@@ -4,7 +4,7 @@
 
 This is the documentation for the prj.mpu_qnx project. It contains the following:
 
-PPJ_PVG4 project documentation!
+PPJ_FVG4 project documentation!
 ----------------------------------
 
 .. toctree::
