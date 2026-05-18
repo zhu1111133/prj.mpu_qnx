@@ -93,6 +93,7 @@
 [uid=0 gid=0 perms=755] /lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta
+[uid=0 gid=0 perms=755] /lib/optee_armtz/c1c05f12-ce10-441b-98ea-d123243774c7.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/c1c05f12-ce10-441b-98ea-d123243774c7.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta
