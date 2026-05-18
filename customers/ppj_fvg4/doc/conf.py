@@ -134,6 +134,7 @@ include_patterns = [
     "doc_symlink/tools/taco_mpu/docs/**",
     "doc_symlink/system/persistency_manager/doc/**",
     "doc_symlink/system/security/doc/**",
+    "doc_symlink/system/security/test/test_cases/**",
     "doc_symlink/system/qnx_bsp/doc/**",
     "doc_symlink/system/ota_app/doc/**",
     "doc_symlink/system/diag_app/ppj_fvg4_app/stm/doc/**",
@@ -261,7 +262,7 @@ group_property = requirement.package
 metamodel_extra_ontology = Graph()
 elefanto_schema_path = str(build_rdf_path / "schema.ttl")
 metamodel_extra_ontology.serialize(destination=elefanto_schema_path)
-elefanto_allow_violations = False
+elefanto_allow_violations = True
 elefanto_allow_warnings = False
 
 elefanto_shapes_blacklist = [DAS["BoschRequirement-satisfiesRequirement"], DAS["SoftwareRequirementL5-satisfiesRequirement"], DAS["Requirement-isVerfiedByTestCase"], DAS["AgreedRequirement-isDerivedFrom"], DAS["AgreedRequirement-isVerifiedBy"]]

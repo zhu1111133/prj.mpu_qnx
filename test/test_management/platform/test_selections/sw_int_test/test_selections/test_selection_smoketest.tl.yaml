@@ -9,4 +9,5 @@
 test_selection_id: TEST_SELECTION_Smoke_Test
 test_suites:
   - id: TEST_SUITE_FAST_Smoke_Test
+  - id: TEST_SUITE_GTEST_Smoke_Test
 

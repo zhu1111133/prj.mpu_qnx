@@ -1,4 +1,5 @@
-=================
+Security Test Cases
+===================
 
 Testcase Summary
 ----------------
@@ -9,7 +10,6 @@ Testcase Summary
 
 Testcase details
 ----------------
-
 .. toctree::
     :maxdepth: 2
     :caption: Content
@@ -18,7 +18,6 @@ Testcase details
     03_Secure_Boot_testcase.rst
     04_Security_Ota_testcase.rst
     05_security_keyinjection_rpmb_testcase.rst
+    07_ASLR_testcase.rst
     08_keyimage_testcase.rst
-
     09_qnx_trusted_disk_testcase.rst
-    

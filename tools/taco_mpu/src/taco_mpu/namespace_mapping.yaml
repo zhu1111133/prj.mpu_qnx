@@ -1,0 +1,12 @@
+# Copyright (C) 2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+mpc4-mpu-qnx:
+  namespace: "mpc4-mpu-qnx"
+  needs_path: ".build/needs.json"
+ppj_fvg4:
+  namespace: "mpc4-mpu-qnx"
+  needs_path: ".build/needs.json"
