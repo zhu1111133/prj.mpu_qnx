@@ -51,7 +51,7 @@ ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::Reset
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
      std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
-              << static_cast<uint32_t>(resetType) << ", id: ";
+              << static_cast<uint32_t>(resetType) << std::endl;
 
     std::ignore = id;
     std::ignore = metaInfo;
@@ -71,18 +71,22 @@ ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::Reset
       
     // On POSITIVE RESPONSE for ECU Reset, store
     // the transaction id (tx_id) that will be acknowledged later in ExecuteReset.
+    std::cout << "[INFO] EcuReseHardResetHandler::RequestReset called, ErrCode: "
+            << static_cast<uint32_t>(response_msg[ARRAY_INDEX_0]) <<"ReceivedTxId: "
+            << static_cast<uint32_t>(response_msg[1]) << std::endl;
     if (result > 0)
     {
+        std::cout << "result: ok." << std::endl;
         if (response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT) 
         {
-            std::cout << "11: NRC22." << std::endl;
+            std::cout << "Resp NRC22 response_msg[ARRAY_INDEX_0]: " <<static_cast<uint32_t>(response_msg[ARRAY_INDEX_0]) << std::endl;
             this->tx_id_from_response = 0; 
             promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         }
         else if (response_msg[ARRAY_INDEX_0] == POS_RESP_ECU_RESET) 
         {
             // Positive response 
-            std::cout << "11:POS01" << std::endl;
+            std::cout << "Resp Positive Received TxId: " << static_cast<uint32_t>(response_msg[1]) << "PositiveResp Received Size: " << static_cast<uint32_t>(response_msg.size()) << std::endl;
             // Store tx_id from response 
             if (response_msg.size() > 1)
             {
@@ -92,18 +96,19 @@ ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::Reset
             {
                 this->tx_id_from_response = 0; 
             }
-            promise.set_value();
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         }
         else
         {
-            std::cout << "11: NRC72." << std::endl;
+            // Other NRC response 
+            std::cout << "Resp Other NRC response_msg[ARRAY_INDEX_0]: " << static_cast<uint32_t>(response_msg[ARRAY_INDEX_0]) << std::endl;
             this->tx_id_from_response = 0; 
             promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
         } 
     }
     else
     {
-        std::cout << "11: NRC72." << std::endl;
+        std::cout << "result: Nok." << std::endl;
         this->tx_id_from_response = 0; 
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
     }
