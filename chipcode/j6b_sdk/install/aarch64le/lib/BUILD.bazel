@@ -1,0 +1,41 @@
+"""
+chipcode/j6b_sdk/install/aarch64le/lib — Pre-built shared libraries for aarch64le.
+
+Exposes individual library targets for use by hbbin and other Bazel rules.
+"""
+
+load("@rules_cc//cc:defs.bzl", "cc_import")
+
+package(default_visibility = ["//visibility:public"])
+
+# libhb_powman — versioned shared library used by hbbin (deployed to rootfs/lib/).
+filegroup(
+    name = "libhb_powman_so",
+    srcs = [
+        "libhb_powman.so",
+        "libhb_powman.so.1",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# ---------------------------------------------------------------------------
+# libhb_powman_deploy — copies libhb_powman.so.1 to TARGET_DEPLOY_DIR/rootfs/lib/
+# so ifs-hobot-j6b-r.bin can link it at runtime.
+# ---------------------------------------------------------------------------
+genrule(
+    name = "libhb_powman_deploy",
+    srcs = [],
+    outs = ["libhb_powman_deploy.so.1"],
+    cmd = """
+        set -e
+        LIB=$$PWD/chipcode/j6b_sdk/install/aarch64le/lib/libhb_powman.so.1
+        if [ -z "$${TARGET_DEPLOY_DIR}" ]; then
+            echo "ERROR: TARGET_DEPLOY_DIR is unset." >&2; exit 1
+        fi
+        mkdir -p $${TARGET_DEPLOY_DIR}/rootfs/lib
+        cp $$LIB $${TARGET_DEPLOY_DIR}/rootfs/lib/libhb_powman.so.1
+        cp $$LIB $(@D)/libhb_powman_deploy.so.1
+    """,
+    local = True,
+    visibility = ["//visibility:public"],
+)
