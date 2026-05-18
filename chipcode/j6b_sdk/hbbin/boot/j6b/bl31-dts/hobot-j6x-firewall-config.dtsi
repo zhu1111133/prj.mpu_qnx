@@ -127,6 +127,7 @@
 					/* disable bpu masters write */
 					write-disable-ids = <0x0 0x1>;
 					boardid = <0x02888A48 0x02890A28 0x02900A28 0x48890AA8>;
+			};
 		};
 
 		ddr_axi_cam_firewall@27890000 {
