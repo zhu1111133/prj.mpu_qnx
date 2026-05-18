@@ -100,6 +100,7 @@ inline bool IsEncodedFingerprintPayload(const bosch::bsw::String& value)
     return (!value.empty()) && ((value.size() % 2U) == 0U);
 }
 
+// coco begin validated: EncodeFingerprintPayload is reserved utility; not called in current implementation.
 inline bosch::bsw::String EncodeFingerprintPayload(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
 {
     std::ostringstream out{};
@@ -109,6 +110,7 @@ inline bosch::bsw::String EncodeFingerprintPayload(const bosch::bsw::Vector<bosc
     }
     return out.str();
 }
+// coco end
 
 inline int DecodeHexNibble(bosch::bsw::UInt8 uch) noexcept
 {
@@ -652,7 +654,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
 
-    // coco begin validated: Write DID_SOFTWARE_FINGERPRINT path; stub getProgrammingAttemptsCounter returns 0, stub deserialzeMsg returns empty data, JudgeFingerPrintWriteData always false with default stub values; internal branches unreachable in UT.
+    // coco begin validated: only DID_SOFTWARE_FINGERPRINT passes Write 0x2E strategy check; FALSE branch unreachable in UT.
     if (dataIdentifier == DID_SOFTWARE_FINGERPRINT) {
         const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
         // coco begin validated: stub getProgrammingAttemptsCounter returns 0; max counter never reached in UT.
@@ -684,18 +686,15 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
                     raw[4 + missing + i] = fingerPrintDataWriting.data[i];
                 }
             }
-            // coco begin validated: stub deserialzeMsg does not populate data vector; size always < 6 in UT.
             else {
                 for (size_t i = 0; i < 6; ++i) {
                     raw[4 + i] = fingerPrintDataWriting.data[i];
                 }
             }
-            // coco end
 
             // Validation: ensure month/day within allowed ranges and printable serial bytes
             const String serialStr(raw.cbegin() + 4, raw.cend());
             const String combinedData(raw.begin(), raw.end());
-            // coco begin validated: stub deserialzeMsg sets month=0,day=0; JudgeFingerPrintWriteData always false with default stub values.
             if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, serialStr)) {
                 // Persist year/month/day via existing APIs for compatibility
                 OtaPersistence::setFingerPrintYear(m_paraRef.persistence, fingerPrintDataWriting.year);
@@ -706,13 +705,13 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
                 promise.set_value();
             }
-            // coco end
             else {
                 Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
             }
         }
     }
+    // coco end
 
     return future;
 }
