@@ -2,7 +2,7 @@
 [num_sectors=128k]
 [sector_size=4096]
 
-[uid=0 gid=0 type=dir dperms=0755] /opt
+#[uid=0 gid=0 type=dir dperms=0755] /opt
 
 [uid=0 gid=0 perms=0755] /etc/buildinfo.txt=${DEPLOY_BSW_DIR}/buildinfo.txt
 [uid=0 gid=0 perms=0755] /etc/init.sh==${DEPLOY_BSW_DIR}/init.sh
