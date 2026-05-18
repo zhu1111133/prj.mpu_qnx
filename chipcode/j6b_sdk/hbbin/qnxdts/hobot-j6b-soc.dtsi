@@ -78,6 +78,11 @@
 			no-map;
 		};
 
+        ippc_shared@41600000 {
+			reg = <0x0 0x41600000 0x0 0x000500000>;
+			no-map;
+		};
+
 		optee_log@A2000000 {
 			reg = <0x0 0xA2000000 0x0 0x00008000>;
 			no-map;

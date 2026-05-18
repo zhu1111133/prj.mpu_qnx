@@ -1,0 +1,6 @@
+Package: PKG_NAME
+Version: PKG_VERSION
+Depends: PKG_DEPEND
+Architecture: PKG_ARCH
+Maintainer: shuo.meng@cn.bosch.com
+Description: Contains ippctestapp. It is used for inter process or inter processor communication.

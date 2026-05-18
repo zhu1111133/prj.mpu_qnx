@@ -71,6 +71,9 @@ class Mpc4MpuConanfile(ConanFile):
             self.requires("prp-class1-sdk-package-conan2/23.4.1@vrte-ci-prj13/stable")
             self.requires("prp-class1-target-package-conan2/23.4.1@vrte-ci-prj13/stable")
             self.requires("vrteb-conan2/r26-01@vrte-ci-prj13/tools")
+            self.requires("ippc/0.1.2@ippc/testing")
+            self.requires("ippc_cfg_mpc/0.1.2@ippc_cfg_mpc/testing")
+            self.requires("ippcinterfacetypes/0.1.2@ippcinterfacetypes/testing")
 
             # integrate MCU binaries
             customer = self.conf.get("user.mpc4_mpu:customer", "")

@@ -24,6 +24,8 @@ source "../../boschadpter/packages/eth/Kconfig"
 
 source "../../boschadpter/packages/secmanager/Kconfig"
 
+source "../../boschadpter/packages/ippc_app/Kconfig"
+
 source "../../boschadpter/packages/emmcdvtestapp/Kconfig"
 
 menu "dbg"
