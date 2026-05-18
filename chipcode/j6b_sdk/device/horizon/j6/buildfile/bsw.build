@@ -310,4 +310,11 @@
 [uid=0 gid=0 type=dir dperms=0755] /app/emmcdvtestapp/bin
 [uid=0 gid=0 type=dir perms=0755] /app/emmcdvtestapp/bin/emmcdvtestapp=${DEPLOY_BSW_DIR}/app/emmcdvtestapp/bin/emmcdvtestapp 
 
-
+[uid=0 gid=0 type=dir dperms=0755] /eth
+[uid=0 gid=0 type=dir perms=0755] /eth/ip_config_override.txt=${DEPLOY_BSW_DIR}/eth/ip_config_override.txt
+[uid=0 gid=0 type=dir perms=0755] /eth/ip_dwceqos0=${DEPLOY_BSW_DIR}/eth/ip_dwceqos0
+[uid=0 gid=0 type=dir perms=0755] /eth/ip_dwceqos1=${DEPLOY_BSW_DIR}/eth/ip_dwceqos1
+[uid=0 gid=0 type=dir perms=0755] /eth/ip_mask_dwceqos0=${DEPLOY_BSW_DIR}/eth/ip_mask_dwceqos0
+[uid=0 gid=0 type=dir perms=0755] /eth/ip_mask_dwceqos1=${DEPLOY_BSW_DIR}/eth/ip_mask_dwceqos1
+[uid=0 gid=0 type=dir perms=0755] /eth/mac_addr_dwceqos0=${DEPLOY_BSW_DIR}/eth/mac_addr_dwceqos0
+[uid=0 gid=0 type=dir perms=0755] /eth/mac_addr_dwceqos1=${DEPLOY_BSW_DIR}/eth/mac_addr_dwceqos1
