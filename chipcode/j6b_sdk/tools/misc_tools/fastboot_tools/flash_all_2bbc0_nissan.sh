@@ -332,7 +332,7 @@ flash_recovery_img=""
 bootintf=""
 secflag=""
 soc_name=""
-hw_name="MPC4_2BBC0_NISSAN"
+hw_name="MPC4_2BBC0_NSAN"
 version=""
 
 security_mode_force=""

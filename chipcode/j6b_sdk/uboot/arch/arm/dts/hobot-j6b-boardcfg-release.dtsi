@@ -110,7 +110,7 @@
 			u-boot,dm-spl;
 			boardid = <0x40900828>;
 			soc_name = "J6B";
-			hw_name = "MPC4_2BBC0_NISSAN";
+			hw_name = "MPC4_2BBC0_NSAN";
 			version = "V1.0";
 			pcie_mode = "rc";
 			fdt_feat = "hobot-j6b-mpc4-2b-b0-release";
