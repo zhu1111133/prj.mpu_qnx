@@ -45,7 +45,7 @@
 #define num_possible_cpus() (6)
 
 #define devm_alloc_percpu(dev, type)      \
-	((typeof(type) __percpu *)__devm_alloc_percpu((dev), sizeof(type)))
+	((__typeof__(type) __percpu *)__devm_alloc_percpu((dev), sizeof(type)))
 
 void *__devm_alloc_percpu(struct device *dev, size_t size);
 

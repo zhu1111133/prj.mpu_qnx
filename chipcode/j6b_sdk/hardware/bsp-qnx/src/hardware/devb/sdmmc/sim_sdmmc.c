@@ -89,7 +89,7 @@ void sdmmc_trace_event( int event, const char *fmt, ... )
 int main( int const argc, char *argv[] )
 {
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	cam_slogf( _SLOGC_SIM_MMC, _SLOG_INFO, 1, 1, "%s %d.%02d%c (%s %s)", CAM_STRINGIZE(__DEVB_NAME__),
+	cam_slogf( _SLOGC_SIM_MMC, _SLOG_INFO, 1, 1, "%s %d.%02d%c (%s %s)", CAM_STRINGIZE(_DEVB_NAME_),
 		SDMMC_SIM_VERSION / 100, SDMMC_SIM_VERSION % 100, SDMMC_SIM_LETTER,
 		__DATE__, __TIME__ );
 

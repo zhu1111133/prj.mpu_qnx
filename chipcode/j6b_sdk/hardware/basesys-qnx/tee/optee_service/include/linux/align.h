@@ -7,14 +7,14 @@
 
 #define roundup(x, y) (					\
 {							\
-	const typeof(y) __y = y;			\
+	const __typeof__(y) __y = y;			\
 	(((x) + (__y - 1)) / __y) * __y;		\
 }							\
 )
 
 #define rounddown(x, y) (				\
 {							\
-	typeof(x) __x = (x);				\
+	__typeof__(x) __x = (x);				\
 	__x - (__x % (y));				\
 }							\
 )

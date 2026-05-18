@@ -152,7 +152,7 @@ void set_dma_ops(struct device *dev,
 #define LAST_ADD_TIME_INVALID(vq)
 #endif
 
-#define READ_ONCE(var) (*((volatile typeof(var) *)(&(var))))
+#define READ_ONCE(var) (*((volatile __typeof__(var) *)(&(var))))
 
 struct vring_desc_state_split {
 	void *data;			/* Data for callback. */

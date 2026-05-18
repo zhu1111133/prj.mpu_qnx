@@ -65,7 +65,7 @@ struct scmi_msg_resp_clock_describe_rates {
 	} rate[];
 #define RATE_TO_U64(X)		\
 ({				\
-	typeof(X) x = (X);	\
+	__typeof__(X) x = (X);	\
 	((x).value_low) | (uint64_t)((x).value_high) << 32; \
 })
 };

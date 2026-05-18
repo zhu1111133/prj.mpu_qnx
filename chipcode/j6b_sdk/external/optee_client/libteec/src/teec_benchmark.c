@@ -54,9 +54,9 @@ static inline uint64_t read_ccounter(void)
 {
 	uint64_t ccounter = 0;
 #ifdef __aarch64__
-	asm volatile("mrs %0, PMCCNTR_EL0" : "=r"(ccounter));
+	__asm__ volatile("mrs %0, PMCCNTR_EL0" : "=r"(ccounter));
 #else
-	asm volatile("mrc p15, 0, %0, c9, c13, 0" : "=r"(ccounter));
+	__asm__ volatile("mrc p15, 0, %0, c9, c13, 0" : "=r"(ccounter));
 #endif
 	return ccounter * TEE_BENCH_DIVIDER;
 }

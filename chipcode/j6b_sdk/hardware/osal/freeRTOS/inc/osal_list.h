@@ -37,12 +37,9 @@ struct list_head {
 #define offsetof(TYPE, MEMBER) ((size_t) &(((TYPE *)0)->MEMBER))
 #endif
 
-#ifndef typeof
-#define typeof  __typeof__
-#endif
 
 #define container_of(ptr, type, member) ({ \
-		const typeof(((type *)0)->member) *__mptr = (ptr); \
+		const __typeof__(((type *)0)->member) *__mptr = (ptr); \
 		(type *)((char *)__mptr - offsetof(type, member)); \
 })
 
@@ -215,7 +212,7 @@ static inline int osal_list_empty(osal_list_head_t *head)
  * @param[in] member: the name of the list_head within the struct.
  */
 #define osal_list_next_entry(pos, member) \
-        osal_list_entry((pos)->member.next, typeof(*(pos)), member)
+        osal_list_entry((pos)->member.next, __typeof__(*(pos)), member)
 
 /**
  * @brief osal_list_last_entry -  get the last element for this entry
@@ -232,7 +229,7 @@ static inline int osal_list_empty(osal_list_head_t *head)
  * @param[in] member: the name of the list_head within the struct.
  */
 #define osal_list_prev_entry(pos, member) \
-        osal_list_entry((pos)->member.prev, typeof(*(pos)), member)
+        osal_list_entry((pos)->member.prev, __typeof__(*(pos)), member)
 
 /**
  * @brief osal_list_for_each    -   iterate over a list
@@ -277,7 +274,7 @@ static inline int osal_list_empty(osal_list_head_t *head)
  * @param[in] member: the name of the list_head within the struct.
  */
 #define osal_list_for_each_entry(pos, head, member) \
-        for (pos = osal_list_first_entry(head, typeof(*pos), member); \
+        for (pos = osal_list_first_entry(head, __typeof__(*pos), member); \
              &pos->member != (head); \
              pos = osal_list_next_entry(pos, member))
 
@@ -289,7 +286,7 @@ static inline int osal_list_empty(osal_list_head_t *head)
  * @param[in] member: the name of the list_head within the struct.
  */
 #define osal_list_for_each_entry_safe(pos, n, head, member) \
-        for (pos = osal_list_first_entry(head, typeof(*pos), member), \
+        for (pos = osal_list_first_entry(head, __typeof__(*pos), member), \
                 n = osal_list_next_entry(pos, member); \
              &pos->member != (head); \
              pos = n, n = osal_list_next_entry(n, member))
@@ -301,7 +298,7 @@ static inline int osal_list_empty(osal_list_head_t *head)
  * @param[in] member: the name of the list_head within the struct.
  */
 #define osal_list_for_each_entry_reverse(pos, head, member) \
-        for (pos = osal_list_last_entry(head, typeof(*pos), member); \
+        for (pos = osal_list_last_entry(head, __typeof__(*pos), member); \
              &pos->member != (head); \
              pos = osal_list_prev_entry(pos, member))
 
@@ -315,7 +312,7 @@ static inline int osal_list_empty(osal_list_head_t *head)
  *
  */
 #define osal_list_for_each_entry_safe_reverse(pos, n, head, member) \
-        for (pos = osal_list_last_entry(head, typeof(*pos), member), \
+        for (pos = osal_list_last_entry(head, __typeof__(*pos), member), \
                 n = osal_list_prev_entry(pos, member); \
              &pos->member != (head); \
              pos = n, n = osal_list_prev_entry(n, member))

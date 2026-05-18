@@ -12,5 +12,5 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../install/usr/include/
 
 LIBS += drvrS
 INSTALLDIR=sbin
-CCFLAGS = -g
+CCFLAGS += -g
 

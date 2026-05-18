@@ -102,7 +102,7 @@
 #define SDMMC_TIMEOUT_MS_TO_NS( _to )	( (uint64_t)( _to ) * 1000UL * 1000UL )
 #define SDMMC_TIMEOUT_S_TO_NS( _to )	( (uint64_t)( _to ) * 1000UL * 1000UL * 1000UL )
 
-#define SDMMC_ADDR_ALIGNED( _addr, _align )		( ( ( _addr ) & ( ( typeof( _addr ) )( _align ) - 1U ) ) == 0U )
+#define SDMMC_ADDR_ALIGNED( _addr, _align )		( ( ( _addr ) & ( ( __typeof__( _addr ) )( _align ) - 1U ) ) == 0U )
 
 typedef struct _sdmmc_ctrl {
 	TAILQ_HEAD(,_sim_hba)	hlist;			// linked list of hba's

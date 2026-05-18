@@ -40,7 +40,7 @@ unsigned int _parse_integer(const char *s, unsigned int base, unsigned long long
 
 static inline void cpu_relax(void)
 {
-	asm volatile("yield" ::: "memory");
+	__asm__ volatile("yield" ::: "memory");
 }
 
 static inline unsigned long cmpxchg(void *ptr, unsigned long old, unsigned long new)

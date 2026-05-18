@@ -5,7 +5,7 @@ include $(QCONFIG)
 
 BSP_ROOT=$(PROJECT_ROOT)/../../..
 
-DEFINES += -D__LITTLE_ENDIAN
+DEFINES += -DLITTLE_ENDIAN
 CCFLAGS += $(DEFINES)
 CCFLAGS += -mno-outline-atomics
 CCFLAGS += -g -O2

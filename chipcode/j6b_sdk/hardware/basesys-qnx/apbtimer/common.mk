@@ -7,7 +7,7 @@ LIBS+=drvr of
 NAME=apbtimer
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
-CCFLAGS = -g
+CCFLAGS += -g
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

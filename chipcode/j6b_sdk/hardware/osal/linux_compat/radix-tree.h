@@ -737,10 +737,10 @@ radix_tree_node_alloc(gfp_t gfp_mask, struct radix_tree_node *parent,
 
 	BUG_ON(radix_tree_is_internal_node(ret));
 
-	ret->shift = (typeof(ret->shift))shift;
-	ret->offset = (typeof(ret->offset))offset;
-	ret->count = (typeof(ret->count))count;
-	ret->nr_values = (typeof(ret->nr_values))nr_values;
+	ret->shift = (__typeof__(ret->shift))shift;
+	ret->offset = (__typeof__(ret->offset))offset;
+	ret->count = (__typeof__(ret->count))count;
+	ret->nr_values = (__typeof__(ret->nr_values))nr_values;
 	ret->parent = parent;
 	ret->array = root;
 

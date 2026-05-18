@@ -50,7 +50,7 @@ int main (int argc, char *argv[])
 		 * Avoid it. */
 		loop_delay = 0x08000000; // abort 10ms
 		while(loop_delay--) {
-			asm volatile("nop");
+			__asm__ volatile("nop");
 		}
 
 		printf("Read back: 0x%lx=0x%x",target,*(volatile uint32_t*)virt_addr);
