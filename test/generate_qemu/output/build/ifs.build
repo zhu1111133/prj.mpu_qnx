@@ -16,7 +16,7 @@
     startup-armv8_qemuvirt -H
     # Setting PATH and LD_LIBRARY_PATH here allows them to be set both for
     # procnto as well as programs run from the IFS startup script.
-    PATH=/proc/boot:/system/bin
+    PATH=/proc/boot:/system/bin:/proc/boot/sbin
     LD_LIBRARY_PATH=/proc/boot:/system/lib:/system/lib/dll:/lib:/rootfs/lib:/proc/boot/lib
     [+keeplinked uid=0 gid=0 perms=0700 ] CONFIG_PATH=/proc/boot:/system/etc procnto-smp-instr -v -mr -d 0777 -u 0777  
 }

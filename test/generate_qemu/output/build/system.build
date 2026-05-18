@@ -277,7 +277,6 @@ bin/scp=usr/bin/scp
 /usr/libexec/sftp-server=usr/libexec/sftp-server
 /usr/libexec/sshd-session=usr/libexec/sshd-session
 bin/ssh=usr/bin/ssh
-/usr/bin/ssh-keygen=ssh-keygen
 
 #############################################
 ## PAM
