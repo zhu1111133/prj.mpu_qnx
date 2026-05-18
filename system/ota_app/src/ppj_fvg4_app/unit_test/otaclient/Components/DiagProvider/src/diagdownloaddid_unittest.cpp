@@ -106,6 +106,46 @@ TEST_F(DiagDownloadDidTest, Read_SoftwareFingerprint_EvenButWrongLengthEncodedFi
     EXPECT_FALSE(result.HasValue());
 }
 
+TEST_F(DiagDownloadDidTest, Read_SoftwareFingerprint_OddLengthReturnsFalse) {
+    // 19 chars (odd): IsEncodedFingerprintPayload non-empty=TRUE && even=FALSE → MCDC line 100
+    const String oddHex{"0Aa1Bb2Cc3Dd4Ee5Ff0"};
+    OtaPersistence::setFingerprintData(m_paraRef->persistence, oddHex);
+
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_SOFTWARE_FINGERPRINT, meta, cancel);
+
+    auto result = f.GetResult();
+    EXPECT_FALSE(result.HasValue());
+}
+
+TEST_F(DiagDownloadDidTest, Read_SoftwareFingerprint_CharBelowDigitReturnsFalse) {
+    // Space (0x20 < '0'): DecodeHexNibble uch>=kDigit0 FALSE → MCDC line 125
+    // Also uch>=kUpperA FALSE (0x20 < 'A') → MCDC line 130
+    const String spaceHex{" 0a1Bb2Cc3Dd4Ee5Ff09"};
+    OtaPersistence::setFingerprintData(m_paraRef->persistence, spaceHex);
+
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_SOFTWARE_FINGERPRINT, meta, cancel);
+
+    auto result = f.GetResult();
+    EXPECT_FALSE(result.HasValue());
+}
+
+TEST_F(DiagDownloadDidTest, Read_SoftwareFingerprint_CharAboveLowHexReturnsFalse) {
+    // 'g' (0x67 > 'f'): DecodeHexNibble uch>=kLowerA TRUE && uch<=kLowerF FALSE → MCDC line 135
+    const String gHex{"g0a1Bb2Cc3Dd4Ee5Ff09"};
+    OtaPersistence::setFingerprintData(m_paraRef->persistence, gHex);
+
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Read(DID_SOFTWARE_FINGERPRINT, meta, cancel);
+
+    auto result = f.GetResult();
+    EXPECT_FALSE(result.HasValue());
+}
+
 // ── Read: DID_SW_VERSION (0x198D) ──
 
 TEST_F(DiagDownloadDidTest, Read_SwVersion_ReturnsValidFuture) {
@@ -189,6 +229,28 @@ TEST_F(DiagDownloadDidTest, Write_SoftwareFingerprint_ReturnsValidFuture) {
 
 TEST_F(DiagDownloadDidTest, Write_SoftwareFingerprint_EmptyPayload) {
     std::vector<uint8_t> payload;
+    ara::core::Span<const uint8_t> span(payload);
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Write(DID_SOFTWARE_FINGERPRINT, span, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagDownloadDidTest, Write_SoftwareFingerprint_PartialSerialData_CoversInnerLoop) {
+    // payload: supplierId=0x01, year=0x19, month=0x06(valid), day=0x0F(valid), serial='A'
+    // data.size()==1 (<6): inner loop at line 683 executes with data[0]='A'
+    std::vector<uint8_t> payload{0x01, 0x19, 0x06, 0x0F, 'A'};
+    ara::core::Span<const uint8_t> span(payload);
+    ara::diag::MetaInfo meta;
+    ara::diag::CancellationHandler cancel;
+    auto f = m_did->Write(DID_SOFTWARE_FINGERPRINT, span, meta, cancel);
+    EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagDownloadDidTest, Write_SoftwareFingerprint_FullSerialData_CoversElseBranch) {
+    // payload: supplierId=0x01, year=0x19, month=6, day=15, serial='A'-'F'(6 bytes)
+    // data.size()==6 (>=6): covers else branch; month=6,day=15 valid, serial printable
+    std::vector<uint8_t> payload{0x01, 0x19, 0x06, 0x0F, 'A', 'B', 'C', 'D', 'E', 'F'};
     ara::core::Span<const uint8_t> span(payload);
     ara::diag::MetaInfo meta;
     ara::diag::CancellationHandler cancel;
