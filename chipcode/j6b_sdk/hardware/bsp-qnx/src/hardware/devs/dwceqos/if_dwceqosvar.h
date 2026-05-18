@@ -112,6 +112,7 @@ struct dwceqos_softc {
 	uint32_t			txbuf_idx_head;
 	uint32_t			txbuf_idx_tail;
 	int				txcount;
+	uint32_t			tx_frames_since_irq;	/* Counter for TX interrupt coalescing */
 	struct mtx			tx_mtx;
 	struct buf_ring			*br;
 	struct taskqueue		*tq;
