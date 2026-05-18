@@ -114,7 +114,7 @@ enum class EventId : UInt32 {
     EventDiagProvider = 2,
 };
 
-enum class MsgId : UInt16 {
+enum MsgId : UInt16 {
     kError = 0,
     kFuncGetVehicleStatus = 0x0040,
     kFuncStartQueryVehicleStatus = 0x0041,

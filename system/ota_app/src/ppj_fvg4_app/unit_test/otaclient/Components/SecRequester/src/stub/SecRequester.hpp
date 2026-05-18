@@ -63,7 +63,7 @@ enum class EventId : UInt32 {
     EventDiagProvider = 2,
 };
 
-enum class MsgId : UInt16 {
+enum MsgId : UInt16 {
     kError = 0,
     kDiagVerifyCheck = 0x0062,
     kDiagSecurityVerify = 0x0063,

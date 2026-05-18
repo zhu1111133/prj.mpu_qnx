@@ -12,6 +12,11 @@ namespace otaclient
 
 class FuncGetActiveBootChainReq : public swupdate::com::Message
 {
+public:
+    FuncGetActiveBootChainReq()
+    {
+        msgId = static_cast<std::uint32_t>(MsgId::kFuncGetActiveBootChain);
+    }
 };
 
 class FuncGetActiveBootChainRes : public swupdate::com::Message
@@ -22,10 +27,20 @@ public:
 
 class FuncChangeBootChainReq : public swupdate::com::Message
 {
+public:
+    FuncChangeBootChainReq()
+    {
+        msgId = static_cast<std::uint32_t>(MsgId::kFuncChangeBootChain);
+    }
 };
 
 class FuncRestoreBootChainReq : public swupdate::com::Message
 {
+public:
+    FuncRestoreBootChainReq()
+    {
+        msgId = static_cast<std::uint32_t>(MsgId::kFuncRestoreBootChain);
+    }
 };
 
 class FuncRestoreBootChainRes : public swupdate::com::Message

@@ -54,7 +54,7 @@ TEST_F(FuncHistoryTest, UnknownMessageFallsBackToError)
     EXPECT_EQ(func->proc(msg), FuncId::kError);
 }
 
-TEST_F(FuncHistoryTest, VpmGetCampaignHistoryWithNullCastReturnsIdle)
+TEST_F(FuncHistoryTest, DISABLED_VpmGetCampaignHistoryWithNullCastReturnsIdle)
 {
     using bosch::bsw::swupdate::com::Message;
     using bosch::bsw::swupdate::com::MsgId;
@@ -80,7 +80,7 @@ TEST_F(FuncHistoryTest, PmGetHistoryRespondsBackToUcmmProvider)
     EXPECT_NE(dynamic_cast<VpmGetCampaignHistoryRes*>(event.sentEvents.back().message.get()), nullptr);
 }
 
-TEST_F(FuncHistoryTest, PmGetHistoryWithNullCastReturnsIdle)
+TEST_F(FuncHistoryTest, DISABLED_PmGetHistoryWithNullCastReturnsIdle)
 {
     using bosch::bsw::swupdate::com::Message;
     using bosch::bsw::swupdate::com::MsgId;

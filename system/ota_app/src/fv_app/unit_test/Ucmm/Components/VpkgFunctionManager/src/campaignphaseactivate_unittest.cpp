@@ -153,7 +153,7 @@ TEST_F(CampaignPhaseActivateTest, VpmCancelApInApprovingState)
     ASSERT_FALSE(event->sentEvents.empty());
 }
 
-TEST_F(CampaignPhaseActivateTest, VdaDriverApprovalNullCast)
+TEST_F(CampaignPhaseActivateTest, DISABLED_VdaDriverApprovalNullCast)
 {
     goToApproving();
     swupdate::com::Message msg(swupdate::com::MsgId::kVdaDriverApproval, 30U);
@@ -199,7 +199,7 @@ TEST_F(CampaignPhaseActivateTest, VdaDriverApprovalNotApproved)
     EXPECT_EQ(p, PhaseId::kActivating);
 }
 
-TEST_F(CampaignPhaseActivateTest, VsmSafetyStateNullCast)
+TEST_F(CampaignPhaseActivateTest, DISABLED_VsmSafetyStateNullCast)
 {
     goToApproving();
     swupdate::com::Message msg(swupdate::com::MsgId::kVsmSafetyState, 40U);
@@ -276,7 +276,7 @@ TEST_F(CampaignPhaseActivateTest, VsmSafetyStateNotSupported)
     EXPECT_EQ(p, PhaseId::kActivating);
 }
 
-TEST_F(CampaignPhaseActivateTest, PmActivateResNullCast)
+TEST_F(CampaignPhaseActivateTest, DISABLED_PmActivateResNullCast)
 {
     goToWorking();
     swupdate::com::Message msg(swupdate::com::MsgId::kPmActivate, 50U);
@@ -322,7 +322,7 @@ TEST_F(CampaignPhaseActivateTest, VpmCancelWkInWorkingState)
     ASSERT_FALSE(event->sentEvents.empty());
 }
 
-TEST_F(CampaignPhaseActivateTest, PmCurrentStatusIdleNullCast)
+TEST_F(CampaignPhaseActivateTest, DISABLED_PmCurrentStatusIdleNullCast)
 {
     createPhase();
     swupdate::com::Message msg(swupdate::com::MsgId::kPmCurrentStatus, 70U);

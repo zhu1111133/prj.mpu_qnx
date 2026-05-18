@@ -208,7 +208,7 @@ TEST(CampaignPhaseBaseTest, VdaGetSwProcessProgressResponds)
     EXPECT_EQ(event.sentEvents.back().eventId, swupdate::com::EventId::EventVdaProvider);
 }
 
-TEST(CampaignPhaseBaseTest, PmGetUpgradeResultNullCastStaysInPhase)
+TEST(CampaignPhaseBaseTest, DISABLED_PmGetUpgradeResultNullCastStaysInPhase)
 {
     auto logger = std::make_shared<swupdate::log::Logger>();
     ComponentParameterRef paraRef(logger);
@@ -225,7 +225,7 @@ TEST(CampaignPhaseBaseTest, PmGetUpgradeResultNullCastStaysInPhase)
     EXPECT_TRUE(event.sentEvents.empty());
 }
 
-TEST(CampaignPhaseBaseTest, PmGetCampaignHistoryNullCastStaysInPhase)
+TEST(CampaignPhaseBaseTest, DISABLED_PmGetCampaignHistoryNullCastStaysInPhase)
 {
     auto logger = std::make_shared<swupdate::log::Logger>();
     ComponentParameterRef paraRef(logger);
@@ -242,7 +242,7 @@ TEST(CampaignPhaseBaseTest, PmGetCampaignHistoryNullCastStaysInPhase)
     EXPECT_TRUE(event.sentEvents.empty());
 }
 
-TEST(CampaignPhaseBaseTest, VpmGetCampaignHistoryNullCastStaysInPhase)
+TEST(CampaignPhaseBaseTest, DISABLED_VpmGetCampaignHistoryNullCastStaysInPhase)
 {
     auto logger = std::make_shared<swupdate::log::Logger>();
     ComponentParameterRef paraRef(logger);

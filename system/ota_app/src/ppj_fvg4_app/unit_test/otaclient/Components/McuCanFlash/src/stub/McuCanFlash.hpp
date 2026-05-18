@@ -161,7 +161,7 @@ enum class EventId : UInt32 {
     EventMcuCanFlash = 10
 };
 
-enum class MsgId : UInt16 {
+enum MsgId : UInt16 {
     kError = 0,
     kDiagRequestDownload = 0x0034,
     kDiagTransferData = 0x0036,

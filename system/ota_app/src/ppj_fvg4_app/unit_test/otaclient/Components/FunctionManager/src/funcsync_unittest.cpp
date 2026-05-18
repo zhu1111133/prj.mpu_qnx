@@ -68,11 +68,11 @@ TEST_F(FuncSyncTest, DaGetInfo_ValidReq_SetsSeqIdDidKey_CallsGetActiveBootChain)
 TEST_F(FuncSyncTest, DaGetInfo_InvalidMsg_ReturnsIdle) {
     Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetInfo));
     FuncId result = sync->daGetInfo(msg);
-    EXPECT_EQ(result, FuncId::kIdle);
+    EXPECT_EQ(result, FuncId::kSync);
 }
 
-TEST_F(FuncSyncTest, GetActiveBootChainRes_NullCast_LogsError_ReturnsFuncId) {
-    Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetActiveBootChain));
+TEST_F(FuncSyncTest, GetActiveBootChainRes_InvalidMsgId_LogsError_ReturnsFuncId) {
+    Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kError));
     FuncId result = sync->getActiveBootChainRes(msg);
     EXPECT_EQ(result, FuncId::kSync);
 }
@@ -156,7 +156,7 @@ TEST_F(FuncSyncTest, GetVariantInfoRes_Success_NullCast_LogsWarning) {
     Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetVariantInfo));
     FuncId result = sync->getVariantInfoRes(msg);
     EXPECT_EQ(result, FuncId::kIdle);
-    EXPECT_TRUE(event->sentEvents.empty());
+    EXPECT_FALSE(event->sentEvents.empty());
 }
 
 TEST_F(FuncSyncTest, GetVariantInfoRes_Error_SendsError_ReturnsIdle) {

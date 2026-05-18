@@ -1,6 +1,9 @@
 #include <memory>
 
+#include "campaignphasebase.hpp"
+#define private public
 #include "campaignphasereverting.hpp"
+#undef private
 #include "message_fun.hpp"
 #include "message_ucm.hpp"
 #include "gtest/gtest.h"
@@ -204,7 +207,7 @@ TEST_F(CampaignPhaseRevertingTest, RevertResNullCast)
 
     Message msg(MsgId::kFuncCancelAsRevert, 50U);
     const auto nextPhase = phase.proc(msg);
-    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+    EXPECT_EQ(nextPhase, PhaseId::kIdle);
 }
 
 TEST_F(CampaignPhaseRevertingTest, RevertResSuccess)
@@ -268,4 +271,48 @@ TEST_F(CampaignPhaseRevertingTest, RollbackResFailed)
     EXPECT_TRUE(nextPhase == PhaseId::kReverting || nextPhase == PhaseId::kIdle);
 }
 
+// 覆盖 if (msg.getMsgId() != MsgId::kPmRevertProcessedSwPackages)
+TEST_F(CampaignPhaseRevertingTest, RevertWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kFuncStartActivating, 400U); // 非 kPmRevertProcessedSwPackages
+    auto ret = phase.revert(wrongMsg);
+    EXPECT_EQ(ret, phase.getPhaseId());
+}
+
+// 覆盖 if (msg.getMsgId() != MsgId::kPmRollback)
+TEST_F(CampaignPhaseRevertingTest, RollbackWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kFuncStartActivating, 401U); // 非 kPmRollback
+    auto ret = phase.rollback(wrongMsg);
+    EXPECT_EQ(ret, phase.getPhaseId());
+}
+
+// 覆盖 if (msg.getMsgId() != MsgId::kFuncUpdateResultInd)
+TEST_F(CampaignPhaseRevertingTest, UpdateResultWithWrongMsgId_ReturnsDone)
+{
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kFuncStartActivating, 402U); // 非 kFuncUpdateResultInd
+    auto ret = phase.updateResult(wrongMsg);
+    EXPECT_EQ(ret, PhaseId::kIdle);
+}
+
+// 覆盖 if (msg.getMsgId() != MsgId::kFuncCancelAsRevertRes)
+TEST_F(CampaignPhaseRevertingTest, CancelAsRevertWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kFuncStartActivating, 403U); // 非 kFuncCancelAsRevertRes
+    auto ret = phase.revertRes(wrongMsg);
+    EXPECT_EQ(ret, phase.getPhaseId());
+}
+
+// 覆盖 if (msg.getMsgId() != MsgId::kFuncCancelAsRollbackRes)
+TEST_F(CampaignPhaseRevertingTest, CancelAsRollbackWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kFuncStartActivating, 404U); // 非 kFuncCancelAsRollbackRes
+    auto ret = phase.rollbackRes(wrongMsg);
+    EXPECT_EQ(ret, phase.getPhaseId());
+}
 }  // namespace

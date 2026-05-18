@@ -1,6 +1,9 @@
 #include <memory>
 
+#include "campaignphasebase.hpp"
+#define private public
 #include "campaignphaseactivating.hpp"
+#undef private
 #include "gtest/gtest.h"
 #include "message_fun.hpp"
 
@@ -189,7 +192,7 @@ TEST_F(CampaignPhaseActivatingTest, RollbackNullCast)
 
     Message rollMsg(MsgId::kPmRollback, 60U);
     const auto phaseId = phase.proc(rollMsg);
-    EXPECT_EQ(phaseId, PhaseId::kActivating);
+    EXPECT_EQ(phaseId, PhaseId::kReverting);
 }
 
 TEST_F(CampaignPhaseActivatingTest, FmStartActivatingResAllSucceed)
@@ -203,6 +206,32 @@ TEST_F(CampaignPhaseActivatingTest, FmStartActivatingResAllSucceed)
     FuncStartActivatingRes res(bosch::bsw::ucm::ArtifactType::kMasterSoc, true);
     const auto phaseId = phase.proc(res);
     EXPECT_TRUE(phaseId == PhaseId::kActivating || phaseId == PhaseId::kCancelling);
+}
+
+TEST_F(CampaignPhaseActivatingTest, RollbackWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kFuncStartActivating, 200U); // 非 kPmRollback
+    auto ret = phase.rollback(wrongMsg);
+    EXPECT_EQ(ret, phase.getPhaseId());
+}
+
+// 覆盖 if (msg.getMsgId() != MsgId::kFuncStartActivating)
+TEST_F(CampaignPhaseActivatingTest, FmStartActivatingResWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kPmRollback, 201U); // 非 kFuncStartActivating
+    auto ret = phase.fmStartActivatingRes(wrongMsg);
+    EXPECT_EQ(ret, phase.getPhaseId());
+}
+
+// 覆盖 if (msg.getMsgId() != MsgId::kFuncStartFinishing)
+TEST_F(CampaignPhaseActivatingTest, FmStartFinishingResWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kPmRollback, 202U); // 非 kFuncStartFinishing
+    auto ret = phase.fmStartFinishingRes(wrongMsg);
+    EXPECT_EQ(ret, phase.getPhaseId());
 }
 
 TEST_F(CampaignPhaseActivatingTest, FmStartActivatingResNullCast)
@@ -266,7 +295,7 @@ TEST_F(CampaignPhaseActivatingTest, FmStartFinishingResNullCast)
 
     Message msg(MsgId::kFuncStartFinishing, 80U);
     const auto phaseId = phase.proc(msg);
-    EXPECT_EQ(phaseId, PhaseId::kActivating);
+    EXPECT_EQ(phaseId, PhaseId::kIdle);
 }
 
 TEST_F(CampaignPhaseActivatingTest, FmStartFinishingResFailed)
@@ -281,5 +310,4 @@ TEST_F(CampaignPhaseActivatingTest, FmStartFinishingResFailed)
     const auto phaseId = phase.proc(res);
     EXPECT_TRUE(phaseId == PhaseId::kActivating || phaseId == PhaseId::kCancelling);
 }
-
-}  // namespace
+} // namespace

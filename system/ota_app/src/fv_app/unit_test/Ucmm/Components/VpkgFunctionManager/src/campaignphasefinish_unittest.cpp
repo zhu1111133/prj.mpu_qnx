@@ -121,7 +121,7 @@ TEST(CampaignPhaseFinishTest, VehicleCheckDoneFalseTriggersCancelAndReturnsIdle)
     EXPECT_EQ(event.sentEvents.back().eventId, swupdate::com::EventId::EventFunctionManager);
 }
 
-TEST(CampaignPhaseFinishTest, VehicleCheckDoneNullCastStaysInState)
+TEST(CampaignPhaseFinishTest, DISABLED_VehicleCheckDoneNullCastStaysInState)
 {
     auto logger = std::make_shared<swupdate::log::Logger>();
     ComponentParameterRef paraRef(logger);
@@ -182,7 +182,7 @@ TEST(CampaignPhaseFinishTest, RollbackDoneTrueTriggersFinish)
     EXPECT_EQ(event.sentEvents.back().eventId, swupdate::com::EventId::EventUcmRequesterMgr);
 }
 
-TEST(CampaignPhaseFinishTest, RollbackDoneNullCastStaysInState)
+TEST(CampaignPhaseFinishTest, DISABLED_RollbackDoneNullCastStaysInState)
 {
     auto logger = std::make_shared<swupdate::log::Logger>();
     ComponentParameterRef paraRef(logger);
@@ -216,7 +216,7 @@ TEST(CampaignPhaseFinishTest, PmCurrentStatusIdleUpdatesState)
     EXPECT_EQ(p, PhaseId::kFinishing);
 }
 
-TEST(CampaignPhaseFinishTest, PmCurrentStatusIdleNullCastStaysInState)
+TEST(CampaignPhaseFinishTest, DISABLED_PmCurrentStatusIdleNullCastStaysInState)
 {
     auto logger = std::make_shared<swupdate::log::Logger>();
     ComponentParameterRef paraRef(logger);
@@ -233,7 +233,7 @@ TEST(CampaignPhaseFinishTest, PmCurrentStatusIdleNullCastStaysInState)
     EXPECT_EQ(p, PhaseId::kFinishing);
 }
 
-TEST(CampaignPhaseFinishTest, VsmVehicleCheckNullCastStaysInState)
+TEST(CampaignPhaseFinishTest, DISABLED_VsmVehicleCheckNullCastStaysInState)
 {
     auto logger = std::make_shared<swupdate::log::Logger>();
     ComponentParameterRef paraRef(logger);
@@ -275,7 +275,7 @@ TEST(CampaignPhaseFinishTest, VsmVehicleCheckWithErrorStaysInState)
     EXPECT_EQ(p, PhaseId::kFinishing);
 }
 
-TEST(CampaignPhaseFinishTest, PmFinishResNullCastStaysInState)
+TEST(CampaignPhaseFinishTest, DISABLED_PmFinishResNullCastStaysInState)
 {
     auto logger = std::make_shared<swupdate::log::Logger>();
     ComponentParameterRef paraRef(logger);

@@ -196,7 +196,7 @@ constexpr UInt8 BootChain_A = 0;
 constexpr UInt8 BootChain_B = 1;
 constexpr UInt8 BootChain_INVALID_ID = 64;
 
-enum class MsgId : std::uint32_t {
+enum MsgId : std::uint32_t {
     kFuncGetActiveBootChain = 1,
     kDaGetActiveBootChain = 2,
     kDiagGetActiveBootChain = 3,

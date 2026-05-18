@@ -12,6 +12,11 @@ namespace otaclient
 
 class DiagGetActiveBootChainReq : public swupdate::com::Message
 {
+public:
+    DiagGetActiveBootChainReq()
+    {
+        msgId = static_cast<std::uint32_t>(MsgId::kDiagGetActiveBootChain);
+    }
 };
 
 class DiagGetActiveBootChainRes : public swupdate::com::Message
@@ -22,6 +27,11 @@ public:
 
 class DiagChangeBootChainReq : public swupdate::com::Message
 {
+public:
+    DiagChangeBootChainReq()
+    {
+        msgId = static_cast<std::uint32_t>(MsgId::kDiagChangeBootChain);
+    }
 };
 
 class DiagChangeBootChainRes : public swupdate::com::Message

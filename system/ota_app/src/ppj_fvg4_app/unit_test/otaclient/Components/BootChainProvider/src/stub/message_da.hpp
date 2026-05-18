@@ -12,6 +12,11 @@ namespace otaclient
 
 class DaGetActiveBootChainReq : public swupdate::com::Message
 {
+public:
+    DaGetActiveBootChainReq()
+    {
+        msgId = static_cast<std::uint32_t>(MsgId::kDaGetActiveBootChain);
+    }
 };
 
 class DaGetActiveBootChainRes : public swupdate::com::Message

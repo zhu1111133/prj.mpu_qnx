@@ -326,7 +326,7 @@ constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
 constexpr UInt16 RID_PARTITION_SWITCH = 0xDD04;
 constexpr UInt16 RID_BLOCK_PARTITION_SWITCH = 0xDD0F;
 
-inline const char* SW_VERSION_FILE_PATH = "/tmp/sw_version.txt";
+inline constexpr Char SW_VERSION_FILE_PATH[] = "/tmp/sw_version.txt";
 
 enum class WorkMode : UInt16 {
     AddFile = 0x01,
@@ -387,7 +387,7 @@ enum class EventId {
     EventSecRequester,
 };
 
-enum class MsgId {
+enum MsgId {
     kDiagSlaveFileTransferDelete,
     kDiagSlaveFileTransferUpload,
     kDiagSlaveFileTransferData,

@@ -1,6 +1,9 @@
 #include <memory>
 
+#include "campaignphasebase.hpp"
+#define private public
 #include "campaignphasecancel.hpp"
+#undef private
 #include "message_fun.hpp"
 #include "gtest/gtest.h"
 
@@ -87,4 +90,12 @@ TEST_F(CampaignPhaseCancelTest, UpdateFinishWithDifferentResults)
     EXPECT_EQ(dataMgr->getErrorCode(), ErrorCode::ActivationFailed);
 }
 
+// 覆盖 if (msg.getMsgId() != MsgId::kFuncUpdateResult)
+TEST_F(CampaignPhaseCancelTest, FuncUpdateResultIndWithWrongMsgId_ReturnsDone)
+{
+    CampaignPhaseCancel phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kFuncStartActivating, 300U); // 非 kFuncUpdateResult
+    auto ret = phase.updateFinish(wrongMsg);
+    EXPECT_EQ(ret, PhaseId::kIdle);
+}
 }  // namespace

@@ -64,7 +64,7 @@ enum class EventId : UInt32 {
     EventStmRequester = 3
 };
 
-enum class MsgId : UInt16 {
+enum MsgId : UInt16 {
     kError = 0,
     kFuncChangeSystemMode = 0x0014,
     kFuncSystemReboot = 0x0028,

@@ -435,7 +435,8 @@ TEST_F(DiagProviderTest, DiagSecuritySignatureVerifyRes_Success) {
     m_provider->safeMapEmplace(51, std::move(p));
 
     DiagVerifyRes msg;
-    msg.seqId_ = 51;
+    msg.msgId_ = swupdate::com::MsgId::kDiagVerifyCheck;
+    msg.setSeqId(51);
     msg.error_ = false;
     EXPECT_NO_THROW(m_provider->diagSecuritySignatureVerifyRes(msg));
     EXPECT_EQ(m_provider->m_promiseMap.count(51), 0u);
@@ -454,7 +455,8 @@ TEST_F(DiagProviderTest, DiagSecurityVerifyRes_Success) {
     m_provider->safeMapEmplace(52, std::move(p));
 
     DiagSecurityVerifyRes msg;
-    msg.seqId_ = 52;
+    msg.msgId_ = swupdate::com::MsgId::kDiagSecurityVerify;
+    msg.setSeqId(52);
     msg.error_ = false;
     EXPECT_NO_THROW(m_provider->diagSecurityVerifyRes(msg));
     EXPECT_EQ(m_provider->m_promiseMap.count(52), 0u);

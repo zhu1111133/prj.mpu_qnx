@@ -235,7 +235,7 @@ enum class EventId : UInt32 {
     EventDaProvider = 4,
 };
 
-enum class MsgId : UInt16 {
+enum MsgId : UInt16 {
     kError = 0,
     kFuncTransferVehiclePackage = 0x0010,
     kFuncTransferVehiclePackageData = 0x0011,

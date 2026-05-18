@@ -67,8 +67,9 @@ enum class UpgradeResultType : UInt32
 class Message
 {
 public:
-    explicit Message(SeqId seqId = kNewSeqId)
+    explicit Message(SeqId seqId = kNewSeqId, UInt32 msgId = 0U)
         : m_seqId{seqId}
+        , m_msgId{msgId}
     {
     }
 
@@ -79,8 +80,14 @@ public:
         return m_seqId;
     }
 
+    UInt32 getMsgId() const
+    {
+        return m_msgId;
+    }
+
 private:
     SeqId m_seqId;
+    UInt32 m_msgId;
 };
 
 struct SentEvent
@@ -350,7 +357,7 @@ class Promise
 template <typename Key, typename Value>
 using Map = std::map<Key, Value>;
 
-enum class MsgId : UInt32
+enum MsgId : UInt32
 {
     kFuncStartUpdating = 1U,
     kFuncStartActivating,
@@ -502,7 +509,7 @@ class FuncStartUpdatingReq : public Message
 {
 public:
     FuncStartUpdatingReq(SeqId seqId, ArtifactType artifactType, String zipPath)
-        : Message(seqId)
+        : Message(seqId, static_cast<UInt32>(MsgId::kFuncStartUpdating))
         , artifact{artifactType}
         , paraZipPath{std::move(zipPath)}
     {
@@ -547,7 +554,7 @@ class FuncStartActivatingReq : public Message
 {
 public:
     FuncStartActivatingReq(SeqId seqId, ArtifactType artifactType)
-        : Message(seqId)
+        : Message(seqId, static_cast<UInt32>(MsgId::kFuncStartActivating))
         , artifact{artifactType}
     {
     }
@@ -584,7 +591,7 @@ class FuncStartFinishingReq : public Message
 {
 public:
     FuncStartFinishingReq(SeqId seqId, ArtifactType artifactType)
-        : Message(seqId)
+        : Message(seqId, static_cast<UInt32>(MsgId::kFuncStartFinishing))
         , artifact{artifactType}
     {
     }
@@ -621,7 +628,7 @@ class FuncCancelAsRevertReq : public Message
 {
 public:
     FuncCancelAsRevertReq(SeqId seqId, ArtifactType artifactType)
-        : Message(seqId)
+        : Message(seqId, static_cast<UInt32>(MsgId::kFuncCancelAsRevert))
         , artifact{artifactType}
     {
     }
@@ -659,7 +666,7 @@ class FuncCancelAsRollbackReq : public Message
 {
 public:
     FuncCancelAsRollbackReq(SeqId seqId, ArtifactType artifactType, OtaPersistence::UCM_State state)
-        : Message(seqId)
+        : Message(seqId, static_cast<UInt32>(MsgId::kFuncCancelAsRollback))
         , artifact{artifactType}
         , lastUcmState{state}
     {

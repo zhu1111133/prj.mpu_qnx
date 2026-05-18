@@ -1,6 +1,9 @@
 #include <memory>
 
+#include "campaignphasebase.hpp"
+#define private public
 #include "campaignphaseupdating.hpp"
+#undef private
 #include "message_ucm.hpp"
 #include "gtest/gtest.h"
 #include "pkgfunctionmanager_test_globals.hpp"
@@ -237,4 +240,21 @@ TEST_F(CampaignPhaseUpdatingTest, ProcessSwPackageParameterOnlySuccess)
     EXPECT_TRUE(hasParameterEvent);
 }
 
+// 覆盖 if (msg.getMsgId() != MsgId::kPmProcessSwPackage)
+TEST_F(CampaignPhaseUpdatingTest, ProcWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseUpdating phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kFuncStartUpdating, 123U); // 非 kPmProcessSwPackage
+    auto ret = phase.ucmProcessSwPackage(wrongMsg);
+    EXPECT_EQ(ret, phase.getPhaseId());
+}
+
+// 覆盖 if (msg.getMsgId() != MsgId::kFuncStartUpdating)
+TEST_F(CampaignPhaseUpdatingTest, FuncStartUpdatingResWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseUpdating phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kPmProcessSwPackage, 456U); // 非 kFuncStartUpdating
+    auto ret = phase.dupProcessSwPackageRes(wrongMsg);
+    EXPECT_EQ(ret, phase.getPhaseId());
+}
 }  // namespace

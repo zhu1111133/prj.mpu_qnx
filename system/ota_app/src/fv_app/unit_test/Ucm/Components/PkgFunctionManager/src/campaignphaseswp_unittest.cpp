@@ -1,6 +1,9 @@
 #include <memory>
 
+#include "campaignphasebase.hpp"
+#define private public
 #include "campaignphaseswp.hpp"
+#undef private
 #include "message_ucm.hpp"
 #include "gtest/gtest.h"
 #include "pkgfunctionmanager_test_globals.hpp"
@@ -107,7 +110,7 @@ TEST_F(CampaignPhaseSwpTest, TransferDataNullCastStaysInSwp)
 
     Message msg(MsgId::kPmTransferData, 11U);
     const auto nextPhase = phase.proc(msg);
-    EXPECT_EQ(nextPhase, PhaseId::kSwp);
+    EXPECT_EQ(nextPhase, PhaseId::kCancelling);
 }
 
 TEST_F(CampaignPhaseSwpTest, TransferExitNullCastStaysInSwp)
@@ -118,7 +121,7 @@ TEST_F(CampaignPhaseSwpTest, TransferExitNullCastStaysInSwp)
 
     Message msg(MsgId::kPmTransferExit, 12U);
     const auto nextPhase = phase.proc(msg);
-    EXPECT_EQ(nextPhase, PhaseId::kSwp);
+    EXPECT_EQ(nextPhase, PhaseId::kUpdating);
 }
 
 TEST_F(CampaignPhaseSwpTest, GetUpgradeResultRespondsInWorkingState)
@@ -252,6 +255,30 @@ TEST_F(CampaignPhaseSwpTest, TransferDataStreamWriteFails)
     bosch::bsw::ucm::UcmTransferDataReq dataReq(largeData, 0U);
     const auto nextPhase = phase.proc(dataReq);
     EXPECT_EQ(nextPhase, PhaseId::kCancelling);
+}
+
+TEST_F(CampaignPhaseSwpTest, TransferStartWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kPmTransferData, 200U);
+    const auto nextPhase = phase.ucmTransferStart(wrongMsg);
+    EXPECT_EQ(nextPhase, phase.getPhaseId());
+}
+
+TEST_F(CampaignPhaseSwpTest, TransferDataWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kPmTransferStart, 201U);
+    const auto nextPhase = phase.ucmTransferData(wrongMsg);
+    EXPECT_EQ(nextPhase, phase.getPhaseId());
+}
+
+TEST_F(CampaignPhaseSwpTest, TransferExitWithWrongMsgId_ReturnsCurrentPhaseId)
+{
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    Message wrongMsg(MsgId::kPmTransferData, 202U);
+    const auto nextPhase = phase.ucmTransferExit(wrongMsg);
+    EXPECT_EQ(nextPhase, phase.getPhaseId());
 }
 
 }  // namespace

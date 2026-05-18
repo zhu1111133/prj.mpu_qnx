@@ -57,7 +57,7 @@ enum class MsgType : UInt8
     kEvtInd,
 };
 
-enum class MsgId : UInt32
+enum MsgId : UInt32
 {
     kError = 0U,
     kFuncStartActivating,

@@ -218,7 +218,7 @@ enum class EventId : UInt32 {
     EventMcuCanFlash = 5,
 };
 
-enum class MsgId : UInt16 {
+enum MsgId : UInt16 {
     kError = 0,
     kFuncGetCampaignState = 0x0030,
     kFuncSwProcessProgressInd = 0x0031,

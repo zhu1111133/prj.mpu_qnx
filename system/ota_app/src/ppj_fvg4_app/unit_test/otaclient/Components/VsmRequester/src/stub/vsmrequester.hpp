@@ -193,7 +193,7 @@ enum class EventId : UInt32 {
     EventFunctionManager = 1,
 };
 
-enum class MsgId : UInt16 { kError = 0 };
+enum MsgId : UInt16 { kError = 0 };
 enum class MsgType : UInt8 { kPrcReq = 0, kPrcRes = 1, kPrcInd = 2 };
 enum class ErrorCode : UInt16 { Ok = 0 };
 

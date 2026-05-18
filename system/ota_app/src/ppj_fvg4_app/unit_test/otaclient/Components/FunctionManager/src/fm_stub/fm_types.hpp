@@ -71,7 +71,7 @@ using SeqId = UInt16;
 using Percent = UInt8;
 constexpr SeqId kNewSeqId = 0;
 
-enum class MsgId : UInt16 {
+enum MsgId : UInt16 {
     kError = 0,
     kDaUpgradeStart,
     kDiagUpgradeStart,
@@ -666,6 +666,8 @@ public:
 // --- Path constants ---
 namespace ota_paths {
 inline const std::string SW_PACKAGE_PATH = "/tmp/ut_sw_pkg";
+inline const std::string SECURE_CONTAINER_PATH = "/tmp/ut_update_enc_signed.zip";
+inline const std::string SECURE_DECRYPT_CONTAINER_PATH = "/tmp/ut_update_dec.zip";
 inline const std::string RSA_PATH = "/tmp/ut_rsa";
 inline const std::string SIGNATURE_PATH = "/tmp/ut_sig";
 inline const std::string OTACLIENT_WORK_DIR = "/tmp/ut_work";
