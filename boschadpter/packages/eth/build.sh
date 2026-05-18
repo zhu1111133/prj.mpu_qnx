@@ -35,13 +35,16 @@ function install_package()
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/eth
 
     # defaultip.sh: prefer customer override, fallback to SDK default script.
+    # bsw.build requires this file in deploy image, so always provide one.
     local customer_defaultip="${ROOT_PROJECT_PATH}/customers/${RB_CUSTOMER_NAME}/eth/defaultip.sh"
     local sdk_defaultip="${ROOT_PROJECT_PATH}/chipcode/j6b_sdk/prebuilt/aarch64le/bin/defaultip.sh"
 
     if [ -f "${customer_defaultip}" ]; then
         cp -fP "${customer_defaultip}" "${RB_INSTALL_PATH}/opt/eth/defaultip.sh"
+        echo customer > "${RB_INSTALL_PATH}/opt/eth/.defaultip_mode"
     elif [ -f "${sdk_defaultip}" ]; then
         cp -fP "${sdk_defaultip}" "${RB_INSTALL_PATH}/opt/eth/defaultip.sh"
+        echo platform > "${RB_INSTALL_PATH}/opt/eth/.defaultip_mode"
     else
         echo "ETH: defaultip.sh not found in customer or SDK fallback locations"
         return 1

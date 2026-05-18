@@ -3,13 +3,12 @@
 echo "Starting IP config ..."
 
 board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
-## Checking only byte3 of board_id to determine if it's customer or platform project, as byte3 is 0x02 for platform.
-board_id_byte3=$(((16#${board_id#0x} >> 24) & 0xFF))
 
 echo "Detected board_id = $board_id"
 
 ## Add customer interface
-if [ -f /opt/eth/defaultip.sh ] && [ "$board_id_byte3" -ne 2 ]; then
+defaultip_mode=$(cat /opt/eth/.defaultip_mode 2>/dev/null)
+if [ -f /opt/eth/defaultip.sh ] && [ "$defaultip_mode" = "customer" ]; then
 	echo "Customer specific defaultip"
 	/opt/eth/defaultip.sh
 else

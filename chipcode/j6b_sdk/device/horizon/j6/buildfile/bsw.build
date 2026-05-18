@@ -1,5 +1,5 @@
 # A sample buildfile for mkqnx6fsimg
-[num_sectors=128k]
+[num_sectors=118k]
 [sector_size=4096]
 
 #[uid=0 gid=0 type=dir dperms=0755] /opt
@@ -309,4 +309,5 @@
 
 [uid=0 gid=0 type=dir dperms=0755] /eth
 [uid=0 gid=0 perms=0755] /eth/defaultip.sh=${DEPLOY_BSW_DIR}/eth/defaultip.sh
+[uid=0 gid=0 perms=0644] /eth/.defaultip_mode=${DEPLOY_BSW_DIR}/eth/.defaultip_mode
 [uid=0 gid=0 perms=0755] /eth/ip_config_override.txt=${DEPLOY_BSW_DIR}/eth/ip_config_override.txt
