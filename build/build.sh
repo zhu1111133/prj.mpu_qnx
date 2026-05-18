@@ -82,6 +82,21 @@ build_hr_ota_package()
     fi
 }
 
+build_plant_mode()
+{
+    
+    echo "Build plant mode images under : ${PRODUCT_IMAGE_DIR}"
+    
+    PLANT_SCRIPT="tools/package_generate/plant_image_generate.sh"
+    
+    if [ -f "$PLANT_SCRIPT" ]; then
+        echo "Executing plant packaging tool..."
+        bash "$PLANT_SCRIPT" -c full -d "${PRODUCT_IMAGE_DIR}"
+    else
+        echo "ERROR: plant script not found: $PLANT_SCRIPT"
+    fi
+}
+
 post_build()
 {
     FILE_NAME=$(basename "${GPT_CONFIG}")
@@ -94,6 +109,7 @@ post_build()
     else
         echo "HR OTA package build is skipped."
     fi
+    build_plant_mode
 }
 
 function buildinfo(){
