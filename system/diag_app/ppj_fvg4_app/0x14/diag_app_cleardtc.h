@@ -43,4 +43,3 @@ private:
 } // namespace diagapp
 
 #endif // DIAG_APP_CLEARDTC_H
-
