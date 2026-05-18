@@ -34,17 +34,9 @@ function install_package()
 {
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/eth
 
-    # defaultip.sh: prefer customer override, fallback to SDK default script.
-    local customer_defaultip="${ROOT_PROJECT_PATH}/customers/${RB_CUSTOMER_NAME}/eth/defaultip.sh"
-    local sdk_defaultip="${ROOT_PROJECT_PATH}/chipcode/j6b_sdk/prebuilt/aarch64le/bin/defaultip.sh"
-
-    if [ -f "${customer_defaultip}" ]; then
-        cp -fP "${customer_defaultip}" "${RB_INSTALL_PATH}/opt/eth/defaultip.sh"
-    elif [ -f "${sdk_defaultip}" ]; then
-        cp -fP "${sdk_defaultip}" "${RB_INSTALL_PATH}/opt/eth/defaultip.sh"
-    else
-        echo "ETH: defaultip.sh not found in customer or SDK fallback locations"
-        return 1
+    # ETH logic
+    if [ "${RB_CUSTOMER_NAME}" != "ppj_fvg4" ]; then ### NOT apply for ppj_fvg4
+        cp -fP ${ROOT_PROJECT_PATH}/customers/${RB_CUSTOMER_NAME}/eth/defaultip.sh ${RB_INSTALL_PATH}/opt/eth/defaultip.sh
     fi
 
     # ETH config
