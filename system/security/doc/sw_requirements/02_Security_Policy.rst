@@ -35,7 +35,7 @@ The following chapter describes security policies requirements for `system secur
    :da_status: Submitted
    :da_test_platform: BSW_HoL
    :da_verification_criteria: 1. Verification shall be done by comparing policies from code against on the policies on the target.
-                              2. Execute "secpol -c" command on target which should outputs the list of processes and their privileges. 
+                              2. Execute "secpol -c" command on target which should outputs the list of processes and their privileges.
                                  This should be compared with the expected privileges defined in the security policy.
    :da_cfr_index: Low
    :da_req_category: REQ
@@ -95,9 +95,10 @@ The following chapter describes security policies requirements for `system secur
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
-   :da_verification_criteria: 1. Unlock SSH using RBEOL diagnostics service.
-                              2. Execute "pidin | grep secpolgenerate" command to verify if secpolgenerate utility is running on target.
-                              3. Execute "find / \( -path /dev -o -path /proc \) -prune -o -name "libsecpol-gen.so" -print" to find the file available on the target.
+   :da_verification_criteria: 1. Flash debug and release software.
+                              2. Unlock SSH using RBEOL diagnostics service.
+                              3. Execute "pidin | grep secpolgenerate" command to verify if secpolgenerate utility is running on target.
+                              4. Execute "find / \( -path /dev -o -path /proc \) -prune -o -name "libsecpol-gen.so" -print" to find the file available on the target.
    :da_cfr_index: Low
    :da_req_category: REQ
 
