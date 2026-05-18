@@ -87,7 +87,7 @@ class Mpc4MpuConanfile(ConanFile):
 
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
-            self.test_requires("gtest_rabbit/6.2.0.1@btc/mpc4")
+            self.test_requires("gtest_rabbit/6.5.1@ra/__")
         if self.coco_build:
             self.default_build_options = { "ra6_btc/*:coco": self.coco_build }
 
