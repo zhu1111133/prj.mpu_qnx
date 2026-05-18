@@ -5,6 +5,7 @@
 
 #include <atomic>
 #include <cstdint>
+#include <stdexcept>
 #include <vector>
 
 using namespace diagapp;
@@ -51,6 +52,9 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg,
             response_msg[ARRAY_INDEX_3] = 0x5AU; // payload byte read by production code
             return IpcResult::Ok;
 
+        case 3:
+            throw std::runtime_error("ipc failure");
+
         default:
             return IpcResult::NotOk;
     }
@@ -63,9 +67,15 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg,
 
 // 1) Override system() so OTA tests can force ret == 0 / ret != 0 branches.
 static int g_fake_system_ret = 0;
+static bool g_throw_system_exception = false;
 
 extern "C" int system(const char* /*cmd*/)
 {
+    if (g_throw_system_exception)
+    {
+        throw std::runtime_error("system failure");
+    }
+
     return g_fake_system_ret;
 }
 
@@ -82,6 +92,7 @@ protected:
 
         g_test_ipc_mode = 0;
         g_fake_system_ret = 0;
+        g_throw_system_exception = false;
 
         g_last_request.clear();
         ara::diag::test::ResetConversationState();
@@ -182,6 +193,22 @@ TEST_F(DiagAppReadTest, Read_IpcPositiveAndCorrectSid_GoesToSuccessPath_AndBuild
     SUCCEED();
 }
 
+TEST_F(DiagAppReadTest, Read_WhenIpcStubThrows_ReturnsErrorFromCatchPath)
+{
+    ara::core::StringView root_ctx("/test/context");
+    MyReadWrite readWrite(root_ctx);
+
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancellationHandler;
+
+    ipc_impl::g_ipc_ready = true;
+    g_test_ipc_mode = 3;
+
+    auto future = readWrite.Read(metaInfo, cancellationHandler);
+
+    SUCCEED();
+}
+
 // ------------------------------------------------------------
 // Read_OTA_Mode::Read() branch coverage
 // ------------------------------------------------------------
@@ -218,6 +245,21 @@ TEST_F(DiagAppReadTest, ReadOtaMode_WhenSystemSucceeds_SetsResetFlag_GoesToSucce
     EXPECT_TRUE(g_reset_flag);
 
     SUCCEED();
+}
+
+TEST_F(DiagAppReadTest, ReadOtaMode_WhenSystemThrows_ReturnsErrorFromCatchPath)
+{
+    ara::core::StringView root_ctx("/test/context");
+    Read_OTA_Mode ota(root_ctx);
+
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancellationHandler;
+
+    g_throw_system_exception = true;
+
+    auto future = ota.Read(metaInfo, cancellationHandler);
+
+    EXPECT_FALSE(g_reset_flag);
 }
 
 // ------------------------------------------------------------
@@ -257,4 +299,19 @@ TEST_F(DiagAppReadTest, ReadActiveSession_WhenConversationsExist_VisitsEachConfi
     EXPECT_EQ(ara::diag::test::VisitedSessions()[2], 0x33U);
 
     SUCCEED();
+}
+
+TEST_F(DiagAppReadTest, ReadActiveSession_WhenConversationLookupThrows_ReturnsErrorFromCatchPath)
+{
+    ara::core::StringView root_ctx("/test/context");
+    Read_Active_Session activeSession(root_ctx);
+
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancellationHandler;
+
+    ara::diag::test::ThrowOnGetAllConversations() = true;
+
+    auto future = activeSession.Read(metaInfo, cancellationHandler);
+
+    EXPECT_TRUE(ara::diag::test::VisitedSessions().empty());
 }

@@ -2,6 +2,7 @@
 #define ARA_DIAG_CONVERSATION_H_
 
 #include <cstdint>
+#include <stdexcept>
 #include <vector>
 
 namespace ara {
@@ -28,10 +29,24 @@ inline std::vector<std::uint8_t>& VisitedSessions()
     return sessions;
 }
 
+inline bool& ThrowOnGetAllConversations()
+{
+    static bool should_throw{false};
+    return should_throw;
+}
+
+inline bool& ThrowOnSessionValue()
+{
+    static bool should_throw{false};
+    return should_throw;
+}
+
 inline void ResetConversationState()
 {
     ConfiguredSessions().clear();
     VisitedSessions().clear();
+    ThrowOnGetAllConversations() = false;
+    ThrowOnSessionValue() = false;
 }
 
 } // namespace test
@@ -46,6 +61,11 @@ public:
 
         std::uint8_t Value() const
         {
+            if (test::ThrowOnSessionValue())
+            {
+                throw std::runtime_error("session value failure");
+            }
+
             test::VisitedSessions().push_back(m_value);
             return m_value;
         }
@@ -58,6 +78,11 @@ public:
 
     static ara::core::Vector<ConversationRef> GetAllConversations()
     {
+        if (test::ThrowOnGetAllConversations())
+        {
+            throw std::runtime_error("conversation lookup failure");
+        }
+
         ara::core::Vector<ConversationRef> conversations{};
         for (const std::uint8_t session : test::ConfiguredSessions())
         {
