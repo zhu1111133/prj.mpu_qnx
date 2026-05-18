@@ -407,9 +407,9 @@ struct service_context_t {
     const char* ipcfhal_config; /* ipcfhal json config file */
 };
 
-ipcfhal_chan_t ipcf_generic_ch{};        
+ipcfhal_chan_t ipcf_generic_ch{};        // PRQA S 4796 #Deviation Record MPC4_001.md
 bool flag_initialized{false};            
-ipcfhal_chan_t ipcf_generic_ch_tx{};     
+ipcfhal_chan_t ipcf_generic_ch_tx{};     // PRQA S 4796 #Deviation Record MPC4_001.md
 bool flag_initialized_tx{false}; 
 
 struct service_context_t g_ctx{}; 
@@ -467,7 +467,7 @@ namespace Executable
 {
     const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
 
-    void signalHandler(std::int32_t /*signal*/) noexcept
+    void signalHandler(std::int32_t /*signal*/) noexcept // PRQA S 2642 #Deviation Record MPC4_001.md
     {
         std::cout << "[INFO] Received signal, shutting down..." << std::endl;
         stopMain = true;
@@ -548,7 +548,7 @@ namespace Executable
 
 } // namespace Executable
 
-extern "C" void DiagAppSignalHandler(int signal) noexcept
+extern "C" void DiagAppSignalHandler(int signal) noexcept // PRQA S 2642 #Deviation Record MPC4_001.md
 {
     Executable::signalHandler(signal);
 }
@@ -870,7 +870,7 @@ void InitializeStmStateManagers()
 }
 } // anonymous namespace
 
-// PRQA S 1509,4038,2976 ++
+// PRQA S 1509,4038,2976 ++ #Deviation Record MPC4_001.md
 int main(int /*argc*/, char ** /*argv*/)
 {
     const ara::core::Result<void> rt{ara::core::Initialize()};

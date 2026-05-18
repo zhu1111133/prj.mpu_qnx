@@ -36,7 +36,7 @@ inline void AppendToStream(std::ostringstream&)
 template <std::size_t N>
 void AppendOneToStream(std::ostringstream& stream, const char (&arg)[N])
 {
-    stream.write(arg, static_cast<std::streamsize>(N - 1U));
+    stream.write(arg, static_cast<std::streamsize>(N - 1U)); // PRQA S 3840 #Deviation Record MPC4_001.md
 }
 
 template <typename Arg>
