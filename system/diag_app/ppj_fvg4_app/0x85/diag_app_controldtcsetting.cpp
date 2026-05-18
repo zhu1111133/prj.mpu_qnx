@@ -47,7 +47,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
 
    if( !request_data.empty() )
    {
-        subFunction          = request_data[0];
+        subFunction = request_data[0] & 0x7FU; // mask out SPR bit
         subfunctionAvailable = true;
    }
    if( subfunctionAvailable )
