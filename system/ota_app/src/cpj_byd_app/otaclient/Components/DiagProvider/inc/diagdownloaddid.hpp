@@ -42,15 +42,6 @@ using DiagGetActiveBootChainOutput = struct DiagGetActiveBootChain
     String bootchain{""};
 };
 
-constexpr UInt8 UDS_F184CMD_MONTHS_MIN_VALUE = 1;
-constexpr UInt8 UDS_F184CMD_MONTHS_MAX_VALUE = 12;
-constexpr UInt8 UDS_F184CMD_DAYS_MIN_VALUE = 1;
-constexpr UInt8 UDS_F184CMD_DAYS_MAX_VALUE = 31;
-constexpr UInt8 UDS_F184CMD_YEARS_DEFAULT_VALUE = 0;
-constexpr UInt8 UDS_F184CMD_MONTHS_DEFAULT_VALUE = 1;
-constexpr UInt8 UDS_F184CMD_DAYS_DEFAULT_VALUE = 1;
-constexpr UInt8 UDS_F184CMD_FINGERPRINT_TOTAL_LEN = 10;
-
 class DiagDownloadDid : public ara::diag::GenericDataIdentifier
 {
 public:
@@ -81,9 +72,6 @@ public:
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagDid"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
-    void handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8& day, String& data);
-    void handleSwVersionRead(String& data);
-    Bool JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data) const;
 
 private:
     ComponentParameterRef& m_paraRef;
