@@ -211,6 +211,7 @@ add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/0x28/diag_app_communicationcontrol.cpp
     # Local implementations for ControlDTCSetting  handlers (located in 0x85)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x85/diag_app_controldtcsetting.cpp
+    sm_manager.cpp
     statemachineinoutproxy.cpp 
 )
 

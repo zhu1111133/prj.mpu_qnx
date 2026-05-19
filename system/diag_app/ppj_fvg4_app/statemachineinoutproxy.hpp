@@ -13,7 +13,7 @@
 
 // Utility functions
 #include "aracomutils.hpp"
-//PRQA S 2400,1041 EOF
+//PRQA S 2400 ++
 class StateMachineInOutProxy
 {
     using smsProxy_t = ara::sm::proxy::StateMachineServiceProxy;
@@ -50,5 +50,7 @@ public:
 
     bool isConnected() const { return m_isConnected; }
 };
+//PRQA S 2400 --
 
 #endif // STATEMACHINEINOUTPROXY_HPP_INCLUDED
+

@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 add_library(diag_app_test STATIC ${CMAKE_CURRENT_SOURCE_DIR}/../diag_app_read.cpp)
+target_compile_features(diag_app_test PUBLIC cxx_std_17)
 
 # Make sure stub directory is included for both compilation and includes
 target_include_directories(diag_app_test PUBLIC
@@ -22,5 +23,7 @@ add_gtest_rabbit(
         int::unittest_settings
     GMOCK
 )
+
+target_compile_features(DiagAppTest PRIVATE cxx_std_17)
 
 add_dependencies(mpc4_mcu_app_all_unit_tests DiagAppTest)
