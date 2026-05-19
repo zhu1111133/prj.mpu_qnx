@@ -5,6 +5,9 @@
 
 #include <atomic>
 #include <cstdint>
+#include <fstream>
+#include <string>
+#include <unistd.h>
 #include <vector>
 
 using namespace diagapp;
@@ -14,6 +17,12 @@ namespace {
 
 int g_test_ipc_mode = 0;
 std::vector<uint8_t> g_last_request;
+constexpr const char* kOtaSignatureFile = "/ota/ota_mode_signature.txt";
+
+bool CanWriteOtaSignatureFile()
+{
+    return access("/ota", W_OK) == 0;
+}
 
 } // namespace
 
@@ -58,18 +67,6 @@ IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg,
 } // namespace diagapp
 
 // ------------------------------------------------------------
-// Test seams / stubs
-// ------------------------------------------------------------
-
-// 1) Override system() so OTA tests can force ret == 0 / ret != 0 branches.
-static int g_fake_system_ret = 0;
-
-extern "C" int system(const char* /*cmd*/)
-{
-    return g_fake_system_ret;
-}
-
-// ------------------------------------------------------------
 // Test fixture
 // ------------------------------------------------------------
 class DiagAppReadTest : public ::testing::Test
@@ -81,7 +78,6 @@ protected:
         g_reset_flag = false;
 
         g_test_ipc_mode = 0;
-        g_fake_system_ret = 0;
 
         g_last_request.clear();
         ara::diag::test::ResetConversationState();
@@ -186,7 +182,7 @@ TEST_F(DiagAppReadTest, Read_IpcPositiveAndCorrectSid_GoesToSuccessPath_AndBuild
 // Read_OTA_Mode::Read() branch coverage
 // ------------------------------------------------------------
 
-TEST_F(DiagAppReadTest, ReadOtaMode_WhenSystemFails_GoesToErrorPath)
+TEST_F(DiagAppReadTest, ReadOtaMode_WhenSignatureFileIsUnavailable_GoesToErrorPath)
 {
     ara::core::StringView root_ctx("/test/context");
     Read_OTA_Mode ota(root_ctx);
@@ -194,7 +190,6 @@ TEST_F(DiagAppReadTest, ReadOtaMode_WhenSystemFails_GoesToErrorPath)
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    g_fake_system_ret = 1; // forces (ret != 0) branch 
     auto future = ota.Read(metaInfo, cancellationHandler);
 
     // On failure, g_reset_flag must not be set by success path.
@@ -203,19 +198,28 @@ TEST_F(DiagAppReadTest, ReadOtaMode_WhenSystemFails_GoesToErrorPath)
     SUCCEED();
 }
 
-TEST_F(DiagAppReadTest, ReadOtaMode_WhenSystemSucceeds_SetsResetFlag_GoesToSuccessPath)
+TEST_F(DiagAppReadTest, ReadOtaMode_WhenSignatureFileIsWritable_SetsResetFlag_GoesToSuccessPath)
 {
+    if (!CanWriteOtaSignatureFile())
+    {
+        GTEST_SKIP() << "/ota is not writable in this test environment";
+    }
+
     ara::core::StringView root_ctx("/test/context");
     Read_OTA_Mode ota(root_ctx);
 
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    g_fake_system_ret = 0; // forces success branch 
     auto future = ota.Read(metaInfo, cancellationHandler);
+    std::ifstream signature_file{kOtaSignatureFile};
+    std::string signature;
+    std::getline(signature_file, signature);
 
     // Success path sets g_reset_flag = true and output.value = 0x00.
     EXPECT_TRUE(g_reset_flag);
+    EXPECT_TRUE(signature_file.good() || signature_file.eof());
+    EXPECT_EQ(signature, "ABFC");
 
     SUCCEED();
 }

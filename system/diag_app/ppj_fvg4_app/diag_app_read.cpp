@@ -2,15 +2,42 @@
 #include "diag_app_ipc.h"
 #include <ara/core/error_code.h>
 #include "ara/diag/diag_uds_nrc_error_domain.h"
+//PRQA S 2427 EOF
 
+#include <fstream>
 #include <iostream>
 #include <cstdint>
+#include <string_view>
 #include <ara/diag/conversation.h>  
 
 using diagapp::SID_READ_DID;
 using diagapp::POS_RESP_READ_DID;
 using diagapp::ARRAY_INDEX_0;
 using diagapp::MAX_RESP_BUFFER_SIZE;
+
+namespace
+{
+constexpr const char* kOtaModeSignatureFile{"/ota/ota_mode_signature.txt"};
+constexpr std::string_view kOtaProgrammingRequestedSignature{"ABFC"};
+
+int WriteOtaProgrammingSignature()
+{
+    std::ofstream signature_file{kOtaModeSignatureFile, std::ios::trunc};
+    if (!signature_file.is_open())
+    {
+        return -1;
+    }
+
+    signature_file << kOtaProgrammingRequestedSignature;
+    if (!signature_file.good())
+    {
+        return -1;
+    }
+
+    return 0;
+}
+} // namespace
+
 namespace diagapp {
 
 MyReadWrite::MyReadWrite(const ara::core::StringView& root_ctx) :
@@ -61,7 +88,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
      // Try to set OTA flag
-    const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
+    const int ret = WriteOtaProgrammingSignature();
 
     if (ret != 0)
     {

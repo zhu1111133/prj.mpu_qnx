@@ -31,6 +31,7 @@ add_gtest_rabbit(
 add_library(diag_app_mcu_service_handlers_test_lib STATIC
     ${CMAKE_CURRENT_SOURCE_DIR}/../diag_app_mcu_service_handlers.cpp
 )
+target_compile_features(diag_app_test PUBLIC cxx_std_17)
 
 target_include_directories(diag_app_mcu_service_handlers_test_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/..
@@ -50,6 +51,8 @@ add_gtest_rabbit(
         int::unittest_settings
     GMOCK
 )
+
+target_compile_features(DiagAppTest PRIVATE cxx_std_17)
 
 add_dependencies(mpc4_mcu_app_all_unit_tests DiagAppTest)
 add_dependencies(mpc4_mcu_app_all_unit_tests DiagAppMcuServiceHandlersTest)

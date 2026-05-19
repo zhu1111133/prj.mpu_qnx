@@ -63,14 +63,12 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     {
         if(response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT) 
         {
-         
             promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
             return promise.get_future();
 
         }  
         else if(response_msg[ARRAY_INDEX_0] == NRC_REQUEST_OUT_OF_RANGE) 
         {
-            
             promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
             return promise.get_future();
     
