@@ -61,6 +61,13 @@ parameters:
     type: string
     default: 'direct_push' # options: pr_create, direct_push
 
+  - name: downstream_release_project
+    type: string
+    default: 'ppj_fvg4'
+
+  - name: upstream_refs_link
+    type: string
+    default: ''
 resources:
   containers:
     - container: default_image
@@ -155,12 +162,14 @@ stages:
                   --channel ${{ parameters.conan_channel }} \
                   --remote ${{ parameters.conan_registry }} \
                   --output-path ${{ parameters.conan_version_file }} \
+                  --project-release ${{ parameters.downstream_release_project }} \
                   --input-version ${{ parameters.conan_version }}
               else
                 python3 $(Build.ArtifactStagingDirectory)/extract_conan_versioninfo.py \
                   --package-name ppj_fvg4_sbl \
                   --channel ${{ parameters.conan_channel }} \
                   --remote ${{ parameters.conan_registry }} \
+                  --project-release ${{ parameters.downstream_release_project }} \
                   --output-path ${{ parameters.conan_version_file }}
               fi
               cat ${{ parameters.conan_version_file }}
@@ -172,11 +181,14 @@ stages:
               fi
             
               # Add, commit and push the changes 
-              git add mcubin/ppj_fvg4/
+              git add ${{ parameters.conan_version_file }}
               git status
               git diff --cached
-              git commit -m "MPCGIV-3738 Sync new MCU bins ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }} / ${{ parameters.conan_version }}" \
-               -m "  - MCU branch: ${{ parameters.upstream_branch_name }}"
-              
+              git commit -m "MPCGIV-3738 Sync MCU Bins ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }} / ${{ parameters.conan_version }}" \
+               -m "  - MCU branch: ${{ parameters.upstream_branch_name }}" \
+               -m "  - MPU Automation branch: $(Build.SourceBranch)" \
+               -m "  - MPU release branch: ${{ parameters.upstream_branch_name }}" \
+               -m "  - MCU registry_channel: ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }}" \
+               -m "  - MPU target release: ${{ parameters.downstream_release_project }}"
               git push origin "HEAD:$DOWNSTREAM_BRANCH"
             displayName: 'Checkout develop branch and prepare PR for mcu changes'
