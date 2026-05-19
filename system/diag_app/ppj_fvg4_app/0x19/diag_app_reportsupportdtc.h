@@ -16,7 +16,7 @@ public:
    // PRQA S 2203,2136,1041 EOF
    explicit GenericReadDtcUdsServiceAppl( const ara::core::StringView& context );
 
-   ~GenericReadDtcUdsServiceAppl() override;
+   ~GenericReadDtcUdsServiceAppl() noexcept override;
 
    ara::core::Future<ara::diag::GenericUDSService::OperationOutput> HandleMessage(
        std::uint8_t sid,

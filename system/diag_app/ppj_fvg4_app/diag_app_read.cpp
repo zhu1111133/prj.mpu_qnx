@@ -11,6 +11,24 @@ using diagapp::SID_READ_DID;
 using diagapp::POS_RESP_READ_DID;
 using diagapp::ARRAY_INDEX_0;
 using diagapp::MAX_RESP_BUFFER_SIZE;
+
+namespace {
+
+ara::core::ErrorCode MakeConditionsNotCorrectError()
+{
+    return ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+}
+
+template <typename T>
+ara::core::Future<T> MakeConditionsNotCorrectFuture()
+{
+    ara::core::Promise<T, ara::core::ErrorCode> promise{};
+    promise.SetError(MakeConditionsNotCorrectError());
+    return promise.get_future();
+}
+
+} // namespace
+
 namespace diagapp {
 
 MyReadWrite::MyReadWrite(const ara::core::StringView& root_ctx) :
@@ -53,31 +71,33 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
     ara::diag::CancellationHandler cancellation_handler)
 // PRQA S 2008 --
 {
-    std::ignore = meta_info;
-    std::ignore = cancellation_handler;
+    try {
+        std::ignore = meta_info;
+        std::ignore = cancellation_handler;
 
-    DataIdentifier_MyPort::Output output{};
-  
-    ara::core::Promise<DataIdentifier_MyPort::Output> promise;
+        DataIdentifier_MyPort::Output output{};
 
-     // Try to set OTA flag
-    const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
+        ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
-    if (ret != 0)
-    {
-        // Return NRC (Negative Response Code)
-        promise.SetError(
-            ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect)
-        );
+         // Try to set OTA flag
+        const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
+
+        if (ret != 0)
+        {
+            // Return NRC (Negative Response Code)
+            promise.SetError(MakeConditionsNotCorrectError());
+            return promise.get_future();
+        }
+
+        g_reset_flag = true;
+
+        output.value = 0x00; // success payload
+        promise.set_value(output);
+
         return promise.get_future();
+    } catch (...) {
+        return MakeConditionsNotCorrectFuture<DataIdentifier_MyPort::Output>();
     }
-
-    g_reset_flag = true;
-
-    output.value = 0x00; // success payload
-    promise.set_value(output);
-
-    return promise.get_future();
 
 }
 
@@ -89,39 +109,43 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
-    std::ignore = meta_info;
-    std::ignore = cancellation_handler;
+    try {
+        std::ignore = meta_info;
+        std::ignore = cancellation_handler;
 
-    DataIdentifier_MyPort::Output output{};
-  
-    ara::core::Promise<DataIdentifier_MyPort::Output> promise;
+        DataIdentifier_MyPort::Output output{};
 
-    
+        ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
-    if (ipc_impl::g_ipc_ready == false) {
-       
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+
+
+        if (ipc_impl::g_ipc_ready == false) {
+
+            promise.SetError(MakeConditionsNotCorrectError());
+            return promise.get_future();
+        }
+
+
+        const uint16_t did_to_request = MPU_DID;
+        std::vector<std::uint8_t> request_msg;
+        request_msg.push_back(SID_READ_DID); // SID
+        request_msg.push_back(static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE));
+        request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE));
+
+        std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+        const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
+        if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
+            output.value = response_msg[ARRAY_INDEX_3];
+            promise.set_value(output);
+        } else {
+            promise.SetError(MakeConditionsNotCorrectError());
+        }
+
+
         return promise.get_future();
+    } catch (...) {
+        return MakeConditionsNotCorrectFuture<DataIdentifier_MyPort::Output>();
     }
-
-    
-    const uint16_t did_to_request = MPU_DID;
-    std::vector<std::uint8_t> request_msg;
-    request_msg.push_back(SID_READ_DID); // SID
-    request_msg.push_back(static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE));   
-    request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
-
-    std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
-    if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
-        output.value = response_msg[ARRAY_INDEX_3];
-        promise.set_value(output);
-    } else {
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-    }
-    
-    
-    return promise.get_future();
 }
 // PRQA S 2008 --
 
@@ -132,29 +156,33 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_Active_Session::Read(
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
-    std::ignore = meta_info;
-    std::ignore = cancellation_handler;
+    try {
+        std::ignore = meta_info;
+        std::ignore = cancellation_handler;
 
-    DataIdentifier_MyPort::Output output{};
-  
-    ara::core::Promise<DataIdentifier_MyPort::Output> promise;
+        DataIdentifier_MyPort::Output output{};
 
-    ara::core::Vector<ara::diag::Conversation::ConversationRef> rbdy_session;
-    rbdy_session = ara::diag::Conversation::GetAllConversations();
-    std::uint8_t session = 0U;
-    if(!rbdy_session.empty())
-    {
-        for(ara::diag::Conversation& conversation : rbdy_session)
+        ara::core::Promise<DataIdentifier_MyPort::Output> promise;
+
+        ara::core::Vector<ara::diag::Conversation::ConversationRef> rbdy_session;
+        rbdy_session = ara::diag::Conversation::GetAllConversations();
+        std::uint8_t session = 0U;
+        if(!rbdy_session.empty())
         {
-            session=(std::uint8_t)conversation.GetDiagnosticSession().Value();
+            for(ara::diag::Conversation& conversation : rbdy_session)
+            {
+                session=(std::uint8_t)conversation.GetDiagnosticSession().Value();
+            }
         }
+
+        output.value = session;
+
+        promise.set_value(output);
+
+        return promise.get_future();
+    } catch (...) {
+        return MakeConditionsNotCorrectFuture<DataIdentifier_MyPort::Output>();
     }
-
-    output.value = session;
-
-    promise.set_value(output);
-    
-    return promise.get_future();
 }
 // PRQA S 2008, 3080 --
 

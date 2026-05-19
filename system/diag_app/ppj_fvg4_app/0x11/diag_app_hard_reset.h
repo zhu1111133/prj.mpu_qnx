@@ -1,5 +1,5 @@
-#ifndef DIAG_APP_HARD_RESET_H 
-#define DIAG_APP_HARD_RESET_H
+#ifndef DIAG_APP_PPJ_FVG4_HARD_RESET_H_
+#define DIAG_APP_PPJ_FVG4_HARD_RESET_H_
 
 
 #include <ara/diag/ecu_reset_request.h>
@@ -17,10 +17,8 @@ class EcuResetHardResetHandler
 public:
    
    explicit EcuResetHardResetHandler( const ara::core::StringView& root_ctx );
-
  
    ~EcuResetHardResetHandler() override;
-
    
    ara::core::Future<void> EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler ) override;
 
@@ -36,4 +34,4 @@ private:
 
 } // namespace diagapp
 
-#endif // DIAG_APP_RESET_H
+#endif // DIAG_APP_PPJ_FVG4_HARD_RESET_H_
