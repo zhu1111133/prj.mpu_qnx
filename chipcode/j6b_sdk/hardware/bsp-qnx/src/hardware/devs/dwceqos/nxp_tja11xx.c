@@ -982,7 +982,7 @@ int tja11xx_get_cable_fault(struct dwceqos_softc *sc, struct ifdrv *ifd){
 				printf("CABLE_TEST_VALID is 0x%X\n", value);
 				break;
 			}
-			DELAY(500);
+			DELAY(3000 * 1000);
 			deleayTimes++;
 			if(deleayTimes >= 3)
 			{
@@ -1025,7 +1025,7 @@ int tja11xx_get_cable_fault(struct dwceqos_softc *sc, struct ifdrv *ifd){
 				printf("CABLE_TEST_TDR_VALID is 0x%X\n", value);
 				break;
 			}
-			DELAY(500);
+			DELAY(300 * 1000);
 			deleayTimes++;
 			if(deleayTimes >= 3)
 			{
