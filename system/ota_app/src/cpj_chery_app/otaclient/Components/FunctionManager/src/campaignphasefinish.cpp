@@ -164,15 +164,18 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
         Log_Info(m_paraRef.log) << "CampaignPhaseFinish request system mode change --> normal";
         m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));
 
+        Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode.";
+        //install finished, change 
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 1);   
         // For DoIP, need request one more reboot after activation, and report final succeed after reboot
         // For J6E, OTA case: Finish is triggered by Lion's lionOtaUpdateAndReboot, not automatically, should also reboot system
         const Bool shouldReboot = OtaPersistence::getRebootAfterActivateFlag(m_paraRef.persistence, false);
         if (shouldReboot) {
             OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, true);
-            Log_Info(m_paraRef.log) << "reboot system for Doip";
-            // sleep for notify has enough time before reboot, if only switch update, it should have enough time to connect tester.
-            std::this_thread::sleep_for(std::chrono::seconds(60));
-            m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+            // Log_Info(m_paraRef.log) << "reboot system for Doip";
+            // // sleep for notify has enough time before reboot, if only switch update, it should have enough time to connect tester.
+            // std::this_thread::sleep_for(std::chrono::seconds(60));
+            // m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
         }
         else if (m_rebootByDa) {
             Log_Info(m_paraRef.log) << "reboot system for OTA";

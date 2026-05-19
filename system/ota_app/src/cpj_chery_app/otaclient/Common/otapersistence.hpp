@@ -463,6 +463,25 @@ public:
         const String FLAG{"BlockPartitionSwitchFlagField"};
         return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
     }
+
+    // - test for system mode
+    // enum class ModeType : UInt8
+    // {
+    //     kUpdate = 0,
+    //     kNormal = 1,
+    //     kInvalid = 0xFF,
+    // };
+    static void setSystemMode(const Persistence::Ptr& per, UInt8 value)
+    {
+        const String FLAG{"SystemMode"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+
+    static UInt8 getSystemMode(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"SystemMode"};
+        return per->GetValue(FLAG, defaultValue);
+    }
     
 };
 

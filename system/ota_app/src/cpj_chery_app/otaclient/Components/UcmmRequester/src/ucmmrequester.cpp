@@ -1188,8 +1188,8 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // std::ignore = sleep(2);
             // need to set flag to distinguish StartUpdate/StartRevert/StartActivate phase as we do activate in Update mode now
             OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
-            // //Disable the active flag
-            // OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);
+            //Enable the active flag
+            OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);
             //Increase the programming counter
             const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
             OtaPersistence::setProgrammingDependencyCheckCounter(m_paraRef.persistence, counter + 1);
@@ -1203,12 +1203,12 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             notifyProgress();
 
             // For OTA, should request reboot system by ourself
-            const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
-            if (shouldReboot) {
-                Log_Info(m_paraRef.log) << "reboot system for OTA";
-                getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+            // const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
+            // if (shouldReboot) {
+            Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
+            getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
 
-            }
+            // }
             break;
         }
         else if (upgradeRs == swupdate::com::UpgradeResultType::kPreInstallFailed) {

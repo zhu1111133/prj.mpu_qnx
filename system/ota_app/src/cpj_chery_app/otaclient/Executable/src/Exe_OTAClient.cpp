@@ -46,7 +46,7 @@
 #include "executable.hpp"
 
 //#include "daprovider.hpp"
-//#include "stmrequester.hpp"
+#include "stmrequester.hpp"
 #include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 #include "vehicledatarequester.hpp"
@@ -89,7 +89,7 @@ using bosch::bsw::otaclient::DiagProvider;
 using bosch::bsw::otaclient::FunctionManager;
 using bosch::bsw::otaclient::OtaPersistence;
 //using bosch::bsw::otaclient::SecurityRequester;
-//using bosch::bsw::otaclient::StmRequester;
+using bosch::bsw::otaclient::StmRequester;
 using bosch::bsw::otaclient::UCMMRequester;
 //using bosch::bsw::otaclient::VariantRequester;
 using bosch::bsw::otaclient::VdaRequester;
@@ -191,7 +191,7 @@ int main(int argc, char* argv[])
                 std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
                 std::make_shared<DiagProvider>(parameterRef, std::make_unique<Event>(EventId::EventDiagProvider)),
                 //std::make_shared<DaProvider>(parameterRef, std::make_unique<Event>(EventId::EventDaProvider)),
-                //std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester)),
+                std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester)),
                 std::make_unique<UCMMRequester>(parameterRef, std::make_unique<Event>(EventId::EventUcmmRequester), payloadSize),
                 //std::make_unique<VariantRequester>(parameterRef, std::make_unique<Event>(EventId::EventVariantRequester)),
                 std::make_unique<VehicleDataRequester>(parameterRef, std::make_unique<Event>(EventId::EventVehicleDataRequester)),
