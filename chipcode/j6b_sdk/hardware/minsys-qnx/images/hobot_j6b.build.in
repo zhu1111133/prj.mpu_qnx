@@ -112,29 +112,29 @@
 ################################################################################################
 ## Serial drivers
 ################################################################################################
-[uid=0 gid=0 perms=0755] /sbin/devc-ser8250-dw=../../../install/aarch64le/sbin/devc-ser8250-dw
+[uid=326 gid=326 perms=0755] /sbin/devc-ser8250-dw=../../../install/aarch64le/sbin/devc-ser8250-dw
 
 ################################################################################################
 ## NOR flash driver files
 ################################################################################################
-/sbin/devf-ram=devf-ram
-/usr/bin/flashctl=flashctl
+[uid=391 gid=391 perms=0755] /sbin/devf-ram=devf-ram
+[uid=392 gid=392 perms=0755] /usr/bin/flashctl=flashctl
 
 ################################################################################################
 ## Block drivers
 ################################################################################################
-[uid=0 gid=0 perms=0755] /sbin/devb-sdmmc-hobotj6x=../../../install/aarch64le/sbin/devb-sdmmc-hobotj6x
+[uid=325 gid=325 perms=0755] /sbin/devb-sdmmc-hobotj6x=../../../install/aarch64le/sbin/devb-sdmmc-hobotj6x
 
 ################################################################################################
 ## Block driver support libraries
 ################################################################################################
-/lib/libcam.so.2=libcam.so.2
+[uid=393 gid=393 perms=0644] /lib/libcam.so.2=libcam.so.2
 [type=link]/lib/libcam.so=libcam.so.2
-/lib/dll/io-blk.so=io-blk.so
-/lib/dll/cam-disk.so=cam-disk.so
-/lib/dll/cam-cdrom.so=cam-cdrom.so
-/lib/dll/fs-qnx6.so=fs-qnx6.so
-/lib/dll/fs-dos.so=fs-dos.so
+[uid=394 gid=394 perms=0644] /lib/dll/io-blk.so=io-blk.so
+[uid=395 gid=395 perms=0644] /lib/dll/cam-disk.so=cam-disk.so
+[uid=396 gid=396 perms=0644] /lib/dll/cam-cdrom.so=cam-cdrom.so
+[uid=397 gid=397 perms=0644] /lib/dll/fs-qnx6.so=fs-qnx6.so
+[uid=398 gid=398 perms=0644] /lib/dll/fs-dos.so=fs-dos.so
 
 
 
@@ -259,7 +259,7 @@ fi
 ################################################################################################
 ## Network driver files
 ################################################################################################
-[uid=0 gid=0 perms=644] /lib/dll/devs-em.so=devs-em.so
+[uid=173 gid=173 perms=644] /lib/dll/devs-em.so=devs-em.so
 #/lib/dll/devs-ix.so=devs-ix.so
 #/lib/dll/devs-re.so=devs-re.so
 #/lib/dll/devs-axe.so=devs-axe.so
@@ -268,54 +268,55 @@ fi
 #/lib/dll/devs-smsc.so=devs-smsc.so
 #/lib/dll/devs-dwceqos-diag.so=devs-dwceqos-diag.so
 #/lib/dll/devs-dwceqos-diag.so.sym=devs-dwceqos-diag.so.sym
-[uid=0 gid=0 perms=644] /lib/dll/devs-dwceqos.so=../../../install/aarch64le/lib/dll/devs-dwceqos.so
+[uid=172 gid=172 perms=644] /lib/dll/devs-dwceqos.so=../../../install/aarch64le/lib/dll/devs-dwceqos.so
 #/lib/dll/devs-dwceqos.so.sym=devs-dwceqos.so.sym
 #/lib/dll/devs-eqos.so=../../../install/aarch64le/lib/devs-eqos.so
 
 [uid=0 gid=0 perms=0755] /lib/libpinctrl_client.so.1=../../../install/aarch64le/lib/libpinctrl_client.so.1
-[uid=0 gid=0 perms=644] /usr/lib/libedit.so.0=libedit.so.0
+[uid=100 gid=100 perms=644] /usr/lib/libedit.so.0=libedit.so.0
 [type=link] /usr/lib/libedit.so=libedit.so.0
-[uid=0 gid=0 perms=644] /usr/lib/libexpat.so.2=libexpat.so.2
+[uid=100 gid=100 perms=644] /usr/lib/libexpat.so.2=libexpat.so.2
 [type=link] /usr/lib/libexpat.so=libexpat.so.2
-[uid=0 gid=0 perms=644] /usr/lib/libfdt.so.1=libfdt.so.1
+[uid=100 gid=100 perms=644] /usr/lib/libfdt.so.1=libfdt.so.1
 [type=link] /usr/lib/libfdt.so=libfdt.so.1
-[uid=0 gid=0 perms=644] /usr/lib/librpc.so.2=librpc.so.2
+[uid=100 gid=100 perms=644] /usr/lib/librpc.so.2=librpc.so.2
 [type=link] /usr/lib/librpc.so=librpc.so.2
-[uid=0 gid=0 perms=644] /usr/lib/libxo.so.0=libxo.so.0
+[uid=100 gid=100 perms=644] /usr/lib/libxo.so.0=libxo.so.0
 [type=link] /usr/lib/libxo.so=libxo.so.0
-[uid=0 gid=0 perms=644] /lib/libsocket.so.4=libsocket.so.4
+[uid=100 gid=100 perms=644] /lib/libsocket.so.4=libsocket.so.4
 [type=link] /lib/libsocket.so=libsocket.so.4
-[uid=0 gid=0 perms=644] /lib/libjail.so.1=libjail.so.1
+[uid=100 gid=100 perms=644] /lib/libjail.so.1=libjail.so.1
 [type=link] /lib/libjail.so=libjail.so.1
-[uid=0 gid=0 perms=644] /lib/dll/mods-phy.so=mods-phy.so
-[uid=0 gid=0 perms=644] /lib/dll/mods-pci.so=mods-pci.so
-[uid=0 gid=0 perms=644] /lib/dll/mods-usb.so=mods-usb.so
-[uid=0 gid=0 perms=644] /lib/dll/mods-fdt.so=../../../install/aarch64le/lib/mods-fdt.so
-[uid=0 gid=0 perms=644] /lib/dll/mods-phy_fdt.so=../../../install/aarch64le/lib/mods-phy_fdt.so
+[uid=182 gid=182 perms=644] /lib/dll/mods-phy.so=mods-phy.so
+[uid=179 gid=179 perms=644] /lib/dll/mods-pci.so=mods-pci.so
+[uid=186 gid=186 perms=644] /lib/dll/mods-usb.so=mods-usb.so
+[uid=178 gid=178 perms=644] /lib/dll/mods-fdt.so=../../../install/aarch64le/lib/mods-fdt.so
+[uid=185 gid=185 perms=644] /lib/dll/mods-phy_fdt.so=../../../install/aarch64le/lib/mods-phy_fdt.so
 
-[uid=0 gid=0 perms=644] /lib/dll/mods-phy-diag.so=mods-phy-diag.so
-[uid=0 gid=0 perms=644] /lib/dll/mods-fdt-diag.so=mods-fdt-diag.so
-[uid=0 gid=0 perms=644] /lib/dll/mods-phy_fdt-diag.so=mods-phy_fdt-diag.so
+[uid=180 gid=180 perms=644] /lib/dll/mods-phy-diag.so=mods-phy-diag.so
+[uid=176 gid=176 perms=644] /lib/dll/mods-fdt-diag.so=mods-fdt-diag.so
+[uid=183 gid=183 perms=644] /lib/dll/mods-phy_fdt-diag.so=mods-phy_fdt-diag.so
 
-[uid=0 gid=0 perms=755] /sbin/eth_ip_cfg=../../../install/etc/eth/eth_ip_cfg.sh
-[uid=0 gid=0 perms=755] /sbin/start_sshd=../../../install/etc/eth/ssh-server.sh
-[uid=0 gid=0 perms=755] /sbin/eth_ready=../../../install/etc/eth/eth_ready.sh
+[uid=327 gid=327 perms=755] /sbin/eth_ip_cfg=../../../install/etc/eth/eth_ip_cfg.sh
+[uid=6030 gid=6030 perms=755] /sbin/start_sshd=../../../install/etc/eth/ssh-server.sh
+[uid=328 gid=328 perms=755] /sbin/eth_ready=../../../install/etc/eth/eth_ready.sh
 
-[uid=0 gid=0 perms=755] /usr/sbin/ptpd2=ptpd2
+[uid=370 gid=370 perms=755] /usr/sbin/ptpd2=ptpd2
 
-[uid=0 gid=0 perms=644] /etc/hosts=../../../install/etc/hosts
-[uid=0 gid=0 perms=644] /etc/netconfig=../../../install/etc/netconfig
-[uid=0 gid=0 perms=644] /etc/protocols=../../../install/etc/protocols
-[uid=0 gid=0 perms=644] /etc/services=../../../install/etc/services
-[uid=0 gid=0 perms=644] /etc/version=../../../install/etc/version
-[uid=0 gid=0 perms=644] /etc/hb_sdk_version=../../../install/etc/hb_sdk_version
-[uid=0 gid=0 perms=644] /etc/runtime_config=../../../install/etc/runtime_config
-[uid=0 gid=0 perms=644] /etc/pf.os=../../../install/etc/pf.os
-[uid=0 gid=0 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
+[uid=156 gid=156 perms=644] /etc/hosts=../../../install/etc/hosts
+[uid=163 gid=163 perms=644] /etc/netconfig=../../../install/etc/netconfig
+[uid=165 gid=165 perms=644] /etc/protocols=../../../install/etc/protocols
+[uid=167 gid=167 perms=644] /etc/services=../../../install/etc/services
+[uid=170 gid=170 perms=644] /etc/version=../../../install/etc/version
+[uid=155 gid=155 perms=644] /etc/hb_sdk_version=../../../install/etc/hb_sdk_version
+[uid=166 gid=166 perms=644] /etc/runtime_config=../../../install/etc/runtime_config
+[uid=6011 gid=6011 perms=644] /etc/pf.os=../../../install/etc/pf.os
+[uid=6010 gid=6010 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
 [uid=0 gid=0 perms=644] /etc/pf_bosch.conf=../../../install/etc/pf_bosch.conf
 @RELEASE_ONLY@ [uid=0 gid=0 perms=644] /etc/pf_plant.conf=../../../install/etc/pf_plant.conf
-[uid=0 gid=0 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
-[uid=0 gid=0 perms=755] /usr/bin/safety_check.sh=../../../install/aarch64le/bin/safety_check.sh
+[uid=169 gid=169 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
+[uid=361 gid=361 perms=755] /usr/bin/safety_check.sh=../../../install/aarch64le/bin/safety_check.sh
+
 ################################################################################################
 ## PCI
 ################################################################################################
@@ -331,14 +332,14 @@ fi
 ################################################################################################
 ## Network services (ssh and dhcpcd) support
 ################################################################################################
-[uid=0 gid=0 perms=0755] /usr/sbin/sshd=sshd
+[uid=6030 gid=6030 perms=0755] /usr/sbin/sshd=sshd
 
-[uid=0 gid=0 perms=0755] /usr/libexec/sftp-server=${QNX_TARGET}/aarch64le/usr/libexec/sftp-server
-[uid=0 gid=0 perms=0755] /usr/libexec/sshd-session=${QNX_TARGET}/aarch64le/usr/libexec/sshd-session
+[uid=6030 gid=6030 perms=0755] /usr/libexec/sftp-server=${QNX_TARGET}/aarch64le/usr/libexec/sftp-server
+[uid=6030 gid=6030 perms=0755] /usr/libexec/sshd-session=${QNX_TARGET}/aarch64le/usr/libexec/sshd-session
 
-[uid=0 gid=0 perms=0755] /usr/bin/scp=scp
-[uid=0 gid=0 perms=0755] /usr/bin/ssh=ssh
-[uid=0 gid=0 perms=0755] /usr/bin/ssh-keygen=ssh-keygen
+[uid=6030 gid=6030 perms=0755] /usr/bin/scp=scp
+[uid=6030 gid=6030 perms=0755] /usr/bin/ssh=ssh
+[uid=6030 gid=6030 perms=0755] /usr/bin/ssh-keygen=ssh-keygen
 
 
 [type=link] /etc/ssh = /dev/shmem
@@ -356,16 +357,16 @@ fi
 ################################################################################################
 [+raw]/lib/libqh.so.1=libqh.so
 [type=link]/lib/libqh.so=libqh.so.1
-[uid=0 gid=0 perms=644] /lib/libregex.so.1=libregex.so.1
+[uid=100 gid=100 perms=644] /lib/libregex.so.1=libregex.so.1
 [type=link] /lib/libregex.so=libregex.so.1
-[uid=0 gid=0 perms=644] /lib/libsecpol.so.1=libsecpol.so.1
+[uid=100 gid=100 perms=644] /lib/libsecpol.so.1=libsecpol.so.1
 [type=link] /lib/libsecpol.so=libsecpol.so.1
-[uid=0 gid=0 perms=644] /lib/dll/qcrypto-openssl-3.so=qcrypto-openssl-3.so
-[uid=0 gid=0 perms=644] /usr/lib/libcrypto.so.3=libcrypto.so.3
+[uid=100 gid=100 perms=644] /lib/dll/qcrypto-openssl-3.so=qcrypto-openssl-3.so
+[uid=100 gid=100 perms=644] /usr/lib/libcrypto.so.3=libcrypto.so.3
 [type=link] /usr/lib/libcrypto.so=libcrypto.so.3
-[uid=0 gid=0 perms=644] /usr/lib/libqcrypto.so.1.0=libqcrypto.so.1.0
+[uid=100 gid=100 perms=644] /usr/lib/libqcrypto.so.1.0=libqcrypto.so.1.0
 [type=link] /usr/lib/libqcrypto.so=libqcrypto.so.1.0
-[uid=0 gid=0 perms=644] /usr/lib/libssl.so.3=libssl.so.3
+[uid=100 gid=100 perms=644] /usr/lib/libssl.so.3=libssl.so.3
 [type=link] /usr/lib/libssl.so=libssl.so.3
 [uid=0 gid=0 perms=0555] /lib/dll/secpol-preload.so=secpol-preload.so  # only for debug (additional lib due to secpolgenerate)
 [type=link uid=0 gid=0] /lib/libsecpol-gen.so=/lib/libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
@@ -375,7 +376,7 @@ fi
 ################################################################################################
 ## libqcrypto support
 ################################################################################################
-[uid=0 gid=0 perms=0644] /etc/qcrypto.conf = {
+[uid=6013 gid=6013 perms=0644] /etc/qcrypto.conf = {
 openssl-3     tags=*
 }
 
@@ -383,111 +384,426 @@ openssl-3     tags=*
 ## Security files
 ################################################################################################
 
-[uid=0 gid=0 perms=0644] /etc/passwd = {
+[uid=164 gid=164 perms=0644] /etc/passwd = {
 root::0:0:Superuser:/root:/bin/sh
 sshd::15:6:sshd:/var/chroot/sshd:/bin/false
 qnxuser:x:1000:1000:QNX User:/home/qnxuser:/bin/sh
 qnxdriver:x:1001:1001:QNX User:/home/qnxdriver:/bin/sh
+p_slogger2_u:x:6020:6020::false:nologin
+p_random_u:x:6133:6133::false:nologin
+p_mqueue_u:x:6020:6020::false:nologin
+p_pipe_u:x:6020:6020::false:nologin
+p_devb-sdmmc-hobotj6x_u:x:325:325::false:nologin
+p_devb-ram_u:x:6140:6140::false:nologin
+p_hb_powman_server_u:x:6080:6080::false:nologin
+p_reboot_ipc_u:x:6090:6090::false:nologin
+p_chkqnx6fs_u:x:6139:6139::false:nologin
+p_mkqnx6fs_u:x:6138:6138::false:nologin
+p_mount_u:x:6133:6133::false:nologin
+p_shared_libs_u:x:100:100::false:nologin
+p_ps_u:x:141:141::false:nologin
+p_rawps_u:x:142:142::false:nologin
+p_server-monitor_u:x:145:145::false:nologin
+p_group_u:x:154:154::false:nologin
+p_hb_sdk_version_u:x:155:155::false:nologin
+p_hosts_u:x:156:156::false:nologin
+p_openssl_cnf_u:x:161:161::false:nologin
+p_optee_setup_u:x:162:162::false:nologin
+p_netconfig_u:x:163:163::false:nologin
+p_etc_passwd_u:x:164:164::false:nologin
+p_protocols_u:x:165:165::false:nologin
+p_runtime_config_u:x:166:166::false:nologin
+p_services_u:x:167:167::false:nologin
+p_shadow_u:x:168:168::false:nologin
+p_init_qnx_u:x:169:169::false:nologin
+p_version_u:x:170:170::false:nologin
+p_devs-dwceqos_u:x:172:172::false:nologin
+p_devs-em_u:x:173:173::false:nologin
+p_libj6e-mdma_u:x:174:174::false:nologin
+p_libj6e-pdma_u:x:175:175::false:nologin
+p_mods-fdt-diag_u:x:176:176::false:nologin
+p_mods-fdt-diag_sym_u:x:177:177::false:nologin
+p_mods-fdt_u:x:178:178::false:nologin
+p_mods-pci_u:x:179:179::false:nologin
+p_mods-phy-diag_u:x:180:180::false:nologin
+p_mods-phy-diag_sym_u:x:181:181::false:nologin
+p_mods-phy_u:x:182:182::false:nologin
+p_mods-phy_fdt-diag_u:x:183:183::false:nologin
+p_mods-phy_fdt-diag_sym_u:x:184:184::false:nologin
+p_mods-phy_fdt_u:x:185:185::false:nologin
+p_mods-usb_u:x:186:186::false:nologin
+p_libcjson_u:x:205:205::false:nologin
+p_libdevc_stl_u:x:208:208::false:nologin
+p_libdiaglib_u:x:210:210::false:nologin
+p_libfusa-driver_u:x:219:219::false:nologin
+p_libgpio_stl_u:x:224:224::false:nologin
+p_libhbipcfhal_u:x:227:227::false:nologin
+p_libhbtimesynchal_u:x:231:231::false:nologin
+p_libhost-prov_u:x:233:233::false:nologin
+p_libhpatchz_u:x:235:235::false:nologin
+p_libhsm-prov_u:x:237:237::false:nologin
+p_libinterrupt_u:x:245:245::false:nologin
+p_libminizip_u:x:259:259::false:nologin
+p_libmiscfs_u:x:261:261::false:nologin
+p_libota_common_u:x:268:268::false:nologin
+p_libregmap_u:x:278:278::false:nologin
+p_librpmsg_u:x:280:280::false:nologin
+p_libupdate_u:x:296:296::false:nologin
+p_boardinfo_u:x:317:317::false:nologin
+p_devc-ser8250-dw_u:x:326:326::false:nologin
+p_eth_ip_cfg_u:x:327:327::false:nologin
+p_eth_ready_u:x:328:328::false:nologin
+p_fusa_u:x:329:329::false:nologin
+p_regmap_u:x:347:347::false:nologin
+p_openssl_bin_u:x:360:360::false:nologin
+p_safety_check_u:x:361:361::false:nologin
+p_stty_u:x:362:362::false:nologin
+p_libfscrypto_u:x:366:366::false:nologin
+p_ptpd2_u:x:370:370::false:nologin
+p_rootdir_u:x:371:371::false:nologin
+p_etc_u:x:372:372::false:nologin
+p_home_u:x:373:373::false:nologin
+p_lib_u:x:374:374::false:nologin
+p_root_home_u:x:375:375::false:nologin
+p_usr_u:x:376:376::false:nologin
+p_usr_lib_u:x:377:377::false:nologin
+p_var_u:x:378:378::false:nologin
+p_mnt_u:x:379:379::false:nologin
+p_boot_u:x:380:380::false:nologin
+p_qnx6fs_u:x:381:381::false:nologin
+p_system_u:x:382:382::false:nologin
+p_asw_u:x:383:383::false:nologin
+p_app_param_u:x:384:384::false:nologin
+p_map_u:x:385:385::false:nologin
+p_ota_dir_u:x:386:386::false:nologin
+p_userdata_u:x:387:387::false:nologin
+p_backhaul_u:x:388:388::false:nologin
+p_nfs_u:x:389:389::false:nologin
+p_opt_u:x:390:390::false:nologin
+p_devf-ram_u:x:391:391::false:nologin
+p_flashctl_u:x:392:392::false:nologin
+p_libcam_u:x:393:393::false:nologin
+p_io-blk_u:x:394:394::false:nologin
+p_cam-disk_u:x:395:395::false:nologin
+p_cam-cdrom_u:x:396:396::false:nologin
+p_fs-qnx6_u:x:397:397::false:nologin
+p_fs-dos_u:x:398:398::false:nologin
+p_storage_server_u:x:399:399::false:nologin
+p_libof_u:x:426:426::false:nologin
+p_spi_conf_u:x:433:433::false:nologin
+p_init_scripts_u:x:6002:6002::false:nologin
+p_login_u:x:6007:6007::false:nologin
+p_pam_passwd_u:x:6008:6008::false:nologin
+p_su_u:x:6009:6009::false:nologin
+p_secpol_u:x:6010:6010::false:nologin
+p_pf_os_u:x:6011:6011::false:nologin
+p_qcrypto_u:x:6013:6013::false:nologin
+p_libhb_powman_u:x:6018:6018::false:nologin
+p_libhb_shutdown_u:x:6019:6019::false:nologin
+p_hb_st_server_u:x:6027:6027::false:nologin
+p_sshd_service_u:x:6030:6030::false:nologin
+p_ota_tool_u:x:6032:6032::false:nologin
+p_provision_tool_u:x:6036:6036::false:nologin
+p_aonreg_write_cmd_u:x:6051:6051::false:nologin
+p_mcu_abort_ota_u:x:6052:6052::false:nologin
+p_mcu_post_ota_u:x:6053:6053::false:nologin
+p_mcu_pre_reboot_u:x:6054:6054::false:nologin
+p_mcu_start_ota_u:x:6055:6055::false:nologin
+p_misc_write_cmd_u:x:6056:6056::false:nologin
+p_other_a2b_cmd_u:x:6057:6057::false:nologin
+p_other_b2a_cmd_u:x:6058:6058::false:nologin
+p_ota_public_key_u:x:6059:6059::false:nologin
+p_hb_powman_bridge_u:x:6079:6079::false:nologin
+p_hb_reboot_u:x:6081:6081::false:nologin
+p_pam_d_u:x:6094:6094::false:nologin
+p_var_chroot_u:x:6095:6095::false:nologin
+p_var_chroot_sshd_u:x:6096:6096::false:nologin
+p_sshd_config_u:x:6097:6097::false:nologin
+p_ssh_host_key_u:x:6098:6098::false:nologin
+p_ssh_host_key_pub_u:x:6099:6099::false:nologin
+p_esh_u:x:6100:6100::false:nologin
+p_confstr_u:x:6101:6101::false:nologin
+p_df_u:x:6102:6102::false:nologin
+p_hostname_u:x:6103:6103::false:nologin
+p_on_u:x:6106:6106::false:nologin
+p_pidin_u:x:6107:6107::false:nologin
+p_slay_u:x:6108:6108::false:nologin
+p_slog2info_u:x:6109:6109::false:nologin
+p_getconf_u:x:6122:6122::false:nologin
+p_hd_u:x:6123:6123::false:nologin
+p_ldd_u:x:6124:6124::false:nologin
+p_setconf_u:x:6125:6125::false:nologin
+p_top_u:x:6126:6126::false:nologin
+p_use_u:x:6127:6127::false:nologin
+p_vi_u:x:6128:6128::false:nologin
+p_tr_u:x:6129:6129::false:nologin
+p_dumper_u:x:6130:6130::false:nologin
+p_coreinfo_u:x:6132:6132::false:nologin
+p_tracelogger_u:x:6134:6134::false:nologin
+p_traceprinter_u:x:6135:6135::false:nologin
+p_pted_u:x:6136:6136::false:nologin
+p_awk_u:x:6137:6137::false:nologin
+p_devmem_u:x:6141:6141::false:nologin
+p_uptime_u:x:6142:6142::false:nologin
+p_profile_u:x:6144:6144::false:nologin
 }
 
 ## Enabled Username/Password: root/root, qnxuser/qnxuser, qnxdriver/qnxdriver
-[uid=0 gid=0 perms=0644] /etc/shadow = {
+[uid=168 gid=168 perms=0644] /etc/shadow = {
 qnxuser:@S@HZERXjgixvb3157FFeraShhvTVw+10ccUtVUVZbi0fUwpzlzBZFw5gHiFd1XHKit8D39Whe749XAY8fV4P5ANQ==@Y2ZlOTg3M2RhNTM4Y2M2ODY0OWZhODdiNDRkMmU5Nzg=:1468488235:0:0
 qnxdriver:@S@abyDu4uYQzxGmecjYZbFFqqfKXO2uLnBAq3z/Wcac+H2HZ2djCwdIHC8HZ7qiQ77utM4NPQ0ba5jvjfoedgI2Q==@C/b8DvC8VOgbtyMKpclDzA==:1748955393:0:0:0:0:0:0
 }
 
-[uid=0 gid=0 perms=0644] /etc/group = {
+[uid=154 gid=154 perms=0644] /etc/group = {
 root:x:0:root
 sshd:x:6:
 qnxuser:x:1000
 qnxdriver:x:1001
+p_slogger2_g:x:6020:
+p_random_g:x:6133:
+p_mqueue_g:x:6020:
+p_pipe_g:x:6020:
+p_devb-sdmmc-hobotj6x_g:x:325:
+p_devb-ram_g:x:6140:
+p_hb_powman_server_g:x:6080:
+p_reboot_ipc_g:x:6090:
+p_mkqnx6fs_g:x:6138:
+p_chkqnx6fs_g:x:6139:
+p_mount_g:x:6133:
+p_shared_libs_g:x:100:
+p_ps_g:x:141:
+p_rawps_g:x:142:
+p_server-monitor_g:x:145:
+p_group_g:x:154:
+p_hb_sdk_version_g:x:155:
+p_hosts_g:x:156:
+p_openssl_cnf_g:x:161:
+p_optee_setup_g:x:162:
+p_netconfig_g:x:163:
+p_etc_passwd_g:x:164:
+p_protocols_g:x:165:
+p_runtime_config_g:x:166:
+p_services_g:x:167:
+p_shadow_g:x:168:
+p_init_qnx_g:x:169:
+p_version_g:x:170:
+p_devs-dwceqos_g:x:172:
+p_devs-em_g:x:173:
+p_libj6e-mdma_g:x:174:
+p_libj6e-pdma_g:x:175:
+p_mods-fdt-diag_g:x:176:
+p_mods-fdt-diag_sym_g:x:177:
+p_mods-fdt_g:x:178:
+p_mods-pci_g:x:179:
+p_mods-phy-diag_g:x:180:
+p_mods-phy-diag_sym_g:x:181:
+p_mods-phy_g:x:182:
+p_mods-phy_fdt-diag_g:x:183:
+p_mods-phy_fdt-diag_sym_g:x:184:
+p_mods-phy_fdt_g:x:185:
+p_mods-usb_g:x:186:
+p_libcjson_g:x:205:
+p_libdevc_stl_g:x:208:
+p_libdiaglib_g:x:210:
+p_libfusa-driver_g:x:219:
+p_libgpio_stl_g:x:224:
+p_libhbipcfhal_g:x:227:
+p_libhbtimesynchal_g:x:231:
+p_libhost-prov_g:x:233:
+p_libhpatchz_g:x:235:
+p_libhsm-prov_g:x:237:
+p_libinterrupt_g:x:245:
+p_libminizip_g:x:259:
+p_libmiscfs_g:x:261:
+p_libota_common_g:x:268:
+p_libregmap_g:x:278:
+p_librpmsg_g:x:280:
+p_libupdate_g:x:296:
+p_boardinfo_g:x:317:
+p_devc-ser8250-dw_g:x:326:
+p_eth_ip_cfg_g:x:327:
+p_eth_ready_g:x:328:
+p_fusa_g:x:329:
+p_regmap_g:x:347:
+p_openssl_bin_g:x:360:
+p_safety_check_g:x:361:
+p_stty_g:x:362:
+p_libfscrypto_g:x:366:
+p_ptpd2_g:x:370:
+p_rootdir_g:x:371:
+p_etc_g:x:372:
+p_home_g:x:373:
+p_lib_g:x:374:
+p_root_home_g:x:375:
+p_usr_g:x:376:
+p_usr_lib_g:x:377:
+p_var_g:x:378:
+p_mnt_g:x:379:
+p_boot_g:x:380:
+p_qnx6fs_g:x:381:
+p_system_g:x:382:
+p_asw_g:x:383:
+p_app_param_g:x:384:
+p_map_g:x:385:
+p_ota_dir_g:x:386:
+p_userdata_g:x:387:
+p_backhaul_g:x:388:
+p_nfs_g:x:389:
+p_opt_g:x:390:
+p_devf-ram_g:x:391:
+p_flashctl_g:x:392:
+p_libcam_g:x:393:
+p_io-blk_g:x:394:
+p_cam-disk_g:x:395:
+p_cam-cdrom_g:x:396:
+p_fs-qnx6_g:x:397:
+p_fs-dos_g:x:398:
+p_storage_server_g:x:399:
+p_libof_g:x:426:
+p_spi_conf_g:x:433:
+p_init_scripts_g:x:6002:
+p_login_g:x:6007:
+p_pam_passwd_g:x:6008:
+p_su_g:x:6009:
+p_secpol_g:x:6010:
+p_pf_os_g:x:6011:
+p_qcrypto_g:x:6013:
+p_libhb_powman_g:x:6018:
+p_libhb_shutdown_g:x:6019:
+p_hb_st_server_g:x:6027:
+p_sshd_service_g:x:6030:
+p_ota_tool_g:x:6032:
+p_provision_tool_g:x:6036:
+p_aonreg_write_cmd_g:x:6051:
+p_mcu_abort_ota_g:x:6052:
+p_mcu_post_ota_g:x:6053:
+p_mcu_pre_reboot_g:x:6054:
+p_mcu_start_ota_g:x:6055:
+p_misc_write_cmd_g:x:6056:
+p_other_a2b_cmd_g:x:6057:
+p_other_b2a_cmd_g:x:6058:
+p_ota_public_key_g:x:6059:
+p_hb_powman_bridge_g:x:6079:
+p_hb_reboot_g:x:6081:
+p_pam_d_g:x:6094:
+p_var_chroot_g:x:6095:
+p_var_chroot_sshd_g:x:6096:
+p_sshd_config_g:x:6097:
+p_ssh_host_key_g:x:6098:
+p_ssh_host_key_pub_g:x:6099:
+p_esh_g:x:6100:
+p_confstr_g:x:6101:
+p_df_g:x:6102:
+p_hostname_g:x:6103:
+p_on_g:x:6106:
+p_pidin_g:x:6107:
+p_slay_g:x:6108:
+p_slog2info_g:x:6109:
+p_getconf_g:x:6122:
+p_hd_g:x:6123:
+p_ldd_g:x:6124:
+p_setconf_g:x:6125:
+p_top_g:x:6126:
+p_use_g:x:6127:
+p_vi_g:x:6128:
+p_tr_g:x:6129:
+p_dumper_g:x:6130:
+p_coreinfo_g:x:6132:
+p_tracelogger_g:x:6134:
+p_traceprinter_g:x:6135:
+p_pted_g:x:6136:
+p_awk_g:x:6137:
+p_devmem_g:x:6141:
+p_uptime_g:x:6142:
+p_profile_g:x:6144:
 }
 
 ################################################################################################
 ## PAM configurations addon build file
 ################################################################################################
-[uid=0 gid=0 type=dir dperms=0755] /
-[uid=0 gid=0 type=dir dperms=0755] /etc
-[uid=0 gid=0 type=dir dperms=0755] /etc/pam.d
-[uid=0 gid=0 type=dir dperms=0755] /home
+[uid=371 gid=371 type=dir dperms=0755] /
+[uid=372 gid=372 type=dir dperms=0755] /etc
+[uid=6094 gid=6094 type=dir dperms=0755] /etc/pam.d
+[uid=373 gid=373 type=dir dperms=0755] /home
 [uid=1000 gid=1000 type=dir dperms=0755] /home/qnxuser
 [uid=1001 gid=1001 type=dir dperms=0755] /home/qnxdriver
-[uid=0 gid=0 type=dir dperms=0755] /lib
-[uid=0 gid=0 type=dir dperms=0700] /root
-[uid=0 gid=0 type=dir dperms=0755] /usr
-[uid=0 gid=0 type=dir dperms=0755] /usr/lib
+[uid=374 gid=374 type=dir dperms=0755] /lib
+[uid=375 gid=375 type=dir dperms=0700] /root
+[uid=376 gid=376 type=dir dperms=0755] /usr
+[uid=377 gid=377 type=dir dperms=0755] /usr/lib
 [uid=0 gid=0 type=dir dperms=0755] /var
 [uid=0 gid=0 type=dir dperms=0755] /var/chroot
 [uid=0 gid=0 type=dir dperms=0755] /var/chroot/sshd
-[uid=0 gid=0 type=dir dperms=0755] /mnt
+[uid=379 gid=379 type=dir dperms=0755] /mnt
 
-[uid=0 gid=0 perms=0644] /etc/pam.d/login=${QNX_TARGET}/etc/pam.d/login
-[uid=0 gid=0 perms=0644] /etc/pam.d/passwd=${QNX_TARGET}/etc/pam.d/passwd
-[uid=0 gid=0 perms=0644] /etc/pam.d/su=${QNX_TARGET}/etc/pam.d/su
+[uid=6007 gid=6007 perms=0644] /etc/pam.d/login=${QNX_TARGET}/etc/pam.d/login
+[uid=6008 gid=6008 perms=0644] /etc/pam.d/passwd=${QNX_TARGET}/etc/pam.d/passwd
+[uid=6009 gid=6009 perms=0644] /etc/pam.d/su=${QNX_TARGET}/etc/pam.d/su
 
-[uid=0 gid=0 perms=0755] /usr/lib/libpam.so.2=libpam.so.2
+[uid=100 gid=100 perms=0755] /usr/lib/libpam.so.2=libpam.so.2
 [type=link] /usr/lib/libpam.so=libpam.so.2
-[uid=0 gid=0 perms=0755] /usr/lib/pam_deny.so.2=pam_deny.so.2
+[uid=100 gid=100 perms=0755] /usr/lib/pam_deny.so.2=pam_deny.so.2
 [type=link] /usr/lib/pam_deny.so=pam_deny.so.2
-[uid=0 gid=0 perms=0755] /usr/lib/pam_echo.so.2=pam_echo.so.2
+[uid=100 gid=100 perms=0755] /usr/lib/pam_echo.so.2=pam_echo.so.2
 [type=link] /usr/lib/pam_echo.so=pam_echo.so.2
-[uid=0 gid=0 perms=0755] /usr/lib/pam_exec.so.2=pam_exec.so.2
+[uid=100 gid=100 perms=0755] /usr/lib/pam_exec.so.2=pam_exec.so.2
 [type=link] /usr/lib/pam_exec.so=pam_exec.so.2
-[uid=0 gid=0 perms=0755] /usr/lib/pam_group.so.2=pam_group.so.2
+[uid=100 gid=100 perms=0755] /usr/lib/pam_group.so.2=pam_group.so.2
 [type=link] /usr/lib/pam_group.so=pam_group.so.2
-[uid=0 gid=0 perms=0755] /usr/lib/pam_permit.so.2=pam_permit.so.2
+[uid=100 gid=100 perms=0755] /usr/lib/pam_permit.so.2=pam_permit.so.2
 [type=link] /usr/lib/pam_permit.so=pam_permit.so.2
-[uid=0 gid=0 perms=0755] /usr/lib/pam_qnx.so.2=pam_qnx.so.2
+[uid=100 gid=100 perms=0755] /usr/lib/pam_qnx.so.2=pam_qnx.so.2
 [type=link] /usr/lib/pam_qnx.so=pam_qnx.so.2
-[uid=0 gid=0 perms=0755] /usr/lib/pam_rootok.so.2=pam_rootok.so.2
+[uid=100 gid=100 perms=0755] /usr/lib/pam_rootok.so.2=pam_rootok.so.2
 [type=link] /usr/lib/pam_rootok.so=pam_rootok.so.2
-[uid=0 gid=0 perms=0755] /usr/lib/pam_secpol.so.2=pam_secpol.so.2
+[uid=100 gid=100 perms=0755] /usr/lib/pam_secpol.so.2=pam_secpol.so.2
 [type=link] /usr/lib/pam_secpol.so=pam_secpol.so.2
-[uid=0 gid=0 perms=0755] /usr/lib/pam_self.so.2=pam_self.so.2
+[uid=100 gid=100 perms=0755] /usr/lib/pam_self.so.2=pam_self.so.2
 [type=link] /usr/lib/pam_self.so=pam_self.so.2
-[uid=0 gid=0 perms=0744] /etc/init.d/mountall.sh = ../../../install/etc/init.d/mountall.sh
-[uid=0 gid=0 perms=0744] /etc/init.d/hobot-appinit.sh = ../../../install/etc/init.d/hobot-appinit.sh
-[uid=0 gid=0 perms=0744] /etc/init.d/hobot-log-service.sh = ../../../install/etc/init.d/hobot-log-service.sh
-[uid=0 gid=0 perms=0744] /etc/init.d/ec_public_key.pem = ../../../device/horizon/j6/secure_keys_files/qtd_keys/ec_public_key.pem
-[uid=0 gid=0 perms=0744] /etc/init.d/ec_public_key_kms.pem = ../../../install/etc/qtd_pub_key/ec_public_key_kms.pem
-[uid=0 gid=0 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
-[uid=0 gid=0 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
-[uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
+
+[uid=6002 gid=6002 perms=0744] /etc/init.d/mountall.sh = ../../../install/etc/init.d/mountall.sh
+[uid=6002 gid=6002 perms=0744] /etc/init.d/hobot-appinit.sh = ../../../install/etc/init.d/hobot-appinit.sh
+[uid=6002 gid=6002 perms=0744] /etc/init.d/hobot-log-service.sh = ../../../install/etc/init.d/hobot-log-service.sh
+[uid=6002 gid=6002 perms=0744] /etc/init.d/ec_public_key.pem = ../../../device/horizon/j6/secure_keys_files/qtd_keys/ec_public_key.pem
+[uid=6002 gid=6002 perms=0744] /etc/init.d/ec_public_key_kms.pem = ../../../install/etc/qtd_pub_key/ec_public_key_kms.pem
+[uid=6002 gid=6002 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
+[uid=6002 gid=6002 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
+[uid=6002 gid=6002 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall.sh
 @RELEASE_ONLY@ [uid=0 gid=0 perms=0744] /etc/init.d/firewallplant.sh = ../../../install/etc/init.d/firewallplant.sh
-[uid=0 gid=0 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap
+[uid=347 gid=347 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap
 
 # for emmc booting and root fs mount
-[uid=0 gid=0 type=dir dperms=0755] /boot
-[uid=0 gid=0 type=dir dperms=0755] /qnx6fs
-[uid=0 gid=0 type=dir dperms=0755] /system
-[uid=0 gid=0 type=dir dperms=0755] /asw
-[uid=0 gid=0 type=dir dperms=0755] /app_param
-[uid=0 gid=0 type=dir dperms=0755] /map
-[uid=0 gid=0 type=dir dperms=0755] /ota
-[uid=0 gid=0 type=dir dperms=0755] /userdata
-[uid=0 gid=0 type=dir dperms=0755] /backhaul
-[uid=0 gid=0 type=dir dperms=0755] /nfs
-[uid=0 gid=0 type=dir dperms=0755] /opt
+[uid=380 gid=380 type=dir dperms=0755] /boot
+[uid=381 gid=381 type=dir dperms=0755] /qnx6fs
+[uid=382 gid=382 type=dir dperms=0755] /system
+[uid=383 gid=383 type=dir dperms=0755] /asw
+[uid=384 gid=384 type=dir dperms=0755] /app_param
+[uid=385 gid=385 type=dir dperms=0755] /map
+[uid=386 gid=386 type=dir dperms=0755] /ota
+[uid=387 gid=387 type=dir dperms=0755] /userdata
+[uid=388 gid=388 type=dir dperms=0755] /backhaul
+[uid=389 gid=389 type=dir dperms=0755] /nfs
+[uid=390 gid=390 type=dir dperms=0755] /opt
 
 ################################################################################################
 ## Shared libraries for logging and debugging
 ################################################################################################
-[uid=0 gid=0 perms=644] /lib/libslog2parse.so.1=libslog2parse.so.1
+[uid=100 gid=100 perms=644] /lib/libslog2parse.so.1=libslog2parse.so.1
 [type=link] /lib/libslog2parse.so=libslog2parse.so.1
-[uid=0 gid=0 perms=644] /lib/libslog2shim.so.1=libslog2shim.so.1
+[uid=100 gid=100 perms=644] /lib/libslog2shim.so.1=libslog2shim.so.1
 [type=link] /lib/libslog2shim.so=libslog2shim.so.1
 [+raw]/lib/libslog2.so.1=libslog2.so
 [type=link]/lib/libslog2.so=libslog2.so.1
-[uid=0 gid=0 perms=644] /lib/libtracelog.so.1=libtracelog.so.1
+[uid=0 gid=0 perms=0555] /lib/libtracelog.so.1=libtracelog.so.1
 [type=link] /lib/libtracelog.so=libtracelog.so.1
-[uid=0 gid=0 perms=644] /lib/libunwind.so.8=libunwind.so.8
+[uid=100 gid=100 perms=644] /lib/libunwind.so.8=libunwind.so.8
 [type=link] /lib/libunwind.so=libunwind.so.8
-[uid=0 gid=0 perms=644] /lib/libunwind-aarch64.so.8=libunwind-aarch64.so.8
+[uid=100 gid=100 perms=644] /lib/libunwind-aarch64.so.8=libunwind-aarch64.so.8
 [type=link] /lib/libunwind-aarch64.so=libunwind-aarch64.so.8
-[uid=0 gid=0 perms=644] /lib/libunwind-nto.so.0=libunwind-nto.so.0
+[uid=100 gid=100 perms=644] /lib/libunwind-nto.so.0=libunwind-nto.so.0
 [type=link] /lib/libunwind-nto.so=libunwind-nto.so.0
-[uid=0 gid=0 perms=644] /lib/libbacktrace.so.1=libbacktrace.so.1
+[uid=100 gid=100 perms=644] /lib/libbacktrace.so.1=libbacktrace.so.1
 [type=link] /lib/libbacktrace.so=libbacktrace.so.1
 
 
@@ -498,102 +814,102 @@ ldqnx-64.so.2=ldqnx-64.so.2
 
 [+raw]/lib/libc.so.6=libc.so
 [type=link]/lib/libc.so=libc.so.6
-/lib/libcatalog.so.1=libcatalog.so.1
+[uid=100 gid=100 perms=0644] /lib/libcatalog.so.1=libcatalog.so.1
 [type=link]/lib/libcatalog.so=libcatalog.so.1
-/lib/libdevice-publisher.so.1=libdevice-publisher.so.1
+[uid=100 gid=100 perms=0644] /lib/libdevice-publisher.so.1=libdevice-publisher.so.1
 [type=link]/lib/libdevice-publisher.so=libdevice-publisher.so.1
 [+raw]/lib/libgcc_s.so.1=libgcc_s.so
 [type=link]/lib/libgcc_s.so=libgcc_s.so.1
-/lib/libm.so.3=libm.so.3
+[uid=100 gid=100 perms=0644] /lib/libm.so.3=libm.so.3
 [type=link]/lib/libm.so=libm.so.3
-/usr/lib/libbacktrace.so.1=libbacktrace.so.1
+[uid=100 gid=100 perms=0644] /usr/lib/libbacktrace.so.1=libbacktrace.so.1
 [type=link]/usr/lib/libbacktrace.so=libbacktrace.so.1
-/usr/lib/libc++.so.2=libc++.so.2
+[uid=100 gid=100 perms=0644] /usr/lib/libc++.so.2=libc++.so.2
 [type=link]/usr/lib/libc++.so=libc++.so.2
-/usr/lib/libstdc++.so.6=libstdc++.so.6
+[uid=100 gid=100 perms=0644] /usr/lib/libstdc++.so.6=libstdc++.so.6
 [type=link]/usr/lib/libstdc++.so=libstdc++.so.6
-/usr/lib/libiconv.so.1=libiconv.so.1
+[uid=100 gid=100 perms=0644] /usr/lib/libiconv.so.1=libiconv.so.1
 [type=link]/usr/lib/libiconv.so=libiconv.so.1
-/usr/lib/libintl.so.1=libintl.so.1
+[uid=100 gid=100 perms=0644] /usr/lib/libintl.so.1=libintl.so.1
 [type=link]/usr/lib/libintl.so=libintl.so.1
-/usr/lib/libpanelw.so.1=libpanelw.so.1
+[uid=100 gid=100 perms=0644] /usr/lib/libpanelw.so.1=libpanelw.so.1
 [type=link]/usr/lib/libpanelw.so=libpanelw.so.1
-/usr/lib/libz.so.2=libz.so.2
+[uid=100 gid=100 perms=0644] /usr/lib/libz.so.2=libz.so.2
 [type=link]/usr/lib/libz.so=libz.so.2
-/usr/lib/libncursesw.so.1=libncursesw.so.1
+[uid=100 gid=100 perms=0644] /usr/lib/libncursesw.so.1=libncursesw.so.1
 [type=link]/usr/lib/libncursesw.so=libncursesw.so.1
-/usr/lib/libiperf.so=libiperf.so
-/usr/lib/fs-qtd.so=fs-qtd.so
-/usr/lib/libepoll.so=libepoll.so
-/usr/lib/libepoll.so.1=libepoll.so.1
-/usr/lib/libeventfd.so=libeventfd.so
-/usr/lib/libeventfd.so.1=libeventfd.so.1
-/usr/lib/libcurl.so=libcurl.so
-/usr/lib/libcurl.so.12=libcurl.so.12
-/usr/lib/libcares.so.8=libcares.so.8
+[uid=100 gid=100 perms=0644] /usr/lib/libiperf.so=libiperf.so
+[uid=100 gid=100 perms=0644] /usr/lib/fs-qtd.so=fs-qtd.so
+[uid=100 gid=100 perms=0644] /usr/lib/libepoll.so=libepoll.so
+[uid=100 gid=100 perms=0644] /usr/lib/libepoll.so.1=libepoll.so.1
+[uid=100 gid=100 perms=0644] /usr/lib/libeventfd.so=libeventfd.so
+[uid=100 gid=100 perms=0644] /usr/lib/libeventfd.so.1=libeventfd.so.1
+[uid=100 gid=100 perms=0644] /usr/lib/libcurl.so=libcurl.so
+[uid=100 gid=100 perms=0644] /usr/lib/libcurl.so.12=libcurl.so.12
+[uid=100 gid=100 perms=0644] /usr/lib/libcares.so.8=libcares.so.8
 [type=link]/usr/lib/libcares.so=libcares.so.8
-/lib/libfsnotify.so.1=libfsnotify.so.1
+[uid=100 gid=100 perms=0644] /lib/libfsnotify.so.1=libfsnotify.so.1
 [type=link]/lib/libfsnotify.so=libfsnotify.so.1
 libxml2.so.2
 liblzma.so.5
 libbz2.so.1
 
 
-[uid=0 gid=0 perms=644] /lib/libregmap.so.1=../../../install/aarch64le/lib/libregmap.so.1
+[uid=278 gid=278 perms=644] /lib/libregmap.so.1=../../../install/aarch64le/lib/libregmap.so.1
 [type=link] /lib/libregmap.so=libregmap.so.1
 [+raw]/lib/libof.so.1=../../../install/aarch64le/lib/libof.so
 [type=link]/lib/libof.so=libof.so.1
-[uid=0 gid=0 perms=644] /lib/libhbipcfhal.so.1=../../../install/aarch64le/lib/libhbipcfhal.so.1
+[uid=227 gid=227 perms=644] /lib/libhbipcfhal.so.1=../../../install/aarch64le/lib/libhbipcfhal.so.1
 [type=link] /lib/libhbipcfhal.so=libhbipcfhal.so.1
-[uid=0 gid=0 perms=644] /lib/librpmsg.so.1=../../../install/aarch64le/lib/librpmsg.so.1
+[uid=280 gid=280 perms=644] /lib/librpmsg.so.1=../../../install/aarch64le/lib/librpmsg.so.1
 [type=link] /lib/librpmsg.so=librpmsg.so.1
-[uid=0 gid=0 perms=644] /lib/libinterrupt.so.1=../../../install/aarch64le/lib/libinterrupt.so.1
+[uid=245 gid=245 perms=644] /lib/libinterrupt.so.1=../../../install/aarch64le/lib/libinterrupt.so.1
 [type=link] /lib/libinterrupt.so=libinterrupt.so.1
-[uid=0 gid=0 perms=644] /lib/libhbtimesynchal.so.1=../../../install/aarch64le/lib/libhbtimesynchal.so.1
+[uid=231 gid=231 perms=644] /lib/libhbtimesynchal.so.1=../../../install/aarch64le/lib/libhbtimesynchal.so.1
 [type=link] /lib/libhbtimesynchal.so=libhbtimesynchal.so.1
-[uid=0 gid=0 perms=644] /lib/libmiscfs.so.1=../../../install/aarch64le/lib/libmiscfs.so.1
+[uid=261 gid=261 perms=644] /lib/libmiscfs.so.1=../../../install/aarch64le/lib/libmiscfs.so.1
 [type=link] /lib/libmiscfs.so=libmiscfs.so.1
-[uid=0 gid=0 perms=644] /lib/libdiaglib.so.1=../../../install/aarch64le/lib/libdiaglib.so.1
+[uid=210 gid=210 perms=644] /lib/libdiaglib.so.1=../../../install/aarch64le/lib/libdiaglib.so.1
 [type=link] /lib/libdiaglib.so=libdiaglib.so.1
 ###########################################################################
 ## gpio test files
 ###########################################################################
-[uid=0 gid=0 perms=644] /lib/libgpio_stl.so.1=../../../install/aarch64le/lib/libgpio_stl.so.1
+[uid=224 gid=224 perms=644] /lib/libgpio_stl.so.1=../../../install/aarch64le/lib/libgpio_stl.so.1
 [type=link] /lib/libgpio_stl.so=libgpio_stl.so.1
 
-[uid=0 gid=0 perms=644] /lib/libdevc_stl.so.1=../../../install/aarch64le/lib/libdevc_stl.so.1
+[uid=208 gid=208 perms=644] /lib/libdevc_stl.so.1=../../../install/aarch64le/lib/libdevc_stl.so.1
 [type=link] /lib/libdevc_stl.so=libdevc_stl.so.1
 ###########################################################################
 ## OTA
 ###########################################################################
 
-[uid=0 gid=0 perms=644] /lib/libupdate.so.1=../../../install/aarch64le/lib/libupdate.so.1
+[uid=296 gid=296 perms=644] /lib/libupdate.so.1=../../../install/aarch64le/lib/libupdate.so.1
 [type=link] /lib/libupdate.so=libupdate.so.1
-[uid=0 gid=0 perms=644] /lib/libota_common.so.1=../../../install/aarch64le/lib/libota_common.so.1
+[uid=268 gid=268 perms=644] /lib/libota_common.so.1=../../../install/aarch64le/lib/libota_common.so.1
 [type=link] /lib/libota_common.so=libota_common.so.1
-[uid=0 gid=0 perms=755] /sbin/ota_tool=../../../install/aarch64le/bin/ota_tool
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/aonreg_write_cmd=../../../install/aarch64le/usr/hobot/share/ota/aonreg_write_cmd
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_abort_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_abort_ota
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_post_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_post_ota
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_pre_reboot=../../../install/aarch64le/usr/hobot/share/ota/mcu_pre_reboot
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/mcu_start_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_start_ota
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/misc_write_cmd=../../../install/aarch64le/usr/hobot/share/ota/misc_write_cmd
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_a2b_cmd=../../../install/aarch64le/usr/hobot/share/ota/other_a2b_cmd
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/other_b2a_cmd=../../../install/aarch64le/usr/hobot/share/ota/other_b2a_cmd
-[uid=0 gid=0 perms=755] /usr/hobot/share/ota/public_key.pem=../../../install/aarch64le/usr/hobot/share/ota/public_key.pem
+[uid=6032 gid=6032 perms=755] /sbin/ota_tool=../../../install/aarch64le/bin/ota_tool
+[uid=6051 gid=6051 perms=755] /usr/hobot/share/ota/aonreg_write_cmd=../../../install/aarch64le/usr/hobot/share/ota/aonreg_write_cmd
+[uid=6052 gid=6052 perms=755] /usr/hobot/share/ota/mcu_abort_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_abort_ota
+[uid=6053 gid=6053 perms=755] /usr/hobot/share/ota/mcu_post_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_post_ota
+[uid=6054 gid=6054 perms=755] /usr/hobot/share/ota/mcu_pre_reboot=../../../install/aarch64le/usr/hobot/share/ota/mcu_pre_reboot
+[uid=6055 gid=6055 perms=755] /usr/hobot/share/ota/mcu_start_ota=../../../install/aarch64le/usr/hobot/share/ota/mcu_start_ota
+[uid=6056 gid=6056 perms=755] /usr/hobot/share/ota/misc_write_cmd=../../../install/aarch64le/usr/hobot/share/ota/misc_write_cmd
+[uid=6057 gid=6057 perms=755] /usr/hobot/share/ota/other_a2b_cmd=../../../install/aarch64le/usr/hobot/share/ota/other_a2b_cmd
+[uid=6058 gid=6058 perms=755] /usr/hobot/share/ota/other_b2a_cmd=../../../install/aarch64le/usr/hobot/share/ota/other_b2a_cmd
+[uid=6059 gid=6059 perms=755] /usr/hobot/share/ota/public_key.pem=../../../install/aarch64le/usr/hobot/share/ota/public_key.pem
 
 ###########################################################################
 ## CJSON MINIZIP LIBHPATCHZ
 ###########################################################################
-[uid=0 gid=0 perms=644] /lib/libminizip.so.1=../../../install/aarch64le/lib/libminizip.so.1
+[uid=259 gid=259 perms=644] /lib/libminizip.so.1=../../../install/aarch64le/lib/libminizip.so.1
 [type=link] /lib/libminizip.so=libminizip.so.1
-[uid=0 gid=0 perms=644] /lib/libcjson.so.1=../../../install/aarch64le/lib/libcjson.so.1
+[uid=205 gid=205 perms=644] /lib/libcjson.so.1=../../../install/aarch64le/lib/libcjson.so.1
 [type=link] /lib/libcjson.so=libcjson.so.1
-[uid=0 gid=0 perms=644] /lib/libhpatchz.so.1=../../../install/aarch64le/lib/libhpatchz.so.1
+[uid=235 gid=235 perms=644] /lib/libhpatchz.so.1=../../../install/aarch64le/lib/libhpatchz.so.1
 [type=link] /lib/libhpatchz.so=libhpatchz.so.1
 
-[uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
-[uid=0 gid=0 perms=755] /sbin/hbinitrc=../../../install/aarch64le/sbin/hbinitrc
+[uid=317 gid=317 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
+[uid=6020 gid=6020 perms=755] /sbin/hbinitrc=../../../install/aarch64le/sbin/hbinitrc
 [uid=0 gid=0 perms=744] /bin/enable_uart.sh=../../../install/aarch64le/bin/enable_uart.sh
 
 ## UFS
@@ -602,9 +918,9 @@ libbz2.so.1
 ###########################################################################
 ## DMA Drivers
 ###########################################################################
-[uid=0 gid=0 perms=644] /lib/dll/libj6e-mdma.so.1=../../../install/aarch64le/lib/libj6e-mdma.so.1
+[uid=174 gid=174 perms=644] /lib/dll/libj6e-mdma.so.1=../../../install/aarch64le/lib/libj6e-mdma.so.1
 [type=link] /lib/dll/libj6e-mdma.so=libj6e-mdma.so.1
-[uid=0 gid=0 perms=644] /lib/dll/libj6e-pdma.so.1=../../../install/aarch64le/lib/libj6e-pdma.so.1
+[uid=175 gid=175 perms=644] /lib/dll/libj6e-pdma.so.1=../../../install/aarch64le/lib/libj6e-pdma.so.1
 [type=link] /lib/dll/libj6e-pdma.so=libj6e-pdma.so.1
 # [uid=0 gid=0 perms=755] /sbin/mdma_test=../../../install/aarch64le/testcase/S17_SOC_System/S17E03_DMA/intergrationtest/bin/mdma_test
 # [uid=0 gid=0 perms=755] /sbin/spidev_test=../../../install/aarch64le/testcase/S16_Peripheral/S16E03_SPI/intergrationtest/bin/spidev_test
@@ -612,16 +928,16 @@ libbz2.so.1
 ###########################################################################
 ## OPTEE
 ###########################################################################
-[uid=0 gid=0 perms=755] /sbin/hb_st_server=../../../install/aarch64le/sbin/hb_st_server
-[uid=0 gid=0 perms=755] /etc/init.d/optee_setup.sh = ../../../install/etc/init.d/optee_setup.sh
-[uid=0 gid=0 perms=644] /usr/lib/libfscrypto.so.1=libfscrypto.so.1
+[uid=6027 gid=6027 perms=755] /sbin/hb_st_server=../../../install/aarch64le/sbin/hb_st_server
+[uid=162 gid=162 perms=755] /etc/init.d/optee_setup.sh = ../../../install/etc/init.d/optee_setup.sh
+[uid=366 gid=366 perms=644] /usr/lib/libfscrypto.so.1=libfscrypto.so.1
 [type=link] /usr/lib/libfscrypto.so=libfscrypto.so.1
-[uid=0 gid=0 perms=644] /lib/libhsm-prov.so.1=../../../install/aarch64le/lib/libhsm-prov.so.1
+[uid=237 gid=237 perms=644] /lib/libhsm-prov.so.1=../../../install/aarch64le/lib/libhsm-prov.so.1
 [type=link] /lib/libhsm-prov.so=libhsm-prov.so.1
-[uid=0 gid=0 perms=644] /lib/libhost-prov.so.1=../../../install/aarch64le/lib/libhost-prov.so.1
+[uid=233 gid=233 perms=644] /lib/libhost-prov.so.1=../../../install/aarch64le/lib/libhost-prov.so.1
 [type=link] /lib/libhost-prov.so=libhost-prov.so.1
-[uid=0 gid=0 perms=0744] /usr/bin/openssl=openssl
-[uid=0 gid=0 perms=0744] /etc/init.d/openssl.cnf = ../../../install/etc/init.d/openssl.cnf
+[uid=360 gid=360 perms=0744] /usr/bin/openssl=openssl
+[uid=161 gid=161 perms=0744] /etc/init.d/openssl.cnf = ../../../install/etc/init.d/openssl.cnf
 [uid=0 gid=0 perms=755] /sbin/optee=../../../install/aarch64le/sbin/optee
 [uid=0 gid=0 perms=755] /sbin/tee-supplicant=../../../install/aarch64le/sbin/tee-supplicant
 [uid=0 gid=0 perms=755] /sbin/tee-supplicant-qnx.sh=../../../install/aarch64le/sbin/tee-supplicant-qnx.sh
@@ -651,29 +967,29 @@ libbz2.so.1
 ###########################################################################
 ## FUSA
 ###########################################################################
-[uid=0 gid=0 perms=0644] /lib/libfusa-driver.so.1 = ../../../install/aarch64le/lib/libfusa-driver.so.1
+[uid=219 gid=219 perms=0644] /lib/libfusa-driver.so.1 = ../../../install/aarch64le/lib/libfusa-driver.so.1
 [type=link] /lib/libfusa-driver.so = libfusa-driver.so.1
-[uid=0 gid=0 perms=0755] /sbin/fusa=../../../install/aarch64le/sbin/fusa
+[uid=329 gid=329 perms=0755] /sbin/fusa=../../../install/aarch64le/sbin/fusa
 
-[uid=0 gid=0 perms=755] /sbin/provision_tool=../../../install/aarch64le/sbin/provision_tool
+[uid=6036 gid=6036 perms=755] /sbin/provision_tool=../../../install/aarch64le/sbin/provision_tool
 
 ###########################################################################
 ## stty support files
 ###########################################################################
-[uid=0 gid=0 perms=755] /usr/bin/stty=stty
+[uid=362 gid=362 perms=755] /usr/bin/stty=stty
 
 
 
 ###########################################################################
 ## reboot
 ###########################################################################
-[uid=0 gid=0 perms=755] /usr/sbin/hb_reboot=../../../install/aarch64le/sbin/hb_reboot
-[uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=../../../install/aarch64le/sbin/reboot_ipc
-[uid=0 gid=0 perms=644] /lib/libhb_shutdown.so.1=../../../install/aarch64le/lib/libhb_shutdown.so.1
+[uid=6081 gid=6081 perms=755] /usr/sbin/hb_reboot=../../../install/aarch64le/sbin/hb_reboot
+[uid=6090 gid=6090 perms=755] /usr/sbin/reboot_ipc=../../../install/aarch64le/sbin/reboot_ipc
+[uid=6019 gid=6019 perms=644] /lib/libhb_shutdown.so.1=../../../install/aarch64le/lib/libhb_shutdown.so.1
 [type=link] /lib/libhb_shutdown.so=libhb_shutdown.so.1
-[uid=0 gid=0 perms=644] /lib/libhb_powman.so.1=../../../install/aarch64le/lib/libhb_powman.so.1
-[uid=0 gid=0 perms=755] /usr/sbin/hb_powman_bridge=../../../install/aarch64le/sbin/hb_powman_bridge
-[uid=0 gid=0 perms=755] /usr/sbin/hb_powman_server=../../../install/aarch64le/sbin/hb_powman_server
+[uid=6018 gid=6018 perms=644] /lib/libhb_powman.so.1=../../../install/aarch64le/lib/libhb_powman.so.1
+[uid=6079 gid=6079 perms=755] /usr/sbin/hb_powman_bridge=../../../install/aarch64le/sbin/hb_powman_bridge
+[uid=6080 gid=6080 perms=755] /usr/sbin/hb_powman_server=../../../install/aarch64le/sbin/hb_powman_server
 
 [type=link] /usr/sbin/reboot=/usr/sbin/hb_reboot
 [type=link] /usr/sbin/poweroff=/usr/sbin/hb_reboot
@@ -683,55 +999,55 @@ libbz2.so.1
 ################################################################################################
 ### General commands
 #################################################################################################
-/bin/confstr=confstr
-/bin/df=df
-/bin/hostname=hostname
-/bin/ksh=ksh
-/bin/mount=mount
-[uid=0 gid=0 perms=0555] /bin/on=on
-/bin/pidin=pidin
-/bin/slay=slay
-/bin/slog2info=slog2info
-[uid=0 gid=0 perms=755] /bin/rawps=${QNX_TARGET}/aarch64le/bin/ps
-[uid=0 gid=0 perms=755] /bin/ps=../../../install/aarch64le/bin/hbps
-[uid=0 gid=0 perms=755] /bin/server-monitor=${QNX_TARGET}/aarch64le/sbin/server-monitor
-/bin/slogger2=slogger2
-/bin/sync=sync
-/bin/umount=umount
-/bin/waitfor=waitfor
-[uid=0 gid=0 perms=0555] /bin/secpol=secpol
-[uid=0 gid=0 perms=0555] /bin/secpolgenerate=secpolgenerate
-[uid=0 gid=0 perms=0555] /bin/secpollaunch=secpollaunch
-[uid=0 gid=0 perms=0555] /bin/secpolmonitor=secpolmonitor
-[uid=0 gid=0 perms=0555] /bin/secpolpush=secpolpush
-[uid=0 gid=0 perms=644] /proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
+[uid=6101 gid=6101 perms=0755] /bin/confstr=confstr
+[uid=6102 gid=6102 perms=0755] /bin/df=df
+[uid=6103 gid=6103 perms=0755] /bin/hostname=hostname
+[uid=6020 gid=6020 perms=0755] /bin/ksh=ksh
+[uid=6020 gid=6020 perms=0755] /bin/mount=mount
+[uid=6106 gid=6106 perms=0755] /bin/on=on
+[uid=6107 gid=6107 perms=0755] /bin/pidin=pidin
+[uid=6108 gid=6108 perms=0755] /bin/slay=slay
+[uid=6109 gid=6109 perms=0755] /bin/slog2info=slog2info
+[uid=142 gid=142 perms=755] /bin/rawps=${QNX_TARGET}/aarch64le/bin/ps
+[uid=141 gid=141 perms=755] /bin/ps=../../../install/aarch64le/bin/hbps
+[uid=145 gid=145 perms=755] /bin/server-monitor=${QNX_TARGET}/aarch64le/sbin/server-monitor
+[uid=6020 gid=6020 perms=0755] /bin/slogger2=slogger2
+[uid=6020 gid=6020 perms=0755] /bin/sync=sync
+[uid=6020 gid=6020 perms=0755] /bin/umount=umount
+[uid=6020 gid=6020 perms=0755] /bin/waitfor=waitfor
+[uid=6010 gid=6010 perms=0755] /bin/secpol=secpol
+[uid=6010 gid=6010 perms=0755] /bin/secpolgenerate=secpolgenerate
+[uid=6010 gid=6010 perms=0755] /bin/secpollaunch=secpollaunch
+[uid=6010 gid=6010 perms=0755] /bin/secpolmonitor=secpolmonitor
+[uid=6010 gid=6010 perms=0755] /bin/secpolpush=secpolpush
+[uid=6010 gid=6010 perms=0644] /proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
 
-/sbin/mqueue=mqueue
-/sbin/pipe=pipe
+[uid=6020 gid=6020 perms=0755] /sbin/mqueue=mqueue
+[uid=6020 gid=6020 perms=0755] /sbin/pipe=pipe
 
-/usr/bin/getconf=getconf
-/usr/bin/hd=hd
-/usr/bin/ldd=ldd
-/usr/bin/setconf=setconf
-/usr/bin/top=top
-/usr/bin/use=use
-/usr/bin/vi=elvis
-/usr/bin/tr=tr
+[uid=6122 gid=6122 perms=0755] /usr/bin/getconf=getconf
+[uid=6123 gid=6123 perms=0755] /usr/bin/hd=hd
+[uid=6124 gid=6124 perms=0755] /usr/bin/ldd=ldd
+[uid=6125 gid=6125 perms=0755] /usr/bin/setconf=setconf
+[uid=6126 gid=6126 perms=0755] /usr/bin/top=top
+[uid=6127 gid=6127 perms=0755] /usr/bin/use=use
+[uid=6128 gid=6128 perms=0755] /usr/bin/vi=elvis
+[uid=6129 gid=6129 perms=0755] /usr/bin/tr=tr
 
-/usr/sbin/dumper=dumper
-/usr/sbin/slm=slm
-/usr/sbin/coreinfo=coreinfo
-/usr/sbin/random=random
-/usr/sbin/tracelogger=tracelogger
-/usr/sbin/traceprinter=traceprinter
-/usr/bin/pted=pted
-/usr/bin/awk=awk
-/sbin/mkqnx6fs=mkqnx6fs
-/sbin/chkqnx6fs=chkqnx6fs
-/sbin/devb-ram=devb-ram
+[uid=6130 gid=6130 perms=0755] /usr/sbin/dumper=dumper
+[uid=6020 gid=6020 perms=0755] /usr/sbin/slm=slm
+[uid=6132 gid=6132 perms=0755] /usr/sbin/coreinfo=coreinfo
+[uid=6133 gid=6133 perms=0755] /usr/sbin/random=random
+[uid=6134 gid=6134 perms=0755] /usr/sbin/tracelogger=tracelogger
+[uid=6135 gid=6135 perms=0755] /usr/sbin/traceprinter=traceprinter
+[uid=6136 gid=6136 perms=0755] /usr/bin/pted=pted
+[uid=6137 gid=6137 perms=0755] /usr/bin/awk=awk
+[uid=6138 gid=6138 perms=0755] /sbin/mkqnx6fs=mkqnx6fs
+[uid=6139 gid=6139 perms=0755] /sbin/chkqnx6fs=chkqnx6fs
+[uid=6140 gid=6140 perms=0755] /sbin/devb-ram=devb-ram
 
-[uid=0 gid=0 perms=755] /bin/devmem=../../../install/aarch64le/bin/devmem
-/bin/uptime=uptime
+[uid=6141 gid=6141 perms=0755] /bin/devmem=../../../install/aarch64le/bin/devmem
+[uid=6142 gid=6142 perms=0755] /bin/uptime=uptime
 
 
 ################################################################################################
@@ -742,7 +1058,7 @@ libbz2.so.1
 ###         toybox command_name --help
 ###         command_name --help
 #################################################################################################
-/usr/bin/toybox=toybox
+[uid=6020 gid=6020 perms=0755] /usr/bin/toybox=toybox
 
 [type=link] /bin/cat=/usr/bin/toybox
 [type=link] /bin/chmod=/usr/bin/toybox

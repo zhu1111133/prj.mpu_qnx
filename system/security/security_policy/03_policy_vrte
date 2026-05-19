@@ -250,6 +250,8 @@ allow ara_apps_t self:ability {
     prot_exec
     map_fixed
     pgrp
+    iofunc/exec
+    iofunc/read
     network/jailroot
     channel_connect:arapipcd_t,mailbox_t,slogger2_t
 };

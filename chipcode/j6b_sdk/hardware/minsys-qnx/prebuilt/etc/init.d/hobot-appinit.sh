@@ -7,6 +7,6 @@ if [ -f /userdata/init.sh ]; then
 fi
 
 # BSP trigger BSW script
-if [ -f /opt/init.sh ]; then
-	/opt/init.sh
+if [ -f /opt/etc/init.sh ]; then
+	/opt/etc/init.sh
 fi
