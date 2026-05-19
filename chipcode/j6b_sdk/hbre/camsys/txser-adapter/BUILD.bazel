@@ -1,0 +1,59 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "txser-adapter",
+    srcs = [
+        "src/common/txser_adapter_common.c",
+        "src/common/txser_adapter_diag.c",
+        "src/hbn_txser_adapter_interface.c",
+    ],
+    hdrs = glob(["inc/**/*.h", "inc/**/*.hpp", "inc/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "inc/private",
+        "inc/public",
+        "src",
+        "src/common",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/cjson",
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/hardware/osal/qnx",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Ichipcode/j6b_sdk/hbre/libhbmem/inc",
+        "-Ichipcode/j6b_sdk/hbre/camsys/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libcam/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libcam/src/inc/develop",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libcam/src/inc/private",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/gdc",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/idu",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/utils",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/cjson:cjson_headers",
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libcam:libcam_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:libvpf_headers",
+        "//chipcode/j6b_sdk/hbre/camsys:camsys_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "txser-adapter_headers",
+    actual = ":txser-adapter",
+    visibility = ["//visibility:public"],
+)

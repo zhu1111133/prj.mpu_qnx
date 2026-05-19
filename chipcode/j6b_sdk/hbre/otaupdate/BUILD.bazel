@@ -1,0 +1,54 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "ota_common",
+    srcs = [
+        "src/common/ota_boot_control_ivf.c",
+    ] + glob(["host/**/*.h", "src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src/common",
+        "src/common/aarch64",
+        "src/common/aarch64/so.le",
+        "src/inc",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+        "OTA_CLONE",
+        "OTA_MCU_SPL_OHP",
+        "OTA_REGEX_VERSION",
+        "OTA_SKIP_MAIN_BACK",
+        "OTA_USE_IVF",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/external/minizip",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/external/minizip:minizip_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lregex",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "ota_common_headers",
+    actual = ":ota_common",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "otaupdate_headers",
+    actual = ":ota_common",
+    visibility = ["//visibility:public"],
+)

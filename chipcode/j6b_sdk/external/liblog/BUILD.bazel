@@ -1,0 +1,25 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "alog",
+    srcs = glob(["*.c", "*.cpp", "logcat/**/*.h"], exclude = ["dyndbg_shell.cpp"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+    ],
+    copts = [
+        "-O2",
+        "-Wall",
+        "-Wno-format",
+        "-Wno-unused-but-set-variable",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "liblog_headers",
+    actual = ":alog",
+    visibility = ["//visibility:public"],
+)

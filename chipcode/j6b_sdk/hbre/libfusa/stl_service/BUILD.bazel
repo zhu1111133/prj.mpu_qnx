@@ -1,0 +1,104 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "stl_service",
+    srcs = glob(["src/*.c", "unittest/*.c", "src/**/*.h", "test_tool/**/*.h", "**/*.h", "**/*.hpp"], exclude = ["src/watchdog.c", "src/hobot-uio.c", "unittest/run_stl_service.c"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+        "inc",
+        "src",
+        "test_tool",
+        "test_tool/aarch64",
+        "test_tool/aarch64/le",
+        "unittest",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "IPC_QNX",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/hardware/basesys-common/include",
+        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/libof/include",
+        "-Ichipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/deb_package/hbre_hijack/stl/usr/hobot/include",
+        "-Ichipcode/j6b_sdk/hardware/osal/common/inc",
+        "-Ichipcode/j6b_sdk/hardware/osal/qnx",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Ichipcode/j6b_sdk/hbre/libfusa/diaglib/include",
+        "-Wall",
+        "-Wno-pointer-sign",
+        "-Wno-unused-but-set-variable",
+        "-Wno-unused-variable",
+        "-Wno-unusedd-function",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx:basesys-qnx_headers",
+        "//chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/deb_package/hbre_hijack/stl/usr/hobot:hobot_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "stl_service_tool",
+    srcs = [
+        "test_tool/stl_service_tool.c",
+    ] + glob(["src/**/*.h", "test_tool/**/*.h", "**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+        "inc",
+        "src",
+        "test_tool",
+        "test_tool/aarch64",
+        "test_tool/aarch64/le",
+        "unittest",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "IPC_QNX",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/hardware/basesys-common/include",
+        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/libof/include",
+        "-Ichipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/deb_package/hbre_hijack/stl/usr/hobot/include",
+        "-Ichipcode/j6b_sdk/hardware/osal/common/inc",
+        "-Ichipcode/j6b_sdk/hardware/osal/qnx",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Ichipcode/j6b_sdk/hbre/libfusa/diaglib/include",
+        "-Wall",
+        "-Wno-pointer-sign",
+        "-Wno-unused-but-set-variable",
+        "-Wno-unused-variable",
+        "-Wno-unusedd-function",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-common:basesys-common_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx:basesys-qnx_headers",
+        "//chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/deb_package/hbre_hijack/stl/usr/hobot:hobot_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/hbre/libfusa/diaglib:diaglib_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lregex",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "stl_service_headers",
+    actual = ":stl_service",
+    visibility = ["//visibility:public"],
+)

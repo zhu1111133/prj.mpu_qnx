@@ -1,0 +1,46 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "rpmsg",
+    srcs = [
+        "src/rpmsg_lib.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "RPMSG_QNX",
+        "USER_API_VERSION_MAJOR=1",
+        "USER_API_VERSION_MINOR=2",
+        "USER_API_VERSION_PATCH=0",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "rpmsg_headers",
+    actual = ":rpmsg",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "librpmsg_headers",
+    actual = ":rpmsg",
+    visibility = ["//visibility:public"],
+)

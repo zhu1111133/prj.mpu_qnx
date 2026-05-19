@@ -1,0 +1,3310 @@
+#!/usr/bin/env python3
+"""
+make2bazel.py - Convert Makefile-based projects to Bazel BUILD files.
+
+A general-purpose tool that parses Makefiles to extract build information
+and generates appropriate BUILD.bazel files.
+
+Supports:
+  - Standard GNU Makefile conventions (Makefile, common.mk, extra.mk, Makefile.in)
+  - Recursive directory scanning
+  - Multiple target types (binary, shared lib, static lib)
+  - Source discovery from Makefile variables and filesystem
+  - Include path, define, and library extraction
+  - Kconfig dependency parsing (optional)
+
+Usage:
+  # Convert a single directory:
+  python3 make2bazel.py /path/to/project
+
+  # Convert recursively:
+  python3 make2bazel.py /path/to/project --recursive
+
+  # Dry-run (preview without writing):
+  python3 make2bazel.py /path/to/project --dry-run
+
+  # Verbose analysis:
+  python3 make2bazel.py /path/to/project --verbose
+"""
+
+import argparse
+import os
+import re
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+from dataclasses import dataclass, field
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Data Model
+# ═══════════════════════════════════════════════════════════════════════════════
+
+@dataclass
+class BuildTarget:
+    """Represents a single build target extracted from a Makefile."""
+    name: str = ""
+    target_type: str = "library"  # library, binary, shared_library
+    srcs: list = field(default_factory=list)
+    hdrs: list = field(default_factory=list)
+    includes: list = field(default_factory=list)
+    defines: list = field(default_factory=list)
+    copts: list = field(default_factory=list)
+    linkopts: list = field(default_factory=list)
+    libs: list = field(default_factory=list)
+    deps: list = field(default_factory=list)
+    exclude_srcs: list = field(default_factory=list)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Makefile Parser
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Common variable names grouped by purpose
+SRC_VARS = [
+    'SRCS', 'SRC', 'SOURCES', 'SOURCE', 'CSRCS', 'CXXSRCS', 'CPPSRCS',
+    'C_SRCS', 'CXX_SRCS', 'CPP_SRCS', 'OBJS', 'OBJ', 'OBJECTS',
+    'C_FILES', 'CXX_FILES', 'CPP_FILES',
+]
+INC_VARS = [
+    'INCLUDES', 'INCLUDE', 'INCS', 'INC', 'INCPATH', 'INCLUDE_DIRS',
+    'EXTRA_INCVPATH', 'CPATH',
+]
+DEF_VARS = ['DEFINES', 'DEFS', 'CDEFINES', 'CPPDEFINES']
+FLAG_VARS = ['CFLAGS', 'CXXFLAGS', 'CCFLAGS', 'CPPFLAGS', 'EXTRA_CFLAGS', 'CC_FLAGS', 'DEF_FLAGS']
+LIB_VARS = ['LIBS', 'LDFLAGS', 'LDLIBS', 'EXTRA_LIBS', 'LINK_LIBS', 'LIBRARIES', 'LDADD']
+NAME_VARS = ['NAME', 'TARGET', 'PROGRAM', 'BINARY', 'LIB_NAME', 'LIBNAME', 'MODULE_NAME', 'PROJECT', 'SONAME']
+EXCLUDE_VARS = ['EXCLUDE_OBJS', 'EXCLUDE_SRCS', 'EXCLUDE_FILES', 'EXCLUDED']
+
+
+def read_makefile(path):
+    """Read a Makefile and join continuation lines."""
+    text = Path(path).read_text(errors='replace') # Read with replacement to avoid decode errors
+    text = re.sub(r'\\\n\s*', ' ', text)
+    return text
+
+
+
+def preprocess_ifdef(text):
+    """Resolve ifdef/ifndef/else/endif blocks heuristically.
+
+    For ifdef VAR: keep the ifdef-branch, discard else-branch (assume defined).
+    For ifndef VAR: keep the else-branch, discard ifdef-branch (assume defined).
+    Handles nested blocks by processing innermost first.
+    """
+    changed = True
+    while changed:
+        changed = False
+        pat = re.compile(
+            r'^[ \t]*(ifdef|ifndef)\s+\S+[^\n]*\n'
+            r'((?:(?!ifdef|ifndef|endif).*\n)*?)'
+            r'(?:^[ \t]*else[^\n]*\n'
+            r'((?:(?!ifdef|ifndef|endif).*\n)*?))?'
+            r'^[ \t]*endif[^\n]*\n?',
+            re.MULTILINE
+        )
+        m = pat.search(text)
+        if m:
+            kind = m.group(1)
+            block_a = m.group(2) or ''
+            block_b = m.group(3) or ''
+            if kind == 'ifdef':
+                replacement = block_a
+            else:
+                replacement = block_b
+            text = text[:m.start()] + replacement + text[m.end():]
+            changed = True
+    return text
+
+
+def parse_var(text, varname):
+    """Extract values assigned/appended to a Make variable."""
+    values = []
+    pattern = rf'^\s*{re.escape(varname)}\s*(?:\+|:|\?)?=\s*(.+)$' # Match VAR = value, VAR += value, VAR ?= value, VAR := value
+    for m in re.finditer(pattern, text, re.M):
+        raw = m.group(1).strip()
+        raw = re.sub(r'\s*#.*$', '', raw)
+        if raw and raw != f'$({varname})':
+            values.extend(raw.split())
+    return values
+
+
+def parse_any_vars(text, var_list):
+    """Try multiple variable names and return all values found."""
+    results = []
+    for var in var_list:
+        results.extend(parse_var(text, var))
+    return results
+
+
+def extract_includes_from_flags(flags):
+    """Extract -I<path> include paths from compiler flags."""
+    includes = []
+    i = 0
+    while i < len(flags):
+        flag = flags[i]
+        if flag.startswith('-I'):
+            path = flag[2:] if len(flag) > 2 else (flags[i+1] if i+1 < len(flags) else '') # Handle -I path or -I/path
+            if path and not path.startswith('$'):
+                includes.append(path)
+            if len(flag) == 2: # Skip next token if -I is separate
+                i += 1
+        i += 1
+    return includes
+
+
+def extract_defines_from_flags(flags):
+    """Extract -D<define> from compiler flags."""
+    defines = []
+    i = 0
+    while i < len(flags):
+        flag = flags[i]
+        if flag == '-D' and i + 1 < len(flags):
+            # Handle "-D NAME" with space
+            d = flags[i + 1]
+            if d and not d.startswith('$') and not d.startswith('-'):
+                defines.append(d)
+            i += 2
+        elif flag.startswith('-D'):
+            d = flag[2:]
+            if d and not d.startswith('$'):
+                defines.append(d)
+            i += 1
+        else:
+            i += 1
+    return defines
+
+
+def extract_libs_from_flags(flags):
+    """Extract -l<lib> from linker flags."""
+    libs = []
+    for flag in flags:
+        if flag.startswith('-l') and len(flag) > 2:
+            lib = flag[2:]
+            if not lib.startswith('$'):
+                libs.append(lib)
+    return libs
+
+
+def extract_copts_from_flags(flags):
+    """Extract compiler flags that aren't -D, -I, -l, -L, or Make variables."""
+    copts = []
+    skip_next = False
+    for i, flag in enumerate(flags):
+        if skip_next:
+            skip_next = False
+            continue
+        if flag.startswith('-D') or flag.startswith('-I'):
+            if len(flag) == 2:
+                skip_next = True
+            continue
+        if flag.startswith('-l') or flag.startswith('-L'):
+            continue
+        if flag.startswith('$(') or flag.startswith('${'):
+            continue
+        if flag in ('-shared', '-fPIC', '-c', '-o'):
+            continue
+        if flag.startswith('-'):
+            copts.append(flag)
+    return copts
+
+
+def detect_target_type(text):
+    """Detect whether the Makefile builds a library or binary."""
+    if re.search(r'-shared|CFLAGS_DYNAMIC.*-shared|\.so\b.*:', text): # looks for shared library patterns like -shared flag or .so in target names
+        return "shared_library"
+    if re.search(r'\b(ar|AR)\s+(rcs|crs|rc)\b|\.a\b.*:.*\$\(OBJS\)', text): # looks for static library patterns like ar rcs libX.a $OBJS
+        return "library"
+    if re.search(r'\b(PROGRAM|BINARY|BIN)\s*[:+?]?=', text): # looks for variables that suggest a binary target like PROGRAM = foo or BINARY := bar
+        return "binary"
+    return "library"
+
+
+def detect_target_name(text, dir_name):
+    """Detect the target name from Makefile variables or directory name."""
+    for var in NAME_VARS:
+        vals = parse_var(text, var)
+        if vals:
+            name = vals[0]
+            name = re.sub(r'^lib', '', name)
+            name = re.sub(r'\.(so|a|dylib)(\.\d+)*$', '', name)
+            if '$' not in name and name:
+                return name
+    # Fall back to directory name
+    name = re.sub(r'^lib', '', dir_name)
+    return name
+
+
+def discover_sources_from_filesystem(comp_dir, src_dirs=None):
+    """Discover source files from filesystem."""
+    extensions = {'.c', '.cc', '.cpp', '.cxx', '.C'}
+    sources = []
+    comp_abs = os.path.abspath(comp_dir)
+
+    if not src_dirs:
+        src_dirs = ['.', 'src', 'source', 'sources']
+
+    for src_dir in src_dirs:
+        full_dir = os.path.join(comp_abs, src_dir) if not os.path.isabs(src_dir) else src_dir
+        if not os.path.isdir(full_dir):
+            continue
+        for fname in sorted(os.listdir(full_dir)):
+            _, ext = os.path.splitext(fname)
+            if ext in extensions:
+                rel = os.path.relpath(os.path.join(full_dir, fname), comp_abs)
+                if rel not in sources:
+                    sources.append(rel)
+    return sources
+
+
+def discover_headers(comp_dir):
+    """Find header directories."""
+    header_dirs = []
+    comp_abs = os.path.abspath(comp_dir)
+    for candidate in ['include', 'inc', 'hdr', 'headers', 'api']:
+        if os.path.isdir(os.path.join(comp_abs, candidate)):
+            header_dirs.append(candidate)
+    return header_dirs
+
+
+def resolve_wildcard(pattern, comp_dir):
+    """Resolve $(wildcard ...) patterns."""
+    import glob as globmod
+    m = re.match(r'\$\(wildcard\s+(.+)\)', pattern)
+    if m:
+        pattern = m.group(1)
+    base_dir = Path(comp_dir)
+    matches = globmod.glob(str(base_dir / pattern))
+    return [os.path.relpath(f, comp_dir) for f in sorted(matches)]
+
+
+def parse_kconfig(path):
+    """Parse Kconfig select statements for dependencies."""
+    if not os.path.isfile(path):
+        return []
+    text = Path(path).read_text(errors='replace')
+    deps = []
+    for m in re.finditer(r'^\s*select\s+(\w+)', text, re.M):
+        sym = m.group(1)
+        if sym.startswith('HB_PKG_'):
+            deps.append(sym.replace('HB_PKG_', '').lower())
+    return deps
+
+
+def resolve_kconfig_deps(target, comp_dir, ws_root):
+    """Resolve raw Kconfig dep names to proper Bazel labels or drop them.
+
+    Kconfig 'select HB_PKG_FOO_DEV' produces raw name 'foo_dev'.
+    This function searches the workspace for a matching directory and
+    converts it to a label like '//path/to/foo:foo_headers'.
+    If the dep is already covered by an existing label, it is skipped.
+    """
+    resolved = []
+    for dep in target.deps:
+        # Already a proper Bazel label — keep as-is
+        if dep.startswith('//') or dep.startswith(':'):
+            resolved.append(dep)
+            continue
+
+        # Raw Kconfig name — try to resolve
+        # Strip _dev suffix (dpkg packaging concept, not a real target)
+        base = re.sub(r'_dev$', '', dep)
+        # Try name variants: as-is, with hyphens, with lib prefix stripped
+        variants = [base]
+        if '_' in base:
+            variants.append(base.replace('_', '-'))
+        if base.startswith('lib'):
+            variants.append(base[3:])
+
+        # Search directories relative to the component
+        search_roots = []
+        # Sibling dirs (e.g. hbre/libefuse -> hbre/*)
+        parent = os.path.dirname(comp_dir)
+        if os.path.isdir(parent):
+            search_roots.append(parent)
+        # external/ sibling
+        ext_dir = os.path.join(parent, '..', 'external')
+        if os.path.isdir(ext_dir):
+            search_roots.append(os.path.normpath(ext_dir))
+        # Also search deeper (e.g. hbre/camsys/libvpf)
+        grandparent = os.path.dirname(parent)
+        if os.path.isdir(grandparent):
+            search_roots.append(grandparent)
+
+        label = None
+        for variant in variants:
+            for root in search_roots:
+                # Direct child
+                candidate = os.path.join(root, variant)
+                if os.path.isdir(candidate):
+                    rel = os.path.relpath(candidate, ws_root).replace(os.sep, '/')
+                    pkg_name = os.path.basename(rel)
+                    label = '//' + rel + ':' + pkg_name + '_headers'
+                    break
+                # Search one level deeper
+                for sub in os.listdir(root) if os.path.isdir(root) else []:
+                    candidate = os.path.join(root, sub, variant)
+                    if os.path.isdir(candidate):
+                        rel = os.path.relpath(candidate, ws_root).replace(os.sep, '/')
+                        pkg_name = os.path.basename(rel)
+                        label = '//' + rel + ':' + pkg_name + '_headers'
+                        break
+                if label:
+                    break
+            if label:
+                break
+
+        if label:
+            # Skip if already covered by an existing dep
+            if label not in resolved:
+                resolved.append(label)
+        # else: unresolvable (external system lib like libssl) — silently drop
+
+    target.deps = resolved
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Main Analysis
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def find_makefiles(comp_dir):
+    """Find all relevant Makefiles in a directory."""
+    candidates = [
+        'Makefile', 'makefile', 'GNUmakefile',
+        'Makefile.qnx', 'Makefile.linux',
+        'common.mk', 'extra.mk', 'Makefile.in',
+    ]
+    found = []
+    for name in candidates:
+        path = os.path.join(comp_dir, name)
+        if os.path.isfile(path):
+            found.append(path)
+    return found
+
+
+def analyze_directory(comp_dir, target_type_override=None):
+    """Analyze a directory's Makefiles and produce a BuildTarget."""
+    comp_dir = os.path.abspath(comp_dir)
+    dir_name = os.path.basename(comp_dir)
+
+    makefiles = find_makefiles(comp_dir)
+    if not makefiles:
+        return None
+
+    # Read all Makefiles
+    all_text = ""
+    for mf in makefiles:
+        all_text += read_makefile(mf) + "\n"
+
+    # Follow make -C delegation: if the Makefile delegates to a subdirectory,
+    # read that subdirectory's Makefiles too (appending their content).
+    delegated_dir = None
+    for m in re.finditer(r'(?:\$[\(\{]MAKE[\)\}]|\bmake)\s+(?:[\w-]+\s+)*-C\s+(\S+)', all_text):
+        sub = m.group(1)
+        sub_abs = os.path.normpath(os.path.join(comp_dir, sub))
+        if os.path.isdir(sub_abs):
+            sub_makefiles = find_makefiles(sub_abs)
+            if sub_makefiles:
+                delegated_dir = sub_abs
+                for mf in sub_makefiles:
+                    all_text += read_makefile(mf) + "\n"
+                break
+
+    target = BuildTarget()
+
+    # --- Target name ---
+    # Preprocess ifdef/ifndef/else/endif (assume board vars defined)
+
+    all_text = preprocess_ifdef(all_text)
+    target.name = detect_target_name(all_text, dir_name)
+
+    # --- Target type ---
+    target.target_type = target_type_override if target_type_override else detect_target_type(all_text)
+
+    # --- Sources ---
+    raw_srcs = parse_any_vars(all_text, SRC_VARS)
+    src_files = []
+
+    for s in raw_srcs:
+        if 'wildcard' in s:
+            src_files.extend(resolve_wildcard(s, comp_dir))
+        elif s.endswith('.o'):
+            base = s[:-2]
+            for ext in ['.c', '.cpp', '.cc', '.cxx']:
+                candidate = base + ext
+                # Check in component dir and common subdirs
+                for prefix in ['', 'src/']:
+                    full = os.path.join(comp_dir, prefix + candidate)
+                    if os.path.isfile(full):
+                        src_files.append(prefix + candidate)
+                        break
+        elif re.search(r'\.(c|cpp|cc|cxx)$', s) and not s.startswith('$'):
+            # Resolve relative paths from delegated Makefile dir
+            if delegated_dir and (s.startswith('./') or s.startswith('../')):
+                abs_s = os.path.normpath(os.path.join(delegated_dir, s))
+                if os.path.isfile(abs_s):
+                    s = os.path.relpath(abs_s, comp_dir)
+                elif not os.path.isfile(os.path.join(comp_dir, s)):
+                    # Fallback: try resolving from comp_dir itself
+                    # (handles cases where ../X from builds/sub/ means X at root)
+                    basename = os.path.basename(s)
+                    # Search for the file under comp_dir
+                    for dp, _, fns in os.walk(comp_dir):
+                        if basename in fns:
+                            found = os.path.relpath(os.path.join(dp, basename), comp_dir)
+                            s = found
+                            break
+            src_files.append(s)
+
+    # Fallback: discover from filesystem
+    srcvpath_includes = set()
+    if not src_files:
+        srcvpaths = parse_var(all_text, 'EXTRA_SRCVPATH')
+        clean_paths = [re.sub(r'\$\([^)]+\)/?', '', p) for p in srcvpaths]
+        clean_paths = [p for p in clean_paths if p and not p.startswith('$')]
+        # Resolve EXTRA_SRCVPATH relative to delegated Makefile dir
+        if delegated_dir and clean_paths:
+            resolved = []
+            for p in clean_paths:
+                if p.startswith('/'):
+                    resolved.append(p)
+                else:
+                    abs_p = os.path.normpath(os.path.join(delegated_dir, p))
+                    rel_p = os.path.relpath(abs_p, comp_dir)
+                    if os.path.isdir(abs_p):
+                        resolved.append(rel_p)
+            clean_paths = resolved if resolved else clean_paths
+        src_files = discover_sources_from_filesystem(comp_dir, clean_paths)
+
+    # Also add EXTRA_SRCVPATH directories as include paths
+    # (QNX convention: source search paths are also header search paths)
+    srcvpath_includes = set()
+    srcvpaths_raw = parse_var(all_text, 'EXTRA_SRCVPATH')
+    if srcvpaths_raw:
+        for p in srcvpaths_raw:
+            p = re.sub(r'\$\([^)]+\)/?', '', p)
+            if p and not p.startswith('$'):
+                abs_p = os.path.normpath(os.path.join(delegated_dir or comp_dir, p))
+                if os.path.isdir(abs_p):
+                    rel_p = os.path.relpath(abs_p, comp_dir)
+                    if not rel_p.startswith('..'):
+                        srcvpath_includes.add(rel_p)
+
+    # --- Excludes ---
+    excludes = parse_any_vars(all_text, EXCLUDE_VARS)
+    exclude_stems = set()
+    for ex in excludes:
+        exclude_stems.add(os.path.splitext(os.path.basename(ex))[0])
+
+    if exclude_stems:
+        src_files = [s for s in src_files
+                     if os.path.splitext(os.path.basename(s))[0] not in exclude_stems]
+        target.exclude_srcs = sorted(exclude_stems)
+
+    # Deduplicate sources while preserving order
+    seen = set()
+    deduped = []
+    for s in src_files:
+        if s not in seen:
+            seen.add(s)
+            deduped.append(s)
+    target.srcs = deduped
+
+    # --- Includes ---
+    header_dirs = discover_headers(comp_dir)
+    raw_incs = parse_any_vars(all_text, INC_VARS)
+    raw_flags = parse_any_vars(all_text, FLAG_VARS)
+    flag_includes = extract_includes_from_flags(raw_flags)
+
+    all_includes = set()
+    for inc in raw_incs + flag_includes:
+        inc = re.sub(r'\$\([^)]+\)/?', '', inc)
+        inc = re.sub(r'\$\{[^}]+\}/?', '', inc)
+        if inc.startswith('-I'):
+            inc = inc[2:]
+        # Skip empty, variable refs, absolute paths, bare Make tokens
+        if not inc or inc.startswith('$') or os.path.isabs(inc):
+            continue
+        if re.match(r'^[A-Z_]+=?$', inc) or inc in ('=', ':=', '+=', '?='):
+            continue
+        all_includes.add(inc)
+    all_includes.add('.')
+    for hd in header_dirs:
+        all_includes.add(hd)
+    if os.path.isdir(os.path.join(comp_dir, 'src')):
+        all_includes.add('src')
+    # Add EXTRA_SRCVPATH dirs as includes (QNX convention)
+    if srcvpath_includes:
+        for sp in srcvpath_includes:
+            all_includes.add(sp)
+
+    # Filter out include paths that don't exist in the component
+    target.includes = sorted(
+        inc for inc in all_includes
+        if inc == '.' or os.path.isdir(os.path.join(comp_dir, inc))
+    )
+
+    # --- Defines ---
+    raw_defs = parse_any_vars(all_text, DEF_VARS)
+    flag_defines = extract_defines_from_flags(raw_flags)
+    all_defines = []
+    for d in raw_defs + flag_defines:
+        if d.startswith('-D'):
+            d = d[2:]
+        if '$' in d:
+            continue
+        if d:
+            all_defines.append(d)
+    target.defines = sorted(set(all_defines))
+
+    # --- Copts ---
+    target.copts = sorted(set(extract_copts_from_flags(raw_flags)))
+
+    # --- Libraries ---
+    raw_libs = parse_any_vars(all_text, LIB_VARS)
+    libs = extract_libs_from_flags(raw_libs)
+    flag_libs = extract_libs_from_flags(raw_flags)
+    target.libs = list(dict.fromkeys(libs + flag_libs))
+
+    # --- Kconfig deps ---
+    target.deps = parse_kconfig(os.path.join(comp_dir, 'Kconfig'))
+
+    return target
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ═══════════════════════════════════════════════════════════════════════════════
+# Post-Processing (external deps, linkopts, internal headers)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def _find_workspace_root(start_dir):
+    """Find the workspace root using git, falling back to Bazel marker files."""
+    try:
+        result = subprocess.run(
+            ['git', 'rev-parse', '--show-toplevel'],
+            cwd=os.path.abspath(start_dir),
+            capture_output=True, text=True, timeout=5
+        )
+        if result.returncode == 0:
+            return result.stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    # Fallback: walk up looking for Bazel workspace markers
+    d = os.path.abspath(start_dir)
+    while True:
+        for marker in ('MODULE.bazel', 'WORKSPACE', 'WORKSPACE.bazel'):
+            if os.path.isfile(os.path.join(d, marker)):
+                return d
+        parent = os.path.dirname(d)
+        if parent == d:
+            return os.path.abspath(start_dir)
+        d = parent
+
+
+# Known header directory names (used to split package root from include subdir)
+_HEADER_DIR_NAMES = {'include', 'inc', 'public', 'api', 'hdr', 'headers'}
+
+
+
+def _find_sdk_lib_dirs():
+    """Discover QNX SDK library directories from environment or common paths."""
+    sdk_lib_dirs = []
+    # Try QNX_TARGET env var first (set by QNX SDP)
+    qnx_target = os.environ.get('QNX_TARGET', '')
+    if qnx_target:
+        for sub in ('aarch64le/lib', 'aarch64le/usr/lib', 'usr/lib'):
+            d = os.path.join(qnx_target, sub)
+            if os.path.isdir(d):
+                sdk_lib_dirs.append(d)
+    # Also scan conan2 QNX SDP paths
+    conan_base = os.path.expanduser('~/.conan2/p')
+    if os.path.isdir(conan_base):
+        for entry in os.listdir(conan_base):
+            if not entry.startswith('qnx_'):
+                continue
+            qnx_pkg = os.path.join(conan_base, entry, 'p')
+            if not os.path.isdir(qnx_pkg):
+                continue
+            for sdp_dir in os.listdir(qnx_pkg):
+                base = os.path.join(qnx_pkg, sdp_dir, 'target', 'qnx')
+                for sub in ('aarch64le/lib', 'aarch64le/usr/lib', 'usr/lib'):
+                    d = os.path.join(base, sub)
+                    if os.path.isdir(d):
+                        sdk_lib_dirs.append(d)
+    return sdk_lib_dirs
+
+
+# Cache SDK lib dirs + known system lib names at module level
+_SDK_LIB_DIRS = None
+_SDK_LIB_NAMES = None
+
+
+def _is_system_lib(lib_name):
+    """Check if lib<name>.so or lib<name>.a exists in any QNX SDK lib dir."""
+    global _SDK_LIB_DIRS, _SDK_LIB_NAMES
+    if _SDK_LIB_DIRS is None:
+        _SDK_LIB_DIRS = _find_sdk_lib_dirs()
+        _SDK_LIB_NAMES = set()
+        for d in _SDK_LIB_DIRS:
+            try:
+                for f in os.listdir(d):
+                    if f.startswith('lib') and ('.' in f):
+                        base = f.split('.')[0]  # libm.so -> libm
+                        _SDK_LIB_NAMES.add(base[3:])  # libm -> m
+            except OSError:
+                continue
+    return lib_name in _SDK_LIB_NAMES
+
+def post_process_target(target, comp_dir, workspace_root):
+    """Post-process a BuildTarget to resolve external includes as Bazel deps.
+
+    - Splits includes into local (within package) vs external (with ../)
+    - Resolves external includes to Bazel dep labels on header-only cc_library targets
+    - Combines -L paths and -l libs into linkopts
+    - Returns dict of dep packages: {pkg_ws_path: dep_info} for generating dep BUILD files
+    """
+    comp_dir = os.path.abspath(comp_dir)
+    ws_root = os.path.abspath(workspace_root)
+
+    local_includes = []
+    dep_map = {}  # pkg_ws_path -> {label, target_name, inc_dirs, pkg_abs}
+    # Track external includes in original order for -I copt generation
+    target._orig_ext_includes = []
+
+    for inc in target.includes:
+        abs_path = os.path.normpath(os.path.join(comp_dir, inc))
+
+        # Filter SDK/toolchain paths (already handled by Bazel toolchain config)
+        if '.conan2' in abs_path or '/qos' in abs_path:
+            continue
+
+        if not inc.startswith('..'):
+            local_includes.append(inc)
+        elif os.path.isdir(abs_path):
+            target._orig_ext_includes.append(inc)
+            # External include path -> resolve to Bazel dep
+            ws_rel = os.path.relpath(abs_path, ws_root).replace(os.sep, '/')
+
+            parts = ws_rel.split('/')
+
+            # Detect known header dir patterns
+            if len(parts) >= 2 and parts[-2] == 'usr' and parts[-1] == 'include':
+                pkg_parts = parts[:-2]
+                inc_subdir = 'usr/include'
+            elif parts[-1] in _HEADER_DIR_NAMES:
+                pkg_parts = parts[:-1]
+                inc_subdir = parts[-1]
+            elif (os.path.isfile(os.path.join(abs_path, 'BUILD.bazel')) or
+                  os.path.isfile(os.path.join(abs_path, 'BUILD'))):
+                # The path is itself a Bazel package
+                pkg_parts = parts
+                inc_subdir = '.'
+            else:
+                # The path itself is the include dir of its parent
+                pkg_parts = parts[:-1] if len(parts) > 1 else parts
+                inc_subdir = parts[-1] if len(parts) > 1 else '.'
+
+            pkg_path = '/'.join(pkg_parts)
+            pkg_name = pkg_parts[-1] if pkg_parts else 'headers'
+            target_name = pkg_name + '_headers'
+            label = '//' + pkg_path + ':' + target_name
+
+            if pkg_path not in dep_map:
+                dep_map[pkg_path] = {
+                    'label': label,
+                    'target_name': target_name,
+                    'inc_dirs': [inc_subdir],
+                    'pkg_abs': os.path.join(ws_root, pkg_path),
+                }
+            elif inc_subdir not in dep_map[pkg_path]['inc_dirs']:
+                dep_map[pkg_path]['inc_dirs'].append(inc_subdir)
+
+    # Merge child packages into parent packages.
+    # When osal/ and osal/common/ are both in dep_map, keep only osal/ and
+    # add common/inc to its inc_dirs.  This avoids creating a sub-package
+    # BUILD in osal/common/ that would block the parent's **/*.h glob.
+    # Sort deepest first so children merge into parents bottom-up.
+    # This ensures multi-level merges cascade correctly
+    # (e.g. camsys/libvpf/src/vpf -> camsys/libvpf/src -> camsys/libvpf -> camsys)
+    sorted_pkgs = sorted(dep_map.keys(), key=lambda p: p.count('/'), reverse=True)
+    for pkg in sorted_pkgs:
+        if pkg not in dep_map:
+            continue
+        # Don't merge if the child path is already a Bazel package (has BUILD file)
+        child_abs = os.path.join(ws_root, pkg)
+        if (os.path.isfile(os.path.join(child_abs, 'BUILD.bazel')) or
+                os.path.isfile(os.path.join(child_abs, 'BUILD'))):
+            continue
+        parts = pkg.split('/')
+        for depth in range(len(parts) - 1, 0, -1):
+            parent = '/'.join(parts[:depth])
+            if parent in dep_map and parent != pkg:
+                rel = pkg[len(parent) + 1:]
+                for inc_dir in dep_map[pkg]['inc_dirs']:
+                    merged = rel + '/' + inc_dir if inc_dir != '.' else rel
+                    if merged not in dep_map[parent]['inc_dirs']:
+                        dep_map[parent]['inc_dirs'].append(merged)
+                del dep_map[pkg]
+                break
+
+    target.includes = local_includes
+
+    # Preserve original external include ordering as -I copts.
+    # GCC searches -I dirs before -isystem dirs (from deps), so this
+    # ensures the original include search order takes priority over
+    # transitive dep includes that might contain conflicting headers.
+    ext_inc_copts = []
+    for inc in getattr(target, '_orig_ext_includes', []):
+        abs_path = os.path.normpath(os.path.join(comp_dir, inc))
+        ws_rel = os.path.relpath(abs_path, ws_root).replace(os.sep, '/')
+        if not ws_rel.startswith('..'):
+            ext_inc_copts.append('-I' + ws_rel)
+    if ext_inc_copts:
+        target.copts = ext_inc_copts + list(target.copts)
+
+    # Resolve raw Kconfig dep names to proper Bazel labels
+    resolve_kconfig_deps(target, comp_dir, ws_root)
+
+    # Add dep labels
+    for info in sorted(dep_map.values(), key=lambda x: x['label']):
+        if info['label'] not in target.deps:
+            target.deps.append(info['label'])
+
+
+
+    # Build linkopts — only keep system libs (found in QNX SDK)
+    # Internal libs are handled via Bazel deps, not linkopts
+    linkopts = []
+    for lib in target.libs:
+        if _is_system_lib(lib):
+            linkopts.append('-l' + lib)
+    # Drop all -L workspace paths (Bazel sandbox does not have them)
+    # SDK -L paths are already set by toolchain default_link_flags
+    if linkopts:
+        target.linkopts = linkopts
+
+
+    return dep_map
+
+
+def generate_dep_build_file(dep_info):
+    """Generate a header-only cc_library BUILD.bazel for an external dependency."""
+    lines = []
+    lines.append('load("@rules_cc//cc:defs.bzl", "cc_library")')
+    lines.append('')
+    lines.append('cc_library(')
+    lines.append('    name = "' + dep_info['target_name'] + '",')
+
+    # Detect subpackages to exclude from globs
+    pkg_abs = dep_info.get('pkg_abs', '')
+    subpkgs = _find_subpackages(pkg_abs) if pkg_abs and os.path.isdir(pkg_abs) else []
+    subpkg_excludes = [f'"{sp}/**"' for sp in subpkgs]
+    excl_str = ', exclude = [' + ', '.join(subpkg_excludes) + ']' if subpkg_excludes else ''
+
+    # hdrs glob — always glob ALL headers in the package so that
+    # relative includes between sibling subdirs (e.g. ../common/inc/) resolve
+    lines.append('    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"]' + excl_str + ', allow_empty = True),')
+    # textual_hdrs — make .c files available for #include "../../foo.c" patterns
+    # without compiling them; only needed for targets with srcs
+    if dep_info.get('srcs'):
+        lines.append('    textual_hdrs = glob(["**/*.c", "**/*.inl"]' + excl_str + ', allow_empty = True),')
+
+    # includes — always add "." (package root) so ../sibling/ paths resolve,
+    # plus the originally discovered subdirectories for direct includes
+    inc_dirs = list(dep_info['inc_dirs'])
+    if '.' not in inc_dirs:
+        inc_dirs.insert(0, '.')
+    # Filter includes that point into subpackages
+    inc_dirs = [d for d in inc_dirs
+                if not any(d == sp or d.startswith(sp + '/') for sp in subpkgs)]
+    lines.append('    includes = [')
+    for inc_dir in inc_dirs:
+        lines.append('        "' + inc_dir + '",')
+    lines.append('    ],')
+    lines.append('    visibility = ["//visibility:public"],')
+    lines.append(')')
+    lines.append('')
+    return '\n'.join(lines)
+
+
+def _find_subpackages(comp_dir):
+    """Find immediate subdirs that are Bazel subpackages (have BUILD.bazel or BUILD)."""
+    subpkgs = []
+    comp_abs = os.path.abspath(comp_dir)
+    for entry in sorted(os.listdir(comp_abs)):
+        full = os.path.join(comp_abs, entry)
+        if os.path.isdir(full):
+            if (os.path.isfile(os.path.join(full, 'BUILD.bazel')) or
+                os.path.isfile(os.path.join(full, 'BUILD'))):
+                subpkgs.append(entry)
+    return subpkgs
+
+
+def _find_internal_header_dirs(comp_dir):
+    """Find subdirectories containing .h files (for glob in srcs)."""
+    comp_abs = os.path.abspath(comp_dir)
+    hdr_dirs = []
+
+    # Standard public header dirs (go in hdrs, not srcs)
+    skip_dirs = {'include', 'inc', 'hdr', 'headers', 'api'}
+
+    for subdir in sorted(os.listdir(comp_abs)):
+        full = os.path.join(comp_abs, subdir)
+        if not os.path.isdir(full):
+            continue
+        if subdir.startswith('.') or subdir in skip_dirs:
+            continue
+        if subdir in ('build', 'out', 'obj', '.git'):
+            continue
+
+        # Check if any .h files exist under this subdir
+        has_h = False
+        for dirpath, _, filenames in os.walk(full):
+            if any(fn.endswith('.h') or fn.endswith('.hpp') for fn in filenames):
+                has_h = True
+                break
+        if has_h:
+            hdr_dirs.append(subdir)
+
+    return hdr_dirs
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# BUILD.bazel Generator
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def generate_build_file(target_or_targets, comp_dir):
+    """Generate BUILD.bazel content from one or more BuildTargets."""
+    if isinstance(target_or_targets, list):
+        targets = target_or_targets
+    else:
+        targets = [target_or_targets]
+
+    # Collect all needed rules
+    rules_needed = set()
+    for t in targets:
+        if t.target_type == "binary":
+            rules_needed.add("cc_binary")
+        else:
+            rules_needed.add("cc_library")
+    rules_load = ', '.join(f'"{r}"' for r in sorted(rules_needed))
+
+    all_sections = []
+    all_sections.append(f'load("@rules_cc//cc:defs.bzl", {rules_load})')
+    all_sections.append('')
+
+    for target in targets:
+        all_sections.extend(_generate_single_target(target, comp_dir))
+
+    return '\n'.join(all_sections)
+
+
+def _ensure_exports_files(pkg_dir, file_rel):
+    """Ensure exports_files() for a file in a Bazel package BUILD.
+
+    Handles subpackage boundaries: if file_rel crosses into a subdirectory
+    that has its own BUILD file, adds exports_files there instead.
+    Returns (actual_pkg_dir, actual_file_rel) so the caller can compute
+    the correct Bazel label.
+    """
+    # Walk the file path to find the innermost subpackage
+    parts = file_rel.replace(os.sep, '/').split('/')
+    actual_pkg_dir = pkg_dir
+    for i in range(len(parts) - 1):  # Don't check the filename itself
+        subdir = os.path.join(pkg_dir, *parts[:i+1])
+        if (os.path.isfile(os.path.join(subdir, 'BUILD.bazel')) or
+                os.path.isfile(os.path.join(subdir, 'BUILD'))):
+            actual_pkg_dir = subdir
+
+    actual_file_rel = os.path.relpath(
+        os.path.join(pkg_dir, file_rel), actual_pkg_dir).replace(os.sep, '/')
+
+    for bname in ('BUILD.bazel', 'BUILD'):
+        bp = os.path.join(actual_pkg_dir, bname)
+        if os.path.isfile(bp):
+            content = Path(bp).read_text(errors='replace')
+            if actual_file_rel in content and 'exports_files' in content:
+                return actual_pkg_dir, actual_file_rel
+            content += '\nexports_files(["' + actual_file_rel + '"])\n'
+            Path(bp).write_text(content)
+            return actual_pkg_dir, actual_file_rel
+
+    # No BUILD file exists — create a minimal one with exports_files
+    bp = os.path.join(actual_pkg_dir, 'BUILD.bazel')
+    if os.path.isdir(actual_pkg_dir):
+        Path(bp).write_text('exports_files(["' + actual_file_rel + '"])\n')
+    return actual_pkg_dir, actual_file_rel
+
+
+def _generate_single_target(target, comp_dir):
+    """Generate BUILD.bazel lines for a single target."""
+    lines = []
+
+    # Determine rule
+    if target.target_type == "binary":
+        rule = "cc_binary"
+    else:
+        rule = "cc_library"
+
+    # Target
+    lines.append(f'{rule}(')
+    lines.append(f'    name = "{target.name}",')
+
+    # Sources - use glob if many files in same directory
+    # Also include internal headers (in src/, aarch64/, etc.) so Bazel sandbox sees them
+    # Detect subpackages to exclude from globs (Bazel can't cross BUILD boundaries)
+    subpkgs = _find_subpackages(comp_dir)
+    internal_hdr_dirs = _find_internal_header_dirs(comp_dir)
+    hdr_patterns = []
+    for hd in internal_hdr_dirs:
+        if hd not in subpkgs:
+            hdr_patterns.append(f'"{hd}/**/*.h"')
+
+    # For cc_binary: also add public header dirs to srcs (since hdrs attr is not available)
+    # Always include all .h/.hpp files so they're in the sandbox for #include resolution
+    if rule == "cc_binary":
+        hdr_patterns.append('"**/*.h"')
+        hdr_patterns.append('"**/*.hpp"')
+
+    # Build subpackage exclude patterns for broad globs (e.g. "**/*.c")
+    subpkg_excludes = []
+    for sp in subpkgs:
+        subpkg_excludes.append(f'"{sp}/**"')
+
+    # Filter explicit srcs that fall inside subpackages
+    if subpkgs:
+        filtered_srcs = [s for s in target.srcs
+                         if not any(s.startswith(sp + '/') for sp in subpkgs)]
+        target.srcs = filtered_srcs
+
+    # Handle out-of-package sources (paths with "..") — convert to Bazel labels
+    external_src_labels = []
+    in_pkg_srcs = []
+    for s in target.srcs:
+        parts = s.replace(os.sep, '/').split('/')
+        if '..' in parts:
+            abs_src = os.path.normpath(os.path.join(comp_dir, s))
+            ws_root = _find_workspace_root(comp_dir)
+            ws_root_abs = os.path.abspath(ws_root) if ws_root else ''
+            # Find Bazel package containing this source (stop at workspace root)
+            pkg_dir = os.path.dirname(abs_src)
+            found_build = False
+            while pkg_dir and pkg_dir != os.path.dirname(pkg_dir):
+                if ws_root_abs and len(pkg_dir) < len(ws_root_abs):
+                    break
+                if (os.path.isfile(os.path.join(pkg_dir, 'BUILD.bazel')) or
+                        os.path.isfile(os.path.join(pkg_dir, 'BUILD'))):
+                    found_build = True
+                    break
+                pkg_dir = os.path.dirname(pkg_dir)
+            # If no BUILD found, use the source's directory as package
+            if not found_build:
+                pkg_dir = os.path.dirname(abs_src)
+            if pkg_dir and ws_root:
+                pkg_rel = os.path.relpath(pkg_dir, ws_root).replace(os.sep, '/')
+                file_rel = os.path.relpath(abs_src, pkg_dir).replace(os.sep, '/')
+                label = '//' + pkg_rel + ':' + file_rel
+                # Ensure exports_files in dep package BUILD (may redirect to subpackage)
+                actual_pkg_dir, actual_file_rel = _ensure_exports_files(pkg_dir, file_rel)
+                if actual_pkg_dir != pkg_dir:
+                    pkg_rel = os.path.relpath(actual_pkg_dir, ws_root).replace(os.sep, '/')
+                    label = '//' + pkg_rel + ':' + actual_file_rel
+                external_src_labels.append(label)
+            else:
+                in_pkg_srcs.append(s)
+        else:
+            in_pkg_srcs.append(s)
+    target.srcs = in_pkg_srcs
+
+    if target.srcs:
+        src_dirs = set(os.path.dirname(s) or '.' for s in target.srcs)
+        exts = set(os.path.splitext(s)[1] for s in target.srcs)
+
+        if len(target.srcs) > 3 and len(src_dirs) <= 3:
+            # Use glob for sources
+            src_patterns = []
+            for d in sorted(src_dirs):
+                prefix = f'{d}/' if d != '.' else ''
+                for ext in sorted(exts):
+                    src_patterns.append(f'"{prefix}*{ext}"')
+            all_patterns = src_patterns + hdr_patterns
+
+            # Compute exclude list: source files in globbed dirs NOT in the
+            # compiled source list (prevents unused .c files from being compiled)
+            src_relpaths = set(target.srcs)
+            src_excludes = []
+            for d in sorted(src_dirs):
+                abs_d = os.path.join(comp_dir, d) if d != '.' else comp_dir
+                if os.path.isdir(abs_d):
+                    for fn in os.listdir(abs_d):
+                        if re.search(r'\.(c|cc|cpp|cxx|C|S|s)$', fn):
+                            rel = f'{d}/{fn}' if d != '.' else fn
+                            if rel not in src_relpaths:
+                                prefix = f'{d}/' if d != '.' else ''
+                                src_excludes.append(f'"{prefix}{fn}"')
+            all_excludes = subpkg_excludes + src_excludes
+            if external_src_labels:
+                ext_items = ', '.join(f'"{lbl}"' for lbl in sorted(external_src_labels))
+                if all_excludes:
+                    lines.append(f'    srcs = [{ext_items}] + glob([{", ".join(all_patterns)}], exclude = [{", ".join(all_excludes)}], allow_empty = True),')
+                else:
+                    lines.append(f'    srcs = [{ext_items}] + glob([{", ".join(all_patterns)}], allow_empty = True),')
+            elif all_excludes:
+                lines.append(f'    srcs = glob([{", ".join(all_patterns)}], exclude = [{", ".join(all_excludes)}], allow_empty = True),')
+            else:
+                lines.append(f'    srcs = glob([{", ".join(all_patterns)}], allow_empty = True),')
+        else:
+            # Explicit source list
+            lines.append('    srcs = [')
+            for lbl in sorted(external_src_labels):
+                lines.append(f'        "{lbl}",')
+            for s in sorted(target.srcs):
+                lines.append(f'        "{s}",')
+            if hdr_patterns:
+                lines.append('    ] + glob([' + ', '.join(hdr_patterns) + '], allow_empty = True),')
+            else:
+                lines.append('    ],')
+    elif hdr_patterns:
+        lines.append(f'    srcs = glob([{", ".join(hdr_patterns)}], allow_empty = True),')
+
+    # Public headers and textual_hdrs (cc_library only; cc_binary doesn't support these)
+    if rule == "cc_library":
+        pub_hdr_dirs = discover_headers(comp_dir)
+        if pub_hdr_dirs:
+            patterns = []
+            for hd in pub_hdr_dirs:
+                patterns.append(f'"{hd}/**/*.h"')
+                patterns.append(f'"{hd}/**/*.hpp"')
+                patterns.append(f'"{hd}/**/*.inl"')
+            if subpkg_excludes:
+                lines.append(f'    hdrs = glob([{", ".join(patterns)}], exclude = [{", ".join(subpkg_excludes)}], allow_empty = True),')
+            else:
+                lines.append(f'    hdrs = glob([{", ".join(patterns)}], allow_empty = True),')
+        else:
+            # No standard header dirs — expose all headers for dependents
+            if subpkg_excludes:
+                lines.append(f'    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], exclude = [{", ".join(subpkg_excludes)}], allow_empty = True),')
+            else:
+                lines.append('    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),')
+        # textual_hdrs — make .c/.inl files available for #include "../../foo.c" patterns
+        if subpkg_excludes:
+            lines.append(f'    textual_hdrs = glob(["**/*.c", "**/*.inl"], exclude = [{", ".join(subpkg_excludes)}], allow_empty = True),')
+        else:
+            lines.append('    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),')
+
+    # Includes (local only — external ones are resolved to deps by post_process_target)
+    if target.includes:
+        filtered_incs = [inc for inc in target.includes
+                         if not any(inc == sp or inc.startswith(sp + '/') for sp in subpkgs)]
+        if filtered_incs:
+            lines.append('    includes = [')
+            for inc in filtered_incs:
+                lines.append(f'        "{inc}",')
+            lines.append('    ],')
+
+    # Separate string-valued defines (with quotes) from plain defines.
+    # String-valued ones go into copts as -D flags because Bazel's
+    # defines attribute strips backslash escapes.
+    plain_defines = []
+    string_define_copts = []
+    if target.defines:
+        for d in target.defines:
+            if '="' in d and d.endswith('"'):
+                # e.g. QH_LOG_USER_CONTEXT_NAME="libfusa-driver"
+                # Escape inner quotes so they survive Bazel's shell quoting:
+                # BUILD file gets '-DFOO=\"bar\"' which passes -DFOO="bar"
+                # to the compiler, giving a proper string literal.
+                eq_pos = d.index('="')
+                name_part = d[:eq_pos]
+                val_part = d[eq_pos+2:-1]  # strip =" and trailing "
+                string_define_copts.append('-D' + name_part + '=\\\\"' + val_part + '\\\\"')
+            elif '=\\"' in d and d.endswith('\\"'):
+                # e.g. BINARY_PREFIX=\"LT\" (backslash-escaped quotes from Makefile)
+                eq_pos = d.index('=\\"')
+                name_part = d[:eq_pos]
+                val_part = d[eq_pos+3:-2]  # strip =\" and trailing \"
+                string_define_copts.append('-D' + name_part + '=\\\\"' + val_part + '\\\\"')
+            else:
+                plain_defines.append(d)
+    if plain_defines:
+        lines.append('    defines = [')
+        for d in plain_defines:
+            if '"' in d:
+                lines.append(f"        '{d}',")
+            else:
+                lines.append(f'        "{d}",')
+        lines.append('    ],')
+
+    # Copts (includes string-valued -D defines that need quote preservation)
+    all_copts = list(target.copts) + string_define_copts
+    if all_copts:
+        lines.append('    copts = [')
+        for c in all_copts:
+            if '"' in c:
+                lines.append(f"        '{c}',")
+            else:
+                lines.append(f'        "{c}",')
+        lines.append('    ],')
+
+    # Deps — for cc_library use implementation_deps to prevent transitive
+    # include leaking (e.g., a dep's install headers contaminating consumers).
+    if target.deps:
+        dep_attr = 'implementation_deps' if rule == 'cc_library' else 'deps'
+        lines.append(f'    {dep_attr} = [')
+        for dep in target.deps:
+            lines.append(f'        "{dep}",')
+        lines.append('    ],')
+
+    # Linkopts (post_process_target combines -L paths and -l libs)
+    if target.linkopts:
+        lines.append('    linkopts = [')
+        for lo in target.linkopts:
+            lines.append(f'        "{lo}",')
+        lines.append('    ],')
+    elif target.libs:
+        # Fallback: only emit system libs (static analysis mode without post-processing)
+        sys_libs = [lib for lib in target.libs if _is_system_lib(lib)]
+        if sys_libs:
+            lines.append('    linkopts = [')
+            for lib in sys_libs:
+                lines.append(f'        "-l{lib}",')
+            lines.append('    ],')
+
+
+    # Visibility
+    lines.append('    visibility = ["//visibility:public"],')
+
+    lines.append(')')
+    lines.append('')
+    return lines
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Directory Walker (recursive mode)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def _delegation_targets(dirpath):
+    """If the Makefile in dirpath only delegates building to subdirectories
+    (no local source files to compile), return the list of subdir names it
+    delegates to. Otherwise return [].
+
+    The component's BUILD.bazel should live at the parent (delegating) level
+    rather than inside each delegated subdir, since the parent represents the
+    logical component.
+    """
+    # If the directory has any local C/C++ sources, it's a real build dir
+    try:
+        for f in os.listdir(dirpath):
+            if f.endswith(('.c', '.cpp', '.cc', '.cxx', '.S', '.s')):
+                return []
+    except OSError:
+        return []
+
+    text = ''
+    for mf_name in ('Makefile', 'makefile', 'GNUmakefile'):
+        mf_path = os.path.join(dirpath, mf_name)
+        if os.path.isfile(mf_path):
+            try:
+                text += Path(mf_path).read_text(errors='replace') + '\n'
+            except Exception:
+                pass
+
+    if not text:
+        return []
+
+    targets = set()
+    # "$(MAKE) -C <subdir>" or "${MAKE} -C <subdir>"
+    for m in re.finditer(r'\$[\(\{]MAKE[\)\}]\s+(?:[\w=\-]+\s+)*-C\s+(\S+)', text):
+        sub = m.group(1).strip().rstrip('/')
+        # Skip variable references
+        if sub and not sub.startswith('$') and not sub.startswith('-'):
+            targets.add(sub)
+
+    # SUBDIRS/EARLY_DIRS/LATE_DIRS = a b c   (with recurse.mk)
+    if 'recurse.mk' in text or '$(MAKE)' in text or '${MAKE}' in text:
+        for m in re.finditer(
+            r'^\s*(?:SUB(?:_)?DIRS|EARLY_DIRS|LATE_DIRS|DIRS)\s*[:+]?=\s*([^\n#]+)',
+            text, re.MULTILINE):
+            for tok in m.group(1).split():
+                tok = tok.strip().rstrip('/')
+                if tok and not tok.startswith('$') and not tok.startswith('-'):
+                    targets.add(tok)
+
+    # Only treat as delegating if the listed subdirs actually exist
+    valid = []
+    for t in sorted(targets):
+        sub_path = os.path.join(dirpath, t)
+        if os.path.isdir(sub_path):
+            valid.append(t)
+    return valid
+
+
+def find_makefile_dirs(root_dir):
+    """Find directories containing Makefiles under root_dir.
+
+    When a directory's Makefile only delegates to subdirectories (e.g.
+    "$(MAKE) -C src"), keep the PARENT (component-level) directory and
+    SKIP the delegated subdirectories. This keeps one BUILD.bazel per
+    logical component rather than one per Makefile.
+    """
+    makefile_names = {'Makefile', 'makefile', 'GNUmakefile', 'Makefile.qnx',
+                     'common.mk', 'Makefile.in'}
+    dirs = []
+    skip_paths = set()
+    for dirpath, dirnames, filenames in os.walk(root_dir):
+        base = os.path.basename(dirpath)
+        if base in ('out', 'build', '.git', 'DEBIAN', '__pycache__', 'node_modules'):
+            dirnames[:] = []
+            continue
+        if makefile_names.intersection(filenames):
+            dirs.append(dirpath)
+            # If this dir delegates to subdirs, mark them for skipping
+            for sub in _delegation_targets(dirpath):
+                skip_paths.add(os.path.abspath(os.path.join(dirpath, sub)))
+    # Filter out delegated subdirs (and any deeper dirs under them)
+    filtered = []
+    for d in dirs:
+        d_abs = os.path.abspath(d)
+        if any(d_abs == sp or d_abs.startswith(sp + os.sep) for sp in skip_paths):
+            continue
+        filtered.append(d)
+    return sorted(filtered)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Output & Main
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def print_analysis(target, comp_dir):
+    """Print analysis of what was found."""
+    print(f"\n{'=' * 60}")
+    print(f"  Directory: {comp_dir}")
+    print(f"  Target:    {target.name} ({target.target_type})")
+    print(f"{'=' * 60}")
+    print(f"  Sources ({len(target.srcs)}):")
+    for s in target.srcs[:10]:
+        print(f"    - {s}")
+    if len(target.srcs) > 10:
+        print(f"    ... and {len(target.srcs) - 10} more")
+    print(f"  Includes:  {target.includes}")
+    print(f"  Defines:   {target.defines[:5]}{'...' if len(target.defines) > 5 else ''}")
+    print(f"  Copts:     {target.copts}")
+    print(f"  Libs:      {target.libs}")
+    if target.deps:
+        print(f"  Kconfig:   {target.deps}")
+    if target.exclude_srcs:
+        print(f"  Excluded:  {target.exclude_srcs}")
+    print()
+
+
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Build Log Parser
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Compiler binary patterns to recognize compile/link commands
+_COMPILER_RE = re.compile(
+    r'(?:ccache\s+)?'
+    r'(?:\S+/)?'
+    r'(gcc|g\+\+|cc|c\+\+|clang|clang\+\+|'
+    r'aarch64[\w-]*-gcc|aarch64[\w-]*-g\+\+|'
+    r'arm[\w-]*-gcc|arm[\w-]*-g\+\+|'
+    r'[\w-]*-gcc|[\w-]*-g\+\+|'
+    r'qcc|nto[\w-]*-gcc|nto[\w-]*-g\+\+)'
+    r'\s',
+    re.IGNORECASE
+)
+
+# Archive command pattern
+_AR_RE = re.compile(
+    r'(?:\S+/)?(ar|aarch64[\w-]*-ar|arm[\w-]*-ar|[\w-]*-ar)\s+'
+    r'-?[rcs]{2,}',
+    re.IGNORECASE
+)
+
+
+def parse_build_log(output, comp_dir):
+    """Parse build log output to extract build info for a component.
+
+    Returns a list of BuildTarget when multiple link outputs are detected,
+    or a single BuildTarget for backward compatibility when there is only one.
+    """
+    comp_dir = os.path.abspath(comp_dir)
+    dir_name = os.path.basename(comp_dir)
+
+    all_srcs = []
+    all_includes = set()
+    all_defines = set()
+    all_copts = set()
+
+    # Track per-source info: source_path -> obj_basename (without .o)
+    src_to_obj = {}
+
+    # Collect link outputs: list of (name, type, obj_basenames, libs, link_dirs)
+    link_outputs = []
+
+    # Track Makefile directory context (from "Entering directory" markers)
+    make_dir_context = comp_dir  # current Make working directory
+    # Map: make_dir_context -> set of source paths compiled in that context
+    context_srcs = {}
+
+    for line in output.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+
+        # Track Make directory changes
+        m_enter = re.search(r"Entering directory '([^']+)'", line)
+        if m_enter:
+            make_dir_context = m_enter.group(1)
+            continue
+
+        # --- Compile command ---
+        if _COMPILER_RE.search(line) and ' -c ' in line:
+            prev_count = len(all_srcs)
+            _parse_compile_line(line, comp_dir, all_srcs, all_includes,
+                                all_defines, all_copts)
+            # Map newly added sources to their .o basename and directory context
+            if len(all_srcs) > prev_count:
+                src = all_srcs[-1]
+                obj_base = os.path.splitext(os.path.basename(src))[0]
+                src_to_obj[src] = obj_base
+                context_srcs.setdefault(make_dir_context, set()).add(src)
+
+        # --- Shared link command ---
+        elif _COMPILER_RE.search(line) and (' -shared ' in line or '-Wl,-soname' in line or '-Wl,-h' in line):
+            libs = []
+            link_dirs = []
+            _parse_link_line(line, libs, link_dirs, comp_dir)
+            name = ''
+            m = re.search(r'-Wl,-(?:soname|h),([\w.-]+)', line)
+            if m:
+                soname = m.group(1)
+                name = re.sub(r'^lib', '', soname)
+                name = re.sub(r'\.so(\.\d+)*$', '', name)
+            if not name:
+                m = re.search(r'-o\s+(\S+)', line)
+                if m:
+                    bn = os.path.basename(m.group(1))
+                    name = re.sub(r'^lib', '', bn)
+                    name = re.sub(r'\.so(\.\d+)*$', '', name)
+            obj_names = set(re.sub(r'\.o$', '', t) for t in line.split() if t.endswith('.o'))
+            link_outputs.append((name, 'shared_library', obj_names, libs, link_dirs))
+
+        # --- Static archive command ---
+        elif _AR_RE.search(line):
+            name = ''
+            m = re.search(r'\s(\S+\.a)\b', line)
+            if m:
+                bn = os.path.basename(m.group(1))
+                name = re.sub(r'^lib', '', bn)
+                name = re.sub(r'S?\.a$', '', name)
+            obj_names = set(re.sub(r'\.o$', '', t) for t in line.split() if t.endswith('.o'))
+            link_outputs.append((name, 'library', obj_names, [], []))
+
+        # --- QNX qcc static archive (qcc -a libX.a obj...) ---
+        elif _COMPILER_RE.search(line) and ' -a ' in line and ' -c ' not in line:
+            pass  # rare, skip
+
+        # --- Binary link (no -shared, no -c, has -o) ---
+        elif (_COMPILER_RE.search(line) and ' -o ' in line
+              and ' -c ' not in line and ' -shared ' not in line):
+            libs = []
+            link_dirs = []
+            _parse_link_line(line, libs, link_dirs, comp_dir)
+            name = ''
+            m = re.search(r'-o\s+(\S+)', line)
+            if m:
+                bn = os.path.basename(m.group(1))
+                if not re.search(r'\.(so|a|o)(\.|$)', bn):
+                    name = bn
+            obj_names = set(re.sub(r'\.o$', '', t) for t in line.split() if t.endswith('.o'))
+            link_outputs.append((name, 'binary', obj_names, libs, link_dirs))
+
+    # ---- Build targets from link outputs ----
+    if len(link_outputs) <= 1:
+        # Single target - original behavior
+        target_name = ''
+        target_type = 'library'
+        all_libs_list = []
+        all_link_dirs_list = []
+        if link_outputs:
+            lo = link_outputs[0]
+            target_name, target_type = lo[0], lo[1]
+            all_libs_list, all_link_dirs_list = lo[3], lo[4]
+        if not target_name:
+            target_name = re.sub(r'^lib', '', dir_name)
+        target = BuildTarget()
+        target.name = target_name
+        target.target_type = target_type
+        target.srcs = _dedupe(all_srcs)
+        target.includes = sorted(all_includes)
+        target.defines = sorted(all_defines)
+        target.copts = sorted(all_copts)
+        target.libs = _dedupe(all_libs_list)
+        target.link_dirs = _dedupe(all_link_dirs_list)
+        return target
+
+    # Multiple targets: assign sources to link outputs by matching .o basenames.
+    # Use Make directory context (from "Entering directory" markers) to
+    # correctly identify which sources were compiled for each link output.
+    targets = []
+    assigned_srcs = set()
+
+    # Build reverse map: obj_basename -> [source_paths]
+    obj_to_srcs = {}
+    for src in all_srcs:
+        obj_base = src_to_obj.get(src, os.path.splitext(os.path.basename(src))[0])
+        obj_to_srcs.setdefault(obj_base, []).append(src)
+
+    # Build per-link-output context: which sources were compiled in
+    # directories matching each link output name
+    link_context_srcs = {}
+    # Collect all link output names for exclusion
+    all_lnames = set(ln for (ln, _, _, _, _) in link_outputs if ln)
+    for (lname, ltype, obj_names, libs, link_dirs) in link_outputs:
+        ctx_srcs = set()
+        for ctx_dir, srcs_set in context_srcs.items():
+            # Match context dir to link output name, but exclude dirs
+            # that contain another link output's name as a deeper subdir.
+            ctx_norm = ctx_dir.replace(os.sep, '/')
+            if not lname:
+                continue
+            if '/' + lname + '/' in ctx_norm + '/' or ctx_norm.endswith('/' + lname):
+                # Check that no OTHER link output name appears deeper
+                # e.g. for "hrut_ddr_ecc", reject ".../hrut_ddr_ecc/hrut_ddr_misc/..."
+                idx = ctx_norm.rfind('/' + lname + '/')
+                if idx < 0:
+                    idx = ctx_norm.rfind('/' + lname)
+                remainder = ctx_norm[idx + len('/' + lname):]
+                other_match = False
+                for other_ln in all_lnames:
+                    if other_ln != lname and ('/' + other_ln + '/' in remainder + '/' or
+                                              remainder.endswith('/' + other_ln)):
+                        other_match = True
+                        break
+                if not other_match:
+                    ctx_srcs |= srcs_set
+        link_context_srcs[lname] = ctx_srcs
+
+    for (lname, ltype, obj_names, libs, link_dirs) in link_outputs:
+        srcs_for_target = []
+        ctx_srcs = link_context_srcs.get(lname, set())
+        for obj_base in obj_names:
+            candidates = obj_to_srcs.get(obj_base, [])
+            if len(candidates) == 1:
+                srcs_for_target.append(candidates[0])
+                assigned_srcs.add(candidates[0])
+            elif len(candidates) > 1:
+                # Strategy 1: use context_srcs — only pick candidates that
+                # were compiled in this link output's Make directory context
+                ctx_matches = [s for s in candidates if s in ctx_srcs]
+                if len(ctx_matches) == 1:
+                    srcs_for_target.append(ctx_matches[0])
+                    assigned_srcs.add(ctx_matches[0])
+                    continue
+
+                # Strategy 2: match source directory to link output name
+                matched = False
+                for src in candidates:
+                    src_dir = os.path.dirname(src) or '.'
+                    if lname and (src_dir == lname or src_dir.endswith('/' + lname)):
+                        srcs_for_target.append(src)
+                        assigned_srcs.add(src)
+                        matched = True
+                        break
+                if not matched:
+                    # Fallback: add all candidates (old behavior)
+                    for src in candidates:
+                        srcs_for_target.append(src)
+                        assigned_srcs.add(src)
+        t = BuildTarget()
+        t.name = lname if lname else re.sub(r'^lib', '', dir_name)
+        t.target_type = ltype
+        t.srcs = _dedupe(srcs_for_target)
+        t.includes = sorted(all_includes)
+        t.defines = sorted(all_defines)
+        t.copts = sorted(all_copts)
+        t.libs = _dedupe(libs)
+        t.link_dirs = _dedupe(link_dirs)
+        targets.append(t)
+
+    # Any unassigned sources go into the first target
+    unassigned = [s for s in all_srcs if s not in assigned_srcs]
+    if unassigned and targets:
+        targets[0].srcs = _dedupe(targets[0].srcs + unassigned)
+
+    return targets
+
+def _parse_compile_line(line, comp_dir, srcs, includes, defines, copts):
+    """Extract source file, includes, defines, flags from a compile command."""
+    try:
+        tokens = shlex.split(line)
+    except ValueError:
+        tokens = line.split()
+
+    skip_next = False
+    found_src = False
+    for i, tok in enumerate(tokens):
+        if skip_next:
+            skip_next = False
+            continue
+
+        if tok == '-c' and i + 1 < len(tokens):
+            src = tokens[i + 1]
+            src = _make_relative(src, comp_dir)
+            if src and re.search(r'\.(c|cc|cpp|cxx|C|S|s)$', src):
+                srcs.append(src)
+                found_src = True
+            skip_next = True
+            continue
+
+        if tok.startswith('-I'):
+            path = tok[2:] if len(tok) > 2 else (tokens[i+1] if i+1 < len(tokens) else '')
+            if len(tok) == 2:
+                skip_next = True
+            path = _make_relative(path, comp_dir)
+            if path and not path.startswith('/'):
+                # Filter SDK/toolchain paths (handled by Bazel toolchain)
+                abs_inc = os.path.normpath(os.path.join(comp_dir, path))
+                if '.conan2' in abs_inc or '/qos' in abs_inc:
+                    continue
+                includes.add(path)
+            continue
+
+        if tok.startswith('-D'):
+            d = tok[2:] if len(tok) > 2 else (tokens[i+1] if i+1 < len(tokens) else '')
+            if len(tok) == 2:
+                skip_next = True
+            # Skip QNX build-system noise defines
+            if d and d not in ("VARIANT_so", "VARIANT_le", "BUILDENV_qss"):
+                defines.add(d)
+            continue
+
+        if tok == '-o':
+            skip_next = True
+            continue
+
+        if tok.startswith('-W') or tok.startswith('-O') or tok.startswith('-f') or tok.startswith('-m'):
+            if tok in ('-fPIC',):
+                continue
+            # Translate QNX qcc -Wc,-<flag> to gcc -<flag>
+            m = re.match(r'^-Wc,(.+)$', tok)
+            if m:
+                inner = m.group(1)
+                # Skip dep-tracking flags
+                if inner.startswith('-MF,') or inner.startswith('-MT,'):
+                    continue
+                if inner in ('-MMD', '-MP'):
+                    continue
+                copts.add(inner)
+                continue
+            copts.add(tok)
+
+    # QNX qcc: source file may be the last token
+    if not found_src and tokens:
+        last = _make_relative(tokens[-1], comp_dir)
+        if last and re.search(r'\.(c|cc|cpp|cxx)$', last):
+            srcs.append(last)
+
+
+def _parse_link_line(line, libs, link_dirs=None, comp_dir=None):
+    """Extract library names and library search paths from a link command."""
+    try:
+        tokens = shlex.split(line)
+    except ValueError:
+        tokens = line.split()
+
+    for tok in tokens:
+        if tok.startswith('-l') and len(tok) > 2:
+            lib = tok[2:]
+            if lib not in libs:
+                libs.append(lib)
+        elif tok.startswith('-L') and len(tok) > 2 and link_dirs is not None:
+            ld = tok[2:]
+            if comp_dir:
+                ld = _make_relative(ld, comp_dir)
+            if ld and ld not in link_dirs:
+                link_dirs.append(ld)
+
+
+def _make_relative(path, comp_dir):
+    """Convert an absolute path to relative if under comp_dir."""
+    if not path:
+        return ''
+    if os.path.isabs(path):
+        try:
+            return os.path.relpath(path, comp_dir)
+        except ValueError:
+            return ''
+    return path
+
+
+def _dedupe(items):
+    """Remove duplicates preserving order."""
+    seen = set()
+    result = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
+
+
+def _normalize_targets(result):
+    """Normalize parse_build_log return to always be a list."""
+    if isinstance(result, list):
+        return result
+    return [result]
+
+
+def _normalize_targets(result):
+    """Normalize parse_build_log return to always be a list."""
+    if isinstance(result, list):
+        return result
+    return [result]
+
+
+
+def _find_source_dir(log_path, log_ts_dir, src_root):
+    """Map a log file path back to the source component directory.
+
+    Log paths mirror the source tree:
+      <log_ts_dir>/chipcode/j6b_sdk/hbre/libfoo/libfoo.log
+    maps to:
+      <src_root>/hbre/libfoo/
+    """
+    rel = os.path.relpath(os.path.dirname(log_path), log_ts_dir)
+    candidate = os.path.join(src_root, rel)
+    if os.path.isdir(candidate):
+        return candidate
+    parts = rel.split(os.sep)
+    for i in range(len(parts)):
+        sub = os.path.join(*parts[i:]) if parts[i:] else ''
+        candidate = os.path.join(src_root, sub)
+        if os.path.isdir(candidate):
+            return candidate
+    return ''
+
+
+def _fix_stale_exports_files(ws_root, primary_comp_dirs=None):
+    """Fix exports_files() entries that reference files inside subpackages.
+
+    After batch generation, some BUILD files may have exports_files()
+    with paths that cross into directories that now have their own BUILD
+    files (subpackages). This function:
+    1. Moves exports_files to the correct subpackage BUILD
+    2. Fixes labels in all BUILD files that reference the old path
+    """
+    # Collect all label rewrites needed: (old_label, new_label)
+    label_rewrites = []
+
+    for dirpath, dirnames, filenames in os.walk(ws_root):
+        for bname in ('BUILD.bazel', 'BUILD'):
+            bp = os.path.join(dirpath, bname)
+            if not os.path.isfile(bp):
+                continue
+            text = Path(bp).read_text(errors='replace')
+            if 'exports_files' not in text:
+                continue
+
+            new_text = text
+            for m in re.finditer(r'^exports_files\(\["([^"]+)"\]\)$', text, re.MULTILINE):
+                file_rel = m.group(1)
+                parts = file_rel.split('/')
+                # Check if any intermediate dir is a subpackage
+                actual_pkg = dirpath
+                for i in range(len(parts) - 1):
+                    subdir = os.path.join(dirpath, *parts[:i+1])
+                    if (os.path.isfile(os.path.join(subdir, 'BUILD.bazel')) or
+                            os.path.isfile(os.path.join(subdir, 'BUILD'))):
+                        actual_pkg = subdir
+
+                if actual_pkg != dirpath:
+                    # Move exports_files to the subpackage
+                    new_file_rel = os.path.relpath(
+                        os.path.join(dirpath, file_rel), actual_pkg).replace(os.sep, '/')
+                    for sbname in ('BUILD.bazel', 'BUILD'):
+                        sbp = os.path.join(actual_pkg, sbname)
+                        if os.path.isfile(sbp):
+                            sub_text = Path(sbp).read_text(errors='replace')
+                            if new_file_rel not in sub_text or 'exports_files' not in sub_text:
+                                sub_text += '\nexports_files(["' + new_file_rel + '"])\n'
+                                Path(sbp).write_text(sub_text)
+                            break
+                    # Remove from parent
+                    new_text = new_text.replace(m.group(0) + '\n', '')
+
+                    # Compute label rewrite
+                    old_pkg_rel = os.path.relpath(dirpath, ws_root).replace(os.sep, '/')
+                    new_pkg_rel = os.path.relpath(actual_pkg, ws_root).replace(os.sep, '/')
+                    old_label = '//' + old_pkg_rel + ':' + file_rel
+                    new_label = '//' + new_pkg_rel + ':' + new_file_rel
+                    label_rewrites.append((old_label, new_label))
+
+            if new_text != text:
+                Path(bp).write_text(new_text)
+
+    # Apply label rewrites across all BUILD files
+    if label_rewrites:
+        for dirpath, dirnames, filenames in os.walk(ws_root):
+            for bname in ('BUILD.bazel', 'BUILD'):
+                bp = os.path.join(dirpath, bname)
+                if not os.path.isfile(bp):
+                    continue
+                text = Path(bp).read_text(errors='replace')
+                changed = False
+                for old_label, new_label in label_rewrites:
+                    if old_label in text:
+                        text = text.replace(old_label, new_label)
+                        changed = True
+                if changed:
+                    Path(bp).write_text(text)
+
+    # After exports_files migration, fix deps: when a BUILD file has an -I copt
+    # pointing to a directory that now has its own BUILD file (subpackage), add
+    # a dep on that subpackage's _headers target.
+    # Skip BUILD files inside split component dirs — their sub-targets already
+    # have correct deps from _write_split_builds. Only skip dirs that contain
+    # sub-BUILD files (indicating they were split).
+    _split_roots = set()
+    if primary_comp_dirs:
+        for pcd in primary_comp_dirs:
+            # A split root has sub-dirs with BUILD files
+            for sub in os.listdir(pcd):
+                sub_path = os.path.join(pcd, sub)
+                if os.path.isdir(sub_path) and (
+                    os.path.isfile(os.path.join(sub_path, 'BUILD.bazel')) or
+                    os.path.isfile(os.path.join(sub_path, 'BUILD'))):
+                    _split_roots.add(pcd)
+                    break
+    for dirpath, dirnames, filenames in os.walk(ws_root):
+        for bname in ('BUILD.bazel', 'BUILD'):
+            bp = os.path.join(dirpath, bname)
+            if not os.path.isfile(bp):
+                continue
+            # Skip if this BUILD is inside a split component dir
+            dp_abs = os.path.realpath(dirpath)
+            if any(dp_abs == sr or dp_abs.startswith(sr + os.sep) for sr in _split_roots):
+                continue
+            text = Path(bp).read_text(errors='replace')
+            if '-I' not in text:
+                continue
+            changed = False
+            for m in re.finditer(r'"-I([^"]+)"', text):
+                inc_path = m.group(1)
+                inc_abs = os.path.join(ws_root, inc_path)
+                if not os.path.isdir(inc_abs):
+                    continue
+                # Check if this include dir has its own BUILD file
+                if not (os.path.isfile(os.path.join(inc_abs, 'BUILD.bazel')) or
+                        os.path.isfile(os.path.join(inc_abs, 'BUILD'))):
+                    continue
+                # Check if it's a subpackage of any dep we already depend on
+                pkg_rel = os.path.relpath(inc_abs, ws_root).replace(os.sep, '/')
+                pkg_name = os.path.basename(pkg_rel)
+                dep_label = '//' + pkg_rel + ':' + pkg_name + '_headers'
+                # Skip self-references
+                build_pkg_rel = os.path.relpath(dirpath, ws_root).replace(os.sep, '/')
+                self_name = os.path.basename(build_pkg_rel)
+                self_label = '//' + build_pkg_rel + ':' + self_name + '_headers'
+                if dep_label == self_label:
+                    continue
+                if dep_label not in text:
+                    # Add dep to implementation_deps or deps
+                    for dep_attr in ('implementation_deps', 'deps'):
+                        dep_m = re.search(dep_attr + r'\s*=\s*\[', text)
+                        if dep_m:
+                            insert_pos = dep_m.end()
+                            text = text[:insert_pos] + '\n        "' + dep_label + '",' + text[insert_pos:]
+                            changed = True
+                            break
+            if changed:
+                Path(bp).write_text(text)
+
+    # Fix inline source paths in srcs that cross into subpackages.
+    # E.g. "subdir/foo.c" where subdir has a BUILD file -> "//pkg/subdir:foo.c"
+    for dirpath, dirnames, filenames in os.walk(ws_root):
+        for bname in ('BUILD.bazel', 'BUILD'):
+            bp = os.path.join(dirpath, bname)
+            if not os.path.isfile(bp):
+                continue
+            text = Path(bp).read_text(errors='replace')
+            if 'srcs' not in text:
+                continue
+            changed = False
+            # Find subpackages within this directory
+            subpkgs = set()
+            for sd in os.listdir(dirpath):
+                sd_full = os.path.join(dirpath, sd)
+                if os.path.isdir(sd_full) and sd_full != dirpath:
+                    if (os.path.isfile(os.path.join(sd_full, 'BUILD.bazel')) or
+                            os.path.isfile(os.path.join(sd_full, 'BUILD'))):
+                        subpkgs.add(sd)
+            if not subpkgs:
+                continue
+
+            # Find inline source paths that cross into subpackages
+            new_text = text
+            for sp in subpkgs:
+                # Match "subpkg/path/to/file.c" (quoted literal, not glob)
+                pattern = r'"(' + re.escape(sp) + r'/[^"*?\[]+\.(?:c|cc|cpp|h|hpp|inl|S|s|asm))"'
+                for m in re.finditer(pattern, new_text):
+                    src_path = m.group(1)
+                    # Skip if it looks like a glob pattern
+                    if '*' in src_path or '?' in src_path:
+                        continue
+                    # Rewrite to label
+                    # Find the innermost BUILD file
+                    actual_pkg = dirpath
+                    parts = src_path.split('/')
+                    for i in range(len(parts) - 1):
+                        subdir = os.path.join(dirpath, *parts[:i+1])
+                        if (os.path.isfile(os.path.join(subdir, 'BUILD.bazel')) or
+                                os.path.isfile(os.path.join(subdir, 'BUILD'))):
+                            actual_pkg = subdir
+                    file_rel = os.path.relpath(
+                        os.path.join(dirpath, src_path), actual_pkg).replace(os.sep, '/')
+                    pkg_rel = os.path.relpath(actual_pkg, ws_root).replace(os.sep, '/')
+                    label = '//' + pkg_rel + ':' + file_rel
+                    new_text = new_text.replace('"' + src_path + '"', '"' + label + '"')
+                    # Ensure exports_files in the subpackage
+                    for sbname in ('BUILD.bazel', 'BUILD'):
+                        sbp = os.path.join(actual_pkg, sbname)
+                        if os.path.isfile(sbp):
+                            sub_text = Path(sbp).read_text(errors='replace')
+                            if file_rel not in sub_text or 'exports_files' not in sub_text:
+                                sub_text += '\nexports_files(["' + file_rel + '"])\n'
+                                Path(sbp).write_text(sub_text)
+                            break
+                    changed = True
+
+            # Also fix glob patterns referencing subpackages — add excludes
+            for sp in subpkgs:
+                # Check if any glob pattern would match inside the subpackage
+                for gm in re.finditer(r'glob\(\[([^\]]+)\]', new_text):
+                    glob_str = gm.group(1)
+                    if sp + '/' in glob_str or '**/' in glob_str:
+                        # Add exclude for this subpackage if not already excluded
+                        exclude_pat = '"' + sp + '/**"'
+                        # Find if there's already an exclude
+                        pos = gm.end()
+                        rest = new_text[pos:pos+200]
+                        if 'exclude' in rest:
+                            # Check if this specific exclude is already there
+                            if exclude_pat not in rest:
+                                # Add to existing exclude list
+                                excl_m = re.search(r'exclude\s*=\s*\[', rest)
+                                if excl_m:
+                                    insert_pos = pos + excl_m.end()
+                                    new_text = new_text[:insert_pos] + exclude_pat + ', ' + new_text[insert_pos:]
+                                    changed = True
+                        # Don't add new exclude clauses — too complex
+
+            if changed and new_text != text:
+                Path(bp).write_text(new_text)
+
+
+def process_log_dir(log_dir, src_root, args):
+    """Process all per-component logs to generate BUILD files.
+
+    Scans ALL timestamp directories, prefers latest log per component.
+    Only processes logs that contain actual compile commands (gcc/qcc/ar).
+
+    Recommended workflow:
+      1. Run: ./build.sh clean && ./build.sh all
+      2. Run: python3 make2bazel.py <src_root> --log-dir out/debug-qnx-64/log --dry-run
+    """
+    log_dir = os.path.abspath(log_dir)
+    src_root = os.path.abspath(src_root)
+
+    # Gather all timestamped subdirs, newest first
+    ts_dirs = []
+    for entry in sorted(os.listdir(log_dir), reverse=True):
+        full = os.path.join(log_dir, entry)
+        if os.path.isdir(full):
+            ts_dirs.append(full)
+
+    if not ts_dirs:
+        print("ERROR: No timestamped log directories in " + log_dir, file=sys.stderr)
+        return
+
+    # Collect logs with compile commands, preferring newest per component
+    log_files = []
+    seen_comps = set()
+
+    for ts_dir in ts_dirs:
+        for dirpath, _, filenames in os.walk(ts_dir):
+            for fn in filenames:
+                if fn.endswith('.log') and not fn.endswith('_err.log'):
+                    comp_name = os.path.splitext(fn)[0]
+                    if comp_name in seen_comps:
+                        continue
+                    full_path = os.path.join(dirpath, fn)
+                    try:
+                        snippet = open(full_path, 'r', errors='replace').read(50000)
+                        if _COMPILER_RE.search(snippet) or _AR_RE.search(snippet):
+                            log_files.append((full_path, ts_dir))
+                            seen_comps.add(comp_name)
+                    except OSError:
+                        pass
+
+    print("Found {} component logs with compile commands (from {} timestamp dirs)\n".format(
+        len(log_files), len(ts_dirs)))
+
+    # Pre-resolve source directories and filter out parent dirs that contain
+    # child components (e.g. camsys/ containing libcam/, libvio/, etc.)
+    resolved_dirs = {}  # comp_dir -> (log_path, ts_dir)
+    for log_path, ts_dir in sorted(log_files):
+        comp_dir = _find_source_dir(log_path, ts_dir, src_root)
+        if comp_dir and os.path.isdir(comp_dir):
+            comp_abs = os.path.abspath(comp_dir)
+            resolved_dirs[comp_abs] = (log_path, ts_dir)
+
+    # Remove group dirs: if dir A contains dir B and both are in the set,
+    # skip A ONLY if A has no source files outside its child component dirs
+    # (i.e. A is just a group/container, not a real component).
+    parent_dirs = set()
+    all_comp_abs = sorted(resolved_dirs.keys())
+    for i, d1 in enumerate(all_comp_abs):
+        children = [d2 for d2 in all_comp_abs[i+1:]
+                    if d2.startswith(d1 + os.sep)]
+        if not children:
+            continue
+        # Check if d1 has its own .c/.cpp files outside child dirs
+        has_own_sources = False
+        for dp, _, fnames in os.walk(d1):
+            if any(dp.startswith(c + os.sep) or dp == c for c in children):
+                continue  # Inside a child component
+            for f in fnames:
+                if f.endswith(('.c', '.cpp', '.cc')):
+                    has_own_sources = True
+                    break
+            if has_own_sources:
+                break
+        if not has_own_sources:
+            parent_dirs.add(d1)
+
+    if parent_dirs:
+        for pd in parent_dirs:
+            del resolved_dirs[pd]
+        print("  Filtered {} parent/group directories\n".format(len(parent_dirs)))
+
+    # Pre-create empty BUILD stubs for all component directories so that
+    # dep resolution can detect them as Bazel packages (prevents incorrect
+    # child-into-parent merging due to alphabetical processing order).
+    if not args.dry_run:
+        for comp_abs in resolved_dirs:
+            stub_path = os.path.join(comp_abs, 'BUILD.bazel')
+            if not os.path.isfile(stub_path):
+                Path(stub_path).write_text('# placeholder\n')
+
+    created = 0
+    skipped_no_compile = 0
+    skipped_exists = 0
+    all_dep_builds = {}  # pkg_path -> dep_info for header-only BUILD files
+    primary_comp_dirs = {}  # abs_dir -> None, dirs with primary BUILD files
+    generated_targets = []  # (bazel_label, target_name) for root BUILD
+
+    # Resolve workspace root for dep label computation
+    ws_root = args.workspace_root
+    if not ws_root:
+        ws_root = _find_workspace_root(src_root)
+
+    for comp_abs, (log_path, ts_dir) in sorted(resolved_dirs.items()):
+        comp_dir = comp_abs
+        comp_name = os.path.splitext(os.path.basename(log_path))[0]
+        log_text = Path(log_path).read_text(errors='replace')
+
+        # Skip if BUILD already exists
+        if not args.overwrite and (
+            os.path.isfile(os.path.join(comp_dir, 'BUILD.bazel')) or
+            os.path.isfile(os.path.join(comp_dir, 'BUILD'))
+        ):
+            skipped_exists += 1
+            if args.verbose:
+                print("  SKIP: {} (BUILD already exists)".format(comp_dir))
+            continue
+
+        targets = _normalize_targets(parse_build_log(log_text, comp_dir))
+
+        if args.target_type:
+            for t in targets:
+                t.target_type = args.target_type
+
+        targets = [t for t in targets if t.srcs]
+        if not targets:
+            skipped_no_compile += 1
+            if args.verbose:
+                print("  SKIP: {} (no sources extracted)".format(comp_name))
+            continue
+
+        # Use _write_build with skip_deps=True so dep processing
+        # happens in one batch at the end (avoids cross-overwrites).
+        result = _write_build(targets, comp_dir, args, skip_deps=True)
+        if isinstance(result, dict):
+            all_dep_builds.update(result)
+            created += 1
+        elif result is True:
+            created += 1
+
+        # Track this comp_dir and all its split sub-dirs as protected
+        if result:
+            comp_abs = os.path.abspath(comp_dir)
+            # Record for root BUILD generation
+            pkg_rel = os.path.relpath(comp_dir, ws_root).replace(os.sep, '/')
+            generated_targets.append(('//' + pkg_rel, targets[0].name))
+            primary_comp_dirs[comp_abs] = None
+            # Also protect split sub-dirs (BUILD.bazel files in subdirs)
+            for dirpath, _, filenames in os.walk(comp_abs):
+                if 'BUILD.bazel' in filenames and dirpath != comp_abs:
+                    primary_comp_dirs[dirpath] = None
+        else:
+            skipped_no_compile += 1
+            if args.verbose:
+                print("  SKIP: {} (BUILD generation failed)".format(comp_name))
+
+    # Recursively process deps: full BUILD if build log exists, header-only otherwise
+    # Use the first timestamp dir as the log base for dep log lookups
+    # Try ALL timestamp dirs for dep log lookup (not just newest)
+    log_ts_dir = ts_dirs[0] if ts_dirs else ''
+    all_ts_dirs = ts_dirs  # Used by _find_dep_log_multi below
+    # Pre-populate 'processed' with all primary component dirs (and split
+    # sub-dirs) to prevent dep processing from overwriting them.
+    processed = dict(primary_comp_dirs)
+
+    dep_created = 0
+    for pkg_path, dep_info in sorted(all_dep_builds.items()):
+        dep_dir = dep_info['pkg_abs']
+        if dep_dir in processed:
+            continue
+        # Skip if dep_dir is inside any primary component dir — creating
+        # a BUILD there would make it a subpackage, breaking the parent.
+        dep_abs = os.path.abspath(dep_dir)
+        inside_primary = False
+        for pdir in primary_comp_dirs:
+            if dep_abs.startswith(pdir + os.sep) and dep_abs != pdir:
+                inside_primary = True
+                break
+        if inside_primary:
+            processed[dep_dir] = dep_info
+            continue
+        # Try each timestamp dir until we find one with a dep log
+        found_dep = False
+        for try_ts_dir in all_ts_dirs:
+            if _find_dep_log(pkg_path, try_ts_dir):
+                if _process_dep_recursive(pkg_path, dep_info, try_ts_dir, ws_root,
+                                          args, processed):
+                    found_dep = True
+                    dep_created += 1
+                    break
+                else:
+                    dep_created += 1
+                    found_dep = True
+                    break
+        if not found_dep:
+            # No log in any ts dir — use primary ts dir (will fall to static/headers)
+            if _process_dep_recursive(pkg_path, dep_info, log_ts_dir, ws_root,
+                                      args, processed):
+                dep_created += 1
+            else:
+                dep_created += 1
+
+    # Fix any exports_files that reference files now inside subpackages
+    if not args.dry_run:
+        _fix_stale_exports_files(ws_root, primary_comp_dirs)
+
+    # Generate root BUILD.bazel aggregating all component targets
+    if generated_targets and not args.dry_run:
+        src_abs = os.path.abspath(src_root)
+        root_build = os.path.join(src_abs, 'BUILD.bazel')
+        # Only generate if the root dir doesn't already have a primary BUILD
+        if src_abs not in primary_comp_dirs:
+            # Scan all generated BUILD files under src_root to collect every
+            # cc_library / cc_binary target (including split sub-targets)
+            all_targets = []
+            for dirpath, _, filenames in os.walk(src_abs):
+                for bname in ('BUILD.bazel', 'BUILD'):
+                    bp = os.path.join(dirpath, bname)
+                    if not os.path.isfile(bp) or dirpath == src_abs:
+                        continue
+                    btext = Path(bp).read_text(errors='replace')
+                    pkg_rel = os.path.relpath(dirpath, ws_root).replace(os.sep, '/')
+                    for m in re.finditer(r'(?:cc_library|cc_binary)\(\s*name\s*=\s*"([^"]+)"', btext):
+                        tname = m.group(1)
+                        if tname.endswith('_headers'):
+                            continue
+                        all_targets.append(('//' + pkg_rel, tname))
+            all_targets.sort()
+
+            root_pkg = os.path.relpath(src_abs, ws_root).replace(os.sep, '/')
+            lines = ['# Auto-generated root BUILD for all hbre components.']
+            lines.append('# Build everything:')
+            lines.append('#   bazel build //' + root_pkg + ':all_hbre --platforms=//toolchain/qnx_aarch64:qnx_aarch64_platform')
+            lines.append('')
+            lines.append('filegroup(')
+            lines.append('    name = "all_hbre",')
+            lines.append('    srcs = [')
+            for pkg_label, tgt_name in sorted(all_targets):
+                lines.append('        "' + pkg_label + ':' + tgt_name + '",')
+            lines.append('    ],')
+            lines.append('    visibility = ["//visibility:public"],')
+            lines.append(')')
+            lines.append('')
+            Path(root_build).write_text('\n'.join(lines))
+            print("  CREATED (root): " + root_build)
+
+    action = "would be created" if args.dry_run else "created"
+    print("\nDone: {} BUILD files {}, {} dep BUILD files, {} skipped (exist), {} skipped (no compile cmds)".format(
+        created, action, dep_created, skipped_exists, skipped_no_compile))
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Main
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def process_directory(comp_dir, args):
+    """Process a single directory. Returns True if BUILD was generated."""
+    comp_dir = os.path.abspath(comp_dir)
+
+    # Build log file for single component
+    build_log = getattr(args, 'build_log', None)
+    if build_log:
+        log_path = build_log if os.path.isabs(build_log) else os.path.join(os.getcwd(), build_log)
+        if not os.path.isfile(log_path):
+            print("  ERROR: Log file not found: " + log_path, file=sys.stderr)
+            return False
+        output = Path(log_path).read_text(errors='replace')
+        print("  Parsing build log: " + log_path)
+        targets = _normalize_targets(parse_build_log(output, comp_dir))
+        if args.target_type:
+            for t in targets:
+                t.target_type = args.target_type
+        targets = [t for t in targets if t.srcs]
+        if not targets:
+            if args.verbose:
+                print("  SKIP: {} (no compile commands in log)".format(comp_dir))
+            return False
+        return _write_build(targets, comp_dir, args)
+
+    # Static Makefile parsing (default)
+    target = analyze_directory(comp_dir, args.target_type)
+    if target is None:
+        if args.verbose:
+            print("  SKIP: {} (no Makefile found)".format(comp_dir))
+        return False
+    if not target.srcs:
+        if args.verbose:
+            print("  SKIP: {} (no sources found)".format(comp_dir))
+        return False
+    return _write_build(target, comp_dir, args)
+
+
+
+def _infer_log_ts_dir(build_log_path):
+    """Infer the timestamp log directory from a single --build-log path.
+
+    Given a log path like:
+      .../out/debug-qnx-64/log/20260422-07-44/chipcode/j6b_sdk/hbre/libhbmem/libhbmem.log
+    Walk up to find the timestamp directory (the one under log/).
+    """
+    p = os.path.abspath(build_log_path)
+    # Walk up looking for a parent named 'log'
+    while True:
+        parent = os.path.dirname(p)
+        if parent == p:
+            return ''
+        grandparent = os.path.dirname(parent)
+        if os.path.basename(grandparent) == 'log':
+            return parent  # parent is the timestamp dir
+        p = parent
+
+
+def _find_dep_log(dep_ws_path, log_ts_dir):
+    """Find a dependency's build log given its workspace-relative path.
+
+    Tries in order:
+      1) <log_ts_dir>/<dep_ws_path>/<dir_name>.log  (name matches directory)
+      2) Largest non-error .log file in the log directory
+    """
+    if not log_ts_dir:
+        return ''
+    dep_name = os.path.basename(dep_ws_path)
+    log_dir = os.path.join(log_ts_dir, dep_ws_path)
+
+    # Try exact match first: dir_name.log
+    exact = os.path.join(log_dir, dep_name + '.log')
+    if os.path.isfile(exact):
+        return exact
+
+    # Fallback: find the largest non-error .log file in the directory
+    if not os.path.isdir(log_dir):
+        return ''
+    candidates = []
+    for f in os.listdir(log_dir):
+        if f.endswith('.log') and not f.endswith('_err.log'):
+            candidates.append(os.path.join(log_dir, f))
+    if not candidates:
+        return ''
+    # Pick the largest file (most likely to have compile commands)
+    return max(candidates, key=os.path.getsize)
+
+
+
+def _process_dep_recursive(dep_ws_path, dep_info, log_ts_dir, ws_root, args,
+                           processed):
+    """Recursively process a dependency.
+
+    Tries, in order:
+      1) Build-log parsing (full target)
+      2) Static Makefile analysis (full target)
+      3) Header-only stub
+
+    Returns True if a full BUILD was generated, False if header-only or skipped.
+    """
+    dep_dir = dep_info['pkg_abs']
+    dep_build_path = os.path.join(dep_dir, 'BUILD.bazel')
+
+    # Already processed — but allow inc_dirs updates for header-only stubs
+    if dep_dir in processed:
+        prev = processed[dep_dir]
+        if prev is not None:
+            # Check if new dep_info has additional inc_dirs to merge
+            new_dirs = [d for d in dep_info.get('inc_dirs', [])
+                        if d not in prev.get('inc_dirs', [])]
+            if new_dirs:
+                prev['inc_dirs'].extend(new_dirs)
+                # Rewrite header-only stub with updated includes
+                _write_dep_stub(prev, args)
+        return False
+    processed[dep_dir] = dep_info
+
+    if os.path.isfile(dep_build_path) or os.path.isfile(os.path.join(dep_dir, 'BUILD')):
+        if not getattr(args, 'overwrite', False):
+            return False
+
+    if not os.path.isdir(dep_dir):
+        return False
+
+    def _try_static_full_dep():
+        """Try full dep generation via static Makefile analysis."""
+        static_target = analyze_directory(dep_dir, getattr(args, 'target_type', None))
+        if static_target is None or not static_target.srcs:
+            return False
+
+        sub_dep_map = post_process_target(static_target, dep_dir, ws_root)
+
+        if args.verbose or args.dry_run:
+            print_analysis(static_target, dep_dir)
+
+        content = generate_build_file(static_target, dep_dir)
+
+        # Add alias so the _headers label also resolves to this target
+        expected_name = dep_info['target_name']  # e.g. "liblog_headers"
+        if expected_name != static_target.name:
+            content += '\nalias(\n'
+            content += '    name = "' + expected_name + '",\n'
+            content += '    actual = ":' + static_target.name + '",\n'
+            content += '    visibility = ["//visibility:public"],\n'
+            content += ')\n'
+
+        if args.dry_run:
+            print("--- Would write dep (full-static): {}/BUILD.bazel ---".format(dep_dir))
+            print(content)
+            print("--- End ---\n")
+        else:
+            Path(dep_build_path).write_text(content)
+            print("  CREATED DEP (full-static): " + dep_build_path)
+
+        # Recursively process this dep's own dependencies
+        for sub_pkg, sub_info in sorted(sub_dep_map.items()):
+            _process_dep_recursive(sub_pkg, sub_info, log_ts_dir, ws_root,
+                                   args, processed)
+        return True
+
+    # Try to find a build log for this dep
+    dep_log = _find_dep_log(dep_ws_path, log_ts_dir)
+
+    if dep_log:
+        # Full recursive processing with build log
+        log_text = Path(dep_log).read_text(errors='replace')
+        if not _COMPILER_RE.search(log_text) and not _AR_RE.search(log_text):
+            # No compile commands - try static analysis before header-only
+            if _try_static_full_dep():
+                return True
+            return _write_dep_stub(dep_info, args)
+
+        targets = _normalize_targets(parse_build_log(log_text, dep_dir))
+        targets = [t for t in targets if t.srcs]
+        if not targets:
+            if _try_static_full_dep():
+                return True
+            return _write_dep_stub(dep_info, args)
+
+        # Post-process each dep target (may discover further deps)
+        sub_dep_map = {}
+        for t in targets:
+            sub_dep_map.update(post_process_target(t, dep_dir, ws_root))
+
+        if args.verbose or args.dry_run:
+            print_analysis(targets[0], dep_dir)
+
+        content = generate_build_file(targets, dep_dir)
+
+        # Add alias so the _headers label also resolves to this target
+        target = targets[0]  # primary target for alias
+        expected_name = dep_info['target_name']  # e.g. "liblog_headers"
+        if expected_name != target.name:
+            content += '\nalias(\n'
+            content += '    name = "' + expected_name + '",\n'
+            content += '    actual = ":' + target.name + '",\n'
+            content += '    visibility = ["//visibility:public"],\n'
+            content += ')\n'
+
+        if args.dry_run:
+            print("--- Would write dep (full): {}/BUILD.bazel ---".format(dep_dir))
+            print(content)
+            print("--- End ---\n")
+        else:
+            Path(dep_build_path).write_text(content)
+            print("  CREATED DEP (full): " + dep_build_path)
+
+        # Recursively process this dep's own dependencies
+        for sub_pkg, sub_info in sorted(sub_dep_map.items()):
+            _process_dep_recursive(sub_pkg, sub_info, log_ts_dir, ws_root,
+                                   args, processed)
+        return True
+
+    # No build log - try static analysis before header-only stub
+    if _try_static_full_dep():
+        return True
+    return _write_dep_stub(dep_info, args)
+
+def _write_dep_stub(dep_info, args):
+    """Write a header-only BUILD.bazel stub for a dependency."""
+    dep_dir = dep_info['pkg_abs']
+    dep_build_path = os.path.join(dep_dir, 'BUILD.bazel')
+    if not os.path.isdir(dep_dir):
+        return False
+    # Merge includes from existing BUILD file so that cross-invocation
+    # dep stubs accumulate all needed include subdirs.
+    if os.path.isfile(dep_build_path):
+        existing_text = Path(dep_build_path).read_text(errors='replace')
+        m = re.search(r'includes\s*=\s*\[([^\]]*)\]', existing_text)
+        if m:
+            existing_incs = re.findall(r'"([^"]*)"', m.group(1))
+            cur_incs = dep_info.get('inc_dirs', [])
+            for ei in existing_incs:
+                if ei not in cur_incs:
+                    cur_incs.append(ei)
+            dep_info['inc_dirs'] = cur_incs
+    dep_content = generate_dep_build_file(dep_info)
+    # Preserve any exports_files() from existing BUILD (may have been added
+    # by _ensure_exports_files for cross-package source references).
+    if os.path.isfile(dep_build_path):
+        existing = Path(dep_build_path).read_text(errors='replace')
+        for m in re.finditer(r'^exports_files\(.*\)$', existing, re.MULTILINE):
+            if m.group(0) not in dep_content:
+                dep_content += '\n' + m.group(0) + '\n'
+    if args.dry_run:
+        print("--- Would write dep (headers): {} ---".format(dep_build_path))
+        print(dep_content)
+        print("--- End ---\n")
+    else:
+        Path(dep_build_path).write_text(dep_content)
+        print("  CREATED DEP (headers): " + dep_build_path)
+    return False
+
+
+
+def _find_target_home_dir(target):
+    """Find the source directory that 'belongs' to this target.
+
+    Looks for a directory whose basename matches the target name.
+    Falls back to common prefix of all source directories.
+    """
+    if not target.srcs:
+        return '.'
+    for s in target.srcs:
+        d = os.path.dirname(s)
+        if os.path.basename(d) == target.name:
+            return d
+    # Fallback: common prefix of all source dirs
+    dirs = list(set(os.path.dirname(s) for s in target.srcs if os.path.dirname(s)))
+    if not dirs:
+        return '.'
+    if len(dirs) == 1:
+        return dirs[0]
+    prefix = os.path.commonprefix(dirs).rstrip('/')
+    return prefix if prefix else '.'
+
+
+def _should_split_targets(targets):
+    """Return True if multi-target should be split into separate BUILD files.
+
+    Split when targets have sources in distinct subdirectories (each target
+    has its own directory, e.g. libcam's deserializer/sensor/txser plugins).
+    Don't split when all targets share the same source directory.
+    """
+    if len(targets) <= 1:
+        return False
+    home_dirs = set()
+    for t in targets:
+        home_dirs.add(_find_target_home_dir(t))
+    return len(home_dirs) > 1
+
+
+def _write_split_builds(targets, comp_dir, args, skip_deps=False):
+    """Write separate BUILD.bazel files when targets live in distinct subdirs.
+
+    1. Identifies shared source dirs (used by >1 target, not matching any
+       target name) and creates cc_library targets for them.
+    2. Writes ALL sub-target BUILD files first.
+    3. Then does dep processing with all split dirs already processed.
+    """
+    ws_root = getattr(args, 'workspace_root', None)
+    if not ws_root:
+        ws_root = _find_workspace_root(comp_dir)
+
+    all_target_names = set(t.name for t in targets)
+
+    # Find shared source dirs: dirs that appear in >1 target and whose
+    # basename doesn't match any target name
+    dir_to_targets = {}
+    for t in targets:
+        for s in t.srcs:
+            d = os.path.dirname(s)
+            if d:
+                dir_to_targets.setdefault(d, set()).add(t.name)
+
+    shared_dirs = {}  # dir_path -> set of target names using it
+    for d, tnames in dir_to_targets.items():
+        basename = os.path.basename(d)
+        if len(tnames) > 1 and basename not in all_target_names:
+            shared_dirs[d] = tnames
+
+    # Group targets by home dir
+    root_targets = []  # targets staying in root BUILD
+    sub_targets = {}   # home_dir -> list of targets
+
+    for t in targets:
+        home = _find_target_home_dir(t)
+        if home == '.' or home.count('/') <= 1:
+            root_targets.append(t)
+        else:
+            sub_targets.setdefault(home, []).append(t)
+
+    # If nothing actually splits, fall back to single BUILD
+    if not sub_targets:
+        return False
+
+    # Only split when enough sub-targets to justify the complexity
+    # (e.g. libcam with 30 sub-targets, not libvpf with just 2)
+    if len(sub_targets) < 5:
+        return False
+
+    # Collect ALL split directory abs paths (to prevent dep processing
+    # from overwriting them)
+    all_split_abs = set()
+    all_split_abs.add(os.path.abspath(comp_dir))
+    for sdir in shared_dirs:
+        all_split_abs.add(os.path.abspath(os.path.join(comp_dir, sdir)))
+    for home in sub_targets:
+        all_split_abs.add(os.path.abspath(os.path.join(comp_dir, home)))
+
+    # --- Phase 1: Create shared-dir cc_library targets ---
+    shared_labels = {}  # dir_path -> Bazel label
+    for sdir in sorted(shared_dirs.keys()):
+        sdir_abs = os.path.join(comp_dir, sdir)
+        if not os.path.isdir(sdir_abs):
+            continue
+        sdir_name = os.path.basename(sdir)
+        lib_name = sdir_name
+
+        # Compute Bazel package path
+        pkg_rel = os.path.relpath(sdir_abs, ws_root).replace(os.sep, '/')
+        shared_labels[sdir] = '//' + pkg_rel + ':' + lib_name
+
+        # Defer BUILD file writing to Phase 2.5 (after sub-targets
+        # are post-processed so we can copy their resolved deps)
+
+    # --- Phase 2: Prepare and write ALL sub-target BUILD files ---
+    # Do all source rewriting first, write all files, THEN dep-process.
+    sub_dep_maps = {}  # home -> dep_map
+    for home, tlist in sorted(sub_targets.items()):
+        home_abs = os.path.join(comp_dir, home)
+        if not os.path.isdir(home_abs):
+            continue
+
+        for t in tlist:
+            own_srcs = []
+            shared_deps = set()
+            for s in t.srcs:
+                d = os.path.dirname(s)
+                if d == home or s.startswith(home + '/'):
+                    own_srcs.append(os.path.relpath(s, home))
+                elif d in shared_dirs and d in shared_labels:
+                    shared_deps.add(shared_labels[d])
+                else:
+                    own_srcs.append(os.path.relpath(s, home))
+
+            t.srcs = own_srcs
+
+            # Rebase includes relative to home dir
+            depth = home.count('/') + 1
+            rebased_incs = []
+            for inc in t.includes:
+                if inc == '.':
+                    rebased_incs.append('/'.join(['..'] * depth))
+                else:
+                    rebased_incs.append('/'.join(['..'] * depth) + '/' + inc)
+            t.includes = rebased_incs
+
+            for dep in sorted(shared_deps):
+                if dep not in t.deps:
+                    t.deps.append(dep)
+
+        # Sub-targets need access to headers from the root package
+        # (src/inc/, include/, etc.) which are outside their subpackage.
+        if root_targets:
+            root_pkg_rel = os.path.relpath(comp_dir, ws_root).replace(os.sep, '/')
+            root_label = '//' + root_pkg_rel + ':' + root_targets[0].name
+            for t in tlist:
+                if root_label not in t.deps:
+                    t.deps.append(root_label)
+
+        dep_map = {}
+        for t in tlist:
+            dep_map.update(post_process_target(t, home_abs, ws_root))
+        sub_dep_maps[home] = dep_map
+
+        content = generate_build_file(tlist, home_abs)
+
+        # Add _headers target for each sub-target (header-only cc_library,
+        # NOT an alias to the full cc_library, to avoid dep cycles among siblings)
+        for t in tlist:
+            h_alias = t.name + '_headers'
+            if ('name = "' + h_alias + '"') not in content:
+                content += '\ncc_library(\n'
+                content += '    name = "' + h_alias + '",\n'
+                content += '    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),\n'
+                content += '    includes = ["."],\n'
+                content += '    visibility = ["//visibility:public"],\n'
+                content += ')\n'
+
+        build_path = os.path.join(home_abs, 'BUILD.bazel')
+        if not args.dry_run:
+            Path(build_path).write_text(content)
+            print("  CREATED (sub): " + build_path)
+        else:
+            print("--- Would write (sub): {} ---".format(build_path))
+
+    # --- Phase 2.5: Write shared-dir BUILD files ---
+    # Now that sub-targets are post-processed, we can use their deps.
+    for sdir in sorted(shared_dirs.keys()):
+        sdir_abs = os.path.join(comp_dir, sdir)
+        if not os.path.isdir(sdir_abs) or sdir not in shared_labels:
+            continue
+        lib_name = os.path.basename(sdir)
+
+        # Find a post-processed sub-target that uses this shared dir
+        ref_target = None
+        for home, tlist in sub_targets.items():
+            for t in tlist:
+                label = shared_labels[sdir]
+                if label in t.deps:
+                    ref_target = t
+                    break
+            if ref_target:
+                break
+
+        lines = []
+        lines.append('load("@rules_cc//cc:defs.bzl", "cc_library")')
+        lines.append('')
+        lines.append('cc_library(')
+        lines.append('    name = "' + lib_name + '",')
+        lines.append('    srcs = glob(["*.c", "*.cc", "*.cpp"], allow_empty = True),')
+        lines.append('    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),')
+        lines.append('    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),')
+
+        # Use -I copts from the post-processed ref_target (workspace-relative)
+        if ref_target and ref_target.copts:
+            lines.append('    copts = [')
+            for c in ref_target.copts:
+                if '"' in c:
+                    lines.append("        '" + c + "',")
+                else:
+                    lines.append('        "' + c + '",')
+            lines.append('    ],')
+
+        if ref_target and ref_target.defines:
+            lines.append('    defines = [')
+            for d in ref_target.defines:
+                if '"' in d:
+                    lines.append("        '" + d + "',")
+                else:
+                    lines.append('        "' + d + '",')
+            lines.append('    ],')
+
+        # Use the ref_target's resolved deps (which include ext header deps)
+        shared_deps_list = []
+        if ref_target and ref_target.deps:
+            for dep in ref_target.deps:
+                # Skip self-reference (the shared lib itself)
+                if dep != shared_labels[sdir]:
+                    shared_deps_list.append(dep)
+        if shared_deps_list:
+            lines.append('    implementation_deps = [')
+            for dep in shared_deps_list:
+                lines.append('        "' + dep + '",')
+            lines.append('    ],')
+
+        lines.append('    visibility = ["//visibility:public"],')
+        lines.append(')')
+        lines.append('')
+        lines.append('cc_library(')
+        lines.append('    name = "' + lib_name + '_headers",')
+        lines.append('    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),')
+        lines.append('    includes = ["."],')
+        lines.append('    visibility = ["//visibility:public"],')
+        lines.append(')')
+        lines.append('')
+
+        content = '\n'.join(lines)
+        build_path = os.path.join(sdir_abs, 'BUILD.bazel')
+        if not args.dry_run:
+            Path(build_path).write_text(content)
+            print("  CREATED (shared): " + build_path)
+
+    # --- Phase 3: Write root BUILD for root_targets ---
+    if root_targets:
+        dep_map = {}
+        for t in root_targets:
+            dep_map.update(post_process_target(t, comp_dir, ws_root))
+
+        content = generate_build_file(root_targets, comp_dir)
+
+        primary = root_targets[0]
+        headers_alias = primary.name + '_headers'
+        if not primary.name.endswith('_headers') and headers_alias not in content:
+            content += '\nalias(\n'
+            content += '    name = "' + headers_alias + '",\n'
+            content += '    actual = ":' + primary.name + '",\n'
+            content += '    visibility = ["//visibility:public"],\n'
+            content += ')\n'
+
+        dir_name = os.path.basename(comp_dir)
+        dir_headers_alias = dir_name + '_headers'
+        if dir_name != primary.name and dir_headers_alias not in content:
+            content += '\nalias(\n'
+            content += '    name = "' + dir_headers_alias + '",\n'
+            content += '    actual = ":' + primary.name + '",\n'
+            content += '    visibility = ["//visibility:public"],\n'
+            content += ')\n'
+
+        build_path = os.path.join(comp_dir, 'BUILD.bazel')
+        if not args.dry_run:
+            Path(build_path).write_text(content)
+            print("  CREATED (root): " + build_path)
+        else:
+            print("--- Would write (root): {} ---".format(build_path))
+
+        # Root dep processing: merge all deps, skip split dirs
+        all_dep_map = dict(dep_map)
+        for dm in sub_dep_maps.values():
+            for k, v in dm.items():
+                if k not in all_dep_map:
+                    all_dep_map[k] = v
+    else:
+        build_path = os.path.join(comp_dir, 'BUILD.bazel')
+        content = '# Root package -- sub-targets in subdirectories\n'
+        if not args.dry_run:
+            Path(build_path).write_text(content)
+            print("  CREATED (root marker): " + build_path)
+
+        all_dep_map = {}
+        for dm in sub_dep_maps.values():
+            for k, v in dm.items():
+                if k not in all_dep_map:
+                    all_dep_map[k] = v
+
+    # --- Phase 4: Dep processing (once, with all split dirs protected) ---
+    if skip_deps:
+        return all_dep_map
+
+    build_log = getattr(args, 'build_log', None)
+    log_ts_dir = _infer_log_ts_dir(build_log) if build_log else ''
+    processed = {p: None for p in all_split_abs}
+    for pkg_path, dep_info in sorted(all_dep_map.items()):
+        dep_abs = os.path.abspath(os.path.join(ws_root, pkg_path))
+        if dep_abs in all_split_abs:
+            continue
+        _process_dep_recursive(pkg_path, dep_info, log_ts_dir, ws_root,
+                               args, processed)
+
+    return True
+
+
+def _write_build(target_or_targets, comp_dir, args, skip_deps=False):
+    """Generate and write BUILD.bazel for one or more targets.
+
+    If skip_deps=True, returns dep_map dict instead of processing deps
+    (for batch mode where caller handles dep processing).
+    """
+    if isinstance(target_or_targets, list):
+        targets = target_or_targets
+    else:
+        targets = [target_or_targets]
+
+    # Auto-split: when multiple targets have sources in distinct subdirectories,
+    # write separate BUILD files instead of one monolithic file.
+    if len(targets) > 1 and _should_split_targets(targets):
+        result = _write_split_builds(targets, comp_dir, args, skip_deps=skip_deps)
+        if result is True:
+            return True
+        if isinstance(result, dict):
+            # skip_deps mode: split returned dep_map
+            return result
+        # Fall through to single-BUILD path if split wasn't applicable
+
+    # Post-process if workspace root is available (build log mode)
+    ws_root = getattr(args, 'workspace_root', None)
+    if not ws_root:
+        ws_root = _find_workspace_root(comp_dir)
+    dep_map = {}
+    for t in targets:
+        dep_map.update(post_process_target(t, comp_dir, ws_root))
+
+    if args.verbose or args.dry_run:
+        print_analysis(targets[0], comp_dir)
+    content = generate_build_file(targets, comp_dir)
+
+    # Add _headers alias for the primary target so that dep references using
+    # the _headers convention resolve when this BUILD is processed as a
+    # main target rather than through _process_dep_recursive.
+    primary = targets[0]
+    headers_alias = primary.name + '_headers'
+    if not primary.name.endswith('_headers') and headers_alias not in content:
+        content += '\nalias(\n'
+        content += '    name = "' + headers_alias + '",\n'
+        content += '    actual = ":' + primary.name + '",\n'
+        content += '    visibility = ["//visibility:public"],\n'
+        content += ')\n'
+
+    # Also add <dirname>_headers alias if dirname differs from target name
+    # so dep resolution (which uses dirname) finds the correct alias
+    dir_name = os.path.basename(comp_dir)
+    dir_headers_alias = dir_name + '_headers'
+    if dir_name != primary.name and dir_headers_alias not in content:
+        content += '\nalias(\n'
+        content += '    name = "' + dir_headers_alias + '",\n'
+        content += '    actual = ":' + primary.name + '",\n'
+        content += '    visibility = ["//visibility:public"],\n'
+        content += ')\n'
+
+    if args.dry_run:
+        print("--- Would write: {}/BUILD.bazel ---".format(comp_dir))
+        print(content)
+        print("--- End ---\n")
+    else:
+        out_path = os.path.join(comp_dir, 'BUILD.bazel')
+        Path(out_path).write_text(content)
+        print("  CREATED: " + out_path)
+
+    if skip_deps:
+        return dep_map
+
+    # Infer log timestamp dir for recursive dep processing
+    build_log = getattr(args, 'build_log', None)
+    log_ts_dir = _infer_log_ts_dir(build_log) if build_log else ''
+
+    # Recursively process deps: full BUILD if build log exists, header-only otherwise
+    processed = {os.path.abspath(comp_dir): None}
+    for pkg_path, dep_info in sorted(dep_map.items()):
+        _process_dep_recursive(pkg_path, dep_info, log_ts_dir, ws_root,
+                               args, processed)
+
+    return True
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Kbuild support (obj-y += foo.o / obj-y += subdir/)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Matches:  obj-y += ... | obj-m += ... | obj-$(CONFIG_X) += ... | obj-${CONFIG_X} += ...
+_KBUILD_OBJ_RE = re.compile(
+    r'^\s*(?:obj|objs|mobjs|libs|core|init|drivers|net|virt)-'
+    r'(?:y|m|n|\$\([^)]+\)|\$\{[^}]+\})\s*(?:\+|:|\?)?=\s*(.+?)\s*$',
+    re.MULTILINE,
+)
+
+
+def _kbuild_strip(text):
+    """Strip comments and join continuation lines for Kbuild parsing."""
+    text = re.sub(r'\\\n\s*', ' ', text)
+    text = re.sub(r'#.*$', '', text, flags=re.MULTILINE)
+    return text
+
+
+def parse_kbuild_makefile(mf_path):
+    """Parse one Kbuild Makefile.
+
+    Returns (object_stems, subdir_names) where:
+      - object_stems: list of basenames without .o (need to be resolved to .c/.cpp/.S)
+      - subdir_names: list of subdirectory names (Kbuild recurse targets)
+    Conditional obj-$(CONFIG_X) lines are treated as if CONFIG_X is set
+    (inclusive policy, matching preprocess_ifdef philosophy).
+    """
+    try:
+        text = Path(mf_path).read_text(errors='replace')
+    except OSError:
+        return [], []
+    text = _kbuild_strip(text)
+
+    objects = []
+    subdirs = []
+    mf_dir = os.path.dirname(mf_path)
+    for m in _KBUILD_OBJ_RE.finditer(text):
+        for tok in m.group(1).split():
+            tok = tok.strip()
+            if not tok or tok.startswith('$') or tok.startswith('-'):
+                continue
+            if tok.endswith('/'):
+                subdirs.append(tok.rstrip('/'))
+            elif tok.endswith('.o'):
+                objects.append(tok[:-2])
+            elif os.path.isdir(os.path.join(mf_dir, tok)):
+                # bare name referring to an existing subdir (kernel-style top-level)
+                subdirs.append(tok)
+    return objects, subdirs
+
+
+def is_kbuild_tree(root_dir):
+    """Return True if any Makefile under root_dir uses obj-y / obj-m / obj-$(...) syntax."""
+    pattern = re.compile(r'^\s*obj-(?:y|m|n|\$)', re.MULTILINE)
+    for dirpath, dirnames, filenames in os.walk(root_dir):
+        dirnames[:] = [d for d in dirnames
+                       if d not in ('out', 'build', '.git', '__pycache__', 'node_modules')]
+        for fn in filenames:
+            if fn in ('Makefile', 'makefile', 'GNUmakefile'):
+                try:
+                    snippet = Path(os.path.join(dirpath, fn)).read_text(errors='replace')
+                except OSError:
+                    continue
+                if pattern.search(snippet):
+                    return True
+    return False
+
+
+def _kbuild_resolve_obj(comp_dir, stem):
+    """Resolve a Kbuild .o stem to a real source file path relative to comp_dir.
+
+    Stems may include relative paths, e.g. 'subdir/foo'. Tries common C/C++/asm
+    extensions in priority order.
+    """
+    for ext in ('.c', '.cpp', '.cc', '.cxx', '.S', '.s'):
+        candidate = stem + ext
+        if os.path.isfile(os.path.join(comp_dir, candidate)):
+            return candidate
+    return None
+
+
+def analyze_kbuild_directory(comp_dir):
+    """Analyze a single Kbuild Makefile dir and return a BuildTarget.
+
+    - srcs from `obj-y += foo.o`
+    - deps from `obj-y += subdir/`  (as ':subdir' Bazel labels)
+    Returns None if no Kbuild Makefile is present.
+    """
+    comp_dir = os.path.abspath(comp_dir)
+    dir_name = os.path.basename(comp_dir)
+
+    mfs = []
+    for cand in ('Makefile', 'makefile', 'GNUmakefile'):
+        p = os.path.join(comp_dir, cand)
+        if os.path.isfile(p):
+            mfs.append(p)
+    if not mfs:
+        return None
+
+    all_objs = []
+    all_subs = []
+    for mf in mfs:
+        objs, subs = parse_kbuild_makefile(mf)
+        all_objs.extend(objs)
+        all_subs.extend(subs)
+
+    if not all_objs and not all_subs:
+        return None
+
+    target = BuildTarget()
+    target.name = dir_name
+    target.target_type = 'library'
+
+    srcs = []
+    for stem in all_objs:
+        resolved = _kbuild_resolve_obj(comp_dir, stem)
+        if resolved:
+            srcs.append(resolved)
+    target.srcs = _dedupe(srcs)
+
+    deps = []
+    for sub in _dedupe(all_subs):
+        if os.path.isdir(os.path.join(comp_dir, sub)):
+            deps.append(':' + sub)
+    target.deps = deps
+
+    return target
+
+
+
+def _kbuild_local_includes(pkg_dir):
+    """Return list of 'include'/'inc' (and their immediate subdirs) under pkg_dir."""
+    out = []
+    for cand in ('include', 'inc'):
+        full = os.path.join(pkg_dir, cand)
+        if os.path.isdir(full):
+            out.append(cand)
+            try:
+                for sub in sorted(os.listdir(full)):
+                    if os.path.isdir(os.path.join(full, sub)):
+                        out.append(cand + '/' + sub)
+            except OSError:
+                pass
+    return out
+
+
+def _kbuild_emit_target(target, comp_dir, header_dep_label=None, pkg_prefix=None):
+    """Emit BUILD.bazel content for a single Kbuild target.
+
+    pkg_prefix: workspace-relative path of comp_dir (e.g. 'chipcode/j6b_sdk/hbbin/ddr/drivers').
+                When provided, ':subdir' deps are rewritten to '//pkg_prefix/subdir:subdir'
+                because every Makefile dir becomes its own Bazel package.
+    """
+    lines = []
+    lines.append('load("@rules_cc//cc:defs.bzl", "cc_library")')
+    lines.append('')
+    lines.append('cc_library(')
+    lines.append('    name = "' + target.name + '",')
+
+    if target.srcs:
+        # If listing every Kbuild-mentioned source, just be explicit; this is
+        # accurate (no glob over-collection of unused .c files).
+        lines.append('    srcs = [')
+        for s in sorted(target.srcs):
+            lines.append('        "' + s + '",')
+        lines.append('    ],')
+
+    deps_full = []
+    if header_dep_label:
+        deps_full.append(header_dep_label)
+    for d in target.deps:
+        if d.startswith(':') and pkg_prefix:
+            sub = d[1:]
+            deps_full.append('//' + pkg_prefix + '/' + sub + ':' + sub)
+        else:
+            deps_full.append(d)
+    if deps_full:
+        lines.append('    deps = [')
+        for d in deps_full:
+            lines.append('        "' + d + '",')
+        lines.append('    ],')
+
+    lines.append('    visibility = ["//visibility:public"],')
+    lines.append(')')
+    lines.append('')
+    return '\n'.join(lines)
+
+
+def _kbuild_emit_header_lib(root_dir, header_dirs, lib_name, extra_deps=None):
+    """Emit a header-only cc_library covering root header dirs + subpackage header libs."""
+    if not header_dirs and not extra_deps:
+        return ''
+    parts = ['cc_library(', '    name = "' + lib_name + '",']
+    if header_dirs:
+        parts.append('    hdrs = glob(["**/*.h"], allow_empty = True),')
+        parts.append('    includes = [')
+        for h in header_dirs:
+            parts.append('        "' + h + '",')
+        parts.append('    ],')
+    if extra_deps:
+        parts.append('    deps = [')
+        for d in extra_deps:
+            parts.append('        "' + d + '",')
+        parts.append('    ],')
+    parts.append('    visibility = ["//visibility:public"],')
+    parts.append(')')
+    parts.append('')
+    return '\n'.join(parts) + '\n'
+
+
+
+def process_kbuild_tree(root_dir, args):
+    """Walk a Kbuild tree and generate one BUILD.bazel per Makefile dir.
+
+    Output structure:
+      <root>/BUILD.bazel       header-only lib + top cc_library aggregating children
+      <root>/<sub>/BUILD.bazel cc_library with srcs + deps to grand-children
+      ...
+    """
+    root_dir = os.path.abspath(root_dir)
+    root_name = os.path.basename(root_dir)
+
+    # Resolve workspace root for the header-lib label
+    ws_root = getattr(args, 'workspace_root', None) or _find_workspace_root(root_dir)
+
+    # Find every header directory anywhere in the tree, plus their
+    # immediate subdirs (Kbuild/Linux convention: <foo.h> may live in
+    # include/foo/foo.h served via -Iinclude/foo).
+    header_dirs = []
+    for dirpath, dirnames, _ in os.walk(root_dir):
+        dirnames[:] = [d for d in dirnames
+                       if d not in ('out', 'build', '.git', '__pycache__', 'node_modules')]
+        for d in list(dirnames):
+            if d in ('include', 'inc'):
+                full = os.path.join(dirpath, d)
+                rel_h = os.path.relpath(full, root_dir).replace(os.sep, '/')
+                header_dirs.append(rel_h)
+                # add immediate subdirs too
+                try:
+                    for sub in sorted(os.listdir(full)):
+                        sp = os.path.join(full, sub)
+                        if os.path.isdir(sp):
+                            header_dirs.append(rel_h + '/' + sub)
+                except OSError:
+                    pass
+    header_dirs = _dedupe(header_dirs)
+    header_lib_name = root_name + '_headers'
+    header_lib_label = None
+    if header_dirs:
+        rel = os.path.relpath(root_dir, ws_root).replace(os.sep, '/')
+        header_lib_label = '//' + rel + ':' + header_lib_name
+
+    # Collect every Kbuild Makefile dir + its target
+    targets_by_dir = {}
+    for dirpath, dirnames, filenames in os.walk(root_dir):
+        dirnames[:] = [d for d in dirnames
+                       if d not in ('out', 'build', '.git', '__pycache__', 'node_modules')]
+        if not any(fn in filenames for fn in ('Makefile', 'makefile', 'GNUmakefile')):
+            continue
+        target = analyze_kbuild_directory(dirpath)
+        if target is not None:
+            targets_by_dir[os.path.abspath(dirpath)] = target
+
+    if not targets_by_dir:
+        print('ERROR: No Kbuild Makefiles found under ' + root_dir, file=sys.stderr)
+        return False
+
+    # Discover per-subpackage header libs to aggregate into root ddr_headers
+    sub_hdr_labels = []
+    sub_hdr_blocks = {}  # pkg_dir -> extra cc_library text to append to its BUILD
+    for d in sorted(targets_by_dir.keys()):
+        if d == root_dir:
+            continue
+        local_inc = _kbuild_local_includes(d)
+        if not local_inc:
+            continue
+        rel_pkg = os.path.relpath(d, ws_root).replace(os.sep, '/')
+        hdr_name = os.path.basename(d) + '_hdrs'
+        sub_hdr_labels.append('//' + rel_pkg + ':' + hdr_name)
+        block = ['', 'cc_library(', '    name = "' + hdr_name + '",',
+                 '    hdrs = glob([' + ', '.join('"' + h + '/**/*.h"' for h in local_inc) + '], allow_empty = True),',
+                 '    includes = [']
+        for h in local_inc:
+            block.append('        "' + h + '",')
+        block += ['    ],', '    visibility = ["//visibility:public"],', ')', '']
+        sub_hdr_blocks[d] = '\n'.join(block)
+
+    # Generate include/generated/autoconf.h from a defconfig (Kbuild Kconfig output).
+    cfg_dir = os.path.join(root_dir, 'configs')
+    if os.path.isdir(cfg_dir):
+        wanted = getattr(args, 'kbuild_defconfig', None)
+        chosen = None
+        if wanted and os.path.isfile(os.path.join(cfg_dir, wanted)):
+            chosen = wanted
+        else:
+            cfgs = sorted(f for f in os.listdir(cfg_dir) if f.endswith('defconfig'))
+            if cfgs:
+                chosen = cfgs[0]
+        if chosen:
+            out_dir = os.path.join(root_dir, 'include', 'generated')
+            os.makedirs(out_dir, exist_ok=True)
+            ac_path = os.path.join(out_dir, 'autoconf.h')
+            lines_ac = ['/* Auto-generated from configs/' + chosen + ' by make2bazel.py */',
+                        '#ifndef __KBUILD_AUTOCONF_H__',
+                        '#define __KBUILD_AUTOCONF_H__']
+            with open(os.path.join(cfg_dir, chosen)) as fh:
+                for ln in fh:
+                    ln = ln.rstrip('\n')
+                    if not ln or ln.lstrip().startswith('#'):
+                        continue
+                    if '=' not in ln:
+                        continue
+                    k, v = ln.split('=', 1)
+                    k = k.strip()
+                    v = v.strip()
+                    if v == 'y':
+                        lines_ac.append('#define ' + k + ' 1')
+                    elif v == 'm':
+                        lines_ac.append('#define ' + k + '_MODULE 1')
+                    elif v == 'n' or v == '':
+                        continue
+                    else:
+                        lines_ac.append('#define ' + k + ' ' + v)
+            lines_ac.append('#endif')
+            Path(ac_path).write_text('\n'.join(lines_ac) + '\n')
+            print('  GENERATED: ' + ac_path + '  (from configs/' + chosen + ')')
+
+    # Emit BUILDs
+    created = 0
+    for d, t in sorted(targets_by_dir.items()):
+        is_root = (d == root_dir)
+        rel_pkg = os.path.relpath(d, ws_root).replace(os.sep, '/')
+        body = _kbuild_emit_target(t, d, header_dep_label=header_lib_label if not is_root else None, pkg_prefix=rel_pkg)
+        if is_root:
+            # Root file: load + header lib (if any) + root cc_library
+            content = 'load("@rules_cc//cc:defs.bzl", "cc_library")\n\n'
+            if header_dirs or sub_hdr_labels:
+                content += _kbuild_emit_header_lib(d, header_dirs, header_lib_name, extra_deps=sub_hdr_labels)
+            # Strip the duplicate load line from body for the root file
+            body_no_load = re.sub(r'^load\([^\n]*\n\n', '', body)
+            # Inject header_lib as a dep on the root target too
+            if header_lib_label and ('"' + header_lib_label + '"') not in body_no_load:
+                if 'deps = [' in body_no_load:
+                    body_no_load = body_no_load.replace(
+                        'deps = [\n',
+                        'deps = [\n        "' + header_lib_label + '",\n', 1)
+                else:
+                    body_no_load = body_no_load.replace(
+                        '    visibility',
+                        '    deps = [\n        "' + header_lib_label + '",\n    ],\n    visibility',
+                        1)
+            content += body_no_load
+        else:
+            content = body
+            if d in sub_hdr_blocks:
+                content += sub_hdr_blocks[d]
+
+        out_path = os.path.join(d, 'BUILD.bazel')
+        if not args.overwrite and os.path.isfile(out_path):
+            if args.verbose:
+                print('  SKIP: ' + out_path + ' (exists, use --overwrite)')
+            continue
+        if args.dry_run:
+            print('--- Would write: ' + out_path + ' ---')
+            print(content)
+            print('--- End ---\n')
+        else:
+            Path(out_path).write_text(content)
+            print('  CREATED: ' + out_path)
+        created += 1
+
+    action = 'would be created' if args.dry_run else 'created'
+    print('\nDone (Kbuild): {} BUILD files {} under {}'.format(created, action, root_dir))
+    return True
+
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='Convert Makefile-based projects to Bazel BUILD files.',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  # Convert a single component (static Makefile parsing):
+  %(prog)s ./my_library
+
+  # Convert all subdirectories recursively:
+  %(prog)s ./project_root --recursive
+
+  # Preview without writing files:
+  %(prog)s ./my_library --dry-run --verbose
+
+  # Parse build logs from ./build.sh (RECOMMENDED for accuracy):
+  %(prog)s chipcode/j6b_sdk --log-dir chipcode/j6b_sdk/out/debug-qnx-64/log --dry-run
+
+  # Parse a single component's build log:
+  %(prog)s chipcode/j6b_sdk/hbre/libdisp --build-log path/to/libdisp.log --dry-run
+
+  # Force all targets as shared libraries:
+  %(prog)s ./my_library --target-type shared_library
+""")
+
+    parser.add_argument('directory',
+                        help='Source directory to convert (or root for --recursive/--log-dir)')
+    parser.add_argument('--recursive', '-r', action='store_true',
+                        help='Recursively find and convert all Makefile directories')
+    parser.add_argument('--dry-run', '-n', action='store_true',
+                        help='Print generated BUILD files without writing them')
+    parser.add_argument('--verbose', '-v', action='store_true',
+                        help='Print detailed analysis of each component')
+    parser.add_argument('--target-type', '-t',
+                        choices=['library', 'binary', 'shared_library'],
+                        help='Override target type detection')
+    parser.add_argument('--kbuild-defconfig', default=None,
+                        help='For Kbuild trees: defconfig basename under configs/. '
+                             'If omitted, the first configs/*defconfig is used.')
+    parser.add_argument('--workspace-root', '-w',
+                        help='Workspace root for computing Bazel labels')
+    parser.add_argument('--overwrite', action='store_true',
+                        help='Overwrite existing BUILD.bazel files')
+    parser.add_argument('--log-dir',
+                        help='Build log directory (e.g. out/debug-qnx-64/log). '
+                             'Scans all timestamp dirs for per-component logs.')
+    parser.add_argument('--build-log',
+                        help='Single build log file for one component')
+
+    args = parser.parse_args()
+
+    if not os.path.isdir(args.directory):
+        print("ERROR: {} is not a directory".format(args.directory), file=sys.stderr)
+        sys.exit(1)
+
+    # Log directory mode
+    if args.log_dir:
+        log_dir = args.log_dir
+        if not os.path.isabs(log_dir):
+            log_dir = os.path.join(os.path.abspath(args.directory), log_dir)
+        if not os.path.isdir(log_dir):
+            log_dir = os.path.abspath(args.log_dir)
+        if not os.path.isdir(log_dir):
+            print("ERROR: Log directory not found: " + args.log_dir, file=sys.stderr)
+            sys.exit(1)
+        process_log_dir(log_dir, args.directory, args)
+        return
+
+    # Auto-detect Kbuild trees (obj-y / obj-m / obj-$(CONFIG_X) syntax)
+    # and use Kbuild-aware per-directory generation.
+    if not args.recursive and is_kbuild_tree(args.directory):
+        if args.verbose:
+            print('Detected Kbuild tree, using per-directory cc_library generation.')
+        if not process_kbuild_tree(args.directory, args):
+            sys.exit(1)
+        return
+
+    # Recursive static parsing
+    if args.recursive:
+        dirs = find_makefile_dirs(args.directory)
+        print("Found {} directories with Makefiles\n".format(len(dirs)))
+        created = 0
+        skipped = 0
+        for d in dirs:
+            if not args.overwrite and (
+                os.path.isfile(os.path.join(d, 'BUILD.bazel')) or
+                os.path.isfile(os.path.join(d, 'BUILD'))
+            ):
+                skipped += 1
+                continue
+            if process_directory(d, args):
+                created += 1
+        print("\nDone: {} BUILD files created, {} skipped (already exist)".format(created, skipped))
+    else:
+        if not process_directory(args.directory, args):
+            print("ERROR: Could not generate BUILD.bazel", file=sys.stderr)
+            sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

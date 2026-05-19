@@ -1,0 +1,53 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "idu",
+    srcs = [
+        "src/idu_interface.c",
+    ],
+    hdrs = glob(["inc/**/*.h", "inc/**/*.hpp", "inc/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "inc",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "CONFIG_HOBOT_CHIP_J6X",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/include",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf",
+        "-Ichipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/idu",
+        "-Ichipcode/j6b_sdk/hbre/libhbmem/inc",
+        "-O2",
+        "-Wall",
+        "-Wno-format",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:libvpf_headers",
+        "//chipcode/j6b_sdk/hbre/camsys:camsys_headers",
+        "//chipcode/j6b_sdk/hbre/libhbmem:libhbmem_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "idu_headers",
+    actual = ":idu",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libdisp_headers",
+    actual = ":idu",
+    visibility = ["//visibility:public"],
+)

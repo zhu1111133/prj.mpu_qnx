@@ -1,0 +1,49 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "hb_st_server",
+    srcs = [
+        "hb_st_server.c",
+    ] + glob(["**/*.h", "**/*.hpp"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "NDEBUG",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/external/optee_client/public",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Ichipcode/j6b_sdk/hbre/secure_storage/include",
+        "-Ichipcode/j6b_sdk/hbre/secure_storage/include/optee",
+        "-Wall",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+        "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    linkopts = [
+        "-lsocket",
+        "-lqcrypto",
+        "-lcrypto",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "hb_st_server_headers",
+    actual = ":hb_st_server",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "service_headers",
+    actual = ":hb_st_server",
+    visibility = ["//visibility:public"],
+)

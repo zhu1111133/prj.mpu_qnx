@@ -1,0 +1,54 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hbtimesynchal",
+    srcs = [
+        "src/hobot_clock_hal.c",
+        "src/hobot_clock_hal_qnx.c",
+    ],
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/so.le",
+        "include",
+        "src",
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "TIMESYNC_QNX",
+        "USER_API_VERSION_MAJOR=1",
+        "USER_API_VERSION_MINOR=0",
+        "USER_API_VERSION_PATCH=0",
+    ],
+    copts = [
+        "-Ichipcode/j6b_sdk/external/liblog/include",
+        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/pps",
+        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/ptp",
+        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/rtc",
+        "-Ichipcode/j6b_sdk/hardware/osal/qnx",
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Wall",
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/liblog:liblog_headers",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx:basesys-qnx_headers",
+        "//chipcode/j6b_sdk/hardware/osal:osal_headers",
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "hbtimesynchal_headers",
+    actual = ":hbtimesynchal",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "timesync_headers",
+    actual = ":hbtimesynchal",
+    visibility = ["//visibility:public"],
+)
