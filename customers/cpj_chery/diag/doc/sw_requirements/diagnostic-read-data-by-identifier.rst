@@ -80,7 +80,8 @@ This service is supported only in default session and extended session.
       +------------+-------------------------------------+---------------+---------------------------------------------------------------+
       | 0102       | REQ_SW_CPJ_CHERY_DIAG_RDBI_30       | 19            | Front Camera Calibration Result                               |
       +------------+-------------------------------------+---------------+---------------------------------------------------------------+
-
+      | F091       | REQ_SW_CPJ_CHERY_DIAG_RDBI_31       | Dynamic       | DTC Fault Number Mapping                                      |
+      +------------+-------------------------------------+---------------+---------------------------------------------------------------+
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID F031 - Vehicle Manufacturer Calibration Data Part Number
    :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_01
@@ -1171,3 +1172,37 @@ This service is supported only in default session and extended session.
    10. Response_Message            : 62 01 02 + 264 Bytes Front Camera Calibration Result
    .. note::
         The value is handled by MCU side.
+
+
+.. req-sw:: CPJ_CHERY Read data by identifier service of DID F091 - DTC Fault Number Mapping
+   :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_31
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: reviewed with tester team
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Read DID
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
+                              b)Enter into Default/Extended session
+                              c)Enter 22 F0 91
+                              d)Expected response is 62 F0 91 + DTC Fault Number Mapping
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   DID requirement description-
+
+   1. DID                          : F091
+   2. DID_description              : DTC Fault Number Mapping
+   3. DID_read/write               : Read
+   4. read session                 : Default session, extended session
+   5. security_level               : NA
+   6. data_size                    : Dynamic, depends on the number of DTCs
+   7. data_type                    : ASCII
+   8. transmitter_component        : NA
+   9. Request_Message              : 22 F0 91
+   10. Response_Message            : 62 F0 91 + DTC Fault Number Mapping
+   .. note::
+        The value is handled by MCU side.
+
