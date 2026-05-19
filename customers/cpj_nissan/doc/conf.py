@@ -33,7 +33,8 @@ from das_metamodel.needs import REQ as requirement
 from das_metamodel import DAS
 # NOT intended to be overwritten, but extendable.
 
-
+# -- Project information -----------------------------------------------------
+project = "mpc4-mpu-qnx-nissan"
 
 # path config
 mpu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))

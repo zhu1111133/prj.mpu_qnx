@@ -17,7 +17,7 @@ set -euo pipefail
 # ---------------------------------------------------------
 # CONFIGURATION: Define all known variants here
 # ---------------------------------------------------------
-ALL_VARIANTS="ppj_fvg4,isuzu,msil,nissan,chery,gwm,jetour,byd,platform"
+ALL_VARIANTS="ppj_fvg4,isuzu,msil,nissan,chery,gwm,jetour,byd"
 
 # --- Initialization ---
 REQUIRED_BUILDS=""
