@@ -18,4 +18,4 @@ Software Requirements Summary
 .. toctree::
     :maxdepth: 2
 
-    persistency_generic.rst
+    persistency_functional.rst

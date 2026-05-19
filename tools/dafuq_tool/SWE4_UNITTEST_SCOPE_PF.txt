@@ -42,3 +42,5 @@ chipcode/.*
 ### built-in_quality files are not in scope of Unitttest
 built-in_quality/.*
 
+### File contains supplier-memory test application and is not intended for series production
+system/emmcdvtestapp/src/emmctestapp.cpp
