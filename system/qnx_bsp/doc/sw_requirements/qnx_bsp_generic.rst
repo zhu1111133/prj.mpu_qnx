@@ -15,7 +15,7 @@ The following chapter describes all requirements for `QNX BSP`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /etc/version" and "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    All QNX BSPs use the same basic directory structure, with variations to accommodate the needs of the different supported board architectures and variations, and the components needed for particular implementations.

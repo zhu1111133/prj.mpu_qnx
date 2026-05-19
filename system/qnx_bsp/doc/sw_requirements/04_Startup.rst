@@ -10,10 +10,11 @@ The following chapter describes all requirements for `startup`.
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_security_relevance: No
+   :derives: CB_838350, CB_838384
    :da_status: Submitted
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: BSW_SoL
    :da_req_category: REQ
 
    init_qnx.rc shall function as the foundational system orchestrator responsible for the sequential and concurrent startup, 
@@ -27,12 +28,13 @@ The following chapter describes all requirements for `startup`.
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_generic_comment: Security policy will be considered in security requirement.
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "pidin -f_an" that all applications started from initqnx.rc have a type.
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    The startup script shall first of all push the security policy using secpolpush without argument, 
@@ -48,7 +50,7 @@ The following chapter describes all requirements for `startup`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "pidin -fan" that pid of process bin/slogger2 should be seen
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    The driver slogger2 shall be started in initqnx.rc
@@ -63,7 +65,7 @@ The following chapter describes all requirements for `startup`.
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "pidin -fan" that pid of process bin/slogger2 should be seen
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    The system shall include a dedicated pipe service, executed via /sbin/pipe, 
@@ -78,7 +80,7 @@ The following chapter describes all requirements for `startup`.
    :da_status: Submitted
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: Debugger_HoL
    :da_req_category: REQ
 
    The system shall  execute  /sbin/boardinfo to retrive the boardinformation
