@@ -38,12 +38,12 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
 
    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
 
-    std::vector<std::uint8_t> request_msg;
+   std::vector<std::uint8_t> request_msg;
 
    bool    subfunctionAvailable { false };
    uint8_t subFunction { 0U };
 
-    std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+   std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
 
    if( !request_data.empty() )
    {

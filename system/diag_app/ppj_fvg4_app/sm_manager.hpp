@@ -31,22 +31,22 @@ namespace SMConfig {
 
     // SM_CORE Controller state name strings as defined in MachineManifest ARXML.
     // Reading these states uses TriggerOut_Controller_StateMachine proxy (Notifier field).
-    static constexpr const char* CTRL_STATE_STARTUP         = "S_Startup";     // Controller active/running
-    static constexpr const char* CTRL_STATE_SHUTDOWN        = "S_Shutdown";    // Graceful shutdown
-    static constexpr const char* CTRL_STATE_OFF             = "S_Off";         // Powered off
-    static constexpr const char* CTRL_STATE_RESTART         = "S_Restart";     // Restart in progress
-    static constexpr const char* CTRL_STATE_RECOVERY        = "S_RecoveryMode";// Error recovery
-    static constexpr const char* CTRL_STATE_VERIFY          = "S_Verify";      // OTA verify
-    static constexpr const char* CTRL_STATE_SHUTDOWN_VRTE   = "S_ShutdownVrte";// Graceful Vrte Shutdown 
+    constexpr const char* CTRL_STATE_STARTUP         = "S_Startup";     // Controller active/running
+    constexpr const char* CTRL_STATE_SHUTDOWN        = "S_Shutdown";    // Graceful shutdown
+    constexpr const char* CTRL_STATE_OFF             = "S_Off";         // Powered off
+    constexpr const char* CTRL_STATE_RESTART         = "S_Restart";     // Restart in progress
+    constexpr const char* CTRL_STATE_RECOVERY        = "S_RecoveryMode";// Error recovery
+    constexpr const char* CTRL_STATE_VERIFY          = "S_Verify";      // OTA verify
+    constexpr const char* CTRL_STATE_SHUTDOWN_VRTE   = "S_ShutdownVrte";// Graceful Vrte Shutdown 
 
     // Agent02 / InstanceSpecifier paths (for SMS read/write and TriggerOut)
-    static constexpr const char* SMS_ID = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_SMM/RP_SMS_Agent_02";
-    static constexpr const char* TO_ID  = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_TOSM/RP_TriggerOut_Agent_02_StateMachine";
+    constexpr const char* SMS_ID = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_SMM/RP_SMS_Agent_02";
+    constexpr const char* TO_ID  = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_TOSM/RP_TriggerOut_Agent_02_StateMachine";
     // Controller InstanceSpecifier paths
     // RP_SMS_Controller           -> Controller proxy  (used for RequestState / writing transitions)
     // RP_TriggerOut_Controller_SM -> TriggerOut proxy  (used for Notifier field / reading current state)
-    static constexpr const char* CTRL_SMS_ID = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_SMM/RP_SMS_Controller";
-    static constexpr const char* CTRL_TO_ID  = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_TOSM/RP_TriggerOut_Controller_StateMachine";
+    constexpr const char* CTRL_SMS_ID = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_SMM/RP_SMS_Controller";
+    constexpr const char* CTRL_TO_ID  = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_TOSM/RP_TriggerOut_Controller_StateMachine";
 }
 
 // ---------------------------------------------------------------------------
@@ -55,6 +55,7 @@ namespace SMConfig {
 // Notifier field to a typed enum for safe, readable comparisons.
 // State names are sourced from MachineManifest ARXML (Functionality_Type: Controller).
 // ---------------------------------------------------------------------------
+/* PRQA S 2400 ++ */
 enum class ControllerSmState : uint8_t {
     kUnknown        = 0U, // State not yet known (before first TriggerOut notification)
     kStartup        = 1U, // S_Startup: Controller is active and system is running
@@ -65,6 +66,7 @@ enum class ControllerSmState : uint8_t {
     kVerify         = 6U, // S_Verify: OTA verification phase
     KShutdownVrte   = 7U, // S_ShutdownVrte: Graceful VRTE Termination in progress
 };
+/* PRQA S 2400 -- */
 
 namespace SMConfig {
 // Parse a TriggerOut state-result string into the typed ControllerSmState enum.
@@ -83,18 +85,13 @@ inline ControllerSmState ParseControllerSmState(const std::string& state_str)
 } // namespace SMConfig
 
 // Event trigger state change
+/* PRQA S 2400 ++ */
 class SMManager {
 public:
 
-    static SMManager& Instance() {
-        static SMManager agent_instance;
-        return agent_instance;
-    }
+    static SMManager& Instance() { return s_agent_instance; }
 
-    static SMManager& ControllerInstance() {
-        static SMManager controller_instance;
-        return controller_instance;
-    }
+    static SMManager& ControllerInstance() { return s_controller_instance; }
 
     void Initialize(const std::string& sms_id = SMConfig::SMS_ID,
                     const std::string& to_id = SMConfig::TO_ID,
@@ -130,9 +127,8 @@ public:
             // Connection failure is reflected by m_initialized=false.
         }
     }
-    catch (const std::exception& e)
+    catch (const std::exception&)
     {
-        static_cast<void>(e);
         m_initialized.store(false);
         m_proxy.reset();
     }
@@ -165,7 +161,7 @@ public:
 
         //[SM-MGR] [DID 0x0458] Triggering transition: ON -> OTA
         
-        bool success = m_proxy->setState(SMConfig::STATE_IDX_ON_OTA, std::chrono::seconds(5));
+        const bool success = m_proxy->setState(SMConfig::STATE_IDX_ON_OTA, std::chrono::seconds(5));
         
         if (!success) {
             //[SM-MGR] [DID 0x0458] Transition request FAILED.
@@ -177,6 +173,7 @@ public:
         std::string currentState;
         bool inTransition{false};
         if (m_proxy->getState(currentState, inTransition)) {
+            std::ignore = inTransition;
             //[SM-MGR] [DID 0x0458] Current State: %s\n", currentState.c_str()
             return currentState;
         }
@@ -194,7 +191,7 @@ public:
             const std::lock_guard<std::mutex> lock(m_mutex);
             if (m_proxy)
             {
-                static_cast<void>(m_proxy->SetStateChangeCallback(callback));
+                m_proxy->SetStateChangeCallback(callback);
 
                 // The first TriggerOut notification may be emitted before callback
                 // registration during startup. Replay one current-state snapshot so
@@ -203,13 +200,12 @@ public:
                 bool in_transition_snapshot{false};
                 if (m_proxy->getState(state_snapshot, in_transition_snapshot))
                 {
-                    static_cast<void>(callback(state_snapshot, in_transition_snapshot));
+                    callback(state_snapshot, in_transition_snapshot);
                 }
             }
         }
-        catch (const std::exception& e)
+        catch (const std::exception&)
         {
-            static_cast<void>(e);
         }
         catch (...)
         {
@@ -240,6 +236,7 @@ public:
         std::string currentState;
         bool inTransition{false};
         if (m_proxy->getState(currentState, inTransition)) {
+            std::ignore = inTransition;
             return currentState;
         }
 
@@ -247,6 +244,9 @@ public:
     }
 
 private:
+    static SMManager s_agent_instance;
+    static SMManager s_controller_instance;
+
     SMManager() 
     : m_proxy{nullptr}
     , m_mutex{}
@@ -261,25 +261,30 @@ private:
     std::mutex m_mutex;
     std::atomic<bool> m_initialized{false};
 };
+/* PRQA S 2400 -- */
 
 // for testing
+using ElapsedSeconds = std::chrono::seconds::rep;
+
+/* PRQA S 2400 ++ */
 class StateMachineTester {
 public:
-    StateMachineTester(StateMachineInOutProxy& proxy) : m_proxy(proxy) {}
+    explicit StateMachineTester(StateMachineInOutProxy& proxy) : m_proxy{proxy} {}
 
     void RunCycle() {
         if (!m_proxy.isConnected()) {
             return;
         }
 
-        auto now = std::chrono::steady_clock::now();
+        const auto now = std::chrono::steady_clock::now();
 
         if (m_start_time == std::chrono::steady_clock::time_point{}) {
             m_start_time = now;
             //[SM-TEST] Logic Started. Timeline begins.
         }
 
-        auto elapsed_sec = std::chrono::duration_cast<std::chrono::seconds>(now - m_start_time).count();
+        const ElapsedSeconds elapsed_sec =
+            std::chrono::duration_cast<std::chrono::seconds>(now - m_start_time).count();
 
         // Read current state each 5s
         if (elapsed_sec > 0 && elapsed_sec % 5 == 0 && m_last_print_sec != elapsed_sec) {
@@ -314,17 +319,18 @@ public:
             } else {
                 //[SM-TEST] FAILED to request OFF
             }
-        }else{
-            //QAC Warning fix
+        }
+        else {
+            // No transition requested in this cycle.
         }
     }
 
 private:
-    void PollState(long elapsed) { //PRQA S 2427 #fundamental type unavoidable
-        static_cast<void>(elapsed);   // suppress unused parameter warning
+    void PollState(ElapsedSeconds /* elapsed */) {
         std::string stateStr;
         bool inTransition = false;
         if (m_proxy.getState(stateStr, inTransition)) {
+            std::ignore = inTransition;
             //[SM-POLL] T=%lds | State='%s' | InTransition=%s\n", 
                   // elapsed, stateStr.c_str(), inTransition ? "Yes" : "No");
         } else {
@@ -334,9 +340,10 @@ private:
 
     StateMachineInOutProxy& m_proxy;
     std::chrono::steady_clock::time_point m_start_time{};
-    long m_last_print_sec{-1};
+    ElapsedSeconds m_last_print_sec{-1};
     bool m_step_1_done{false};
     bool m_step_2_done{false};
     bool m_step_3_done{false};
 };
+/* PRQA S 2400 -- */
 #endif // SMMANAGER_HPP_INCLUDED
