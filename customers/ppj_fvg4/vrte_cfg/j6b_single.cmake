@@ -102,6 +102,9 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ServiceInstanceManifest
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/ServiceInstanceManifest/TransformationProps_SecCrypto.arxml")
 
+     # Platform Health Management
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/PlatformHealthManagementContribution_demoApps.arxml")
+
     # someip
     # Not included from VRTE delivery
 
@@ -134,6 +137,11 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         "${EXECUTION_TARGET_PREFIX}/prpClass1_SWCluster.arxml"
         )
 
+
+    # Platform Health Management
+    file(GLOB_RECURSE PHM_BASE
+        "${EXECUTION_TARGET_PREFIX}/PlatformHealthManagement/PlatformHealthManagementContribution_demoApps.arxml"
+        )
     # Persistency
 
     # saf-aap-platform-health-management
@@ -160,7 +168,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # Final ARXML set
     # ---------------------------------------------------------------------------------------
     set (APPS_ARXML 
-        ${DIAG_BASE} ${M_BASE} ${EXM_BASE}
+        ${DIAG_BASE} ${M_BASE} ${PHM_BASE} ${EXM_BASE}
         # ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${PERSISTENCY_MANAGER} ${STM_APP}
         ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${STM_APP}
         )

@@ -99,7 +99,16 @@ void EventManager::sendEvent(const SeqId seqId, const DstEventId dstId, std::uni
 SeqId EventManager::SetMsgSeqIdImpl(Message& msg, const SeqId seqId)
 {
     SeqId tempSeqId{0};
-    tempSeqId = (seqId != 0 ? seqId : (++m_seqId != 0 ? m_seqId : ++m_seqId)); /* PRQA S 3360 EOF #RB_DEVIATION_PJ-W3_qacpp_3360 */
+    if (seqId != 0) {
+        tempSeqId = seqId;
+    }
+    else {
+        ++m_seqId;
+        if (m_seqId == 0) {
+            ++m_seqId;
+        }
+        tempSeqId = m_seqId;
+    }
     msg.setSeqId(tempSeqId);
     return tempSeqId;
 }

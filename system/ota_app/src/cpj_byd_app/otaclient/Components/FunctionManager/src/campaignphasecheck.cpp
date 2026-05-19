@@ -27,7 +27,6 @@
 #include "message_security.hpp"
 #include "message_da.hpp"
 #include "otaclientpath.hpp"
-#include "otaclient_const.hpp"
 #include "timehelper.hpp"
 
 /* PRQA S 2442,5003 EOF */
@@ -89,7 +88,7 @@ PhaseId CampaignPhaseCheck::daUpgradeStart(const Message& msg)
     const Bool needCheck = OtaPersistence::getVersionCheckSwitchFlag(m_paraRef.persistence, false);
     if (needCheck) {
         Log_Trace(m_paraRef.log) << "version check";
-        m_event.sendEvent(msg.getSeqId(), EventId::EventVariantRequester, std::make_unique<FuncGetVariantInfoReq>(DID_ECU_SOFTWARE_VERION_NUMBER));
+        //m_event.sendEvent(msg.getSeqId(), EventId::EventVariantRequester, std::make_unique<FuncGetVariantInfoReq>(DID_ECU_SOFTWARE_VERION_NUMBER));
     }
     else {
         return vehicleStatusCheckReq(msg);

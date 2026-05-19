@@ -25,8 +25,6 @@
 #include "message_da.hpp"
 #include "message_diag.hpp"
 
-#define PACKAGE_FILE_PATH "/ota/bsw/update.zip"
-#define RSA_PUBKEY_FILE_PATH "/opt/app/ota_app/ota_client/bin/rsa_pubkey.pem"
 #define USE_DIAG_SIGNATURE true
 
 // PRQA S 2442, 5003 EOF 
@@ -440,140 +438,140 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
 {
 
     //Dummy testing code. It shall be removed once original code updated
-    // const String container_file_path = ota_paths::SECURE_CONTAINER_PATH;
-    // const String encrypted_file_path = ota_paths::SECURE_ENCRYPT_CONTAINER_PATH;
-    // const String decrypted_file_path = ota_paths::SECURE_DECRYPT_CONTAINER_PATH;
-    // const String header_file_path = ota_paths::SECURE_HEADER_PATH;
-    // const String ecdsa_file_path = ota_paths::SECURE_ECDSA_PATH;
-    // Array<UInt8, kSecureHeaderIvSizeBytes> iv{};
-    // Array<UInt8, kSecureHeaderContainerHashSizeBytes> container_hash{};
-    // using SecurityVerifyResult = DiagSecurityVerifyRes::SecurityVerifyResult;
-    // SecurityVerifyResult verifyResult = SecurityVerifyResult::E_SUCCESS;
-
-    // std::ignore = msg;
-
-    // const auto sendVerifyResult = [&](SecurityVerifyResult result) {
-    //     m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagSecurityVerifyRes>(result));
-    // };
-        
-
-    // if (!SecureContainerPreprocess(container_file_path,
-    //                                header_file_path,
-    //                                encrypted_file_path,
-    //                                ecdsa_file_path,
-    //                                iv,
-    //                                container_hash,
-    //                                verifyResult))
-    // {
-    //     sendVerifyResult(verifyResult);
-    //     return;
-    // }
-    // Log_Debug(m_paraRef.log) << "SecureContainerPreprocess success";
-    
-
-    // const bool dummySecurityContainer = isDummySecurityContainer(iv);
-    // if (dummySecurityContainer)
-    // {
-    //     Log_Debug(m_paraRef.log) << "Dummy IV detected, skip signature verification and decryption";
-    //     if (!ProcessDummySecureContainerPayload(container_file_path, decrypted_file_path))
-    //     {
-    //         Log_Error(m_paraRef.log) << "Failed to process dummy secure container payload";
-    //         sendVerifyResult(SecurityVerifyResult::E_AesDecryptResult_FAIL);
-    //         return;
-    //     }
-        
-    //     sendVerifyResult(SecurityVerifyResult::E_SUCCESS);
-    //     deleteFile(encrypted_file_path);
-    //     deleteFile(header_file_path);
-    //     deleteFile(ecdsa_file_path);
-    //     Log_Debug(m_paraRef.log) << "Done delete encrypted container and header files";
-    
-    // } else {
-    //     Log_Debug(m_paraRef.log) << "Starting Otacontainer_Signature_Verify";
-    //     const auto startTime_sign = std::chrono::steady_clock::now();
-    //     const SignatureVerifyResult sign_result = Otacontainer_Signature_Verify(m_paraRef,
-    //                                                 std::string{encrypted_file_path.c_str()},
-    //                                                 std::string{ecdsa_file_path.c_str()});
-    //     const auto endTime_sign = std::chrono::steady_clock::now();
-    //     const auto duration_sign = std::chrono::duration_cast<std::chrono::milliseconds>(
-    //         endTime_sign - startTime_sign);
-    //     Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration_sign.count()
-    //             << " milliseconds\n";
-    //     Log_Debug(m_paraRef.log) << "verify signature return value:" << std::dec << static_cast<Int32>(sign_result);
-    
-    //     if (sign_result != SignatureVerifyResult::E_SUCCESS)
-    //     {
-    //         sendVerifyResult(SecurityVerifyResult::E_SignatureVerifyResult_FAIL);
-    //         return;
-    //     }
-    
-    //     Log_Debug(m_paraRef.log) << "Starting Otacontainer_Decrypt";
-    //     const auto startTime_decrypt = std::chrono::steady_clock::now();
-    //     const AesDecryptResult decryptResult = Otacontainer_Decrypt(m_paraRef,
-    //                                          std::string{encrypted_file_path.c_str()},
-    //                                          std::string{decrypted_file_path.c_str()},
-    //                                          iv.data(),
-    //                                          container_hash.data());
-    //     const auto endTime_decrypt = std::chrono::steady_clock::now();
-    //     const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
-    //         endTime_decrypt - startTime_decrypt);
-    //     Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
-    //     Log_Debug(m_paraRef.log) << "decrypt file return value:" << std::dec << static_cast<Int32>(decryptResult);
-    
-    //     if (decryptResult != AesDecryptResult::E_SUCCESS)
-    //     {
-    //         sendVerifyResult(SecurityVerifyResult::E_AesDecryptResult_FAIL);
-    //         return;
-    //     }
-    
-    //     sendVerifyResult(SecurityVerifyResult::E_SUCCESS);  
-    //     Log_Debug(m_paraRef.log) << "Notify Security Verify Success to DiagProvider";
-
-    //     deleteFile(encrypted_file_path);
-    //     deleteFile(header_file_path);
-    //     deleteFile(ecdsa_file_path);
-    //     Log_Debug(m_paraRef.log) << "deleted encrypted container and header files";
-    // }
-    
-    // verify chery oem signature
+    const String container_file_path = ota_paths::SECURE_CONTAINER_PATH;
+    const String encrypted_file_path = ota_paths::SECURE_ENCRYPT_CONTAINER_PATH;
+    const String decrypted_file_path = ota_paths::SECURE_DECRYPT_CONTAINER_PATH;
+    const String header_file_path = ota_paths::SECURE_HEADER_PATH;
+    const String ecdsa_file_path = ota_paths::SECURE_ECDSA_PATH;
+    Array<UInt8, kSecureHeaderIvSizeBytes> iv{};
+    Array<UInt8, kSecureHeaderContainerHashSizeBytes> container_hash{};
     using SecurityVerifyResult = DiagSecurityVerifyRes::SecurityVerifyResult;
-    // SecurityVerifyResult verifyResult = SecurityVerifyResult::E_SUCCESS;
+    SecurityVerifyResult verifyResult = SecurityVerifyResult::E_SUCCESS;
+
+    std::ignore = msg;
 
     const auto sendVerifyResult = [this, &msg](SecurityVerifyResult result) {
-        m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagSecurityVerifyRes>(result));
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagSecurityVerifyRes>(result));
     };
- 
-    // step 1: Get signature
-    const auto* const req = dynamic_cast<const DiagVerifyReq*>(&msg);
-    if (req == nullptr) {
-        Log_Error(m_paraRef.log) << "SecureVerification: invalid msg type\n";
-        sendVerifyResult(SecurityVerifyResult::E_SignatureVerifyResult_FAIL);
+        
+
+    if (!SecureContainerPreprocess(container_file_path,
+                                   header_file_path,
+                                   encrypted_file_path,
+                                   ecdsa_file_path,
+                                   iv,
+                                   container_hash,
+                                   verifyResult))
+    {
+        sendVerifyResult(verifyResult);
         return;
+    }
+    Log_Debug(m_paraRef.log) << "SecureContainerPreprocess success";
+    
+
+    const bool dummySecurityContainer = isDummySecurityContainer(iv);
+    if (dummySecurityContainer)
+    {
+        Log_Debug(m_paraRef.log) << "Dummy IV detected, skip signature verification and decryption";
+        if (!ProcessDummySecureContainerPayload(container_file_path, decrypted_file_path))
+        {
+            Log_Error(m_paraRef.log) << "Failed to process dummy secure container payload";
+            sendVerifyResult(SecurityVerifyResult::E_AesDecryptResult_FAIL);
+            return;
+        }
+        
+        sendVerifyResult(SecurityVerifyResult::E_SUCCESS);
+        deleteFile(encrypted_file_path);
+        deleteFile(header_file_path);
+        deleteFile(ecdsa_file_path);
+        Log_Debug(m_paraRef.log) << "Done delete encrypted container and header files";
+    
+    } else {
+        Log_Debug(m_paraRef.log) << "Starting Otacontainer_Signature_Verify";
+        const auto startTime_sign = std::chrono::steady_clock::now();
+        const SignatureVerifyResult sign_result = Otacontainer_Signature_Verify(m_paraRef,
+                                                    std::string{encrypted_file_path.c_str()},
+                                                    std::string{ecdsa_file_path.c_str()});
+        const auto endTime_sign = std::chrono::steady_clock::now();
+        const auto duration_sign = std::chrono::duration_cast<std::chrono::milliseconds>(
+            endTime_sign - startTime_sign);
+        Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration_sign.count()
+                << " milliseconds\n";
+        Log_Debug(m_paraRef.log) << "verify signature return value:" << std::dec << static_cast<Int32>(sign_result);
+    
+        if (sign_result != SignatureVerifyResult::E_SUCCESS)
+        {
+            sendVerifyResult(SecurityVerifyResult::E_SignatureVerifyResult_FAIL);
+            return;
+        }
+    
+        Log_Debug(m_paraRef.log) << "Starting Otacontainer_Decrypt";
+        const auto startTime_decrypt = std::chrono::steady_clock::now();
+        const AesDecryptResult decryptResult = Otacontainer_Decrypt(m_paraRef,
+                                             std::string{encrypted_file_path.c_str()},
+                                             std::string{decrypted_file_path.c_str()},
+                                             iv.data(),
+                                             container_hash.data());
+        const auto endTime_decrypt = std::chrono::steady_clock::now();
+        const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
+            endTime_decrypt - startTime_decrypt);
+        Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
+        Log_Debug(m_paraRef.log) << "decrypt file return value:" << std::dec << static_cast<Int32>(decryptResult);
+    
+        if (decryptResult != AesDecryptResult::E_SUCCESS)
+        {
+            sendVerifyResult(SecurityVerifyResult::E_AesDecryptResult_FAIL);
+            return;
+        }
+    
+        sendVerifyResult(SecurityVerifyResult::E_SUCCESS);  
+        Log_Debug(m_paraRef.log) << "Notify Security Verify Success to DiagProvider";
+
+        deleteFile(encrypted_file_path);
+        deleteFile(header_file_path);
+        deleteFile(ecdsa_file_path);
+        Log_Debug(m_paraRef.log) << "deleted encrypted container and header files";
     }
     
-    const Vector<UInt8>& sigValue = const_cast<DiagVerifyReq*>(req)->getSecuritySignatureValue();
-    if (sigValue.empty()) {
-        Log_Error(m_paraRef.log) << "SecureVerification: empty signature value\n";
-        sendVerifyResult(SecurityVerifyResult::E_SignatureVerifyResult_FAIL);
-        return;
-    }
-    const std::vector<uint8_t> signature(sigValue.begin(), sigValue.end());
-    Log_Debug(m_paraRef.log) << "Using signature from payload, size: " << signature.size() << "\n";
+    // verify chery oem signature
+    // using SecurityVerifyResult = DiagSecurityVerifyRes::SecurityVerifyResult;
+    // // SecurityVerifyResult verifyResult = SecurityVerifyResult::E_SUCCESS;
 
-    //step 2: verify signature
-    const auto startTime = std::chrono::steady_clock::now();
-    const SignatureVerifyResult sign_result = Otacontainer_OEM_Signature_Verify(m_paraRef, PACKAGE_FILE_PATH, RSA_PUBKEY_FILE_PATH, signature);
-    const auto endTime = std::chrono::steady_clock::now();
-    const auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime);
-    Log_Debug(m_paraRef.log) << "Time taken: " << std::dec << duration.count() << "ms\n";
-    Log_Debug(m_paraRef.log) << "verify signature return value: " << static_cast<uint8_t>(sign_result) << "\n";
+    // const auto sendVerifyResult = [this, &msg](SecurityVerifyResult result) {
+    //     m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagSecurityVerifyRes>(result));
+    // };
+ 
+    // // step 1: Get signature
+    // const auto* const req = dynamic_cast<const DiagVerifyReq*>(&msg);
+    // if (req == nullptr) {
+    //     Log_Error(m_paraRef.log) << "SecureVerification: invalid msg type\n";
+    //     sendVerifyResult(SecurityVerifyResult::E_SignatureVerifyResult_FAIL);
+    //     return;
+    // }
+    
+    // const Vector<UInt8>& sigValue = const_cast<DiagVerifyReq*>(req)->getSecuritySignatureValue();
+    // if (sigValue.empty()) {
+    //     Log_Error(m_paraRef.log) << "SecureVerification: empty signature value\n";
+    //     sendVerifyResult(SecurityVerifyResult::E_SignatureVerifyResult_FAIL);
+    //     return;
+    // }
+    // const std::vector<uint8_t> signature(sigValue.begin(), sigValue.end());
+    // Log_Debug(m_paraRef.log) << "Using signature from payload, size: " << signature.size() << "\n";
 
-    if (sign_result != SignatureVerifyResult::E_SUCCESS) {
-        sendVerifyResult(SecurityVerifyResult::E_SignatureVerifyResult_FAIL);
-        return;
-    }
+    // //step 2: verify signature
+    // const auto startTime = std::chrono::steady_clock::now();
+    // const SignatureVerifyResult sign_result = Otacontainer_OEM_Signature_Verify(m_paraRef, ota_paths::SW_PACKAGE_PATH, ota_paths::RSA_PUBKEY_FILE_PATH, signature);
+    // const auto endTime = std::chrono::steady_clock::now();
+    // const auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime);
+    // Log_Debug(m_paraRef.log) << "Time taken: " << std::dec << duration.count() << "ms\n";
+    // Log_Debug(m_paraRef.log) << "verify signature return value: " << static_cast<uint8_t>(sign_result) << "\n";
 
-    sendVerifyResult(SecurityVerifyResult::E_SUCCESS);
+    // if (sign_result != SignatureVerifyResult::E_SUCCESS) {
+    //     sendVerifyResult(SecurityVerifyResult::E_SignatureVerifyResult_FAIL);
+    //     return;
+    // }
+
+    // sendVerifyResult(SecurityVerifyResult::E_SUCCESS);
 
 }
 

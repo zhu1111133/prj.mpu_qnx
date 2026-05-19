@@ -31,6 +31,10 @@
 
 namespace
 {
+// Internal request-response timeout for DiagProvider -> FunctionManager/SecurityRequester messages.
+constexpr auto kDiagInternalMsgTimeout = std::chrono::seconds(10);
+constexpr auto kDiagSignVerifyTimeout = std::chrono::seconds(60);
+
 inline std::string toString(const bosch::bsw::otaclient::UDS_38_RequestingtoTransferFile& requestingtoTransferFile)
 {
     std::ostringstream out;
@@ -549,7 +553,16 @@ Future<RID_FF01_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenc
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
 
-    f.wait();
+    if (f.wait_for(kDiagInternalMsgTimeout) == ara::core::future_status::timeout) {
+        Log_Error(m_paraRef.log) << "diagProgramDepedenceCheck: DiagGetVehicleStatusReq timed out ("
+                                 << kDiagInternalMsgTimeout.count() << "s)";
+        Promise<RID_FF01_ProgramDepedenceCheckStartAck> timeoutP;
+        Future<RID_FF01_ProgramDepedenceCheckStartAck> timeoutF = timeoutP.get_future();
+        timeoutP.set_value(RID_FF01_ProgramDepedenceCheckStartAck(
+            RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::VehicleStatusFail));
+        safeMapErase(id);
+        return timeoutF;
+    }
     return f;
 }
 
@@ -559,6 +572,10 @@ Future<RID_FF01_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenc
 void DiagProvider::diagGetVehicleStatusRes(Message& msg)
 {
     STUB;
+    if (!safeMapContains(msg.getSeqId())) {
+        Log_Warn(m_paraRef.log) << "diagGetVehicleStatusRes late/unknown seqId, drop response";
+        return;
+    }
     // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() defensive.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -624,7 +641,7 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
-    auto secureboot_result = ota_is_secureboot();
+    const auto secureboot_result = ota_is_secureboot();
     if (secureboot_result.is_secureboot == false) {
         if (secureboot_result.error != CmdlineParseError::Success) {
             Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", install with non-sec container path:" << ota_paths::SW_PACKAGE_PATH;
@@ -634,14 +651,23 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     } else {
         Log_Debug(m_paraRef.log) << "Secureboot enabled, install with decrypted container path:" << ota_paths::SECURE_DECRYPT_CONTAINER_PATH;
     }
-    auto msgPtr = (secureboot_result.is_secureboot) ? std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH):
-                                           std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SW_PACKAGE_PATH);
+    auto msgPtr = (secureboot_result.is_secureboot) ? std::make_unique<DiagUpgradeStartReq>(true, true, false, false, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH):
+                                           std::make_unique<DiagUpgradeStartReq>(true, true, false, false, true, ota_paths::SW_PACKAGE_PATH);
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    f.wait();
+    if (f.wait_for(kDiagInternalMsgTimeout) == ara::core::future_status::timeout) {
+        Log_Error(m_paraRef.log) << "diagVersionInstallation: DiagUpgradeStartReq timed out ("
+                                 << kDiagInternalMsgTimeout.count() << "s)";
+        Promise<RID_DD03_VersionInstallationStartAck> timeoutP;
+        Future<RID_DD03_VersionInstallationStartAck> timeoutF = timeoutP.get_future();
+        timeoutP.set_value(RID_DD03_VersionInstallationStartAck(
+            RID_DD03_VersionInstallationStartAck::IndicatesType::Failure));
+        safeMapErase(id);
+        return timeoutF;
+    }
     return f;
 }
 
@@ -651,6 +677,10 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
 void DiagProvider::diagVersionInstallationRes(const Message& msg)
 {
     STUB;
+    if (!safeMapContains(msg.getSeqId())) {
+        Log_Warn(m_paraRef.log) << "diagVersionInstallationRes late/unknown seqId, drop response";
+        return;
+    }
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
@@ -768,8 +798,16 @@ Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySigna
 // PRQA S 5003    ++ // Auto-added QAC suppression
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    f.wait();
-
+    if (f.wait_for(kDiagInternalMsgTimeout) == ara::core::future_status::timeout) {
+        Log_Error(m_paraRef.log) << "diagSecuritySignatureVerify: DiagVerifyReq timed out ("
+                                 << kDiagInternalMsgTimeout.count() << "s)";
+        Promise<RID_DD02_SecuritySignatureVerifyStartAck> timeoutP;
+        Future<RID_DD02_SecuritySignatureVerifyStartAck> timeoutF = timeoutP.get_future();
+        timeoutP.set_value(RID_DD02_SecuritySignatureVerifyStartAck(
+            RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails));
+        safeMapErase(id);
+        return timeoutF;
+    }
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     return f;
@@ -885,7 +923,7 @@ Future<RID_DD0F_BlockPartitionSwitchStartAck> DiagProvider::diagBlockPartitionSw
         Log_Info(m_paraRef.log) << "Block partition switch flag set to true";
     }
 
-    RID_DD0F_BlockPartitionSwitchStartAck ack{indicates};
+    const RID_DD0F_BlockPartitionSwitchStartAck ack{indicates};
     p.set_value(ack);
     return f;
 }
@@ -909,8 +947,16 @@ Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
 // PRQA S 5003    ++ // Auto-added QAC suppression
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
-    f.wait();
-
+    if (f.wait_for(kDiagSignVerifyTimeout) == ara::core::future_status::timeout) {
+        Log_Error(m_paraRef.log) << "diagSecurityVerify: DiagSecurityVerifyReq timed out ("
+                                 << kDiagSignVerifyTimeout.count() << "s)";
+        Promise<SecurityVerifyStartAck> timeoutP;
+        Future<SecurityVerifyStartAck> timeoutF = timeoutP.get_future();
+        timeoutP.set_value(SecurityVerifyStartAck(
+            SecurityVerifyStartAck::IndicatesType::SignatureVerifyResult_FAIL));
+        safeMapErase(id);
+        return timeoutF;
+    }
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     return f;
@@ -920,19 +966,23 @@ Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
 void DiagProvider::diagSecurityVerifyRes(Message& msg)
 {
     STUB;
+    if (!safeMapContains(msg.getSeqId())) {
+        Log_Warn(m_paraRef.log) << "diagSecurityVerifyRes late/unknown seqId, drop response";
+        return;
+    }
     // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() defensive.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
         if (diagSecurityVerifyRes != nullptr) {
             SecurityVerifyStartAck::IndicatesType type{SecurityVerifyStartAck::IndicatesType::Successful};
-            DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
+            const DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
             type = static_cast<SecurityVerifyStartAck::IndicatesType>(result);
 
             const SecurityVerifyStartAck securityVerifyStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
             //Promise<SecurityVerifyStartAck>* const p = pr.get<Promise<SecurityVerifyStartAck>>();
-            auto* p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);  
+            auto* const p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);
             // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
             if (nullptr != p) {
                 p->set_value(securityVerifyStartAck);
@@ -957,6 +1007,10 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
 void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
 {
     STUB;
+    if (!safeMapContains(msg.getSeqId())) {
+        Log_Warn(m_paraRef.log) << "diagSecuritySignatureVerifyRes late/unknown seqId, drop response";
+        return;
+    }
     // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() defensive.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

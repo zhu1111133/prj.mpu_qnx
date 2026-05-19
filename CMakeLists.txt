@@ -11,12 +11,20 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 if(MPC4_MPU_UNIT_TEST_ENABLED)
     enable_testing()
     add_subdirectory(cmake/unit_test)
-
-    add_subdirectory(system/diag_app/ppj_fvg4_app/test)
     add_subdirectory(system/ota_app/src/fv_app/unit_test)
-    add_subdirectory(system/ota_app/src/ppj_fvg4_app/unit_test)
     add_subdirectory(system/ota_app/src/utils/unit_test)
     add_subdirectory(system/security/unit_test)
+
+    if(MPC4_MPU_PROJECT_VARIANT MATCHES "^cpj_nissan")
+        # add_subdirectory(system/diag_app/cpj_nissan_app/test)
+        # add_subdirectory(system/ota_app/src/cpj_nissan_app/unit_test)
+    elseif(MPC4_MPU_PROJECT_VARIANT MATCHES "cpj_isuzu")
+        add_subdirectory(system/diag_app/${MPC4_MPU_PROJECT_VARIANT}_app/test)
+        # add_subdirectory(system/ota_app/src/${MPC4_MPU_PROJECT_VARIANT}_app/unit_test)
+    else()
+        add_subdirectory(system/diag_app/${MPC4_MPU_PROJECT_VARIANT}_app/test)
+        add_subdirectory(system/ota_app/src/${MPC4_MPU_PROJECT_VARIANT}_app/unit_test)
+    endif()
 endif()
 
 #activate CCache

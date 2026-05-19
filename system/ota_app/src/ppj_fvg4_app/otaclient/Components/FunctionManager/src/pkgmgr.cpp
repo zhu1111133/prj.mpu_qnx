@@ -19,6 +19,7 @@
 /// @version
 /// @remarks
 
+#include <array>
 #include <unistd.h>
 
 #include "pkgmgr.hpp"
@@ -86,7 +87,11 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
     m_pkgInfoMap.clear();
 
     // parse manifest
-    std::ignore = parseManifest();
+    if (!parseManifest()) {
+        Log_Error(m_paraRef.log) << "parseManifest failed, package is invalid";
+        errorCode = swupdate::com::ErrorCode::PackageNotExist;
+        return false;
+    }
     logManifest();
     logConfig();
     // check disk space
@@ -273,7 +278,7 @@ Bool PkgMgr::parseManifest()
     }
 
     if (!manifestExists()) {
-        Log_Info(m_paraRef.log) << "manifest not exist";
+        Log_Error(m_paraRef.log) << "manifest not exist";
         return false;
     }
     std::ifstream in;
@@ -599,11 +604,11 @@ bool PkgMgr::parseSigFile(const String& text_path, const String& dest_path) cons
         fs.open(text_path.c_str(), std::ofstream::in);
         Vector<UInt8> sigVec{};
         while (!fs.eof()) {
-            char buff[6] = {0};             /*PRQA S 3137 ++*/
+            std::array<char, 6> buff{};
             /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: Buffer 'buff' is guaranteed to hold max 5 chars + null terminator from controlled input. */
-            std::ignore = fs.read(buff, 6); /*PRQA S 3840 EOF*/
+            std::ignore = fs.read(buff.data(), static_cast<std::streamsize>(buff.size()));
             /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: Buffer 'buff' is guaranteed to hold max 5 chars + null terminator from controlled input. */
-            const std::string str_buff{buff};
+            const std::string str_buff{buff.data()};
 
             // coco begin validated: signature file entries always have length >= 4 when prefix is "0x" in UT; MCDC case (prefix=TRUE, length<4) unreachable.
             if (str_buff.substr(0, 2) == "0x" && str_buff.length() >= 4) {
@@ -698,10 +703,11 @@ Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
             return part1 < part2 ? -1 : 1;  //  ver1 < ver2 return -1; ver1 > ver2 return 1
         }
 
-        if (stream1.peek() == '.') {
+        constexpr Int32 dotCharacter{0x2E}; /*PRQA S 2427 # Int32 is the project-standard type alias; fundamental type usage is intentional for stream::peek() comparison */
+        if (stream1.peek() == dotCharacter) {
             std::ignore = stream1.ignore();
         }
-        if (stream2.peek() == '.') {
+        if (stream2.peek() == dotCharacter) {
             std::ignore = stream2.ignore();
         }
     }

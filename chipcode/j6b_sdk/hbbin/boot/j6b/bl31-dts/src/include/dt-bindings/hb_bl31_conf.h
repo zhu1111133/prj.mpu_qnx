@@ -105,7 +105,7 @@ typedef enum conf_top_level {
 #define CONF_FIREWALL_TYPE_REGION_SECURITY_CFG                   0x4U
 #define CONF_FIREWALL_TYPE_REGION_MASTER_READ_DISABLE            CONF_TYPE(CONF_TYPE_RAW, 0x5U)
 #define CONF_FIREWALL_TYPE_REGION_MASTER_WRITE_DISABLE           CONF_TYPE(CONF_TYPE_RAW, 0x6U)
-#define CONF_FIREWALL_TYPE_REGION_BOARDID                        0x7U
+#define CONF_FIREWALL_TYPE_REGION_BOARDID                        CONF_TYPE(CONF_TYPE_RAW, 0x7U)
 #define CONF_FIREWALL_REGION_BOARDID_DEFAULT                     CONF_INVAILD
 
 #define CONF_FIREWALL_TYPE_INS_REMAP_ORI_ID                      0x1U
@@ -257,6 +257,7 @@ typedef struct hb_bl31_mem_scan_config {
 #define MASTER_ID_TO_MASK(id)			(1UL << id)
 
 #define HB_FW_MAX_MASTER_REGS      8UL
+#define HB_FW_REGION_MAX_BOARDIDS  8U
 #define HB_FW_MAX_MASTERS          256U
 #define HB_FW_MASTER_DISABLE       0xFFFFFFFFU
 #define HB_FW_MASTER_ENABLE        0x0U
@@ -268,7 +269,7 @@ typedef struct hb_bl31_mem_scan_config {
 #define DOMAIN_IDX_INVAILD         0xFFFFFFFFU
 
 #define HB_FIREWALL_MAX_REGS               16U
-#define HB_FIREWALL_INSTANCE_MAX_REGIONS   16U
+#define HB_FIREWALL_INSTANCE_MAX_REGIONS   29U
 #define PLATFORM_FIREWALL_INSTANCE_MAX     64
 
 /* firewall type */
@@ -290,6 +291,11 @@ typedef struct {
 	uint32_t master_disable[HB_FW_MAX_MASTER_REGS];
 } conf_fw_master_disable_t;
 
+typedef struct {
+	tp_t header;
+	uint32_t boardid[HB_FW_REGION_MAX_BOARDIDS];
+} conf_fw_boardid_t;
+
 /**
  * @brief hb_fw_region
  *
@@ -309,7 +315,7 @@ struct conf_firewall_region {
 	tpd_t security_cfg;
 	conf_fw_master_disable_t master_read_disable;
 	conf_fw_master_disable_t master_write_disable;
-	tpd_t boardid;
+	conf_fw_boardid_t boardids;
 } __attribute__((__packed__)) __attribute__((__aligned__(sizeof(uint64_t))));
 
 typedef struct conf_firewall_region conf_firewall_region_t;

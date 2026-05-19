@@ -1,0 +1,6 @@
+include(gcc-12.3-linux-x86_64)
+include(inc/ra6_btc)
+
+[conf]
+user.mpc4_mpu:unit_test_enabled=True
+user.mpc4_mpu:project_variant=cpj_byd

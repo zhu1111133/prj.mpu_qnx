@@ -60,7 +60,6 @@ public:
     using Ptr = std::shared_ptr<DiagProvider>;
 
     using DoPromiseType = Variant<
-        Promise<DID_F0F2_InstallProgressObtainingReadAck>,
         Promise<SecurityVerifyStartAck>,
         Promise<RID_FF12_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
@@ -92,9 +91,7 @@ public:
     UDS_37_RequestingtoExitDownloadingModeAck handlerDiagRequestingtoExitDownloadingMode(UInt64 size) const;
     Future<RID_FF12_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
     Future<RID_FF13_SoftwareInstallProgressCheckStartAck> diagSoftwareInstallProgressCheck();
-    Future<RID_FF14_SoftwareInstallStatusCheckStartAck> diagSoftwareInstallStatusCheck();
     Future<RID_FF11_FileMD5ValidationStartAck> diagFileMd5Validation(const Vector<UInt8>& payload, const std::string& filePath);
-    Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
 
     void diagVersionInstallationRes(const Message& msg);
 
@@ -129,11 +126,12 @@ private:
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
+    bool safeMapContains(SeqId seqId) const;
     bool SigVerificationResult{false};
 
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
-    std::mutex m_promiseMapMutex{};            /// protects m_promiseMap
+    mutable std::mutex m_promiseMapMutex{};            /// protects m_promiseMap
     ComponentParameterRef& m_paraRef;
     DiagDownloadRequester::Ptr m_diagDownloadRequest;
     UInt8 m_expectedTransferDataSeq;

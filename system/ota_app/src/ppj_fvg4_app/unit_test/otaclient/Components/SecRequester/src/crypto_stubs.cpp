@@ -5,6 +5,7 @@
 int64_t  g_stub_key_init_ret       = 0;
 int64_t  g_stub_key_store_ret      = 0;
 int64_t  g_stub_key_import_ret     = 1;
+int64_t  g_stub_root_key_id_ret    = 1;
 TEEC_Result g_stub_skcipher_init_ret  = TEEC_SUCCESS;
 TEEC_Result g_stub_skcipher_update_ret = TEEC_SUCCESS;
 TEEC_Result g_stub_skcipher_final_ret  = TEEC_SUCCESS;
@@ -49,6 +50,7 @@ int64_t hb_st_keydesc_import(const char*, hb_key_meta_data*, const char*) { retu
 int64_t hb_st_key_import(const char*, hb_key_meta_data*) { return g_stub_key_import_ret; }
 void    hb_st_key_invalidate(int64_t) {}
 void    hb_st_key_delete(const char*, hb_key_meta_data*) {}
+int64_t hb_st_get_keyid_by_usage(uint32_t, uint32_t) { return g_stub_root_key_id_ret; }
 
 // ── HSM symmetric cipher stubs ─────────────────────────────────────────
 TEEC_Result hb_skcipher_init(struct hb_crypto_st*, hb_skcipher_config*) {

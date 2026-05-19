@@ -76,7 +76,8 @@ static ara::core::String safetyStatesToString(SafetyStatesVectorType const& stat
     if (!states.empty()) {
         auto it = states.cbegin();
         ret += SafetyStateStrMap[*it];
-        for (++it; it != states.cend(); ++it) { /* PRQA S 3360 EOF #RB_DEVIATION_PJ-W3_qacpp_3360 */
+        ++it;
+        for (; it != states.cend(); ++it) {
             ret += ", " + SafetyStateStrMap[*it];
         }
     }

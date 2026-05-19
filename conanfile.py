@@ -55,12 +55,12 @@ class Mpc4MpuConanfile(ConanFile):
             self.project_variant = str(self.conf.get("user.mpc4_mpu:project_variant", ''))
             self.variant_name += str(self.project_variant)
 
-            self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
+            self.rabbit_layout_base(build_folder_base="build", build_folder_name=self.variant_name)
 
         if self.conf.get("user.mpc4_mpu:doxygen_build_enabled", False):
             self.variant_name = "doxygen_ppj_fvg4"
 
-            self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
+            self.rabbit_layout_base(build_folder_base="build", build_folder_name=self.variant_name)
 
     def requirements(self):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
@@ -68,8 +68,8 @@ class Mpc4MpuConanfile(ConanFile):
             # self.requires("qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release")
             self.requires("qnx_toolchain/2.0.0@horizon_sdk/release")
             # integrate VRTE packages: SDK, target and VRTEB
-            self.requires("prp-class1-sdk-package-conan2/23.4.0@vrte-ci-prj13/stable")
-            self.requires("prp-class1-target-package-conan2/23.4.0@vrte-ci-prj13/stable")
+            self.requires("prp-class1-sdk-package-conan2/23.4.1@vrte-ci-prj13/stable")
+            self.requires("prp-class1-target-package-conan2/23.4.1@vrte-ci-prj13/stable")
             self.requires("vrteb-conan2/r26-01@vrte-ci-prj13/tools")
 
             # integrate MCU binaries
@@ -175,6 +175,10 @@ class Mpc4MpuConanfile(ConanFile):
 
             if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
                 tc.variables["MPC4_MPU_UNIT_TEST_ENABLED"] = "ON"
+            
+            project_variant = self.conf.get("user.mpc4_mpu:project_variant", "")
+            print(f"project_variant is:  {project_variant}")
+            tc.variables["MPC4_MPU_PROJECT_VARIANT"] = str(project_variant)
 
             tc.generate()
 

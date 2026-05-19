@@ -62,6 +62,8 @@ add_rst_prolog = ""
 # -- General configuration -----------------------------------------------------------------------------------
 
 # General information about the project. Should from conf_custom.py
+project = "mpc4-mpu-qnx-chery"
+elefanto_namespace = "urn:mpc4-mpu-qnx-chery:default"
 html_show_copyright = False
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the

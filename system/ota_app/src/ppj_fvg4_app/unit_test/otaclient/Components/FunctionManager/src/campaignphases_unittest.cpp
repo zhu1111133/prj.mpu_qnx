@@ -5,11 +5,13 @@
 #include <fstream>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <cstring>
 
 #define private public
 #define protected public
 
 #include "campaignphasecheck.hpp"
+#include "campaignphasevp.hpp"
 #include "campaignphaseswp.hpp"
 #include "campaignphaseupdating.hpp"
 #include "campaignphaseactivate.hpp"
@@ -26,6 +28,18 @@ using namespace bosch::bsw;
 using namespace bosch::bsw::otaclient;
 using namespace bosch::bsw::swupdate::com;
 
+namespace {
+int g_sync_system_ret = 0;
+}
+
+extern "C" int system(const char* cmd)
+{
+    if (cmd != nullptr && std::strcmp(cmd, "sync") == 0) {
+        return g_sync_system_ret;
+    }
+    return 0;
+}
+
 class CampaignPhasesTest : public ::testing::Test {
 protected:
     void SetUp() override {
@@ -37,6 +51,7 @@ protected:
         pkgMgr = std::make_shared<PkgMgr>(*paraRef);
     }
     void TearDown() override {
+        g_sync_system_ret = 0;
         g_ota_reset_overrides();
     }
     swupdate::log::Logger::Ptr logger;
@@ -138,7 +153,7 @@ TEST_F(CampaignPhasesTest, Updating_UpdateFinish_NullCast) {
     CampaignPhaseUpdating phase(*paraRef, *event, pkgMgr);
     Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kUcmmUpdateFinish));
     PhaseId result = phase.updateFinish(msg);
-    EXPECT_EQ(result, PhaseId::kUpdating);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 TEST_F(CampaignPhasesTest, Updating_CancelAsRevert) {
@@ -149,6 +164,35 @@ TEST_F(CampaignPhasesTest, Updating_CancelAsRevert) {
     PhaseId result = phase.cancelAsRevert(msg);
     EXPECT_EQ(result, PhaseId::kReverting);
     EXPECT_GE(event->sentEvents.size(), 2u);
+}
+
+// =============================================================================
+// CampaignPhaseVp tests
+// =============================================================================
+
+TEST_F(CampaignPhasesTest, Vp_UpdateFinish_ValidCast_CancelsWithTransferFailed) {
+    CampaignPhaseVp phase(*paraRef, *event, pkgMgr);
+    event->sentEvents.clear();
+    UcmmUpdateFinishReq finishMsg(true, false);
+    finishMsg.setSeqId(77);
+    Message& msg = finishMsg;
+    PhaseId result = phase.updateFinish(msg);
+    EXPECT_EQ(result, PhaseId::kCancelling);
+    EXPECT_EQ(phase.m_stsId, CampaignPhaseVp::StsId::kCancelling);
+    ASSERT_FALSE(event->sentEvents.empty());
+    EXPECT_EQ(event->sentEvents.back().eventId, EventId::EventFunctionManager);
+    const auto* const ind = dynamic_cast<const FuncUpdateResultInd*>(event->lastMsg.get());
+    ASSERT_NE(ind, nullptr);
+    EXPECT_EQ(ind->getResult(), UpgradeResultType::kTransferFailed);
+    EXPECT_EQ(ind->getCode(), ErrorCode::TransferFailed);
+    EXPECT_EQ(ind->getInfo(), "unexpected update finish during vehicle package transfer");
+}
+
+TEST_F(CampaignPhasesTest, Vp_UpdateFinish_NullCast) {
+    CampaignPhaseVp phase(*paraRef, *event, pkgMgr);
+    Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kUcmmUpdateFinish));
+    PhaseId result = phase.updateFinish(msg);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 // =============================================================================
@@ -263,6 +307,31 @@ TEST_F(CampaignPhasesTest, Swp_StartUpdating) {
     EXPECT_FALSE(event->sentEvents.empty());
 }
 
+TEST_F(CampaignPhasesTest, Swp_UpdateFinish_ValidCast_CancelsWithTransferFailed) {
+    CampaignPhaseSwp phase(*paraRef, *event, pkgMgr);
+    event->sentEvents.clear();
+    UcmmUpdateFinishReq finishMsg(true, false);
+    finishMsg.setSeqId(78);
+    Message& msg = finishMsg;
+    PhaseId result = phase.updateFinish(msg);
+    EXPECT_EQ(result, PhaseId::kCancelling);
+    EXPECT_EQ(phase.m_stsId, CampaignPhaseSwp::StsId::kCancelling);
+    ASSERT_FALSE(event->sentEvents.empty());
+    EXPECT_EQ(event->sentEvents.back().eventId, EventId::EventFunctionManager);
+    const auto* const ind = dynamic_cast<const FuncUpdateResultInd*>(event->lastMsg.get());
+    ASSERT_NE(ind, nullptr);
+    EXPECT_EQ(ind->getResult(), UpgradeResultType::kTransferFailed);
+    EXPECT_EQ(ind->getCode(), ErrorCode::TransferFailed);
+    EXPECT_EQ(ind->getInfo(), "unexpected update finish during software package transfer");
+}
+
+TEST_F(CampaignPhasesTest, Swp_UpdateFinish_NullCast) {
+    CampaignPhaseSwp phase(*paraRef, *event, pkgMgr);
+    Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kUcmmUpdateFinish));
+    PhaseId result = phase.updateFinish(msg);
+    EXPECT_EQ(result, PhaseId::kIdle);
+}
+
 // =============================================================================
 // CampaignPhaseCancel tests (campaignphasecancel.cpp, 123 lines)
 // =============================================================================
@@ -314,7 +383,7 @@ TEST_F(CampaignPhasesTest, Cancel_UpdateFinish_NullCast) {
     CampaignPhaseCancel phase(*paraRef, *event, pkgMgr);
     Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kUcmmUpdateFinish));
     PhaseId result = phase.updateFinish(msg);
-    EXPECT_EQ(result, PhaseId::kCancelling);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 TEST_F(CampaignPhasesTest, Cancel_UpdateResult_ValidCast) {
@@ -329,7 +398,7 @@ TEST_F(CampaignPhasesTest, Cancel_UpdateResult_NullCast) {
     CampaignPhaseCancel phase(*paraRef, *event, pkgMgr);
     Message msg(MessageInfo(MsgType::kEvtInd, MsgId::kFuncUpdateResult));
     PhaseId result = phase.updateResult(msg);
-    EXPECT_EQ(result, PhaseId::kCancelling);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 TEST_F(CampaignPhasesTest, Cancel_Cleanup) {
@@ -877,7 +946,16 @@ TEST_F(CampaignPhasesTest, Activate_ActivateRes_Failed_EnableRollback) {
     Message& msg = resMsg;
     event->sentEvents.clear();
     PhaseId result = phase.activateRes(msg);
-    EXPECT_EQ(result, PhaseId::kReverting);
+    EXPECT_EQ(result, PhaseId::kActivating);
+    bool sentRestoreBootChain = false;
+    for (const auto& sent : event->sentEvents) {
+        if (sent.eventId == EventId::EventBootChainProvider) {
+            sentRestoreBootChain = true;
+            break;
+        }
+    }
+    EXPECT_TRUE(sentRestoreBootChain);
+    EXPECT_EQ(phase.m_stsId, CampaignPhaseActivate::StsId::kWorking);
 }
 
 TEST_F(CampaignPhasesTest, Activate_ActivateRes_Failed_NoRollback) {
@@ -885,15 +963,25 @@ TEST_F(CampaignPhasesTest, Activate_ActivateRes_Failed_NoRollback) {
     CampaignPhaseActivate phase(*paraRef, *event, pkgMgr);
     FuncActivateRes resMsg(FuncActivateRes::ActivateResult::kFailed);
     Message& msg = resMsg;
+    event->sentEvents.clear();
     PhaseId result = phase.activateRes(msg);
-    EXPECT_NE(result, PhaseId::kReverting);
+    EXPECT_EQ(result, PhaseId::kActivating);
+    bool sentRestoreBootChain = false;
+    for (const auto& sent : event->sentEvents) {
+        if (sent.eventId == EventId::EventBootChainProvider) {
+            sentRestoreBootChain = true;
+            break;
+        }
+    }
+    EXPECT_TRUE(sentRestoreBootChain);
+    EXPECT_EQ(phase.m_stsId, CampaignPhaseActivate::StsId::kWorking);
 }
 
 TEST_F(CampaignPhasesTest, Activate_ActivateRes_NullCast) {
     CampaignPhaseActivate phase(*paraRef, *event, pkgMgr);
     Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kFuncActivate));
     PhaseId result = phase.activateRes(msg);
-    EXPECT_EQ(result, PhaseId::kActivating);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 TEST_F(CampaignPhasesTest, Activate_GetActiveBootChainRes_ValidCast) {
@@ -911,7 +999,42 @@ TEST_F(CampaignPhasesTest, Activate_GetActiveBootChainRes_NullCast) {
     CampaignPhaseActivate phase(*paraRef, *event, pkgMgr);
     Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetActiveBootChain));
     PhaseId result = phase.getActiveBootChainRes(msg);
+    EXPECT_EQ(result, PhaseId::kIdle);
+}
+
+TEST_F(CampaignPhasesTest, Activate_RestoreBootChainRes_Success) {
+    CampaignPhaseActivate phase(*paraRef, *event, pkgMgr);
+    FuncRestoreBootChainRes resMsg(true);
+    Message& msg = resMsg;
+    event->sentEvents.clear();
+    PhaseId result = phase.restoreBootChainRes(msg);
     EXPECT_EQ(result, PhaseId::kActivating);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kActivateFailed);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->sentEvents.back().eventId, EventId::EventUcmmRequester);
+    EXPECT_EQ(event->lastMsg->getMsgId(), MsgId::kFuncGetCampaignHistory);
+    EXPECT_EQ(phase.m_stsId, CampaignPhaseActivate::StsId::kWorking);
+}
+
+TEST_F(CampaignPhasesTest, Activate_RestoreBootChainRes_Failed) {
+    CampaignPhaseActivate phase(*paraRef, *event, pkgMgr);
+    FuncRestoreBootChainRes resMsg(false);
+    Message& msg = resMsg;
+    event->sentEvents.clear();
+    PhaseId result = phase.restoreBootChainRes(msg);
+    EXPECT_EQ(result, PhaseId::kActivating);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kActivateFailed);
+    ASSERT_NE(event->lastMsg, nullptr);
+    EXPECT_EQ(event->sentEvents.back().eventId, EventId::EventUcmmRequester);
+    EXPECT_EQ(event->lastMsg->getMsgId(), MsgId::kFuncGetCampaignHistory);
+    EXPECT_EQ(phase.m_stsId, CampaignPhaseActivate::StsId::kWorking);
+}
+
+TEST_F(CampaignPhasesTest, Activate_RestoreBootChainRes_NullCast) {
+    CampaignPhaseActivate phase(*paraRef, *event, pkgMgr);
+    Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kFuncRestoreBootChain));
+    PhaseId result = phase.restoreBootChainRes(msg);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 // =============================================================================
@@ -1022,7 +1145,7 @@ TEST_F(CampaignPhasesTest, Revert_CancelAsRollbackRes_NullCast) {
     CampaignPhaseRevert phase(*paraRef, *event, pkgMgr);
     Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kFuncCancelAsRollback));
     PhaseId result = phase.cancelAsRollbackRes(msg);
-    EXPECT_EQ(result, PhaseId::kReverting);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 TEST_F(CampaignPhasesTest, Revert_CancelAsRevertRes_ValidCast_ResultTrue_ChainA) {
@@ -1088,7 +1211,7 @@ TEST_F(CampaignPhasesTest, Revert_CancelAsRevertRes_NullCast) {
     CampaignPhaseRevert phase(*paraRef, *event, pkgMgr);
     Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kFuncCancelAsRevert));
     PhaseId result = phase.cancelAsRevertRes(msg);
-    EXPECT_EQ(result, PhaseId::kReverting);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 TEST_F(CampaignPhasesTest, Revert_GetActiveBootChainRes_ValidCast) {
@@ -1106,7 +1229,7 @@ TEST_F(CampaignPhasesTest, Revert_GetActiveBootChainRes_NullCast) {
     CampaignPhaseRevert phase(*paraRef, *event, pkgMgr);
     Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetActiveBootChain));
     PhaseId result = phase.getActiveBootChainRes(msg);
-    EXPECT_EQ(result, PhaseId::kReverting);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 // =============================================================================
@@ -1161,7 +1284,7 @@ TEST_F(CampaignPhasesTest, Finish_UpdateFinish_NullCast) {
     CampaignPhaseFinish phase(*paraRef, *event, pkgMgr);
     Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kUcmmUpdateFinish));
     PhaseId result = phase.updateFinish(msg);
-    EXPECT_EQ(result, PhaseId::kFinishing);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 TEST_F(CampaignPhasesTest, Finish_FinishResult_ResultTrue) {
@@ -1219,10 +1342,11 @@ TEST_F(CampaignPhasesTest, Finish_FinishRes_NullCast) {
     CampaignPhaseFinish phase(*paraRef, *event, pkgMgr);
     Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kFuncFinish));
     PhaseId result = phase.finishRes(msg);
-    EXPECT_EQ(result, PhaseId::kFinishing);
+    EXPECT_EQ(result, PhaseId::kIdle);
 }
 
 TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_ShouldReboot) {
+    g_sync_system_ret = 0;
     g_ota_bool_overrides()["rebootAfterActivate"] = true;
     CampaignPhaseFinish phase(*paraRef, *event, pkgMgr);
     phase.m_rebootByDa = false;
@@ -1231,9 +1355,11 @@ TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_ShouldReboot) {
     Message& msg = resMsg;
     PhaseId result = phase.finishRes(msg);
     EXPECT_EQ(result, PhaseId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kCloneSucceed);
 }
 
 TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_RebootByDa) {
+    g_sync_system_ret = 0;
     g_ota_bool_overrides()["rebootAfterActivate"] = false;
     CampaignPhaseFinish phase(*paraRef, *event, pkgMgr);
     phase.m_rebootByDa = true;
@@ -1242,9 +1368,11 @@ TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_RebootByDa) {
     Message& msg = resMsg;
     PhaseId result = phase.finishRes(msg);
     EXPECT_EQ(result, PhaseId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kCloneSucceed);
 }
 
 TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_NeitherReboot) {
+    g_sync_system_ret = 0;
     g_ota_bool_overrides()["rebootAfterActivate"] = false;
     CampaignPhaseFinish phase(*paraRef, *event, pkgMgr);
     phase.m_rebootByDa = false;
@@ -1253,6 +1381,25 @@ TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_NeitherReboot) {
     Message& msg = resMsg;
     PhaseId result = phase.finishRes(msg);
     EXPECT_EQ(result, PhaseId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kCloneSucceed);
+}
+
+TEST_F(CampaignPhasesTest, Finish_FinishRes_Succeed_SyncFailed_DegradeToCloneFailed) {
+    g_sync_system_ret = 1;
+    g_ota_bool_overrides()["rebootAfterActivate"] = true;
+    CampaignPhaseFinish phase(*paraRef, *event, pkgMgr);
+    phase.m_rebootByDa = true;
+    event->sentEvents.clear();
+
+    FuncFinishRes resMsg(FuncFinishRes::FinishResult::kSucceed);
+    Message& msg = resMsg;
+    PhaseId result = phase.finishRes(msg);
+
+    EXPECT_EQ(result, PhaseId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kCloneFailed);
+    for (const auto& record : event->sentEvents) {
+        EXPECT_NE(record.eventId, EventId::EventStmRequester);
+    }
 }
 
 TEST_F(CampaignPhasesTest, Finish_FinishRes_Failed) {

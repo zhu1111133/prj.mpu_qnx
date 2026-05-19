@@ -94,7 +94,7 @@ private:
     void getCampaignHistoryReq(Message& msg);
 
     // thread function to transfer software package in parallel
-    void transferSoftwarePackageData(FuncTransferSoftwarePackageDataReq::Ptr msg);
+    void transferSoftwarePackageData(FuncTransferSoftwarePackageDataReq::Ptr spkgReq);
 
     ara::core::Future<ara::ucm::vpkgmgr::OutputTransferData> tryTransferData(const TransferIdType& softwarePackageId, const ByteVectorType& dataBlock, UInt64 blockCounter, const String& pkgName, UInt16 tryNum);
 
